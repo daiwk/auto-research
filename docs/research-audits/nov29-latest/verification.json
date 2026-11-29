@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-29",
+  "base_commit": "7622d237f7374fcd67aff586a0731eefef56a255",
+  "executed_source_commit": "f3318a8a1c801103a16138d460e80adee0558a32",
+  "executed_source_files": 6,
+  "actual_runs": {
+    "cpu": {"components": 2, "seeds": [42, 43, 44], "elapsed_seconds": 0.008702042046934366},
+    "cuda": {"components": 0, "executed": false, "reason": "No accepted CUDA path; no fabricated GPU receipt."},
+    "model_and_training_data_downloads": 0,
+    "model_api_calls": 0,
+    "full_capability_reproductions": 0,
+    "tier": "l1_mechanism",
+    "promotion_eligible": false
+  },
+  "local_checks": [
+    {"suite": "final component, documentation and unified delivery tests", "tests": 130, "failures": 0, "seconds": 0.295},
+    {"suite": "APEX/shared-runner contract after envelope correction", "tests": 54, "failures": 0, "seconds": 0.145},
+    {"suite": "documentation workflow, catalog and paper-spec contracts", "tests": 63, "failures": 0, "seconds": 33.872},
+    {"suite": "CI repair: current components, write-ups, delivery and strict discovery closure", "tests": 135, "failures": 0, "seconds": 1.287},
+    {"suite": "CI repair: historical Nov09 evidence, bounded compatibility negative controls, unchanged global verifier, current delivery and discovery", "tests": 105, "failures": 0, "seconds": 15.709},
+    {"gate": "strict MkDocs build", "passed": true, "seconds": 68.91},
+    {"gate": "Ruff and compileall", "passed": true},
+    {"gate": "paper specs check and validate", "passed": true},
+    {"gate": "CPU frozen-source evidence admission and GPU evidence gate", "passed": true},
+    {"gate": "English complete and base-relative coverage", "passed": true},
+    {"gate": "authored questions, existing question-ID preservation and reviewed deep overlays", "passed": true},
+    {"gate": "fidelity inventory, discovery reconciliation and platform completion", "passed": true},
+    {"gate": "minimal-install metadata/help/init", "passed": true},
+    {"gate": "metric schema audit", "artifacts": 1286, "would_update": 0},
+    {"gate": "dashboard structured diff", "added_rows": 2, "existing_rows_changed": 0},
+    {"gate": "diff whitespace", "passed": true},
+    {"gate": "post-repair dashboard/manifest/catalog/learning regeneration", "passed": true, "unexpected_generated_diff": false}
+  ],
+  "counts_not_additive": "Commands overlap; do not sum counts as unique tests or capability experiments.",
+  "intermediate_checks": [
+    "Initial unified execution under fdc4f56 lacked the APEX tier/checks/metrics envelope and was rejected before raw output. Preserved first frozen proof and failure description; added compatible output envelope and regression, made a new commit/proof and actually reran. Algorithm unchanged, base validator not weakened.",
+    "Translating catalog code_status to Chinese exposed a new HFE documentation assertion requiring the English token 'not'. Replaced it with stronger explicit assertions of code=null, no independently verified repository, and not equating unverified with definitely unreleased. Final original factual contract passes."
+  ],
+  "independent_review": "cross-review.json",
+  "storage": "27849-byte compact index inherits only four actual index facts and identical announcements from a SHA-bound Nov27 index. Seven-field original-fact equality separately binds both private raw pools and canonical fingerprints. Two derived status changes are explicit, not paper revisions. Original source/results including failures retained.",
+  "github_ci": {
+    "pull_request": 268,
+    "initial_head": "2a618750bb572cb6844f408775ecb821bf92025d",
+    "quality_run": 46227584849,
+    "documentation_run": 46227584835,
+    "initial_pytest": {"passed": 9186, "skipped": 18, "failed": 5, "seconds": 347.02},
+    "initial_successful_jobs": ["Documentation/build", "Python quality/minimal-install"],
+    "initial_failures": [
+      {"tests": 4, "cause": "Verified Quantum's reviewed code/code_status/cost_assessment correction changed one metadata spec included in the shared Nov09 frozen-source set. Original execution modules, proof and measured metrics remain unchanged."},
+      {"tests": 1, "cause": "HFE's invented ledger-only label was absent from the report write-up. Use the documented local stable key hfe for this non-arXiv report; do not invent an arXiv identity or weaken discovery closure."}
+    ],
+    "repairs": {
+      "hfe_identity": "Use the documented local key hfe as the non-arXiv ledger identity; no fabricated publication identifier and no relaxed discovery assertion.",
+      "nov09_historical_evidence": "A separate Nov09-only offline verifier pins the original commit, all 13 source SHA256 values and exact original catalog bytes. It accepts only the three exact reviewed factual replacements bound by a canonical patch digest, preserves type-sensitive equality of all remaining JSON fields, then invokes the unchanged global Git proof verifier on the original snapshot plus all other current bytes. Original proof, raw execution, metrics, runner and algorithm modules are unchanged; this is not a claim that the updated metadata file has the original byte hash.",
+      "negative_controls": "Reject all other frozen-file byte changes, execution/evidence field or JSON-type changes, changed factual values, forged correction records, missing/duplicate keys, non-finite JSON, snapshot/hash/proof tampering, missing files and symlinks. Verify offline without Git/network and without writing original evidence."
+    },
+    "final_head_status": "Checked separately on the PR after the repair commit. This record preserves the first failure, not a claim that local passing checks establish final CI success."
+  },
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "protected_paths": ["workflows", "project readmes", "review watermark JSON", "outer user changes", "uv.lock not recreated", "Codex records/configuration"]
+}

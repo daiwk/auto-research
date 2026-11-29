@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch": "2026-11-29-google-source-followups",
+  "reviewed_on": "2026-11-29",
+  "base_commit": "7622d237f7374fcd67aff586a0731eefef56a255",
+  "accepted_papers": ["agent-research:apex-prompt", "foundation-models:hfe"],
+  "component_papers": ["agent-research:apex-prompt", "foundation-models:hfe"],
+  "documentation_corrections": ["agent-research:verified-quantum-wiki"],
+  "selected_scope_complete": false,
+  "delivery_status": "implementation_and_verification_in_progress",
+  "selection_policy": "Two Google historical omissions resolved through official sources, plus one existing code-release fact correction; no new first-publication claim for today. Unchanged metadata identities are not new papers or an implementation backlog. Bounded CPU components only, no full capability or Evolve promotion.",
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "full_capability_reproductions": 0
+}

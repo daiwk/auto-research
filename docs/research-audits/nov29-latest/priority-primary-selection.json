@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "all_sources_exhaustive": false,
+  "selected_historical_methods": ["agent-research:apex-prompt", "foundation-models:hfe"],
+  "existing_source_corrections": ["agent-research:verified-quantum-wiki"],
+  "new_first_publications_today": 0,
+  "primary_decisions": [
+    {
+      "paper": "agent-research:apex-prompt",
+      "source_url": "https://research.google/pubs/apex-efficient-prompt-optimization-with-dynamic-data-selection/",
+      "fixed_method_source": "https://arxiv.org/pdf/2606.11459v1",
+      "published_at": "2026-06-09T21:22:06Z",
+      "decision": "historical_method_catalog_backfill",
+      "reason": "Earlier Nov18 date-only triage already knew this identity, and Nov26/27 captures contain the alias URL. It was not method-reviewed/cataloged. This is not first identity discovery or new directory growth. Fixed-v1 title and11.2/6.8pp gains take precedence over Google's alias and15.1% abstract; no unpublished version inferred.",
+      "detail": "apex-primary-review.json"
+    },
+    {
+      "paper": "foundation-models:hfe",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+      "fixed_method_source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "published": "2026-11-24",
+      "published_at": null,
+      "date_precision": "day",
+      "decision": "historical_official_report_backfill",
+      "reason": "Official Google Blog/DeepMind-category launch date and report cover agree; publication latest-page membership was not established. No arXiv ID or exact UTC is fabricated. Only correctness-count estimators are implemented, not model generation or HFE capability results.",
+      "detail": "foundation-primary-review.json"
+    },
+    {
+      "paper": "agent-research:verified-quantum-wiki",
+      "source_url": "https://github.com/google-deepmind/formal-quantum-computation",
+      "decision": "existing_code_release_fact_correction",
+      "reason": "Pinned author main library/specifications and discoveries solutions are readable. Correct the earlier unreleased-current-source claim, preserve the v1 historical statement, original dates and zero local Lean runs. Author230–233GB-plus-swap proof resources do not reopen the expensive campaign.",
+      "detail": "quantum-source-correction.json"
+    }
+  ],
+  "current_repository_queries": {
+    "date_range": ["2026-11-28", "2026-11-29"],
+    "public_creation_queries": 3,
+    "newly_created_repositories_observed": 0,
+    "public_push_queries": 3,
+    "push_observations": 17,
+    "google_research_monorepo_commits_since_nov28": 0,
+    "meaning": "Repository creation/push and a newly published research paper are distinct. Bounded top100 public searches are not exhaustive organization research coverage."
+  },
+  "readme_followups": [
+    {"repository": "google-deepmind/reaf-sim", "decision": "simulation_framework_source_observation", "reason": "PyTorch/MuJoCo/Warp/REAF framework; no formal paper identity in inspected README. No inferred model operator or training run."},
+    {"repository": "google-deepmind/formal-conjectures", "decision": "historical_corpus_source_observation", "paper_locator": "2605.13171", "reason": "Existing formalized-conjecture corpus citation, not evidence of a new November paper. README-level source observation only, no full-method completion or proof correctness claim."},
+    {"repository": "google-deepmind/cryptids", "decision": "already_cataloged_source_artifact_update", "paper_locator": "2610.22603", "reason": "Updated formal proof/Turing-machine examples still cite the existing paper; not a new article or reopened model-discovery campaign."},
+    {"repository": "google-deepmind/origami-design", "decision": "historical_source_framework_observation", "paper_locator": "2606.26299", "reason": "COrigami studio/editor/source README; no new paper identity inferred from a push, no automatic full reproduction."},
+    {"repository": "facebookresearch/project_superdex", "decision": "robotics_platform_source_observation", "reason": "Simulation platform/physics/robotics/RL interface; no formal paper identity in inspected README. Did not download media or run the framework."},
+    {"repository": "facebookresearch/balance", "decision": "older_general_data_weighting_package", "paper_locator": "2307.06024", "reason": "Biased-sample balancing package, not a newly identified in-scope LLM/Agent method from this README."},
+    {"repository": "facebookresearch/atlas-lean", "decision": "already_cataloged_autoform_source_observation", "paper_locator": "2605.29955", "reason": "ATLAS V2 library output points to already-cataloged AutoformBot; source output is not a new paper or measured model capability."},
+    {"repository": "facebookresearch/logact", "decision": "already_cataloged_maintenance", "reason": "Independent agent read current commit1230f...: Cargo resolver2-to3 maintenance, no new paper identity. Exact source evidence retained in the Agent selection capture."},
+    {"repository": "facebookresearch/autoform-bot", "decision": "already_cataloged_maintenance", "reason": "Independent agent read current main e6b44e...: hosted-audit memory cap maintenance, no new paper or restarted formalization campaign."}
+  ],
+  "source_limits": [
+    "Root direct captures:12 requests,9 successful (7 GitHub JSON and2 DeepMind HTML),3 failures. Separate7 README identity captures succeeded. Counts do not include undocumented extra pages.",
+    "Direct Google blog/publications requests timed out; Meta publications direct SSL request failed. Web-visible bounded listings are separately readable, not claimed as complete raw directory capture.",
+    "Google Research visible latest blog remainsNov25. DeepMind blog/product announcements do not by themselves establish a new paper. Meta visible-listing availability differs by access route; unavailable pages do not prove no work.",
+    "4RROW prior unresolved primary-paper exception has no new source event in this sweep and was not automatically retried.",
+    "No global Google/Meta absence or complete November16–29 review closure; unchanged metadata is not an implementation backlog."
+  ],
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15"
+}

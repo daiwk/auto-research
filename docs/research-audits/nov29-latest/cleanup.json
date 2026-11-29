@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "cleaned_on": "2026-11-29",
+  "allowlist": [
+    ".cache/nov29-latest/site"
+  ],
+  "files_removed": 8057,
+  "allocated_bytes_removed": 1106448384,
+  "logical_bytes_removed": 1089799747,
+  "free_space_change_bytes": 1073135616,
+  "protected_files": 180,
+  "protected_aggregate_before": "bfaaca6d25145a0a3e311d739a5240327a190aa75752042be5065727f0d841df",
+  "protected_aggregate_after": "bfaaca6d25145a0a3e311d739a5240327a190aa75752042be5065727f0d841df",
+  "protected_unchanged": true,
+  "preserved": [
+    "source/Git",
+    "original papers and figures",
+    "raw results including failures and proofs",
+    "public model/data caches",
+    "active checkouts",
+    "Codex records/configuration"
+  ],
+  "limits": "Only the successfully generated site for this run; not reusable cleanup authority. APFS/other processes can affect free-space deltas."
+}

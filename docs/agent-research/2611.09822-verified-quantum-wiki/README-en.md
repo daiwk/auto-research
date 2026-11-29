@@ -1,10 +1,10 @@
 # Verified Quantum Wiki: verify independently before sharing results
 
-<!-- source-sha256: 788c73d94a73c790596907351bdf51659bb1ed4a24764bf4a2315cef699d6086 -->
+<!-- source-sha256: d91cd634e224853fb3e27a92616d0ee51f9c8c51a014fdbc8a02897a41f2c603 -->
 
 [简体中文](README.md)
 
-> **component_only / L1 mechanism diagnostic.** The local component applies wiki admission rules after receiving a trusted external verification result. It does not run Lean, quantum programs, or LLMs. The full experiment is **too costly and not reproduced (review DONE)**; the authors have not yet released this paper's quantum Lean library, specifications, and verified solutions.
+> **component_only / L1 mechanism diagnostic.** The local component applies wiki admission rules after receiving a trusted external verification result. It does not run Lean, quantum programs, or LLMs. The authors' quantum Lean library, specifications, and solution sources were verified readable on November 29, 2026; **source availability is not completed local verification**. The full experiment remains **too costly and not reproduced (review DONE)**.
 
 ## Paper information
 
@@ -13,7 +13,7 @@
 | Paper | [Discovering formally verified quantum programs with AI](https://arxiv.org/abs/2611.09822v1); [fixed v1 full text](https://arxiv.org/html/2611.09822v1) |
 | Company / author institutions | **Google DeepMind and Google Quantum AI**; some authors worked as research consultants on assignment at Google |
 | First public date | 2026-11-06 18:08:06 UTC (arXiv v1), November 7 at 02:08:06 in Shanghai. Found in the November 9 incremental scan |
-| Author code | **Not released / no executable package for this paper found.** Code availability says the quantum Lean library, problem specifications, and verified solutions will be open sourced shortly. [Lean Comparator](https://github.com/leanprover/comparator) is an existing dependency, not the paper's complete implementation |
+| Author code | **Public; read-only review on November 29, 2026:** [official Apache-2.0 repository](https://github.com/google-deepmind/formal-quantum-computation). Library/specifications pinned to main commit `489edc7039aa4cdded53724b39ea90e33d2c88b4`; solutions to discoveries commit `a88de8ff65d78af564b2373088ca369dc95f6547`. The v1 Code availability statement promising a later release is retained as historical, not current, status. No build or Comparator was run |
 | Local adapter / key | `verified-quantum-wiki`; `adapter: null`, not eligible for Evolve promotion |
 | Local code | `src/auto_research/agent_research/verified_quantum_wiki.py` |
 
@@ -51,6 +51,18 @@ Section 2 and Figure 2 report up to a 1.41-fold reduction in expected oracle rou
 
 The 61% within-team / 15% wiki / 24% conference figures in Section 2.6 and Figure 5 retrospectively attribute logarithmic cost reductions during the sharing phase across three scientific applications. The authors acknowledge ambiguous mixed credit. This is not a randomized multi-agent ablation or causal uplift estimate. **No online A/B experiment is reported.** Appendix D and the discussion state that the scientific applications still exceed early fault-tolerant hardware capabilities.
 
+### Author source status and local boundaries (reviewed November 29, 2026)
+
+This review read pinned directories, source files, and challenge configuration, rather than relying solely on a blog's open-source wording:
+
+| Author material | Pinned source and read-only scope |
+| --- | --- |
+| Quantum program library | [main `QuantumComputation`](https://github.com/google-deepmind/formal-quantum-computation/tree/489edc7039aa4cdded53724b39ea90e33d2c88b4/QuantumComputation): QHL, states, program syntax, and resource counting; sampled the cost bound and composition rules in `ResourceCounting/CostBounds.lean` |
+| Frozen challenges | [main `QuantumComputationSpecs`](https://github.com/google-deepmind/formal-quantum-computation/tree/489edc7039aa4cdded53724b39ea90e33d2c88b4/QuantumComputationSpecs): Grover, P450, Photochemistry, and StoppingPower; sampled the Grover definitions and theorem targets. The specification's `sorry` terms are challenge placeholders, not verified solutions |
+| Solutions and verifier configuration | [discoveries `QuantumComputationDiscoveries`](https://github.com/google-deepmind/formal-quantum-computation/tree/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries): readable Algorithms, Primitives, and resource table; sampled Grover `BaselineRouter.lean` and the FindAny challenge JSON, which lists target theorems, replaceable definitions, and the three permitted axioms |
+
+The commits' committer timestamps are **November 17, 2026 at 02:29:29 UTC** (main) and **November 23, 2026 at 16:18:49 UTC** (discoveries). These are fixed commit metadata, **not exact first-public repository timestamps**, and do not make this a November 29 paper. The sample confirms relevant source availability, not whole-repository completeness, theorem validity, or release of the entire multi-team harness. No Lean installation, dependency fetching, `lake` execution, or proof check occurred. The local component and existing metrics are unchanged.
+
 ## Local reproduction
 
 ### Data protocol and code mapping
@@ -72,4 +84,6 @@ Inputs are explicitly synthetic receipt fixtures: no datasets, model calls, or g
 
 ### Full experiment cost
 
-The original experiment uses multiple independent teams, repeated LLM proposal/proof work, a shared library, and five quantum problems involving thousands of logical qubits and extensive proofs. Model configuration and aggregate token/API budgets are not fully disclosed, so no defensible hour or dollar estimate is available. The quantum library, specifications, and verified solutions are not public; an existing general Comparator does not fill those gaps. With a local Mac or one A100/A30, full reproduction lacks public inputs and cannot be established as affordable. **Too costly; not reproduced (review DONE).** No weights, search runs, or automatic retries were initiated. Only the zero-model-call CPU boundary component is approved, with `promotion_eligible=false` and `evolve_integrated=false`.
+The original experiment uses multiple independent teams, repeated LLM proposal/proof work, a shared library, and five quantum problems involving thousands of logical qubits and extensive proofs. Model configuration and aggregate token/API budgets are not fully disclosed, so no defensible total hour or dollar estimate is available. The earlier statement that the library and specifications were unreleased is corrected by the pinned sources above and is no longer a current missing-input claim.
+
+The [authors' discoveries resource table](https://github.com/google-deepmind/formal-quantum-computation/blob/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries/README.md#statistics) reports Comparator peak memory of **230, 233, and 232 GB plus swap** for P450, Photochemistry, and StoppingPower; Grover FindAll uses 28 GB per process with sharded verification. The scientific problems' individual builds take 21 minutes to 2 hours 4 minutes, and Comparator runs take 35 minutes to 2 hours 27 minutes. These are **author-reported separate build/check costs, not local measurements or a full agent-search bill**; summing them would not establish full-pipeline cost. A cheaper small solution also does not make the complete discovery matrix affordable. For a local Mac or one A100/A30, source release does not remove the multi-team search and large-memory verification cost gate. The full experiment remains **too costly; not reproduced (review DONE)**, without automatic reopening, weights, search runs, or retries. Only the zero-model-call CPU boundary component is approved, with `promotion_eligible=false` and `evolve_integrated=false`.

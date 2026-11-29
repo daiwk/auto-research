@@ -2,11 +2,11 @@
   "schema_version": 1,
   "units": {
     "dive/agent-research/harness-and-self-improvement/comparison/agent-research:verified-quantum-wiki": {
-      "source_sha256": "0229ac491eb4ed14d6d276ec0982fc722110b5bdf19a606bc5d7a5573b33c900",
+      "source_sha256": "8911943e0d4a6b0a98e50b65bd3505a95950624696359c8ba199b510835c00ce",
       "reviewed": true,
       "fields": {
-        "position": "An independent verifier checks the frozen specification before a candidate can enter the shared knowledge base under the cost-improvement or code-size thresholds.",
-        "tradeoff": "Formal proofs depend on the specification and are not a comparison on held-out tasks. The local code consumes external results and enforces the admission thresholds; it does not verify Lean."
+        "position": "Independently verify frozen specifications, then admit candidates to the shared wiki under cost-improvement or code-shortening thresholds.",
+        "tradeoff": "Formal proofs are conditional on specifications, not held-out capability comparisons. The author library, specifications, and solutions are public, but the local component still only consumes external results: zero Lean checks, with the costly full pipeline not reopened."
       }
     },
     "dive/agent-research/harness-and-self-improvement/update/2026-11-09/6": {

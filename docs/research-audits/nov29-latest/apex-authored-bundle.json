@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "papers": {
+    "agent-research:apex-prompt": {
+      "questions": [
+        {
+          "id": "prompt-data-not-weight-update",
+          "level": "basics",
+          "question": "APEX优化模型权重、提示，还是数据集本身？",
+          "answer": "最终优化对象是提示，模型权重不变；独特之处是沿提示谱系动态选择开发数据，用Mixed-Fail指导变异、Mixed-unknown和正负配额指导比较。Easy/Hard/Mixed是近期二元观测分类，不是改写标签或保证某题可修。",
+          "example": "教学例：某题在父辈提示上先对后错，应作为Mixed-Fail检查回退；三个最近提示都错的题是Hard，不代表给它更多调用就能补足模型知识。",
+          "source_sections": ["背景与主要改动", "核心公式", "结果、负控与未规定情形"],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "valid-lookback-and-cache-dimensions",
+          "level": "mechanism",
+          "question": "lookback为什么不是最后k行，Mixed又为什么可以是当前未评测？",
+          "answer": "Eq6先按样本删除None，再取最近k个有效结果；tier来自这段历史，当前缓存0/1/None则是独立维度。历史有0和1但当前缺失的题属于Mixed-unknown，Algorithm1必须先纳入评测，而不是把None当错。",
+          "example": "教学例：一题五行成绩为0、1、None、None、1。k=3应取0、1、1而判Mixed；先裁最后三行再删空只剩1，会错误判Easy。",
+          "source_sections": ["核心公式", "数据协议与代码映射"],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "data-frontier-versus-objective-and-model",
+          "level": "comparison",
+          "question": "APEX、CROP与EvalAlloc都节省调用，机制能互换吗？",
+          "answer": "不能。APEX由近期谱系成绩挑选区分候选的数据；CROP为提示优化加入准确性和长度双反馈；EvalAlloc拟合固定item参照并校准稀疏评测。它们分别改变数据选择、目标反馈和fitness估计，不是相同的省钱公式，也不能由局部测试比较能力。",
+          "example": "教学例：把一题从Hard移到Mixed会改变APEX采样优先级；压缩同一回答的token属于CROP反馈；预测未测item并以实测覆盖预测属于EvalAlloc。三者的数字不能直接混算为费用收益。",
+          "source_sections": ["同主题比较与边界", "论文离线与线上效果"],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "items-cells-and-undefined-cases",
+          "level": "implementation",
+          "question": "N个评测样本就等于N次新调用吗，预算不足能随便缩减必选集合吗？",
+          "answer": "不一定。新候选每个样本需一个cell，父提示已有缓存可复用、缺失则还需一个cell。Mixed-unknown是必选，若其超过N或池/全局调用不足，本地拒绝，不发明缩减或跨池启发式；稀疏pass rate定义不完整也必须显式提供，不能用隐藏全表补齐。",
+          "example": "教学例：选7个样本，其中父提示3个未测，则计划需要7+3=10个新cell，不是7次；剩余9次应拒绝。三seed只是重排同一成绩表，不是证明APEX节约了实际LLM费用。",
+          "source_sections": ["核心公式", "数据协议与代码映射", "结果、负控与未规定情形", "完整实验与成本决定"],
+          "added": "2026-11-29"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/agent-research:apex-prompt/prompt-data-not-weight-update": {
+      "source_sha256": "6d998443798a42a12e82b9d53cf0e907fd23403eb6c3b9625db3a667632216a9",
+      "reviewed": true,
+      "fields": {
+        "question": "Does APEX optimize model weights, prompts or the dataset itself?",
+        "answer": "The final optimization object is the prompt; model weights stay fixed. Its distinctive mechanism dynamically selects development items along a prompt lineage: Mixed-Fail guides mutation and Mixed-unknown plus signed quotas guide comparison. Easy/Hard/Mixed classify recent binary observations, not rewritten labels or guaranteed fixability.",
+        "example": "Teaching example: an item that passed an ancestor but fails now is Mixed-Fail, useful for checking regression. Three recent failures make an item Hard, not evidence that more calls can supply missing model knowledge."
+      }
+    },
+    "qa/agent-research:apex-prompt/valid-lookback-and-cache-dimensions": {
+      "source_sha256": "a2a3cb4126e6a011062f646ee40c3331f2651aaaf4eb6f271b55a38158828be0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is lookback not the last k rows, and why can a Mixed item be currently unevaluated?",
+        "answer": "Equation 6 removes None separately for each item before taking its last k valid outcomes. That history determines the tier; current cached 0/1/None is a separate dimension. An item with both historical outcomes and no current observation is Mixed-unknown, mandatory for selection rather than an assumed failure.",
+        "example": "Teaching example: five rows contain 0, 1, None, None, 1. At k=3 the valid window is 0, 1, 1, hence Mixed. Cropping the last three rows first leaves only one, incorrectly producing Easy."
+      }
+    },
+    "qa/agent-research:apex-prompt/data-frontier-versus-objective-and-model": {
+      "source_sha256": "aea6e97b7eb3567109bb084705aa75a3777cffcd96fe334ad04b5a70b7ade780",
+      "reviewed": true,
+      "fields": {
+        "question": "Are APEX, CROP and EvalAlloc interchangeable because all seek cheaper calls?",
+        "answer": "No. APEX selects discriminative items using recent lineage scores. CROP adds accuracy and length feedback to prompt optimization. EvalAlloc fits a fixed item reference and calibrates sparse evaluation. They change data selection, objective feedback and fitness estimation respectively, not one common savings formula or a local capability ranking.",
+        "example": "Teaching example: moving an item from Hard to Mixed changes APEX sampling priority. Shortening a response is CROP feedback. Predicting an unobserved item and letting real observations override it is EvalAlloc. These numbers cannot be pooled as measured monetary savings."
+      }
+    },
+    "qa/agent-research:apex-prompt/items-cells-and-undefined-cases": {
+      "source_sha256": "9218565ab14dc72abd257292e71e7fc12e167b7e7468419c314964e41aa0934a",
+      "reviewed": true,
+      "fields": {
+        "question": "Do N selected items imply N new calls, and may the required set be shortened when budget is insufficient?",
+        "answer": "Not necessarily. Each selected item needs a new-candidate cell; cached parent cells are reused, while missing ones need additional evaluation. Mixed-unknown is mandatory. The kernel rejects oversized required sets, insufficient pools or call budgets instead of inventing fallback. Sparse pass rates require explicit inputs, not completion from a hidden oracle table.",
+        "example": "Teaching example: seven selected items with three missing parent observations require 7+3=10 new cells. Nine remaining calls must reject. Three seeds only reorder one supplied score table, not establish real LLM-cost savings."
+      }
+    }
+  }
+}

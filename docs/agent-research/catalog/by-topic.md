@@ -441,6 +441,7 @@
 - [Procedural Graphs: Self-Evolving Execution Structures for LLM Agents](../2609.09153-procedural-graphs/README.md)（`procedural-graphs`）：方法把成功经验从自然语言片段提升为 procedure–relation–procedure 图。新经验先局部化为候选图编辑，再经过 held-out 验证门才写入长期结构，减少错误经验污染。
 - [Verify Smarter, Evolve Further: Efficient Harness Evolution through Behavior-Aware Verification](../2608.27311-harnesslens/README.md)（`harnesslens`）：固定验证集浪费 rollout 且会用平均分掩盖局部回退。HarnessLens 从执行轨迹提出修改，只在受影响行为对应的任务上成对验证，并要求证据能归因到候选修改。
 - [JIT-Agent: Scaling Harness Intelligence via Just-in-Time Harness Evolution](../2608.25593-jit-agent/README.md)（`jit-agent`）：把 harness 形式化为 memory、planning、action protocol、tools/skills 四个可生成模块；模型按任务生成、失败后修复，并从历史配置 archive 蒸馏可迁移模式。
+- [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../2606.11459-apex-prompt/README.md)（`apex-prompt`）：同一提示谱系的候选往往在许多样本上全对或全错，全部重测浪费预算；随提示改进，哪些错误可修、哪些样本可区分候选也会改变。APEX不更新模型权重，而是用稀疏历史成绩动态分层：Mixed-Fail优先用于外部LLM批评/变异，Mixed-unknown必须进入候选比较，再用正负配额检查修复与回退。
 - [CROP: Token-Efficient Reasoning in Large Language Models via Regularized Prompt Optimization](../2604.14214-crop/README.md)（`crop`）：自动提示优化通常根据答错原因不断添加指令，可能使推理越来越长。CROP固定目标模型的权重，在离线优化阶段加入第二条文本反馈：任务评估器指出准确性问题；长度评估器在输出token数超过阈值时，建议逐步删掉叙述性冗余、保留必要计算。
 - [HyperAgents](../2603.19461-hyperagents/README.md)（`hyperagents`）：把任务 Agent 与修改它的 meta Agent 放入同一可编辑程序，并在开放档案中积累变体；父代概率同时奖励当前性能与较少后代的探索价值，使改进机制本身也可继续被改进。
 

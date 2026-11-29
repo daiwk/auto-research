@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "window": {
+    "start": "2026-11-28",
+    "end": "2026-11-29"
+  },
+  "metadata_identities": 923,
+  "announcement_identities": 1157,
+  "new_metadata_identities_relative_to_nov28": [],
+  "changed_paper_fact_identities": [],
+  "compared_original_fields": [
+    "title",
+    "abstract",
+    "authors",
+    "published",
+    "updated",
+    "arxiv_id",
+    "url"
+  ],
+  "announcement_records_equal_to_nov28": true,
+  "latest_original_publication_observed": "2026-11-25T18:59:59Z",
+  "latest_revision_observed": "2026-11-25T18:59:59Z",
+  "first_releases_in_requested_window": 0,
+  "announcement_dates_observed": [
+    "2026-11-26"
+  ],
+  "metadata_coverage_complete_to_overlap_boundary": true,
+  "priority_direct_requests": 12,
+  "priority_direct_successes": 9,
+  "priority_direct_exceptions": 3,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "limits": [
+    "Finite official-source/history follow-up, not today's release count or exhaustive Google/Meta census.",
+    "APEX had a prior date-only identity review; this is method/catalog backfill, not first identity discovery or a changed arXiv paper.",
+    "HFE's November24 official blog/report supplies day precision only; no fabricated UTC timestamp/arXiv ID.",
+    "Verified Quantum source was published earlier; source-state correction does not reopen its costly discovery campaign.",
+    "Direct directory failures and web-visible bounded listings are reported separately, not treated as full directory completion."
+  ]
+}

@@ -181,6 +181,7 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "apex-prompt": ("规划、搜索与反思", "Harness 与自我改进"),
         "habitats": ("规划、搜索与反思", "Harness 与自我改进"),
         "compaction-authorization": ("评测、安全与可靠性", "安全与权限边界"),
         "budgeted-submapl": ("工具使用与多 Agent 协作", "多 Agent 协作与通信"),
@@ -1011,6 +1012,7 @@ def foundation_rows() -> list[dict[str, str]]:
         "data-quality-lsa": ("预训练与数据", "预训练与后训练协同"),
         "activation-model-scanner": ("推理与系统效率", "安全结构与激活诊断"),
         "proeval": ("推理与系统效率", "主动评测与性能估计"),
+        "hfe": ("推理与系统效率", "能力评测与推理协议"),
         "mild": ("推理与系统效率", "模型路由与动态计算"),
         "video-encoder-selection": ("多模态基础模型", "视频理解与 token 压缩"),
         "adamw4bit": ("预训练与数据", "优化器与训练稳定性"),

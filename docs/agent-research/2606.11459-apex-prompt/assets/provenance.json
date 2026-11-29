@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2606.11459v1",
+  "source_sha256": "2c80cb9c761cb94dc66dbdda4da06f58a819f4e3e75b8a57a5659ba938d6163c",
+  "asset_sha256": "eaede204e22cb4dac997cde587d77aac427ff1784f860922a65d46586676565f",
+  "page": 3,
+  "figure": "Figure 1",
+  "crop_pdf_points": [105, 60, 507, 304],
+  "render_scale": 2.5,
+  "reviewed_on": "2026-11-29",
+  "visually_reviewed": true,
+  "caption_preserved": true,
+  "modification": "Crop unrelated prose and whitespace only; complete original figure and caption retained.",
+  "copyright": "Original authors; no license beyond the source is inferred."
+}

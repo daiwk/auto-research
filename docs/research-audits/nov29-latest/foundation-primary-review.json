@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "implementation_preflight_completed": true,
+  "scope": "One Google historical official-report backfill; not a new November29 first release or exhaustive foundation/JEPA scan.",
+  "reviews": [
+    {
+      "identity": "foundation-models:hfe",
+      "paper_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "arxiv_identity": null,
+      "published": "2026-11-24",
+      "published_at": null,
+      "publication_date_precision": "day",
+      "announced_on": "2026-11-24",
+      "source_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "source_sha256": "85e79e40d23a12f8834e6f3e8608cf698388b4a9aa9570a13ce2548ff0623ba5",
+      "source_capture": ".cache/nov29-latest/hfe-primary/hfe_tech_paper.pdf",
+      "source_revisions": {
+        "foundation-models:hfe": "f21512773f5cd378d8e3eef2e92de563687b341ab827e0647a3087c4becef635",
+        "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
+      },
+      "primary_dates_verified_by": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+      "announcement_capture": ".cache/nov29-latest/hfe-primary/official-announcement-web-capture.json",
+      "announcement_capture_sha256": "baf7af5b117a90ef59b08ffd0f9690316a2af46726825f1dbf4f782126dfe85d",
+      "announcement_locator": "web readable page lines210title/212OranKelly/216Nov24date/223technical report link56",
+      "read_scope": "Complete28-page official report including references and appendices; rendered/visually checked Eq1–2/Table3 pp6–8 and complete Figure3.",
+      "method_sections": [
+        "2.1–2.6",
+        "3.1–3.3",
+        "4.7",
+        "6.2",
+        "Appendix autorater prompt"
+      ],
+      "cost_sections": [
+        "3.3",
+        "4.6–4.7",
+        "Table4",
+        "Appendix TableA1"
+      ],
+      "scope": "Evaluator-supplied correctness counts, exact without-replacement prompt/family estimators and whole-family percentile bootstrap only. No questions, model generation, judge, private holdout, active selection, capability comparison or Evolve promotion.",
+      "cost_basis": "Report §3.3/Table4/Appendix TableA1: 544 prompts×6 responses=3,264 generations/configuration, 58,752 for18 main configurations and169,728 for52 model-effort configurations across29 models, plus LLM grading/failure audits. 432 prompts are private. §4.7 earlier26-configuration84,864-outcome IRT release-selection pool may overlap and is not added. Closed API models/high reasoning and unavailable holdout exceed oneA100/A30-or-Mac bounded scope; no total fee/time claimed.",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_done": true,
+      "source_differences": [
+        "No numbered official report revision; the SHA256 pins the snapshot. No arXiv ID or exact UTC inferred.",
+        "Local percentile-bootstrap resample count/RNG/interpolation are explicit choices; Table4 family-ceiling Wilson intervals are not implemented.",
+        "Paper copyright is Google all rights reserved; CC-BY-4.0 applies to the public question dataset, not asserted for paper/figure."
+      ],
+      "code_status": "No independently verified author source repository found in the report/official announcement. Public Kaggle dataset and leaderboard are linked; dynamic file/harness contents were not retrieved, so unavailable code is not asserted as definitely unreleased.",
+      "figure_review": {
+        "page": 7,
+        "figure": "Figure 3",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "tests": "65 component/documentation cases passed locally with repository .venv python -m pytest. Final frozen source f3318a8a1c801103a16138d460e80adee0558a32 passed every HFE CPU check at seeds42/43/44; curated metrics and raw run retain source fingerprints. The0.008702042046934366-second total covers both HFE and APEX components, each with three seeds, not HFE-only timing or model evaluation.",
+      "executed_source_commit": "f3318a8a1c801103a16138d460e80adee0558a32",
+      "component_metrics": "docs/foundation-models/hfe/metrics/component-cpu-seeds42-44.json",
+      "raw_run": "docs/research-audits/nov29-latest/raw-cpu.json"
+    }
+  ],
+  "source_observations": [
+    {
+      "source_url": "https://research.google/blog/2026/11/",
+      "observation": "Readable official November monthly page latest visible post November25; bounded page inspection, not exhaustive publication coverage."
+    },
+    {
+      "source_url": "https://deepmind.google/blog/",
+      "observation": "Readable news landing page does not prove recent-paper exhaustiveness; HFE was found through Google Blog/official PDF, not this publication list."
+    },
+    {
+      "source_url": "https://ai.meta.com/blog/",
+      "observation": "Readable list surfaces July2026 entries; unsuitable to establish November coverage."
+    },
+    {
+      "source_url": "https://ai.meta.com/research/publications/",
+      "observation": "Official page returns content unavailable; no zero-new-paper inference."
+    }
+  ],
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false
+}

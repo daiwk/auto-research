@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "scope": "Historical source-availability correction only; not a new paper, new capability, or reopened full experiment",
+  "paper": "agent-research:verified-quantum-wiki",
+  "readme_path": "docs/agent-research/2611.09822-verified-quantum-wiki/README.md",
+  "catalog_updates": {
+    "code": "https://github.com/google-deepmind/formal-quantum-computation",
+    "code_status": "原作者 Apache-2.0 量子 Lean 库与题目规范已公开，2026-11-29 只读核实 main 489edc7039aa4cdded53724b39ea90e33d2c88b4（committer 2026-11-17T02:29:29Z）；解在 discoveries a88de8ff65d78af564b2373088ca369dc95f6547（committer 2026-11-23T16:18:49Z）。提交时间不是精确首次公开时间。v1稍后开源的文字保留为历史；未编译/核验，不确认完整多团队harness已发布。",
+    "cost_assessment": {
+      "source_url": "https://arxiv.org/html/2611.09822v1",
+      "source_location": "Sections 1.1–1.2, 2.6, Appendices B–D; current author discoveries README Statistics at a88de8ff65d78af564b2373088ca369dc95f6547",
+      "available_resource": "local Mac or one NVIDIA A100/A30",
+      "model_scale": "heterogeneous multi-team LLM search and proof construction; model identities and aggregate token/API budget not fully specified",
+      "data_scale": "five quantum problems; pinned public QHL Lean library/specifications on main and solution sources on discoveries. Authors report scientific Comparator peak RAM 230–233 GB plus swap and Grover FindAll 28 GB per process; no local proof run.",
+      "estimated_cost_basis": "Author-reported scientific Comparator runs require 230–233 GB plus swap and 35 min–2 h 27 min per solution, separate from 21 min–2 h 04 min builds. Hardware is not specified in the sampled table. These are not local measurements or the total multi-team agent-search budget. Full repeated agent/proof search remains outside the bounded single-device scope; no costly probe launched.",
+      "decision": "完整实验成本过高，不复现（审查 DONE）；作者源码现已公开，只读纠正早期缺失材料记录。大内存证明核验与多团队长搜索成本仍在，只保留零模型调用 CPU admission 边界；不重开、不自动重试。"
+    }
+  },
+  "original_publication": {
+    "arxiv_id": "2611.09822v1",
+    "published_at": "2026-11-06T18:08:06Z",
+    "url": "https://arxiv.org/abs/2611.09822v1",
+    "reviewed_version_unchanged": true
+  },
+  "stale_claims_corrected": [
+    {
+      "path": "docs/agent-research/2611.09822-verified-quantum-wiki/README.md",
+      "sections": [
+        "opening boundary",
+        "论文信息 / 原作者代码",
+        "高成本完整实验"
+      ],
+      "old_current_claim": "作者量子 Lean 库、题目规范和已验证解未公开",
+      "resolution": "Preserve the v1 statement as historical; current pinned author library/specifications and solution sources are readable."
+    },
+    {
+      "path": "src/auto_research/paper_specs/catalog/agent-research/verified-quantum-wiki.json",
+      "fields": [
+        "code",
+        "code_status",
+        "cost_assessment.data_scale",
+        "cost_assessment.decision"
+      ],
+      "resolution": "Proposed updates below; not edited by this audit owner."
+    }
+  ],
+  "upstream_sources": [
+    {
+      "role": "official release association",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "page_date": "2026-11-23",
+      "not_first_paper_publication": true
+    },
+    {
+      "role": "library and specifications",
+      "repository": "https://github.com/google-deepmind/formal-quantum-computation",
+      "branch": "main",
+      "commit": "489edc7039aa4cdded53724b39ea90e33d2c88b4",
+      "committer_at": "2026-11-17T02:29:29Z",
+      "commit_time_not_exact_repository_publication": true,
+      "readme_url": "https://github.com/google-deepmind/formal-quantum-computation/blob/489edc7039aa4cdded53724b39ea90e33d2c88b4/README.md",
+      "directories_read": [
+        "QuantumComputation",
+        "QuantumComputationSpecs"
+      ],
+      "sampled_files": [
+        "QuantumComputation/QuantumHoareLogic/ResourceCounting/CostBounds.lean",
+        "QuantumComputationSpecs/Algorithms/Grover.lean"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "solutions and resource evidence",
+      "branch": "discoveries",
+      "commit": "a88de8ff65d78af564b2373088ca369dc95f6547",
+      "committer_at": "2026-11-23T16:18:49Z",
+      "commit_time_not_exact_repository_publication": true,
+      "readme_url": "https://github.com/google-deepmind/formal-quantum-computation/blob/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries/README.md",
+      "directories_read": [
+        "QuantumComputationDiscoveries/Algorithms",
+        "QuantumComputationDiscoveries/Primitives"
+      ],
+      "sampled_files": [
+        "QuantumComputationDiscoveries/Algorithms/Grover/Solution/BaselineRouter.lean",
+        "QuantumComputationSpecs/ChallengeJsons/Algorithms/GroverFindAnyRelCost.json"
+      ],
+      "tree_listing_truncated": false,
+      "tree_listing_entries": 754
+    }
+  ],
+  "integrity_boundaries": {
+    "source_access_verified": true,
+    "full_repository_semantics_verified": false,
+    "all_proofs_checked": false,
+    "multi_team_harness_completeness_verified": false,
+    "specification_sorry_is_challenge_placeholder": true,
+    "lean_installations": 0,
+    "dependency_downloads": 0,
+    "proof_runs": 0,
+    "model_or_dataset_downloads": 0,
+    "paid_api_calls": 0,
+    "component_changed": false,
+    "metrics_changed": false,
+    "full_experiment_status": "not_reproduced_high_cost",
+    "automatic_retry": false,
+    "evolve_integrated": false
+  },
+  "author_reported_resources": {
+    "source": "https://github.com/google-deepmind/formal-quantum-computation/blob/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries/README.md#statistics",
+    "measurement_origin": "author_reported_not_local",
+    "hardware_configuration_not_in_sampled_table": true,
+    "not_total_agent_search_cost": true,
+    "solutions": [
+      {
+        "name": "P450",
+        "build": "21 min",
+        "comparator": "35 min",
+        "comparator_peak_ram": "230 GB + swap"
+      },
+      {
+        "name": "Photochemistry",
+        "build": "2 h 04 min",
+        "comparator": "59 min",
+        "comparator_peak_ram": "233 GB + swap"
+      },
+      {
+        "name": "StoppingPower",
+        "build": "1 h 41 min",
+        "comparator": "2 h 27 min",
+        "comparator_peak_ram": "232 GB + swap"
+      },
+      {
+        "name": "Grover FindAll",
+        "build": "1 h 19 min",
+        "comparator": "1 h 04 min (sharded)",
+        "comparator_peak_ram": "28 GB per process, no swap"
+      }
+    ],
+    "decision": "Source availability removes the stale unreleased-input claim, not the full multi-team search and large-memory proof cost gate. No automatic restart."
+  },
+  "catalog_spec_proposal": {
+    "path": "src/auto_research/paper_specs/catalog/agent-research/verified-quantum-wiki.json",
+    "replace": {
+      "code": "https://github.com/google-deepmind/formal-quantum-computation",
+      "code_status": "原作者 Apache-2.0 量子 Lean 库与题目规范已公开，2026-11-29 只读核实 main 489edc7039aa4cdded53724b39ea90e33d2c88b4（committer 2026-11-17T02:29:29Z）；解在 discoveries a88de8ff65d78af564b2373088ca369dc95f6547（committer 2026-11-23T16:18:49Z）。提交时间不是精确首次公开时间。v1稍后开源的文字保留为历史；未编译/核验，不确认完整多团队harness已发布。",
+      "cost_assessment.data_scale": "five quantum problems; pinned public QHL Lean library/specifications on main and solution sources on discoveries. Authors report scientific Comparator peak RAM 230–233 GB plus swap and Grover FindAll 28 GB per process; no local proof run.",
+      "cost_assessment.decision": "完整实验成本过高，不复现（审查 DONE）；作者源码现已公开，只读纠正早期缺失材料记录。大内存证明核验与多团队长搜索成本仍在，只保留零模型调用 CPU admission 边界；不重开、不自动重试。"
+    },
+    "preserve_fields": [
+      "reviewed_version",
+      "reviewed_version_url",
+      "paper_url",
+      "implementation_status",
+      "evaluation_tier",
+      "diagnostic_only",
+      "promotion_eligible",
+      "evolve_integrated",
+      "full_experiment_status",
+      "full_experiment_review_done",
+      "review_resolution",
+      "automatic_retry",
+      "automatic_implementation_queue"
+    ]
+  },
+  "bilingual_readme_sha256": "d91cd634e224853fb3e27a92616d0ee51f9c8c51a014fdbc8a02897a41f2c603",
+  "qa_review": {
+    "path": "docs/learning/questions/nov09-verified-quantum-wiki.json",
+    "levels_reviewed": [
+      "basics",
+      "mechanism",
+      "comparison",
+      "implementation"
+    ],
+    "unchanged_ids": [
+      "frozen-specification-before-sharing",
+      "two-admission-branches",
+      "proof-not-benchmark-selection"
+    ],
+    "updated_id": "typed-receipt-is-not-proof",
+    "added_date_preserved": "2026-11-09",
+    "english_overlay": "docs/en/learning/translations/qa-nov09-verified-quantum-wiki.json",
+    "new_question_files_or_ids": 0
+  }
+}

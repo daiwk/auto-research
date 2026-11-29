@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "public_sources_only": true,
+  "receipts": [
+    {
+      "label": "google-research-created",
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-research+created%3A2026-11-28..2026-11-29&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:23.095685+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/google-research-created.json",
+      "bytes": 55,
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "label": "google-research-pushed",
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-research+pushed%3A2026-11-28..2026-11-29&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:23.097324+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/google-research-pushed.json",
+      "bytes": 6225,
+      "sha256": "28c88e8d6dd9b31e70fc04c0d84b63992816c3214e7a8b10e9534c2f00651c5a"
+    },
+    {
+      "label": "google-deepmind-created",
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-deepmind+created%3A2026-11-28..2026-11-29&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:23.097431+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/google-deepmind-created.json",
+      "bytes": 55,
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "label": "google-deepmind-pushed",
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-deepmind+pushed%3A2026-11-28..2026-11-29&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:23.865938+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/google-deepmind-pushed.json",
+      "bytes": 52453,
+      "sha256": "e6849ef8d844f60b609e702460136fc4d80b1e286d45dcc5816eb30b08d8e7d1"
+    },
+    {
+      "label": "facebookresearch-created",
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Afacebookresearch+created%3A2026-11-28..2026-11-29&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:23.876453+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/facebookresearch-created.json",
+      "bytes": 55,
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "label": "facebookresearch-pushed",
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Afacebookresearch+pushed%3A2026-11-28..2026-11-29&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:23.945449+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/facebookresearch-pushed.json",
+      "bytes": 40426,
+      "sha256": "e34fd3bf813f89ea44627179cc47d352012922b8b1d56630faf5c109b0337e61"
+    },
+    {
+      "label": "google-monorepo-commits",
+      "url": "https://api.github.com/repos/google-research/google-research/commits?since=2026-11-28T00%3A00%3A00Z&per_page=100",
+      "retrieved_at": "2026-11-29T04:39:24.608437+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/google-monorepo-commits.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "label": "google-blog",
+      "url": "https://research.google/blog/",
+      "retrieved_at": "2026-11-29T04:39:24.868973+00:00",
+      "status": "source_exception_archived",
+      "returncode": 28,
+      "automatic_retry": false
+    },
+    {
+      "label": "google-pubs",
+      "url": "https://research.google/pubs/",
+      "retrieved_at": "2026-11-29T04:39:25.253770+00:00",
+      "status": "source_exception_archived",
+      "returncode": 28,
+      "automatic_retry": false
+    },
+    {
+      "label": "deepmind-pubs",
+      "url": "https://deepmind.google/research/publications/",
+      "retrieved_at": "2026-11-29T04:39:25.333730+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/deepmind-pubs.html",
+      "bytes": 24357,
+      "sha256": "2c80c6ea385523e366ef96c814927acfc747e74109a8a52625cd9be9bebc4eac"
+    },
+    {
+      "label": "deepmind-blog",
+      "url": "https://deepmind.google/blog/",
+      "retrieved_at": "2026-11-29T04:39:26.277473+00:00",
+      "status": "captured",
+      "capture": ".cache/nov29-latest/priority/deepmind-blog.html",
+      "bytes": 29811,
+      "sha256": "0b9f716b25e1923737925a1749618b3bf29370e835b23b8c30b578f8de150e81"
+    },
+    {
+      "label": "meta-pubs",
+      "url": "https://ai.meta.com/research/publications/",
+      "retrieved_at": "2026-11-29T04:39:27.395080+00:00",
+      "status": "source_exception_archived",
+      "returncode": 35,
+      "automatic_retry": false
+    }
+  ]
+}

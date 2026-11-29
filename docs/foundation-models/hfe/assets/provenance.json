@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+  "source_sha256": "85e79e40d23a12f8834e6f3e8608cf698388b4a9aa9570a13ce2548ff0623ba5",
+  "asset_sha256": "860d5f9b50595eabf3163cd109608589ece34891aaa4b11dfead63817a821fd4",
+  "page": 7,
+  "figure": "Figure 3",
+  "crop_pdf_points": [55, 282, 540, 525],
+  "render_scale": 2,
+  "reviewed_on": "2026-11-29",
+  "visually_reviewed": true,
+  "caption_preserved": true,
+  "modification": "Crop unrelated prose and whitespace only; complete original figure and caption preserved.",
+  "copyright": "Copyright 2026 Google. All rights reserved. Public dataset CC-BY-4.0 does not establish a paper-figure license."
+}

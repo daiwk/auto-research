@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "scope": ["agent-research:apex-prompt", "foundation-models:hfe", "agent-research:verified-quantum-wiki"],
+  "algorithm_review": {
+    "hfe": "Independent rendered-source review of report pp6–8, Eqs1–2/Table3; without-replacement estimators, any-of16 versus all16, all-family macro means and whole-family bootstrap match. No model/judge/gold-reading actor. Local bootstrap choices are not Table4 Wilson results.61 component cases passed in the independent review.",
+    "apex": "Independent fixed-v1 review of Algorithms1–2, Eqs6–10 and source boundaries; valid-outcome lookback, Mixed-fail priority, exhaustion reset, required unknowns, triple-min quotas, strict paired acceptance, alpha updates and incremental parent cells match. Explicit pass-rate inputs and unsupported-budget rejection are disclosed, not oracle-filled.50 initial component cases passed; root subsequently covered the overflow guard and shared-return-envelope changes in54 contract/algorithm cases and130 final delivery cases.",
+    "no_capability_or_evolve_promotion": true
+  },
+  "source_correction_review": {
+    "paper": "agent-research:verified-quantum-wiki",
+    "result": "Pinned main library/specs and discoveries solutions are readable; exact branch commits recorded. Source availability is distinct from proof validation or a complete released multi-team harness. Author-reported230–233GB-plus-swap resources are not local measurements. Existing code/metrics unchanged; four QA levels and English unit fingerprints retained, with only the existing implementation question revised."
+  },
+  "final_integrated_audit": {
+    "result": "no_remaining_source_integration_blocker_at_review",
+    "ci_scope": "Independent source/integration review preceded the first full CI. It did not establish full-suite success; initial CI failures and their scoped repairs are retained in verification.json.",
+    "executed_source_commit": "f3318a8a1c801103a16138d460e80adee0558a32",
+    "source_files": 6,
+    "checked": ["worktree/git/frozen/raw source SHA equality", "raw SHA and per-seed/aggregate metrics equality", "fixture dataset fingerprints", "scope/ledger/spec/manifest consistency", "Quantum source and original metrics unchanged", "923 inherited four-field records", "923 seven-field raw comparisons and both raw/canonical SHA bindings", "1157 complete announcement records", "all capture receipts", "two derived status deltas, not publication changes"],
+    "model_or_training_data_downloads": 0,
+    "model_calls": 0,
+    "gpu_runs": 0
+  },
+  "full_experiments": "high-cost not reproduced, review DONE; no automatic retries",
+  "watermark_advanced": false
+}

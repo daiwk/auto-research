@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:hfe",
+      "target_card": "foundation-models/evaluation-and-evidence",
+      "source_revisions": {
+        "foundation-models:hfe": "f21512773f5cd378d8e3eef2e92de563687b341ab827e0647a3087c4becef635",
+        "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "在完整四题family上联合区分重复调用可靠性和表面变体稳健性；本地仅外部counts的组合估计与完整簇重采样。",
+        "tradeoff": "ProEval改变下一项观测和总分后验，HFE改变评价成功的事件。按失败可能性挑family后直接平均会改变估计对象；二者都不应把数学fixture当真实模型能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "先明确成功事件，再决定如何省观测",
+        "body": "ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四个任务保持变体各四次全对，其family上限却只需16抽样里任意一次成功。上限饱和不证明每个变体都可解，无放回组合估计也不是正确率的简单幂。若将主动找到的失败family平均成总体分数，会混淆缺陷发现与代表性估计；重采样必须保留family相关结构。HFE自身经校准模型失败筛选且人类只验seed，不是日常总体错误率或Agent工作流可靠性。两篇本地CPU核均没有真实模型答案、judge或能力比较；HFE的52配置169728生成及私有holdout完整矩阵高成本终态不复现。",
+        "papers": [
+          "foundation-models:hfe",
+          "foundation-models:proeval"
+        ]
+      },
+      "question": {
+        "id": "cross-nov29-hfe",
+        "question": "ProEval主动挑题能否直接用来提高HFE报告的可靠性分数？",
+        "answer": "ProEval用历史逐题相关性建立GP并主动收集信息，HFE定义完整family上的重复可靠性。只挑疑似失败或容易题再直接平均，会改变目标分布；需要保留相应估计合同，不能把挑题或少测产生的分数变化解释为模型更可靠。",
+        "example": "教学例：总体有十个family，主动只测两个视觉难例可帮助发现问题，但两者的均值不是十个family的HFE均值，也没有改变被测模型。",
+        "papers": [
+          "foundation-models:hfe",
+          "foundation-models:proeval"
+        ]
+      },
+      "update": {
+        "date": "2026-11-29",
+        "papers": [
+          "foundation-models:hfe",
+          "foundation-models:proeval"
+        ],
+        "source_revisions": {
+          "foundation-models:hfe": "f21512773f5cd378d8e3eef2e92de563687b341ab827e0647a3087c4becef635",
+          "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
+        },
+        "summary": "补入Google官方11月24日报告HFE，区分完整family的成功事件与主动选题的观测策略。历史官网补录，不是今日首发；仅CPU评估侧数学核，完整闭源API/私有holdout实验成本过高，不复现（审查 DONE）。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Jointly distinguish repeated-call consistency and surface-variant robustness over complete four-prompt families; locally only external-count combinatorics and whole-cluster resampling.",
+          "tradeoff": "ProEval changes the next observation and overall-score posterior; HFE changes the success event. Averaging failure-selected families changes the estimand. Neither local mathematical fixture establishes model capability."
+        },
+        "analysis": {
+          "title": "Define success before economizing on observations",
+          "body": "ProEval transfers historical item correlations and actively queries target scores. HFE requires four all-correct draws for each task-preserving variant, while its family ceiling needs just one success anywhere among 16 draws. Saturation does not show every variant is solvable, and the without-replacement estimator is not a power of accuracy. Averaging actively discovered failure families confuses defect discovery with representative estimation; resample intact families. HFE is failure-calibrated and humans verified seeds only, so it does not estimate ordinary request failure rates or agent-workflow reliability. Both local CPU kernels lack real model answers, judges and capability comparisons. HFE's 52-configuration, 169728-generation/private-holdout full campaign remains terminally not reproduced for cost."
+        },
+        "question": {
+          "question": "Can ProEval's active item selection directly improve reported HFE reliability?",
+          "answer": "ProEval uses historical item correlations to build a GP and actively collect information. HFE defines repeated-call reliability over complete families. Directly averaging only suspected failures or easy items changes the target distribution. Preserve the relevant estimation contract rather than interpreting selection or fewer measurements as a more reliable model.",
+          "example": "Teaching example: choosing two visual failure-prone families from ten can find defects, but their mean is not the ten-family HFE mean, and selection has not changed the model."
+        },
+        "update": "Historical Google November 24 report backfilled on November 29. Distinguish family-level success events from active observation strategies. CPU evaluator mathematics only; the full closed-API/private-holdout campaign is not reproduced for cost, review DONE."
+      }
+    }
+  ]
+}

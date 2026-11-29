@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "agent-research:apex-prompt",
+      "target_card": "agent-research/harness-and-self-improvement",
+      "source_revisions": {
+        "agent-research:apex-prompt": "cc4733557771c60c3ddfb15ac0e8ef34ecd78cd91407a91ed1730f5afd9b4585",
+        "agent-research:crop": "55e2954ae4dbabbd3ba050aa41c7af7f7b8149fa94df72381fa7e870fb17baa2",
+        "agent-research:evalalloc": "04e5b9c3cea405eb2244d2e0f4f062a70ae83b5076595524c750a99f4b3629be"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "用提示谱系中逐样本最近k个有效二元结果动态分层，Mixed错误驱动变异，Mixed-unknown与正负配额驱动候选比较；本地仅CPU计划和缓存核。",
+        "tradeoff": "CROP改变准确性/长度反馈目标，EvalAlloc拟合固定item响应参照并校准fitness；APEX只改变数据选择，不应把三者局部诊断混成统一费用或能力排名。",
+        "sections": ["背景与主要改动", "核心公式", "数据协议与代码映射", "结果、负控与未规定情形", "同主题比较与边界", "完整实验与成本决定"]
+      },
+      "analysis": {
+        "title": "自进化的改进信号有三个不同开关：目标、数据与估计器",
+        "body": "CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，EvalAlloc调整稀疏成绩到共同fitness尺度的推断与确认。APEX的Mixed不是普适难题标签，而是逐样本最近有效历史中的分歧；把None当失败或用最后k行会改变算法。样本配额N还必须转成新候选cell加父缺失cell的实际请求账本，不能据抽样数声称token或费用节省。缓存真实性、稀疏pass rate定义及外部LLM生成仍由真实系统证明；无效历史、配额不足须明确拒绝，不以便宜启发式代替。三项在本库均仅有局部组件，不证明完整提示优化能力，也不自动接入Evolve。",
+        "papers": ["agent-research:apex-prompt", "agent-research:crop", "agent-research:evalalloc"]
+      },
+      "question": {
+        "id": "cross-nov29-apex",
+        "question": "APEX、CROP与EvalAlloc都节省调用，机制能互换吗？",
+        "answer": "不能。APEX由近期谱系成绩挑选区分候选的数据；CROP为提示优化加入准确性和长度双反馈；EvalAlloc拟合固定item参照并校准稀疏评测。它们分别改变数据选择、目标反馈和fitness估计，不是相同的省钱公式，也不能由局部测试比较能力。",
+        "example": "教学例：把一题从Hard移到Mixed会改变APEX采样优先级；压缩同一回答的token属于CROP反馈；预测未测item并以实测覆盖预测属于EvalAlloc。三者的数字不能直接混算为费用收益。",
+        "papers": ["agent-research:apex-prompt", "agent-research:crop", "agent-research:evalalloc"]
+      },
+      "update": {
+        "date": "2026-11-29",
+        "papers": ["agent-research:apex-prompt", "agent-research:crop", "agent-research:evalalloc"],
+        "source_revisions": {
+          "agent-research:apex-prompt": "cc4733557771c60c3ddfb15ac0e8ef34ecd78cd91407a91ed1730f5afd9b4585",
+          "agent-research:crop": "55e2954ae4dbabbd3ba050aa41c7af7f7b8149fa94df72381fa7e870fb17baa2",
+          "agent-research:evalalloc": "04e5b9c3cea405eb2244d2e0f4f062a70ae83b5076595524c750a99f4b3629be"
+        },
+        "summary": "补录已有Google历史日期线索的APEX方法，区分动态数据选择、CROP目标反馈和EvalAlloc估计器。固定v1而非目录15.1%摘要；CPU谱系/预算/缓存核非完整能力，完整实验高成本不复现、审查DONE。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Stratify each item's last k valid binary lineage outcomes; Mixed failures guide mutation, while Mixed-unknown and signed quotas guide comparison. Local scope is CPU planning and caching only.",
+          "tradeoff": "CROP changes accuracy/length feedback and EvalAlloc fits a fixed item-response reference to calibrate fitness. APEX changes data selection. Their local diagnostics are not one common cost or capability ranking."
+        },
+        "analysis": {
+          "title": "Three distinct improvement-signal controls: objective, data and estimator",
+          "body": "CROP changes accuracy/length textual feedback; APEX changes lineage-based item selection; EvalAlloc changes inference and confirmation of sparse scores on a shared fitness scale. Mixed is disagreement among each item's recent valid outcomes, not a universal difficulty label. Treating None as failure or taking the last k rows changes the algorithm. An N-item quota must become a ledger of new-candidate plus missing-parent cells, not a claim about token or monetary savings. Cache authenticity, sparse pass-rate definitions and external LLM generation need real-system evidence. Reject undefined histories or insufficient quotas rather than substitute cheap heuristics. All three local entries are partial components, not complete prompt-optimization capabilities or automatic Evolve integration."
+        },
+        "question": {
+          "question": "Are APEX, CROP and EvalAlloc interchangeable because all seek cheaper calls?",
+          "answer": "No. APEX selects discriminative items using recent lineage scores. CROP adds accuracy and length feedback to prompt optimization. EvalAlloc fits a fixed item reference and calibrates sparse evaluation. They change data selection, objective feedback and fitness estimation respectively, not one common savings formula or a local capability ranking.",
+          "example": "Teaching example: moving an item from Hard to Mixed changes APEX sampling priority. Shortening a response is CROP feedback. Predicting an unobserved item and letting real observations override it is EvalAlloc. These numbers cannot be pooled as measured monetary savings."
+        },
+        "update": "Backfill APEX methods from an existing historical Google date-only lead. Distinguish dynamic item selection, CROP feedback objectives and EvalAlloc estimators. Use fixed v1 rather than the catalog's 15.1% abstract. CPU lineage/budget/cache mathematics is not complete capability; full experiments remain high-cost not reproduced, review DONE."
+      }
+    }
+  ]
+}

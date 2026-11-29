@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "foundation-models:hfe": {
+      "questions": [
+        {
+          "id": "ceiling-is-not-consistency",
+          "level": "basics",
+          "question": "HFE为什么还要测family可靠性，单题接近满分不够吗？",
+          "answer": "单题平均正确率会掩盖重复调用和表面变体上的偶发失败。HFE每个family含一题seed和三个保持任务逻辑的变体，family pass^4要求四题各四次全对；family pass@4只要求16次里任意一次正确。变体可以有不同正确答案。",
+          "example": "教学例：四张不同排布的彩色字母图都考察指定字母取色。即使一个变体总读错，其他变体答对就能使family上限为1，却不能使全对可靠性大于0。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "without-replacement-family-product",
+          "level": "mechanism",
+          "question": "某题六次答对五次，pass^4为什么不是(5/6)^4？",
+          "answer": "论文从六个已观测rollout中无放回抽四个，全部正确的估计是C(5,4)/C(6,4)=1/3；独立有放回的概率幂不是同一估计。四题family先乘各题全对估计，再跨family平均，不能先平均正确次数。",
+          "example": "教学例：counts为[5,6,6,6]时family全对为1/3。一个全对family与一个全错family宏平均为1/2；把它们揉成[3,3,3,3]则会错误得到0。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "active-observation-versus-family-estimand",
+          "level": "comparison",
+          "question": "ProEval主动挑题能否直接用来提高HFE报告的可靠性分数？",
+          "answer": "ProEval用历史逐题相关性建立GP并主动收集信息，HFE定义完整family上的重复可靠性。只挑疑似失败或容易题再直接平均，会改变目标分布；需要保留相应估计合同，不能把挑题或少测产生的分数变化解释为模型更可靠。",
+          "example": "教学例：总体有十个family，主动只测两个视觉难例可帮助发现问题，但两者的均值不是十个family的HFE均值，也没有改变被测模型。",
+          "source_sections": [
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "evaluator-counts-not-model-evidence",
+          "level": "implementation",
+          "question": "本地三seed数学核能验证HFE模型排名或自动judge吗？",
+          "answer": "不能。本地只有评估侧预先给出的正确次数和整family重采样，seed只是控制同一教学矩阵的bootstrap。模块不含题目、gold、生成或judge，不能测模型或排名；gold应只供隔离评分侧，不能传给actor。",
+          "example": "教学例：把一个全对family和一个全错family作为两行重采样，必须保留每行四个变体的关联；拆成八道独立题会伪造不同的区间。更换seed不产生新模型答案。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-29"
+        }
+      ]
+    }
+  }
+}
