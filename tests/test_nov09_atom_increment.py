@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from english_learning_sources import question_units  # noqa: E402
 from migrate_metric_schema_v2 import migrate_payload  # noqa: E402
-from oct18_frozen_sources import verify_sources  # noqa: E402
+from nov09_source_compat import verify_nov09_sources  # noqa: E402
 from record_nov09_increment import LEDGER, V1  # noqa: E402
 from run_nov09_components import (  # noqa: E402
     AUDIT, BATCH, COMPONENTS, SEEDS, artifact_path, load, spec_path, validate_metric,
@@ -37,7 +37,7 @@ def test_atom_admissions_do_not_advance_full_review():
 @pytest.mark.parametrize("key", sorted(COMPONENTS))
 def test_component_evidence_and_bilingual_learning(key):
     frozen = load(AUDIT / "frozen-sources.json")
-    verify_sources(ROOT, frozen["commit"], frozen["source_sha256"], frozen["proof"])
+    verify_nov09_sources(ROOT, frozen["commit"], frozen["source_sha256"], frozen["proof"])
     assert frozen["execution"]["device"] == "cpu" and frozen["execution"]["seeds"] == SEEDS
     assert frozen["execution"]["elapsed_seconds"] <= 120 and not frozen["execution"]["full_experiments_executed"]
     spec = load(ROOT / spec_path(key))

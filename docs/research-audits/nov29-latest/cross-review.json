@@ -12,7 +12,8 @@
     "result": "Pinned main library/specs and discoveries solutions are readable; exact branch commits recorded. Source availability is distinct from proof validation or a complete released multi-team harness. Author-reported230–233GB-plus-swap resources are not local measurements. Existing code/metrics unchanged; four QA levels and English unit fingerprints retained, with only the existing implementation question revised."
   },
   "final_integrated_audit": {
-    "result": "no_remaining_blocker",
+    "result": "no_remaining_source_integration_blocker_at_review",
+    "ci_scope": "Independent source/integration review preceded the first full CI. It did not establish full-suite success; initial CI failures and their scoped repairs are retained in verification.json.",
     "executed_source_commit": "f3318a8a1c801103a16138d460e80adee0558a32",
     "source_files": 6,
     "checked": ["worktree/git/frozen/raw source SHA equality", "raw SHA and per-seed/aggregate metrics equality", "fixture dataset fingerprints", "scope/ledger/spec/manifest consistency", "Quantum source and original metrics unchanged", "923 inherited four-field records", "923 seven-field raw comparisons and both raw/canonical SHA bindings", "1157 complete announcement records", "all capture receipts", "two derived status deltas, not publication changes"],

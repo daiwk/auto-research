@@ -155,7 +155,8 @@ def main():
             "extraction": "original_source_reviewed", "asset": asset.relative_to(ROOT).as_posix(),
             "width": width, "height": height, "score": 0, "error": "", "asset_sha256": digest(asset)}
         figures = [x for x in figures if x["page"] != figure["page"]] + [figure]
-        rows.append(row | {"id": match.group() if match else "google-hfe-official-20261124", "status": "implemented",
+        # Non-arXiv reports use the documented local key, not an invented paper ID.
+        rows.append(row | {"id": match.group() if match else row["key"], "status": "implemented",
             "resolution": "bounded_component_accepted", "reason": row["summary"], "component_implemented": True,
             "full_capability_reproduced": False, "doc": row["detail_path"], "review_scope": "selected_primary_method_and_cost_review"})
     correction = load(ROOT / "src/auto_research/paper_specs/catalog/agent-research/verified-quantum-wiki.json")

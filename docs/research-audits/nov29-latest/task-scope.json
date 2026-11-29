@@ -193,7 +193,7 @@
         "exact_utc_unverified": true,
         "pdf_creation_time_used_as_publication": false
       },
-      "id": "google-hfe-official-20261124",
+      "id": "hfe",
       "status": "implemented",
       "resolution": "bounded_component_accepted",
       "reason": "HFE将单题重复采样与四题任务保持变体联合评估，区分至少一次成功的能力上限与全部成功的可靠性下限；family可靠性差距不能等同日常总体错误率。 本地仅外部已评分counts的无放回组合估计、宏平均及完整family重采样，既不调用模型也不向被测actor泄露gold。",

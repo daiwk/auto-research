@@ -46,6 +46,8 @@ def test_historical_method_backfills_and_source_correction_are_not_today_release
     assert rows["hfe"]["published"] == "2026-11-24"
     assert rows["hfe"]["published_at"] is None
     assert rows["hfe"]["date_precision"] == "day"
+    assert rows["hfe"]["id"] == rows["hfe"]["key"] == "hfe"
+    assert "arxiv.org" not in rows["hfe"]["paper_url"]
     assert rows["verified-quantum-wiki"]["implementation_changed"] is False
     for row in rows.values():
         assert row["full_experiment_status"] == "not_reproduced_high_cost"
