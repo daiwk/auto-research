@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "method": "apex-prompt",
+  "manifest_ref": "agent-research:apex-prompt",
+  "dataset": {
+    "id": "synthetic:nov29-apex-prompt-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:b5e6c43f02da7e2d759b1d4196198780a18d8250512d56fd9a58590f02a4c57f",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "mixed_fail_first": true,
+        "exhausted_usage_reset": true,
+        "required_unknown_preserved": true,
+        "quota_and_fallback": true,
+        "cache_cell_accounting": true,
+        "strict_better_and_anchor": true,
+        "ties_preserve_parent": true,
+        "history_updated_without_duplicate_parent": true
+      },
+      "metrics": {
+        "evaluation_items": 7,
+        "planned_evaluation_cells": 10,
+        "cached_parent_cells": 4,
+        "positive_quota": 3,
+        "negative_quota": 3,
+        "anchor_after_success": 0.53,
+        "model_calls_executed": 0
+      },
+      "self_checks": {
+        "mixed_fail_first": true,
+        "exhausted_usage_reset": true,
+        "required_unknown_preserved": true,
+        "quota_and_fallback": true,
+        "cache_cell_accounting": true,
+        "strict_better_and_anchor": true,
+        "ties_preserve_parent": true,
+        "history_updated_without_duplicate_parent": true
+      },
+      "evaluation_items": 7,
+      "planned_evaluation_cells": 10,
+      "cached_parent_cells": 4,
+      "positive_quota": 3,
+      "negative_quota": 3,
+      "anchor_after_success": 0.53,
+      "model_calls_executed": 0,
+      "training_executed": false,
+      "evolve_integrated": false,
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "mixed_fail_first": true,
+        "exhausted_usage_reset": true,
+        "required_unknown_preserved": true,
+        "quota_and_fallback": true,
+        "cache_cell_accounting": true,
+        "strict_better_and_anchor": true,
+        "ties_preserve_parent": true,
+        "history_updated_without_duplicate_parent": true
+      },
+      "metrics": {
+        "evaluation_items": 7,
+        "planned_evaluation_cells": 10,
+        "cached_parent_cells": 4,
+        "positive_quota": 3,
+        "negative_quota": 3,
+        "anchor_after_success": 0.53,
+        "model_calls_executed": 0
+      },
+      "self_checks": {
+        "mixed_fail_first": true,
+        "exhausted_usage_reset": true,
+        "required_unknown_preserved": true,
+        "quota_and_fallback": true,
+        "cache_cell_accounting": true,
+        "strict_better_and_anchor": true,
+        "ties_preserve_parent": true,
+        "history_updated_without_duplicate_parent": true
+      },
+      "evaluation_items": 7,
+      "planned_evaluation_cells": 10,
+      "cached_parent_cells": 4,
+      "positive_quota": 3,
+      "negative_quota": 3,
+      "anchor_after_success": 0.53,
+      "model_calls_executed": 0,
+      "training_executed": false,
+      "evolve_integrated": false,
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "mixed_fail_first": true,
+        "exhausted_usage_reset": true,
+        "required_unknown_preserved": true,
+        "quota_and_fallback": true,
+        "cache_cell_accounting": true,
+        "strict_better_and_anchor": true,
+        "ties_preserve_parent": true,
+        "history_updated_without_duplicate_parent": true
+      },
+      "metrics": {
+        "evaluation_items": 7,
+        "planned_evaluation_cells": 10,
+        "cached_parent_cells": 4,
+        "positive_quota": 3,
+        "negative_quota": 3,
+        "anchor_after_success": 0.53,
+        "model_calls_executed": 0
+      },
+      "self_checks": {
+        "mixed_fail_first": true,
+        "exhausted_usage_reset": true,
+        "required_unknown_preserved": true,
+        "quota_and_fallback": true,
+        "cache_cell_accounting": true,
+        "strict_better_and_anchor": true,
+        "ties_preserve_parent": true,
+        "history_updated_without_duplicate_parent": true
+      },
+      "evaluation_items": 7,
+      "planned_evaluation_cells": 10,
+      "cached_parent_cells": 4,
+      "positive_quota": 3,
+      "negative_quota": 3,
+      "anchor_after_success": 0.53,
+      "model_calls_executed": 0,
+      "training_executed": false,
+      "evolve_integrated": false,
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "anchor_after_success": 0.53,
+    "cached_parent_cells": 4.0,
+    "evaluation_items": 7.0,
+    "model_calls_executed": 0.0,
+    "negative_quota": 3.0,
+    "planned_evaluation_cells": 10.0,
+    "positive_quota": 3.0
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "f3318a8a1c801103a16138d460e80adee0558a32",
+    "accelerator": "CPU",
+    "artifact_path": "docs/agent-research/2606.11459-apex-prompt/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_nov29_latest_components.py": "5f20beb2292283ad8557d9b242996fa5e949c5f814a3b0492476d5baeafc5229",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/nov29-latest/preflight.json": "6e8775c84173da27271118598d90cc710afbf5546dd28e4e65a7490dfd420000",
+      "src/auto_research/agent_research/apex_prompt.py": "b5e6c43f02da7e2d759b1d4196198780a18d8250512d56fd9a58590f02a4c57f",
+      "src/auto_research/foundation_models/hfe.py": "162f5c4ce4a34bb55e93887a7d083fe54bc5e34144394904b2e4eed47f73cbd1"
+    },
+    "dataset_fingerprint": "sha256:43984c8b81138e5162f50241ff00c7fdd7b3da54f1d30afe8d45ffc6e6ce5ccb",
+    "raw_runner_artifact_sha256": "74171b88bff7501a8d50074ca7748815c28fd2456a505af2f32a2a3242151aa2"
+  }
+}

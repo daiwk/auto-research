@@ -18025,5 +18025,35 @@
     "score": 0,
     "error": "",
     "asset_sha256": "5cdf70c3f192d78c6b2246a4aaf7fe4939bd9d2aa1e098cba3a0647482953bf4"
+  },
+  {
+    "page": "docs/agent-research/2606.11459-apex-prompt/README.md",
+    "paper_url": "https://arxiv.org/abs/2606.11459v1",
+    "arxiv_id": "2606.11459",
+    "figure": "Figure 1",
+    "original_caption": "",
+    "source_url": "https://arxiv.org/pdf/2606.11459v1",
+    "extraction": "original_source_reviewed",
+    "asset": "docs/agent-research/2606.11459-apex-prompt/assets/paper-figure-01.png",
+    "width": 1006,
+    "height": 610,
+    "score": 0,
+    "error": "",
+    "asset_sha256": "eaede204e22cb4dac997cde587d77aac427ff1784f860922a65d46586676565f"
+  },
+  {
+    "page": "docs/foundation-models/hfe/README.md",
+    "paper_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+    "arxiv_id": null,
+    "figure": "Figure 3",
+    "original_caption": "",
+    "source_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+    "extraction": "original_source_reviewed",
+    "asset": "docs/foundation-models/hfe/assets/paper-figure-01.png",
+    "width": 970,
+    "height": 486,
+    "score": 0,
+    "error": "",
+    "asset_sha256": "860d5f9b50595eabf3163cd109608589ece34891aaa4b11dfead63817a821fd4"
   }
 ]

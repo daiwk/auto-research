@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/agent-research/harness-and-self-improvement/comparison/agent-research:apex-prompt": {
+      "source_sha256": "96c5a84d5ffadb3fcc2e12405dd207bbcc080263f86c6676cfa4d02555e41939",
+      "reviewed": true,
+      "fields": {
+        "position": "Stratify each item's last k valid binary lineage outcomes; Mixed failures guide mutation, while Mixed-unknown and signed quotas guide comparison. Local scope is CPU planning and caching only.",
+        "tradeoff": "CROP changes accuracy/length feedback and EvalAlloc fits a fixed item-response reference to calibrate fitness. APEX changes data selection. Their local diagnostics are not one common cost or capability ranking."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/39": {
+      "source_sha256": "1227aa29325aac4d3c0034816f2ecbe9e4818c74f391f438c771aff72088a51f",
+      "reviewed": true,
+      "fields": {
+        "title": "Three distinct improvement-signal controls: objective, data and estimator",
+        "body": "CROP changes accuracy/length textual feedback; APEX changes lineage-based item selection; EvalAlloc changes inference and confirmation of sparse scores on a shared fitness scale. Mixed is disagreement among each item's recent valid outcomes, not a universal difficulty label. Treating None as failure or taking the last k rows changes the algorithm. An N-item quota must become a ledger of new-candidate plus missing-parent cells, not a claim about token or monetary savings. Cache authenticity, sparse pass-rate definitions and external LLM generation need real-system evidence. Reject undefined histories or insufficient quotas rather than substitute cheap heuristics. All three local entries are partial components, not complete prompt-optimization capabilities or automatic Evolve integration."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-nov29-apex": {
+      "source_sha256": "8eb10c5f1cd4702cfd36fd719501e82ae6f3c151da55056f110455e9dd69304a",
+      "reviewed": true,
+      "fields": {
+        "question": "Are APEX, CROP and EvalAlloc interchangeable because all seek cheaper calls?",
+        "answer": "No. APEX selects discriminative items using recent lineage scores. CROP adds accuracy and length feedback to prompt optimization. EvalAlloc fits a fixed item reference and calibrates sparse evaluation. They change data selection, objective feedback and fitness estimation respectively, not one common savings formula or a local capability ranking.",
+        "example": "Teaching example: moving an item from Hard to Mixed changes APEX sampling priority. Shortening a response is CROP feedback. Predicting an unobserved item and letting real observations override it is EvalAlloc. These numbers cannot be pooled as measured monetary savings."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-11-29/39": {
+      "source_sha256": "c9affdf94969579916a5fa927fa511e1de1d0f29d5a062bf97b5a4d2baadc53a",
+      "reviewed": true,
+      "fields": {
+        "summary": "Backfill APEX methods from an existing historical Google date-only lead. Distinguish dynamic item selection, CROP feedback objectives and EvalAlloc estimators. Use fixed v1 rather than the catalog's 15.1% abstract. CPU lineage/budget/cache mathematics is not complete capability; full experiments remain high-cost not reproduced, review DONE."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:hfe": {
+      "source_sha256": "4cec561dff830a5f17ad58e211dfad42aea91daf266a3248dd5df046af5f0505",
+      "reviewed": true,
+      "fields": {
+        "position": "Jointly distinguish repeated-call consistency and surface-variant robustness over complete four-prompt families; locally only external-count combinatorics and whole-cluster resampling.",
+        "tradeoff": "ProEval changes the next observation and overall-score posterior; HFE changes the success event. Averaging failure-selected families changes the estimand. Neither local mathematical fixture establishes model capability."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/18": {
+      "source_sha256": "de6ce7735c835ba05f510ffd178e602d0a6a1692aa5913c73a3930cd426cf369",
+      "reviewed": true,
+      "fields": {
+        "title": "Define success before economizing on observations",
+        "body": "ProEval transfers historical item correlations and actively queries target scores. HFE requires four all-correct draws for each task-preserving variant, while its family ceiling needs just one success anywhere among 16 draws. Saturation does not show every variant is solvable, and the without-replacement estimator is not a power of accuracy. Averaging actively discovered failure families confuses defect discovery with representative estimation; resample intact families. HFE is failure-calibrated and humans verified seeds only, so it does not estimate ordinary request failure rates or agent-workflow reliability. Both local CPU kernels lack real model answers, judges and capability comparisons. HFE's 52-configuration, 169728-generation/private-holdout full campaign remains terminally not reproduced for cost."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/cross-nov29-hfe": {
+      "source_sha256": "7beece4db5063cece13ae52c96758aa53084e8cedd36d26570c419b036d72fae",
+      "reviewed": true,
+      "fields": {
+        "question": "Can ProEval's active item selection directly improve reported HFE reliability?",
+        "answer": "ProEval uses historical item correlations to build a GP and actively collect information. HFE defines repeated-call reliability over complete families. Directly averaging only suspected failures or easy items changes the target distribution. Preserve the relevant estimation contract rather than interpreting selection or fewer measurements as a more reliable model.",
+        "example": "Teaching example: choosing two visual failure-prone families from ten can find defects, but their mean is not the ten-family HFE mean, and selection has not changed the model."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-11-29/17": {
+      "source_sha256": "be540074e9955ec9086d247159e6e0c65bd16a1d87e2b64ff625ff4081949cb4",
+      "reviewed": true,
+      "fields": {
+        "summary": "Historical Google November 24 report backfilled on November 29. Distinguish family-level success events from active observation strategies. CPU evaluator mathematics only; the full closed-API/private-holdout campaign is not reproduced for cost, review DONE."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/40": {
+      "source_sha256": "026eb512e94a239a69f334473fbf0874d8578327773835d7e04b383b667a41fa",
+      "reviewed": true,
+      "fields": {
+        "title": "Public source, formal checking, and empirical admission are distinct evidence",
+        "body": "This correction concerns author-material availability, not the admission algorithm or local capability. The library/specifications are on main and solutions on discoveries; sampled cost bounds, Grover specifications, and challenge configuration were read. A specification's sorry is a challenge placeholder, not evidence of independent Comparator acceptance. No local Lean check occurred. PASE's strict held-out validation improvement and FGSE's transfer/falsification/archive-damage gates provide different evidence from specification-conditional proof; source links replace none of their executions. Author-reported scientific Comparator peaks of 230–233 GB plus swap reinforce the terminal full-experiment cost decision. Release triggers no automatic rerun; CPU diagnostics and metrics remain unchanged."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-nov29-quantum-source-versus-proof": {
+      "source_sha256": "e57bf98a85edaa71557ab79986da06908df3b596dae1455988c9d9b65742c869",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the released quantum library and solution source not make these local admission components validated research agents?",
+        "answer": "Readable source resolves availability; executed independent verification requires separate evidence. Quantum has no local Lean run, PASE no real validation-task execution, and FGSE no real probe generation/execution. Their gates rely on formal specifications, empirical averages, or grouped risk evidence. Source release supplies none of those executions and does not change the costly full-experiment disposition.",
+        "example": "Teaching example: obtaining an allegedly correct Grover solution is not Comparator acceptance against its frozen specification. Likewise, supplied PASE or FGSE scores do not show local agent execution. Record provenance, verifier runs, and capability results separately."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-11-29/40": {
+      "source_sha256": "19103aafb29c0a5ce10caa74d7cabe0f6320041314ea2f8523b9ccb2cea4ddca",
+      "reviewed": true,
+      "fields": {
+        "summary": "Corrected stale unreleased-source status using pinned main library/specifications and discoveries solutions, while retaining v1 history, reported results, and zero local Lean checks. Comparison with PASE/FGSE preserves distinct evidence types; author-reported 230–233 GB plus swap supports the unchanged high-cost, not-reproduced disposition without reopening or promotion."
+      }
+    }
+  }
+}

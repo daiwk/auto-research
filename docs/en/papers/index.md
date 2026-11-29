@@ -4,16 +4,16 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1310 entries from the shared research manifest. English write-ups available: 1310.
+The catalog lists 1312 entries from the shared research manifest. English write-ups available: 1312.
 
 ## Browse by domain
 
 - [Search, ads, recommendation, and LLM applications](recommendation.md): 349 catalog entries, 349 English write-ups
-- [Foundation models](foundation-models.md): 275 catalog entries, 275 English write-ups
+- [Foundation models](foundation-models.md): 276 catalog entries, 276 English write-ups
 - [Structured decisions / System One](system-one.md): 10 catalog entries, 10 English write-ups
 - [Multimodal models](multimodal-models.md): 33 catalog entries, 33 English write-ups
 - [LLM post-training](post-training.md): 303 catalog entries, 303 English write-ups
-- [Agents](agent-research.md): 340 catalog entries, 340 English write-ups
+- [Agents](agent-research.md): 341 catalog entries, 341 English write-ups
 
 ## Read in English
 
@@ -38,6 +38,7 @@ The catalog lists 1310 entries from the shared research manifest. English write-
 - [LLM Agent Authorization Across Context Compaction](../../agent-research/2611.32194-compaction-authorization/README-en.md)
 - [LARF: Learning-aligned Reasoning Framework for Search Relevance](../../recommendation-components/2611.32125-larf/README-en.md)
 - [Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration](../../foundation-models/2611.32063-integral-deltanet/README-en.md)
+- [Humanity’s First Exam: Measuring the Reliability Floor of LLMs](../../foundation-models/hfe/README-en.md)
 - [Eliciting the Recall Capacity of Linear Attention](../../foundation-models/2611.32969-thresholded-longce/README-en.md)
 - [EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor](../../post-training/2611.32810-epro/README-en.md)
 - [DeCo-Attention: Decompose to Compensate for Low-Precision Attention](../../foundation-models/2611.32035-deco-attention/README-en.md)
@@ -955,6 +956,7 @@ The catalog lists 1310 entries from the shared research manifest. English write-
 - [MVEB: Massive Video Embedding Benchmark](../../multimodal-models/2606.14958-mveb/README-en.md)
 - [MiniMax Sparse Attention](../../reproductions/2606.13392-minimax-sparse-attention/README-en.md)
 - [Atomic Intent Reasoning: Bringing LLM Semantics to Industrial Cross-Domain Recommendations](../../reproductions/2606.10357-atomic-intent/README-en.md)
+- [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../agent-research/2606.11459-apex-prompt/README-en.md)
 - [ToolRec: Calibrated Preference Alignment for Query Recommendation in On-Device Assistants](../../reproductions/2606.08466-toolrec/README-en.md)
 - [SSRLive: Live Streaming Recommendation with Dynamic Semantic ID](../../reproductions/2606.06970-ssrlive/README-en.md)
 - [OPDLM](../../post-training/2606.06712-opd-lm/README-en.md)

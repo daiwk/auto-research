@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "implementation_preflight_completed": true,
+  "scope": "Google historical method/component backfill from an already captured alias and prior date-only identity review; not a November29 new paper, new URL or global scan closure.",
+  "reviews": [
+    {
+      "identity": "agent-research:apex-prompt",
+      "id": "2606.11459",
+      "published_at": "2026-06-09T21:22:06Z",
+      "source_url": "https://arxiv.org/pdf/2606.11459v1",
+      "local_capture": ".cache/nov29-latest/2606.11459v1.pdf",
+      "source_sha256": "2c80cb9c761cb94dc66dbdda4da06f58a819f4e3e75b8a57a5659ba938d6163c",
+      "source_bytes": 1222945,
+      "source_pages": 17,
+      "full_fixed_version_read": true,
+      "source_revisions": {
+        "agent-research:apex-prompt": "cc4733557771c60c3ddfb15ac0e8ef34ecd78cd91407a91ed1730f5afd9b4585",
+        "agent-research:crop": "55e2954ae4dbabbd3ba050aa41c7af7f7b8149fa94df72381fa7e870fb17baa2",
+        "agent-research:evalalloc": "04e5b9c3cea405eb2244d2e0f4f062a70ae83b5076595524c750a99f4b3629be"
+      },
+      "method_sections": ["Full main text1–6", "Algorithms1–2", "Equations6–10", "AppendixA–F including prompt templates; templates treated as research input, not executed instructions"],
+      "cost_sections": ["Section5.1", "Tables1–5", "AppendixA token/prompt-length comparisons"],
+      "scope": "Valid-outcome sparse-history tiers, Mixed-first unused mutation batch and exhaustion reset, required/signed selection quotas, incremental parent-cache call plan, strict paired comparison and successful alpha update. No LLM generation/evaluation or complete optimization controller.",
+      "code_status": "No verified author APEX repository found. Baseline APO/GEPA links are not claimed as APEX source.",
+      "cost_basis": "5000 evaluation calls per optimization,3 tasks×2 target/meta models plus baselines,repetitions and ablations;27B inference and external Gemini/FACTS judges,critique/mutation calls. Exact total cost/time/repeat count not reported. Full experiment not executed or probed.",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_done": true,
+      "automatic_retry": false,
+      "source_differences": [
+        "Google alias title Efficient Prompt Optimization differs from official fixed-v1 title Automated Prompt Engineering eXpert.",
+        "Google listing abstract reports15.1%;fixed-v1 Table1 reports11.2/6.8 percentage-point average gains. Fixed-v1 facts win; no unpublished revision inferred.",
+        "Algorithm1 uses N for per-iteration item quota,while implementation paragraph calls the100-item quota T. Local API uses budget_items and counts actual uncached evaluation cells separately.",
+        "Eq7 does not define empty valid histories;Algorithm2 otherwise branch could label unseen Mixed,but Algorithm1 starts with full evaluation. Local unsupported unseen input rejects.",
+        "Sparse current-row PassRate denominators,partial usage-cycle fills and insufficient signed-pool fallback are not specified. Rates are explicit caller inputs;unsupported incomplete budgets/pools reject."
+      ],
+      "historical_provenance": {
+        "prior_review": "docs/research-audits/nov15-review-closure/google-source-review.json",
+        "prior_retrieved_at": "2026-11-18T04:24:19.317175+00:00",
+        "prior_title": "APEX: Efficient Prompt Optimization with Dynamic Data Selection",
+        "prior_arxiv_ids": ["2606.11459"],
+        "prior_disposition": "historical;scope_triage_completed=true;counts_as_accepted=false;fulltext_review_completed=false",
+        "prior_raw_listing": ".cache/nov27-latest/priority/7223a5a46547ccc125ab.html",
+        "prior_raw_sha256": "01be4857f1972c209071d2b1ac43f3375dd3fb9478c2f3717b72599819c09f59",
+        "raw_magic_checked": true,
+        "raw_is_gzip": false,
+        "official_url_and_alias_present": true,
+        "raw_abstract_15_1_present": true,
+        "new_official_source_delta": false,
+        "first_identity_discovery": false,
+        "intake_reason": "Parent-authorized Google historical method/catalog omission repair, not unchanged recent-pool batch filling."
+      },
+      "primary_dates_verified_by": "https://arxiv.org/abs/2606.11459v1",
+      "figure_review": {"page": 3, "figure": "Figure 1", "complete_caption_preserved": true, "visually_reviewed": true},
+      "verification": {
+        "command": "PYTHONPATH=src ../../.venv/bin/python -m pytest tests/test_nov29_apex_prompt.py -q",
+        "component_test_cases_passed": 52,
+        "ruff": "passed for owned module and algorithm tests",
+        "module_sha256": "b5e6c43f02da7e2d759b1d4196198780a18d8250512d56fd9a58590f02a4c57f",
+        "test_sha256": "9437143ecd93c510bbfe17b8ec5c7760f760b9e58908cfb11f9e3fc36570c520",
+        "attempt1_boundary": "Initial uniform preflight rejected the diagnostic return wrapper before raw metrics were written. Algorithm unchanged; added tier/checks/metrics wrapper and regression case before re-freeze. Parent preserves attempt1 evidence.",
+        "formal_metrics": "Parent owns source freeze and uniform final replay. No preflight metrics were written into paper metrics."
+      },
+      "integrity": {"diagnostic_only": true, "requires_gpu_validation": false, "training_executed": false, "models_downloaded": 0, "datasets_downloaded": 0, "paid_api_calls": 0, "evolve_integrated": false},
+      "cleanup": {"disk_use_checked": true, "owned_disposable_removed": "/tmp/nov29-apex-page3.png", "reclaimed_logical_bytes": 242161, "retained": "Fixed-v1 PDF, original figure and provenance retained as research evidence; no models,data,experiments or unrelated files removed."}
+    }
+  ]
+}

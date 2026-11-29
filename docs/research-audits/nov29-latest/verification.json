@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-29",
+  "base_commit": "7622d237f7374fcd67aff586a0731eefef56a255",
+  "executed_source_commit": "f3318a8a1c801103a16138d460e80adee0558a32",
+  "executed_source_files": 6,
+  "actual_runs": {
+    "cpu": {"components": 2, "seeds": [42, 43, 44], "elapsed_seconds": 0.008702042046934366},
+    "cuda": {"components": 0, "executed": false, "reason": "No accepted CUDA path; no fabricated GPU receipt."},
+    "model_and_training_data_downloads": 0,
+    "model_api_calls": 0,
+    "full_capability_reproductions": 0,
+    "tier": "l1_mechanism",
+    "promotion_eligible": false
+  },
+  "local_checks": [
+    {"suite": "final component, documentation and unified delivery tests", "tests": 130, "failures": 0, "seconds": 0.295},
+    {"suite": "APEX/shared-runner contract after envelope correction", "tests": 54, "failures": 0, "seconds": 0.145},
+    {"suite": "documentation workflow, catalog and paper-spec contracts", "tests": 63, "failures": 0, "seconds": 33.872},
+    {"gate": "strict MkDocs build", "passed": true, "seconds": 68.91},
+    {"gate": "Ruff and compileall", "passed": true},
+    {"gate": "paper specs check and validate", "passed": true},
+    {"gate": "CPU frozen-source evidence admission and GPU evidence gate", "passed": true},
+    {"gate": "English complete and base-relative coverage", "passed": true},
+    {"gate": "authored questions, existing question-ID preservation and reviewed deep overlays", "passed": true},
+    {"gate": "fidelity inventory, discovery reconciliation and platform completion", "passed": true},
+    {"gate": "minimal-install metadata/help/init", "passed": true},
+    {"gate": "metric schema audit", "artifacts": 1286, "would_update": 0},
+    {"gate": "dashboard structured diff", "added_rows": 2, "existing_rows_changed": 0},
+    {"gate": "diff whitespace", "passed": true}
+  ],
+  "counts_not_additive": "Commands overlap; do not sum counts as unique tests or capability experiments.",
+  "intermediate_checks": [
+    "Initial unified execution under fdc4f56 lacked the APEX tier/checks/metrics envelope and was rejected before raw output. Preserved first frozen proof and failure description; added compatible output envelope and regression, made a new commit/proof and actually reran. Algorithm unchanged, base validator not weakened.",
+    "Translating catalog code_status to Chinese exposed a new HFE documentation assertion requiring the English token 'not'. Replaced it with stronger explicit assertions of code=null, no independently verified repository, and not equating unverified with definitely unreleased. Final original factual contract passes."
+  ],
+  "independent_review": "cross-review.json",
+  "storage": "27849-byte compact index inherits only four actual index facts and identical announcements from a SHA-bound Nov27 index. Seven-field original-fact equality separately binds both private raw pools and canonical fingerprints. Two derived status changes are explicit, not paper revisions. Original source/results including failures retained.",
+  "github_ci": "Final PR head checked separately; not yet run when this local record was written. Do not treat local passing gates as a fabricated CI result.",
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "protected_paths": ["workflows", "project readmes", "review watermark JSON", "outer user changes", "uv.lock not recreated", "Codex records/configuration"]
+}

@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: ce0b2a3f7020c4dfbae9b4fe691e0d35ade7568c8cd7e2815843a45b9dc8c5b6 -->
+<!-- source-sha256: 18b2efbe9a2e9407c75c7fecb649665931f99c6a2031d83bc4199fd62cda73e8 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,14 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### 2026-11-29: prompt-data selection is not reliability acceptance
+
+[APEX](../../agent-research/2606.11459-apex-prompt/README-en.md) classifies development-set lineage histories into Easy/Hard/Mixed and prioritizes discriminative examples for mutation and selection budgets. The local component only handles item IDs, numeric feedback and caching plans, without generating prompts or calling a model. Undefined sparse denominators are explicit caller inputs, never filled from test data; it is not a unified Evolve operator. The paper first appeared in June and is a historical method backfill here.
+
+[HFE](../../foundation-models/hfe/README-en.md) shows why next-round acceptance cannot only mean one success among retries: all four variants succeeding on four draws each is different from any success among16 draws. Its local count-statistics kernel measures no model. Changing questions, measuring less or changing a mathematical score does not establish self-improvement. The November24 report's complete multi-configuration evaluation and APEX's full optimization matrix remain high-cost, not reproduced, review DONE.
+
+[Verified Quantum Wiki](../../agent-research/2611.09822-verified-quantum-wiki/README-en.md) now has readable author Lean libraries, specifications and discovered solutions; its earlier current-source claim is corrected. This is not local proof verification. Author-reported large-memory Comparator runs and multi-team search remain high-cost and not reproduced. The local scope is still an admission rule after trusted external verification, without an automatic restart.
 
 ### 2026-11-28: evolving objectives versus programs under a fixed objective
 

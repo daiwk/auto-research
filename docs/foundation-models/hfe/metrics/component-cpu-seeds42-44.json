@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "method": "hfe",
+  "manifest_ref": "foundation-models:hfe",
+  "dataset": {
+    "id": "synthetic:nov29-hfe-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:162f5c4ce4a34bb55e93887a7d083fe54bc5e34144394904b2e4eed47f73cbd1",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "perfect_family_is_one": true,
+        "failed_family_is_zero": true,
+        "one_flaky_prompt_has_one_third_floor": true,
+        "ceiling_can_hide_failed_variant": true,
+        "without_replacement_not_power": true,
+        "too_few_correct_has_zero_floor": true,
+        "metric_ordering": true,
+        "gap_is_ceiling_minus_floor": true,
+        "family_bootstrap_bounds_finite": true,
+        "counts_unchanged": true
+      },
+      "metrics": {
+        "pass_at_1": 0.6145833333333334,
+        "pass_at_k": 0.75,
+        "pass_all_k": 0.4583333333333333,
+        "family_pass_at_k": 0.75,
+        "family_pass_all_k": 0.3333333333333333,
+        "family_pass_all_1": 0.47395833333333337,
+        "family_reliability_gap": 0.4166666666666667
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "perfect_family_is_one": true,
+        "failed_family_is_zero": true,
+        "one_flaky_prompt_has_one_third_floor": true,
+        "ceiling_can_hide_failed_variant": true,
+        "without_replacement_not_power": true,
+        "too_few_correct_has_zero_floor": true,
+        "metric_ordering": true,
+        "gap_is_ceiling_minus_floor": true,
+        "family_bootstrap_bounds_finite": true,
+        "counts_unchanged": true
+      },
+      "metrics": {
+        "pass_at_1": 0.6145833333333334,
+        "pass_at_k": 0.75,
+        "pass_all_k": 0.4583333333333333,
+        "family_pass_at_k": 0.75,
+        "family_pass_all_k": 0.3333333333333333,
+        "family_pass_all_1": 0.47395833333333337,
+        "family_reliability_gap": 0.4166666666666667
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "perfect_family_is_one": true,
+        "failed_family_is_zero": true,
+        "one_flaky_prompt_has_one_third_floor": true,
+        "ceiling_can_hide_failed_variant": true,
+        "without_replacement_not_power": true,
+        "too_few_correct_has_zero_floor": true,
+        "metric_ordering": true,
+        "gap_is_ceiling_minus_floor": true,
+        "family_bootstrap_bounds_finite": true,
+        "counts_unchanged": true
+      },
+      "metrics": {
+        "pass_at_1": 0.6145833333333334,
+        "pass_at_k": 0.75,
+        "pass_all_k": 0.4583333333333333,
+        "family_pass_at_k": 0.75,
+        "family_pass_all_k": 0.3333333333333333,
+        "family_pass_all_1": 0.47395833333333337,
+        "family_reliability_gap": 0.4166666666666667
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "family_pass_all_1": 0.4739583333333333,
+    "family_pass_all_k": 0.3333333333333333,
+    "family_pass_at_k": 0.75,
+    "family_reliability_gap": 0.4166666666666667,
+    "pass_all_k": 0.4583333333333333,
+    "pass_at_1": 0.6145833333333334,
+    "pass_at_k": 0.75
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "f3318a8a1c801103a16138d460e80adee0558a32",
+    "accelerator": "CPU",
+    "artifact_path": "docs/foundation-models/hfe/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_nov29_latest_components.py": "5f20beb2292283ad8557d9b242996fa5e949c5f814a3b0492476d5baeafc5229",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/nov29-latest/preflight.json": "6e8775c84173da27271118598d90cc710afbf5546dd28e4e65a7490dfd420000",
+      "src/auto_research/agent_research/apex_prompt.py": "b5e6c43f02da7e2d759b1d4196198780a18d8250512d56fd9a58590f02a4c57f",
+      "src/auto_research/foundation_models/hfe.py": "162f5c4ce4a34bb55e93887a7d083fe54bc5e34144394904b2e4eed47f73cbd1"
+    },
+    "dataset_fingerprint": "sha256:6d99eb3f2530b3246b3896ceada5625b8b52c2941d727019ecebc443cb55f996",
+    "raw_runner_artifact_sha256": "74171b88bff7501a8d50074ca7748815c28fd2456a505af2f32a2a3242151aa2"
+  }
+}

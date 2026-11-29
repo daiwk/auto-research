@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_commit": "fdc4f56bb1f7211883e1b6d10ebb1aa6382ba556",
+      "frozen_proof": "frozen-sources-attempt1.json",
+      "command": "PYTHONPATH=src:scripts python scripts/run_nov29_latest_components.py --device cpu --source-commit fdc4f56bb1f7211883e1b6d10ebb1aa6382ba556 --output docs/research-audits/nov29-latest/raw-cpu.json",
+      "exit_code": 1,
+      "status": "rejected_before_raw_artifact",
+      "error": "ValueError: wrong diagnostic identity/tier: apex-prompt",
+      "cause": "APEX custom diagnostic return lacked evaluation_tier and standardized checks/metrics envelopes. Algorithm unit tests alone did not cover this shared output contract.",
+      "raw_output_written": false,
+      "cuda_executed": false,
+      "resolution": "Add a backward-compatible standardized return envelope and contract regression, then create a new frozen commit and real CPU run; do not weaken the shared validator or reuse the first proof."
+    }
+  ],
+  "model_calls": 0,
+  "model_or_dataset_downloads": 0,
+  "high_cost_full_experiments": 0
+}

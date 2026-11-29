@@ -2,7 +2,7 @@
 
 [English](README-en.md)
 
-> **component_only / L1 机制诊断**：本地只执行收到可信外部验证结果后的 wiki 合并规则，不运行 Lean、量子程序或 LLM。完整实验**成本过高，不复现（审查 DONE）**；作者尚未公开本篇量子 Lean 库、题目规范和已验证解。
+> **component_only / L1 机制诊断**：本地只执行收到可信外部验证结果后的 wiki 合并规则，不运行 Lean、量子程序或 LLM。2026-11-29 已核实作者公开量子 Lean 库、题目规范和解的源码；**源码可读不等于本地验证完成**。完整实验仍为**成本过高，不复现（审查 DONE）**。
 
 ## 论文信息
 
@@ -11,7 +11,7 @@
 | 论文链接 | [Discovering formally verified quantum programs with AI](https://arxiv.org/abs/2611.09822v1)；[固定 v1 正文](https://arxiv.org/html/2611.09822v1) |
 | 公司 / 机构 | **Google DeepMind、Google Quantum AI**；作者包含在 Google 执行本项目的研究顾问 |
 | 首次公开日期 | 2026-11-06 18:08:06 UTC（arXiv v1；北京时间 11 月 7 日 02:08:06）；11 月 9 日增量发现 |
-| 原作者代码 | **未发布 / 未找到本篇可执行代码包**。Code availability 明确写量子 Lean 库、问题规范和验证解将随后开源。[Lean Comparator](https://github.com/leanprover/comparator) 是已有外部依赖，不等于本篇作者代码 |
+| 原作者代码 | **已公开，2026-11-29 只读复核**：[官方 Apache-2.0 仓库](https://github.com/google-deepmind/formal-quantum-computation)。库与题目规范固定 main commit `489edc7039aa4cdded53724b39ea90e33d2c88b4`；解固定 discoveries commit `a88de8ff65d78af564b2373088ca369dc95f6547`。arXiv v1 当时的 Code availability 仍写稍后开源，保留为历史状态而非当前结论；未执行编译/Comparator |
 | 本地 adapter / key | `verified-quantum-wiki`；`adapter: null`，不进入 Evolve 晋级 |
 | 本地复现代码 | `src/auto_research/agent_research/verified_quantum_wiki.py` |
 
@@ -49,6 +49,18 @@ $$
 
 §2.6、图 5 的 61% 团队内 / 15% wiki / 24% 会议是三个科学应用共享阶段的对数成本下降的事后来源归因；论文承认混合贡献难拆分，不能当随机多 Agent 消融或因果增益。**线上 A/B 未报告**。附录 D 及讨论指出，科学应用仍超出早期容错量子硬件能力。
 
+### 作者源码现状与本地边界（2026-11-29 复核）
+
+本轮实际读取了固定版本的目录、源码及 challenge 配置，不只依据博客的开源表述：
+
+| 作者材料 | 固定来源与只读核查范围 |
+| --- | --- |
+| 量子程序库 | [main 的 `QuantumComputation`](https://github.com/google-deepmind/formal-quantum-computation/tree/489edc7039aa4cdded53724b39ea90e33d2c88b4/QuantumComputation)：含 QHL、状态、程序语法和资源计数；抽读 `ResourceCounting/CostBounds.lean` 的成本界及组合规则 |
+| 冻结题目 | [main 的 `QuantumComputationSpecs`](https://github.com/google-deepmind/formal-quantum-computation/tree/489edc7039aa4cdded53724b39ea90e33d2c88b4/QuantumComputationSpecs)：含 Grover、P450、Photochemistry、StoppingPower；抽读 Grover 规格的待填写定义与定理。规格中的 `sorry` 是挑战占位，不是已验证解 |
+| 解与核验配置 | [discoveries 的 `QuantumComputationDiscoveries`](https://github.com/google-deepmind/formal-quantum-computation/tree/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries)：可读 Algorithms、Primitives 及资源表；抽读 Grover `BaselineRouter.lean` 与 FindAny challenge JSON，后者列明目标定理、可替换定义和三项允许公理 |
+
+Git commit 的 committer 时间分别为 **2026-11-17 02:29:29 UTC**（main）和 **2026-11-23 16:18:49 UTC**（discoveries）。这是固定提交元数据，**不是精确的仓库首次公开时间**，也不是 11 月 29 日新论文。只读样本证实相关源码已发布，不证明全仓完整性、全部定理成立或论文多团队 harness 已完整公开；本轮没有安装 Lean、拉取依赖、运行 `lake` 或检查任一证明。本地组件与既有指标均未改动。
+
 ## 本地复现
 
 ### 数据协议与代码映射
@@ -70,4 +82,6 @@ PYTHONPATH=src python -m pytest -q tests/test_nov09_verified_quantum_wiki.py
 
 ### 高成本完整实验
 
-原实验包括多个独立团队、反复 LLM 提案/证明、共享库与五个量子问题，涉及成千上万逻辑量子比特及大规模证明。模型配置与总 token/API 成本未完整披露，不能据此给出可信小时/美元估算。作者量子库、规范和验证解尚未公开，已有通用 Comparator 不足以补齐。对本地 Mac 或单 A100/A30，这条全流程既缺公开输入又无法证实预算内可完成，**成本过高，不复现（审查 DONE）**；未下载权重、未发起搜索或自动重试。只批准上述零模型调用 CPU 边界组件，`promotion_eligible=false`、`evolve_integrated=false`。
+原实验包括多个独立团队、反复 LLM 提案/证明、共享库与五个量子问题，涉及成千上万逻辑量子比特及大规模证明。模型配置与总 token/API 成本未完整披露，不能据此给出可信总小时/美元估算。早期“作者库与规范尚未公开”的记录现已被上述固定源码纠正，不再作为当前缺失输入的结论。
+
+[作者 discoveries 资源表](https://github.com/google-deepmind/formal-quantum-computation/blob/a88de8ff65d78af564b2373088ca369dc95f6547/QuantumComputationDiscoveries/README.md#statistics) 报告 P450、Photochemistry、StoppingPower 的 Comparator 峰值内存分别为 **230、233、232 GB，加 swap**；Grover FindAll 为每进程 28 GB、分片核验。对应科学问题的单次编译为 21 分钟至 2 小时 04 分钟，Comparator 为 35 分钟至 2 小时 27 分钟。它们是**作者报告的独立构建/核验成本，不是本机测量，也不是完整 Agent 搜索账单**；不能将编译与核验表相加冒充全流程成本。单个小型解的成本较低也不代表完整发现矩阵廉价。对本地 Mac 或单 A100/A30，开源没有移除多团队长搜索与大内存证明核验的成本门禁，完整实验仍为**成本过高，不复现（审查 DONE）**；不因代码发布自动重开，不下载权重、发起搜索或自动重试。只批准上述零模型调用 CPU 边界组件，`promotion_eligible=false`、`evolve_integrated=false`。

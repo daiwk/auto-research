@@ -1,0 +1,83 @@
+{
+  "domain": "foundation-models",
+  "key": "hfe",
+  "title": "Humanity’s First Exam: Measuring the Reliability Floor of LLMs",
+  "paper_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+  "reviewed_version_url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+  "reviewed_version": "official 2026-11-24 report snapshot pinned by SHA256, no numbered revision",
+  "detail_path": "foundation-models/hfe/README.md",
+  "first_author": "Oran Kelly",
+  "first_author_affiliation": "Google DeepMind",
+  "organizations": [
+    "Google DeepMind",
+    "Google Cloud",
+    "Google Research"
+  ],
+  "verified_priority_organizations": [
+    "Google DeepMind",
+    "Google Research"
+  ],
+  "published": "2026-11-24",
+  "published_at": null,
+  "publication_date_precision": "day",
+  "date_precision": "day",
+  "publication_date_basis": "Official report cover and Google launch announcement agree on2026-11-24; exact UTC unverified, PDF creation metadata not used.",
+  "announced_on": "2026-11-24",
+  "discovered_on": "2026-11-29",
+  "reviewed_on": "2026-11-29",
+  "code": null,
+  "code_status": "报告与官方公告中未找到可独立核实的作者源码仓库；仅明确链接公开Kaggle题目子集与榜单。动态文件/harness内容未取回核实，不将未核到写成确定未发布。",
+  "adapter": null,
+  "topic": [
+    "评测与可信度",
+    "多模态可靠性",
+    "重复采样与变体稳健性"
+  ],
+  "priority": "P0",
+  "intake_class": "historical_official_report_backfill_not_today_first_publication",
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.foundation_models.hfe.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.hfe import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "成本过高，不复现（审查 DONE）；仅CPU评估侧组合概率与family聚合数学核。",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "HFE将单题重复采样与四题任务保持变体联合评估，区分至少一次成功的能力上限与全部成功的可靠性下限；family可靠性差距不能等同日常总体错误率。 本地仅外部已评分counts的无放回组合估计、宏平均及完整family重采样，既不调用模型也不向被测actor泄露gold。",
+  "fidelity_note": "Evaluator-supplied correctness counts, exact without-replacement prompt/family estimators and whole-family percentile bootstrap only. No questions, model generation, judge, private holdout, active selection, capability comparison or Evolve promotion.",
+  "method_source_sha256": "85e79e40d23a12f8834e6f3e8608cf698388b4a9aa9570a13ce2548ff0623ba5",
+  "cost_assessment": {
+    "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+    "source_location": "§3.3, §4.7, Table4, Appendix TableA1",
+    "basis": "Report §3.3/Table4/Appendix TableA1: 544 prompts×6 responses=3,264 generations/configuration, 58,752 for18 main configurations and169,728 for52 model-effort configurations across29 models, plus LLM grading/failure audits. 432 prompts are private. §4.7 earlier26-configuration84,864-outcome IRT release-selection pool may overlap and is not added. Closed API models/high reasoning and unavailable holdout exceed oneA100/A30-or-Mac bounded scope; no total fee/time claimed.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_component_seconds_per_seed_cap": 30
+    }
+  },
+  "identity_note": {
+    "official_announcement_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+    "source_channel": "Google Blog / Google DeepMind category; not a new item proven on DeepMind publications latest page",
+    "announcement_capture": ".cache/nov29-latest/hfe-primary/official-announcement-web-capture.json",
+    "announcement_capture_sha256": "baf7af5b117a90ef59b08ffd0f9690316a2af46726825f1dbf4f782126dfe85d",
+    "not_today_first_publication": true,
+    "arxiv_identity": null,
+    "exact_utc_unverified": true,
+    "pdf_creation_time_used_as_publication": false
+  }
+}

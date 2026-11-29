@@ -7,7 +7,7 @@ hide:
 
 # 自改进先标对象：答案、经验、接口与系统版本
 
-[Agent](../index.md) · 更新 2026-11-28 · 85 篇主题资料 / 48 篇重点对照
+[Agent](../index.md) · 更新 2026-11-29 · 86 篇主题资料 / 49 篇重点对照
 
 Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens 检查局部流程改动，Agent S4 演化接口仓库，RSIFlow 选择干预层，AgentX 把候选送到有护栏的生产闭环。多跑几轮不是共同算法，持久状态与接纳规则才决定在改什么。 CROP离线改系统提示并显式惩罚输出成本；EvalAlloc不替候选修代码，而是分配SEARCH评测预算、固定参照估计fitness并组织最终配对确认。
 
@@ -35,7 +35,7 @@ Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens �
 | [CROP: Token-Efficient Reasoning in Large Language Models via Regularized Prompt Optimization](../../../agent-research/2604.14214-crop/README.md) · [原始来源](https://arxiv.org/abs/2604.14214v1)<br>章节：背景与主要改动、核心公式、高成本完整实验 | 固定目标权重，拼接任务与超阈值长度文本批评，外部元优化器重写系统提示；按准确率减CoT归一化token成本选已测提示。 | 不同于Self-Refine修当前答案；本地validation选优是明确防泄漏加强。确定性callback诊断不代表真实LLM无损缩短或完整evolve。 |
 | [Where Should the Evaluation Budget Go in LLM-Driven Agent Scaffold Evolution?](../../../agent-research/2610.37276-evalalloc/README.md) · [原始来源](https://arxiv.org/abs/2610.37276v1)<br>章节：背景与主要改动、核心公式、高成本完整实验 | 用SEARCH观测的信息度选共享core与无放回item，固定外部item参照仅推断新候选参数；最终公共prefix补缓存并作配对校正。 | 预测不能覆盖已测cell，评测cell减少不等于token费用等比下降；warmup MIRT、cross-fit refit和完整successive halving未实现。 |
 | [Strategist: Evolving Reasoning with Agents](../../../agent-research/2611.03618-strategist/README.md) · [原始来源](https://arxiv.org/abs/2611.03618)<br>章节：背景与主要改动、核心公式、数据协议与实现边界、高成本完整实验 | 冻结执行模型，把可执行推理blueprint组成跨任务无环库，检索相关与邻域素材，按开发集实际准确率与分层token成本选策略。 | 库保留未获胜结构供后续任务复用，但最终候选仍须validation和hidden双过门槛；本地只实现AST/DAG、外部检索分数核和配对选择，不是meta-agent搜索。 |
-| [Discovering formally verified quantum programs with AI](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [原始来源](https://arxiv.org/abs/2611.09822v1)<br>章节：核心公式、数据协议与代码映射、结果、负控与边界 | 由独立验证器核对冻结规范，再按成本改善或代码缩短门槛将候选写入共享知识库。 | 形式证明依赖所写规格，并不是留出任务的能力比较。本地只消费外部核验结果执行合入门槛，不验证 Lean。 |
+| [Discovering formally verified quantum programs with AI](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [原始来源](https://arxiv.org/abs/2611.09822v1)<br>章节：核心公式、数据协议与代码映射、结果、负控与边界、作者源码现状与本地边界（2026-11-29 复核）、高成本完整实验 | 由独立验证器核对冻结规范，再按成本改善或代码缩短门槛将候选写入共享知识库。 | 形式证明依赖所写规格，不等于留出任务能力比较。作者库、规格和解已公开，但本地仍只消费外部结果执行合入门槛，实际 Lean 验证数为零；高成本全流程不重开。 |
 | [Meta²: Precomputing Reusable Knowledge for Online Harness Evolution in Long-Horizon Agents](../../../agent-research/2611.05139-meta-square/README.md) · [原始来源](https://arxiv.org/abs/2611.05139)<br>章节：核心公式、数据协议与实现边界、高成本完整实验 | 冻结离线Meta-Skill，在同环境、同轨迹checkpoint上有界KEEP/EVOLVE；具体编辑任务结束即弃。 | 可复用的是演化指导，不是所有任务共享的最终Harness；本地没有LLM演化器或知识学习。 |
 | [From AutoResearch to Continual AutoResearch: Do Agents Learn Across Tasks?](../../../agent-research/2611.05108-continual-autoresearch/README.md) · [原始来源](https://arxiv.org/abs/2611.05108)<br>章节：核心公式、数据协议与实现边界、高成本完整实验 | 相同任务流与预算配对持续、重置运行，运行后分别计算首解、最优曲线和实际最终选择。 | 效率优势可与最终效果下降并存；本地仅离线评分合同，无自主研究或记忆收益验证。 |
 | [Training LLM Agents to Automate LLM Post-Training with RSI-Dojo](../../../agent-research/2611.03698-rsi-dojo/README.md) · [原始来源](https://arxiv.org/abs/2611.03698)<br>章节：核心公式、数据协议与实现边界、高成本完整实验 | 构建可执行训练环境，筛选过程与结果均合格的轨迹，微调自动后训练Agent。 | 9B/35B-A3B与每任务5至10小时全矩阵高成本不复现；只收录，不声明运行时或权重能力。 |
@@ -73,6 +73,7 @@ Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens �
 | [RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research](../../../agent-research/2611.32508-recurscibench/README.md) · [原始来源](https://arxiv.org/abs/2611.32508v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、高成本完整实验 | RecurSciBench用成对科学建模F/分析A任务作为经验来源，冻结evolved state后在独立G-test评价within-type、cross-type和cross-domain迁移；backbone权重固定，source gain不能代替迁移结论。 | CoEvoBench允许researcher选择权重训练/harness干预，在Visible/Selection/Test中审计开发与选择；RecurSciBench固定权重，测不同系统与经验来源能否迁往新科学任务。前者回答干预选得怎样，后者回答经验在何种条件有效；都要隔离被评policy和gold。 |
 | [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](../../../agent-research/2611.34624-home/README.md) · [原始来源](https://arxiv.org/abs/2611.34624v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | HoMe把文件记忆构建/检索/回答的失败用session差分追溯到harness，再用结构探索、两级采样和构建复用提高评价效率；本地只执行采样/复用，不执行诊断或优化agent。 | MORSE的Editor可在线研究并经host准入扩展视频感知工具，受accuracy/efficiency阶段合同约束；HoMe固定ReMe运行时，编辑应用harness。二者评价分数与改进对象不可混为一谈。 |
 | [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../../../agent-research/2611.31160-habitats/README.md) · [原始来源](https://arxiv.org/abs/2611.31160v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、论文与作者源码的区别、同主题比较与边界、完整实验与成本决定 | 固定环境动力学而进化奖励目标，用受训练策略的全种群交叉适应度区分目标引发的真实行为；本地仅论文数学评价和选择。 | AlphaEvolve在人固定评价合同下进化候选程序；Habitats改奖励及其评价坐标，跨代profile不可直接当固定基准比较。两者本库无完整发现能力证据。 |
+| [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../../agent-research/2606.11459-apex-prompt/README.md) · [原始来源](https://arxiv.org/abs/2606.11459v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与未规定情形、同主题比较与边界、完整实验与成本决定 | 用提示谱系中逐样本最近k个有效二元结果动态分层，Mixed错误驱动变异，Mixed-unknown与正负配额驱动候选比较；本地仅CPU计划和缓存核。 | CROP改变准确性/长度反馈目标，EvalAlloc拟合固定item响应参照并校准fitness；APEX只改变数据选择，不应把三者局部诊断混成统一费用或能力排名。 |
 
 </div>
 
@@ -311,6 +312,18 @@ HoMe的EMA/staleness/count/unresolved-error与uniform项寻找可行动失败，
 先分清进化对象与评价合同：AlphaEvolve改程序而人固定目标，Habitats在固定动力学中改奖励、从头训练新策略，用策略×奖励交叉矩阵观察mastery/transfer。SQ/BD依赖本代reward坐标，GC先grounding再量化去重、逐代累加，不是跨代唯一技能数。高质量或高多样性数学值不能替代真实Planner/Mutator与RL。作者源码归一化和固定论文不同，本地必须声明选择的口径；完整小时级CPU/H100及多模型矩阵终态不复现，不以CPU公式核重开实验或晋级Evolve。
 
 对照来源：[habitats](../../../agent-research/2611.31160-habitats/README.md) · [alphaevolve](../../../agent-research/2506.13131-alphaevolve/README.md)
+
+### 自进化的改进信号有三个不同开关：目标、数据与估计器
+
+CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，EvalAlloc调整稀疏成绩到共同fitness尺度的推断与确认。APEX的Mixed不是普适难题标签，而是逐样本最近有效历史中的分歧；把None当失败或用最后k行会改变算法。样本配额N还必须转成新候选cell加父缺失cell的实际请求账本，不能据抽样数声称token或费用节省。缓存真实性、稀疏pass rate定义及外部LLM生成仍由真实系统证明；无效历史、配额不足须明确拒绝，不以便宜启发式代替。三项在本库均仅有局部组件，不证明完整提示优化能力，也不自动接入Evolve。
+
+对照来源：[apex-prompt](../../../agent-research/2606.11459-apex-prompt/README.md) · [crop](../../../agent-research/2604.14214-crop/README.md) · [evalalloc](../../../agent-research/2610.37276-evalalloc/README.md)
+
+### 源码公开、形式核验与经验准入是三种不同证据
+
+本次修正的是作者材料可用性，不是准入算法或本地能力。Verified Quantum Wiki的库/冻结规格在main，解在discoveries，已抽读成本界、Grover规格和challenge配置；规格里的sorry是待填挑战，不等于解已通过独立Comparator。本地仍没有Lean核验。与PASE的held-out validation严格改善、FGSE的迁移/证伪/归档损伤三门相比，形式规范核验提供的是另一类有条件保证，不能用源码链接替代任何一类执行证据。作者科学问题Comparator峰值230–233GB加swap进一步支持保留完整实验高成本终态；开源不触发自动重跑，原CPU诊断与指标不变。
+
+对照来源：[verified-quantum-wiki](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [pase](../../../agent-research/2611.14019-pase/README.md) · [fgse](../../../agent-research/2611.14326-fgse/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -716,9 +729,37 @@ HoMe的EMA/staleness/count/unresolved-error与uniform项寻找可行动失败，
 
     对照来源：[habitats](../../../agent-research/2611.31160-habitats/README.md) · [alphaevolve](../../../agent-research/2506.13131-alphaevolve/README.md)
 
+### APEX、CROP与EvalAlloc都节省调用，机制能互换吗？ {#cross-cross-nov29-apex}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。APEX由近期谱系成绩挑选区分候选的数据；CROP为提示优化加入准确性和长度双反馈；EvalAlloc拟合固定item参照并校准稀疏评测。它们分别改变数据选择、目标反馈和fitness估计，不是相同的省钱公式，也不能由局部测试比较能力。
+
+    **教学例子：** 教学例：把一题从Hard移到Mixed会改变APEX采样优先级；压缩同一回答的token属于CROP反馈；预测未测item并以实测覆盖预测属于EvalAlloc。三者的数字不能直接混算为费用收益。
+
+    对照来源：[apex-prompt](../../../agent-research/2606.11459-apex-prompt/README.md) · [crop](../../../agent-research/2604.14214-crop/README.md) · [evalalloc](../../../agent-research/2610.37276-evalalloc/README.md)
+
+### 作者现在发布了量子库和解，为什么本库仍不能把Verified Quantum Wiki与PASE/FGSE的准入组件称作已验证的研究Agent？ {#cross-cross-nov29-quantum-source-versus-proof}
+
+??? note "展开答案与例子"
+
+    **答案：** 源码可读解决材料可用性；本地是否真正执行独立验证仍需单独证据。Quantum组件没有跑Lean，PASE没有执行真实validation任务，FGSE没有构造或运行真实探针。三者的准入条件分别依赖形式规格、经验均分和分组风险证据，源码公开不能补齐这些外部执行，也不改变完整高成本终态。
+
+    **教学例子：** 教学例：下载到一份标称正确的Grover解，并不等于Comparator已在冻结规格下接受它；同样，PASE收到0.8分或FGSE收到三组分数不说明本地跑过相应Agent。必须把来源、核验运行与能力结果分别记录。
+
+    对照来源：[verified-quantum-wiki](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [pase](../../../agent-research/2611.14019-pase/README.md) · [fgse](../../../agent-research/2611.14326-fgse/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-29** · 纠正Verified Quantum Wiki旧的作者源码未发布结论，实核main库/规格与discoveries解；保留v1历史、原效果和0次本地Lean核验。对照PASE/FGSE重申来源、外部执行证据与准入保证不同。作者230–233GB加swap资源证据支持完整实验仍成本过高、不复现（审查DONE）；不重开或晋级。
+
+涉及：[verified-quantum-wiki](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [pase](../../../agent-research/2611.14019-pase/README.md) · [fgse](../../../agent-research/2611.14326-fgse/README.md)
+
+**2026-11-29** · 补录已有Google历史日期线索的APEX方法，区分动态数据选择、CROP目标反馈和EvalAlloc估计器。固定v1而非目录15.1%摘要；CPU谱系/预算/缓存核非完整能力，完整实验高成本不复现、审查DONE。
+
+涉及：[apex-prompt](../../../agent-research/2606.11459-apex-prompt/README.md) · [crop](../../../agent-research/2604.14214-crop/README.md) · [evalalloc](../../../agent-research/2610.37276-evalalloc/README.md)
 
 **2026-11-28** · 固定环境动力学而进化奖励目标，用受训练策略的全种群交叉适应度区分目标引发的真实行为；本地仅论文数学评价和选择。 完整实验成本过高，不复现（审查 DONE）；数学核非能力证据。
 
@@ -876,7 +917,7 @@ HoMe的EMA/staleness/count/unresolved-error与uniform项寻找可行动失败，
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 85 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 86 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -965,6 +1006,7 @@ HoMe的EMA/staleness/count/unresolved-error与uniform项寻找可行动失败，
 - [RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research](../../../agent-research/2611.32508-recurscibench/README.md)
 - [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](../../../agent-research/2611.34624-home/README.md)
 - [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../../../agent-research/2611.31160-habitats/README.md)
+- [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../../agent-research/2606.11459-apex-prompt/README.md)
 
 </details>
 

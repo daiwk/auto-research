@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "papers": {
+    "foundation-models:hfe": {
+      "questions": [
+        {
+          "id": "ceiling-is-not-consistency",
+          "level": "basics",
+          "question": "HFE为什么还要测family可靠性，单题接近满分不够吗？",
+          "answer": "单题平均正确率会掩盖重复调用和表面变体上的偶发失败。HFE每个family含一题seed和三个保持任务逻辑的变体，family pass^4要求四题各四次全对；family pass@4只要求16次里任意一次正确。变体可以有不同正确答案。",
+          "example": "教学例：四张不同排布的彩色字母图都考察指定字母取色。即使一个变体总读错，其他变体答对就能使family上限为1，却不能使全对可靠性大于0。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "without-replacement-family-product",
+          "level": "mechanism",
+          "question": "某题六次答对五次，pass^4为什么不是(5/6)^4？",
+          "answer": "论文从六个已观测rollout中无放回抽四个，全部正确的估计是C(5,4)/C(6,4)=1/3；独立有放回的概率幂不是同一估计。四题family先乘各题全对估计，再跨family平均，不能先平均正确次数。",
+          "example": "教学例：counts为[5,6,6,6]时family全对为1/3。一个全对family与一个全错family宏平均为1/2；把它们揉成[3,3,3,3]则会错误得到0。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "active-observation-versus-family-estimand",
+          "level": "comparison",
+          "question": "ProEval主动挑题能否直接用来提高HFE报告的可靠性分数？",
+          "answer": "ProEval用历史逐题相关性建立GP并主动收集信息，HFE定义完整family上的重复可靠性。只挑疑似失败或容易题再直接平均，会改变目标分布；需要保留相应估计合同，不能把挑题或少测产生的分数变化解释为模型更可靠。",
+          "example": "教学例：总体有十个family，主动只测两个视觉难例可帮助发现问题，但两者的均值不是十个family的HFE均值，也没有改变被测模型。",
+          "source_sections": [
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-29"
+        },
+        {
+          "id": "evaluator-counts-not-model-evidence",
+          "level": "implementation",
+          "question": "本地三seed数学核能验证HFE模型排名或自动judge吗？",
+          "answer": "不能。本地只有评估侧预先给出的正确次数和整family重采样，seed只是控制同一教学矩阵的bootstrap。模块不含题目、gold、生成或judge，不能测模型或排名；gold应只供隔离评分侧，不能传给actor。",
+          "example": "教学例：把一个全对family和一个全错family作为两行重采样，必须保留每行四个变体的关联；拆成八道独立题会伪造不同的区间。更换seed不产生新模型答案。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-29"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/foundation-models:hfe/ceiling-is-not-consistency": {
+      "source_sha256": "0094edd258470c6b68c011bbe43b0de2615aea559159771bf3c43a90148ed38c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why measure family reliability when single-prompt accuracy is near perfect?",
+        "answer": "Average prompt accuracy can hide failures across repeated calls and surface variants. Each HFE family has one seed and three task-preserving variants. Family pass^4 requires four correct draws on each of four prompts; family pass@4 requires only one success anywhere among 16 draws. Variants need not share an answer.",
+        "example": "Teaching example: four differently arranged colored-letter images test the same letter-color skill. If one variant always fails, successful siblings can still give a family ceiling of one, but the all-correct floor is zero."
+      }
+    },
+    "qa/foundation-models:hfe/without-replacement-family-product": {
+      "source_sha256": "daae417e862af112d143dc0d21f15457b5369edcf0e2b1dc48f79bfb9cdffede",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is pass^4 not (5/6)^4 for five correct responses out of six?",
+        "answer": "The paper estimates four all-correct draws without replacement from six observations: C(5,4)/C(6,4)=1/3. An independent with-replacement power is a different estimator. Multiply per-prompt all-correct estimates within each family before averaging families; do not average counts first.",
+        "example": "Teaching example: [5,6,6,6] has an all-correct family estimate of 1/3. One perfect and one entirely failed family average to 1/2; merging them into [3,3,3,3] would incorrectly yield zero."
+      }
+    },
+    "qa/foundation-models:hfe/active-observation-versus-family-estimand": {
+      "source_sha256": "616e6c3c23e99b0de43caee61ddabcfc84e1c0fd94e1581905321d6dcc85d3f8",
+      "reviewed": true,
+      "fields": {
+        "question": "Can ProEval's active item selection directly improve reported HFE reliability?",
+        "answer": "ProEval uses historical item correlations to build a GP and actively collect information. HFE defines repeated-call reliability over complete families. Directly averaging only suspected failures or easy items changes the target distribution. Preserve the relevant estimation contract rather than interpreting selection or fewer measurements as a more reliable model.",
+        "example": "Teaching example: choosing two visual failure-prone families from ten can find defects, but their mean is not the ten-family HFE mean, and selection has not changed the model."
+      }
+    },
+    "qa/foundation-models:hfe/evaluator-counts-not-model-evidence": {
+      "source_sha256": "f6f18f0cea08c92fec3991bc2896f364c6ed8f7685ef96dbd7f5ef4370bdd060",
+      "reviewed": true,
+      "fields": {
+        "question": "Do three local diagnostic seeds validate HFE model rankings or the automated judge?",
+        "answer": "No. The local code receives evaluator-supplied correctness counts and resamples whole families. Seeds only control bootstrap draws from one teaching matrix. There are no questions, gold answers, generation or judge, so it cannot evaluate or rank models. Gold belongs only on the isolated scoring side, never with the actor.",
+        "example": "Teaching example: resample a perfect family and a failed family as two intact rows. Splitting their eight prompts independently invents a different interval. Changing the seed does not generate new model answers."
+      }
+    }
+  }
+}

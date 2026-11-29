@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：评测采样、读出与可靠性
 
-[基础模型](index.md) / 116 个问题 · 29 篇论文
+[基础模型](index.md) / 120 个问题 · 30 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">116 个问题 · 29 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">120 个问题 · 30 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:hfe" data-paper-title="Humanity’s First Exam: Measuring the Reliability Floor of LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Humanity’s First Exam: Measuring the Reliability Floor of LLMs 基础模型 Google DeepMind 2026-11-24 一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，不要求答案相同。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。作者先从社交媒体失败案例等构建分类，创作新题，并要求校准模型至少出错一次； 完整实验成本过高，不复现（审查 DONE），不自动重试。诊断输入是四个教学控制family的正确次数，不是伪造模型输出。component_only / L1 CPU 评估侧数学核。没有被测模型、LLM judge、真实题目或 Agent；不是 HFE 分数、能力复现或 Evolve 晋级证据。完整实验成本过高，不复现（审查 DONE），不自动重试。prompt_metrics执行Eq.1；family_metrics执行Eq.2；summarize_families对完整四题family宏平均；family_cluster_intervals按family有放回抽簇并重算均值。  评测与可信度 多模态可靠性 重复采样与变体稳健性 基础模型 能力证据：评测采样、读出与可靠性 HFE为什么还要测family可靠性，单题接近满分不够吗？ 单题平均正确率会掩盖重复调用和表面变体上的偶发失败。HFE每个family含一题seed和三个保持任务逻辑的变体，family pass^4要求四题各四次全对；family pass@4只要求16次里任意一次正确。变体可以有不同正确答案。 教学例：四张不同排布的彩色字母图都考察指定字母取色。即使一个变体总读错，其他变体答对就能使family上限为1，却不能使全对可靠性大于0。 2026-11-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-hfe-bf17ffdb" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-1981cc46c0aa5f6a">HFE为什么还要测family可靠性，单题接近满分不够吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ahfe">Humanity’s First Exam: Measuring the Reliability Floor of LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-29 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>单题平均正确率会掩盖重复调用和表面变体上的偶发失败。HFE每个family含一题seed和三个保持任务逻辑的变体，family pass^4要求四题各四次全对；family pass@4只要求16次里任意一次正确。变体可以有不同正确答案。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：四张不同排布的彩色字母图都考察指定字母取色。即使一个变体总读错，其他变体答对就能使family上限为1，却不能使全对可靠性大于0。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf">原论文</a> · <a href="../../../../foundation-models/hfe/">实现解读</a> · <a href="#qa-1981cc46c0aa5f6a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:hfe" data-paper-title="Humanity’s First Exam: Measuring the Reliability Floor of LLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Humanity’s First Exam: Measuring the Reliability Floor of LLMs 基础模型 Google DeepMind 2026-11-24 一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，不要求答案相同。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。作者先从社交媒体失败案例等构建分类，创作新题，并要求校准模型至少出错一次； 完整实验成本过高，不复现（审查 DONE），不自动重试。诊断输入是四个教学控制family的正确次数，不是伪造模型输出。component_only / L1 CPU 评估侧数学核。没有被测模型、LLM judge、真实题目或 Agent；不是 HFE 分数、能力复现或 Evolve 晋级证据。完整实验成本过高，不复现（审查 DONE），不自动重试。prompt_metrics执行Eq.1；family_metrics执行Eq.2；summarize_families对完整四题family宏平均；family_cluster_intervals按family有放回抽簇并重算均值。  评测与可信度 多模态可靠性 重复采样与变体稳健性 基础模型 能力证据：评测采样、读出与可靠性 某题六次答对五次，pass^4为什么不是(5/6)^4？ 论文从六个已观测rollout中无放回抽四个，全部正确的估计是C(5,4)/C(6,4)=1/3；独立有放回的概率幂不是同一估计。四题family先乘各题全对估计，再跨family平均，不能先平均正确次数。 教学例：counts为[5,6,6,6]时family全对为1/3。一个全对family与一个全错family宏平均为1/2；把它们揉成[3,3,3,3]则会错误得到0。 2026-11-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1b4da245482af693">某题六次答对五次，pass^4为什么不是(5/6)^4？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ahfe">Humanity’s First Exam: Measuring the Reliability Floor of LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-29 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>论文从六个已观测rollout中无放回抽四个，全部正确的估计是C(5,4)/C(6,4)=1/3；独立有放回的概率幂不是同一估计。四题family先乘各题全对估计，再跨family平均，不能先平均正确次数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：counts为[5,6,6,6]时family全对为1/3。一个全对family与一个全错family宏平均为1/2；把它们揉成[3,3,3,3]则会错误得到0。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf">原论文</a> · <a href="../../../../foundation-models/hfe/">实现解读</a> · <a href="#qa-1b4da245482af693">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:hfe" data-paper-title="Humanity’s First Exam: Measuring the Reliability Floor of LLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Humanity’s First Exam: Measuring the Reliability Floor of LLMs 基础模型 Google DeepMind 2026-11-24 一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，不要求答案相同。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。作者先从社交媒体失败案例等构建分类，创作新题，并要求校准模型至少出错一次； 完整实验成本过高，不复现（审查 DONE），不自动重试。诊断输入是四个教学控制family的正确次数，不是伪造模型输出。component_only / L1 CPU 评估侧数学核。没有被测模型、LLM judge、真实题目或 Agent；不是 HFE 分数、能力复现或 Evolve 晋级证据。完整实验成本过高，不复现（审查 DONE），不自动重试。prompt_metrics执行Eq.1；family_metrics执行Eq.2；summarize_families对完整四题family宏平均；family_cluster_intervals按family有放回抽簇并重算均值。  评测与可信度 多模态可靠性 重复采样与变体稳健性 基础模型 能力证据：评测采样、读出与可靠性 ProEval主动挑题能否直接用来提高HFE报告的可靠性分数？ ProEval用历史逐题相关性建立GP并主动收集信息，HFE定义完整family上的重复可靠性。只挑疑似失败或容易题再直接平均，会改变目标分布；需要保留相应估计合同，不能把挑题或少测产生的分数变化解释为模型更可靠。 教学例：总体有十个family，主动只测两个视觉难例可帮助发现问题，但两者的均值不是十个family的HFE均值，也没有改变被测模型。 2026-11-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-627201ed14b4f6f9">ProEval主动挑题能否直接用来提高HFE报告的可靠性分数？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ahfe">Humanity’s First Exam: Measuring the Reliability Floor of LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-29 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ProEval用历史逐题相关性建立GP并主动收集信息，HFE定义完整family上的重复可靠性。只挑疑似失败或容易题再直接平均，会改变目标分布；需要保留相应估计合同，不能把挑题或少测产生的分数变化解释为模型更可靠。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：总体有十个family，主动只测两个视觉难例可帮助发现问题，但两者的均值不是十个family的HFE均值，也没有改变被测模型。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf">原论文</a> · <a href="../../../../foundation-models/hfe/">实现解读</a> · <a href="#qa-627201ed14b4f6f9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:hfe" data-paper-title="Humanity’s First Exam: Measuring the Reliability Floor of LLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Humanity’s First Exam: Measuring the Reliability Floor of LLMs 基础模型 Google DeepMind 2026-11-24 一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，不要求答案相同。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。作者先从社交媒体失败案例等构建分类，创作新题，并要求校准模型至少出错一次； 完整实验成本过高，不复现（审查 DONE），不自动重试。诊断输入是四个教学控制family的正确次数，不是伪造模型输出。component_only / L1 CPU 评估侧数学核。没有被测模型、LLM judge、真实题目或 Agent；不是 HFE 分数、能力复现或 Evolve 晋级证据。完整实验成本过高，不复现（审查 DONE），不自动重试。prompt_metrics执行Eq.1；family_metrics执行Eq.2；summarize_families对完整四题family宏平均；family_cluster_intervals按family有放回抽簇并重算均值。  评测与可信度 多模态可靠性 重复采样与变体稳健性 基础模型 能力证据：评测采样、读出与可靠性 本地三seed数学核能验证HFE模型排名或自动judge吗？ 不能。本地只有评估侧预先给出的正确次数和整family重采样，seed只是控制同一教学矩阵的bootstrap。模块不含题目、gold、生成或judge，不能测模型或排名；gold应只供隔离评分侧，不能传给actor。 教学例：把一个全对family和一个全错family作为两行重采样，必须保留每行四个变体的关联；拆成八道独立题会伪造不同的区间。更换seed不产生新模型答案。 2026-11-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-cc5348d48692cde9">本地三seed数学核能验证HFE模型排名或自动judge吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ahfe">Humanity’s First Exam: Measuring the Reliability Floor of LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-29 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。本地只有评估侧预先给出的正确次数和整family重采样，seed只是控制同一教学矩阵的bootstrap。模块不含题目、gold、生成或judge，不能测模型或排名；gold应只供隔离评分侧，不能传给actor。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把一个全对family和一个全错family作为两行重采样，必须保留每行四个变体的关联；拆成八道独立题会伪造不同的区间。更换seed不产生新模型答案。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf">原论文</a> · <a href="../../../../foundation-models/hfe/">实现解读</a> · <a href="#qa-cc5348d48692cde9">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:disco" data-paper-title="Reliable Behavior Discovery via False Discovery Rate Control" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Reliable Behavior Discovery via False Discovery Rate Control 基础模型 Google DeepMind 2026-11-20 行为发现寻找的是可重复的输入—输出规律，而不是几条显眼失败案例。不断挑选假设、查询模型、观察结果再换假设会产生选择偏差；即使每个单项检验都控制错误，也不能直接保证最终发现集合的FDR。DISCO通过冻结e-process和限制选择器只能看粗分箱状态，允许最终以实际测试假设数运行eBH，而不总以保守的预设上界加权。每次为一个假设生成独立查询批，取得有效p值并更新其e-process。达到或累计轮就冻结，不能再查询。二分箱版本只把低于阈值的A、高于或等于阈值的H及轮数历史交给选择器； 完整实验：成本过高，不复现（审查 DONE）。诊断只使用明确给定的合成p值流与已知null分布，检查冻结、预算、接口隔离、边界、无条件与条件证书。L1统计核心组件，diagnostic only；不是LLM行为发现能力或完整论文复现。纯CPU，不接Evolve晋级。完整实验：成本过高，不复现（审查 DONE）。实现log_p_to_e、Eq.2 step-up、Disco的冻结与粗状态选择接口、Eq.4小型有限null分布的路径枚举，以及Theorem 1/2的未boosted二分箱证书。路径枚举是对所给有限分布的穷举，使用浮点求和；不是未经置信校正的Monte Carlo估计。  评测与可靠性 行为发现与错误发现率控制 基础模型 能力证据：评测采样、读出与可靠性 DISCO为什么不能把几条明显失败案例直接算成可靠的行为发现？ 行为发现声称的是可重复的输入—输出规律，不是存在一个失败案例。FDR约束最终被拒绝假设集合中的误发现比例的期望；挑出最惊讶的例子没有给出这个多重检验保证。 教学例：发现集合有10条规律，其中2条其实不存在，则该次FDP为2/10；FDR还要对发现过程的重复运行取期望，不能把这一个比例当已知真值。 2026-11-23">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
 <span id="paper-foundation-models-disco-c89868ac" class="ar-learning-paper-anchor"></span>

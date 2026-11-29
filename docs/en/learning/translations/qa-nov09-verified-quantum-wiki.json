@@ -29,11 +29,11 @@
       }
     },
     "qa/agent-research:verified-quantum-wiki/typed-receipt-is-not-proof": {
-      "source_sha256": "807d01c5acff3fc7adeba440155b9ffe46fc74a03629e8f6f803802b53dbbf51",
+      "source_sha256": "9b2522a188677655a9ac3fabd8b9e3d2ef64f46c61e638b59c6ecaa5068b8f33",
       "reviewed": true,
       "fields": {
         "question": "Does constructing an ExternalComparatorResult and passing admission establish formal verification of a quantum program?",
-        "answer": "No. The object is an interface to a trusted external verifier; it neither runs Lean nor authenticates evidence. A real host must independently verify the candidate and authenticate the source before supplying the result. CPU fixtures test bindings, failure rejection, and thresholds only. The number of actual Lean proofs verified is zero.",
+        "answer": "No. The object is an interface to a trusted external verifier; it neither runs Lean nor authenticates evidence. A real host must independently verify the candidate and authenticate the source before supplying the result. CPU fixtures test bindings, failure rejection, and thresholds only. The number of actual Lean proofs verified is zero. On November 29, 2026, the authors' main library/specifications and discoveries solution sources were confirmed readable, without compiling or checking them. Public source neither upgrades the local admission rule to formal-verification capability nor automatically reopens the costly full experiment.",
         "example": "Teaching example: Reusing an old proof receipt for a new artifact is rejected on its hash mismatch even if every flag is true. If a malicious caller forges both hashes and flags, this component cannot detect it; an external trusted boundary must prevent that."
       }
     }

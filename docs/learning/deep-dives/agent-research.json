@@ -1989,11 +1989,13 @@
         {
           "paper": "agent-research:verified-quantum-wiki",
           "position": "由独立验证器核对冻结规范，再按成本改善或代码缩短门槛将候选写入共享知识库。",
-          "tradeoff": "形式证明依赖所写规格，并不是留出任务的能力比较。本地只消费外部核验结果执行合入门槛，不验证 Lean。",
+          "tradeoff": "形式证明依赖所写规格，不等于留出任务能力比较。作者库、规格和解已公开，但本地仍只消费外部结果执行合入门槛，实际 Lean 验证数为零；高成本全流程不重开。",
           "sections": [
             "核心公式",
             "数据协议与代码映射",
-            "结果、负控与边界"
+            "结果、负控与边界",
+            "作者源码现状与本地边界（2026-11-29 复核）",
+            "高成本完整实验"
           ]
         },
         {
@@ -2415,6 +2417,19 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:apex-prompt",
+          "position": "用提示谱系中逐样本最近k个有效二元结果动态分层，Mixed错误驱动变异，Mixed-unknown与正负配额驱动候选比较；本地仅CPU计划和缓存核。",
+          "tradeoff": "CROP改变准确性/长度反馈目标，EvalAlloc拟合固定item响应参照并校准fitness；APEX只改变数据选择，不应把三者局部诊断混成统一费用或能力排名。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与未规定情形",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2739,6 +2754,24 @@
           "papers": [
             "agent-research:habitats",
             "agent-research:alphaevolve"
+          ]
+        },
+        {
+          "title": "自进化的改进信号有三个不同开关：目标、数据与估计器",
+          "body": "CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，EvalAlloc调整稀疏成绩到共同fitness尺度的推断与确认。APEX的Mixed不是普适难题标签，而是逐样本最近有效历史中的分歧；把None当失败或用最后k行会改变算法。样本配额N还必须转成新候选cell加父缺失cell的实际请求账本，不能据抽样数声称token或费用节省。缓存真实性、稀疏pass rate定义及外部LLM生成仍由真实系统证明；无效历史、配额不足须明确拒绝，不以便宜启发式代替。三项在本库均仅有局部组件，不证明完整提示优化能力，也不自动接入Evolve。",
+          "papers": [
+            "agent-research:apex-prompt",
+            "agent-research:crop",
+            "agent-research:evalalloc"
+          ]
+        },
+        {
+          "title": "源码公开、形式核验与经验准入是三种不同证据",
+          "body": "本次修正的是作者材料可用性，不是准入算法或本地能力。Verified Quantum Wiki的库/冻结规格在main，解在discoveries，已抽读成本界、Grover规格和challenge配置；规格里的sorry是待填挑战，不等于解已通过独立Comparator。本地仍没有Lean核验。与PASE的held-out validation严格改善、FGSE的迁移/证伪/归档损伤三门相比，形式规范核验提供的是另一类有条件保证，不能用源码链接替代任何一类执行证据。作者科学问题Comparator峰值230–233GB加swap进一步支持保留完整实验高成本终态；开源不触发自动重跑，原CPU诊断与指标不变。",
+          "papers": [
+            "agent-research:verified-quantum-wiki",
+            "agent-research:pase",
+            "agent-research:fgse"
           ]
         }
       ],
@@ -3145,9 +3178,31 @@
             "agent-research:habitats",
             "agent-research:alphaevolve"
           ]
+        },
+        {
+          "id": "cross-nov29-apex",
+          "question": "APEX、CROP与EvalAlloc都节省调用，机制能互换吗？",
+          "answer": "不能。APEX由近期谱系成绩挑选区分候选的数据；CROP为提示优化加入准确性和长度双反馈；EvalAlloc拟合固定item参照并校准稀疏评测。它们分别改变数据选择、目标反馈和fitness估计，不是相同的省钱公式，也不能由局部测试比较能力。",
+          "example": "教学例：把一题从Hard移到Mixed会改变APEX采样优先级；压缩同一回答的token属于CROP反馈；预测未测item并以实测覆盖预测属于EvalAlloc。三者的数字不能直接混算为费用收益。",
+          "papers": [
+            "agent-research:apex-prompt",
+            "agent-research:crop",
+            "agent-research:evalalloc"
+          ]
+        },
+        {
+          "id": "cross-nov29-quantum-source-versus-proof",
+          "question": "作者现在发布了量子库和解，为什么本库仍不能把Verified Quantum Wiki与PASE/FGSE的准入组件称作已验证的研究Agent？",
+          "answer": "源码可读解决材料可用性；本地是否真正执行独立验证仍需单独证据。Quantum组件没有跑Lean，PASE没有执行真实validation任务，FGSE没有构造或运行真实探针。三者的准入条件分别依赖形式规格、经验均分和分组风险证据，源码公开不能补齐这些外部执行，也不改变完整高成本终态。",
+          "example": "教学例：下载到一份标称正确的Grover解，并不等于Comparator已在冻结规格下接受它；同样，PASE收到0.8分或FGSE收到三组分数不说明本地跑过相应Agent。必须把来源、核验运行与能力结果分别记录。",
+          "papers": [
+            "agent-research:verified-quantum-wiki",
+            "agent-research:pase",
+            "agent-research:fgse"
+          ]
         }
       ],
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "reviewed_papers": [
         "agent-research:verified-quantum-wiki",
         "agent-research:rsi-opt",
@@ -3233,7 +3288,8 @@
         "agent-research:morse",
         "agent-research:recurscibench",
         "agent-research:home",
-        "agent-research:habitats"
+        "agent-research:habitats",
+        "agent-research:apex-prompt"
       ],
       "updates": [
         {
@@ -3791,6 +3847,34 @@
             "agent-research:alphaevolve": "26aa215ad685d1a70d49041d3417204d5ba1049d98234341e9607f73abd8ac09"
           },
           "summary": "固定环境动力学而进化奖励目标，用受训练策略的全种群交叉适应度区分目标引发的真实行为；本地仅论文数学评价和选择。 完整实验成本过高，不复现（审查 DONE）；数学核非能力证据。"
+        },
+        {
+          "date": "2026-11-29",
+          "papers": [
+            "agent-research:apex-prompt",
+            "agent-research:crop",
+            "agent-research:evalalloc"
+          ],
+          "source_revisions": {
+            "agent-research:apex-prompt": "cc4733557771c60c3ddfb15ac0e8ef34ecd78cd91407a91ed1730f5afd9b4585",
+            "agent-research:crop": "55e2954ae4dbabbd3ba050aa41c7af7f7b8149fa94df72381fa7e870fb17baa2",
+            "agent-research:evalalloc": "04e5b9c3cea405eb2244d2e0f4f062a70ae83b5076595524c750a99f4b3629be"
+          },
+          "summary": "补录已有Google历史日期线索的APEX方法，区分动态数据选择、CROP目标反馈和EvalAlloc估计器。固定v1而非目录15.1%摘要；CPU谱系/预算/缓存核非完整能力，完整实验高成本不复现、审查DONE。"
+        },
+        {
+          "date": "2026-11-29",
+          "papers": [
+            "agent-research:verified-quantum-wiki",
+            "agent-research:pase",
+            "agent-research:fgse"
+          ],
+          "source_revisions": {
+            "agent-research:verified-quantum-wiki": "d91cd634e224853fb3e27a92616d0ee51f9c8c51a014fdbc8a02897a41f2c603",
+            "agent-research:pase": "e741421c8f476b55e2800a43f637417869df821847d270cc4f2ba1c5fa5fed04",
+            "agent-research:fgse": "9caa7552e0d61e3278ab9656b244e3285659e1729284b9c838cfdda2a413a8d9"
+          },
+          "summary": "纠正Verified Quantum Wiki旧的作者源码未发布结论，实核main库/规格与discoveries解；保留v1历史、原效果和0次本地Lean核验。对照PASE/FGSE重申来源、外部执行证据与准入保证不同。作者230–233GB加swap资源证据支持完整实验仍成本过高、不复现（审查DONE）；不重开或晋级。"
         }
       ]
     },

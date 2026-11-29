@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:hfe/ceiling-is-not-consistency": {
+      "source_sha256": "0094edd258470c6b68c011bbe43b0de2615aea559159771bf3c43a90148ed38c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why measure family reliability when single-prompt accuracy is near perfect?",
+        "answer": "Average prompt accuracy can hide failures across repeated calls and surface variants. Each HFE family has one seed and three task-preserving variants. Family pass^4 requires four correct draws on each of four prompts; family pass@4 requires only one success anywhere among 16 draws. Variants need not share an answer.",
+        "example": "Teaching example: four differently arranged colored-letter images test the same letter-color skill. If one variant always fails, successful siblings can still give a family ceiling of one, but the all-correct floor is zero."
+      }
+    },
+    "qa/foundation-models:hfe/without-replacement-family-product": {
+      "source_sha256": "daae417e862af112d143dc0d21f15457b5369edcf0e2b1dc48f79bfb9cdffede",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is pass^4 not (5/6)^4 for five correct responses out of six?",
+        "answer": "The paper estimates four all-correct draws without replacement from six observations: C(5,4)/C(6,4)=1/3. An independent with-replacement power is a different estimator. Multiply per-prompt all-correct estimates within each family before averaging families; do not average counts first.",
+        "example": "Teaching example: [5,6,6,6] has an all-correct family estimate of 1/3. One perfect and one entirely failed family average to 1/2; merging them into [3,3,3,3] would incorrectly yield zero."
+      }
+    },
+    "qa/foundation-models:hfe/active-observation-versus-family-estimand": {
+      "source_sha256": "616e6c3c23e99b0de43caee61ddabcfc84e1c0fd94e1581905321d6dcc85d3f8",
+      "reviewed": true,
+      "fields": {
+        "question": "Can ProEval's active item selection directly improve reported HFE reliability?",
+        "answer": "ProEval uses historical item correlations to build a GP and actively collect information. HFE defines repeated-call reliability over complete families. Directly averaging only suspected failures or easy items changes the target distribution. Preserve the relevant estimation contract rather than interpreting selection or fewer measurements as a more reliable model.",
+        "example": "Teaching example: choosing two visual failure-prone families from ten can find defects, but their mean is not the ten-family HFE mean, and selection has not changed the model."
+      }
+    },
+    "qa/foundation-models:hfe/evaluator-counts-not-model-evidence": {
+      "source_sha256": "f6f18f0cea08c92fec3991bc2896f364c6ed8f7685ef96dbd7f5ef4370bdd060",
+      "reviewed": true,
+      "fields": {
+        "question": "Do three local diagnostic seeds validate HFE model rankings or the automated judge?",
+        "answer": "No. The local code receives evaluator-supplied correctness counts and resamples whole families. Seeds only control bootstrap draws from one teaching matrix. There are no questions, gold answers, generation or judge, so it cannot evaluate or rank models. Gold belongs only on the isolated scoring side, never with the actor.",
+        "example": "Teaching example: resample a perfect family and a failed family as two intact rows. Splitting their eight prompts independently invents a different interval. Changing the seed does not generate new model answers."
+      }
+    }
+  }
+}
