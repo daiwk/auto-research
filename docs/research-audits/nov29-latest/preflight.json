@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch": "2026-11-29-google-source-followups",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "cost_basis": "Only CPU evaluation-side bookkeeping/mathematics on explicit small histories/counts. APEX full5000-call multi-task/multi-model/multi-seed campaign with27B/API models and HFE169728 public/private-prompt generations across52 model configurations exceed the bounded single-A100/A30-or-Mac scope. Full campaigns terminal high-cost not-reproduced/reviewDONE. No model inference, API, gold-reading policy or Evolve promotion. Verified Quantum code-release correction is documentation-only and does not reopen its high-cost Lean/model discovery campaign.",
+  "components": {
+    "apex-prompt": {"domain": "agent-research", "module": "agent_research/apex_prompt.py", "cuda": false, "evaluation_tier": "l1_mechanism"},
+    "hfe": {"domain": "foundation-models", "module": "foundation_models/hfe.py", "cuda": false, "evaluation_tier": "l1_mechanism"}
+  }
+}
