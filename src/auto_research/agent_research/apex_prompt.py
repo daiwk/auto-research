@@ -323,10 +323,12 @@ def diagnostic(seed: int = 42, device: str = "cpu") -> dict:
         "history_updated_without_duplicate_parent": len(result.history.rows) == 4
         and result.history.current_prompt == "child",
     }
-    return {"seed": seed, "device": "cpu", "diagnostic_only": True,
-            "self_checks": checks, "evaluation_items": len(plan.evaluation_ids),
+    metrics = {"evaluation_items": len(plan.evaluation_ids),
             "planned_evaluation_cells": plan.evaluation_calls,
             "cached_parent_cells": len(plan.current_cache_hits),
             "positive_quota": len(plan.positive), "negative_quota": len(plan.negative),
-            "anchor_after_success": result.alpha, "model_calls_executed": 0,
+            "anchor_after_success": result.alpha, "model_calls_executed": 0}
+    return {"seed": seed, "device": "cpu", "evaluation_tier": "l1_mechanism",
+            "diagnostic_only": True, "checks": checks, "metrics": metrics,
+            "self_checks": checks, **metrics,
             "training_executed": False, "evolve_integrated": False}

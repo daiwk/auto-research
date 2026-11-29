@@ -224,6 +224,15 @@ def test_diagnostic_is_cpu_only_fixed_score_control(seed):
     assert result == diagnostic(seed)
 
 
+def test_uniform_diagnostic_return_contract():
+    result = diagnostic(42)
+    assert result["evaluation_tier"] == "l1_mechanism"
+    assert result["checks"] == result["self_checks"]
+    assert all(type(value) in (int, float) and math.isfinite(value)
+               for value in result["metrics"].values())
+    assert all(result[key] == value for key, value in result["metrics"].items())
+
+
 @pytest.mark.parametrize("kwargs", [{"device": "cuda"}, {"seed": True}, {"seed": 2**32}])
 def test_diagnostic_rejects_gpu_or_invalid_seed(kwargs):
     with pytest.raises(ValueError):
