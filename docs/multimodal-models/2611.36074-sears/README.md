@@ -29,11 +29,13 @@ flowchart LR
  E --> F["任务概率按root求和；混LoRA算子与projector输出"]
 ```
 
+<!-- paper-figure:start -->
 ### 原论文关键图
 
 [![原论文 Figure 2：SEARS 路由、ARS 与推理](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.36074v1#page=5)
 
 > 原论文 Figure 2，全图与完整图注保留。图片来自[原论文](https://arxiv.org/pdf/2611.36074v1)，版权归原作者所有。[来源记录](assets/provenance.json)。图中训练链路不是本地已实现行为。
+<!-- paper-figure:end -->
 
 ### 核心公式
 

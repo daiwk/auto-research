@@ -219,7 +219,7 @@
       }
     },
     "dive/foundation-models/training-budget/update/2026-11-30/11": {
-      "source_sha256": "ab9a4dbfde16e1568db4179c5dba38f37dd57a5b6bdbe5c3f7e712b839cc8e83",
+      "source_sha256": "b7f0869f2270fd2a10bcace9d321ac14b45a0cfb9cac2e3ae8910077e1115be4",
       "reviewed": true,
       "fields": {
         "summary": "Add Meta's November26 first publication, distinguishing mixture intervention from progress forecasting, scale-family/offset assumptions and data isolation. CPU L1 curve arithmetic only; the full multi-scale training campaign is not reproduced for excessive cost, review DONE."
@@ -251,7 +251,7 @@
       }
     },
     "dive/multimodal-models/alignment-interfaces/update/2026-11-30/13": {
-      "source_sha256": "f78e861007b5ffc4c7ae1688a4dacc0f147326f492571e5498d05ffac2cee6a2",
+      "source_sha256": "9a76e863ce4acc74ef09ec5f5e11aebb74e50bece37d7bf04427c53cf71f1429",
       "reviewed": true,
       "fields": {
         "summary": "Add Xidian SEARS's November26 first publication. Distinguish visual interfacing from root access and ARS retention, including median conventions, emptyU+, output mixing and SVD error. CPU L1 external-input kernel only; full sequential 7B training is not reproduced for excessive cost, review DONE."

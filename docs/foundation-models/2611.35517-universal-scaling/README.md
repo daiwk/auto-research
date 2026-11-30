@@ -28,11 +28,13 @@ flowchart LR
  D --> E["隔离尺度轨迹预测；最后评分"]
 ```
 
+<!-- paper-figure:start -->
 ### 原论文关键图
 
 [![原论文 Figure 2：不同学习率 schedule 对应不同轨迹](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.35517v1#page=5)
 
 > 原论文 Figure 2，保留四个子图、坐标与完整图注。图片来自[原论文](https://arxiv.org/pdf/2611.35517v1)，版权归原作者所有；图示曲线不是本地测量。[来源记录](assets/provenance.json)。
+<!-- paper-figure:end -->
 
 ### 核心公式
 

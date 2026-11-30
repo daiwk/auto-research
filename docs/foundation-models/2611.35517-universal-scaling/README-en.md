@@ -1,4 +1,4 @@
-<!-- source-sha256: 130370478759aa031064441a1c6fcffc1277c144ee77c5c9e9c26f028698c409 -->
+<!-- source-sha256: 17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b -->
 # Universal scaling law
 
 [简体中文](README.md)
@@ -31,11 +31,13 @@ flowchart LR
  D --> E["Predict isolated scale; score last"]
 ```
 
+<!-- paper-figure:start -->
 ### Original figure
 
 [![Original Figure 2: schedule-dependent trajectories](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.35517v1#page=5)
 
 > Original Figure 2, including all four panels, axes and complete caption. 图片来自[原论文](https://arxiv.org/pdf/2611.35517v1)，版权归原作者所有. These are paper curves, not local measurements. [Provenance](assets/provenance.json).
+<!-- paper-figure:end -->
 
 ### Core equations
 

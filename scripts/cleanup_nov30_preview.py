@@ -32,6 +32,9 @@ def main():
     protected = {ROOT / value for value in pending if value and (ROOT / value).is_file()}
     proof = json.loads((AUDIT / "frozen-sources.json").read_text())
     protected.update(ROOT / path for path in proof["source_sha256"])
+    protected.update(p for p in AUDIT.rglob("*") if p.is_file())
+    for paper in json.loads((AUDIT / "task-scope.json").read_text())["papers"]:
+        protected.update(p for p in (ROOT / "docs" / paper["detail_path"]).parent.rglob("*") if p.is_file())
     protected.update(p for p in CACHE.rglob("*") if p.is_file() and not p.is_relative_to(TARGET))
     protected.discard(AUDIT / "cleanup.json")
     before = {str(p.relative_to(ROOT)): sha(p) for p in sorted(protected)}

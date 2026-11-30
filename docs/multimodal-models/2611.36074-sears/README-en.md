@@ -1,4 +1,4 @@
-<!-- source-sha256: 4e47aa62cd55874c734c0cddc679f9bf274c5fa2909b023736590afd57c8efa0 -->
+<!-- source-sha256: c6585261a102061d4e075134097f2b14679cafaeb0cd8e8fb7ae02e4d3a347de -->
 # SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning
 
 [简体中文](README.md)
@@ -32,11 +32,13 @@ flowchart LR
  E --> F["Sum task probabilities by root; mix operators and outputs"]
 ```
 
+<!-- paper-figure:start -->
 ### Original figure
 
 [![Original Figure 2: SEARS routing, ARS and inference](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.36074v1#page=5)
 
 > Complete original Figure 2 and caption preserved. 图片来自[原论文](https://arxiv.org/pdf/2611.36074v1)，版权归原作者所有. [Provenance](assets/provenance.json). Its training pipeline is not locally implemented behavior.
+<!-- paper-figure:end -->
 
 ### Core equations
 

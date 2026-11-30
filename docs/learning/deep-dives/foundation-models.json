@@ -2005,7 +2005,7 @@
             "foundation-models:data-mixing-laws"
           ],
           "source_revisions": {
-            "foundation-models:universal-scaling": "130370478759aa031064441a1c6fcffc1277c144ee77c5c9e9c26f028698c409",
+            "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b",
             "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
           },
           "summary": "补入Meta11月26日新首发Universal scaling law，区分配比干预与进程预测，明确共享family/offset假设和train/validation/test隔离；仅CPU L1曲线核，完整多尺度训练高成本不复现（审查 DONE）。"

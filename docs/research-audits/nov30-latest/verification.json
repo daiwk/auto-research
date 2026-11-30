@@ -1,6 +1,78 @@
 {
   "schema_version": 1,
-  "status": "verification_in_progress",
-  "ci": "not_submitted",
-  "claims": "No pending check is claimed as passed."
+  "status": "applicable_local_gates_passed_after_documentation_fixes",
+  "reviewed_on": "2026-11-30",
+  "pull_request": "https://github.com/daiwk/auto-research/pull/269",
+  "ci": {
+    "status_at_this_commit": "pending_final_head",
+    "final_ci_success_claimed": false,
+    "policy": "Inspect the live PR checks for the final commit; this receipt does not claim pending CI passed. PR deploy is skipped by configuration, not a deployment."
+  },
+  "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+  "executed_source_files": 13,
+  "cpu_components": 9,
+  "seeds": [42, 43, 44],
+  "actual_cpu_seconds": 0.18743933364748955,
+  "cuda_components": 0,
+  "gpu_runs": 0,
+  "model_or_training_data_downloads": 0,
+  "model_api_calls": 0,
+  "local_test_results": {
+    "final_integrated_regression": {
+      "command": "PYTHONPATH=src:scripts python -m pytest tests/test_nov30_*.py tests/test_paper_discovery_audit.py tests/test_docs_math.py tests/test_english_docs.py tests/test_english_browse_catalogs.py tests/test_english_learning_sources.py tests/test_learning_deep_dives.py tests/test_english_learning_pages.py",
+      "tests": 377,
+      "passed": 377,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 32.399,
+      "private_xml": ".cache/nov30-latest/final-integrated-regression.xml"
+    },
+    "initial_full_suite": {
+      "passed": 9575,
+      "failed": 3,
+      "skipped": 13,
+      "seconds": 577.57,
+      "private_xml": ".cache/nov30-latest/full-suite.xml",
+      "private_log": ".cache/nov30-latest/full-suite.log",
+      "not_claimed_passed": true,
+      "failures": [
+        "SWE-sweep currency dollar sign was parsed as an unmatched inline formula; rewritten as the same amount in words.",
+        "English catalog consistency ran during a renderer/generator update; final generated catalogs and all English gates were subsequently checked together.",
+        "Universal Scaling and SEARS had original figures/provenance but lacked the standard figure boundary markers. Added markers only; no body, figure or algorithm change."
+      ],
+      "resolution": "All three affected contracts pass in the final377-test regression. Current full-suite acceptance is delegated to final-head PR CI, not inferred from this initial failed run."
+    },
+    "other_runs": "Pre-freeze263, component/document293, delivery/learning44, formatting38 and final-document45 checks passed with overlapping scopes; counts are not added as unique tests. Independent source/formula, raw-to-metric, bilingual QA/deep and24 English catalog reviews found no remaining blocker."
+  },
+  "local_gates_passed": [
+    "ruff check src tests scripts",
+    "python -m compileall -q src tests scripts; new helper scripts checked again after editing",
+    "scripts/curate_nov30_latest_evidence.py --check: nine frozen CPU artifacts, zero CUDA/capability promotion",
+    "scripts/audit_paper_coverage.py --strict: closed",
+    "scripts/manage_paper_specs.py check and validate",
+    "scripts/audit_fidelity_boundaries.py --check",
+    "scripts/audit_platform_completion.py",
+    "scripts/validate_gpu_evidence.py",
+    "scripts/check_minimal_install.py",
+    "scripts/reconcile_discovery_implementation.py --check: unchanged watermark register",
+    "scripts/migrate_metric_schema_v2.py:1295 audited,0 updates",
+    "research manifest/catalog/learning/public-dashboard generators; English write/require-complete/base gate",
+    "git diff --check"
+  ],
+  "strict_local_docs_build": {
+    "passed": true,
+    "seconds": 90.63,
+    "private_log": ".cache/nov30-latest/docs-build-final.log",
+    "scope_note": "The last local build preceded the final comment-only figure-marker patch. That patch is covered by strict coverage and the final377-test regression; the final-head CI repeats the full strict build. No claim of an additional local build."
+  },
+  "integrity": {
+    "executed_sources_unchanged_after_freeze": true,
+    "raw_results_and_failures_retained": true,
+    "gold_answer_agent_access": false,
+    "capability_reproductions": 0,
+    "evolve_promotions": 0,
+    "review_watermark_unchanged": "2026-11-15",
+    "old_session_records_loaded": false,
+    "outer_existing_changes_preserved": true
+  }
 }

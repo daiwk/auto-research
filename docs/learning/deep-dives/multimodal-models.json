@@ -755,7 +755,7 @@
             "foundation-models:llava"
           ],
           "source_revisions": {
-            "multimodal-models:sears": "4e47aa62cd55874c734c0cddc679f9bf274c5fa2909b023736590afd57c8efa0",
+            "multimodal-models:sears": "c6585261a102061d4e075134097f2b14679cafaeb0cd8e8fb7ae02e4d3a347de",
             "foundation-models:llava": "8ff92bf3f10caa2c246ccbb054c2f1a29c5e792ce61ec1495f3dabc44a9bd71f"
           },
           "summary": "补入西电SEARS11月26日首发，区分VLM视觉接口与持续适配的root访问/ARS保留；记录两种median、空U+、projector输出混合和SVD误差。仅CPU L1外部输入核，完整7B多任务训练成本过高，不复现（审查 DONE）。"

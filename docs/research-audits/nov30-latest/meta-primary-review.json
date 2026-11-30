@@ -47,7 +47,8 @@
       "tests": "75 component/documentation cases passed with repository .venv python -m pytest; ruff passed. Frozen nine-component CPU batch at seeds42/43/44 passed every check;0.18743933364748955seconds is the entire27-call batch, not this component duration or model training.",
       "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
       "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
-      "component_metrics": "docs/foundation-models/2611.35517-universal-scaling/metrics/component-cpu-seeds42-44.json"
+      "component_metrics": "docs/foundation-models/2611.35517-universal-scaling/metrics/component-cpu-seeds42-44.json",
+      "readme_sha256": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b"
     },
     {
       "identity": "multimodal-models:sears",
@@ -92,7 +93,8 @@
       "tests": "75 component/documentation cases passed with repository .venv python -m pytest; ruff passed. Frozen nine-component CPU batch at seeds42/43/44 passed every check;0.18743933364748955seconds is the entire27-call batch, not this component duration or model training.",
       "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
       "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
-      "component_metrics": "docs/multimodal-models/2611.36074-sears/metrics/component-cpu-seeds42-44.json"
+      "component_metrics": "docs/multimodal-models/2611.36074-sears/metrics/component-cpu-seeds42-44.json",
+      "readme_sha256": "c6585261a102061d4e075134097f2b14679cafaeb0cd8e8fb7ae02e4d3a347de"
     },
     {
       "identity": "multimodal-models:weakness-targeted-rwr",
