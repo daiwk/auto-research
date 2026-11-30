@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "batch": "2026-11-30-late-arriving-nov26-papers",
+  "reviewed_on": "2026-11-30",
+  "base_commit": "8825f2c9e3e1070cee216e42283856c183fd826f",
+  "accepted_arxiv_ids": ["2611.35395", "2611.35508", "2611.35517", "2611.35551", "2611.35589", "2611.35456", "2611.36074", "2611.36026", "2611.35443", "2611.36016", "2602.03787", "2611.35250", "2611.35119", "2601.04339", "2511.21095"],
+  "component_arxiv_ids": ["2611.35395", "2611.35508", "2611.35517", "2611.35589", "2611.35456", "2611.36074", "2611.36026", "2611.35443", "2611.36016"],
+  "review_only_arxiv_ids": ["2611.35551", "2602.03787", "2611.35250", "2611.35119", "2601.04339", "2511.21095"],
+  "selected_scope_complete": false,
+  "delivery_status": "implementation_and_verification_in_progress",
+  "selection_policy": "Finite high-value selection from fresh official metadata relative to Nov29. Google/Meta protected primary review includes the383 older first-publication arrivals plus17 changed common metadata records, not just313 November26 first publications. Industrial full-text quantified production A/B and independently executable low-cost mechanisms. New API arrivals, original publication, revision, older report association, announcement and capture dates are distinct. Existing high-cost source observations are not reopened.",
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "full_capability_reproductions": 0,
+  "cost_policy": "High-cost full experiments are terminal not_reproduced_high_cost/review DONE, no model downloads, dataset downloads, API calls or probes. Affordable CPU components remain L1 diagnostics, not capability or Evolve evidence."
+}

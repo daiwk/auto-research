@@ -1,0 +1,13 @@
+{
+  "source_url": "https://arxiv.org/pdf/2511.21095v3",
+  "source_sha256": "c3e9cd850a561b0f46749e17681505db57e8cbcf1de298d47382b95ab5fe4a92",
+  "asset_sha256": "d4e088a64385daacb48f7914fbcc5d59bbd9bb4e5522b004de634fa60d43118e",
+  "page": 3,
+  "figure": "Figure 2",
+  "crop_points": [50, 85, 564, 387],
+  "render_scale": 2.5,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "reviewed_on": "2026-11-30",
+  "copyright": "Original authors retain copyright; inclusion does not imply ownership or a separate figure license."
+}

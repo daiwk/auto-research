@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:universal-scaling",
+      "target_card": "foundation-models/training-budget",
+      "source_revisions": {
+        "foundation-models:universal-scaling": "130370478759aa031064441a1c6fcffc1277c144ee77c5c9e9c26f028698c409",
+        "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "用偏移后的跨规模共同轨迹补足终点幂律，投影全部checkpoint后拟合系数；本地只做外部曲线与合成隔离尺度算术。",
+        "tradeoff": "Data Mixing Laws改变域mixture并预测域终点；Universal scaling预测固定scale family内的训练进度。前者的配比干预与后者的轨迹外推不共用系数，pilot成本、family假设和验证隔离都不能省略。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "先分清在改变数据，还是在预测同一次训练的进程",
+        "body": "Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系，再选择未训练配比；Universal scaling law将偏移后的归一化轨迹和终点幂律组合，利用全部checkpoint联合约束尺度系数。两者都需要小规模观测，但分别改变训练看什么与预测给定family的进程。共同轨迹需要固定TPP、合适规模与schedule等条件，跨尺度共享R只是额外假设；不能把合成数据上的精确恢复当成真实LLM泛化。选参只用验证，目标尺度loss必须留到最终评分。完整多规模LLM/MMLM矩阵成本过高终态不复现，本地CPU曲线核不生成模型候选，也不进入Evolve。",
+        "papers": [
+          "foundation-models:universal-scaling",
+          "foundation-models:data-mixing-laws"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-universal-scaling",
+        "question": "Data Mixing Laws与Universal scaling law可以共享拟合系数吗？",
+        "answer": "不能。域配比与训练进度是不同坐标，前者改变数据mixture，后者预测给定family的轨迹；拟合与外推假设必须分别验证。",
+        "example": "教学例：代码占比20%改40%是mixture干预；同一配比下40%进度预测80%进度是时间外推。即使都输出loss，也不能交换系数。",
+        "papers": [
+          "foundation-models:universal-scaling",
+          "foundation-models:data-mixing-laws"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:universal-scaling",
+          "foundation-models:data-mixing-laws"
+        ],
+        "source_revisions": {
+          "foundation-models:universal-scaling": "130370478759aa031064441a1c6fcffc1277c144ee77c5c9e9c26f028698c409",
+          "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
+        },
+        "summary": "补入Meta11月26日新首发Universal scaling law，区分配比干预与进程预测，明确共享family/offset假设和train/validation/test隔离；仅CPU L1曲线核，完整多尺度训练高成本不复现（审查 DONE）。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Combine an offset shared cross-scale trajectory with endpoint power laws and project all checkpoints; locally only external-curve arithmetic and manufactured held-out scales.",
+          "tradeoff": "Data Mixing Laws changes domain mixtures and predicts endpoints; the universal law forecasts progress within a fixed scale family. Coordinates and coefficients differ, while pilot cost, family assumptions and validation isolation remain necessary."
+        },
+        "analysis": {
+          "title": "Distinguish changing the data from forecasting training progress",
+          "body": "Data Mixing Laws fits pilot mixtures to map domain proportions and scale to endpoint losses, then chooses an untrained mixture. Universal scaling combines offset normalized trajectories with endpoint laws, letting all checkpoints constrain scale coefficients. Both use smaller observations but intervene on different axes: what training sees versus progress in a given family. Fixed TPP, sufficient scale and schedules matter; shared cross-scale R is an additional assumption. Exact recovery on manufactured curves does not establish real LLM generalization. Tune on validation and reserve target-scale observations for final scoring. The full multi-scale LLM/MMLM campaign is terminally not reproduced for cost; the CPU curve kernel creates no model candidates or Evolve operator."
+        },
+        "question": {
+          "question": "Can the two laws share fitting coefficients?",
+          "answer": "No. Domain proportions and training progress are different coordinates. One changes mixtures, the other forecasts a given family's trajectory; fitting and extrapolation assumptions need separate validation.",
+          "example": "Teaching example: changing code data from 20% to 40% is a mixture intervention. Forecasting 80% progress from 40% at one mixture is temporal extrapolation. A shared output called loss does not make coefficients interchangeable."
+        },
+        "update": "Add Meta's November26 first publication, distinguishing mixture intervention from progress forecasting, scale-family/offset assumptions and data isolation. CPU L1 curve arithmetic only; the full multi-scale training campaign is not reproduced for excessive cost, review DONE."
+      }
+    },
+    {
+      "paper": "multimodal-models:sears",
+      "target_card": "multimodal-models/alignment-interfaces",
+      "source_revisions": {
+        "multimodal-models:sears": "4e47aa62cd55874c734c0cddc679f9bf274c5fa2909b023736590afd57c8efa0",
+        "foundation-models:llava": "8ff92bf3f10caa2c246ccbb054c2f1a29c5e792ce61ec1495f3dabc44a9bd71f"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "在已有VLM上保留任务原型、共享projector-LoRA root，并用有效权重幅度/变化置信度与SVD控制复用后的LoRA状态；本地只有外部feature/矩阵核。",
+        "tradeoff": "LLaVA连接视觉到语言生成并用指令训练接口；SEARS管理持续适配的访问与保留。新projector仍直接保留，因此LoRA位移收缩不能单独证明旧响应保持；混合projector输出也不等于混合参数。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "接上视觉接口，与持续保存任务行为，是不同合同",
+        "body": "LLaVA让视觉encoder的输出经projector进入语言模型并接受指令监督；SEARS假设这样的多模态模型已经存在，再解决相似指令如何共享expert以及复用后如何合成有效LoRA。每个任务保留原型、每个root保存可执行状态，先算identity概率再按root求和是执行等式，不是分类准确率。ARS依赖激活相近时的权重幅度代理，按模块lower median与跨模块midpoint median校准，不把大矩阵变成更多票；SVD恢复rank仍有截断残差。projector直接采用新训练状态，其输出与LoRA路由一起影响历史响应，因而矩阵范数界不是不遗忘保证。本地外部feature/因子诊断既不训练LLaVA也不测SEARS持续学习；完整四benchmark多任务7B训练高成本终态不复现。",
+        "papers": [
+          "multimodal-models:sears",
+          "foundation-models:llava"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-sears",
+        "question": "LLaVA的projector训练能否替代SEARS的历史保留机制？",
+        "answer": "不能。视觉条件接口、expert访问与旧任务保留是不同合同；SEARS直接保留新projector，LoRA矩阵位移受控仍可能改变历史回答。",
+        "example": "教学例：两个相似caption任务共享root可消除一类身份误路由，但新projector改变视觉embedding后，旧图像的回答仍需生成评测验证。",
+        "papers": [
+          "multimodal-models:sears",
+          "foundation-models:llava"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "multimodal-models:sears",
+          "foundation-models:llava"
+        ],
+        "source_revisions": {
+          "multimodal-models:sears": "4e47aa62cd55874c734c0cddc679f9bf274c5fa2909b023736590afd57c8efa0",
+          "foundation-models:llava": "8ff92bf3f10caa2c246ccbb054c2f1a29c5e792ce61ec1495f3dabc44a9bd71f"
+        },
+        "summary": "补入西电SEARS11月26日首发，区分VLM视觉接口与持续适配的root访问/ARS保留；记录两种median、空U+、projector输出混合和SVD误差。仅CPU L1外部输入核，完整7B多任务训练成本过高，不复现（审查 DONE）。"
+      },
+      "english": {
+        "comparison": {
+          "position": "On an existing VLM, retain task prototypes while sharing projector-LoRA roots; merge effective operators using amplitude, change confidence and SVD. Locally only external-feature/matrix arithmetic.",
+          "tradeoff": "LLaVA trains a visual-to-language instruction interface; SEARS manages continual access and retention. The acquired projector is retained directly, so contracted LoRA displacement alone does not establish response retention; output and parameter mixtures differ."
+        },
+        "analysis": {
+          "title": "Connecting vision and preserving task behavior are distinct contracts",
+          "body": "LLaVA projects visual encoder outputs into a language model under instruction supervision. SEARS assumes such a multimodal model exists and organizes shared experts plus effective-LoRA synthesis. Tasks retain prototypes while roots store executable states; identity-to-root probability aggregation is an execution identity, not classification accuracy. ARS uses weight amplitude as a proxy under similar activations, calibrating lower within-module medians and midpoint across-module medians without giving large matrices more votes. Rank restoration still has truncation residual. The acquired projector, mixed outputs and LoRA routing jointly affect historical responses, so matrix bounds do not guarantee no forgetting. External-feature/factor diagnostics neither train LLaVA nor evaluate SEARS continual learning. The full four-benchmark, sequential 7B training campaign remains terminally not reproduced for cost."
+        },
+        "question": {
+          "question": "Can LLaVA projector training replace historical retention in SEARS?",
+          "answer": "No. A visual interface, expert access and task retention are separate contracts. SEARS retains the new projector directly, so controlled LoRA displacement can still accompany changed historical responses.",
+          "example": "Teaching example: sharing one root between two caption tasks removes one identity-routing ambiguity, but an updated visual projector can still change old-image answers and needs generative evaluation."
+        },
+        "update": "Add Xidian SEARS's November26 first publication. Distinguish visual interfacing from root access and ARS retention, including median conventions, emptyU+, output mixing and SVD error. CPU L1 external-input kernel only; full sequential 7B training is not reproduced for excessive cost, review DONE."
+      }
+    },
+    {
+      "paper": "multimodal-models:weakness-targeted-rwr",
+      "target_card": "multimodal-models/alignment-interfaces",
+      "source_revisions": {
+        "multimodal-models:weakness-targeted-rwr": "4d3565a5e477886e82dbe3b9e480436e8312bfeca4cbd82febca0060d43a4400",
+        "multimodal-models:cv-opd": "7b091b054ee977ece744cb4a511fc1288438b9aeee17d5625925fe961ee71e79"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "离线RWR以视觉reward重加权BAGEL文本/图像目标，并学习image-start；本地只审固定v4，不执行训练。",
+        "tradeoff": "CV-OPD约束同前缀正负crop的分布关系，本篇依赖scalarreward区分自产样本。文本/图像分母不一致带来loss-scale混杂，reward高与证据归因正确不能互证。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "论文离线与线上效果",
+          "审查范围与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "奖励偏爱哪张图，与回答依赖哪份证据，需要不同对照",
+        "body": "CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉证据；weakness-targetedRWR从单张自产图像获得标量reward，再重加权文本CE与图像flowloss。固定v4明确图像分支不按权重和归一，平均权重73.9也改变loss尺度，不能把模态消融全归因奖励位置。双峰reward分布不证明有效，作者补独立detector/人类pairwise参考；prompt集收益还受奖励可学习性及语义重叠影响。learnedimage-start也未改变切换时点。两类约束可以互补，但crop蒸馏成功不证明图像质量，reward高不证明归因。本篇14B自产图文与多臂训练高成本仅审查，不能用普通加权lossfixture冒充复现。",
+        "papers": [
+          "multimodal-models:weakness-targeted-rwr",
+          "multimodal-models:cv-opd"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-weakness-targeted-rwr",
+        "question": "本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？",
+        "answer": "RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。",
+        "example": "教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。",
+        "papers": [
+          "multimodal-models:weakness-targeted-rwr",
+          "multimodal-models:cv-opd"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "multimodal-models:weakness-targeted-rwr",
+          "multimodal-models:cv-opd"
+        ],
+        "source_revisions": {
+          "multimodal-models:weakness-targeted-rwr": "4d3565a5e477886e82dbe3b9e480436e8312bfeca4cbd82febca0060d43a4400",
+          "multimodal-models:cv-opd": "7b091b054ee977ece744cb4a511fc1288438b9aeee17d5625925fe961ee71e79"
+        },
+        "summary": "补入Meta历史首发的固定v4审查，区分scalarreward与视觉证据对照，补全不同loss分母、切换时点和prompt混杂边界；完整14B多臂实验成本过高，不复现（审查 DONE），无本地指标。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Offline RWR weights BAGEL text/image objectives using visual rewards and learns image-start. Locally, fixed v4 is reviewed only; training is not executed.",
+          "tradeoff": "CV-OPD constrains positive/negative crop distributions at a common prefix; RWR relies on scalar discrimination among generated samples. Different denominators introduce loss-scale confounding. High reward and correct evidence attribution do not establish one another."
+        },
+        "analysis": {
+          "title": "Which image a reward prefers and which evidence a response uses need distinct controls",
+          "body": "CV-OPD uses positive/negative crop teachers with JSD and a margin at a shared student prefix to teach visual evidence dependence. Weakness-targeted RWR obtains a generated image's scalar reward and weights text CE and image flow loss. Fixed v4 states that image loss is not normalized by the weight sum: the mean weight of 73.9 also changes the loss scale, so modality effects cannot be attributed solely to reward placement. Bimodal reward distributions need independent detector/human references; prompt-set comparisons also vary reward learnability and semantic overlap. Learned image-start does not change switch timing. These objectives may complement each other, but evidence distillation does not prove image quality, nor high reward correct attribution. Full 14B generation and multi-arm training remain review-only for cost; no generic weighted-loss fixture substitutes for the defining pipeline."
+        },
+        "question": {
+          "question": "Why are the visual-correctness constraints in RWR and CV-OPD not interchangeable?",
+          "answer": "RWR uses a generated image's scalar reward to prioritize training samples. CV-OPD changes positive/negative crop teachers at a shared student prefix to constrain evidence-dependent distributions. Reward preference and visual attribution target different objects.",
+          "example": "Teaching example: attractive rendered text may receive a high reward while violating an object's specified position. Crop contrasts can expose evidence shortcuts but do not themselves generate better images."
+        },
+        "update": "Add Meta's historical-first-publication fixed-v4 review, distinguishing scalar rewards from visual evidence contrasts, different loss denominators, switch timing and prompt confounds. Full 14B multi-arm experiments are not reproduced for excessive cost; review DONE, no local metrics."
+      }
+    },
+    {
+      "paper": "recommendation:tesr",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:tesr": "a1016e5c248744923b8bd296eccda83acf0ee05965c0b01c4d28aa13bb955c32",
+        "recommendation:sim": "6902232492ce98b370c4fab0927d2b88b480b07922db65110e00b5ef31562170"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
+      "comparison": {
+        "position": "保留生产双塔，按action精确ID与候选到共享history的HSTU交互互补，以请求级复用/fusedkernel/AOT实现ESR服务；本地只读审查。",
+        "tradeoff": "SIM先搜索相关子历史减少精建模输入；TESR复用候选无关history编码并优化候选相关执行。共享K/V不消除NLd算术，模型核QPS下降与服务QPS上升可同时发生。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "论文离线与线上效果",
+          "审查范围与代码映射",
+          "同主题比较与边界",
+          "完整实验与资源决定"
+        ]
+      },
+      "analysis": {
+        "title": "省历史长度与省重复执行，不是同一个复杂度结论",
+        "body": "SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR大量候选下保留双塔，新增action级author-ID精确匹配与候选到固定history的HSTU-derived注意力。它共享history编码和K/V，候选仍各有query，算术仍NLd；融合tile避免NL中间矩阵落盘。不能把它改成softmax或廉价标量打分再声称生产co-design复现。v3Basic模型推理QPS下降36%但端到端replay请求QPS升3.1%，不同协议不能硬比；真实BasicA/B与AdvancedlaunchpackageA/B必须分开归因。完整链路私有logs/weights与服务资产不可得，计算卡数/小时未知；reviewDONE/privateassets并非硬标高成本，也没有本地scorer或GPU结果。",
+        "papers": [
+          "recommendation:tesr",
+          "recommendation:sim"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-tesr",
+        "question": "TESR与SIM都读target-aware历史，省成本的方法有什么不同？",
+        "answer": "SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。",
+        "example": "教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。",
+        "papers": [
+          "recommendation:tesr",
+          "recommendation:sim"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "recommendation:tesr",
+          "recommendation:sim"
+        ],
+        "source_revisions": {
+          "recommendation:tesr": "a1016e5c248744923b8bd296eccda83acf0ee05965c0b01c4d28aa13bb955c32",
+          "recommendation:sim": "6902232492ce98b370c4fab0927d2b88b480b07922db65110e00b5ef31562170"
+        },
+        "summary": "保护补录Meta2025原始首发的TESRv3修订，核真实两组生产A/B并限制Advanced包归因；区分SIM检索压缩与TESR执行复用、模型/服务QPS。私有资产不可得终态未复现，成本未知，无本地代码/指标。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Retain production two towers, complementary exact action-ID and candidate-to-shared-history HSTU paths, with request-level reuse, fused kernels and AOT for ESR. Locally, review only.",
+          "tradeoff": "SIM reduces precise-model input by searching relevant history; TESR reuses candidate-independent encoding and optimizes repeated candidate-dependent execution. Shared K/V does not remove NLd arithmetic. Lower model QPS can coexist with higher service QPS."
+        },
+        "analysis": {
+          "title": "Reducing history and eliminating repeated execution are different complexity claims",
+          "body": "SIM retrieves a target-relevant subset of lifelong history before precise interest modeling. TESR retains two towers while adding action-specific exact author matches and HSTU-derived candidate-to-fixed-history interactions. Shared history encoding and K/V avoid repeated work, but queries remain candidate-specific and arithmetic remains NLd; fused tiles avoid writing global NL intermediates. Softmax attention or a cheap scalar scorer would not reproduce the production co-design. Basic's model-only inference QPS falls 36% while end-to-end replay request QPS rises 3.1%; the different protocols cannot be conflated. Basic's production A/B and the Advanced launch-package A/B require separate attribution. Full private logs, weights and serving assets are unavailable, and GPU counts/hours are unknown. Review DONE for private assets is not a claim of excessive compute cost. There is no local scorer or GPU result."
+        },
+        "question": {
+          "question": "How do TESR and SIM economize differently when reading target-aware history?",
+          "answer": "SIM retrieves a candidate-relevant subsequence before exact interest modeling. TESR retains two towers, shares candidate-independent history encoding and fuses repeated EIM/HSTU execution for ESR candidate pools. Reducing history and reusing computation across candidates are different interventions.",
+          "example": "Teaching example: SIM can retrieve a small subset from 54,000 events. TESR's given 1,024-event history is shared, but each candidate still needs its own interaction. A state changed by candidate A is not an unconditional cache for B."
+        },
+        "update": "Protect Meta's historical 2025 first-publication TESR v3 revision. Verify two live-production A/B experiments while limiting the Advanced result to package attribution. Distinguish SIM search compression from TESR execution reuse and model QPS from service QPS. Terminal not reproduced for unavailable private assets; compute cost unknown, no local code or metrics."
+      }
+    }
+  ]
+}

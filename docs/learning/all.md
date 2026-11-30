@@ -69,9 +69,539 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5258 个问题 · 1312 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5318 个问题 · 1327 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 历史上依赖某根的结论，都需要在根修正时重算吗？ 不一定。结构后代只说明曾依赖；敏感集合看真值是否因本次修正翻转；过时集合看stored value是否与修正后的真值不符。原先计算错误还会让敏感与过时不互相包含。 教学例：a或b在a=b=true时修正a=false，结论仍true。若原来错误存成false，则这次真值未变但存储仍过时。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-memory-descendant-2d70c46f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-44b53afcfbed0262">历史上依赖某根的结论，都需要在根修正时重算吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一定。结构后代只说明曾依赖；敏感集合看真值是否因本次修正翻转；过时集合看stored value是否与修正后的真值不符。原先计算错误还会让敏感与过时不互相包含。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：a或b在a=b=true时修正a=false，结论仍true。若原来错误存成false，则这次真值未变但存储仍过时。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-44b53afcfbed0262">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 为什么OR的两个true父都不满足but-for，却不能一条provenance边都不留？ 单独翻转任一true父，另一个仍支持true，所以but-for为空；但顺序修正两个父会令输出变false。证书要求固定保留父值后无论其余如何都强制当前输出，任一true父足够，空集不够。 教学例：先记录a=true为证书。修正a=false时必须读取全部父值发现b=true并刷新为b证书；再改b=false才能正确得到false。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4c51d781a4761c52">为什么OR的两个true父都不满足but-for，却不能一条provenance边都不留？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>单独翻转任一true父，另一个仍支持true，所以but-for为空；但顺序修正两个父会令输出变false。证书要求固定保留父值后无论其余如何都强制当前输出，任一true父足够，空集不够。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先记录a=true为证书。修正a=false时必须读取全部父值发现b=true并刷新为b证书；再改b=false才能正确得到false。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-4c51d781a4761c52">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？ 没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。 教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-fd322e6b5d5c6c06">MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-fd322e6b5d5c6c06">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 本地证书检查通过，可以声称LLM归因已找出真实世界正确依赖吗？ 不能。穷举证书只相对可信输入的有限Boolean规则成立；root修正也由外部给。核要求固定DAG、局部正确和充分证书，拒绝初始reader错误及不充分边；没有LLM、事实审计、检索或公共QA评价。 教学例：XOR可用完整父集证书，但不是unate，value-agreement必须拒绝；不能换成OR规则以让廉价诊断看起来通过。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7aacdfa8e8ddb36b">本地证书检查通过，可以声称LLM归因已找出真实世界正确依赖吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。穷举证书只相对可信输入的有限Boolean规则成立；root修正也由外部给。核要求固定DAG、局部正确和充分证书，拒绝初始reader错误及不充分边；没有LLM、事实审计、检索或公共QA评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：XOR可用完整父集证书，但不是unate，value-agreement必须拒绝；不能换成OR规则以让廉价诊断看起来通过。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-7aacdfa8e8ddb36b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 Fisher分配器改变的是量化器本身吗？ 不是。它决定各层分到多少rank、密度或bit预算，底层压缩primitive仍可保持不变；只有固定同一primitive和匹配总大小，才能把质量差异归因于分配。 教学例：同一SVD压缩器给第一层rank2、第二层rank4，与每层都rank3，是预算安排变化，不是换了新的SVD。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-fisher-allocation-915cdee5" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5d4d399db5070de3">Fisher分配器改变的是量化器本身吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。它决定各层分到多少rank、密度或bit预算，底层压缩primitive仍可保持不变；只有固定同一primitive和匹配总大小，才能把质量差异归因于分配。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一SVD压缩器给第一层rank2、第二层rank4，与每层都rank3，是预算安排变化，不是换了新的SVD。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-5d4d399db5070de3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 DIFW_Fair把平均压缩比设成2，是否参数量必减半？ 不必。Fair约束各层compression ratio的算术均值，不考虑层大小；Total用size-weighted闭式alpha匹配sum(s/c)=S/2。经验Fisher也必须先逐样本平方再平均，不能把正负梯度抵消后再平方。 教学例：FI为[1,2,3]时Fair比率[2.5,2,1.5]均值2；层大小不等时保留参数比例不是简单1/2。梯度[1,-1]的FI为1而非0。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-081fc47e7cd2c815">DIFW_Fair把平均压缩比设成2，是否参数量必减半？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不必。Fair约束各层compression ratio的算术均值，不考虑层大小；Total用size-weighted闭式alpha匹配sum(s/c)=S/2。经验Fisher也必须先逐样本平方再平均，不能把正负梯度抵消后再平方。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：FI为[1,2,3]时Fair比率[2.5,2,1.5]均值2；层大小不等时保留参数比例不是简单1/2。梯度[1,-1]的FI为1而非0。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-081fc47e7cd2c815">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 它与AWQ的activation-aware缩放能直接当同一个改进比较吗？ 不能。AWQ通过层内等价通道缩放保护量化输出，Fisher方法分配层间预算；对象和校准信号不同。可以组合接口，但仍需相同primitive与全模型独立评测，不能把两种局部算术的收益相加。 教学例：AWQ给某输入通道放大再逆缩输入，不等于给整层从3bit改为4bit；输出MSE与七任务正确率不能直接混算。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-03e11e5426d79f8f">它与AWQ的activation-aware缩放能直接当同一个改进比较吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。AWQ通过层内等价通道缩放保护量化输出，Fisher方法分配层间预算；对象和校准信号不同。可以组合接口，但仍需相同primitive与全模型独立评测，不能把两种局部算术的收益相加。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：AWQ给某输入通道放大再逆缩输入，不等于给整层从3bit改为4bit；输出MSE与七任务正确率不能直接混算。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-03e11e5426d79f8f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 DTFMW的density heap对任意整数参数预算都全局最优吗？ 不是。分数knapsack松弛可有最优性，异成本整数增量可能留下预算空隙。本地按原Alg1实现并保留反例，不改成求整数全局最优，也不把分配器小测试当LLM压缩验证。 教学例：预算5，有cost4/value5与cost5/value6两个rank增量，density heap先取前者得到5，但整数最优可取后者得到6。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4c52b297d59063da">DTFMW的density heap对任意整数参数预算都全局最优吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。分数knapsack松弛可有最优性，异成本整数增量可能留下预算空隙。本地按原Alg1实现并保留反例，不改成求整数全局最优，也不把分配器小测试当LLM压缩验证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预算5，有cost4/value5与cost5/value6两个rank增量，density heap先取前者得到5，但整数最优可取后者得到6。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-4c52b297d59063da">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 只训练四个token为什么不意味着低成本四token推理？ 四个是连续prefix的可训练向量数；冻结VLM仍需看原图、提出多crop、并行编码检查并汇总长文本。训练梯度还须经过冻结backbone回到prefix。 教学例：只调整四个相机旋钮，不等于拍摄、冲洗与比较几十张照片的工作消失。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<span id="paper-foundation-models-four-token-waldo-5b922454" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b1d5106f26d20795">只训练四个token为什么不意味着低成本四token推理？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>四个是连续prefix的可训练向量数；冻结VLM仍需看原图、提出多crop、并行编码检查并汇总长文本。训练梯度还须经过冻结backbone回到prefix。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：只调整四个相机旋钮，不等于拍摄、冲洗与比较几十张照片的工作消失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-b1d5106f26d20795">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 固定三轮是否意味着crop框与数量也是固定的？ 不是。三轮计算拓扑固定，但第一次生成会根据图像与问题选择crop数量、位置和zoom；第二轮彼此独立检查patch，第三轮联合发现生成答案。不能用固定网格或gold boxes替代策略。 教学例：找Waldo可提出八个候选区域，数细小物体可能需要另一组区域；两次都走Propose/Inspect/Aggregate三轮。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c4c711b9f87c9c94">固定三轮是否意味着crop框与数量也是固定的？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。三轮计算拓扑固定，但第一次生成会根据图像与问题选择crop数量、位置和zoom；第二轮彼此独立检查patch，第三轮联合发现生成答案。不能用固定网格或gold boxes替代策略。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：找Waldo可提出八个候选区域，数细小物体可能需要另一组区域；两次都走Propose/Inspect/Aggregate三轮。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-c4c711b9f87c9c94">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 这个并行搜索与ViMoD按需回看有何关键区别？ 本文第一轮承诺所有crop，再并行看局部；ViMoD的TRACE在生成中依据已生成因果状态改变Fine KV工作集，并保留原Fine KV。两者的信息访问时间与训练机制不同。 教学例：先列所有待放大区域再分工检查，与解释到一半发现新需求再取回细节，是两种搜索决策。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-af9eb7f4d8ffa651">这个并行搜索与ViMoD按需回看有何关键区别？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>本文第一轮承诺所有crop，再并行看局部；ViMoD的TRACE在生成中依据已生成因果状态改变Fine KV工作集，并保留原Fine KV。两者的信息访问时间与训练机制不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先列所有待放大区域再分工检查，与解释到一半发现新需求再取回细节，是两种搜索决策。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-af9eb7f4d8ffa651">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 本库为何只审查而不交一个便宜裁图Agent？ 定义性机制包括四prefix的SFT、冻结VLM真实搜索与跨分支汇总。原文8×A100、1400三轮样本与多模型五基准完整实验超出预算；固定crop夹具或DAG调度不能替代它。高成本决定是审查DONE，不是自动重试TODO。 教学例：手工给出Waldo真实框后让程序裁图，即使裁剪像素完全正确，也没有学会看图提出候选，且会泄露gold。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ee966915a44fc5c3">本库为何只审查而不交一个便宜裁图Agent？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>定义性机制包括四prefix的SFT、冻结VLM真实搜索与跨分支汇总。原文8×A100、1400三轮样本与多模型五基准完整实验超出预算；固定crop夹具或DAG调度不能替代它。高成本决定是审查DONE，不是自动重试TODO。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：手工给出Waldo真实框后让程序裁图，即使裁剪像素完全正确，也没有学会看图提出候选，且会泄露gold。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-ee966915a44fc5c3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 Memryoshka为什么同时列存储预算和读出预算？ 存储决定未来还可找回哪些视频证据，读出决定这次问题送给冻结VLM多少位置。7.2MB长期码可以包含许多帧，但每次只选1000位置；压缩存储不等于减少同样比例的LLM计算。 教学例：档案柜可放一百页压缩记录，每次桌面只展开十页；柜子大小与这次阅读量是两个约束。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<span id="paper-foundation-models-memryoshka-96e2c924" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8a523cdd6bff227b">Memryoshka为什么同时列存储预算和读出预算？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>存储决定未来还可找回哪些视频证据，读出决定这次问题送给冻结VLM多少位置。7.2MB长期码可以包含许多帧，但每次只选1000位置；压缩存储不等于减少同样比例的LLM计算。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：档案柜可放一百页压缩记录，每次桌面只展开十页；柜子大小与这次阅读量是两个约束。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-8a523cdd6bff227b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 嵌套码为什么不能用区间中点代替Gaussian条件均值？ 条件均值使各bit的预期误差下降递减，按方差乘bit收益排序时高位先于同分量低位；中点解码下第二bit可能比第一bit更有价值，会破坏这个前缀次序与逐预算最优证明。 教学例：标准Gaussian第一个符号bit用条件均值正负sqrt(2/pi)，恢复约0.6366方差；有限区间中点不是同一重建。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e8f3088f03337ae7">嵌套码为什么不能用区间中点代替Gaussian条件均值？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>条件均值使各bit的预期误差下降递减，按方差乘bit收益排序时高位先于同分量低位；中点解码下第二bit可能比第一bit更有价值，会破坏这个前缀次序与逐预算最优证明。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：标准Gaussian第一个符号bit用条件均值正负sqrt(2/pi)，恢复约0.6366方差；有限区间中点不是同一重建。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-e8f3088f03337ae7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 Memryoshka截去的旧bit能像ViMoD的Fine KV那样再取回吗？ 不能。ViMoD仍保存原Fine KV并在生成中恢复活动细节；Memryoshka涨价后只保留当前前缀，丢掉的bit不再存在，也不回看原帧重编码。两者节约的是不同存储/活动工作集预算。 教学例：保存整张原图但暂不展开标签，和只留下低精度标签缩略信息不同；后者不能靠检索索引恢复未存小字。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f46f3e4b6f25ff91">Memryoshka截去的旧bit能像ViMoD的Fine KV那样再取回吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。ViMoD仍保存原Fine KV并在生成中恢复活动细节；Memryoshka涨价后只保留当前前缀，丢掉的bit不再存在，也不回看原帧重编码。两者节约的是不同存储/活动工作集预算。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：保存整张原图但暂不展开标签，和只留下低精度标签缩略信息不同；后者不能靠检索索引恢复未存小字。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-f46f3e4b6f25ff91">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 本地price与bit枚举测试通过，能证明千倍省显存又不损失问答吗？ 不能。测试检验给定数值的Gaussian编码与utility surrogate分配，格式字节算术不是进程显存；没有真实视觉encoder、LongCLIP、reader或问题答案。PCA期望误差与问答准确率也不是同一目标。 教学例：用二维正交基枚举全部bit分配可确认排序正确，但不能说明真实视频里唯一出现一秒的路牌仍能被7B模型读出。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/visual-evidence-budget/">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9807bd446d5137e2">本地price与bit枚举测试通过，能证明千倍省显存又不损失问答吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。测试检验给定数值的Gaussian编码与utility surrogate分配，格式字节算术不是进程显存；没有真实视觉encoder、LongCLIP、reader或问题答案。PCA期望误差与问答准确率也不是同一目标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：用二维正交基枚举全部bit分配可确认排序正确，但不能说明真实视频里唯一出现一秒的路牌仍能被7B模型读出。</p>
+<p class="ar-learning-sources">依据：结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-9807bd446d5137e2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 奖励只在干净样本上算，为什么还要独立重噪？ 生成端点后有可微reward gradient，但待更新velocity的输入是中间噪声状态。SERF用预训练corruption kernel独立构造这些状态，让同一端点梯度监督多个训练目标，不保存或反传完整rollout。 教学例：固定端点x1=2、t=0.5，两份独立noise为0和2，则xt=1和2；同一端点奖励导数可配两次不同状态回归。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<span id="paper-foundation-models-serf-2e60d5d4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8d95d805eef29206">奖励只在干净样本上算，为什么还要独立重噪？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>生成端点后有可微reward gradient，但待更新velocity的输入是中间噪声状态。SERF用预训练corruption kernel独立构造这些状态，让同一端点梯度监督多个训练目标，不保存或反传完整rollout。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：固定端点x1=2、t=0.5，两份独立noise为0和2，则xt=1和2；同一端点奖励导数可配两次不同状态回归。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-8d95d805eef29206">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 SERF为什么要detach整个target，且时间采样为何用sqrt(U)？ 只更新当前velocity，reference和端点reward gradient均是固定回归目标；否则会更新错误对象或引入额外高阶/轨迹梯度。默认p(t)=2t的CDF是t²，所以inverse CDF为sqrt(U)，不是均匀t。 教学例：U=0.25得到t=0.5。若直接取t=0.25，就把偏低噪声的训练采样改成均匀时间，尽管shape仍能通过。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-178f952bd246bdca">SERF为什么要detach整个target，且时间采样为何用sqrt(U)？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只更新当前velocity，reference和端点reward gradient均是固定回归目标；否则会更新错误对象或引入额外高阶/轨迹梯度。默认p(t)=2t的CDF是t²，所以inverse CDF为sqrt(U)，不是均匀t。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：U=0.25得到t=0.5。若直接取t=0.25，就把偏低噪声的训练采样改成均匀时间，尽管shape仍能通过。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-178f952bd246bdca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？ 不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。 教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1a14baf1cf120bee">SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-1a14baf1cf120bee">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 二维常速度flow的loss下降证明SD3.5奖励或图像质量提升吗？ 不能。它只验证条件重噪、梯度隔离、目标与解析导数；没有SD3.5、图像数据或学到的reward。SERF自身是SOC梯度的近似，其正对齐命题有条件，surrogate下降不保证任意真实reward上升。 教学例：dotx=mu+theta与线性reward给出梯度2(theta-a)，单步可精确下降；真实图像model的transport Jacobian可能不满足同样条件。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e6e876c526d68d36">二维常速度flow的loss下降证明SD3.5奖励或图像质量提升吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。它只验证条件重噪、梯度隔离、目标与解析导数；没有SD3.5、图像数据或学到的reward。SERF自身是SOC梯度的近似，其正对齐命题有条件，surrogate下降不保证任意真实reward上升。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：dotx=mu+theta与线性reward给出梯度2(theta-a)，单步可精确下降；真实图像model的transport Jacobian可能不满足同样条件。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-e6e876c526d68d36">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Universal scaling law比终点幂律多预测了什么？ 终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。 教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-universal-scaling-1cb821a5" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e145c64c859f688e">Universal scaling law比终点幂律多预测了什么？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-e145c64c859f688e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Appendix C.2为什么先投影出q_i，而不是只拟合最后一个checkpoint？ 固定偏移与共同轨迹后，完整轨迹最小二乘可化为对q_i的终点幂律回归；q_i由所有checkpoint与共同轨迹的积分得到。固定beta时L*与alpha有闭式解，再做一维beta搜索。 教学例：两条曲线的最后一点相同，但中途观测略有差异。投影利用整条曲线约束有效终点；本地独立的加权堆叠回归应给出相同系数。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4b3aac4409f2baaa">Appendix C.2为什么先投影出q_i，而不是只拟合最后一个checkpoint？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定偏移与共同轨迹后，完整轨迹最小二乘可化为对q_i的终点幂律回归；q_i由所有checkpoint与共同轨迹的积分得到。固定beta时L*与alpha有闭式解，再做一维beta搜索。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条曲线的最后一点相同，但中途观测略有差异。投影利用整条曲线约束有效终点；本地独立的加权堆叠回归应给出相同系数。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-4b3aac4409f2baaa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Data Mixing Laws与Universal scaling law可以共享拟合系数吗？ 不能。Data Mixing Laws以域配比和规模预测域终点loss并选择mixture；本篇描述给定scale family内的训练进度和共同轨迹。输入坐标、目标和外推假设不同。 教学例：把代码占比从20%提高到40%是数据干预；预测同一配比运行从40%进度到80%进度的loss是轨迹预测。前一种系数不能直接填进后一种模型。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f53bdbf5e129d269">Data Mixing Laws与Universal scaling law可以共享拟合系数吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Data Mixing Laws以域配比和规模预测域终点loss并选择mixture；本篇描述给定scale family内的训练进度和共同轨迹。输入坐标、目标和外推假设不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把代码占比从20%提高到40%是数据干预；预测同一配比运行从40%进度到80%进度的loss是轨迹预测。前一种系数不能直接填进后一种模型。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-f53bdbf5e129d269">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 本地隔离尺度误差很小能否证明可以预测真实7B模型？ 不能。教学轨迹由指定公式生成，只核验拟合与预测算术。训练尺度用于拟合、验证尺度选择候选，隔离尺度的值最后才评分；predict不接受目标loss或终点。共享scale family和偏移边界仍是额外假设。 教学例：若先读取大模型最终loss来决定L0或挑beta，即使画出的轨迹很准也发生泄漏；本地接口只给compute/horizon/steps，测试值留在评分侧。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-cd985c870ed0e0a6">本地隔离尺度误差很小能否证明可以预测真实7B模型？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。教学轨迹由指定公式生成，只核验拟合与预测算术。训练尺度用于拟合、验证尺度选择候选，隔离尺度的值最后才评分；predict不接受目标loss或终点。共享scale family和偏移边界仍是额外假设。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若先读取大模型最终loss来决定L0或挑beta，即使画出的轨迹很准也发生泄漏；本地接口只给compute/horizon/steps，测试值留在评分侧。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-cd985c870ed0e0a6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？ 任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。 教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-sears-a981c27d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0c2aaaee8c450a23">SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-0c2aaaee8c450a23">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 ARS的两个median口径和有效LoRA空间为什么重要？ 模块内部对平方变化取lower median，跨有效模块对median/mean比值取midpoint median，并让每个模块等权。幅度与变化用含execution scale的BA有效矩阵计算，避免等价因子分解改变合成；截断SVD后还要恢复原scale。 教学例：模块平方变化[1,4,9,16]的lower median是4，不是6.5。大矩阵也只贡献一个ratio；将B乘2、A除2不能改变同一有效更新的ARS结果。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-fe4d9cad97912f55">ARS的两个median口径和有效LoRA空间为什么重要？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>模块内部对平方变化取lower median，跨有效模块对median/mean比值取midpoint median，并让每个模块等权。幅度与变化用含execution scale的BA有效矩阵计算，避免等价因子分解改变合成；截断SVD后还要恢复原scale。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：模块平方变化[1,4,9,16]的lower median是4，不是6.5。大矩阵也只贡献一个ratio；将B乘2、A除2不能改变同一有效更新的ARS结果。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-fe4d9cad97912f55">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 LLaVA的projector训练能否替代SEARS的历史保留机制？ 不能。LLaVA通过视觉连接器和指令监督建立条件生成接口；SEARS组织持续适配expert并在复用后合成有效LoRA。视觉接口可用、root访问正确与历史任务不遗忘分别需要证据。 教学例：新projector能把新域图像接入LLM，却仍可能改变旧任务回答；SEARS也直接保留新projector，所以仅有LoRA更新范数界不保证旧loss不变。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-ed0c2d15ce35b8b1">LLaVA的projector训练能否替代SEARS的历史保留机制？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。LLaVA通过视觉连接器和指令监督建立条件生成接口；SEARS组织持续适配expert并在复用后合成有效LoRA。视觉接口可用、root访问正确与历史任务不遗忘分别需要证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：新projector能把新域图像接入LLM，却仍可能改变旧任务回答；SEARS也直接保留新projector，所以仅有LoRA更新范数界不保证旧loss不变。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-ed0c2d15ce35b8b1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 空U+与零median单模块能否都简单跳过？projector该怎样混？ 不能一概而论。所有模块都无正median时保留原来的LoRA因子；若其他模块可校准，零median模块仍用tau²=0和epsilon floor。推理混各nonlinear projector的输出，不平均参数；本地只接外部特征、因子与输出。 教学例：一个模块只有一个非零变化、另一模块具有正median时，第一个模块仍可能保留该变化；若两者都无正median则旧LoRA原样保留。两个平方projector输出的均值也不同于平均参数后再平方。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-de4da0f5df91a2ef">空U+与零median单模块能否都简单跳过？projector该怎样混？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能一概而论。所有模块都无正median时保留原来的LoRA因子；若其他模块可校准，零median模块仍用tau²=0和epsilon floor。推理混各nonlinear projector的输出，不平均参数；本地只接外部特征、因子与输出。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一个模块只有一个非零变化、另一模块具有正median时，第一个模块仍可能保留该变化；若两者都无正median则旧LoRA原样保留。两个平方projector输出的均值也不同于平均参数后再平方。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-de4da0f5df91a2ef">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 已经识别缺前提，模型为什么仍可能不弃答？ 识别缺前提与最终是否承诺答案是两种行为。论文认为可解题结果奖励形成了作答先验；同一模型加对称弃答提示后分布改变，提示教师把已有识别信号导向停止编造。单样本更新不是新增数学知识。 教学例：电话题只给第16分钟后的费率，模型指出初始费率缺失，却假设前16分钟免费并算总价；修的是作答边界，不是乘法能力。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/student-trajectory-distillation/">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<span id="paper-post-training-abstention-opsd-84b9f545" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b8b98bc16b6a8484">已经识别缺前提，模型为什么仍可能不弃答？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>识别缺前提与最终是否承诺答案是两种行为。论文认为可解题结果奖励形成了作答先验；同一模型加对称弃答提示后分布改变，提示教师把已有识别信号导向停止编造。单样本更新不是新增数学知识。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：电话题只给第16分钟后的费率，模型指出初始费率缺失，却假设前16分钟免费并算总价；修的是作答边界，不是乘法能力。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-b8b98bc16b6a8484">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 为什么不能用单token log-ratio或把所有completion token一起平均？ Eq1逐位置求完整词表student到teacher的KL，再按每条completion长度归一，最后rollout等权。单token比值不是精确分布KL；token池平均会让长链权重更大，改变论文目标。teacher需detach。 教学例：一条1token链KL=2，另一条3token链各KL=0；逐链等权loss=1，池化token均值=0.5。它们给不同更新。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/student-trajectory-distillation/">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-9515eac2880ead31">为什么不能用单token log-ratio或把所有completion token一起平均？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Eq1逐位置求完整词表student到teacher的KL，再按每条completion长度归一，最后rollout等权。单token比值不是精确分布KL；token池平均会让长链权重更大，改变论文目标。teacher需detach。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一条1token链KL=2，另一条3token链各KL=0；逐链等权loss=1，池化token均值=0.5。它们给不同更新。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-9515eac2880ead31">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？ 不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。 教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/student-trajectory-distillation/">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-6015300271070b4f">AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-6015300271070b4f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 selector返回最大分歧样本后，是否已实现缺前提识别与10步模型训练？ 没有。它只对四条由调用方声明初始化且闭合的外部logits做Eq3排序，不能核prefix来源或文本闭合，也不含模型、采样或judge。相同score按ID排序是本地约定，三seed只验数学核。 教学例：把四条未闭合轨迹的closed标记正确填False会被拒绝；若调用方谎填True，数值接口本身无法验证，不能据此宣称可靠弃答。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/student-trajectory-distillation/">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-50822d213a342cbd">selector返回最大分歧样本后，是否已实现缺前提识别与10步模型训练？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。它只对四条由调用方声明初始化且闭合的外部logits做Eq3排序，不能核prefix来源或文本闭合，也不含模型、采样或judge。相同score按ID排序是本地约定，三seed只验数学核。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把四条未闭合轨迹的closed标记正确填False会被拒绝；若调用方谎填True，数值接口本身无法验证，不能据此宣称可靠弃答。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-50822d213a342cbd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 DuoFormer为何不只在共享编码器后加任务头？ 其问题是早期交互已经任务无关。hub/facet从第一层与共享特征并行发展，facet检索不同特征，hub汇总并通信；低秩K/V再改变同一特征对任务的解释。仅加末端head不能等同该设计。 教学例：退款与购买任务对同一价格特征可能有不同依赖；多facet检索及任务专属K/V能在早期保留差异，并非复制整套特征编码器。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-duoformer-3a9bf3e9" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3bd04799843adf1f">DuoFormer为何不只在共享编码器后加任务头？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>其问题是早期交互已经任务无关。hub/facet从第一层与共享特征并行发展，facet检索不同特征，hub汇总并通信；低秩K/V再改变同一特征对任务的解释。仅加末端head不能等同该设计。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：退款与购买任务对同一价格特征可能有不同依赖；多facet检索及任务专属K/V能在早期保留差异，并非复制整套特征编码器。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-3bd04799843adf1f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 CDGR为什么必须使用上一步EMA？ 路由系数当前反向时固定，当前梯度先归一化再更新供下一步使用。将当前梯度立即用于同一步系数会改变时序甚至引入未定义的自依赖。相反方向给a=exp(-1/tau)，共享减弱、适配增强，前向仍不变。 教学例：tau=.25时a约.0183，rho=1时适配乘约1.9817。共享值2加增量.5仍为2.5，但两条路径反向不同；不是把输出乘a。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-0d239d200fb06012">CDGR为什么必须使用上一步EMA？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>路由系数当前反向时固定，当前梯度先归一化再更新供下一步使用。将当前梯度立即用于同一步系数会改变时序甚至引入未定义的自依赖。相反方向给a=exp(-1/tau)，共享减弱、适配增强，前向仍不变。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：tau=.25时a约.0183，rho=1时适配乘约1.9817。共享值2加增量.5仍为2.5，但两条路径反向不同；不是把输出乘a。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-0d239d200fb06012">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 DuoFormer与MMoE/PLE的任务专属机制一样吗？ 不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。 教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-66d09bf7705824a8">DuoFormer与MMoE/PLE的任务专属机制一样吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-66d09bf7705824a8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 零梯度状态能直接当无冲突，三seed能当训练复现吗？ 都不能。本地拒绝零范数signature/consensus，因为v1未给该cosine情形的规则；beta/epsilon显式提供。局部算子无tokenizer、learned gate、attention骨干和任务训练。三seed只检查数学和真实CPU反向，不证明CVR或线上收益。 教学例：两个其他任务的EMA恰好相反而相加为零，不能直接算a=1；应拒绝未定义输入或另经明确协议处理，不能暗中换算法。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c3e3c3fd7bf42218">零梯度状态能直接当无冲突，三seed能当训练复现吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>都不能。本地拒绝零范数signature/consensus，因为v1未给该cosine情形的规则；beta/epsilon显式提供。局部算子无tokenizer、learned gate、attention骨干和任务训练。三seed只检查数学和真实CPU反向，不证明CVR或线上收益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个其他任务的EMA恰好相反而相加为零，不能直接算a=1；应拒绝未定义输入或另经明确协议处理，不能暗中换算法。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-c3e3c3fd7bf42218">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 视觉很像的商品为什么仍不该排到首位？ 外观相似可能掩盖容量、材质、型号等身份关键规格差异。REM将behavior-informed商品属性与schema约束的查询属性对齐，再按意图在视觉和属性tier间选择优先级；个性化只在最细joint tier内打平。 教学例：红色包装的250mL商品可能比200mL目标更像，但若当前意图关心容量，属性优先policy可提升规格一致的200mL候选。这不是本地VLM识别结果。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-rem-13fbdbc0" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a62c77356cd8a884">视觉很像的商品为什么仍不该排到首位？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>外观相似可能掩盖容量、材质、型号等身份关键规格差异。REM将behavior-informed商品属性与schema约束的查询属性对齐，再按意图在视觉和属性tier间选择优先级；个性化只在最细joint tier内打平。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：红色包装的250mL商品可能比200mL目标更像，但若当前意图关心容量，属性优先policy可提升规格一致的200mL候选。这不是本地VLM识别结果。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-a62c77356cd8a884">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 AVF和IPF都计算稀有度，为什么不能只留一个？ IPF比较全商品库，AVF比较当前候选集合；二者乘积偏好全局稀有且在本查询可区分的pair。统计拥有该pair的商品数量，重复字段行不能重复计数。再乘属性rho只改变相对强调，不产生新的事实属性。 教学例：三个教学商品全是红色，color:red权重为0；只有一个是200mL，query匹配该pair时分数为(log2)^2。重复列两次volume不应翻倍。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e759b6d6beb5189d">AVF和IPF都计算稀有度，为什么不能只留一个？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>IPF比较全商品库，AVF比较当前候选集合；二者乘积偏好全局稀有且在本查询可区分的pair。统计拥有该pair的商品数量，重复字段行不能重复计数。再乘属性rho只改变相对强调，不产生新的事实属性。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三个教学商品全是红色，color:red权重为0；只有一个是200mL，query匹配该pair时分数为(log2)^2。重复列两次volume不应翻倍。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-e759b6d6beb5189d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 REM、加权打分与CDM的列表重排，排序原则能互换吗？ 不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。 教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-142e5cc49286578f">REM、加权打分与CDM的列表重排，排序原则能互换吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-142e5cc49286578f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 为什么本地要求传入tier，而不自动把分数分成4档？ 原文只定义Q^g的有序tier语义，未给具体阈值。发明等宽或分位数量化会加入未验证算法。因此接口只验tier范围并执行Eq14；4/4默认是本地示例，不是作者参数。也没有VLM、teacher、intent clustering或policy生成。 教学例：若调用方把所有候选置同tier，排序只能依赖个性化；这不证明视觉理解失效，只表明外部量化未提供区分。用test真值分档更不能作为合法能力评测。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-10188b3e8b0591f2">为什么本地要求传入tier，而不自动把分数分成4档？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文只定义Q^g的有序tier语义，未给具体阈值。发明等宽或分位数量化会加入未验证算法。因此接口只验tier范围并执行Eq14；4/4默认是本地示例，不是作者参数。也没有VLM、teacher、intent clustering或policy生成。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若调用方把所有候选置同tier，排序只能依赖个性化；这不证明视觉理解失效，只表明外部量化未提供区分。用test真值分档更不能作为合法能力评测。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-10188b3e8b0591f2">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:budgeted-submapl" data-paper-title="Compute-Aware Submodular Online Learning in Open Multi-Agent Systems" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Compute-Aware Submodular Online Learning in Open Multi-Agent Systems Agent East China University of Science and Technology 2026-11-25 协作覆盖的重叠贡献具有边际递减性，但更新每个agent每个action的收益可能超在线预算。论文在看当前收益之前，只用当前分类策略与查询预算分配包含概率，再用固定基数依赖舍入精确选个agent-action。查询选择与联合action采样独立，对所查反事实边际收益做逆概率校正，再KL mirror-ascent。未被查询的估计为0，不等于真实边际为0。 没有依据标为成本过高。本轮只承接小型CPU数学核，完整模拟/迁移未执行，标not_run_scope_limited、full_experiment_review_done=false；component_only / L1 CPU多智能体协调数学内核；不是LLM Agent或RSI能力复现。完整便宜模拟未承接，不虚构高成本终态：not_run_scope_limited / full_experiment_review_done=false；无Evolve晋级。标准库执行clipped平方根分配、成对依赖舍入、仅Q次oracle查询、IPW与log-space KL更新。两个随机流分别驱动舍入/联合action；  Agent策略学习 预算化多智能体协调数学核 Agent 交互策略学习：把轨迹反馈变成更新 查询预算Q限制的是执行动作还是梯度反馈？ 限制当前轮可评估的agent-action反事实边际数量；所有active agent仍各采样一个执行action。未查询坐标估计为0不是实际收益为0，也不是停止该agent。 教学例：两agent各两action共4坐标，Q=2只问2个边际，但两agent仍各执行一个动作。 2026-11-27">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <span id="paper-agent-research-budgeted-submapl-d51fdd99" class="ar-learning-paper-anchor"></span>
@@ -231,6 +761,59 @@ hide:
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34624v1">原论文</a> · <a href="../../agent-research/2611.34624-home/">实现解读</a> · <a href="#qa-6154c6bc0136a6d2">问题链接</a></p>
 </details>
 </article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 不给issue的SWE-sweep多测了什么能力？ Actor只拿代码仓库，必须自己确定哪里违背可从仓库推知的预期，再修多个共存bug；不只是执行已给出的修复要求。issue、gold fix和隐藏测试只在构建/评分侧，披露定位是单独消融。 教学例：让Agent检查整个日期库是否有边界bug，和直接说闰年解析在某函数报错，不是同一信息合同。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-swe-sweep-ce5462ed" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b197dc7f59393550">不给issue的SWE-sweep多测了什么能力？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Actor只拿代码仓库，必须自己确定哪里违背可从仓库推知的预期，再修多个共存bug；不只是执行已给出的修复要求。issue、gold fix和隐藏测试只在构建/评分侧，披露定位是单独消融。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：让Agent检查整个日期库是否有边界bug，和直接说闰年解析在某函数报错，不是同一信息合同。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心评估合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-b197dc7f59393550">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 为什么不能平均每仓库修复比例，或忽略原suite的一次回归？ 主分数以所有已知bug为分母做微平均，仓库bug数不同。每bug需隐藏测试全过且原suite无新增失败；若回归门槛失败，该仓库任务分数归零，不能只保留成功hidden tests。 教学例：A仓库1个bug全修、B仓库9个全没修，微平均10%，等权仓库均值50%；若A还引入回归，主分数变0。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e0747ee121bfcddf">为什么不能平均每仓库修复比例，或忽略原suite的一次回归？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>主分数以所有已知bug为分母做微平均，仓库bug数不同。每bug需隐藏测试全过且原suite无新增失败；若回归门槛失败，该仓库任务分数归零，不能只保留成功hidden tests。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：A仓库1个bug全修、B仓库9个全没修，微平均10%，等权仓库均值50%；若A还引入回归，主分数变0。</p>
+<p class="ar-learning-sources">依据：核心评估合同、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-e0747ee121bfcddf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？ 不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。 教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0796740bbe642890">GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心评估合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-0796740bbe642890">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 为了省钱读gold计划再返回patch，能算SWE-sweep的低成本实现吗？ 不能。默认actor不得读issue定位、gold fix或隐藏测试，这样会把发现问题改为答案重放。当前只做固定原文/日期/成本审查，不创建Agent、scorer或fixture，也不因有公开仓库就忽略其review-only许可。 教学例：把已知修复文件名交给Agent，哪怕patch过了测试，也只对应有定位信息的消融；不能报告为默认自主发现成绩。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6f3421e555bde436">为了省钱读gold计划再返回patch，能算SWE-sweep的低成本实现吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。默认actor不得读issue定位、gold fix或隐藏测试，这样会把发现问题改为答案重放。当前只做固定原文/日期/成本审查，不创建Agent、scorer或fixture，也不因有公开仓库就忽略其review-only许可。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把已知修复文件名交给Agent，哪怕patch过了测试，也只对应有定位信息的消融；不能报告为默认自主发现成绩。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、完整实验与成本决定、来源与日期核对；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-6f3421e555bde436">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:duomi" data-paper-title="DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers 基础模型 Huawei Foundation Model Lab 2026-11-25 两次调用共享expert FFN，但attention、router与normalization独立。仅看总体expert使用分布会漏掉每个token全部换expert的情况；仅看逐token变化又可能允许两轮偏好不同子池。DuoMI分别限制聚合round–expert依赖和token条件下的round–expert依赖，训练使用全部expert的softmax而非无梯度的硬Top-k集合。 成本过高，不复现（审查 DONE），指完整论文实验矩阵；本地默认诊断为激活下界梯度而显式使用D区间[.5,.8]，不是调参求能力收益；PairedSharedExperts确实用两个独立router/LayerNorm读取连续状态，两轮调用同一GELU FFN expert池，稀疏Top-k派发和原加权不受正则改变。duomi_penalty读取派发前logits，valid token对齐，按8序列分组并真实反传。仅FFN耦合组件，无attention/因果语言模型、全局负载均衡、expert parallel或MindSpeed集成，不能称完整looped Transformer。  条件计算与专家路由 基础模型 推理压缩：权重、KV 缓存与服务带宽 两轮总体expert使用相同，是否每个token都复用expert？ 不一定。不同token的变化可互相抵消，使聚合G=0但逐token D&gt;0。 教学例：第一轮x选A、y选B，第二轮交换；两轮总体各一半A/B，但每个token都换了expert。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
 <span id="paper-foundation-models-duomi-d6b64757" class="ar-learning-paper-anchor"></span>
@@ -388,6 +971,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：把r和Pu直接拼接可能通过shape测试，却无法通过Lorentz约束；本地负控会拒绝非法输入。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、同主题比较与边界、数据协议与代码映射、完整实验与成本边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34298v1">原论文</a> · <a href="../../foundation-models/2611.34298-rap/">实现解读</a> · <a href="#qa-b57894792f1a531b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 米制4D预测为什么不能只看形状或GT scale对齐后的分数？ 相同RGB可对应整体按比例缩放的场景，形状正确不代表米数正确。SCALE4D利用标定相机baseline作物理尺度证据，默认metric表不拟合GT scale；另报scale-aligned表用于分离尺度误差，不能混为同一成绩。 教学例：预测两个点相距2米而真实1米，整体形状可能完全一致；乘0.5对齐后误差消失，却没有证明模型原本会估米数。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-foundation-models-scale4d-cc4925a4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-6bfa25d3ebcd01a7">米制4D预测为什么不能只看形状或GT scale对齐后的分数？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>相同RGB可对应整体按比例缩放的场景，形状正确不代表米数正确。SCALE4D利用标定相机baseline作物理尺度证据，默认metric表不拟合GT scale；另报scale-aligned表用于分离尺度误差，不能混为同一成绩。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预测两个点相距2米而真实1米，整体形状可能完全一致；乘0.5对齐后误差消失，却没有证明模型原本会估米数。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-6bfa25d3ebcd01a7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 MCPE归一化相机位置后怎样避免丢掉物理尺度？ 以最大相机跨度Delta设s=max(1,Delta/20m)，围绕首相机平移后除以s调节attention几何；另用无bias投影Phi(logs)注入原尺度。旋转/内参不变，双帧KV还必须在token和frame轴共同softmax。 教学例：跨度40米时s=2，归一跨度20米，同时保留log2；若丢掉尺度embedding，它会和本来20米的相机布局在归一几何上难以区分。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-871fd4d8e387c61d">MCPE归一化相机位置后怎样避免丢掉物理尺度？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>以最大相机跨度Delta设s=max(1,Delta/20m)，围绕首相机平移后除以s调节attention几何；另用无bias投影Phi(logs)注入原尺度。旋转/内参不变，双帧KV还必须在token和frame轴共同softmax。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：跨度40米时s=2，归一跨度20米，同时保留log2；若丢掉尺度embedding，它会和本来20米的相机布局在归一几何上难以区分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-871fd4d8e387c61d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？ 不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。 教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8a7b539716a7f592">SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心机制与公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-8a7b539716a7f592">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 已知公式后做一个相机变换fixture，能关闭SCALE4D模型复现吗？ 不能。定义路径还包括多视角encoder、双帧MCPE、query decoder、米制监督与非对称训练；本轮明确只收资料。16H100 GPU nodes未给每node卡数，不能改写为16卡或128卡；500k步和私有stereo数据已足以按成本终态不复现，无需GPU探跑。 教学例：CPU把40米坐标除2只验证算术，不会产生3D轨迹；作者节点配置不是授权我们下载模型并试跑的理由。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f8ab89b152727c41">已知公式后做一个相机变换fixture，能关闭SCALE4D模型复现吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。定义路径还包括多视角encoder、双帧MCPE、query decoder、米制监督与非对称训练；本轮明确只收资料。16H100 GPU nodes未给每node卡数，不能改写为16卡或128卡；500k步和私有stereo数据已足以按成本终态不复现，无需GPU探跑。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：CPU把40米坐标除2只验证算术，不会产生3D轨迹；作者节点配置不是授权我们下载模型并试跑的理由。</p>
+<p class="ar-learning-sources">依据：完整实验与成本决定、来源与身份核对、核心机制与公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-f8ab89b152727c41">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:agentic-longlive" data-paper-title="Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation 多模态大模型 The Chinese University of Hong Kong (CUHK) 2026-11-25 实时视频不能提前读脚本、停流等agent或回滚已播放镜头。memory agent只读已揭示prompt而不读生成视频，避免把生成错误写回；维护实体文本/图像，组合长期全局图与每镜头图，由辅助GPU提前编码为attention-sink KV。边界只交换已完整prefill的最新版本；没准备好就用旧版本，不等正在绘制的图。图像首版可先commit，即使未通过检查；后续重画须通过且不降分才能替换。scene routing和实体文本卡只使用已揭示prompt。 完整系统成本过高，不复现（审查 DONE）；deferred_high_cost / 仅资料收录，未实现、未运行。deferred_high_cost / 仅资料收录，未实现、未运行。完整系统成本过高，不复现（审查 DONE）；无本地adapter、代码operator、运行命令、metrics或GPU回执，不进入重试/实现队列或Evolve。仅全文机制、时间、署名、开源状态、成本与同主题对照审查。无本地算法、LLM policy、视频generator、reward实现、训练、GPU执行或Evolve映射；不制造三seed数据/指标或回执。作者上游有CPU mock测试不等于完整视频能力，不运行它来绕过成本门槛。  视频生成 异步实体记忆 高成本审查 多模态 世界建模：状态、生成与动作条件 memory agent为什么不读生成视频纠错？ 主协议是开放环：只读已揭示prompt，避免把生成错误写回记忆；实时已播放镜头也不能回滚。读视频是另一种消融，不是主方法输入。 教学例：生成器画错外套颜色，主agent仍依据已揭示文本保留正确实体状态，而不是把错色学成真。 2026-11-26">
@@ -58795,6 +59431,59 @@ hide:
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.04460">原论文</a> · <a href="../../reproductions/2602.04460-dos/">实现解读</a> · <a href="#qa-23e5ceb782b20c24">问题链接</a></p>
 </details>
 </article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 Conformal Unlearning通过验证器后，模型权重中的知识是否已删除？ 没有。方法不改权重，只在推理时检查并重写输出，目标由verifier与阈值定义。预算耗尽还会返回已见最高分回答，不保证每题通过，也不等同消除训练数据影响。 教学例：同一模型仍知道某歌手专辑，系统改写回答不再泄露专辑名；绕开这个推理包装不代表知识已从参数消失。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-conformal-unlearning-55460f23" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-bb2c524a72bc9814">Conformal Unlearning通过验证器后，模型权重中的知识是否已删除？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。方法不改权重，只在推理时检查并重写输出，目标由verifier与阈值定义。预算耗尽还会返回已见最高分回答，不保证每题通过，也不等同消除训练数据影响。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一模型仍知道某歌手专辑，系统改写回答不再泄露专辑名；绕开这个推理包装不代表知识已从参数消失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-bb2c524a72bc9814">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 v2噪声下界与后续alpha调整式是否完全一致？ 不一致。v2 Eq6改为1−α−ε，v1是(1−α)(1−ε)；但v2后文保留了旧调整式αε≤(α−ε)/(1−ε)。按新加法界保持目标1−α，充分条件应为αε≤α−ε（可行时）。本库明确标记源冲突，不暗修成已验证定理。 教学例：α=ε=0.1时，新旧界分别0.8与0.81。若目标0.9、ε=0.05，按新界应取内部αε≤0.05；旧式允许约0.05263，代回新界只给约0.89737。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-24f656d3491e853e">v2噪声下界与后续alpha调整式是否完全一致？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一致。v2 Eq6改为1−α−ε，v1是(1−α)(1−ε)；但v2后文保留了旧调整式αε≤(α−ε)/(1−ε)。按新加法界保持目标1−α，充分条件应为αε≤α−ε（可行时）。本库明确标记源冲突，不暗修成已验证定理。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：α=ε=0.1时，新旧界分别0.8与0.81。若目标0.9、ε=0.05，按新界应取内部αε≤0.05；旧式允许约0.05263，代回新界只给约0.89737。</p>
+<p class="ar-learning-sources">依据：核心公式、v2修订与论文结果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-24f656d3491e853e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 把FUSE多裁判集成接到这里，是否自动得到可靠遗忘保证？ 不自动。FUSE从分数矩阵估计质量，依赖多数优于随机和条件独立等识别假设；本文校准的是运行verifier首次通过迭代数。偏差、相关错误和校准分布漂移不会因为多一个分位数或ensemble就消失。 教学例：三个裁判都把相同隐晦泄露判为安全，即使集成高度一致、迭代很快通过，也不证明真实未泄露。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-448e8fe0444a9bba">把FUSE多裁判集成接到这里，是否自动得到可靠遗忘保证？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不自动。FUSE从分数矩阵估计质量，依赖多数优于随机和条件独立等识别假设；本文校准的是运行verifier首次通过迭代数。偏差、相关错误和校准分布漂移不会因为多一个分位数或ensemble就消失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三个裁判都把相同隐晦泄露判为安全，即使集成高度一致、迭代很快通过，也不证明真实未泄露。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-448e8fe0444a9bba">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 为何这次v2只review而不实现一个便宜quantile函数宣称复现？ 原始首发为2月3日，11月26日v2更改噪声界和评价设置，11月30日只是新增捕获。定义性行为还需要真实LLM反馈改写与可靠verifier；完整12B/27B、TPU、多judge、多配对矩阵高成本，固定分数函数不能替代。 教学例：对人为给定[2,4,10]算一个迭代预算，仅验证排序算术，不能证明问题会在这个预算内停止泄露；也不能把v1最高93%错误下降与v2平均58%质量改善当同指标。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6857484c663e71a8">为何这次v2只review而不实现一个便宜quantile函数宣称复现？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原始首发为2月3日，11月26日v2更改噪声界和评价设置，11月30日只是新增捕获。定义性行为还需要真实LLM反馈改写与可靠verifier；完整12B/27B、TPU、多judge、多配对矩阵高成本，固定分数函数不能替代。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：对人为给定[2,4,10]算一个迭代预算，仅验证排序算术，不能证明问题会在这个预算内停止泄露；也不能把v1最高93%错误下降与v2平均58%质量改善当同指标。</p>
+<p class="ar-learning-sources">依据：v2修订与论文结果、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-6857484c663e71a8">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mars-research" data-paper-title="MARS: Modular Agent with Reflective Search for Automated AI Research" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="MARS: Modular Agent with Reflective Search for Automated AI Research Agent Google Cloud AI Research 2026-02-02 自动研究不仅要生成正确代码，还需在有限训练时间内分辨改动价值。MARS 使用“设计—拆分—实现”生成模块化仓库，以预算感知 MCTS 选择新方案、改进或调试；比较新旧执行结果和代码差异，提炼解决方案经验与调试经验，供其他搜索分支复用。图按原文 Figure 2 重绘。原文流程图。 成本过高，不复现（审查 DONE）。历史高优先补漏资料；成本过高，不复现（审查 DONE）。没有本地能力结果或可执行 Evolve 算子。MLE-Bench 包含 75 个竞赛，每竞赛预算 24 小时单张 A100-40GB，另有大内存、存储和闭源 LLM 调用；完整多方法三次评测显然超出短时单卡预算（§5.1）。成本过高，不复现（审查 DONE），不启动下载与竞赛训练来验证成本。  自进化与经验复用 预算感知自动研究 Agent 运行流程与自进化：改的是哪一层 Design—Split—Implement 为什么要先生成模块化仓库？ 研究改动涉及多个组件，先明确设计与模块边界再实现，可让搜索分支局部改进并复用调试经验，而不每次重写整体代码。模块化也可能界面不完整，真正效果仍来自训练执行，不能把仓库结构漂亮或代码差异小当算法已正确实现。 例如数据加载、模型与评测分开后，可只替换模型分支并保持同一评测入口，便于比较而不混入数据改动。 2026-10-27">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
 <span id="paper-agent-research-mars-research-5e806f85" class="ar-learning-paper-anchor"></span>
@@ -60067,6 +60756,59 @@ hide:
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04674">原论文</a> · <a href="../../reproductions/2601.04674-promise/">实现解读</a> · <a href="#qa-93c178126616bf5a">问题链接</a></p>
 </details>
 </article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 学会image-start token等于模型决定任意时点开始画图吗？ 不是。固定v4在reasoning结束的&lt;/think&gt;后训练image-start，模型生成这个token触发图像分支，prompt不重新插入；它并不改变切换时点。切换对照统计上无差别，且只用存活的OCR-reward checkpoint。 教学例：三种管线都在同一段推理末尾进入图像生成，区别是由模型输出还是外部代码触发；不能把可学习触发写成更长或自适应的推理预算。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-weakness-targeted-rwr-52cb61d4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-6f6a37861be0efcf">学会image-start token等于模型决定任意时点开始画图吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。固定v4在reasoning结束的&lt;/think&gt;后训练image-start，模型生成这个token触发图像分支，prompt不重新插入；它并不改变切换时点。切换对照统计上无差别，且只用存活的OCR-reward checkpoint。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三种管线都在同一段推理末尾进入图像生成，区别是由模型输出还是外部代码触发；不能把可学习触发写成更长或自适应的推理预算。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-6f6a37861be0efcf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 为什么不能把两个reward-weighted loss都除以权重和？ 固定v4文本CE除以权重和，图像MSE按图像token数平均。奖励用全训练集z-score、beta=5且不clip，平均权重73.9使图像分支还受到全局scale放大；统一分母会改变训练。 教学例：两个样本权重都从1变为10，归一化CE不变，但按固定token数归一的加权MSE会放大10倍；梯度clip也会改变实际更新关系。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ad7a6cde35d72e6c">为什么不能把两个reward-weighted loss都除以权重和？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定v4文本CE除以权重和，图像MSE按图像token数平均。奖励用全训练集z-score、beta=5且不clip，平均权重73.9使图像分支还受到全局scale放大；统一分母会改变训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个样本权重都从1变为10，归一化CE不变，但按固定token数归一的加权MSE会放大10倍；梯度clip也会改变实际更新关系。</p>
+<p class="ar-learning-sources">依据：核心公式、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-ad7a6cde35d72e6c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？ RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。 教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-30e18cb185cae402">本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-30e18cb185cae402">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 用几个人工reward跑一次指数加权loss能算复现吗？ 不能。定义链路包括BAGEL自产图文、可核奖励标签、模态训练与生成评测。完整模型与357300样本、多臂5500steps超过当前预算，本项高成本审查结案，不建loss代理或本地分数。 教学例：给固定数组乘exp(5z)能检查代数，却没有验证reward区分真实好坏图、reasoning到图像的条件路径或任何benchmark收益。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-80ba5771d78fb114">用几个人工reward跑一次指数加权loss能算复现吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。定义链路包括BAGEL自产图文、可核奖励标签、模态训练与生成评测。完整模型与357300样本、多臂5500steps超过当前预算，本项高成本审查结案，不建loss代理或本地分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：给固定数组乘exp(5z)能检查代数，却没有验证reward区分真实好坏图、reasoning到图像的条件路径或任何benchmark收益。</p>
+<p class="ar-learning-sources">依据：审查范围与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-80ba5771d78fb114">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:harmonrank" data-paper-title="Rethinking Multi-objective Ranking Ensemble in Recommender System: From Score Fusion to Rank Consistency" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Rethinking Multi-objective Ranking Ensemble in Recommender System: From Score Fusion to Rank Consistency 搜广推与 LLM 应用 Kuaishou Technology 2026-01-06 第一阶段将 AUC 改写为可微 rank-sum 目标，使各任务从分类分数转向排序对齐；第二阶段用目标间 self-attention 学习购买、评论等目标的依赖，再输出统一序。 不复现原论文的私有日志、生产基础模型、线上分桶和 serving 栈。Fidelity: 核心机制复现。本地代码执行论文最有辨识度、可由公开数据验证的机制；私有数据、生产模型与服务栈明确列为边界。本地使用 MovieLens 100K 的固定公开子集及可审计代理目标，只验证中心计算机制；不复现原论文的私有日志、生产基础模型、线上分桶和 serving 栈。因此本页不宣称复现原文绝对指标或线上增益。本地对照口径：同一 MovieLens 全目录协议下，基线 NDCG@10 为 0.05401，实验组为 0.05203，相对变化 -3.65%。本地代理目标与论文生产任务不同，不能外推线上 lift。  multi-objective-ranking rank-consistency ensemble 搜广推 列表与业务控制：重排、出价和长期价值 HarmonRank 为什么把各任务从分类分数转到名次关系？ 不同目标概率尺度与基准率不同，直接相加容易让某项数值主导。可微 rank-sum/AUC 先强调任务内部相对次序，再学习目标之间依赖形成统一序。名次也会丢失绝对价值幅度，不能称为所有业务量纲都已被公平保留。 示意：点击率数值大、购买率很小，直接合并可能忽略购买；先比较各自谁更优可减少尺度支配，但无法单凭名次表达收益差多少。 2026-10-27">
 <p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-harmonrank-1abfcd00" class="ar-learning-paper-anchor"></span>
@@ -60648,6 +61390,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：固定用户/商品原始输入，只把SSL视图放大5倍；监督loss必须不变，重建和prior可以变。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、与已有方法的关系、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21032v2">原论文</a> · <a href="../../recommendation-components/2511.21032-elbo-tds/">实现解读</a> · <a href="#qa-f8ff2b8a2670cf5f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 TESR为什么既保留双塔，又同时加EIM和cross-attention？ 双塔保留请求共享与item缓存效率；EIM按action统计候选作者ID的精确历史重合，cross-attention学习不要求ID相等的潜在兴趣。原文消融任一路径都会退化，二者不是互相替代。 教学例：候选来自经常点赞的同一作者时EIM可直接计数；来自新作者但内容相近时，需要潜在候选–历史交互，两类证据可同时存在。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-tesr-604c499f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-822d61ce41d0edf5">TESR为什么既保留双塔，又同时加EIM和cross-attention？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>双塔保留请求共享与item缓存效率；EIM按action统计候选作者ID的精确历史重合，cross-attention学习不要求ID相等的潜在兴趣。原文消融任一路径都会退化，二者不是互相替代。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：候选来自经常点赞的同一作者时EIM可直接计数；来自新作者但内容相近时，需要潜在候选–历史交互，两类证据可同时存在。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-822d61ce41d0edf5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 历史只编码一次是否让candidate-history attention变成次线性？ 不是。请求共享H/K/V避免重复history编码，但每个candidate仍形成query，交互算术仍为O(NLd)。融合tile避免NL矩阵写到globalmemory，并不消除候选–历史乘法；历史保持固定，候选不彼此attention。 教学例：800候选读取1024条历史仍有约819200个位置对；共享K/V省掉800次历史编码，却不把这些位置对变成只读1024次。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-f71a59555995a7bb">历史只编码一次是否让candidate-history attention变成次线性？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。请求共享H/K/V避免重复history编码，但每个candidate仍形成query，交互算术仍为O(NLd)。融合tile避免NL矩阵写到globalmemory，并不消除候选–历史乘法；历史保持固定，候选不彼此attention。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：800候选读取1024条历史仍有约819200个位置对；共享K/V省掉800次历史编码，却不把这些位置对变成只读1024次。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-f71a59555995a7bb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 TESR与SIM都读target-aware历史，省成本的方法有什么不同？ SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。 教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-11dc1ace4338827b">TESR与SIM都读target-aware历史，省成本的方法有什么不同？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-11dc1ace4338827b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 Advanced launch的A/B能否算成孤立attention收益？为什么不做本地scorer替代？ 不能。第二组还包含其他生产改动，只能归因launchpackage；Basic对生产双塔才是另一具名对照。完整链路依赖不公开的私有logs/weights/serving，卡数与小时未报告，故私有资产不可得终态不复现、成本未知，不捏造高成本或cheap scorer能力。 教学例：即使本地精确复算author-ID count，也没有重建INT8embedding服务、共享请求缓存、生产replay或真实流量；不能把这个数组的结果叫+0.174%线上收益。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b309bf974d4154f0">Advanced launch的A/B能否算成孤立attention收益？为什么不做本地scorer替代？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。第二组还包含其他生产改动，只能归因launchpackage；Basic对生产双塔才是另一具名对照。完整链路依赖不公开的私有logs/weights/serving，卡数与小时未报告，故私有资产不可得终态不复现、成本未知，不捏造高成本或cheap scorer能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：即使本地精确复算author-ID count，也没有重建INT8embedding服务、共享请求缓存、生产replay或真实流量；不能把这个数组的结果叫+0.174%线上收益。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、审查范围与代码映射、完整实验与资源决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-b309bf974d4154f0">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:bats" data-paper-title="Budget-Aware Tool Use Enables Effective Agent Scaling" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="Budget-Aware Tool Use Enables Effective Agent Scaling Agent UC Santa Barbara 2025-11-21 给 ReAct 更多工具额度不保证它改变探索策略。Budget Tracker 将每个工具已经用掉和剩余的调用次数持续放进上下文。BATS 再利用这种显式资源状态做规划、逐约束自检和多次尝试：不是固定开更多平行 Agent，而是由剩余额度决定继续当前方向还是换路。 完整实验成本过高，不复现（审查 DONE）。三 seed 诊断仅执行显式控制序列：一次搜索、两次浏览，先 PIVOT 再 SUCCESS，保留两次 attempt 的摘要与总用量。仅纯 CPU / L1：Budget Tracker、统一费用公式、显式外部 verifier 的状态转移。没有搜索 Agent、真实浏览、语义规划/验证或答案 judge。完整实验成本过高，不复现（审查 DONE）。Google 官网旧称 CATS，当前正式 v2 为 BATS；首发在 2025 年，不能计为 2026-11-12 新论文。BudgetTracker 实际扣除逐工具计数，越界/未知工具/非法计数拒绝；  规划与搜索 预算感知与测试时扩展 Agent 规划与搜索：下一步该做什么 BATS里的工具预算和统一费用为什么要分开？ 预算是事先允许的每工具调用上限；费用是实际发生的token和工具消耗。预算相同的两条路径可能缓存命中、输出长度和工具使用都不同，所以不能用预算额度替代实际费用。 教学例：两条路径都允许10次搜索，一条只搜2次且命中缓存，另一条搜10次并生成长文；两者预算相同但账本成本不同。 2026-11-12">

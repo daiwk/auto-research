@@ -50,7 +50,9 @@
         "multimodal-models:multimodal-library-protocol",
         "multimodal-models:fend-protocol",
         "foundation-models:vishead-spec",
-        "foundation-models:cascadejepa"
+        "foundation-models:cascadejepa",
+        "multimodal-models:sears",
+        "multimodal-models:weakness-targeted-rwr"
       ]
     },
     {
@@ -87,7 +89,9 @@
         "multimodal-models:videomm",
         "multimodal-models:vimod",
         "multimodal-models:steprefine",
-        "multimodal-models:c2-routing"
+        "multimodal-models:c2-routing",
+        "foundation-models:memryoshka",
+        "foundation-models:four-token-waldo"
       ]
     },
     {
@@ -145,7 +149,8 @@
         "foundation-models:mv-jepa",
         "foundation-models:criticjepa",
         "foundation-models:jepa-eu",
-        "multimodal-models:agentic-longlive"
+        "multimodal-models:agentic-longlive",
+        "foundation-models:scale4d"
       ]
     }
   ]

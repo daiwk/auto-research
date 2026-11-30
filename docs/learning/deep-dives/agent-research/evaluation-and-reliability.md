@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-11-19 · 50 篇主题资料 / 13 篇重点对照
+[Agent](../index.md) · 更新 2026-11-30 · 51 篇主题资料 / 14 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -38,6 +38,7 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [AlphaProof Code: Verifying Signal&#x27;s Security at the Machine-Code Level](../../../agent-research/alphaproof-code/README.md) · [原始来源](https://deepmind.google/documents/36/Formal_Verification_of_Signal_4.pdf)<br>章节：核心验证条件、来源核验、高成本完整实验 | 由人类批准规格，再用Lean内核、隔离规格副本及comparator检查顶层定理、所有传递定义和标准公理；证明生成Agent不自行宣布完成。 | 内核证明以可信规格、机器语义和密码学假设为前提，不等于真实意图充分；650万行证明及数小时工具链构建高成本，仅收录不复现。 |
 | [MT-PingEval: Evaluating Multi-Turn Collaboration with Private Information Games](../../../agent-research/2602.24188-mt-pingeval/README.md) · [原始来源](https://arxiv.org/abs/2602.24188)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、复现边界 | 用各方私有视图与固定token总预算区分交互收益、额外输出和多次猜测机会；Name-game按完整记录判定。 | UserProxyBench审计模拟用户是否提前泄露，MT-PingEval测受控信息博弈中的协作。任务成功不替代信息边界合规，更多轮次也不自动代表协作更好。 |
 | [Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling](../../../agent-research/2611.24849-execjudges/README.md) · [原始来源](https://arxiv.org/abs/2611.24849v1)<br>章节：背景与主要改动、核心公式、同主题对照 | 对每个topic独立生成三个轻量Python评审程序，程序回答on-subject/some-answer/exact/dedicated四个证据问题，固定评分函数映射为等级，再对三个分数均值向下取整。LLM负责一次性的程序编写而不是逐文档调用，生成代码必须隔离执行。本地不执行来自网络或LLM的代码。 | FUSE用隐藏真实动机和可验证模拟状态评估社会推理；ExecJudges将检索证据映射为显式等级。确定性聚合能提高可检查性，却不产生正确的证据判断，也不代替隐藏状态评测。 |
+| [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../../../agent-research/2611.35250-swe-sweep/README.md) · [原始来源](https://arxiv.org/abs/2611.35250v1)<br>章节：背景与主要改动、同主题比较与边界、完整实验与成本决定 | 不给issue定位的多bug仓库自主维护评测，构建/评分侧gold隔离，主分数为带仓库回归门槛的bug微平均。 | GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 |
 
 </div>
 
@@ -96,6 +97,12 @@ UserProxyBench把用户合同保真与任务reward分开，并审计请求前披
 §3.2：0–3和0–2量表分别实现；没有证据不能由其他布尔项抬高等级。共识是floor不是round或多数票；k=3与取整规则在测试前固定。ExecJudges-L可看少量训练标签，评测必须分开这些样本，不能把gold测试qrels送给生成器。本地只接受显式布尔证据/分数，没有假装实现LLM writer、NLP toolkit或恶意代码沙箱。 FUSE用隐藏真实动机和可验证模拟状态评估社会推理；ExecJudges将检索证据映射为显式等级。确定性聚合能提高可检查性，却不产生正确的证据判断，也不代替隐藏状态评测。
 
 对照来源：[execjudges](../../../agent-research/2611.24849-execjudges/README.md) · [fuse-evaluator](../../../agent-research/2609.17496-fuse-evaluator/README.md)
+
+### 先明确Agent知道什么，再比较修复了多少
+
+GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目标，将缺陷识别和优先探索也交给Agent。隐藏测试和历史gold fix只属于独立评分/构建侧；给出issue、文件或行号是在改变任务，而不是同条件提升。SWE-sweep用bug微平均与原suite回归门槛，不能与GAIA短答案均值或旧gaia-mini数字直接排名。历史bug集合也会漏记真正新缺陷，低分不等于所有潜在bug的完整召回。两篇都需保持gold隔离，但本轮仅补Meta来源的正式身份与成本资料，没有Agent/scorer实现。
+
+对照来源：[swe-sweep](../../../agent-research/2611.35250-swe-sweep/README.md) · [gaia](../../../agent-research/2311.12983-gaia/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -201,9 +208,23 @@ UserProxyBench把用户合同保真与任务reward分开，并审计请求前披
 
     对照来源：[execjudges](../../../agent-research/2611.24849-execjudges/README.md) · [fuse-evaluator](../../../agent-research/2609.17496-fuse-evaluator/README.md)
 
+### GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？ {#cross-cross-nov30-swe-sweep}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。
+
+    **教学例子：** 教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。
+
+    对照来源：[swe-sweep](../../../agent-research/2611.35250-swe-sweep/README.md) · [gaia](../../../agent-research/2311.12983-gaia/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。
+
+涉及：[swe-sweep](../../../agent-research/2611.35250-swe-sweep/README.md) · [gaia](../../../agent-research/2311.12983-gaia/README.md)
 
 **2026-11-19** · 只运行固定grade mapping和floor聚合的L0接口，未生成或执行评审程序、未下载TREC、未调用模型，不输出相关性准确率。布尔值必须严格bool，整数0/1不会静默当证据。 完整高成本实验不复现，审查DONE。
 
@@ -237,7 +258,7 @@ UserProxyBench把用户合同保真与任务reward分开，并审计请求前披
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 50 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 51 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -291,6 +312,7 @@ UserProxyBench把用户合同保真与任务reward分开，并审计请求前披
 - [AlphaProof Code: Verifying Signal&#x27;s Security at the Machine-Code Level](../../../agent-research/alphaproof-code/README.md)
 - [MT-PingEval: Evaluating Multi-Turn Collaboration with Private Information Games](../../../agent-research/2602.24188-mt-pingeval/README.md)
 - [Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling](../../../agent-research/2611.24849-execjudges/README.md)
+- [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../../../agent-research/2611.35250-swe-sweep/README.md)
 
 </details>
 

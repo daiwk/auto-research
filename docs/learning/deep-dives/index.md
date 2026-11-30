@@ -11,7 +11,7 @@ hide:
 
 每个子主题维护一张卡片。新论文进入后，更新对应卡片的比较或结论，并记录这次变化；不必再从头读整批论文。
 
-31 张精读卡片 · 1312 篇主题资料 · 按主题折叠
+31 张精读卡片 · 1327 篇主题资料 · 按主题折叠
 
 <details class="ar-deep-shelf"><summary>搜广推 · 7 张</summary>
 <div class="ar-deep-grid">
@@ -28,7 +28,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="recommendation/history-ranking-backbones/">DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？</a></h2>
 <p>比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。</p>
-<p class="ar-learning-topic-meta">9 篇重点对照 · 7 个跨论文问答 · 2026-11-26</p>
+<p class="ar-learning-topic-meta">10 篇重点对照 · 8 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/generative-retrieval-reasoning/">生成一个物品，先后跨过码本、模型分布与合法目录三道关</a></h2>
@@ -38,12 +38,12 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="recommendation/feedback-multitask-causality/">从CTR到满意度与uplift：先定义监督对象，再决定怎样共享</a></h2>
 <p>ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。</p>
-<p class="ar-learning-topic-meta">9 篇重点对照 · 7 个跨论文问答 · 2026-11-27</p>
+<p class="ar-learning-topic-meta">10 篇重点对照 · 8 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/slates-business-value/">从列表边际价值到出价控制：策略权重与约束</a></h2>
 <p>CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。</p>
-<p class="ar-learning-topic-meta">7 篇重点对照 · 6 个跨论文问答 · 2026-11-06</p>
+<p class="ar-learning-topic-meta">8 篇重点对照 · 7 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/research-serving-loop/">从更便宜的一次前向，到可验证的长期研究闭环</a></h2>
@@ -67,22 +67,22 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/training-budget/">训练预算：改数据、改更新方向，还是改比较口径</a></h2>
 <p>同一预算内训练得更好，可能来自更合适的数据、逐样本处理、更有效更新或更低状态开销。DoReMi、Mixing Laws、DataOrchestra、Muon 和 ECO 改动不同环节；Muon Paired Budget 则提醒先冻结选参规则，再分别回答等数据和等时间问题。ProLand改变LoRA乘积空间的更新几何，GAVAGAI则给captioning增加显式词区域对齐目标，二者不能仅因都改善训练就混为一类。</p>
-<p class="ar-learning-topic-meta">17 篇重点对照 · 13 个跨论文问答 · 2026-11-25</p>
+<p class="ar-learning-topic-meta">18 篇重点对照 · 14 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/compression-and-cache/">推理压缩先找瓶颈：权重、KV 内容与缓存层级</a></h2>
 <p>AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM 管可执行历史视图，Remote KV Tiers 解决跨层级加载。它们可以组合，但不能用一个“压缩率”解释质量、可恢复性和端到端速度。 FoldBias另解决压缩缓存的接口障碍：把静态bias折进同维key，但未来query漂移仍会引入误差。</p>
-<p class="ar-learning-topic-meta">21 篇重点对照 · 16 个跨论文问答 · 2026-11-27</p>
+<p class="ar-learning-topic-meta">22 篇重点对照 · 17 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/generation-paths/">少做串行步骤：验证草稿与学习迭代不是同一条路</a></h2>
 <p>推测解码用便宜提案换昂贵验证批次，精确校正可保持原 target 分布；扩散语言和数据空间迭代则改变生成轨迹或训练目标。比较时先问谁决定最终分布，再问每步做什么、跨步保留什么，以及 NFE 或接受长度能否转成真实时间收益。</p>
-<p class="ar-learning-topic-meta">9 篇重点对照 · 6 个跨论文问答 · 2026-11-19</p>
+<p class="ar-learning-topic-meta">10 篇重点对照 · 7 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/evaluation-and-evidence/">能力证据：准确打分、节省观测与解释预测</a></h2>
 <p>先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。</p>
-<p class="ar-learning-topic-meta">22 篇重点对照 · 20 个跨论文问答 · 2026-11-29</p>
+<p class="ar-learning-topic-meta">23 篇重点对照 · 21 个跨论文问答 · 2026-11-30</p>
 </article>
 </div></details>
 
@@ -110,17 +110,17 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/alignment-interfaces/">多模态对齐到底对齐什么：向量、视觉接口还是证据依赖</a></h2>
 <p>CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。</p>
-<p class="ar-learning-topic-meta">17 篇重点对照 · 15 个跨论文问答 · 2026-11-18</p>
+<p class="ar-learning-topic-meta">19 篇重点对照 · 17 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/visual-evidence-budget/">少看、晚看还是再看：把视觉预算放到正确阶段</a></h2>
 <p>视觉预算不只有token数。StackTok选择已编码证据，PACE提前分配输入分辨率，ViMoD保留可恢复细节，Frames-on-Demand按需取帧，AdaLoop多算已有视觉状态，OmniKVQuant减少每份cache的位宽。必须同时追踪信息是否还在、哪段成本已支付。</p>
-<p class="ar-learning-topic-meta">8 篇重点对照 · 5 个跨论文问答 · 2026-11-12</p>
+<p class="ar-learning-topic-meta">10 篇重点对照 · 7 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/world-state-actions/">会预测下一幕，还不等于会行动或保持同一个世界</a></h2>
 <p>世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。</p>
-<p class="ar-learning-topic-meta">23 篇重点对照 · 20 个跨论文问答 · 2026-11-26</p>
+<p class="ar-learning-topic-meta">24 篇重点对照 · 21 个跨论文问答 · 2026-11-30</p>
 </article>
 </div></details>
 
@@ -144,7 +144,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="post-training/student-trajectory-distillation/">轨迹蒸馏：采样者、提案与散度方向分开看</a></h2>
 <p>“on-policy”描述监督发生在哪些状态，FKL/RKL/JSD描述在这些状态怎样比较分布。GKD和MiniLLM建立这两个轴，DrOPD、AP-OPD再调整纠错位置或强度，Semi-OPD与学习信号诊断则提醒：离线复用和残余损失各有不同含义。 MPOPD再把采样者变成可学习proposal：几何混合是提案target，学生仍向教师做RKL，二者不能混成同一个蒸馏分布。</p>
-<p class="ar-learning-topic-meta">15 篇重点对照 · 12 个跨论文问答 · 2026-11-24</p>
+<p class="ar-learning-topic-meta">16 篇重点对照 · 13 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="post-training/teacher-and-context/">教师更强仍可能教错：信息、兼容性与成功行为保护</a></h2>
@@ -168,7 +168,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="agent-research/memory-and-skills/">经验进入长期系统前，要解决存取、价值与准入</a></h2>
 <p>MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，CMP 管效用如何识别；Voyager 把成功程序变技能，VaG 管技能进入库的风险，SkillRise 用后续任务检验整理价值。存得下、相关、合法和能帮助未来，是四个不同问题。 EMMA再把结构化记忆分配给controller、agent与skill，按失败scope限制单次编辑及下一次实际使用义务。</p>
-<p class="ar-learning-topic-meta">18 篇重点对照 · 15 个跨论文问答 · 2026-11-26</p>
+<p class="ar-learning-topic-meta">19 篇重点对照 · 16 个跨论文问答 · 2026-11-30</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="agent-research/tools-and-collaboration/">从会调用到能交付：工具接口、可靠性与协作合同</a></h2>
@@ -188,7 +188,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="agent-research/evaluation-and-reliability/">评测追问四件事：完成了、稳健吗、靠什么、花多少</a></h2>
 <p>GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。</p>
-<p class="ar-learning-topic-meta">13 篇重点对照 · 10 个跨论文问答 · 2026-11-19</p>
+<p class="ar-learning-topic-meta">14 篇重点对照 · 11 个跨论文问答 · 2026-11-30</p>
 </article>
 </div></details>
 

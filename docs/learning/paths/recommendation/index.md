@@ -20,7 +20,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="history-ranking-backbones/">用户历史与排序骨干</a></h2>
 <p>计算预算应该花在历史内部、候选与历史，还是异构字段之间？</p>
-<p class="ar-learning-topic-meta">315 个问题 · 77 篇论文</p>
+<p class="ar-learning-topic-meta">319 个问题 · 78 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="generative-retrieval-reasoning/">生成式召回与推理推荐</a></h2>
@@ -30,12 +30,12 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="feedback-multitask-causality/">学习信号、多任务与反馈偏差</a></h2>
 <p>观察到的点击和转化，究竟能监督哪一个概率或价值？</p>
-<p class="ar-learning-topic-meta">156 个问题 · 39 篇论文</p>
+<p class="ar-learning-topic-meta">160 个问题 · 40 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="slates-business-value/">列表与业务控制：重排、出价和长期价值</a></h2>
 <p>把单个物品按分数排好，为什么还不等于一张好列表？</p>
-<p class="ar-learning-topic-meta">156 个问题 · 39 篇论文</p>
+<p class="ar-learning-topic-meta">160 个问题 · 40 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="research-serving-loop/">自动研究与高效上线</a></h2>

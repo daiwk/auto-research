@@ -1,0 +1,73 @@
+{
+  "domain": "multimodal-models",
+  "key": "weakness-targeted-rwr",
+  "title": "Unified Text-Image Generation with Weakness-Targeted Post-Training",
+  "paper_url": "https://arxiv.org/abs/2601.04339v4",
+  "reviewed_version_url": "https://arxiv.org/pdf/2601.04339v4",
+  "reviewed_version": "v4",
+  "reviewed_arxiv_id": "2601.04339v4",
+  "detail_path": "multimodal-models/2601.04339-weakness-targeted-rwr/README.md",
+  "first_author": "Jiahui Chen",
+  "first_author_affiliation": "FAIR at Meta SuperIntelligence Labs / University of Texas, Austin",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2601.04339v4#page=1",
+  "organizations": [
+    "Meta",
+    "University of Texas, Austin",
+    "University of Washington",
+    "University of California, Los Angeles"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-01-07",
+  "published_at": "2026-01-07T19:19:44Z",
+  "updated_at": "2026-11-25T23:29:13Z",
+  "announced_on": null,
+  "discovered_on": "2026-11-30",
+  "reviewed_on": "2026-11-30",
+  "code": null,
+  "code_status": "固定v4、官方摘要和有界标题检索未找到可独立核实的作者方法源码；BAGEL等上游源码不等于本文后训练代码，不将未核到写成确定未发布。",
+  "adapter": null,
+  "topic": [
+    "跨模态对齐",
+    "图文联合后训练",
+    "奖励有效性与混杂"
+  ],
+  "priority": "P0",
+  "intake_class": "historical_first_publication_current_fixed_revision_review",
+  "implementation_status": "review_only",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_command": null,
+  "evaluation_tier": "review_only",
+  "diagnostic_only": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "成本过高，不复现（审查 DONE）；只读固定v4方法/数据/奖励验证与训练配置，不创建普通加权loss代理。",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "BAGEL自产reasoning+image经外部视觉judge奖励，用globalz-score指数权重重加权文本CE和图像flow目标；二者归一化不同，imageweighted还改变有效loss尺度。learnedimage-start不改变切换时点，weaknesstargeting收益有奖励分布与prompt重叠混杂。",
+  "fidelity_note": "Review only. No model, generation, reward labeling, weighted-loss fixture, benchmark score, metrics file or executable operator. Originalv1 identity retained; fixedv4 describes current claims without inferring a new November method.",
+  "method_source_sha256": "306d394489697303a6851cd5c3ec0c8ad8291021a5e55bab8193fdd08e66bd76",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2601.04339v4",
+    "source_location": "§3.2–3.3;AppendixF Table14 (physicalPDFp22)",
+    "basis": "Fixedv4 §3.2/3.3 and AppendixF Table14: BAGEL14B,357300 generated reasoning/image pairs, Llama3-70B prompt expansion and Qwen2.5-VL-7B reward labeling; multiple modality/data ablation arms,5500steps each,50000token sequence per rank plus image-generation benchmarks. GPU count and total GPU-hours not stated. Full chain clearly exceeds oneA100/A30-or-Mac bounded budget; no models/data/probes launched.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）"
+  },
+  "identity_note": {
+    "original_title": "Unified Text-Image Generation with Weakness-Targeted Post-Training",
+    "original_date_source": "https://arxiv.org/abs/2601.04339v1",
+    "fixed_v4_pdf_self_date": "2026-11-30",
+    "generic_abs_web_snapshot_version": "v3",
+    "date_discrepancy": "Official API capturedv4updatedNov25, fixedv4PDFself-datedNov30 and genericwebabs servesv3. Do not infer announcement or replace Jan7v1first publication."
+  }
+}

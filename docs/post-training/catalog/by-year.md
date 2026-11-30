@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-11 · [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](../2611.36016-abstention-opsd/README.md)（`abstention-opsd`）：推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。
 - 2026-11 · [BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees](../2611.34746-briar/README.md)（`briar`）：终局正确率不能告诉训练器哪一步值得继续分支，也不能区分必要推导和答案确定后的反复检查。BRIAR以prefix成功概率的martingale结构连接三个组件：用结果分歧和置信奖励选探索前沿；以边界调制方差做树上全局LMMSE信用；仅在吸收前沿之后对正确续写的长度做零和比较。
 - 2026-11 · [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](../2611.34756-care-opd/README.md)（`care-opd`）：prefix replay让当前学生从已保存历史生成一轮响应，再由教师监督，从训练关键路径中移走长环境交互；但教师独有历史可能漏掉学生造成的状态，且固定早轮偏好会漏掉晚期诊断。CARE-OPD以少量学生roll-in再由教师完成来扩历史，用教师在新学生响应上的置信门过滤更新，并让已完成轨迹中的执行反馈支持回放turn选择。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11 · [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](../2611.33827-feast/README.md)（`feast`）：只追逐当前高学习信号会形成反馈环：弱能力因过去分配不足而表现差，又因此拿不到新经验。FEAST将学习机会与计算分配分开：固定atomic unit保存历史，当前策略表示和学习趋势只改变簇归属；选中簇先保留独立预算，随后才在各簇内按reward方差逐轮晋级prompt。

@@ -1,0 +1,13 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.36074v1",
+  "source_sha256": "54802ed6119f9cb2b8610257c848cd3925a92359d1e4db1bae5d98319d62cbfd",
+  "asset_sha256": "8ae9a37ccd43a87d4f5e04544a9a393a6863ea1c4f81aa8549982d467caafdbb",
+  "page": 5,
+  "figure": "Figure 2",
+  "crop_points": [45, 49, 567, 317],
+  "render_scale": 3,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "reviewed_on": "2026-11-30",
+  "copyright": "Original authors retain copyright; inclusion does not imply ownership or a separate figure license."
+}

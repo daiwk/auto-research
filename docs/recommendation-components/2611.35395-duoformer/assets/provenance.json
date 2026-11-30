@@ -1,0 +1,20 @@
+{
+  "paper_url": "https://arxiv.org/abs/2611.35395v1",
+  "source_url": "https://arxiv.org/pdf/2611.35395v1#page=4",
+  "figure": "Figure 2",
+  "caption": "The overall framework of the proposed DuoFormer.",
+  "page_index": 3,
+  "page_number": 4,
+  "clip_pdf_points": [
+    52,
+    78,
+    560,
+    346
+  ],
+  "source_pdf_sha256": "bbc1e1392b15f417ff4b7d0b5cc46ec143d0e1493ce4e0be768286e84b72fd98",
+  "asset_sha256": "a9dffb4c55eb5014ecb980f0acaacfcedeb27bd252c62926818af00fe47f0e1d",
+  "license": "CC BY 4.0",
+  "method": "PyMuPDF original PDF crop, full diagram and caption retained, no redraw or content modification",
+  "visually_inspected": true,
+  "reviewed_on": "2026-11-30"
+}

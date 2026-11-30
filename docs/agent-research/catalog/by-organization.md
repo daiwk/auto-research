@@ -473,6 +473,10 @@
 
 - 2023-02-09 · 一作：Timo Schick · [Toolformer](../2302.04761-toolformer/README.md)（`toolformer`）：手工标注工具调用昂贵，纯 prompting 又难以让较小模型稳定决定何时调用。Toolformer 先用少量 demonstration 采样 API call，再比较插入真实返回值、隐藏返回值和完全不调用时的后续 token loss，只保留确实有用的调用并继续语言模型训练。
 
+## Meta FAIR
+
+- 2026-11-25 · 一作：Kilian Lieret · [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../2611.35250-swe-sweep/README.md)（`swe-sweep`）：常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Meta Reality Labs / University of Virginia（Work done at Meta）
 
 - 2026-09-30 · 一作：Guangzhi Xiong · [MemLife: Curating and Reasoning over Long-Term Egocentric Video Memories](../2609.40195-memlife/README.md)（`memlife`）：MemLife先把每段第一视角视频和语音写成有时间锚点、实体落地的第一人称文本，再由reader按问题进行语义搜索和时间区间读取。MemOpt只训练writer，reader保持冻结；FIRM将逐token的faithfulness、逐候选的informativeness和retrievability相乘。
@@ -752,6 +756,7 @@
 
 ## Tsinghua University
 
+- 2026-11-26 · 一作：Joongwon Chae · [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../2611.35443-memory-descendant/README.md)（`memory-descendant`）：源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。
 - 2026-11-20 · 一作：Yilin Zhao · [$R^2$: Recognizing and Reducing Redundant Visual Tool Use](../2611.27070-r2-tool-redundancy/README.md)（`r2-tool-redundancy`）：R²把三个问题分开：CAT描述题目是否可能从工具获益；VFD描述一次返回观察对后续同一段推理文本提供多少额外似然支持；RA-GRPO在答对的轨迹之间比较工具效率，而不是奖励所有少调用的轨迹。CAT标签来自训练侧tool/no-tool rollouts的多次正确性和实际调用，不是根据问题长度或关键词猜测；VFD也不是gold-answer概率或“这次工具有用”的因果证明。
 - 2026-10-23 · 一作：Zheng Jiang · [Frontier-OPD: Discovering the Edge of Agent Capability and Teaching Agents to Go Beyond](../2610.32802-frontier-opd/README.md)（`frontier-opd`）：同一个环境观测可能经不同历史反复到达，直接按访问次数或 token 数平均会让循环轨迹主导教师介入判断。Frontier-OPD 先在轨迹内、再在轨迹间聚合有符号师生分歧，对不同状态选原历史代表；教师桥与学生续跑须通过同长窗口比较后才接纳，状态共享不能替代真实历史或任务成功评测。
 - 2026-10-23 · 一作：Yuhua Jiang · [HarnessMM: Recursive Self-Improvement for Harness Token Efficiency](../2610.32813-harnessmm/README.md)（`harnessmm`）：Agent 在得到工具反馈后经常再调用模型，即使上一轮推理已确定下一步命令。HarnessMM 的 EDG 只保存先前确实完成语义解析的动作及完整字面参数；GDR 检查前置任务完成、public guard 真和参数闭合，再选一个合格节点或 abstain。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

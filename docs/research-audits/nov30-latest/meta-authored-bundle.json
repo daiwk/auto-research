@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "papers": {
+    "foundation-models:universal-scaling": {
+      "questions": [
+        {
+          "id": "endpoint-plus-trajectory",
+          "level": "basics",
+          "question": "Universal scaling law比终点幂律多预测了什么？",
+          "answer": "终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。",
+          "example": "教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "projected-endpoints-not-last-points",
+          "level": "mechanism",
+          "question": "Appendix C.2为什么先投影出q_i，而不是只拟合最后一个checkpoint？",
+          "answer": "固定偏移与共同轨迹后，完整轨迹最小二乘可化为对q_i的终点幂律回归；q_i由所有checkpoint与共同轨迹的积分得到。固定beta时L*与alpha有闭式解，再做一维beta搜索。",
+          "example": "教学例：两条曲线的最后一点相同，但中途观测略有差异。投影利用整条曲线约束有效终点；本地独立的加权堆叠回归应给出相同系数。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "mixture-versus-progress",
+          "level": "comparison",
+          "question": "Data Mixing Laws与Universal scaling law可以共享拟合系数吗？",
+          "answer": "不能。Data Mixing Laws以域配比和规模预测域终点loss并选择mixture；本篇描述给定scale family内的训练进度和共同轨迹。输入坐标、目标和外推假设不同。",
+          "example": "教学例：把代码占比从20%提高到40%是数据干预；预测同一配比运行从40%进度到80%进度的loss是轨迹预测。前一种系数不能直接填进后一种模型。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "heldout-scale-no-target-values",
+          "level": "implementation",
+          "question": "本地隔离尺度误差很小能否证明可以预测真实7B模型？",
+          "answer": "不能。教学轨迹由指定公式生成，只核验拟合与预测算术。训练尺度用于拟合、验证尺度选择候选，隔离尺度的值最后才评分；predict不接受目标loss或终点。共享scale family和偏移边界仍是额外假设。",
+          "example": "教学例：若先读取大模型最终loss来决定L0或挑beta，即使画出的轨迹很准也发生泄漏；本地接口只给compute/horizon/steps，测试值留在评分侧。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "multimodal-models:sears": {
+      "questions": [
+        {
+          "id": "identity-and-logical-root",
+          "level": "basics",
+          "question": "SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？",
+          "answer": "任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。",
+          "example": "教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "two-medians-and-operator-space",
+          "level": "mechanism",
+          "question": "ARS的两个median口径和有效LoRA空间为什么重要？",
+          "answer": "模块内部对平方变化取lower median，跨有效模块对median/mean比值取midpoint median，并让每个模块等权。幅度与变化用含execution scale的BA有效矩阵计算，避免等价因子分解改变合成；截断SVD后还要恢复原scale。",
+          "example": "教学例：模块平方变化[1,4,9,16]的lower median是4，不是6.5。大矩阵也只贡献一个ratio；将B乘2、A除2不能改变同一有效更新的ARS结果。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "projector-interface-versus-retention",
+          "level": "comparison",
+          "question": "LLaVA的projector训练能否替代SEARS的历史保留机制？",
+          "answer": "不能。LLaVA通过视觉连接器和指令监督建立条件生成接口；SEARS组织持续适配expert并在复用后合成有效LoRA。视觉接口可用、root访问正确与历史任务不遗忘分别需要证据。",
+          "example": "教学例：新projector能把新域图像接入LLM，却仍可能改变旧任务回答；SEARS也直接保留新projector，所以仅有LoRA更新范数界不保证旧loss不变。",
+          "source_sections": [
+            "同主题比较与边界",
+            "结果、负控与边界"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "empty-calibration-and-output-mixture",
+          "level": "implementation",
+          "question": "空U+与零median单模块能否都简单跳过？projector该怎样混？",
+          "answer": "不能一概而论。所有模块都无正median时保留原来的LoRA因子；若其他模块可校准，零median模块仍用tau²=0和epsilon floor。推理混各nonlinear projector的输出，不平均参数；本地只接外部特征、因子与输出。",
+          "example": "教学例：一个模块只有一个非零变化、另一模块具有正median时，第一个模块仍可能保留该变化；若两者都无正median则旧LoRA原样保留。两个平方projector输出的均值也不同于平均参数后再平方。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "multimodal-models:weakness-targeted-rwr": {
+      "questions": [
+        {
+          "id": "learned-switch-not-extra-reasoning",
+          "level": "basics",
+          "question": "学会image-start token等于模型决定任意时点开始画图吗？",
+          "answer": "不是。固定v4在reasoning结束的</think>后训练image-start，模型生成这个token触发图像分支，prompt不重新插入；它并不改变切换时点。切换对照统计上无差别，且只用存活的OCR-reward checkpoint。",
+          "example": "教学例：三种管线都在同一段推理末尾进入图像生成，区别是由模型输出还是外部代码触发；不能把可学习触发写成更长或自适应的推理预算。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "global-weight-and-two-denominators",
+          "level": "mechanism",
+          "question": "为什么不能把两个reward-weighted loss都除以权重和？",
+          "answer": "固定v4文本CE除以权重和，图像MSE按图像token数平均。奖励用全训练集z-score、beta=5且不clip，平均权重73.9使图像分支还受到全局scale放大；统一分母会改变训练。",
+          "example": "教学例：两个样本权重都从1变为10，归一化CE不变，但按固定token数归一的加权MSE会放大10倍；梯度clip也会改变实际更新关系。",
+          "source_sections": [
+            "核心公式",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "reward-weight-versus-visual-contrast",
+          "level": "comparison",
+          "question": "本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？",
+          "answer": "RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。",
+          "example": "教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "review-not-weighted-loss-proxy",
+          "level": "implementation",
+          "question": "用几个人工reward跑一次指数加权loss能算复现吗？",
+          "answer": "不能。定义链路包括BAGEL自产图文、可核奖励标签、模态训练与生成评测。完整模型与357300样本、多臂5500steps超过当前预算，本项高成本审查结案，不建loss代理或本地分数。",
+          "example": "教学例：给固定数组乘exp(5z)能检查代数，却没有验证reward区分真实好坏图、reasoning到图像的条件路径或任何benchmark收益。",
+          "source_sections": [
+            "审查范围与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "recommendation:tesr": {
+      "questions": [
+        {
+          "id": "exact-and-latent-history-paths",
+          "level": "basics",
+          "question": "TESR为什么既保留双塔，又同时加EIM和cross-attention？",
+          "answer": "双塔保留请求共享与item缓存效率；EIM按action统计候选作者ID的精确历史重合，cross-attention学习不要求ID相等的潜在兴趣。原文消融任一路径都会退化，二者不是互相替代。",
+          "example": "教学例：候选来自经常点赞的同一作者时EIM可直接计数；来自新作者但内容相近时，需要潜在候选–历史交互，两类证据可同时存在。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "request-cache-boundary-and-nonlinear-cost",
+          "level": "mechanism",
+          "question": "历史只编码一次是否让candidate-history attention变成次线性？",
+          "answer": "不是。请求共享H/K/V避免重复history编码，但每个candidate仍形成query，交互算术仍为O(NLd)。融合tile避免NL矩阵写到globalmemory，并不消除候选–历史乘法；历史保持固定，候选不彼此attention。",
+          "example": "教学例：800候选读取1024条历史仍有约819200个位置对；共享K/V省掉800次历史编码，却不把这些位置对变成只读1024次。",
+          "source_sections": [
+            "核心公式",
+            "同主题比较与边界"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "sim-search-versus-shared-execution",
+          "level": "comparison",
+          "question": "TESR与SIM都读target-aware历史，省成本的方法有什么不同？",
+          "answer": "SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。",
+          "example": "教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "ab-package-and-private-assets",
+          "level": "implementation",
+          "question": "Advanced launch的A/B能否算成孤立attention收益？为什么不做本地scorer替代？",
+          "answer": "不能。第二组还包含其他生产改动，只能归因launchpackage；Basic对生产双塔才是另一具名对照。完整链路依赖不公开的私有logs/weights/serving，卡数与小时未报告，故私有资产不可得终态不复现、成本未知，不捏造高成本或cheap scorer能力。",
+          "example": "教学例：即使本地精确复算author-ID count，也没有重建INT8embedding服务、共享请求缓存、生产replay或真实流量；不能把这个数组的结果叫+0.174%线上收益。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "审查范围与代码映射",
+            "完整实验与资源决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/foundation-models:universal-scaling/endpoint-plus-trajectory": {
+      "source_sha256": "ea8717795f5279080696c61d7e5f2aee9f30a66a2a97443b4e2e7e0d886b1ff7",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the universal law add to endpoint power laws?",
+        "answer": "Endpoint laws predict the final observable at a scale and budget. This work combines that endpoint with a shared normalized trajectory and time/observable offsets to predict intermediate progress within one scale family. Different observables may have different trajectories.",
+        "example": "Teaching example: two models have different terminal losses but the same normalized halfway value of 1.3. Combining 1.3 with each predicted endpoint yields an absolute loss."
+      }
+    },
+    "qa/foundation-models:universal-scaling/projected-endpoints-not-last-points": {
+      "source_sha256": "5152ae27779d886349d013735132488c072b714054bcd81c7b143efac59ae723",
+      "reviewed": true,
+      "fields": {
+        "question": "Why project q_i rather than fit only final checkpoints?",
+        "answer": "With offsets and the shared trajectory fixed, full-trajectory least squares reduces to endpoint power-law regression on q_i, which integrates all checkpoints against the trajectory. L* and alpha have closed-form solutions at fixed beta, leaving one-dimensional beta search.",
+        "example": "Teaching example: curves can share a last point but differ during training. Projection uses the entire curve; an independent stacked weighted regression should recover the same coefficients."
+      }
+    },
+    "qa/foundation-models:universal-scaling/mixture-versus-progress": {
+      "source_sha256": "6752e4356f7d1889cd26fb204f764e550ca6f2041e79fdb452333519e6af3e79",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Data Mixing Laws and the universal law share coefficients?",
+        "answer": "No. Data Mixing Laws predicts domain endpoint losses from domain proportions and scale, then chooses mixtures. This paper models training progress within a given scale family. Coordinates, targets and extrapolation assumptions differ.",
+        "example": "Teaching example: increasing the code fraction from 20% to 40% changes the data. Forecasting loss from 40% to 80% progress at one mixture changes the progress coordinate. Their coefficients are not interchangeable."
+      }
+    },
+    "qa/foundation-models:universal-scaling/heldout-scale-no-target-values": {
+      "source_sha256": "2fc5eaa6b72d4d4a533358a9c89feee177d0873eee99d435d1a48595062bdce8",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a small synthetic held-out error establish real 7B forecasting?",
+        "answer": "No. Manufactured trajectories test arithmetic. Fitting uses training scales, candidate selection uses validation scales, and held-out values are scored last. predict accepts neither target loss nor target endpoint. Shared scale-family behavior and bounded offsets remain additional assumptions.",
+        "example": "Teaching example: reading a large model's final loss to choose L0 or beta leaks evaluation information. The local prediction interface receives compute, horizon and steps; target values stay on the scoring side."
+      }
+    },
+    "qa/multimodal-models:sears/identity-and-logical-root": {
+      "source_sha256": "849881626c3bfc78c5d14e0890f03771deeb91742fe9f50f15be8b781c04dd06",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain each task prototype without retaining one expert per task?",
+        "answer": "Prototypes describe instruction semantics; logical roots store executable projector-LoRA states. Similar-instruction tasks can share a root while keeping separate prototypes, reducing expert-access ambiguity without claiming identical labels or datasets.",
+        "example": "Teaching example: tasks 2 and 4 both request short captions and map to root 2. Inference still computes two identity probabilities, then sums them to execute the shared root."
+      }
+    },
+    "qa/multimodal-models:sears/two-medians-and-operator-space": {
+      "source_sha256": "6c7794b085b5d4ce742a954e597620b2686b38e39dce1eee2930cb318b055dd2",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do two median conventions and effective-operator space matter?",
+        "answer": "Within a module ARS uses the lower median of squared changes; across eligible modules it uses the midpoint median of median/mean ratios, weighting modules equally. Statistics use scale-inclusive BA operators, so equivalent factor gauges do not change synthesis. SVD recovery must preserve execution scale.",
+        "example": "Teaching example: [1,4,9,16] has lower median 4, not 6.5. A large matrix contributes one ratio too. Multiplying B by two and dividing A by two must not change ARS for the same operator."
+      }
+    },
+    "qa/multimodal-models:sears/projector-interface-versus-retention": {
+      "source_sha256": "8924ceed1ed16c89f863f6915e477a05593a9f93579814a4e78ce3c3f03549cf",
+      "reviewed": true,
+      "fields": {
+        "question": "Can LLaVA projector training replace SEARS retention?",
+        "answer": "No. LLaVA establishes a visual-to-language conditional-generation interface with projector training and instruction supervision. SEARS organizes continual expert access and synthesizes effective LoRA after reuse. Interface compatibility, correct access and historical retention require separate evidence.",
+        "example": "Teaching example: a new projector may admit a new visual domain while changing old responses. SEARS retains that new projector, so a LoRA displacement bound alone does not guarantee unchanged historical loss."
+      }
+    },
+    "qa/multimodal-models:sears/empty-calibration-and-output-mixture": {
+      "source_sha256": "f0547938e3ab31159b16b0383c9870f6a46fce8039a8787cc8d3978ded1c7d23",
+      "reviewed": true,
+      "fields": {
+        "question": "Can empty U+ and a zero-median module both be skipped, and how should projectors mix?",
+        "answer": "Not universally. Empty U+ retains original LoRA factors. If other modules calibrate, a zero-median module still uses tau²=0 with the epsilon floor. Inference mixes nonlinear projector outputs, not parameters. The local component receives external features, factors and outputs only.",
+        "example": "Teaching example: one sparse-change module may retain its nonzero change when another has positive median; if no module has positive median, stored LoRA remains unchanged. Averaging squared-projector outputs also differs from squaring averaged parameters."
+      }
+    },
+    "qa/multimodal-models:weakness-targeted-rwr/learned-switch-not-extra-reasoning": {
+      "source_sha256": "a434855f628d2f08f1ff72159410e9709f00ccd6fcd5d8b26f8d3663e0313f90",
+      "reviewed": true,
+      "fields": {
+        "question": "Does learning an image-start token let the model choose an arbitrary time to begin drawing?",
+        "answer": "No. Fixed v4 trains image-start after the closing </think> token. Emitting it triggers the image branch without reinserting the prompt, but does not change the switch timing. The statistically indistinguishable switch control uses a surviving OCR-reward checkpoint, not the main checkpoint.",
+        "example": "Teaching example: three pipelines enter image generation after the same reasoning span. A model token rather than external code triggering the transition does not establish a longer or adaptive reasoning budget."
+      }
+    },
+    "qa/multimodal-models:weakness-targeted-rwr/global-weight-and-two-denominators": {
+      "source_sha256": "740d5c54b2264e6ac665b504ac97d84dbf31dadc5e875d4c7236cafd5561e311",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not divide both reward-weighted losses by the sum of weights?",
+        "answer": "Fixed v4 normalizes text CE by total weight but averages weighted image MSE over image tokens. Reward z-scores use whole-training-set statistics with beta = 5 and no weight clipping. The mean weight of 73.9 also changes the image-loss scale; using the same denominator changes training.",
+        "example": "Teaching example: multiplying every weight by ten leaves normalized CE unchanged, but multiplies fixed-token-normalized image MSE by ten. Gradient clipping further changes the actual updates."
+      }
+    },
+    "qa/multimodal-models:weakness-targeted-rwr/reward-weight-versus-visual-contrast": {
+      "source_sha256": "bb132dd1c19ab94f92aa3b23a7b961a1cb926755694630e5f11cfda065660f2d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are the visual-correctness constraints in RWR and CV-OPD not interchangeable?",
+        "answer": "RWR uses a generated image's scalar reward to prioritize training samples. CV-OPD changes positive/negative crop teachers at a shared student prefix to constrain evidence-dependent distributions. Reward preference and visual attribution target different objects.",
+        "example": "Teaching example: attractive rendered text may receive a high reward while violating an object's specified position. Crop contrasts can expose evidence shortcuts but do not themselves generate better images."
+      }
+    },
+    "qa/multimodal-models:weakness-targeted-rwr/review-not-weighted-loss-proxy": {
+      "source_sha256": "52edf29684a64f74c2b8e4e24c904ede89054402ba218a3161610fa393ceb6d1",
+      "reviewed": true,
+      "fields": {
+        "question": "Would exponentiating a few supplied rewards reproduce this method?",
+        "answer": "No. The defining chain includes BAGEL-generated text/images, validated rewards, modality training and generative evaluation. The 14B model, 357,300 samples and multiple 5,500-step arms exceed the current budget. This item closes as high-cost review-only, without a loss proxy or local scores.",
+        "example": "Teaching example: multiplying a fixed array by exp(5z) checks algebra, but not real-image reward discrimination, reasoning-to-image conditioning or benchmark gains."
+      }
+    },
+    "qa/recommendation:tesr/exact-and-latent-history-paths": {
+      "source_sha256": "8e430a586cf8a56b59d5600e5861dd61a26c08426d68a0b728114bf84291a97c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain two towers and add both EIM and cross-attention?",
+        "answer": "Two towers retain request reuse and item caching. EIM counts action-specific exact author-ID matches; cross-attention models latent affinities without requiring identical IDs. Removing either path worsens results, so they are complementary rather than substitutes.",
+        "example": "Teaching example: a repeatedly liked author's candidate has an exact-ID signal; a new author with similar content needs latent candidate-history interaction. Both signals can coexist."
+      }
+    },
+    "qa/recommendation:tesr/request-cache-boundary-and-nonlinear-cost": {
+      "source_sha256": "bf90c48806958805e8cc5c129de9150a56fc2b4a428f474e82ef8f30321e3824",
+      "reviewed": true,
+      "fields": {
+        "question": "Does encoding history once make candidate-history attention sublinear?",
+        "answer": "No. Shared H/K/V avoids repeated history encoding, but every candidate still forms a query and interaction arithmetic remains O(NLd). Fused tiles avoid writing the NL map to global memory, not the candidate-history multiplications. History stays fixed and candidates do not attend to one another.",
+        "example": "Teaching example: 800 candidates over 1,024 history events still create roughly 819,200 position pairs. Shared K/V avoids 800 history encodings, not all candidate-history pairs."
+      }
+    },
+    "qa/recommendation:tesr/sim-search-versus-shared-execution": {
+      "source_sha256": "f584bfcc6b22b2737d1199d72515a755b728a245d5406b0c22364d1933b7160b",
+      "reviewed": true,
+      "fields": {
+        "question": "How do TESR and SIM economize differently when reading target-aware history?",
+        "answer": "SIM retrieves a candidate-relevant subsequence before exact interest modeling. TESR retains two towers, shares candidate-independent history encoding and fuses repeated EIM/HSTU execution for ESR candidate pools. Reducing history and reusing computation across candidates are different interventions.",
+        "example": "Teaching example: SIM can retrieve a small subset from 54,000 events. TESR's given 1,024-event history is shared, but each candidate still needs its own interaction. A state changed by candidate A is not an unconditional cache for B."
+      }
+    },
+    "qa/recommendation:tesr/ab-package-and-private-assets": {
+      "source_sha256": "b61362d530fa11784cc1b5f20bdb88f743539b497f65e226eb04cf11e1b470c4",
+      "reviewed": true,
+      "fields": {
+        "question": "Does the Advanced launch A/B isolate an attention gain, and why not substitute a local scorer?",
+        "answer": "No. Other production changes are included, so the second experiment identifies a launch-package effect. Basic versus production two towers is a separate named control. Private logs, weights and serving assets are unavailable, while GPU counts and hours are unreported. Full reproduction therefore closes for unavailable private assets with unknown compute cost, not invented high cost or cheap-scorer capability.",
+        "example": "Teaching example: computing exact author-ID counts does not reconstruct INT8 embedding services, shared request caches, production replay or live traffic. Its array result cannot be called a +0.174% online gain."
+      }
+    }
+  }
+}

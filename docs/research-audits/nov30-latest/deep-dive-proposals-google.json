@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:conformal-unlearning",
+      "target_card": "foundation-models/evaluation-and-evidence",
+      "source_revisions": {
+        "foundation-models:conformal-unlearning": "18c00eca0cf53cc0b458ba8a89a0cd841ea0c515eedc7b92d7c5c383092abfc7",
+        "foundation-models:fuse-verifiers": "db9252a69f7df13458a0275206d6137bbc9ad0fbd671d3a4d96fe35da707d944"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "用运行verifier的反馈迭代改写，在独立校准集以首次通过次数设推理预算；权重不变。",
+        "tradeoff": "FUSE估计多裁判质量并集成，Conformal Unlearning校准已有裁判驱动的迭代数；二者都依赖验证器假设。v2噪声界与后续旧alpha调整式冲突显式保留，仅review无替代quantile核。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "v2修订与论文结果",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "校准停止预算不能修复验证器，也不是参数遗忘",
+        "body": "实读FUSE：候选验证分数经变换和二三阶矩估计，形成正确后验并优化集成器，依赖多数优于随机、三元条件独立等识别假设，gold只用于独立评价。Conformal Unlearning不学集成器，而以一个运行verifier反复反馈改写，独立校准首次通过轮数后截断推理预算。对verifier通过的边际覆盖不是底层模型删除知识、每题正确或任意攻击安全。若裁判共同漏检，ensemble和分位预算都不能凭空提供真值。v2把噪声界改为1−α−ε，却保留旧alpha调整式；本库记录冲突，不暗修成可靠保证。旧最高93%错误下降与新平均约58%质量提升不能混比较。完整TPU12B/27B、多judge、多配对与最高100轮矩阵高成本终态不复现，不用固定分数或quantile替代反馈模型。",
+        "papers": [
+          "foundation-models:conformal-unlearning",
+          "foundation-models:fuse-verifiers"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-conformal-unlearning",
+        "question": "FUSE集成与conformal预算能否相互替代可靠性验证？",
+        "answer": "不能。FUSE的无标签后验有识别假设，预算校准有输入交换性和verifier错误假设；改变裁判会改变首次通过分布，需要重新校准与独立评估。两者都不能证明参数遗忘。",
+        "example": "教学例：换一个更宽松裁判后平均只需两轮，不等于真实遗忘更好；原来10轮的预算覆盖也不能直接迁移。",
+        "papers": [
+          "foundation-models:conformal-unlearning",
+          "foundation-models:fuse-verifiers"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:conformal-unlearning",
+          "foundation-models:fuse-verifiers"
+        ],
+        "source_revisions": {
+          "foundation-models:conformal-unlearning": "18c00eca0cf53cc0b458ba8a89a0cd841ea0c515eedc7b92d7c5c383092abfc7",
+          "foundation-models:fuse-verifiers": "db9252a69f7df13458a0275206d6137bbc9ad0fbd671d3a4d96fe35da707d944"
+        },
+        "summary": "新增Google历史论文的11月26日v2修订审查，保留2月3日原始首发与未知公告日；区分噪声界/旧调整式冲突、评价judge与指标变化。仅高成本review-only，不做假verifier/quantile能力。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Iteratively refine with an operational verifier and calibrate first-acceptance iteration budgets on independent prompts; weights remain unchanged.",
+          "tradeoff": "FUSE estimates and ensembles multiple judges; Conformal Unlearning calibrates an existing judge-driven loop. Both retain verifier assumptions. Explicitly flag the v2 noisy-bound/stale-alpha-adjustment conflict. Review only, without a substitute quantile kernel."
+        },
+        "analysis": {
+          "title": "A stopping budget neither fixes the verifier nor deletes parameters",
+          "body": "FUSE transforms candidate scores and uses second/third moments to estimate correctness posteriors and learn an ensemble, under majority-better-than-random and triple-independence assumptions; truth labels remain in independent evaluation. Conformal Unlearning uses one operational verifier to refine outputs, calibrating first-acceptance rounds before limiting inference. Marginal verifier acceptance is not knowledge removal, per-input correctness or arbitrary-attack safety. Correlated missed disclosures are not repaired by an ensemble or quantile. V2 changes the noisy bound to 1-alpha-epsilon but retains the old alpha adjustment; record the inconsistency rather than silently manufacture a guarantee. The old up-to-93% error reduction and new average 58% quality improvement are not matched metrics. The TPU 12B/27B, multi-judge/multi-pair campaign with up to 100 rounds is terminally not reproduced for cost. Fixed scores or generic quantiles do not replace feedback models."
+        },
+        "question": {
+          "question": "Can FUSE ensembling and conformal budgeting replace reliability validation?",
+          "answer": "No. FUSE posteriors require identification assumptions; budget calibration requires exchangeable inputs and verifier-error assumptions. Changing the judge changes first-acceptance distributions and requires recalibration and independent evaluation. Neither proves parameter unlearning.",
+          "example": "Teaching example: a more permissive judge accepts in two rounds, but that does not improve true forgetting. Coverage from the previous ten-round budget does not automatically transfer."
+        },
+        "update": "Review the November 26 v2 revision of a historical Google paper, preserving February 3 original publication and unknown announcement. Separate the noisy-bound/stale-adjustment conflict from evaluator and metric changes. High-cost review-only, without fake-verifier or quantile capability."
+      }
+    },
+    {
+      "paper": "foundation-models:memryoshka",
+      "target_card": "multimodal-models/visual-evidence-budget",
+      "source_revisions": {
+        "foundation-models:memryoshka": "e53018bd611538ee6d79c530826820fec961151d171763c9fb11b4f0c59d7546",
+        "multimodal-models:vimod": "bc6d1c67e26524c64b7aaf5b12d3e6ab643bfb82ff2d38571d61c914fefc1309"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "问题未知时把视觉token写成嵌套码，共享价格分配帧/token/精度；存储和读出预算分离。",
+        "tradeoff": "ViMoD保留原Fine KV供生成中回取，Memryoshka截去的旧bit永久消失；前缀期望重建误差最优不保证QA最优。本地只数值codec/price核，无视觉encoder或reader。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "变粗与可恢复细节，是两种不同承诺",
+        "body": "实读ViMoD：DART形成持久Coarse KV但原Fine KV保留，TRACE按已生成文本的因果状态HOLD或替换活动细节集；少激活不代表少存。Memryoshka在未来问题未知时把token编码成Gaussian区间均值重建的PCA前缀，涨价只允许截断或删除，已经删去的bit不可由读出恢复。它以长期存储换时间覆盖，ViMoD以Fine KV保留换按需精读。两者预算不可直接相乘：Memryoshka的e(r)只度量Gaussian/PCA surrogate，固定价最优也只是utility减字节价，不是问答最优。真实精度还需编码器、检索与冻结reader。此次只有CPU小数值codec和price/header检查，完整7B长视频矩阵高成本不复现，不借ViMoD已有CUDA证据。",
+        "papers": [
+          "foundation-models:memryoshka",
+          "multimodal-models:vimod"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-memryoshka",
+        "question": "保留可截断嵌套码，是否等于仍可恢复所有Fine KV？",
+        "answer": "不等于。嵌套码保证当前保存前缀能逐级解码，涨价时只截断无需旧帧；已经删去的bit不能复活。ViMoD保留完整Fine KV，付出存储成本换取后续细节恢复。",
+        "example": "教学例：保存128bit前缀后不能回答原4096bit码才能区分的细节；ViMoD若原Fine KV仍驻留，则可能再读取相应区域，但仍需可靠路由。",
+        "papers": [
+          "foundation-models:memryoshka",
+          "multimodal-models:vimod"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:memryoshka",
+          "multimodal-models:vimod"
+        ],
+        "source_revisions": {
+          "foundation-models:memryoshka": "e53018bd611538ee6d79c530826820fec961151d171763c9fb11b4f0c59d7546",
+          "multimodal-models:vimod": "bc6d1c67e26524c64b7aaf5b12d3e6ab643bfb82ff2d38571d61c914fefc1309"
+        },
+        "summary": "新增11月26日首发、11月30日API捕获的Memryoshka，区分不可逆前缀截断与ViMoD保留Fine KV。仅CPU数值机制，真实视频问答完整矩阵成本过高，不复现（审查 DONE）；不推定公告日。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Write nested visual-token codes before future questions are known; a shared price allocates frames, tokens and precision under separate storage/readout budgets.",
+          "tradeoff": "ViMoD retains original Fine KV for recovery during generation; Memryoshka permanently discards old bits. Prefix reconstruction-error optimality does not guarantee QA optimality. Local numerical codec/price kernels have no vision encoder or reader."
+        },
+        "analysis": {
+          "title": "Coarsening and recoverable details make different promises",
+          "body": "ViMoD DART creates persistent Coarse KV while retaining original Fine KV. TRACE holds or replaces the active detail set from causal generated text; less active data does not mean less stored data. Memryoshka instead writes Gaussian interval-mean PCA prefixes before future questions are known. A price increase only truncates or deletes; removed bits cannot be recovered by readout. It trades long-term fidelity for temporal coverage, whereas ViMoD pays Fine-KV storage for later detail recovery. These budgets cannot simply be multiplied. Prefix value measures a Gaussian/PCA surrogate and fixed-price optimality concerns utility minus storage price, not answer accuracy. Real quality still needs an encoder, retrieval and frozen reader. This round implements only CPU numerical coding and price/header checks; the full7Blong-video matrix is not reproduced for cost, and ViMoD's CUDA evidence is not borrowed."
+        },
+        "question": {
+          "question": "Do truncatable nested codes preserve all recoverable Fine KV?",
+          "answer": "No. A saved prefix supports progressive decoding and can be shortened without revisiting old frames, but discarded bits cannot return. ViMoD retains full Fine KV and pays storage for later recovery.",
+          "example": "Teaching example: a128-bit prefix cannot distinguish details requiring its original4096-bit code. ViMoD may retrieve the relevant region if Fine KV remains stored, but still needs reliable routing."
+        },
+        "update": "Add Memryoshka, first published November26and newly captured from the API November30. Distinguish irreversible prefix truncation from ViMoD Fine-KV retention. CPU numerical mechanism only; full video QA is not reproduced for cost, review DONE. No announcement date inferred."
+      }
+    },
+    {
+      "paper": "foundation-models:fisher-allocation",
+      "target_card": "foundation-models/compression-and-cache",
+      "source_revisions": {
+        "foundation-models:fisher-allocation": "c9a898aa2f9e231acb57702948881cca1f209dcda44150e8e774103b9cee7bb2",
+        "foundation-models:awq": "70f5ef31bcba296079d2bce8e6321adfd8e208f6a58c042b6d691afb8adfc0ee"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "按经验Fisher分层分配压缩率或Fisher谱rank；保持底层压缩primitive不变。",
+        "tradeoff": "AWQ在层内保护通道量化重建，本方法决定层间预算。Fair不精确匹配参数总量，Total才匹配；异成本整数heap并非全局最优。CPU分配不验证真实LLM质量或低位部署。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "压缩器做什么，与预算给谁分开验证",
+        "body": "实读AWQ：校准激活决定等价缩放XW=(XS^-1)(SW)，再检查低位输出误差；本地MSE不代表TinyChat吞吐。Fisher论文固定同一primitive，从逐样本平方梯度获得FI份额或输入侧加权谱，改变各层rank/密度/bit预算。它不是更好的AWQ通道尺度。Fair匹配层ratio平均，参数大小不等时不保证目标模型大小；Total修正这个合同。DTFMW按谱收益/参数成本走rank前缀heap，分数松弛保证不可扩张成异成本整数最优。更重要的是二阶、Fisher/Hessian与块对角假设在激进压缩会失效，论文也报告DTFMW崩溃。此次只实现小数值FI/加权SVD与分配，不把精确公式或多个seed当全LLM压缩成功，完整7B/8B多compressor五seed矩阵高成本终态不复现。",
+        "papers": [
+          "foundation-models:fisher-allocation",
+          "foundation-models:awq"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-fisher-allocation",
+        "question": "AWQ与Fisher分配都保护重要权重，为什么不能直接叠加它们的收益？",
+        "answer": "AWQ缩放层内通道减少量化重建误差，Fisher改变层间预算；不同校准信号、primitive与预算匹配都可能影响结果。局部MSE与分配目标也不是同一个全模型质量指标，须在同primitive、同大小、独立test上重新验证。",
+        "example": "教学例：把重要通道缩放后，某层3bit输出误差更小，不说明将该层预算提高到4bit而压低另一层会让总体PPL更低。",
+        "papers": [
+          "foundation-models:fisher-allocation",
+          "foundation-models:awq"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:fisher-allocation",
+          "foundation-models:awq"
+        ],
+        "source_revisions": {
+          "foundation-models:fisher-allocation": "c9a898aa2f9e231acb57702948881cca1f209dcda44150e8e774103b9cee7bb2",
+          "foundation-models:awq": "70f5ef31bcba296079d2bce8e6321adfd8e208f6a58c042b6d691afb8adfc0ee"
+        },
+        "summary": "新增Fisher层间分配；区分AWQ层内缩放、Fair平均ratio、Total参数预算及DTFMW整数边界。CPU小数值机制，不是LLM量化能力；完整矩阵成本过高，不复现（审查 DONE）。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Allocate per-layer ratios or Fisher-spectral rank using empirical Fisher while leaving the base compressor unchanged.",
+          "tradeoff": "AWQ protects within-layer channel quantization; this method assigns inter-layer budgets. Fair does not exactly match total parameters, Total does. Unequal-cost integer heaps need not be globally optimal. CPU allocation does not validate LLM quality or low-bit deployment."
+        },
+        "analysis": {
+          "title": "Verify what compresses separately from who receives budget",
+          "body": "AWQ uses calibration activations for equivalent scaling XW=(XS^-1)(SW) and tests low-bit output error; local MSE is not TinyChat throughput. Fisher allocation fixes the primitive and uses squared per-example gradients or input-side weighted spectra to change per-layer rank, density or bits. It is not a better AWQ channel scale. Fair matches mean ratios, not model size with unequal layers; Total fixes that contract. DTFMW buys rank-prefix value per parameter, and fractional optimality cannot become an unequal-cost integer guarantee. Second-order, Fisher/Hessian and block-diagonal assumptions can fail under aggressive compression; the paper reports DTFMW collapse. This round implements only numerical FI, weighted SVD and allocation. Exact formulas or multiple seeds do not establish compressed-LLM success. The full7B/8Bmulti-compressor five-seed matrix remains terminally not reproduced for cost."
+        },
+        "question": {
+          "question": "Why not simply add AWQ and Fisher-allocation gains?",
+          "answer": "AWQ scales within-layer channels to reduce quantization error; Fisher changes inter-layer budgets. Calibration signals, primitives and budget matching all affect outcomes. Local MSE and allocation objectives are not the same full-model quality metric. Re-evaluate with the same primitive, matched size and isolated test.",
+          "example": "Teaching example: scaling a channel reduces one layer's3-bit error, but allocating4bits there and fewer elsewhere need not improve overall perplexity."
+        },
+        "update": "Add Fisher inter-layer allocation; distinguish AWQ channel scaling, Fair mean ratios, Total parameter budgets and DTFMW integer limits. CPU numerical mechanisms only, not LLM quantization capability. The full campaign is not reproduced for cost, review DONE."
+      }
+    },
+    {
+      "paper": "foundation-models:four-token-waldo",
+      "target_card": "multimodal-models/visual-evidence-budget",
+      "source_revisions": {
+        "foundation-models:four-token-waldo": "4a9cc579d14be8a41da04f1659b615740cd9ec4408049695136872447d7baa9e",
+        "multimodal-models:vimod": "bc6d1c67e26524c64b7aaf5b12d3e6ab643bfb82ff2d38571d61c914fefc1309"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "四个连续prefix通过SFT引导冻结VLM，一轮提出全部crop，下一轮并行检查，再聚合。",
+        "tradeoff": "ViMoD生成中按需恢复Fine KV；Waldo一次承诺crop后真实重新编码，固定的是三轮拓扑而非crop。小prefix参数并不免去8×A100训练配方；仅审查不实现替代crop能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "固定轮数，不等于固定证据或低训练成本",
+        "body": "Waldo将候选区域的决策集中在第一次生成，Inspect各分支共享Turn1 KV却不互相顺序读出，Aggregate再看所有局部发现；训练的四个连续prefix引导这个VLM策略。ViMoD则保留原Fine KV，让TRACE在生成途中根据因果隐状态更新工作集。两者的证据访问和学习方式不同：一个提前承诺后并行重新编码，一个按后续需求恢复已保留细节。四个prefix只有20.5–28.7KB不代表只需四token计算，冻结backbone仍参与prefix训练；原配方8×A100、1400三轮轨迹和平均9.2crop。此次明确高成本review-only，不用gold框、固定网格或genericDAG替代搜索，不借其他论文GPU凭据，不把终态决定重新挂TODO。",
+        "papers": [
+          "foundation-models:four-token-waldo",
+          "multimodal-models:vimod"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-four-token-waldo",
+        "question": "Waldo固定三轮与ViMoD动态回取，是否都只是同一种裁图工具？",
+        "answer": "不是。Waldo定义了prefix学习、一次提出全部crop、并行Inspect和联合Aggregate；ViMoD定义了保留Fine KV与生成中因果路由。工具能裁出像素不证明这些策略、学习与读取合同已实现。",
+        "example": "教学例：先给出正确框再调用crop工具，既跳过Waldo的候选提出，也没有ViMoD的因果工作集更新。",
+        "papers": [
+          "foundation-models:four-token-waldo",
+          "multimodal-models:vimod"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:four-token-waldo",
+          "multimodal-models:vimod"
+        ],
+        "source_revisions": {
+          "foundation-models:four-token-waldo": "4a9cc579d14be8a41da04f1659b615740cd9ec4408049695136872447d7baa9e",
+          "multimodal-models:vimod": "bc6d1c67e26524c64b7aaf5b12d3e6ab643bfb82ff2d38571d61c914fefc1309"
+        },
+        "summary": "收录Google/JHU 11月26日首发Waldo，明确四prefix学习与固定三轮访问机制。8×A100原配方成本过高，不复现（审查 DONE）；无本地crop/训练模块或指标，不推定公告日。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Four continuous prefixes steer a frozen VLM through SFT: propose all crops, inspect in parallel, then aggregate.",
+          "tradeoff": "ViMoD recovers Fine KV during generation; Waldo commits crops then re-encodes them. Only topology is fixed, not crop policy. Tiny prefix weights do not remove the8xA100training recipe. Review only, without substitute crop capability."
+        },
+        "analysis": {
+          "title": "Fixed turns do not mean fixed evidence or cheap training",
+          "body": "Waldo concentrates region decisions in the first generation. Inspect branches share Turn1KV without sequential cross-branch reasoning; Aggregate receives all local findings. Four trained continuous prefixes steer this VLM policy. ViMoD instead retains original Fine KV and lets TRACE update the working set from causal hidden states during generation. One commits then re-encodes in parallel; the other recovers retained details as needs evolve. The20.5-28.7KBprefix size does not imply four-token computation: the frozen backbone still participates in prefix training. The recipe uses8xA100,1400three-turn trajectories and9.2crops on average. This round is high-cost review-only. No gold boxes, fixed grids or generic DAGs replace search, no GPU receipt is borrowed, and the terminal disposition is not reopened as a TODO."
+        },
+        "question": {
+          "question": "Are fixed-turn Waldo search and dynamic ViMoD retrieval merely the same crop tool?",
+          "answer": "No. Waldo specifies prefix learning, all-crop proposal, parallel Inspect and joint Aggregate. ViMoD specifies retained Fine KV and causal routing during generation. Producing cropped pixels does not implement these learning, policy or access contracts.",
+          "example": "Teaching example: providing the correct box before calling a crop tool skips Waldo candidate proposal and implements no ViMoD causal working-set update."
+        },
+        "update": "Catalog Google/JHU Waldo, originally published November26. Preserve four-prefix learning and deterministic three-turn evidence access. The8xA100campaign is not reproduced for cost, review DONE; no local crop/training module, metrics or inferred announcement date."
+      }
+    }
+  ]
+}

@@ -360,6 +360,9 @@
 ### 大模型能力与推荐融合
 - [KL-MOPD: Discrepancy-Aware Multi-Objective On-Policy Distillation for Generative Recommendation](../../recommendation-components/2610.36973-kl-mopd/README.md)：先在冻结初始学生的生成前缀上按位置估计到两位教师的反向KL，以其比例固定教师权重。当前学生在自己的前缀上最小化加权反向KL；本地仅实现校准和可微损失，不运行推荐器或继承线上收入增益。
 
+### 多任务与联合建模
+- [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../recommendation-components/2611.35395-duoformer/README.md)：DuoFormer让共享特征与任务hub/facet从早期并行交互，角色掩码限制信息流，低秩K/V增量按任务解释特征，CDGR用上一步梯度分歧协调共享与适配更新。本地仅CPU掩码/显式增量/EMA与真实stop-gradient核，不是完整推荐训练。
+
 ## 多阶段排序与混排
 
 ### 实时序列与 listwise 重排
@@ -404,6 +407,9 @@
 
 ### 训练目标与决策优化
 - [OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer](../../recommendation-components/2611.04720-onetrans-gsr/README.md)：统一自回归policy生成商品/视频/直播/广告的整页序列；离线RM集成、正值几何多目标奖励与SeparateStandardization指导后训练，在线保留硬mask和软业务偏置。本地仅核局部约束/去重和奖励公式，既不声称局部规则保证全局可行，也不把RM代理分数当真实GMV。
+
+### 重排与混排
+- [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README.md)：REM用行为监督teacher蒸馏内容student，检索schema约束查询VLM，并以AVF-IPF属性匹配和意图policy控制视觉/属性分级顺序，最后仅在同tier内按个性化打平。本地只执行CPU属性计分与显式tier词典序，不生成属性、policy或模型预测。
 
 ## 内容理解、审核与风险控制
 
@@ -531,6 +537,12 @@
 
 ### retrieval-matching
 - [LARF: Learning-aligned Reasoning Framework for Search Relevance](../../recommendation-components/2611.32125-larf/README.md)：三阶段相关性学习：label-conditioned多agent CoT只构造SFT训练target；DGRPO结合五维ordinal奖励、query内排序一致性、外部规则一致性和terminal六digit margin；双head联合分类/生成目标后仅分类路径服务。
+
+### 广告与商业决策
+- [CutAgent: Creative-Gene-Driven Planning and Experience-Guided Self-Refinement for High-CTR E-commerce Advertising Video Creation](../../recommendation-components/2611.22418-cutagent/README.md)：CutAgent把多模态商品理解与可靠视频制作拆为GeneAgent和VideoAgent，以结构化creative gene连接。Gene规定narrative units和配音／音乐／脚本规则；前者经高CTR SFT和CTR-level GRPO学习规划，后者展开分镜并检索商品素材、做TTS/BGM和渲染，再只修复带时间证据的缺陷。 本地边界：本篇review-only，完整实验成本过高，不复现（审查DONE）。70K商品每件90–120clips、多模态teacher、8B训练／检索、TTS与渲染、397Bjudge及真实流量均未运行；不下载资源，不编造creative-gene规划器、素材检索或本地CTR。固定v1没有核实本篇作者仓库，FireRed等第三方baseline代码不算CutAgent开源。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+### 序列与图结构
+- [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../recommendation-components/2511.21095-tesr/README.md)：保留生产双塔，按action的author-ID EIM与候选到共享历史的HSTU-derived交互互补；历史请求级复用，fusedkernel与Inductor降低中间流量/重复工作。Basic真实生产A/B提升已核，Advanced结果仅属于混合launchpackage；本地仅文献审查。 **私有资产缺失，不复现（审查 DONE）；成本未知，无可执行入口。**
 
 ## 召回与匹配
 

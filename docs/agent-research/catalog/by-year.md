@@ -4,9 +4,11 @@
 
 ## 2026
 
+- 2026-11 · [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../2611.35443-memory-descendant/README.md)（`memory-descendant`）：源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。
 - 2026-11 · [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../2611.34211-budgeted-submapl/README.md)（`budgeted-submapl`）：协作覆盖的重叠贡献具有边际递减性，但更新每个agent每个action的收益可能超在线预算。论文在看当前收益之前，只用当前分类策略与查询预算分配包含概率，再用固定基数依赖舍入精确选$Q$个agent-action。
 - 2026-11 · [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](../2611.33612-dualpm/README.md)（`dualpm`）：整条轨迹成功不表示每步都好，失败轨迹也可包含值得保留的局部行为。DualPM把任务流分块：块内所有任务只读同一个冻结记忆；完成后每轨迹先由LLM反思，再用第二次调用起草两种极性经验。
 - 2026-11 · [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](../2611.34624-home/README.md)（`home`）：HoMe让代码agent从此前任意已评估harness派生新候选，以逐session记忆版本和执行trace追溯信息丢失，再跨case归纳共同失败机制。早期门控拒绝只有prompt/参数变化的候选，后期放开细调；评价前先smoke。
+- 2026-11 · [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../2611.35250-swe-sweep/README.md)（`swe-sweep`）：常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11 · [CAPE: Coordinating Calibration and Search for Tool-Use Policies](../2611.31938-cape/README.md)（`cape`）：操作本身正确，序列化仍可能被隐藏parser配置误读。CAPE离线在可复制的候选配置族H上校准调用，编译一个部署时只按响应分支的策略。
 - 2026-11 · [fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration](../2611.31727-agent-kernel/README.md)（`agent-kernel`）：SGR（Sub-Graph Recovery）不是新发明依赖恢复：它把已知的子图选择性重试放入LLM内容编排层。异常先令下游不可达，独立兄弟仍可完成；重试只复位失败节点及其不可达后代。
 - 2026-11 · [LLM Agent Authorization Across Context Compaction](../2611.32194-compaction-authorization/README.md)（`compaction-authorization`）：request-derived authorizer假定request slot是用户所说，压缩却可能把模型对用户、工具和注入文本的转述放回user角色。更强的摘要器不能凭字面区分格式一致的真/伪记录。

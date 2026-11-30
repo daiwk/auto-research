@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "reviews": [
+    {
+      "identity": "foundation-models:universal-scaling",
+      "paper_url": "https://arxiv.org/abs/2611.35517v1",
+      "source_url": "https://arxiv.org/pdf/2611.35517v1",
+      "source_sha256": "6a4dbf0e46a4a7511b9cd254a8e826ded68f83f7bb82dd13fba991ac7eee278c",
+      "source_capture": ".cache/nov30-latest/meta-primary/universal-scaling-v1.pdf",
+      "published": "2026-11-26",
+      "published_at": "2026-11-26T04:15:45Z",
+      "announced_on": null,
+      "reviewed_on": "2026-11-30",
+      "affiliation_source_location": "Fixed v1 title page; not inferred from an author-name match",
+      "affiliation": "FAIR, Meta Superintelligence Labs",
+      "first_author": "Zhiqi Bu",
+      "read_scope": "Fixed-v1 title/intro,§2–6,AppendixA/B.3/C/D/F, reported Figure4 and full Figure2 visual inspection. Not an exhaustive review of all52 pages/2750 public-data trajectories.",
+      "method_sections": [
+        "§2.1–2.3",
+        "§3.1–3.2",
+        "AppendixB.3",
+        "AppendixC.1–C.2"
+      ],
+      "cost_basis": "§1.4/§6/AppendixD/F: up to7B MoE and14B total-parameter MMLM with trillions of tokens. FineWeb-Edu/FSDP2 with1M tokens/step for LLMs; DCLM+Shutterstock,2M tokens/step and active-TPP100 for MMLMs. AppendixA recommends roughly≥2B@TPP20 or≥1B@TPP100. Multi-scale/multi-configuration campaign exceeds oneA100/A30-or-Mac bounded scope; no local full runtime or monetary cost measured.",
+      "code": null,
+      "code_status": "固定v1 PDF、官方arXiv摘要和有界标题/身份检索未找到可核实的作者方法源码；AllenAI DataDecide是外部数据源，不是本方法代码；未核到不等于确定未发布。",
+      "scope": "Fixed-v1 Eqs2.1-2.4,3.1-3.2 and AppendixC curve arithmetic, train-only offset/parameter fitting and validation-only candidate selection. Synthetic held-out scale is scored last, never passed to fit/select. No Eq2.5 schedule fit, LLM/MMLM training, actual model-trajectory forecast or Evolve operator.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "figure_review": {
+        "page": 5,
+        "figure": "Figure 2",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_differences": [
+        "Paper Eq2.5 schedule-dependent closed form not implemented; empirical pointwise mean trajectory is used under Eqs2.4/3.2.",
+        "Compute scaled by geometric mean for numerical conditioning, with amplitude explicitly tied to C/Cref.",
+        "Bounded grid and linear interpolation are declared local numerical choices; manufactured held-out scales do not validate real-model prediction.",
+        "SharedR is an additional scale-family assumption; convexity does not guarantee collapse."
+      ],
+      "tests": "75 component/documentation cases passed with repository .venv python -m pytest; ruff passed. Frozen nine-component CPU batch at seeds42/43/44 passed every check;0.18743933364748955seconds is the entire27-call batch, not this component duration or model training.",
+      "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+      "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
+      "component_metrics": "docs/foundation-models/2611.35517-universal-scaling/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "identity": "multimodal-models:sears",
+      "paper_url": "https://arxiv.org/abs/2611.36074v1",
+      "source_url": "https://arxiv.org/pdf/2611.36074v1",
+      "source_sha256": "54802ed6119f9cb2b8610257c848cd3925a92359d1e4db1bae5d98319d62cbfd",
+      "source_capture": ".cache/nov30-latest/meta-primary/sears-v1.pdf",
+      "published": "2026-11-26",
+      "published_at": "2026-11-26T13:22:29Z",
+      "announced_on": null,
+      "reviewed_on": "2026-11-30",
+      "affiliation_source_location": "Fixed v1 title page; not inferred from an author-name match",
+      "affiliation": "Xidian University",
+      "first_author": "Huaijie Wang",
+      "read_scope": "Fixed-v1 title-page affiliations,§III Eqs1–25,§IV-A and TablesI/XI,AppendixA Algorithm1 andB-C/B-D scale/rank/calibration details; fullFigure2 visually inspected. Not a full25-page results re-evaluation.",
+      "method_sections": [
+        "§III-C–F",
+        "AppendixA Algorithm1",
+        "AppendixB-C Eqs55–56",
+        "AppendixB-D"
+      ],
+      "cost_basis": "§IV-A: LLaVA-v1.5-7B plus InternVL-Chat-7B onUCIT; UCIT/TriGap/CVIT/CoIN with6/10/6/8 sequential tasks plus baselines/ablations. LLaVA uses one epoch per task, rank16, batch32 and2 accumulation steps on oneA800; selected projector/LoRA training plus all-learned-task generative evaluation exceed bounded oneA100/A30-or-Mac component scope. Assessment from published configuration, not measured local runtime.",
+      "code": "https://github.com/HuaijieWang/SEARS",
+      "code_status": "作者固定论文首页明确链接源码；公开README与HEAD61695f12eda4bc6ce4ed737963cb600a37918245可读，未运行其训练或下载checkpoints/datasets。",
+      "scope": "External instruction-feature prototype/root arithmetic and supplied-factor effective LoRA ARS, lower/mid median calibration, emptyU+ original-factor fallback, scale-preserving SVD and root aggregation only. No CLIP, VLM, projector or LoRA training, generative response, continual-learning benchmark or Evolve evidence.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "figure_review": {
+        "page": 5,
+        "figure": "Figure 2",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_differences": [
+        "Input features/factors and projector outputs are externally supplied; instruction/VLM acquisition is not implemented.",
+        "Default routing temperature0.05 and threshold0.95 follow the fixed paper; learned projector is retained directly, not ARS-merged.",
+        "Matrix-only synthesize retains the effective operator for emptyU+; factor-input synthesize_lora preserves original factors exactly.",
+        "No activation/gradient importance statistics or numerical matrix result is promoted to historical-response retention."
+      ],
+      "tests": "75 component/documentation cases passed with repository .venv python -m pytest; ruff passed. Frozen nine-component CPU batch at seeds42/43/44 passed every check;0.18743933364748955seconds is the entire27-call batch, not this component duration or model training.",
+      "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+      "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
+      "component_metrics": "docs/multimodal-models/2611.36074-sears/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "identity": "multimodal-models:weakness-targeted-rwr",
+      "paper_url": "https://arxiv.org/abs/2601.04339v4",
+      "source_url": "https://arxiv.org/pdf/2601.04339v4",
+      "source_sha256": "306d394489697303a6851cd5c3ec0c8ad8291021a5e55bab8193fdd08e66bd76",
+      "source_capture": ".cache/nov30-latest/meta-primary/weakness-targeted-rwr-v4.pdf",
+      "published": "2026-01-07",
+      "published_at": "2026-01-07T19:19:44Z",
+      "updated_at": "2026-11-25T23:29:13Z",
+      "announced_on": null,
+      "reviewed_on": "2026-11-30",
+      "affiliation": "FAIR at Meta SuperIntelligence Labs, UT Austin, UW, UCLA",
+      "affiliation_source_location": "fixedv4p1 numbered affiliations; firstauthorMeta/UTAustin",
+      "read_scope": "Fixedv4p1–12 main method/results,AppendixD switch control,AppendixF Table14 and completeFigure2. Fixedv1title/method inspected for identity, not claiming a fully reconstructed revision history.",
+      "method_sections": [
+        "§3.1–3.3",
+        "§4–5",
+        "Table1",
+        "AppendixD",
+        "AppendixF Table14"
+      ],
+      "code_status": "No independently verified author method repository found; upstream BAGEL/reward source is not claimed as this method's release.",
+      "scope": "Review-only, no code/lossfixture/metrics/operator",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "cost_basis": "Fixedv4 §3.2/3.3 and AppendixF Table14: BAGEL14B,357300 generated reasoning/image pairs, Llama3-70B prompt expansion and Qwen2.5-VL-7B reward labeling; multiple modality/data ablation arms,5500steps each,50000token sequence per rank plus image-generation benchmarks. GPU count and total GPU-hours not stated. Full chain clearly exceeds oneA100/A30-or-Mac bounded budget; no models/data/probes launched.",
+      "figure_review": {
+        "page": 4,
+        "figure": "Figure 2",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_differences": [
+        "Originalv1dateJan7 verified by officialabs; v4APIupdatedNov25, PDFselfDateNov30 andgenericabswebv3 differ; announcement date unverified.",
+        "Fixedv4textCE normalizes by weight sum, imageMSE by token count; loss-scale confound preserved.",
+        "No GPU count/time invented; no costly probe or genericloss substituted."
+      ]
+    },
+    {
+      "identity": "recommendation:tesr",
+      "paper_url": "https://arxiv.org/abs/2511.21095v3",
+      "source_url": "https://arxiv.org/pdf/2511.21095v3",
+      "source_sha256": "c3e9cd850a561b0f46749e17681505db57e8cbcf1de298d47382b95ab5fe4a92",
+      "source_capture": ".cache/nov30-latest/meta-primary/tesr-v3.pdf",
+      "published": "2025-11-26",
+      "published_at": "2025-11-26T06:29:18Z",
+      "updated_at": "2026-11-25T18:37:35Z",
+      "announced_on": null,
+      "reviewed_on": "2026-11-30",
+      "affiliation": "Meta Platforms, Inc., all18v3authors",
+      "affiliation_source_location": "fixedv3p1individualbylines",
+      "read_scope": "All6fixedv3PDFpages including§2co-design,§3offline/replay/liveA/B,Tables1–4andethics/compute limitations; officialv1/v3submissionhistory verified separately.",
+      "original_title": "Generative Early Stage Ranking",
+      "method_sections": [
+        "§2.1–2.2",
+        "§3.1–3.3",
+        "Tables1–4",
+        "§4/EthicalConsiderations"
+      ],
+      "code_status": "AuthorTESRmethodrepository not found; privateuser/logs/weights explicitly not released. Genericservingtools are not methodsource.",
+      "scope": "Review-only, no cheapscorer/model/kernel/replay/A/B/localmetrics",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_private_assets",
+      "full_experiment_review_done": true,
+      "cost_unknown": true,
+      "automatic_retry": false,
+      "cost_basis": "Privateproductiondata/infrastructure unavailable. PublishedBasic4heads256dims1024events,Advanced512dims2048events,replay~800candidates under80msp99/0.1%failure; trainingset/GPUcount/model/hours unreported. No hardmemory/highcost claim orprobe.",
+      "online_ab": [
+        {
+          "product": "Meta short-video production early-stage ranking",
+          "metric": "E-task",
+          "lift_percent": 0.734,
+          "traffic": "Controlled live-production A/B; traffic fraction, duration and sample count unreported",
+          "source_url": "https://arxiv.org/pdf/2511.21095v3",
+          "source_location": "§3.3/Table4",
+          "baseline": "Production Two Tower",
+          "treatment": "TESR Basic",
+          "confidence_level": 0.9,
+          "confidence_interval_half_width_percent": 0.109,
+          "causal_scope": "Basic vs production control"
+        },
+        {
+          "product": "Meta short-video production early-stage ranking",
+          "metric": "C-task",
+          "lift_percent": 0.288,
+          "traffic": "Controlled live-production A/B; traffic fraction, duration and sample count unreported",
+          "source_url": "https://arxiv.org/pdf/2511.21095v3",
+          "source_location": "§3.3/Table4",
+          "baseline": "Production Two Tower",
+          "treatment": "TESR Basic",
+          "confidence_level": 0.9,
+          "confidence_interval_half_width_percent": 0.035,
+          "causal_scope": "Basic vs production control"
+        },
+        {
+          "product": "Meta short-video production early-stage ranking",
+          "metric": "Topline",
+          "lift_percent": 0.108,
+          "traffic": "Controlled live-production A/B; traffic fraction, duration and sample count unreported",
+          "source_url": "https://arxiv.org/pdf/2511.21095v3",
+          "source_location": "§3.3/Table4",
+          "baseline": "Production Two Tower",
+          "treatment": "TESR Basic",
+          "confidence_level": 0.9,
+          "confidence_interval_half_width_percent": 0.019,
+          "causal_scope": "Basic vs production control"
+        },
+        {
+          "product": "Meta short-video production early-stage ranking",
+          "metric": "E-task",
+          "lift_percent": 0.941,
+          "traffic": "Controlled live-production A/B; traffic fraction, duration and sample count unreported",
+          "source_url": "https://arxiv.org/pdf/2511.21095v3",
+          "source_location": "§3.3/Table4",
+          "baseline": "TESR Basic",
+          "treatment": "Advanced launch package",
+          "confidence_level": 0.9,
+          "confidence_interval_half_width_percent": 0.154,
+          "causal_scope": "Package includes other production changes; not isolated Advanced architecture effect"
+        },
+        {
+          "product": "Meta short-video production early-stage ranking",
+          "metric": "C-task",
+          "lift_percent": 0.562,
+          "traffic": "Controlled live-production A/B; traffic fraction, duration and sample count unreported",
+          "source_url": "https://arxiv.org/pdf/2511.21095v3",
+          "source_location": "§3.3/Table4",
+          "baseline": "TESR Basic",
+          "treatment": "Advanced launch package",
+          "confidence_level": 0.9,
+          "confidence_interval_half_width_percent": 0.038,
+          "causal_scope": "Package includes other production changes; not isolated Advanced architecture effect"
+        },
+        {
+          "product": "Meta short-video production early-stage ranking",
+          "metric": "Topline",
+          "lift_percent": 0.174,
+          "traffic": "Controlled live-production A/B; traffic fraction, duration and sample count unreported",
+          "source_url": "https://arxiv.org/pdf/2511.21095v3",
+          "source_location": "§3.3/Table4",
+          "baseline": "TESR Basic",
+          "treatment": "Advanced launch package",
+          "confidence_level": 0.9,
+          "confidence_interval_half_width_percent": 0.022,
+          "causal_scope": "Package includes other production changes; not isolated Advanced architecture effect"
+        }
+      ],
+      "figure_review": {
+        "page": 3,
+        "figure": "Figure 2",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_differences": [
+        "v1firstpublicationNov26,2025andv3revisionNov25,2026retained separately; templateConference17/2027not treated as realvenue.",
+        "TwoA/Bexperiments have90%confidencehalfwidths. Advancedlaunchincludesotherproductionchanges; no isolatedarchitecture attribution or addedlifts.",
+        "HSTUderivedpointwiseactivation/persequencescaling,notdefaultsoftmax. ArithmeticstillNLd.",
+        "Modelonlyandreplayservicethroughputprotocols differ; no netspeed/energyclaim."
+      ]
+    }
+  ],
+  "source_observations": [
+    {
+      "source_url": "https://ai.meta.com/research/publications/",
+      "observation": "Web-visible direct official endpoint returned content unavailable; not evidence of zero new Meta publications."
+    },
+    {
+      "source_url": "https://ai.meta.com/results/?content_types%5B0%5D=publication",
+      "observation": "Readable bounded official list latest visible Unbundling entryNovember12; its detail saysNovember13. Both are historical source-page dates, not authoritative original arXiv-v1 time. Already cataloged with2611.17334; no new identity inferred."
+    },
+    {
+      "source_url": "https://ai.meta.com/blog/",
+      "observation": "Readable official blog surfaces July2026 entries and cannot establish November paper coverage."
+    },
+    {
+      "source_url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Afacebookresearch+created%3A2026-11-25..2026-11-30&per_page=100",
+      "observation": "Public API observed one new repository in overlap: JEP-AV created2026-11-26T12:00:51Z, pushed2026-11-26T12:24:21Z, Coming Soon. No material new event; did not re-fetch its unresolved paper."
+    },
+    {
+      "source_url": "https://facebookresearch.github.io/schlepp/",
+      "observation": "Meta Reality Labs/Oxford/Princeton byline,13.1M views/2.2M frames. FormalPaper/Arxiv absent and venueTBD; first-publication timestamp unverified. Not a confirmed newly released research paper."
+    }
+  ],
+  "repository_queries": {
+    "wide_query_url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Afacebookresearch+pushed%3A2026-11-25..2026-11-30&sort=updated&order=desc&per_page=100",
+    "window": [
+      "2026-11-25",
+      "2026-11-30"
+    ],
+    "total_count_observed": 32,
+    "incomplete_results": false,
+    "capture_mode": "Read-only public API response observed in tool output; complete raw32-item response not persisted as a file. Counts are observations, not exhaustive organization research coverage.",
+    "recent_pushed_at_followup_count": 8,
+    "distinction": "Separate root narrow-window capture has4 items. The wide response includes8 objects whose returned pushed_at fallsNov29–30; differing search-window/index behavior is not silently equated or deduplicated as papers.",
+    "root_narrow_capture": ".cache/nov30-latest/priority/facebookresearch-pushed.json",
+    "detail_api_limit": "Subsequent unauthenticated API commits/readme detail requests returned403 rate limit; no repeated API retries. Raw GitHub README reads succeeded; git ls-remote HEAD and commit-pinned raw README hashes recorded below."
+  },
+  "readme_followups": [
+    {
+      "repository": "facebookresearch/atlas-lean",
+      "source_url": "https://github.com/facebookresearch/atlas-lean/tree/70429e5b4bf7d784cc1e2c1b7ab5bfc9eda9e5de",
+      "commit": "70429e5b4bf7d784cc1e2c1b7ab5bfc9eda9e5de",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/atlas-lean/70429e5b4bf7d784cc1e2c1b7ab5bfc9eda9e5de/README.md",
+      "readme_sha256": "432c63a11a78192aeacbc6766abb203affd2bd1b98c2c09f79dcd8e39527bad7",
+      "bytes": 3919,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Existing ATLAS V2 library, companion paper2605.29955; source output/update is not a new paper or restarted model-formalization campaign."
+    },
+    {
+      "repository": "facebookresearch/autoform-bot",
+      "source_url": "https://github.com/facebookresearch/autoform-bot/tree/312ea6fc4f96e53a84da5e0565debd85a64b623e",
+      "commit": "312ea6fc4f96e53a84da5e0565debd85a64b623e",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/autoform-bot/312ea6fc4f96e53a84da5e0565debd85a64b623e/README.md",
+      "readme_sha256": "2df63fc8ab23ef7418efacd0928b295c17989f15314410caac7eeba69c90c28d",
+      "bytes": 6278,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Existing AutoformBot0.7.0 installation/workflow instructions; no new formal paper identity in inspected README."
+    },
+    {
+      "repository": "facebookresearch/project_superdex",
+      "source_url": "https://github.com/facebookresearch/project_superdex/tree/15dfcc3ea5017b5477830691a911af980c707fea",
+      "commit": "15dfcc3ea5017b5477830691a911af980c707fea",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/project_superdex/15dfcc3ea5017b5477830691a911af980c707fea/README.md",
+      "readme_sha256": "bb9a3966facdf3bb736976a1f6b2ec5e1fb58990ffcab1e8891c72b160f06370",
+      "bytes": 13224,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Robotics simulation framework, physics/RL/authoring interface. Misc2026 project citation, not a verified formal research paper."
+    },
+    {
+      "repository": "facebookresearch/spdl",
+      "source_url": "https://github.com/facebookresearch/spdl/tree/8e71dff7fd2e9e78d28c53973419be0758f9fe16",
+      "commit": "8e71dff7fd2e9e78d28c53973419be0758f9fe16",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/spdl/8e71dff7fd2e9e78d28c53973419be0758f9fe16/README.md",
+      "readme_sha256": "156d8b17cdbb308914f6a5a2cf63bd20f31154f26265f88d2bed9f55d19d0787",
+      "bytes": 978,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Scalable and Performant Data Loading citation2504.20067, year2025; current push is not a new November paper."
+    },
+    {
+      "repository": "facebookresearch/momentum",
+      "source_url": "https://github.com/facebookresearch/momentum/tree/17913adcfb9fc8a8c001d279955755c124528c65",
+      "commit": "17913adcfb9fc8a8c001d279955755c124528c65",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/momentum/17913adcfb9fc8a8c001d279955755c124528c65/README.md",
+      "readme_sha256": "71c3e7fda9f14d172e2f1df3d618b18ea77a287cba00beaa6a6ee5a11ad32644",
+      "bytes": 5164,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Human kinematics/solvers library with optional CUDA packaging; no new formal paper identity in inspected README."
+    },
+    {
+      "repository": "facebookresearch/fairchem",
+      "source_url": "https://github.com/facebookresearch/fairchem/tree/ee06652205b1afd4c44597b6bd8ed5402adbff33",
+      "commit": "ee06652205b1afd4c44597b6bd8ed5402adbff33",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/fairchem/ee06652205b1afd4c44597b6bd8ed5402adbff33/README.md",
+      "readme_sha256": "29abf0180e36950c41caec89ca3f71a9d58f745084f1ba5f3136567889ee4c6d",
+      "bytes": 13999,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Latest paper link in news remainsSeptember2609.09293; October UMA-Nitro/model notices are source/product updates, not a newly identified November method."
+    },
+    {
+      "repository": "facebookresearch/schlepp",
+      "source_url": "https://github.com/facebookresearch/schlepp/tree/61adbb5b2d14f230bc680691d77e29f998cc04fa",
+      "commit": "61adbb5b2d14f230bc680691d77e29f998cc04fa",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/schlepp/61adbb5b2d14f230bc680691d77e29f998cc04fa/README.md",
+      "readme_sha256": "9f8b47d2f5d10b48e26c68b5e4d759972e7b057aef1e37f3475d4c84fe5d1132",
+      "bytes": 26219,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Work-in-progress dataset package; Paper/Arxiv links are placeholders. Official project page confirms Meta Reality Labs/Oxford/Princeton byline but says data/code coming soon and citation venueTBD. Source observation complete; formal paper identity/date unresolved. No dataset download or inferred reproduction."
+    },
+    {
+      "repository": "facebookresearch/DCPerf",
+      "source_url": "https://github.com/facebookresearch/DCPerf/tree/163d7b1d914786179eb1351f9a4070d5b136ae6e",
+      "commit": "163d7b1d914786179eb1351f9a4070d5b136ae6e",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/DCPerf/163d7b1d914786179eb1351f9a4070d5b136ae6e/README.md",
+      "readme_sha256": "d237b102c1f7ee21024deb1f3e0f2693b87c3277d62eb5c665fef1cdb8969a93",
+      "bytes": 29068,
+      "read_scope": "README identity/citation/release observation only; not complete method review",
+      "decision": "Hyperscale cloud benchmark framework with AI/system workloads; no new formal paper identity in inspected README."
+    }
+  ],
+  "excluded_affiliation_collision": {
+    "title": "Speculative Action Generation for World Action Models",
+    "paper_url": "https://arxiv.org/abs/2611.36009v1",
+    "source_url": "https://arxiv.org/pdf/2611.36009v1",
+    "published_at": "2026-11-26T12:34:26Z",
+    "location": "PDF p1 affiliations,p5simulationhardware,p8real-worldtraining",
+    "observation": "Xinlei Chen here is affiliated with Tsinghua University, not Meta. Other affiliations: Shenzhen University of Advanced Technology,Sangfor,City University of HongKong,InfinigenceAI,AGIBot. No author-name-based Meta attribution.",
+    "cost": "Full simulation uses2H100 forLIBERO/Plus and4A800 forRoboTwin; real tasks fine-tune30epochs on4A800 then deploy4090. No model/data/probe launched; not selected for implementation in this scope."
+  },
+  "metadata_screening": {
+    "source": ".cache/nov30-latest/metadata-pool.json",
+    "new_nov26_first_publications_screened": 313,
+    "method": "Bounded title/abstract/author screening for Meta and multimodal/foundation mechanisms; primary full-text checks for selected identities. Official Meta listing absence was not used to discard newly captured metadata.",
+    "announcement_date_inferred": false
+  },
+  "prior_source_exceptions": {
+    "not_retried": [
+      "4RROW",
+      "JEP-AV"
+    ],
+    "reason": "No material new source-release event observed."
+  },
+  "cleanup": {
+    "public_primary_pdf_mib_approx": 9.8,
+    "final_docs_assets_approx_kib": [
+      96,
+      432
+    ],
+    "disposable_builds_or_model_downloads": 0,
+    "reclaimed_bytes": 0,
+    "preserved": "Small reusable public primary PDFs, original figure assets and source evidence; no model/checkpoint/dataset download or packaging build."
+  },
+  "metadata_revision_screening": {
+    "nov29_identities": 923,
+    "nov30_identities": 1619,
+    "newly_seen": 696,
+    "new_nov26_first_publications": 313,
+    "newly_seen_old_first_publications_or_updates": 383,
+    "common_identity_metadata_revisions": 17,
+    "scope": "400title/author/abstract signal screening only, selected fixed-primary checks; not full-method reviewDONE of400 or exhaustive affiliation closure.",
+    "protected_meta_signals": [
+      "2611.35250v1 SWE-sweep (otheragentprimaryreview)",
+      "2611.35119v1 SCALE4D formalidentity resolves priorpending",
+      "2601.04339v4 historicalMetaBAGELrevision",
+      "2511.21095v3 MetaTESR industrialsource"
+    ],
+    "affiliation_false_positive": "2611.35251v1 CUHK-Shenzhen/UW notMeta; TabPFN3/3.5PriorLabsTeam bylines do not establishMeta fromLeCun name",
+    "watermark_advanced": false
+  }
+}

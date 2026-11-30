@@ -7,7 +7,7 @@ hide:
 
 # 用户历史与排序骨干
 
-[搜广推](index.md) / 315 个问题 · 77 篇论文
+[搜广推](index.md) / 319 个问题 · 78 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">315 个问题 · 77 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">319 个问题 · 78 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:camar" data-paper-title="Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation 搜广推与 LLM 应用 Hangzhou Dianzi University / NetEase Cloud Music; co-first author Pengcheng Li, NetEase Cloud Music 2026-11-25 CAMAR先用共享跨域RQ-VAE语义ID、独立域序列encoder形成偏好，再用有向域对的两层ReLU PCN对缺失域补全。每域线性拆出invariant/specific两部分；平方内积约束二者，GRL分类器去除invariant的域信息，仅invariant参与active-domain self-attention，最后按域gate融合共享向量与本域specific。该结构约束不是仅靠一个正则项声称发现真实因果因素。 完整矩阵明显超单A100/A30或Mac短时预算：成本过高，不复现（审查 DONE）。L1机制诊断，不是完整能力复现；L1机制诊断，不是完整能力复现；高成本完整实验不复现（审查 DONE），不接Evolve晋级。只实现给定per-domain state/candidate张量上的Eq5–7、9–15：真实两层PCN、双线性factor、单层active-only MHA、域gate/classifier、GRL、正交和sampled-softmax。没有多模态encoder、RQ-VAE/语义码本、item/history backbone、Eq8 task-level冷启动Lcf、完整LTN或三阶段训练器；  生成、排序与冷启动 多任务学习与多目标优化 搜广推 用户历史与排序骨干 CAMAR为何同时保留invariant和specific？ 共享偏好可跨song/playlist/podcast迁移，但音色、节奏或叙事习惯等域残差不应被强迫共享。CAMAR只允许invariant跨域，specific留在本域。 教学例：通勤偏好可关联歌曲与播客，歌曲音色偏好却不应直接支配播客召回。 2026-11-26">
@@ -3061,6 +3061,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>第二轮 query 应带上第一轮新获得的预算与用途信息；若代码意外复用 Q0，虽然层数增加、loss 可下降，仍未执行论文的迭代信息回路。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.12681">原论文</a> · <a href="../../../../reproductions/2601.12681-hyformer/">实现解读</a> · <a href="#qa-26d294f33aa7d17b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 TESR为什么既保留双塔，又同时加EIM和cross-attention？ 双塔保留请求共享与item缓存效率；EIM按action统计候选作者ID的精确历史重合，cross-attention学习不要求ID相等的潜在兴趣。原文消融任一路径都会退化，二者不是互相替代。 教学例：候选来自经常点赞的同一作者时EIM可直接计数；来自新作者但内容相近时，需要潜在候选–历史交互，两类证据可同时存在。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-tesr-604c499f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-822d61ce41d0edf5">TESR为什么既保留双塔，又同时加EIM和cross-attention？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>双塔保留请求共享与item缓存效率；EIM按action统计候选作者ID的精确历史重合，cross-attention学习不要求ID相等的潜在兴趣。原文消融任一路径都会退化，二者不是互相替代。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：候选来自经常点赞的同一作者时EIM可直接计数；来自新作者但内容相近时，需要潜在候选–历史交互，两类证据可同时存在。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-822d61ce41d0edf5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 历史只编码一次是否让candidate-history attention变成次线性？ 不是。请求共享H/K/V避免重复history编码，但每个candidate仍形成query，交互算术仍为O(NLd)。融合tile避免NL矩阵写到globalmemory，并不消除候选–历史乘法；历史保持固定，候选不彼此attention。 教学例：800候选读取1024条历史仍有约819200个位置对；共享K/V省掉800次历史编码，却不把这些位置对变成只读1024次。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-f71a59555995a7bb">历史只编码一次是否让candidate-history attention变成次线性？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。请求共享H/K/V避免重复history编码，但每个candidate仍形成query，交互算术仍为O(NLd)。融合tile避免NL矩阵写到globalmemory，并不消除候选–历史乘法；历史保持固定，候选不彼此attention。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：800候选读取1024条历史仍有约819200个位置对；共享K/V省掉800次历史编码，却不把这些位置对变成只读1024次。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-f71a59555995a7bb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 TESR与SIM都读target-aware历史，省成本的方法有什么不同？ SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。 教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-11dc1ace4338827b">TESR与SIM都读target-aware历史，省成本的方法有什么不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-11dc1ace4338827b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:tesr" data-paper-title="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design 搜广推与 LLM 应用 Meta Platforms, Inc. 2025-11-26 Early-stage ranking 要对数百到数千候选评分，常用双塔将 user/request 与 item 计算分离，但削弱候选–历史细粒度交互。固定 v3 保留生产双塔，新增两条互补路径：按 engagement action 的 author-ID Exact ID Matching（EIM），以及候选 query 到请求共享历史的 HSTU-derived cross-attention。系统只编码一次候选无关历史，cache item 特征，延迟 broadcast； 完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。仅文献审查，未复现。真实生产 A/B 已核；完整实验因私有资产不可得终态不复现，计算成本未知，不硬标“训练成本过高”。没有本地 scorer、指标或 GPU 实现。固定 v3 全部 6 页、§2 co-design、§3 三类评测、Table 1–4 与隐私/计算限制已读；官方 v1/v3 历史独立核对。未实现生产 embedding/service cache、EIM kernel、HSTU 训练、Inductor 图、生产 replay 或 A/B；没有本地指标和 Evolve 算子。原文 A/B 不作为本地复现成绩。  序列与图结构 长序列推荐 模型服务协同 搜广推 用户历史与排序骨干 Advanced launch的A/B能否算成孤立attention收益？为什么不做本地scorer替代？ 不能。第二组还包含其他生产改动，只能归因launchpackage；Basic对生产双塔才是另一具名对照。完整链路依赖不公开的私有logs/weights/serving，卡数与小时未报告，故私有资产不可得终态不复现、成本未知，不捏造高成本或cheap scorer能力。 教学例：即使本地精确复算author-ID count，也没有重建INT8embedding服务、共享请求缓存、生产replay或真实流量；不能把这个数组的结果叫+0.174%线上收益。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b309bf974d4154f0">Advanced launch的A/B能否算成孤立attention收益？为什么不做本地scorer替代？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atesr">TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。第二组还包含其他生产改动，只能归因launchpackage；Basic对生产双塔才是另一具名对照。完整链路依赖不公开的私有logs/weights/serving，卡数与小时未报告，故私有资产不可得终态不复现、成本未知，不捏造高成本或cheap scorer能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：即使本地精确复算author-ID count，也没有重建INT8embedding服务、共享请求缓存、生产replay或真实流量；不能把这个数组的结果叫+0.174%线上收益。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、审查范围与代码映射、完整实验与资源决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2511.21095v3">原论文</a> · <a href="../../../../recommendation-components/2511.21095-tesr/">实现解读</a> · <a href="#qa-b309bf974d4154f0">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:onetrans" data-paper-title="OneTrans: Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="OneTrans: Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender 搜广推与 LLM 应用 ByteDance 2025-10-30 OneTrans 把行为 S-tokens 放在异构 NS-tokens 前，使用一个 causal Transformer 同时完成序列建模和字段交互。语义同质的 S-token 共享 QKV/FFN；每个 NS-token 拥有独立参数。因果顺序使 NS-token 能读取完整历史，pyramid stack 逐层只保留近期 S queries。线上用 cross-candidate/cross-request KV cache 复用 S-side 计算。 Fidelity: 完整核心链路复现。本地执行 unified S/NS tokenization、mixed QKV、mixed FFN、causal attention 和 pyramid tail pruning；持久化跨请求 KV 服务系统未复刻。本地对照口径：基线是独立 sequence encoder 后与 candidate 交互的 Encode-then-Interact；实验组是 OneTrans；NDCG@10 从 0.0069 升至 0.0154（+123.58%），但 head share 达 92%。这是统一架构相对 stacked 架构的消融，不是相对 DIN。   搜广推 用户历史与排序骨干 OneTrans 为什么让 S-token 共享参数、NS-token 使用位置专属参数？ 行为事件语义相近，适合共用序列变换；用户、候选等异构字段角色不同，专属参数保留差异。两类统一在因果序列交互，不代表它们变成同质词。更多专属容量也有成本，字段顺序变化须同步参数映射。 示意：所有点击事件可共用 QKV，年龄与商品价格则不必用同一 FFN；若字段交换位置却仍沿旧参数，会把价格当年龄处理。 2026-10-27">

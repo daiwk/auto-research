@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "papers": {
+    "recommendation:duoformer": {
+      "questions": [
+        {
+          "id": "parallel-before-task-head",
+          "level": "basics",
+          "question": "DuoFormer为何不只在共享编码器后加任务头？",
+          "answer": "其问题是早期交互已经任务无关。hub/facet从第一层与共享特征并行发展，facet检索不同特征，hub汇总并通信；低秩K/V再改变同一特征对任务的解释。仅加末端head不能等同该设计。",
+          "example": "教学例：退款与购买任务对同一价格特征可能有不同依赖；多facet检索及任务专属K/V能在早期保留差异，并非复制整套特征编码器。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "previous-ema-not-current-gradient",
+          "level": "mechanism",
+          "question": "CDGR为什么必须使用上一步EMA？",
+          "answer": "路由系数当前反向时固定，当前梯度先归一化再更新供下一步使用。将当前梯度立即用于同一步系数会改变时序甚至引入未定义的自依赖。相反方向给a=exp(-1/tau)，共享减弱、适配增强，前向仍不变。",
+          "example": "教学例：tau=.25时a约.0183，rho=1时适配乘约1.9817。共享值2加增量.5仍为2.5，但两条路径反向不同；不是把输出乘a。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "facets-versus-expert-gates",
+          "level": "comparison",
+          "question": "DuoFormer与MMoE/PLE的任务专属机制一样吗？",
+          "answer": "不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。",
+          "example": "教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "undefined-cosine-not-capability",
+          "level": "implementation",
+          "question": "零梯度状态能直接当无冲突，三seed能当训练复现吗？",
+          "answer": "都不能。本地拒绝零范数signature/consensus，因为v1未给该cosine情形的规则；beta/epsilon显式提供。局部算子无tokenizer、learned gate、attention骨干和任务训练。三seed只检查数学和真实CPU反向，不证明CVR或线上收益。",
+          "example": "教学例：两个其他任务的EMA恰好相反而相加为零，不能直接算a=1；应拒绝未定义输入或另经明确协议处理，不能暗中换算法。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "recommendation:rem": {
+      "questions": [
+        {
+          "id": "sku-match-not-appearance",
+          "level": "basics",
+          "question": "视觉很像的商品为什么仍不该排到首位？",
+          "answer": "外观相似可能掩盖容量、材质、型号等身份关键规格差异。REM将behavior-informed商品属性与schema约束的查询属性对齐，再按意图在视觉和属性tier间选择优先级；个性化只在最细joint tier内打平。",
+          "example": "教学例：红色包装的250mL商品可能比200mL目标更像，但若当前意图关心容量，属性优先policy可提升规格一致的200mL候选。这不是本地VLM识别结果。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "two-product-occurrence-populations",
+          "level": "mechanism",
+          "question": "AVF和IPF都计算稀有度，为什么不能只留一个？",
+          "answer": "IPF比较全商品库，AVF比较当前候选集合；二者乘积偏好全局稀有且在本查询可区分的pair。统计拥有该pair的商品数量，重复字段行不能重复计数。再乘属性rho只改变相对强调，不产生新的事实属性。",
+          "example": "教学例：三个教学商品全是红色，color:red权重为0；只有一个是200mL，query匹配该pair时分数为(log2)^2。重复列两次volume不应翻倍。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "tier-priority-not-weighted-sum",
+          "level": "comparison",
+          "question": "REM、加权打分与CDM的列表重排，排序原则能互换吗？",
+          "answer": "不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。",
+          "example": "教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "explicit-tiers-no-invented-quantizer",
+          "level": "implementation",
+          "question": "为什么本地要求传入tier，而不自动把分数分成4档？",
+          "answer": "原文只定义Q^g的有序tier语义，未给具体阈值。发明等宽或分位数量化会加入未验证算法。因此接口只验tier范围并执行Eq14；4/4默认是本地示例，不是作者参数。也没有VLM、teacher、intent clustering或policy生成。",
+          "example": "教学例：若调用方把所有候选置同tier，排序只能依赖个性化；这不证明视觉理解失效，只表明外部量化未提供区分。用test真值分档更不能作为合法能力评测。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/recommendation:duoformer/parallel-before-task-head": {
+      "source_sha256": "d518ddc34f5798a29112c1231f3187e00209e36c62113ac718d60553e9246a9f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not simply add task heads after a shared encoder?",
+        "answer": "The issue is already task-agnostic early interaction. Hubs/facets develop alongside shared features from the first layer: facets retrieve views, hubs consolidate and communicate, and low-rank K/V changes each task's interpretation. A late head is not equivalent.",
+        "example": "Teaching example: refund and purchase tasks may depend differently on price. Early facet retrieval and task-specific K/V preserve those differences without copying the full feature encoder."
+      }
+    },
+    "qa/recommendation:duoformer/previous-ema-not-current-gradient": {
+      "source_sha256": "059072491cd672c4739356911b916586a30dd787a79702868928676c9d8de592",
+      "reviewed": true,
+      "fields": {
+        "question": "Why must CDGR use the previous EMA?",
+        "answer": "Routing coefficients are held fixed during the current backward pass. Current gradients are normalized and incorporated only for the next step. Immediate reuse changes timing and can create an undefined self-dependency. Opposing directions give a=exp(-1/tau), attenuating shared and amplifying adaptation gradients without changing the forward value.",
+        "example": "Teaching example: tau=.25 gives a about .0183; rho=1 gives adaptation factor about 1.9817. Shared value 2 plus increment .5 still equals 2.5, with different backward factors, not an output multiplied by a."
+      }
+    },
+    "qa/recommendation:duoformer/facets-versus-expert-gates": {
+      "source_sha256": "ba9f7ce8255081dbbbca8e9a3a0a86874f65ddd1c57bc142b3662d033525076d",
+      "reviewed": true,
+      "fields": {
+        "question": "Is its task specialization the same as MMoE or PLE?",
+        "answer": "No. MMoE gates shared experts per task; PLE progressively extracts shared and task-specific experts. DuoFormer masks feature/hub/facet interaction, adapts K/V with low-rank factors, and routes disagreement across two gradient paths. Their common sharing goal does not make their operators interchangeable.",
+        "example": "Teaching example: zeroing an MMoE expert weight is not equivalent to blocking a foreign facet edge. The latter is a role constraint while still allowing hub-level exchange."
+      }
+    },
+    "qa/recommendation:duoformer/undefined-cosine-not-capability": {
+      "source_sha256": "72fdc84d828f29df7af648ab187708fccba48f976e10db8552fe43a7ae72e5be",
+      "reviewed": true,
+      "fields": {
+        "question": "May zero-gradient states mean agreement, and do three seeds establish training reproduction?",
+        "answer": "Neither. The boundary rejects zero-norm signatures/consensus because v1 supplies no cosine rule there; beta/epsilon are explicit. Tokenizers, learned gates, the attention backbone and task training are absent. Three seeds check arithmetic and actual CPU backward, not CVR or production gains.",
+        "example": "Teaching example: two other-task EMAs may cancel exactly. Assigning a=1 silently is not the published rule. Reject that undefined input or define a separate protocol rather than change the algorithm invisibly."
+      }
+    },
+    "qa/recommendation:rem/sku-match-not-appearance": {
+      "source_sha256": "fbf60bd46329e22373bf65374cbdae9d34eabcdefc4be49ab939f7c867cd322f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a visually similar product still be the wrong top result?",
+        "answer": "Appearance can hide identity-critical volume, material or model differences. REM aligns behavior-informed product attributes with schema-constrained query attributes, then selects visual/attribute tier priority by intent. Personalization only breaks ties inside the finest joint tier.",
+        "example": "Teaching example: red 250mL packaging may look closer than the desired 200mL product. A volume-sensitive attribute-first policy can prioritize the matching 200mL candidate. This is not a locally measured VLM prediction."
+      }
+    },
+    "qa/recommendation:rem/two-product-occurrence-populations": {
+      "source_sha256": "c8d96b3befb1b0df1ef3257ffdeed074cb35dfa59f6c0297ec987433184f3d73",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain both AVF and IPF if both measure rarity?",
+        "answer": "IPF uses the entire catalog and AVF the current candidate set. Their product favors pairs that are globally rare and locally discriminative. Count products containing a pair, not duplicate rows. Attribute rho changes emphasis without inventing new facts.",
+        "example": "Teaching example: all three control products are red, so color:red has zero weight. One has 200mL, yielding (log2)^2 on its match. Duplicating its volume row must not double the score."
+      }
+    },
+    "qa/recommendation:rem/tier-priority-not-weighted-sum": {
+      "source_sha256": "6840051d74b5efca162c9b9aa7fafb62221555a3a6fe2397993b0a1f33525afa",
+      "reviewed": true,
+      "fields": {
+        "question": "Are REM, weighted scoring and CDM's list reranking interchangeable?",
+        "answer": "No. REM orders two discrete tiers lexicographically before personalization; a weighted sum lets a later term overwhelm an earlier one. CDM changes marginal choice using similarity to the selected prefix. REM's local fusion has no prefix-diversity objective. One toy metric cannot rank their capabilities.",
+        "example": "Teaching example: a visual-tier-0 candidate wins over tier 1 despite low personalization. Weighted sums may reverse it; CDM can further change the next selection based on already chosen similar items."
+      }
+    },
+    "qa/recommendation:rem/explicit-tiers-no-invented-quantizer": {
+      "source_sha256": "a467238bc0e00397360ad1c83a163b06aed9174bf77e299a91235e439b22f8a7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why require tiers instead of automatically splitting scores into four bins?",
+        "answer": "The paper defines ordered Q^g tiers but not thresholds. Equal-width or quantile bins would add an unverified algorithm. This interface validates tier ranges and executes Eq.14; 4/4 defaults are local examples, not author settings. VLMs, teachers, intent clustering and policy generation are absent.",
+        "example": "Teaching example: if all candidates receive identical tiers, personalization alone decides. That shows no distinction supplied by the external quantizer, not failed visual understanding. Binning by test truth would be invalid capability evidence."
+      }
+    }
+  }
+}

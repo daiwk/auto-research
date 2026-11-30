@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "method": "sears",
+  "manifest_ref": "multimodal-models:sears",
+  "dataset": {
+    "id": "synthetic:nov30-sears-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:d834962baf6be2b14a07c45cd600722fc4ecdf4a2b7ad804da88482e4ad9293d",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "threshold_equality_reuses": true,
+        "separate_task_prototype_shared_root": true,
+        "root_aggregation_preserves_operator": true,
+        "confidence_contracts_amplitude_proposal": true,
+        "fixed_rank_scale_recovered": true,
+        "svd_tail_error": true,
+        "empty_positive_set_keeps_old": true,
+        "input_operators_unchanged": true,
+        "probability_mass_preserved": true,
+        "coefficient_in_unit_interval": true
+      },
+      "metrics": {
+        "kappa": 0.3209484242744549,
+        "truncation_error": 0.27280206908715976,
+        "retained_update_norm": 1.6389706494162766,
+        "amplitude_update_norm": 2.1585423125607472,
+        "root_operator_error": 0.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "threshold_equality_reuses": true,
+        "separate_task_prototype_shared_root": true,
+        "root_aggregation_preserves_operator": true,
+        "confidence_contracts_amplitude_proposal": true,
+        "fixed_rank_scale_recovered": true,
+        "svd_tail_error": true,
+        "empty_positive_set_keeps_old": true,
+        "input_operators_unchanged": true,
+        "probability_mass_preserved": true,
+        "coefficient_in_unit_interval": true
+      },
+      "metrics": {
+        "kappa": 0.21806664265698528,
+        "truncation_error": 0.558360143126548,
+        "retained_update_norm": 2.791342047917694,
+        "amplitude_update_norm": 3.8336408956260484,
+        "root_operator_error": 0.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "threshold_equality_reuses": true,
+        "separate_task_prototype_shared_root": true,
+        "root_aggregation_preserves_operator": true,
+        "confidence_contracts_amplitude_proposal": true,
+        "fixed_rank_scale_recovered": true,
+        "svd_tail_error": true,
+        "empty_positive_set_keeps_old": true,
+        "input_operators_unchanged": true,
+        "probability_mass_preserved": true,
+        "coefficient_in_unit_interval": true
+      },
+      "metrics": {
+        "kappa": 0.4403241184690337,
+        "truncation_error": 0.4455315460384006,
+        "retained_update_norm": 1.816185299128062,
+        "amplitude_update_norm": 2.5256226363871828,
+        "root_operator_error": 0.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "amplitude_update_norm": 2.8392686148579926,
+    "kappa": 0.3264463951334913,
+    "retained_update_norm": 2.0821659988206775,
+    "root_operator_error": 0.0,
+    "truncation_error": 0.4255645860840362
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+    "accelerator": "CPU",
+    "artifact_path": "docs/multimodal-models/2611.36074-sears/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_nov30_latest_components.py": "f05c13d6051d1b0f12655edee43a56c201cb34899ac531056aa6888e39ec8855",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/nov30-latest/preflight.json": "02c3d2499ba3ec9106e41d3a26118f75531f9bbb3f4720901323ec31f20e2309",
+      "src/auto_research/reproductions/duoformer_components.py": "826cf0e0a03c185027bf4a2da5c7ea8e7088eb3653663e06bd94da6025a27400",
+      "src/auto_research/reproductions/rem_components.py": "f71baca5b5579a3ff6d019df6c8d915c86a44b75a8f11da951ce0a3c1bd26580",
+      "src/auto_research/foundation_models/memryoshka.py": "39f72c721191a614fef52dfbd840bff532f67e150600d4b4e03c8f6b068f2ebc",
+      "src/auto_research/foundation_models/fisher_allocation.py": "67e24fec07c5e58cb042e0a63237216dda9365d3f865d83d0d17c91dcec88789",
+      "src/auto_research/foundation_models/universal_scaling.py": "44f29a7c3a23d503ea5380d8c38be766ba47fa9128c2376d2dfa537c780df53b",
+      "src/auto_research/multimodal/sears.py": "d834962baf6be2b14a07c45cd600722fc4ecdf4a2b7ad804da88482e4ad9293d",
+      "src/auto_research/post_training/abstention_opsd.py": "759cb5da7aa3da0b39f46f159eafceb2b36ed715dd928b588a365289793bc7bc",
+      "src/auto_research/foundation_models/serf.py": "a33add1be59d109747fc2d0303bc4183e4b7ebca2c128a210ed72b3c0aa567c2",
+      "src/auto_research/agent_research/memory_descendant.py": "9ae916c4be7d5c151d3b77a79e8b0b1b3c694ad476517abc321f3f76f47f8b08"
+    },
+    "dataset_fingerprint": "sha256:1711aafc3b1455f2edb78f9079a6ca69d46d336233d610111fce0624b3fae35a",
+    "raw_runner_artifact_sha256": "1fc4e1f60b2da48db985b17016047829de919b268bbaaa9e7fd12b4c5597cba2"
+  }
+}

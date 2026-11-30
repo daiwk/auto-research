@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:abstention-opsd",
+      "target_card": "post-training/student-trajectory-distillation",
+      "source_revisions": {
+        "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e",
+        "post-training:gkd": "2ab62ef8abeb52d245df7464048bea93a0622c2239fa7baae80261321f6ecd3e"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "在学生访问prefix上用冻结提示自身教师的完整reverse KL，把缺前提识别导向commitment边界；四条初始化闭合轨迹的长度归一KL选冲突样本。",
+        "tradeoff": "GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "on-policy状态、完整散度与弃答承诺不是同一证据",
+        "body": "GKD允许教师在学生访问的prefix上用多种散度监督；AbstentionOPSD保留学生prefix，改用冻结的提示自身教师并集中于一条高冲突无标签问题。每条completion等权可防长链主宰，四rollout初始化KL是选择准则而非缺前提真值。改变散度方向、用采样token代替全词表或把token池平均，都改变目标。两篇现有本地路径都不能单凭数学/候选指标证明真实模型改进；本轮不执行长链Qwen训练与27Bjudge。",
+        "papers": [
+          "post-training:abstention-opsd",
+          "post-training:gkd"
+        ]
+      },
+      "question": {
+        "question": "AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？",
+        "answer": "不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。",
+        "example": "教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。",
+        "id": "cross-nov30-abstention-opsd",
+        "papers": [
+          "post-training:abstention-opsd",
+          "post-training:gkd"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "post-training:abstention-opsd",
+          "post-training:gkd"
+        ],
+        "source_revisions": {
+          "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e",
+          "post-training:gkd": "2ab62ef8abeb52d245df7464048bea93a0622c2239fa7baae80261321f6ecd3e"
+        },
+        "summary": "GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Full reverse KL from a frozen prompted self-teacher at student prefixes targets commitment; four closed step-zero traces rank initial conflict.",
+          "tradeoff": "GKD separates visited states from divergence choice; this paper additionally fixes teacher prompting and one-example concentration. Full-vocabulary kernels authenticate neither on-policy origin nor abstention capability."
+        },
+        "analysis": {
+          "title": "On-policy states, complete divergence and abstention commitment need distinct evidence",
+          "body": "GKD permits several divergences at student-visited prefixes. AbstentionOPSD retains those prefixes but uses a frozen prompted self-teacher and concentrates on one unlabeled conflict. Equal completion weighting prevents long traces dominating; four-rollout initial KL is a selection criterion, not answerability truth. Reversing KL, substituting sampled-token ratios or pooling tokens changes the objective. Existing candidate/math paths do not prove real-model improvement, and this batch does not run long Qwen traces or the 27B judge."
+        },
+        "question": {
+          "question": "Is AbstentionOPSD just GKD with one example instead of many?",
+          "answer": "No. GKD separates student-visited states from divergence choice. This paper additionally fixes a prompted self-teacher, full reverse KL and concentrated initial disagreement. A KL kernel cannot establish on-policy prefix origin, and local candidate/math metrics are not comparable capability scores.",
+          "example": "Teaching example: two KL functions may consume the same logits, but teacher-generated prefixes do not become student-on-policy merely because a loss is named OPSD."
+        },
+        "update": "GKD separates visited states from divergence choice; this paper additionally fixes teacher prompting and one-example concentration. Full-vocabulary kernels authenticate neither on-policy origin nor abstention capability. CPU L1 mechanism only; full experiment terminally not reproduced for cost, no capability/Evolve evidence."
+      }
+    },
+    {
+      "paper": "foundation-models:serf",
+      "target_card": "foundation-models/generation-paths",
+      "source_revisions": {
+        "foundation-models:serf": "bfd45234bb9b27419405c2b93f759f35198584e494baf3f5ff80050de02838a6",
+        "foundation-models:data-space-iteration": "346250a4450eef15a45bc519ab35068f813efae5b8ac72cf9a84a91308910907"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "独立重噪当前端点，以一次端点奖励梯度加冻结reference形成velocity回归目标；CPU只验解析常速度flow与梯度隔离。",
+        "tradeoff": "Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "省反传轨迹，不代表生成状态与训练信号相同",
+        "body": "Data-Space Iteration把步号用于固定噪声下的数据预测精炼，只优化选定最后一步并用teacher–fake做DMD；SERF步内从当前ODE端点独立重噪，reference velocity加端点reward gradient构成固定target。前者学习分布匹配生成，后者做奖励后训练且用identity近似gradient transport。共享detach不会消除目标和条件分布差异。已有Data-Space A100缩比训练含负结果，不是本轮SERF的对照；SERF解析loss下降也不证明图像reward或SOC最优性，完整四GH200多臂评估高成本不复现。",
+        "papers": [
+          "foundation-models:serf",
+          "foundation-models:data-space-iteration"
+        ]
+      },
+      "question": {
+        "question": "SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？",
+        "answer": "不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。",
+        "example": "教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。",
+        "id": "cross-nov30-serf",
+        "papers": [
+          "foundation-models:serf",
+          "foundation-models:data-space-iteration"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:serf",
+          "foundation-models:data-space-iteration"
+        ],
+        "source_revisions": {
+          "foundation-models:serf": "bfd45234bb9b27419405c2b93f759f35198584e494baf3f5ff80050de02838a6",
+          "foundation-models:data-space-iteration": "346250a4450eef15a45bc519ab35068f813efae5b8ac72cf9a84a91308910907"
+        },
+        "summary": "Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Independently re-noise current endpoints and regress to frozen reference plus endpoint reward derivative; locally only analytic flow and gradient isolation.",
+          "tradeoff": "Data-Space Iteration refines predictions at fixed original noise with teacher-minus-fake DMD; SERF uses fresh corruption and endpoint reward. Avoiding prefix BPTT does not make them interchangeable."
+        },
+        "analysis": {
+          "title": "Avoiding trajectory backpropagation does not equate states or learning signals",
+          "body": "Data-Space Iteration indexes prediction refinement at fixed noise, updates the selected last step and uses teacher-minus-fake DMD. SERF independently corrupts current ODE endpoints and fixes reference velocity plus endpoint reward derivatives as targets. One learns distribution matching; the other reward fine-tuning with identity gradient-transport approximation. Shared detach does not remove target or conditional-state differences. Existing small A100 DMD runs include negative outcomes and are not SERF controls. Analytic surrogate descent proves neither image reward gains nor SOC optimality; the four-GH200 multi-arm campaign remains terminally deferred for cost."
+        },
+        "question": {
+          "question": "Can SERF and Data-Space Iteration exchange training states because neither backpropagates a prefix?",
+          "answer": "No. Data-Space Iteration refines data predictions at fixed original noise using teacher-minus-fake DMD. SERF draws fresh time/noise around current endpoints and supervises velocity with endpoint reward gradients plus reference. A shared detach boundary does not equate targets or states.",
+          "example": "Teaching example: refining a prediction with the same original z is data-space iteration; keeping endpoint x1 while changing epsilon to obtain another xt is SERF endpoint reuse."
+        },
+        "update": "Data-Space Iteration refines predictions at fixed original noise with teacher-minus-fake DMD; SERF uses fresh corruption and endpoint reward. Avoiding prefix BPTT does not make them interchangeable. CPU L1 mechanism only; full experiment terminally not reproduced for cost, no capability/Evolve evidence."
+      }
+    },
+    {
+      "paper": "agent-research:memory-descendant",
+      "target_card": "agent-research/memory-and-skills",
+      "source_revisions": {
+        "agent-research:memory-descendant": "8f1616c1385935417cee01486c9263bf8cfa52b387fc4b04efec904dcdff262d",
+        "agent-research:memgpt": "468b0f83c09cf59f74f1961de490d034f5f454baae55fa2a36fcb391aa4407f3"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "可信源修正后，沿充分证书边求可达集，并从全部结构父值拓扑重算和刷新证书；Boolean状态核不做LLM归因。",
+        "tradeoff": "MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果、负控与边界",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "存得住、取得到与修正后仍正确是三根轴",
+        "body": "MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访问；但旧结论被取回时仍可能依赖已修正源。Memory Descendant把结构依赖、更新敏感与实际存储错误分开，用固定规则下的充分证书保留必要传播路径。OR过度决定使but-for空边不安全，重新派生还必须读取全部结构父而非只读证书。该充分性依赖局部正确与固定DAG，不涵盖LLM算错、真实源审计或动态lookup重连。本轮只验有限状态一致性，不把更少重算节点称模型QA收益。",
+        "papers": [
+          "agent-research:memory-descendant",
+          "agent-research:memgpt"
+        ]
+      },
+      "question": {
+        "question": "MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？",
+        "answer": "没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。",
+        "example": "教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。",
+        "id": "cross-nov30-memory-descendant",
+        "papers": [
+          "agent-research:memory-descendant",
+          "agent-research:memgpt"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "agent-research:memory-descendant",
+          "agent-research:memgpt"
+        ],
+        "source_revisions": {
+          "agent-research:memory-descendant": "8f1616c1385935417cee01486c9263bf8cfa52b387fc4b04efec904dcdff262d",
+          "agent-research:memgpt": "468b0f83c09cf59f74f1961de490d034f5f454baae55fa2a36fcb391aa4407f3"
+        },
+        "summary": "MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "After trusted corrections, reachability on sufficient certificate edges triggers topological recomputation from all structural parents and refreshed support; no LLM attribution.",
+          "tradeoff": "MemGPT manages layered capacity/retrieval; this paper manages derived validity. Retrievability does not imply correctness, and certificates do not establish real retrieval or source auditing."
+        },
+        "analysis": {
+          "title": "Storage, retrieval and post-correction validity are separate axes",
+          "body": "MemGPT separates finite working context from archives and pages information on demand, but a retrieved conclusion can still depend on corrected sources. Memory Descendant separates structural lineage, update sensitivity and stored error, retaining sufficient certificate propagation paths under fixed rules. Overdetermined OR defeats empty but-for support, and re-derivation must still read all structural parents. Sufficiency requires local correctness and a fixed DAG; it does not cover erroneous LLM calculation, truth auditing or dynamic lookup rewiring. Local state consistency and fewer re-derivations are not model QA gains."
+        },
+        "question": {
+          "question": "Does paging old memory back with MemGPT solve stale derived conclusions?",
+          "answer": "No. MemGPT mainly manages capacity, visibility and paging; this paper maintains derived consistency after trusted corrections. Retrieving a conclusion does not make it valid, and a valid certificate does not guarantee an LLM retrieves all required parents.",
+          "example": "Teaching example: paging an archived total retrieves it. If a source price changed, dependency-aware recomputation is still needed instead of repeating the old total."
+        },
+        "update": "MemGPT manages layered capacity/retrieval; this paper manages derived validity. Retrievability does not imply correctness, and certificates do not establish real retrieval or source auditing. CPU L1 mechanism only; full experiment terminally not reproduced for cost, no capability/Evolve evidence."
+      }
+    },
+    {
+      "paper": "agent-research:swe-sweep",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:swe-sweep": "ad653d06cc4de2bc61964cba72bfc7dbbaeb46f2dae016bd0fa4f18f439c4f5a",
+        "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "不给issue定位的多bug仓库自主维护评测，构建/评分侧gold隔离，主分数为带仓库回归门槛的bug微平均。",
+        "tradeoff": "GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。",
+        "sections": [
+          "背景与主要改动",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "先明确Agent知道什么，再比较修复了多少",
+        "body": "GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目标，将缺陷识别和优先探索也交给Agent。隐藏测试和历史gold fix只属于独立评分/构建侧；给出issue、文件或行号是在改变任务，而不是同条件提升。SWE-sweep用bug微平均与原suite回归门槛，不能与GAIA短答案均值或旧gaia-mini数字直接排名。历史bug集合也会漏记真正新缺陷，低分不等于所有潜在bug的完整召回。两篇都需保持gold隔离，但本轮仅补Meta来源的正式身份与成本资料，没有Agent/scorer实现。",
+        "papers": [
+          "agent-research:swe-sweep",
+          "agent-research:gaia"
+        ]
+      },
+      "question": {
+        "question": "GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？",
+        "answer": "不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。",
+        "example": "教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。",
+        "id": "cross-nov30-swe-sweep",
+        "papers": [
+          "agent-research:swe-sweep",
+          "agent-research:gaia"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "agent-research:swe-sweep",
+          "agent-research:gaia"
+        ],
+        "source_revisions": {
+          "agent-research:swe-sweep": "ad653d06cc4de2bc61964cba72bfc7dbbaeb46f2dae016bd0fa4f18f439c4f5a",
+          "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
+        },
+        "summary": "GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Unspecified multi-bug repository maintenance, with construction/evaluation gold isolated and bug-level micro scoring gated by repository regressions.",
+          "tradeoff": "GAIA supplies a question and checks a short answer; SWE-sweep also requires discovering the work and validates repair tests plus regressions. Information, success events and denominators differ."
+        },
+        "analysis": {
+          "title": "Fix the actor's information set before comparing repair counts",
+          "body": "GAIA's question defines the requested answer, while SWE-sweep delegates defect discovery and exploration under a broad maintenance goal. Hidden tests and historical gold fixes belong only to isolated construction/evaluation. Providing issues, files or lines changes the task, not just performance under equal conditions. Bug micro-averaging and repository regression gates are not GAIA short-answer averages or existing mini scores. Historical bug sets also miss genuinely new defects. Both need gold isolation, but this batch adds only a Meta identity/cost review, no agent or scorer."
+        },
+        "question": {
+          "question": "Are GAIA exact-answer evaluation and SWE-sweep hidden tests interchangeable?",
+          "answer": "No. GAIA supplies a question and judges the final answer. SWE-sweep also requires discovering the work and combines repair tests with repository regressions. Answer correctness, test coverage and discovery recall are distinct events; existing mini scores are not cross-paper capability evidence.",
+          "example": "Teaching example: extracting a specified version string permits exact matching. Repairing unspecified defects first requires finding the task and then checking that unrelated functionality remains intact."
+        },
+        "update": "GAIA supplies a question and checks a short answer; SWE-sweep also requires discovering the work and validates repair tests plus regressions. Information, success events and denominators differ. Historical priority-source formal identity backfill; prior cost-terminal status preserved, review only, no implementation or metrics."
+      }
+    },
+    {
+      "paper": "foundation-models:scale4d",
+      "target_card": "multimodal-models/world-state-actions",
+      "source_revisions": {
+        "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb",
+        "foundation-models:mv-jepa": "6b68e252224045e8d7e1a5ecaa0c06ae2c256dafc9fb954bfe3c1f9085ab981a"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "可选标定相机的显式米制4D感知，MCPE保留尺度、双帧ray联合归一，camera-on教师向camera-off学生传递几何监督；无本地模型。",
+        "tradeoff": "MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。",
+        "sections": [
+          "背景与主要改动",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "多视图不是统一目标：latent对应与米制几何分开验收",
+        "body": "MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见context，联合predictor预测masked/context与完全held-out视图，held-out视觉只供teacher。SCALE4D则把相机标定的物理跨度带入MCPE并直接预测米制轨迹；camera-asymmetric阶段共享RGB，教师多看calibration，学生保持camera-off。两者都需把teacher额外信息与student可见输入分开，却不能交换latent目标和米制坐标。GT scale alignment会消去本篇关心的原生尺度误差，不能与未对齐AJ混表。旧官方报告已高成本结案；本轮只补正式身份与目录，不以相机算术fixture替代多节点模型。",
+        "papers": [
+          "foundation-models:scale4d",
+          "foundation-models:mv-jepa"
+        ]
+      },
+      "question": {
+        "question": "SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？",
+        "answer": "不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。",
+        "example": "教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。",
+        "id": "cross-nov30-scale4d",
+        "papers": [
+          "foundation-models:scale4d",
+          "foundation-models:mv-jepa"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "foundation-models:scale4d",
+          "foundation-models:mv-jepa"
+        ],
+        "source_revisions": {
+          "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb",
+          "foundation-models:mv-jepa": "6b68e252224045e8d7e1a5ecaa0c06ae2c256dafc9fb954bfe3c1f9085ab981a"
+        },
+        "summary": "MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Explicit metric4D perception with optional calibration, scale-retaining MCPE and jointly normalized dual-frame rays; camera-on teacher supervises camera-off student. No local model.",
+          "tradeoff": "MV-JEPA predicts held-out-camera latents without exposing target visuals to student/predictor. SCALE4D predicts metric geometry with calibration privileged to the asymmetric teacher. Cross-view consistency, physical scale and action capability are distinct evidence."
+        },
+        "analysis": {
+          "title": "Multiview is not one objective: latent correspondence versus metric geometry",
+          "body": "MV-JEPA strengthens cross-view video representations using independently encoded visible context and a joint predictor, with held-out visuals teacher-only. SCALE4D incorporates calibrated camera span into MCPE and predicts metric trajectories; asymmetric training shares RGB while only the teacher receives calibration. Both separate teacher information from student inputs, but latent targets and metric coordinates are not interchangeable. GT scale alignment removes the native scale error at issue and must not be mixed with unaligned AJ. The old report was already cost-terminal; this adds formal identity/catalog association, not a camera-arithmetic fixture replacing a multinode model."
+        },
+        "question": {
+          "question": "Do SCALE4D and MV-JEPA use the same multiview target and information asymmetry?",
+          "answer": "No. MV-JEPA predicts held-out-view teacher latents while withholding that visual content from student/predictor. SCALE4D predicts metric geometry; its asymmetric teacher additionally receives calibration while the student sees the same RGB without cameras. Both target and privileged information differ.",
+          "example": "Teaching example: latent tokens from another camera supervise MV-JEPA. Calibration baselines and metric trajectories for the same RGB support SCALE4D. Exchanging labels does not make the algorithms equivalent."
+        },
+        "update": "MV-JEPA predicts held-out-camera latents without exposing target visuals to student/predictor. SCALE4D predicts metric geometry with calibration privileged to the asymmetric teacher. Cross-view consistency, physical scale and action capability are distinct evidence. Historical priority-source formal identity backfill; prior cost-terminal status preserved, review only, no implementation or metrics."
+      }
+    }
+  ]
+}

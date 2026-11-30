@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩先找瓶颈：权重、KV 内容与缓存层级
 
-[基础模型](../index.md) · 更新 2026-11-27 · 44 篇主题资料 / 21 篇重点对照
+[基础模型](../index.md) · 更新 2026-11-30 · 45 篇主题资料 / 22 篇重点对照
 
 AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM 管可执行历史视图，Remote KV Tiers 解决跨层级加载。它们可以组合，但不能用一个“压缩率”解释质量、可恢复性和端到端速度。 FoldBias另解决压缩缓存的接口障碍：把静态bias折进同维key，但未来query漂移仍会引入误差。
 
@@ -46,6 +46,7 @@ AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM
 | [FrontierReplay: Split-Free Exact Prefix Caching for Hybrid Language Models](../../../foundation-models/2611.26020-frontier-replay/README.md) · [原始来源](https://arxiv.org/abs/2611.26020v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 混合模型的attention KV可按页复用，但递归状态只在保存过的精确位置恢复。FrontierReplay先根据已观察到的模板稳定尾、已完成turn和分叉点规划检查点；原生prefill不断开，之后只重放短窗递归输入生成精确状态。保留策略优先保护仍在执行的请求锚点和已证明可复用的分叉，而非只看历史频率。 | ReplaySSM主要减少decode/投机时的逐token矩阵状态写回，把输入缓存、output-only读取和接受回滚联动；FrontierReplay主要为下一次prefill的结构边界补造精确检查点，并管理哪些状态值得保留。前者的周期刷新和高低精度anchor不是后者的会话frontier保留策略。本地ReplaySSM已有独立Triton证据，但不能把那份执行回执借给本页的host策略，更不能把两种输入日志视为可互换。 |
 | [DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers](../../../foundation-models/2611.33952-duomi/README.md) · [原始来源](https://arxiv.org/abs/2611.33952v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | DuoMI按相同token在两轮的全部expert软路由计算两种互信息：聚合使用对齐与逐token变化区间，训练时约束共享expert池的实际复用。 | EchoMoE复用跨层激活参考并压缩通信变化量；DuoMI共享expert参数并约束路由。前者的reference不是后者的expert池，减少通信和改变专家复用不是可交换收益；小张量反传不代表语言模型提升。 |
 | [DeCo-Attention: Decompose to Compensate for Low-Precision Attention](../../../foundation-models/2611.32035-deco-attention/README.md) · [原始来源](https://arxiv.org/abs/2611.32035v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | DeCo在runtime逐head估计主子空间，用Q侧和K侧一阶残差投影构造额外通道，让一个扩展QK点积带入两侧补偿；额外通道同样量化。 | DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次attention从Q/K本身估计basis，补偿两边量化残差，不训练静态权重尺度。两者的浮点仿真都不等于packed低位CUDA kernel，更不能以A100浮点执行宣称原生FP4加速。 |
+| [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [原始来源](https://arxiv.org/abs/2611.35589v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 按经验Fisher分层分配压缩率或Fisher谱rank；保持底层压缩primitive不变。 | AWQ在层内保护通道量化重建，本方法决定层间预算。Fair不精确匹配参数总量，Total才匹配；异成本整数heap并非全局最优。CPU分配不验证真实LLM质量或低位部署。 |
 
 </div>
 
@@ -140,6 +141,12 @@ EchoMoE复用跨层激活参考并压缩通信变化量；DuoMI共享expert参�
 DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次attention从Q/K本身估计basis，补偿两边量化残差，不训练静态权重尺度。两者的浮点仿真都不等于packed低位CUDA kernel，更不能以A100浮点执行宣称原生FP4加速。 Eq6的sample是旋转后尚未量化的Q/K，各Gram独立trace归一化；sample为max(N/256,2r)，混合text/audio/video需分层抽样。Appendix Eq25每组用power-of-two全局scale、每16channel unsigned E4M3 block scale和E2M1值，额外通道不能保持高精度。attention除以原始sqrt(d)，不是扩展维数sqrt(d+2r)。
 
 对照来源：[deco-attention](../../../foundation-models/2611.32035-deco-attention/README.md) · [dualquant](../../../reproductions/2610.13767-dualquant/README.md)
+
+### 压缩器做什么，与预算给谁分开验证
+
+实读AWQ：校准激活决定等价缩放XW=(XS^-1)(SW)，再检查低位输出误差；本地MSE不代表TinyChat吞吐。Fisher论文固定同一primitive，从逐样本平方梯度获得FI份额或输入侧加权谱，改变各层rank/密度/bit预算。它不是更好的AWQ通道尺度。Fair匹配层ratio平均，参数大小不等时不保证目标模型大小；Total修正这个合同。DTFMW按谱收益/参数成本走rank前缀heap，分数松弛保证不可扩张成异成本整数最优。更重要的是二阶、Fisher/Hessian与块对角假设在激进压缩会失效，论文也报告DTFMW崩溃。此次只实现小数值FI/加权SVD与分配，不把精确公式或多个seed当全LLM压缩成功，完整7B/8B多compressor五seed矩阵高成本终态不复现。
+
+对照来源：[fisher-allocation](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [awq](../../../reproductions/2306.00978-awq/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -305,9 +312,23 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 
     对照来源：[deco-attention](../../../foundation-models/2611.32035-deco-attention/README.md) · [dualquant](../../../reproductions/2610.13767-dualquant/README.md)
 
+### AWQ与Fisher分配都保护重要权重，为什么不能直接叠加它们的收益？ {#cross-cross-nov30-fisher-allocation}
+
+??? note "展开答案与例子"
+
+    **答案：** AWQ缩放层内通道减少量化重建误差，Fisher改变层间预算；不同校准信号、primitive与预算匹配都可能影响结果。局部MSE与分配目标也不是同一个全模型质量指标，须在同primitive、同大小、独立test上重新验证。
+
+    **教学例子：** 教学例：把重要通道缩放后，某层3bit输出误差更小，不说明将该层预算提高到4bit而压低另一层会让总体PPL更低。
+
+    对照来源：[fisher-allocation](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [awq](../../../reproductions/2306.00978-awq/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 新增Fisher层间分配；区分AWQ层内缩放、Fair平均ratio、Total参数预算及DTFMW整数边界。CPU小数值机制，不是LLM量化能力；完整矩阵成本过高，不复现（审查 DONE）。
+
+涉及：[fisher-allocation](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [awq](../../../reproductions/2306.00978-awq/README.md)
 
 **2026-11-27** · DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次attention从Q/K本身估计basis，补偿两边量化残差，不训练静态权重尺度。两者的浮点仿真都不等于packed低位CUDA kernel，更不能以A100浮点执行宣称原生FP4加速。 本轮为Nov24补漏CPU L1，完整实验高成本终态。
 
@@ -369,7 +390,7 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 
 覆盖 29 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 44 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -417,6 +438,7 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 - [FrontierReplay: Split-Free Exact Prefix Caching for Hybrid Language Models](../../../foundation-models/2611.26020-frontier-replay/README.md)
 - [DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers](../../../foundation-models/2611.33952-duomi/README.md)
 - [DeCo-Attention: Decompose to Compensate for Low-Precision Attention](../../../foundation-models/2611.32035-deco-attention/README.md)
+- [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../../foundation-models/2611.35589-fisher-allocation/README.md)
 
 </details>
 

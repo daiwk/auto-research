@@ -7,7 +7,7 @@ hide:
 
 # 世界建模：状态、生成与动作条件
 
-[多模态](index.md) / 157 个问题 · 39 篇论文
+[多模态](index.md) / 161 个问题 · 40 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">157 个问题 · 39 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">161 个问题 · 40 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:jepa-eu" data-paper-title="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models 基础模型 Fraunhofer Heinrich-Hertz-Institut 2026-11-25 冻结LeWM与DreamerV3后，在预测头最后线性层前的特征上拟合last-layer Laplace，并用五头ensemble对照。对物理状态做标准差尺度扰动再由模拟器重渲染，追踪各层相对位移；延长扰动持续K帧可分离GRU平均效应，按实体重建梯度与像素面积分析小物体效应。此处是实证诊断，不是已完成移除重建项/改变gate的因果消融，也不证明所有RSSM或JEPA都如此。 成本过高，不复现（审查 DONE），指完整论文实验矩阵；本地未执行训练、五项任务或控制成功率测量。没有本地模型实现、adapter、operator、运行命令、metrics或GPU回执。没有以通用Laplace公式或手工异常数组冒充本文多环境比较。这里只交付固定v1原文审查、图源与教学问答。  JEPA与世界模型 多模态 世界建模：状态、生成与动作条件 最后一层贝叶斯不确定性能看见任何输入异常吗？ 不能。它只读冻结特征；若前面的表示已把异常抹平，最后一层估计器也无法恢复该差异。 教学例：正常与异常帧被映射到同一psi时，二者s²严格相同，即使原始像素差异很大。 2026-11-26">
@@ -80,6 +80,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：手工设正常psi=0、异常psi=1会保证分数不同，但那是把答案写进表示，无法证明JEPA优于RSSM。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、同主题比较与边界、数据协议与代码映射、高成本完整实验；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34830v1">原论文</a> · <a href="../../../../foundation-models/2611.34830-jepa-eu/">实现解读</a> · <a href="#qa-465599ed7886bda8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 米制4D预测为什么不能只看形状或GT scale对齐后的分数？ 相同RGB可对应整体按比例缩放的场景，形状正确不代表米数正确。SCALE4D利用标定相机baseline作物理尺度证据，默认metric表不拟合GT scale；另报scale-aligned表用于分离尺度误差，不能混为同一成绩。 教学例：预测两个点相距2米而真实1米，整体形状可能完全一致；乘0.5对齐后误差消失，却没有证明模型原本会估米数。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-foundation-models-scale4d-cc4925a4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-6bfa25d3ebcd01a7">米制4D预测为什么不能只看形状或GT scale对齐后的分数？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>相同RGB可对应整体按比例缩放的场景，形状正确不代表米数正确。SCALE4D利用标定相机baseline作物理尺度证据，默认metric表不拟合GT scale；另报scale-aligned表用于分离尺度误差，不能混为同一成绩。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预测两个点相距2米而真实1米，整体形状可能完全一致；乘0.5对齐后误差消失，却没有证明模型原本会估米数。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-6bfa25d3ebcd01a7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 MCPE归一化相机位置后怎样避免丢掉物理尺度？ 以最大相机跨度Delta设s=max(1,Delta/20m)，围绕首相机平移后除以s调节attention几何；另用无bias投影Phi(logs)注入原尺度。旋转/内参不变，双帧KV还必须在token和frame轴共同softmax。 教学例：跨度40米时s=2，归一跨度20米，同时保留log2；若丢掉尺度embedding，它会和本来20米的相机布局在归一几何上难以区分。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-871fd4d8e387c61d">MCPE归一化相机位置后怎样避免丢掉物理尺度？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>以最大相机跨度Delta设s=max(1,Delta/20m)，围绕首相机平移后除以s调节attention几何；另用无bias投影Phi(logs)注入原尺度。旋转/内参不变，双帧KV还必须在token和frame轴共同softmax。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：跨度40米时s=2，归一跨度20米，同时保留log2；若丢掉尺度embedding，它会和本来20米的相机布局在归一几何上难以区分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-871fd4d8e387c61d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？ 不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。 教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8a7b539716a7f592">SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心机制与公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-8a7b539716a7f592">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:scale4d" data-paper-title="Metric 4D Modeling for Embodied Perception" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Metric 4D Modeling for Embodied Perception 基础模型 Reality Labs Research, Meta 2026-11-25 模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。Metric Camera Positional Encoding（MCPE）平行于RGB attention。相机平移过大会使几何attention logit不稳，直接归一化又会丢物理尺度，因此先调节相机跨度、再显式编码原尺度。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。无本地模型、几何fixture、相机接口或GPU试跑。11月26日已审官方报告并高成本结案，本轮只补正式arXiv身份与目录，不重开训练。  世界状态与动作 米制4D几何 多视角相机非对称自训练 多模态 世界建模：状态、生成与动作条件 已知公式后做一个相机变换fixture，能关闭SCALE4D模型复现吗？ 不能。定义路径还包括多视角encoder、双帧MCPE、query decoder、米制监督与非对称训练；本轮明确只收资料。16H100 GPU nodes未给每node卡数，不能改写为16卡或128卡；500k步和私有stereo数据已足以按成本终态不复现，无需GPU探跑。 教学例：CPU把40米坐标除2只验证算术，不会产生3D轨迹；作者节点配置不是授权我们下载模型并试跑的理由。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f8ab89b152727c41">已知公式后做一个相机变换fixture，能关闭SCALE4D模型复现吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ascale4d">Metric 4D Modeling for Embodied Perception</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Reality Labs Research, Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。定义路径还包括多视角encoder、双帧MCPE、query decoder、米制监督与非对称训练；本轮明确只收资料。16H100 GPU nodes未给每node卡数，不能改写为16卡或128卡；500k步和私有stereo数据已足以按成本终态不复现，无需GPU探跑。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：CPU把40米坐标除2只验证算术，不会产生3D轨迹；作者节点配置不是授权我们下载模型并试跑的理由。</p>
+<p class="ar-learning-sources">依据：完整实验与成本决定、来源与身份核对、核心机制与公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35119v1">原论文</a> · <a href="../../../../foundation-models/2611.35119-scale4d/">实现解读</a> · <a href="#qa-f8ab89b152727c41">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:agentic-longlive" data-paper-title="Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation 多模态大模型 The Chinese University of Hong Kong (CUHK) 2026-11-25 实时视频不能提前读脚本、停流等agent或回滚已播放镜头。memory agent只读已揭示prompt而不读生成视频，避免把生成错误写回；维护实体文本/图像，组合长期全局图与每镜头图，由辅助GPU提前编码为attention-sink KV。边界只交换已完整prefill的最新版本；没准备好就用旧版本，不等正在绘制的图。图像首版可先commit，即使未通过检查；后续重画须通过且不降分才能替换。scene routing和实体文本卡只使用已揭示prompt。 完整系统成本过高，不复现（审查 DONE）；deferred_high_cost / 仅资料收录，未实现、未运行。deferred_high_cost / 仅资料收录，未实现、未运行。完整系统成本过高，不复现（审查 DONE）；无本地adapter、代码operator、运行命令、metrics或GPU回执，不进入重试/实现队列或Evolve。仅全文机制、时间、署名、开源状态、成本与同主题对照审查。无本地算法、LLM policy、视频generator、reward实现、训练、GPU执行或Evolve映射；不制造三seed数据/指标或回执。作者上游有CPU mock测试不等于完整视频能力，不运行它来绕过成本门槛。  视频生成 异步实体记忆 高成本审查 多模态 世界建模：状态、生成与动作条件 memory agent为什么不读生成视频纠错？ 主协议是开放环：只读已揭示prompt，避免把生成错误写回记忆；实时已播放镜头也不能回滚。读视频是另一种消融，不是主方法输入。 教学例：生成器画错外套颜色，主agent仍依据已揭示文本保留正确实体状态，而不是把错色学成真。 2026-11-26">

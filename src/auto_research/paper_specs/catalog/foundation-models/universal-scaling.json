@@ -1,0 +1,68 @@
+{
+  "domain": "foundation-models",
+  "key": "universal-scaling",
+  "title": "Universal scaling law",
+  "paper_url": "https://arxiv.org/abs/2611.35517v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.35517v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2611.35517v1",
+  "detail_path": "foundation-models/2611.35517-universal-scaling/README.md",
+  "first_author": "Zhiqi Bu",
+  "first_author_affiliation": "FAIR, Meta Superintelligence Labs",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.35517v1#page=1",
+  "organizations": [
+    "FAIR, Meta Superintelligence Labs"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-11-26",
+  "published_at": "2026-11-26T04:15:45Z",
+  "updated_at": "2026-11-26T04:15:45Z",
+  "discovered_on": "2026-11-30",
+  "reviewed_on": "2026-11-30",
+  "code": null,
+  "code_status": "固定v1 PDF、官方arXiv摘要和有界标题/身份检索未找到可核实的作者方法源码；AllenAI DataDecide是外部数据源，不是本方法代码；未核到不等于确定未发布。",
+  "adapter": null,
+  "topic": [
+    "训练预算",
+    "训练轨迹预测",
+    "缩放律与评测量"
+  ],
+  "priority": "P0",
+  "intake_class": "newly_seen_metadata_first_publication_nov26_not_nov30",
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.foundation_models.universal_scaling.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.universal_scaling import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "成本过高，不复现（审查 DONE）；独立完成CPU L1数学机制核，不复刻完整模型实验。",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "将时间/观测偏移后的跨规模共同曲线与终点幂律组合为任意进度预测；固定轨迹后以投影终点和一维beta搜索联合估计系数。本地仅外部曲线CPU数学核，合成holdout不证明真实LLM预测。",
+  "fidelity_note": "Fixed-v1 Eqs2.1-2.4,3.1-3.2 and AppendixC curve arithmetic, train-only offset/parameter fitting and validation-only candidate selection. Synthetic held-out scale is scored last, never passed to fit/select. No Eq2.5 schedule fit, LLM/MMLM training, actual model-trajectory forecast or Evolve operator.",
+  "method_source_sha256": "6a4dbf0e46a4a7511b9cd254a8e826ded68f83f7bb82dd13fba991ac7eee278c",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.35517v1",
+    "basis": "§1.4/§6/AppendixD/F: up to7B MoE and14B total-parameter MMLM with trillions of tokens. FineWeb-Edu/FSDP2 with1M tokens/step for LLMs; DCLM+Shutterstock,2M tokens/step and active-TPP100 for MMLMs. AppendixA recommends roughly≥2B@TPP20 or≥1B@TPP100. Multi-scale/multi-configuration campaign exceeds oneA100/A30-or-Mac bounded scope; no local full runtime or monetary cost measured.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_component_seconds_per_seed_cap": 30
+    }
+  }
+}

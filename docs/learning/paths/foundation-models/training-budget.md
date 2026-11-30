@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：数据配比、目标与优化器
 
-[基础模型](index.md) / 156 个问题 · 39 篇论文
+[基础模型](index.md) / 160 个问题 · 40 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">156 个问题 · 39 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">160 个问题 · 40 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Universal scaling law比终点幂律多预测了什么？ 终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。 教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-universal-scaling-1cb821a5" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e145c64c859f688e">Universal scaling law比终点幂律多预测了什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-e145c64c859f688e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Appendix C.2为什么先投影出q_i，而不是只拟合最后一个checkpoint？ 固定偏移与共同轨迹后，完整轨迹最小二乘可化为对q_i的终点幂律回归；q_i由所有checkpoint与共同轨迹的积分得到。固定beta时L*与alpha有闭式解，再做一维beta搜索。 教学例：两条曲线的最后一点相同，但中途观测略有差异。投影利用整条曲线约束有效终点；本地独立的加权堆叠回归应给出相同系数。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4b3aac4409f2baaa">Appendix C.2为什么先投影出q_i，而不是只拟合最后一个checkpoint？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定偏移与共同轨迹后，完整轨迹最小二乘可化为对q_i的终点幂律回归；q_i由所有checkpoint与共同轨迹的积分得到。固定beta时L*与alpha有闭式解，再做一维beta搜索。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条曲线的最后一点相同，但中途观测略有差异。投影利用整条曲线约束有效终点；本地独立的加权堆叠回归应给出相同系数。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-4b3aac4409f2baaa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Data Mixing Laws与Universal scaling law可以共享拟合系数吗？ 不能。Data Mixing Laws以域配比和规模预测域终点loss并选择mixture；本篇描述给定scale family内的训练进度和共同轨迹。输入坐标、目标和外推假设不同。 教学例：把代码占比从20%提高到40%是数据干预；预测同一配比运行从40%进度到80%进度的loss是轨迹预测。前一种系数不能直接填进后一种模型。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f53bdbf5e129d269">Data Mixing Laws与Universal scaling law可以共享拟合系数吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Data Mixing Laws以域配比和规模预测域终点loss并选择mixture；本篇描述给定scale family内的训练进度和共同轨迹。输入坐标、目标和外推假设不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把代码占比从20%提高到40%是数据干预；预测同一配比运行从40%进度到80%进度的loss是轨迹预测。前一种系数不能直接填进后一种模型。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-f53bdbf5e129d269">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 本地隔离尺度误差很小能否证明可以预测真实7B模型？ 不能。教学轨迹由指定公式生成，只核验拟合与预测算术。训练尺度用于拟合、验证尺度选择候选，隔离尺度的值最后才评分；predict不接受目标loss或终点。共享scale family和偏移边界仍是额外假设。 教学例：若先读取大模型最终loss来决定L0或挑beta，即使画出的轨迹很准也发生泄漏；本地接口只给compute/horizon/steps，测试值留在评分侧。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-cd985c870ed0e0a6">本地隔离尺度误差很小能否证明可以预测真实7B模型？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Auniversal-scaling">Universal scaling law</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR, Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。教学轨迹由指定公式生成，只核验拟合与预测算术。训练尺度用于拟合、验证尺度选择候选，隔离尺度的值最后才评分；predict不接受目标loss或终点。共享scale family和偏移边界仍是额外假设。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若先读取大模型最终loss来决定L0或挑beta，即使画出的轨迹很准也发生泄漏；本地接口只给compute/horizon/steps，测试值留在评分侧。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35517v1">原论文</a> · <a href="../../../../foundation-models/2611.35517-universal-scaling/">实现解读</a> · <a href="#qa-cd985c870ed0e0a6">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:udvr" data-paper-title="Weight Scale Rebalancing: Transferable Training Recipes for Transformers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Weight Scale Rebalancing: Transferable Training Recipes for Transformers 基础模型 Umeå University 2026-11-24 同一个双线性映射可由许多不同尺度的矩阵因子表示，但优化器对这些表示并不等价。UDVR 在 attention 的 QK、VO 和 FFN 自然配对矩阵之间加对角 buffer，每步更新后固定的列范数和的行范数，并把尺度移入。不接受优化器更新；它不是 Weight Normalization 的独立可学习幅值。 成本过高，不复现（审查 DONE）。rebalance 精确执行两种分支，UDVPair 用真实 autograd、Adam 和非优化 buffer，learning_rates 执行 Eq4。仅 CPU FP32/FP64 有限小张量；零范数、非法 shape／常数及非 CPU 输入失败。没有矩阵安装到 Transformer、完整 QK/VO 多头结构、SwiGLU 改造或原文数据训练。调用者必须在每个优化器 step 后显式调用 rebalance_()。  预训练与数据 权重重参数化与尺度转移 基础模型 训练预算：数据配比、目标与优化器 D不参与优化，为什么仍能改变？ 每步U/V更新后，重平衡把被移除的方向尺度乘进D。它随更新轨迹变化，但没有独立梯度或学习率。 教学例：U某列的范数翻倍，归一回原长度时attention对应D元素吸收这个2；D不需要出现在Adam参数表。 2026-11-25">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
 <span id="paper-foundation-models-udvr-c253b283" class="ar-learning-paper-anchor"></span>

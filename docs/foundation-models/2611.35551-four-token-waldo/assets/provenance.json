@@ -1,0 +1,19 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.35551v1",
+  "paper_url": "https://arxiv.org/abs/2611.35551v1",
+  "reviewed_version": "v1",
+  "retrieved_on": "2026-11-30",
+  "page": 4,
+  "figure": 3,
+  "crop_box_pdf_points": [
+    55,
+    65,
+    557,
+    325
+  ],
+  "caption": "Figure 3: Deterministic three-turn visual search with trainable prefix tokens",
+  "extraction": "Original PDF crop, no semantic editing; full page and crop visually inspected",
+  "source_pdf_sha256": "1e7db3d58488f22823b291192ff3803f742f3f73996104144bb8be1e22e1136f",
+  "asset_sha256": "4b96ef3e78562e76da254e233c5073e8ab8059f4617738dec8f4ee30307bab92",
+  "copyright": "Copyright retained by original authors; paper evidence, not local results."
+}

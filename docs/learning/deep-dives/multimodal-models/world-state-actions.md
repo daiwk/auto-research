@@ -7,7 +7,7 @@ hide:
 
 # 会预测下一幕，还不等于会行动或保持同一个世界
 
-[多模态](../index.md) · 更新 2026-11-26 · 39 篇主题资料 / 23 篇重点对照
+[多模态](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 24 篇重点对照
 
 世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。
 
@@ -48,6 +48,7 @@ hide:
 | [CriticJEPA: World Models Are Better Critics Than Optimizers](../../../foundation-models/2611.32357-criticjepa/README.md) · [原始来源](https://arxiv.org/abs/2611.32357v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | CriticJEPA每层用真实训练轨迹的hindsight目标学习conditional flow提案，冻结层级rollout作选择；可短有锚精修，但最终按不含anchor的cost重选。排序能力与可利用的梯度方向分开验证。 | 预测—规划评测区分表示可读性、预测误差与实际成功；CriticJEPA在同一冻结模型上进一步区分候选来源、排序与优化。两者都不能用latent loss取代环境执行。CriticJEPA额外要求真实flow和多层时间合同，固定候选fixture只能是诊断，不能替代能力实现。 |
 | [Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models](../../../foundation-models/2611.34830-jepa-eu/README.md) · [原始来源](https://arxiv.org/abs/2611.34830v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | JEPA EU沿模拟器状态到像素、encoder、预测特征及post-hoc uncertainty逐层追踪扰动，区分RSSM的GRU时间平均与重建目标实体像素权重。 | 预测—规划评测拆表示误差、预测误差和环境成功；JEPA EU分析不确定性在何层丢失。低一步误差、敏感uncertainty及更好规划是不同证据。观测posterior head可恢复当前帧异常信号，但不能用于没有未来观察的imagined rollout。 |
 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../../../multimodal-models/2611.34907-agentic-longlive/README.md) · [原始来源](https://arxiv.org/abs/2611.34907v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | Agentic LongLive冻结视频生成器，以开放环实体记忆、后台图像绘制/预填充和边界交换保持在线一致性；planner不能看未来脚本或生成视频。 | PixVid经线性对齐、噪声校准与detailer改变latent到pixel表示；它不提供LongLive的在线记忆，而LongLive的sink注入也未取消VAE。两者未跑完整矩阵，无可比本地视频指标。 |
+| [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md) · [原始来源](https://arxiv.org/abs/2611.35119v1)<br>章节：背景与主要改动、同主题比较与边界、完整实验与成本决定 | 可选标定相机的显式米制4D感知，MCPE保留尺度、双帧ray联合归一，camera-on教师向camera-off学生传递几何监督；无本地模型。 | MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 |
 
 </div>
 
@@ -166,6 +167,12 @@ Time-JEPA用物理时序作额外训练目标，在同一online encoder上执行
 每镜头记忆在下一prompt到达前准备，边界只选完整prefill版本；未完成继续用旧记忆。未来标注只能用于奖励/评价，不进入planner。8B LoRA由SFT/GRPO学选择，不能拿固定recency规则替代。PixVid的像素迁移则改变生成器自身。LongLive约1%额外时间利用额外agent/辅助GPU；六H100图示、8×B200节点和35B/4B/8B模型超单卡预算。两篇本地均review-only，原图/公开mock不是复现或能力证据。
 
 对照来源：[agentic-longlive](../../../multimodal-models/2611.34907-agentic-longlive/README.md) · [pixvid](../../../multimodal-models/2611.17336-pixvid/README.md)
+
+### 多视图不是统一目标：latent对应与米制几何分开验收
+
+MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见context，联合predictor预测masked/context与完全held-out视图，held-out视觉只供teacher。SCALE4D则把相机标定的物理跨度带入MCPE并直接预测米制轨迹；camera-asymmetric阶段共享RGB，教师多看calibration，学生保持camera-off。两者都需把teacher额外信息与student可见输入分开，却不能交换latent目标和米制坐标。GT scale alignment会消去本篇关心的原生尺度误差，不能与未对齐AJ混表。旧官方报告已高成本结案；本轮只补正式身份与目录，不以相机算术fixture替代多节点模型。
+
+对照来源：[scale4d](../../../foundation-models/2611.35119-scale4d/README.md) · [mv-jepa](../../../foundation-models/2611.25172-mv-jepa/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -371,9 +378,23 @@ Time-JEPA用物理时序作额外训练目标，在同一online encoder上执行
 
     对照来源：[agentic-longlive](../../../multimodal-models/2611.34907-agentic-longlive/README.md) · [pixvid](../../../multimodal-models/2611.17336-pixvid/README.md)
 
+### SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？ {#cross-cross-nov30-scale4d}
+
+??? note "展开答案与例子"
+
+    **答案：** 不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。
+
+    **教学例子：** 教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。
+
+    对照来源：[scale4d](../../../foundation-models/2611.35119-scale4d/README.md) · [mv-jepa](../../../foundation-models/2611.25172-mv-jepa/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。
+
+涉及：[scale4d](../../../foundation-models/2611.35119-scale4d/README.md) · [mv-jepa](../../../foundation-models/2611.25172-mv-jepa/README.md)
 
 **2026-11-26** · 仅review-only：固定全文、在线prompt可见性、开放环实体记忆、KV预填充与边界交换、RL训练奖励隔离、作者结果和资源成本。无本地算法、adapter/operator/command、scorer、模型/视频、metrics或GPU回执；不运行CPU mock冒充视频能力。 完整高成本campaign终态不复现，审查DONE。
 
@@ -447,7 +468,7 @@ Time-JEPA用物理时序作额外训练目标，在同一online encoder上执行
 
 覆盖 22 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 39 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -490,6 +511,7 @@ Time-JEPA用物理时序作额外训练目标，在同一online encoder上执行
 - [CriticJEPA: World Models Are Better Critics Than Optimizers](../../../foundation-models/2611.32357-criticjepa/README.md)
 - [Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models](../../../foundation-models/2611.34830-jepa-eu/README.md)
 - [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../../../multimodal-models/2611.34907-agentic-longlive/README.md)
+- [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md)
 
 </details>
 

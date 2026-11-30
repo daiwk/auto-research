@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "papers": [
+    {
+      "key": "duoformer",
+      "source": "https://arxiv.org/pdf/2611.35395v1",
+      "source_pdf_sha256": "bbc1e1392b15f417ff4b7d0b5cc46ec143d0e1493ce4e0be768286e84b72fd98",
+      "full_text_method_and_cost_review": true,
+      "sections": "DuoFormer Sections3/4+AppendixA; REM Sections3/4",
+      "production_evidence": [
+        {
+          "product": "Taobao sponsored search",
+          "metric": "CVR",
+          "lift_percent": 1.4,
+          "traffic": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control",
+          "source_url": "https://arxiv.org/pdf/2611.35395v1",
+          "source_location": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control"
+        },
+        {
+          "product": "Taobao sponsored search",
+          "metric": "GMV",
+          "lift_percent": 1.41,
+          "traffic": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control",
+          "source_url": "https://arxiv.org/pdf/2611.35395v1",
+          "source_location": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control"
+        }
+      ],
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2611.35395v1",
+        "basis": "§4.1约170亿私有样本、32 H20从头训练，per-GPU batch4096，10baseline+消融/缩放/生产A/B。48.84M dense参数不包含完整私有链路成本；总GPU小时未知。单A100/A30或Mac不适用，完整实验成本过高，不复现（审查DONE），无下载/探跑/重试。",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_seconds_per_seed_cap": 30
+      },
+      "readme_sha256": "a212a2b43fe58d91a1142501068cb37b904363726c684347ca8bf53da435f538"
+    },
+    {
+      "key": "rem",
+      "source": "https://arxiv.org/pdf/2611.35508v1",
+      "source_pdf_sha256": "3837383e6b1218efc3b3e8e4d19cd659a84242608e55e59c804b77c08d8cf81a",
+      "full_text_method_and_cost_review": true,
+      "sections": "DuoFormer Sections3/4+AppendixA; REM Sections3/4",
+      "production_evidence": [
+        {
+          "product": "Taobao visual search",
+          "metric": "Transactions",
+          "lift_percent": 2.16,
+          "traffic": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline",
+          "source_url": "https://arxiv.org/pdf/2611.35508v1",
+          "source_location": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline"
+        },
+        {
+          "product": "Taobao visual search",
+          "metric": "GMV",
+          "lift_percent": 4.11,
+          "traffic": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline",
+          "source_url": "https://arxiv.org/pdf/2611.35508v1",
+          "source_location": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline"
+        }
+      ],
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2611.35508v1",
+        "basis": "§4.1私有110万商品SFT、Qwen3.7-Max付费teacher、30B-A3B student5epoch；query VLM420万pair×30epoch/32 H20，服务50 H20，约12000意图簇×8policy及独立t+1日志。单A100/A30或Mac不适用；完整实验成本过高，不复现（审查DONE），无模型/数据下载、API或探跑。",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_seconds_per_seed_cap": 30
+      },
+      "readme_sha256": "0356bd95d8618a02e63a0b1f30b742fb08f5d2b0da4a053a13289c1a22158850"
+    }
+  ],
+  "unselected_industrial_candidates": [
+    {
+      "id": "2611.36031",
+      "reason": "R2-SFT full-text selected methods/experiments report RecIF public benchmarks, not production A/B; not admitted as an industrial exception in this batch."
+    },
+    {
+      "id": "2611.36008",
+      "reason": "OEAR metadata is a benchmark-oriented agentic recommendation method; not selected for this finite industrial intake. No abstract-only claim of full-text rejection or full review DONE."
+    }
+  ]
+}

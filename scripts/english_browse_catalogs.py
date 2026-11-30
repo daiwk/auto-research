@@ -108,6 +108,15 @@ L0 CPU 协议；不运行邮箱模型，完整实验不复现 = L0 CPU protocol;
 生成式召回与意图条件 = Generative retrieval and intent conditioning
 生成式召回与长尾检索 = Generative retrieval and long-tail retrieval
 训练预算与扩展规律 = Training budgets and scaling laws
+学生轨迹蒸馏 = Student-trajectory distillation
+序列与图结构 = Sequences and graph structures
+渐进视觉记忆与证据预算 = Progressive visual memory and evidence budgets
+图像Flow模型的奖励后训练 = Reward post-training for image flow models
+推理时遗忘与验证器可靠性 = Inference-time unlearning and verifier reliability
+度量四维感知与几何重建 = Metric 4D perception and geometric reconstruction
+持续指令适配与LoRA合成 = Continual instruction adaptation and LoRA synthesis
+图文联合生成与奖励后训练 = Joint text-image generation and reward post-training
+自主软件缺陷发现与修复 = Autonomous software bug discovery and repair
 记忆与技能 = Memory and skills
 Agent 策略学习 = Agent policy learning
 多模态检索 = Multimodal retrieval
@@ -1090,6 +1099,12 @@ def _status(row: Mapping) -> str:
     kind = row.get("implementation_status")
     if kind == "review_only_theory":
         return "Theory review only; the paper has no empirical experiment and no local runtime or metric is claimed."
+    if kind == "review_only":
+        if row.get("full_experiment_status") == "not_reproduced_private_assets":
+            return "Not reproduced: private assets unavailable (review complete); cost unknown, no executable entry."
+        if row.get("full_experiment_status") == "not_reproduced_high_cost":
+            return "Not reproduced due to cost (review complete); research material only, no executable entry."
+        return "Research material only; not reproduced, no executable entry."
     if kind == "deferred_high_cost":
         return (
             "Not reproduced due to cost (review complete); research material only, no executable entry."
@@ -1218,11 +1233,16 @@ _ENTRY_NOTES = _label_map("""
 CPU 评测接口，不执行模型 = CPU evaluation interface; does not run a model.
 仅低成本组件，完整实验不复现 = Low-cost component only; full experiments not reproduced.
 未复现（高成本资料） = Not reproduced (high-cost research material)
+未复现（仅研究资料） = Not reproduced (research material only)
 """)
 
 
 def _entry(row: Mapping, original: str, source: str) -> str:
     key = f"`{row['key']}`"
+    if original.startswith("资料键 "):
+        return f"Research key {key} — {_status(row)}"
+    if original == "未复现（仅研究资料）" and row.get("implementation_status") == "review_only":
+        return _status(row)
     if original.startswith("计划键 "):
         return f"Planned key {key} — {_status(row)}"
     if original in _ENTRY_NOTES:

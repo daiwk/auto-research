@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "pending_local_generated_site_cleanup",
+  "protected": [
+    "code",
+    "all_results_including_failures",
+    "Git",
+    "fixed_primary_sources",
+    "original_figures",
+    "reusable_data_and_weights",
+    "Codex_sessions"
+  ],
+  "remote_tasks_started": 0
+}

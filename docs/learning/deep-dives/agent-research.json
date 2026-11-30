@@ -719,6 +719,19 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:memory-descendant",
+          "position": "可信源修正后，沿充分证书边求可达集，并从全部结构父值拓扑重算和刷新证书；Boolean状态核不做LLM归因。",
+          "tradeoff": "MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -834,6 +847,14 @@
           "papers": [
             "agent-research:dualpm",
             "agent-research:grepmem"
+          ]
+        },
+        {
+          "title": "存得住、取得到与修正后仍正确是三根轴",
+          "body": "MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访问；但旧结论被取回时仍可能依赖已修正源。Memory Descendant把结构依赖、更新敏感与实际存储错误分开，用固定规则下的充分证书保留必要传播路径。OR过度决定使but-for空边不安全，重新派生还必须读取全部结构父而非只读证书。该充分性依赖局部正确与固定DAG，不涵盖LLM算错、真实源审计或动态lookup重连。本轮只验有限状态一致性，不把更少重算节点称模型QA收益。",
+          "papers": [
+            "agent-research:memory-descendant",
+            "agent-research:memgpt"
           ]
         }
       ],
@@ -987,9 +1008,19 @@
             "agent-research:dualpm",
             "agent-research:grepmem"
           ]
+        },
+        {
+          "question": "MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？",
+          "answer": "没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。",
+          "example": "教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。",
+          "id": "cross-nov30-memory-descendant",
+          "papers": [
+            "agent-research:memory-descendant",
+            "agent-research:memgpt"
+          ]
         }
       ],
-      "updated": "2026-11-26",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "agent-research:cache-engineering",
         "agent-research:tokenworth",
@@ -1057,7 +1088,8 @@
         "agent-research:grepmem",
         "agent-research:memfolder",
         "agent-research:memlife",
-        "agent-research:dualpm"
+        "agent-research:dualpm",
+        "agent-research:memory-descendant"
       ],
       "updates": [
         {
@@ -1315,6 +1347,18 @@
             "agent-research:grepmem": "577f2b1b106591e9094f1a1901e01ce3592ab70c1e184636e2a0c24c7e27d511"
           },
           "summary": "仅L0：冻结block记忆、可见episode的reflect→draft实际typed callbacks、两极性独立维护回调、d/m/e与call-local引用校验、原子两池提交和重放拒绝。没有LLM、agent/runtime、语义grounding或记忆收益；fixture经验文本只验证接口，不是L1策略能力。 完整高成本campaign终态不复现，审查DONE。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "agent-research:memory-descendant",
+            "agent-research:memgpt"
+          ],
+          "source_revisions": {
+            "agent-research:memory-descendant": "8f1616c1385935417cee01486c9263bf8cfa52b387fc4b04efec904dcdff262d",
+            "agent-research:memgpt": "468b0f83c09cf59f74f1961de490d034f5f454baae55fa2a36fcb391aa4407f3"
+          },
+          "summary": "MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
         }
       ]
     },
@@ -4571,6 +4615,16 @@
             "核心公式",
             "同主题对照"
           ]
+        },
+        {
+          "paper": "agent-research:swe-sweep",
+          "position": "不给issue定位的多bug仓库自主维护评测，构建/评分侧gold隔离，主分数为带仓库回归门槛的bug微平均。",
+          "tradeoff": "GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。",
+          "sections": [
+            "背景与主要改动",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -4647,6 +4701,14 @@
           "papers": [
             "agent-research:execjudges",
             "agent-research:fuse-evaluator"
+          ]
+        },
+        {
+          "title": "先明确Agent知道什么，再比较修复了多少",
+          "body": "GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目标，将缺陷识别和优先探索也交给Agent。隐藏测试和历史gold fix只属于独立评分/构建侧；给出issue、文件或行号是在改变任务，而不是同条件提升。SWE-sweep用bug微平均与原suite回归门槛，不能与GAIA短答案均值或旧gaia-mini数字直接排名。历史bug集合也会漏记真正新缺陷，低分不等于所有潜在bug的完整召回。两篇都需保持gold隔离，但本轮仅补Meta来源的正式身份与成本资料，没有Agent/scorer实现。",
+          "papers": [
+            "agent-research:swe-sweep",
+            "agent-research:gaia"
           ]
         }
       ],
@@ -4752,9 +4814,19 @@
             "agent-research:execjudges",
             "agent-research:fuse-evaluator"
           ]
+        },
+        {
+          "question": "GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？",
+          "answer": "不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。",
+          "example": "教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。",
+          "id": "cross-nov30-swe-sweep",
+          "papers": [
+            "agent-research:swe-sweep",
+            "agent-research:gaia"
+          ]
         }
       ],
-      "updated": "2026-11-19",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "agent-research:physical-engineering-exam",
         "agent-research:scope-replay",
@@ -4805,7 +4877,8 @@
         "agent-research:reprobridge",
         "agent-research:alphaproof-code",
         "agent-research:mt-pingeval",
-        "agent-research:execjudges"
+        "agent-research:execjudges",
+        "agent-research:swe-sweep"
       ],
       "updates": [
         {
@@ -4983,6 +5056,18 @@
             "agent-research:execjudges": "c5aacad03190f07aa14abc86eff5e3808aa8f4f1689f8e358419c706904e117e",
             "agent-research:fuse-evaluator": "d671cea8c8daefd92800ec9b34b94b2f627505aa4b348240afd5d4a99300ef11"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "agent-research:swe-sweep",
+            "agent-research:gaia"
+          ],
+          "source_revisions": {
+            "agent-research:swe-sweep": "ad653d06cc4de2bc61964cba72bfc7dbbaeb46f2dae016bd0fa4f18f439c4f5a",
+            "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
+          },
+          "summary": "GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
         }
       ]
     }

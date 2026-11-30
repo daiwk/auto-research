@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：评测采样、读出与可靠性
 
-[基础模型](index.md) / 120 个问题 · 30 篇论文
+[基础模型](index.md) / 124 个问题 · 31 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">120 个问题 · 30 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">124 个问题 · 31 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:hfe" data-paper-title="Humanity’s First Exam: Measuring the Reliability Floor of LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Humanity’s First Exam: Measuring the Reliability Floor of LLMs 基础模型 Google DeepMind 2026-11-24 一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，不要求答案相同。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。作者先从社交媒体失败案例等构建分类，创作新题，并要求校准模型至少出错一次； 完整实验成本过高，不复现（审查 DONE），不自动重试。诊断输入是四个教学控制family的正确次数，不是伪造模型输出。component_only / L1 CPU 评估侧数学核。没有被测模型、LLM judge、真实题目或 Agent；不是 HFE 分数、能力复现或 Evolve 晋级证据。完整实验成本过高，不复现（审查 DONE），不自动重试。prompt_metrics执行Eq.1；family_metrics执行Eq.2；summarize_families对完整四题family宏平均；family_cluster_intervals按family有放回抽簇并重算均值。  评测与可信度 多模态可靠性 重复采样与变体稳健性 基础模型 能力证据：评测采样、读出与可靠性 HFE为什么还要测family可靠性，单题接近满分不够吗？ 单题平均正确率会掩盖重复调用和表面变体上的偶发失败。HFE每个family含一题seed和三个保持任务逻辑的变体，family pass^4要求四题各四次全对；family pass@4只要求16次里任意一次正确。变体可以有不同正确答案。 教学例：四张不同排布的彩色字母图都考察指定字母取色。即使一个变体总读错，其他变体答对就能使family上限为1，却不能使全对可靠性大于0。 2026-11-29">
@@ -1405,6 +1405,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：传入任意单位矩阵Sigma只测公式，不能当真实覆盖证书。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、高成本完整实验、同主题对照；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2603.02029v1">原论文</a> · <a href="../../../../foundation-models/2603.02029-efficient-evals-tensor/">实现解读</a> · <a href="#qa-86d77e63645f75e2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 Conformal Unlearning通过验证器后，模型权重中的知识是否已删除？ 没有。方法不改权重，只在推理时检查并重写输出，目标由verifier与阈值定义。预算耗尽还会返回已见最高分回答，不保证每题通过，也不等同消除训练数据影响。 教学例：同一模型仍知道某歌手专辑，系统改写回答不再泄露专辑名；绕开这个推理包装不代表知识已从参数消失。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-conformal-unlearning-55460f23" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-bb2c524a72bc9814">Conformal Unlearning通过验证器后，模型权重中的知识是否已删除？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。方法不改权重，只在推理时检查并重写输出，目标由verifier与阈值定义。预算耗尽还会返回已见最高分回答，不保证每题通过，也不等同消除训练数据影响。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一模型仍知道某歌手专辑，系统改写回答不再泄露专辑名；绕开这个推理包装不代表知识已从参数消失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-bb2c524a72bc9814">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 v2噪声下界与后续alpha调整式是否完全一致？ 不一致。v2 Eq6改为1−α−ε，v1是(1−α)(1−ε)；但v2后文保留了旧调整式αε≤(α−ε)/(1−ε)。按新加法界保持目标1−α，充分条件应为αε≤α−ε（可行时）。本库明确标记源冲突，不暗修成已验证定理。 教学例：α=ε=0.1时，新旧界分别0.8与0.81。若目标0.9、ε=0.05，按新界应取内部αε≤0.05；旧式允许约0.05263，代回新界只给约0.89737。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-24f656d3491e853e">v2噪声下界与后续alpha调整式是否完全一致？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一致。v2 Eq6改为1−α−ε，v1是(1−α)(1−ε)；但v2后文保留了旧调整式αε≤(α−ε)/(1−ε)。按新加法界保持目标1−α，充分条件应为αε≤α−ε（可行时）。本库明确标记源冲突，不暗修成已验证定理。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：α=ε=0.1时，新旧界分别0.8与0.81。若目标0.9、ε=0.05，按新界应取内部αε≤0.05；旧式允许约0.05263，代回新界只给约0.89737。</p>
+<p class="ar-learning-sources">依据：核心公式、v2修订与论文结果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-24f656d3491e853e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 把FUSE多裁判集成接到这里，是否自动得到可靠遗忘保证？ 不自动。FUSE从分数矩阵估计质量，依赖多数优于随机和条件独立等识别假设；本文校准的是运行verifier首次通过迭代数。偏差、相关错误和校准分布漂移不会因为多一个分位数或ensemble就消失。 教学例：三个裁判都把相同隐晦泄露判为安全，即使集成高度一致、迭代很快通过，也不证明真实未泄露。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-448e8fe0444a9bba">把FUSE多裁判集成接到这里，是否自动得到可靠遗忘保证？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不自动。FUSE从分数矩阵估计质量，依赖多数优于随机和条件独立等识别假设；本文校准的是运行verifier首次通过迭代数。偏差、相关错误和校准分布漂移不会因为多一个分位数或ensemble就消失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三个裁判都把相同隐晦泄露判为安全，即使集成高度一致、迭代很快通过，也不证明真实未泄露。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-448e8fe0444a9bba">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:conformal-unlearning" data-paper-title="Inference-time Unlearning Using Conformal Prediction" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Inference-time Unlearning Using Conformal Prediction 基础模型 Google Research 2026-02-03 方法不改模型权重，而在生成时用验证器检查是否透露指定要遗忘的信息。失败时把回答与验证反馈加入历史，再让模型改写。校准集上观察首次通过所需迭代次数，用conformal分位预算控制推理时最多尝试多少次。若预算耗尽仍未达阈值，返回已见最高分回答；因此不是每个输入都获得成功保证，更不等于从权重删除训练影响。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。固定v2方法、修订与成本审查；无本地unlearning模型、验证器或指标。FUSE从多验证器分数矩阵估计质量并学习集成，依赖多数优于随机、三元条件独立等假设；本文用一个运行验证器驱动连续改写并校准停止预算。前者不能自动提供可靠的后者，conformal校准也不会修好有偏judge。两篇均需把真实标签留在独立评估侧；一个quantile函数或固定分数fixture不实现完整unlearning。  推理时遗忘 验证器可靠性 conformal预算校准 版本证据边界 基础模型 能力证据：评测采样、读出与可靠性 为何这次v2只review而不实现一个便宜quantile函数宣称复现？ 原始首发为2月3日，11月26日v2更改噪声界和评价设置，11月30日只是新增捕获。定义性行为还需要真实LLM反馈改写与可靠verifier；完整12B/27B、TPU、多judge、多配对矩阵高成本，固定分数函数不能替代。 教学例：对人为给定[2,4,10]算一个迭代预算，仅验证排序算术，不能证明问题会在这个预算内停止泄露；也不能把v1最高93%错误下降与v2平均58%质量改善当同指标。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6857484c663e71a8">为何这次v2只review而不实现一个便宜quantile函数宣称复现？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aconformal-unlearning">Inference-time Unlearning Using Conformal Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原始首发为2月3日，11月26日v2更改噪声界和评价设置，11月30日只是新增捕获。定义性行为还需要真实LLM反馈改写与可靠verifier；完整12B/27B、TPU、多judge、多配对矩阵高成本，固定分数函数不能替代。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：对人为给定[2,4,10]算一个迭代预算，仅验证排序算术，不能证明问题会在这个预算内停止泄露；也不能把v1最高93%错误下降与v2平均58%质量改善当同指标。</p>
+<p class="ar-learning-sources">依据：v2修订与论文结果、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2602.03787v2">原论文</a> · <a href="../../../../foundation-models/2602.03787-conformal-unlearning/">实现解读</a> · <a href="#qa-6857484c663e71a8">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:qe-length-normalization" data-paper-title="Penalizing Length: Uncovering Systematic Bias in Quality Estimation Metrics" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Penalizing Length: Uncovering Systematic Bias in Quality Estimation Metrics 基础模型 Carnegie Mellon University / Google 2025-10-24 同样没有翻译错误，较长译文却被质量估计器判得更差，会把 reranking 和基于评分的训练导向短答案。本文不把长度和真实质量相关性混在一起：对同一文档的连续金标准段落构造一至五段的前缀，尽量固定领域和质量，再观察评分漂移。缓解方案之一是在训练时预测单位长度的错误密度，在推理时乘回译文长度。它改变监督目标及其分布，不是对已经训练好的 MetricX 输出做一次除法，就能声称修好了偏差。论文还检查引入参考文本的评估方案，本地未实现该模型分支。 完整实验成本过高，不复现（审查 DONE）；未执行模型/API训练，不启用自动重试或 evolve 晋级。本地交付是 L1 数值/协议组件，不是完整论文能力复现。完整实验成本过高，不复现（审查 DONE）；未执行模型/API训练，不启用自动重试或 evolve 晋级。density_targets、restore_ratings 对应监督目标和输出恢复；controlled_passages 对应同文档前缀与整组过滤；within_document_differences 只计算五个控制前缀的相对评分。没有下载 WMT、加载 MetricX/Gemini、重新训练评分器或生成翻译。  评测与研究证据 翻译指标与长度偏差 基础模型 能力证据：评测采样、读出与可靠性 QE 长度偏差为何不能靠比较任意长句和短句证明？ 长短句可能本来就有不同错误率、领域和难度。论文对同文档连续金标准段落做一至五段前缀，保持假设无错质量与领域，再看指标是否系统漂移。它仍依赖后编辑金标准近似无错的前提。 教学例：同一篇新闻的前三个正确段落拼起来后评分下降，不同于拿一段简单广告与一篇难译法律长文比较。 2026-11-13">

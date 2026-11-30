@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](<https://arxiv.org/abs/2611.36016v1>) | 2026-11-26 | [English](../../post-training/2611.36016-abstention-opsd/README-en.md) · [Chinese](../../post-training/2611.36016-abstention-opsd/README.md) |
 | [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](<https://arxiv.org/abs/2611.33827v1>) | 2026-11-25 | [English](../../post-training/2611.33827-feast/README-en.md) · [Chinese](../../post-training/2611.33827-feast/README.md) |
 | [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](<https://arxiv.org/abs/2611.34756v1>) | 2026-11-25 | [English](../../post-training/2611.34756-care-opd/README-en.md) · [Chinese](../../post-training/2611.34756-care-opd/README.md) |
 | [BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees](<https://arxiv.org/abs/2611.34746v1>) | 2026-11-25 | [English](../../post-training/2611.34746-briar/README-en.md) · [Chinese](../../post-training/2611.34746-briar/README.md) |

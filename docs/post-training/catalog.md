@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 学生轨迹蒸馏 | [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](2611.36016-abstention-opsd/README.md) | Tsinghua University，2026-11-26 | 未发现官方代码 | `abstention-opsd`：仅低成本组件，完整实验不复现 |
 | reward-and-credit | [BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees](2611.34746-briar/README.md) | Jilin University，2026-11-25 | 未发现官方代码 | `briar`：仅低成本组件，完整实验不复现 |
 | teacher-and-context | [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](2611.34756-care-opd/README.md) | Shanghai Jiao Tong University，2026-11-25 | 未发现官方代码 | 计划键 `care-opd`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | data-and-budget | [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](2611.33827-feast/README.md) | Zhejiang University，2026-11-25 | 未发现官方代码 | `feast`：仅低成本组件，完整实验不复现 |

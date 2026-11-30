@@ -2198,7 +2198,7 @@
     "student-trajectory-distillation": {
       "title": "轨迹蒸馏：采样者、提案与散度方向分开看",
       "thesis": "“on-policy”描述监督发生在哪些状态，FKL/RKL/JSD描述在这些状态怎样比较分布。GKD和MiniLLM建立这两个轴，DrOPD、AP-OPD再调整纠错位置或强度，Semi-OPD与学习信号诊断则提醒：离线复用和残余损失各有不同含义。 MPOPD再把采样者变成可学习proposal：几何混合是提案target，学生仍向教师做RKL，二者不能混成同一个蒸馏分布。",
-      "updated": "2026-11-24",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "post-training:shuffled-opsd",
         "post-training:specopd",
@@ -2248,7 +2248,8 @@
         "post-training:streaming-opd",
         "post-training:mrpd-replay",
         "post-training:dwe",
-        "post-training:vopd"
+        "post-training:vopd",
+        "post-training:abstention-opsd"
       ],
       "axes": [
         "状态来源：教师示范、当前学生、初始学生固定轨迹",
@@ -2406,6 +2407,19 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "post-training:abstention-opsd",
+          "position": "在学生访问prefix上用冻结提示自身教师的完整reverse KL，把缺前提识别导向commitment边界；四条初始化闭合轨迹的长度归一KL选冲突样本。",
+          "tradeoff": "GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2498,6 +2512,14 @@
           "body": "GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度；VOPD在学生访问状态上再用verifier与teacher/reference奖励相关性改变蒸馏目标。不是把GKD的on-policy比例λ换个名字：这里λ控制外推强度，另有冻结reference和组统计。现有GKD候选协议及本轮有限核都不能证明大模型能力收益。 来源：§4 Eq.6–18。A^V和A^D都用population方差，因而(1/n)Σ(A^D)²=1。c_x与prefix在本地反传中固定；Rao–Blackwellization只消去新token抽样方差，不消去组和轨迹方差，也不撤销immediate-token近似。等价target为q∝p_T^(1+λc)p_ref^(−λc)。verifier组内无方差时原文用固定0.25外推，不是把c置0退回普通OPD；teacher D无方差但V变化的情况未规定，本组件显式拒绝，不擅自补fallback。",
           "papers": [
             "post-training:vopd",
+            "post-training:gkd"
+          ]
+        },
+        {
+          "title": "on-policy状态、完整散度与弃答承诺不是同一证据",
+          "body": "GKD允许教师在学生访问的prefix上用多种散度监督；AbstentionOPSD保留学生prefix，改用冻结的提示自身教师并集中于一条高冲突无标签问题。每条completion等权可防长链主宰，四rollout初始化KL是选择准则而非缺前提真值。改变散度方向、用采样token代替全词表或把token池平均，都改变目标。两篇现有本地路径都不能单凭数学/候选指标证明真实模型改进；本轮不执行长链Qwen训练与27Bjudge。",
+          "papers": [
+            "post-training:abstention-opsd",
             "post-training:gkd"
           ]
         }
@@ -2624,6 +2646,16 @@
           "example": "教学例：λ=0.25、c=−0.8给强度−0.2，目标向reference方向退；GKD数据比例不能取这个负值来表达同一操作。",
           "papers": [
             "post-training:vopd",
+            "post-training:gkd"
+          ]
+        },
+        {
+          "question": "AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？",
+          "answer": "不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。",
+          "example": "教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。",
+          "id": "cross-nov30-abstention-opsd",
+          "papers": [
+            "post-training:abstention-opsd",
             "post-training:gkd"
           ]
         }
@@ -2822,6 +2854,18 @@
             "post-training:vopd": "49aac328f1b225567775b6ffd22277b7f7ffe7c79967842079a3baa4430d0456",
             "post-training:gkd": "2ab62ef8abeb52d245df7464048bea93a0622c2239fa7baae80261321f6ecd3e"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "post-training:abstention-opsd",
+            "post-training:gkd"
+          ],
+          "source_revisions": {
+            "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e",
+            "post-training:gkd": "2ab62ef8abeb52d245df7464048bea93a0622c2239fa7baae80261321f6ecd3e"
+          },
+          "summary": "GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
         }
       ]
     },

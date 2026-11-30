@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:conformal-unlearning/filtering-is-not-weight-deletion": {
+      "source_sha256": "fa390de1eaedb172b5655cd6ebfef958c1c5a30c4d1d5b0bf354f1a8a02a862f",
+      "reviewed": true,
+      "fields": {
+        "question": "Does verifier acceptance delete knowledge from model weights?",
+        "answer": "No. The method does not update weights; it checks and refines inference-time outputs under a verifier-defined threshold. Budget exhaustion can return the best response seen, without guaranteeing acceptance for every input or removing training influence.",
+        "example": "Teaching example: the same model still knows a singer's album, while the wrapper rewrites an answer not to disclose it. Bypassing that wrapper does not imply the knowledge vanished from parameters."
+      }
+    },
+    "qa/foundation-models:conformal-unlearning/v2-noisy-bound-and-source-conflict": {
+      "source_sha256": "f266bff45de2c47af71ec7e1f56737d5c71f4fde1b03927a86e9d8c10a2c1a0f",
+      "reviewed": true,
+      "fields": {
+        "question": "Is the v2 noisy bound consistent with its following alpha adjustment?",
+        "answer": "No. V2 Equation 6 changes the bound to 1-alpha-epsilon from v1's (1-alpha)(1-epsilon), but retains the old adjustment alpha_epsilon <= (alpha-epsilon)/(1-epsilon). Under the additive bound, alpha_epsilon <= alpha-epsilon is sufficient for target 1-alpha when feasible. Flag the source conflict rather than silently producing a supposedly verified theorem.",
+        "example": "Teaching example: alpha=epsilon=0.1 gives bounds 0.8 versus 0.81. For target 0.9 and epsilon=0.05, the new bound requires internal alpha_epsilon <=0.05; the old formula permits about0.05263, yielding only about0.89737 under the new bound."
+      }
+    },
+    "qa/foundation-models:conformal-unlearning/budget-calibration-versus-fuse-ensemble": {
+      "source_sha256": "3f4c7902d708d12403a8a2b1d1f8c2b4494a1d2a3ee465f68f32417d50f558f0",
+      "reviewed": true,
+      "fields": {
+        "question": "Does connecting a FUSE ensemble automatically guarantee reliable unlearning?",
+        "answer": "No. FUSE estimates quality from score matrices under identification assumptions including majority-better-than-random and conditional independence. This paper calibrates first-acceptance iteration counts for an operational verifier. Bias, correlated errors and distribution shift do not disappear through another quantile or ensemble.",
+        "example": "Teaching example: three judges all mark the same subtle disclosure safe. Strong agreement and quick acceptance do not establish that no information leaked."
+      }
+    },
+    "qa/foundation-models:conformal-unlearning/revision-not-new-first-release": {
+      "source_sha256": "a28782481ba61f5129891969f553aab1471365a87e6a2d78e2cc2812e2a2926c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why review v2 rather than claim reproduction through a cheap quantile function?",
+        "answer": "The original release was February 3; November 26 v2 changes the noisy bound and evaluation setup, and November 30 is only new capture. The defining behavior needs real LLM feedback refinement and a reliable verifier. The full 12B/27B TPU/multi-judge/multi-pair campaign is costly; fixed scores cannot replace it.",
+        "example": "Teaching example: computing an iteration budget from supplied counts [2,4,10] tests ordering arithmetic, not whether a question stops leaking within that budget. V1's up-to-93% error reduction and v2's average58% quality improvement are not the same metric."
+      }
+    },
+    "qa/foundation-models:memryoshka/storage-versus-readout": {
+      "source_sha256": "029ff74ffe5dd4ad3c94a1a361423a045ad6f53dfe5900ff015e5034144a0ecc",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does Memryoshka separate storage and readout budgets?",
+        "answer": "Storage determines which video evidence remains retrievable; readout limits positions sent to the frozen VLM for one question. A7.2MB archive can retain many frames while only1000positions are read. Storage compression does not imply proportionally less LLM computation.",
+        "example": "Teaching example: an archive holds100compressed pages but the desk opens only10at a time. Archive size and current reading volume are separate constraints."
+      }
+    },
+    "qa/foundation-models:memryoshka/interval-means-preserve-prefix-order": {
+      "source_sha256": "6f3ca93a04545faff1be004cfbbdd0123570524980e2184b56e6d343f18f9452",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not decode nested codes with interval midpoints?",
+        "answer": "Conditional means make expected bit gains diminish, so variance-times-gain ordering respects each component's most-significant-bit prefix. With midpoints, the second bit can be more valuable than the first, breaking that ordering and the every-budget optimality argument.",
+        "example": "Teaching example: the Gaussian sign bit decodes to plus/minus sqrt(2/pi), recovering about0.6366variance. Finite-cell midpoints are a different reconstruction."
+      }
+    },
+    "qa/foundation-models:memryoshka/truncation-is-not-recoverable-fine-kv": {
+      "source_sha256": "6c6f319f5323fb8937bb0a4c1b31395d875ace79677287b8772f9d96b820a3a2",
+      "reviewed": true,
+      "fields": {
+        "question": "Can discarded Memryoshka bits be recovered like ViMoD Fine KV?",
+        "answer": "No. ViMoD retains original Fine KV and recovers an active detail set during generation. Memryoshka keeps only the current prefix after a price increase; discarded bits are gone and original frames are not re-encoded. Their storage and active-working-set budgets differ.",
+        "example": "Teaching example: retaining an original image but not displaying its label differs from keeping only a coarse label representation. An index cannot restore text that was not stored."
+      }
+    },
+    "qa/foundation-models:memryoshka/price-optimality-not-qa-proof": {
+      "source_sha256": "e687bb1a1e0793e9562c6278440f576527150063fa6255e9f538fe8cfb6e22b6",
+      "reviewed": true,
+      "fields": {
+        "question": "Do passing bit/price tests establish1000xGPU savings without QA loss?",
+        "answer": "No. Tests check Gaussian coding and a utility-surrogate allocator on supplied numbers. Format-size arithmetic is not process GPU memory. No real vision encoder, LongCLIP, reader, questions or answers are present. Expected PCA error and QA accuracy are different objectives.",
+        "example": "Teaching example: enumerating every bit allocation for a two-dimensional orthogonal basis validates the ordering, not whether a7Bmodel can read a road sign visible for one second."
+      }
+    },
+    "qa/foundation-models:fisher-allocation/allocator-versus-compressor": {
+      "source_sha256": "f184da9d5318bc2aa17e4aa676cbc73dac4d1ada83f468e5926944d0e8560105",
+      "reviewed": true,
+      "fields": {
+        "question": "Does the Fisher allocator replace the quantizer itself?",
+        "answer": "No. It decides per-layer rank, density or bit budgets while the compression primitive can remain unchanged. Attribution to allocation requires the same primitive and matched total size.",
+        "example": "Teaching example: giving two layers ranks2and4instead of3and3changes budget allocation, not the SVD algorithm."
+      }
+    },
+    "qa/foundation-models:fisher-allocation/fair-mean-is-not-total-size": {
+      "source_sha256": "f08b2c0d5c2ea0be22f3a94d8f398a51ed30ebc868c830137aabef14d1ca3e1e",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a mean compression ratio of2guarantee half the parameters?",
+        "answer": "No. Fair constrains the arithmetic mean of layer ratios, ignoring sizes. Total uses a size-weighted closed-form alpha to match sum(s/c)=S/2. Empirical Fisher also averages squared per-example gradients rather than squaring their possibly canceled mean.",
+        "example": "Teaching example: FI[1,2,3]gives Fair ratios[2.5,2,1.5]with mean2, but unequal layer sizes need not retain half the parameters. Gradients[1,-1]have Fisher1, not0."
+      }
+    },
+    "qa/foundation-models:fisher-allocation/inter-layer-versus-awq-scaling": {
+      "source_sha256": "e67492999249ada20c03517cd12daee97e0d9ee44320a0a49869a551742c2586",
+      "reviewed": true,
+      "fields": {
+        "question": "Is this the same improvement as AWQ activation-aware scaling?",
+        "answer": "No. AWQ protects within-layer quantization through equivalent channel scaling; Fisher allocation distributes budget between layers. Different objects and calibration signals may connect through interfaces, but require the same primitive and independent full-model evaluation. Local gains cannot simply be added.",
+        "example": "Teaching example: enlarging a channel and inversely scaling its input is not changing an entire layer from3to4bits. Output MSE and seven-task accuracy are not interchangeable."
+      }
+    },
+    "qa/foundation-models:fisher-allocation/fractional-versus-integer-heap": {
+      "source_sha256": "fdb4092e228f99274bbe8b4c1c22718040bb77287f370260474bc93b1efd5539",
+      "reviewed": true,
+      "fields": {
+        "question": "Is the DTFMW density heap globally optimal for every integer budget?",
+        "answer": "No. The fractional knapsack relaxation can be optimal while unequal-cost integer increments leave budget gaps. The local implementation follows Algorithm1and preserves a counterexample; it neither replaces it with an integer-optimal solver nor treats allocation tests as LLM compression validation.",
+        "example": "Teaching example: with budget5, increments cost4/value5and cost5/value6make density-greedy choose value5, although the integer optimum is6."
+      }
+    },
+    "qa/foundation-models:four-token-waldo/four-prefixes-not-four-token-compute": {
+      "source_sha256": "684bd577ba14ea31404fed2c1a6f21e5c157b560bccf1f527051c430ea9ccb51",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do four trainable tokens not imply four-token inference cost?",
+        "answer": "Four counts continuous trainable prefix vectors. The frozen VLM still processes the original image, proposes crops, encodes/inspects patches and aggregates long text. Training gradients also traverse the frozen backbone to reach the prefixes.",
+        "example": "Teaching example: adjusting four camera knobs does not eliminate taking, developing and comparing many photographs."
+      }
+    },
+    "qa/foundation-models:four-token-waldo/fixed-topology-adaptive-crops": {
+      "source_sha256": "e706e2c6818af275a75f8f008ec522dde945dc5bf6acd010d0690986003b9ab3",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a fixed three-turn topology fix crop locations and counts?",
+        "answer": "No. The topology is fixed, but Turn1chooses crop counts, locations and zoom from the image/question. Turn2independently inspects patches; Turn3combines findings. Fixed grids or gold boxes cannot replace the policy.",
+        "example": "Teaching example: Waldo search may propose eight regions while small-object counting proposes another set. Both use Propose/Inspect/Aggregate."
+      }
+    },
+    "qa/foundation-models:four-token-waldo/one-shot-crop-commitment-versus-vimod": {
+      "source_sha256": "76f75a057d75d5326e9a178c6bb81bcb7f576ff76c59da4e19797cfa55d1cb14",
+      "reviewed": true,
+      "fields": {
+        "question": "How does parallel search differ from ViMoD on-demand evidence?",
+        "answer": "This paper commits all crops in the first turn before parallel inspection. ViMoD TRACE changes its Fine-KV working set during generation from causal generated states while retaining original Fine KV. Information-access timing and training mechanisms differ.",
+        "example": "Teaching example: listing all magnification targets before dividing inspection work differs from discovering a new evidence need halfway through an explanation."
+      }
+    },
+    "qa/foundation-models:four-token-waldo/cost-terminal-no-crop-fixture": {
+      "source_sha256": "ffa1e50945bbf11fd8b25579bb0ed364ad98f407fa4d841630d9ed24d249e622",
+      "reviewed": true,
+      "fields": {
+        "question": "Why review only rather than deliver a cheap crop agent?",
+        "answer": "The defining method includes prefix SFT, real frozen-VLM search and cross-branch aggregation. The8xA100/1400three-turn-sample, multi-model/five-benchmark campaign exceeds the budget. Fixed-crop fixtures or DAG scheduling do not substitute for it. High-cost disposition is review DONE, not an automatic-retry TODO.",
+        "example": "Teaching example: providing Waldo's true box before cropping can produce correct pixels without learning to propose candidates, and leaks gold information."
+      }
+    }
+  }
+}

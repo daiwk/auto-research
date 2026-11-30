@@ -1,0 +1,86 @@
+{
+  "domain": "foundation-models",
+  "key": "conformal-unlearning",
+  "title": "Inference-time Unlearning Using Conformal Prediction",
+  "paper_url": "https://arxiv.org/abs/2602.03787v2",
+  "reviewed_version_url": "https://export.arxiv.org/pdf/2602.03787v2",
+  "reviewed_version": "v2",
+  "reviewed_arxiv_id": "2602.03787v2",
+  "detail_path": "foundation-models/2602.03787-conformal-unlearning/README.md",
+  "first_author": "Somnath Basu Roy Chowdhury",
+  "first_author_affiliation": "Google Research",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2602.03787v2#page=1",
+  "organizations": [
+    "Google Research",
+    "Google"
+  ],
+  "verified_priority_organizations": [
+    "Google Research",
+    "Google"
+  ],
+  "affiliation_evidence": "Fixed-v2 PDF first page: affiliation1GoogleResearch for Chowdhury/Kidambi/Dubey/Ahmed/Mehta; affiliation2Google for Wang/Mergen.",
+  "published": "2026-02-03",
+  "published_at": "2026-02-03T17:46:50Z",
+  "updated_at": "2026-11-26T06:06:53Z",
+  "discovered_on": "2026-11-30",
+  "reviewed_on": "2026-11-30",
+  "announced_on": null,
+  "code": null,
+  "code_status": "v2 AppendixB.3 promises public implementation after acceptance; no verifiable method repository found in bounded primary/source checks. Not a categorical never-released claim.",
+  "adapter": null,
+  "topic": [
+    "推理时遗忘",
+    "验证器可靠性",
+    "conformal预算校准",
+    "版本证据边界"
+  ],
+  "priority": "P0",
+  "intake_class": "google_historical_paper_newly_captured_v2_revision_not_new_first_release",
+  "implementation_status": "deferred_high_cost",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_command": null,
+  "evaluation_tier": null,
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "成本过高，不复现（审查 DONE）；不以普通quantile或固定假verifier冒充定义性的真实LLM迭代反馈unlearning。",
+  "summary": "运行verifier驱动推理时回答重写，以独立校准首次通过迭代数确定预算；不改权重。v2改噪声界与多judge评价，不能混用v1的最高93%错误下降和v2平均约58%质量改善。",
+  "fidelity_note": "Review-only. No local unlearning model, verifier, quantile substitute, inference/training metrics or CUDA path. Marginal verifier acceptance is not per-input truth or removal of training influence. v2 Eq6 additive bound and stale following alpha-adjustment conflict are explicitly preserved in both languages.",
+  "method_source_sha256": "3284d95248963cb579949cd74ce715151662f202ac62dc8475325af42f9445c6",
+  "revision_evidence": {
+    "v1_source": "https://arxiv.org/pdf/2602.03787v1",
+    "v1_capture": ".cache/nov30-latest/google/2602.03787v1-comparison.pdf",
+    "v1_sha256": "014433330b0b2b465184fad136022c06eb9a3a60ca0144c8477d59e3539d943f",
+    "v2_source": "https://export.arxiv.org/pdf/2602.03787v2",
+    "changes": [
+      "v1 noisy lower bound(1-alpha)(1-epsilon) becomes v2 1-alpha-epsilon in Eq6; following alpha adjustment still old, source inconsistency flagged",
+      "v1 abstract up-to93%unlearning-error reduction becomes v2 average~58%forget-quality improvement, not matched metrics",
+      "v2 operational verifier Gemini2Flash plus three independent evaluation judges and10learner/verifier pairs; v1 main verifier Gemini3Pro"
+    ],
+    "new_method_first_release": false
+  },
+  "cost_assessment": {
+    "source": "https://export.arxiv.org/pdf/2602.03787v2",
+    "source_location": "Section4 and AppendixB Tables2/B.2/B.3",
+    "basis": "Gemma12B/27B on TPU/JAX/Gemma3; LLM operational verifier,3evaluation judges,10learner/verifier pairs; RWKU forget splits3.3k/2.9k/6.98k prompts plus WPU/WMDP. Table2 iteration limit up to100, average forget-set use10.32iterations. GA/NPO baseline10epochs. No local total cost measured/invented.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_full_experiments": 0
+    }
+  }
+}

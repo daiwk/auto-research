@@ -7,7 +7,7 @@ hide:
 
 # 多模态对齐到底对齐什么：向量、视觉接口还是证据依赖
 
-[多模态](../index.md) · 更新 2026-11-18 · 31 篇主题资料 / 17 篇重点对照
+[多模态](../index.md) · 更新 2026-11-30 · 33 篇主题资料 / 19 篇重点对照
 
 CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。
 
@@ -42,6 +42,8 @@ CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条�
 | [FEND: Far-End Detection in Outbound Voice AI Calls](../../../multimodal-models/2611.18050-fend-protocol/README.md) · [原始来源](https://arxiv.org/abs/2611.18050v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、高成本完整实验 | 外部事件在deadline内累计，以VM／IVR／AI优先级仲裁，human默认；独立HFPR和声学human-null接口。 | GSLM2学习多流语音单元、共享时序和生成分布；FEND是外呼风险检测。外部离散单元与检测事件都不是本地训练模型，二者不能共用能力排名。 |
 | [VisHead-Spec: Head-Routed Visual Attention for Multimodal Speculative Decoding](../../../foundation-models/2611.21839-vishead-spec/README.md) · [原始来源](https://arxiv.org/abs/2611.21839v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 块状 drafter 的视觉注意力并非每层每头都同等重要。本文先在隔离校准集选择层，再选择少量 KV heads；仅目标层25/33的图像特征进入图像行，文本取1/9/17/25/33。非选中头仍看文本与块内位置，而不是被整个关闭。选择后固定路由并重新训练，不按测试样本动态选择。 | Unbundling改变视觉专属容量放置；VisHead-Spec改变drafter的直接图像读取位置。二者都不能用“删除视觉模块”概括，且路由attention可见性不同于vision-only投影的token门控。 |
 | [CascadeJEPA: Enhancing 3D Geometric Representations via Spatially Coupled Cascaded Prediction](../../../foundation-models/2611.22686-cascadejepa/README.md) · [原始来源](https://arxiv.org/abs/2611.22686v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | I-JEPA的高层语义改善不保证几何对应更好。CascadeJEPA对同图两个crop共享context和EMA target；第一crop把masked patch embedding置零后加位置、保留完整网格，第二crop只编码visible patches，再通过第一阶段full-grid KV引导预测。 | DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图两crop并使用stop-gradient EMA target。都叫JEPA不代表目标是否detach相同。 |
+| [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../../multimodal-models/2611.36074-sears/README.md) · [原始来源](https://arxiv.org/abs/2611.36074v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在已有VLM上保留任务原型、共享projector-LoRA root，并用有效权重幅度/变化置信度与SVD控制复用后的LoRA状态；本地只有外部feature/矩阵核。 | LLaVA连接视觉到语言生成并用指令训练接口；SEARS管理持续适配的访问与保留。新projector仍直接保留，因此LoRA位移收缩不能单独证明旧响应保持；混合projector输出也不等于混合参数。 |
+| [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [原始来源](https://arxiv.org/abs/2601.04339v4)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与成本决定 | 离线RWR以视觉reward重加权BAGEL文本/图像目标，并学习image-start；本地只审固定v4，不执行训练。 | CV-OPD约束同前缀正负crop的分布关系，本篇依赖scalarreward区分自产样本。文本/图像分母不一致带来loss-scale混杂，reward高与证据归因正确不能互证。 |
 
 </div>
 
@@ -130,6 +132,18 @@ Unbundling改变视觉专属容量放置；VisHead-Spec改变drafter的直接图
 DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图两crop并使用stop-gradient EMA target。都叫JEPA不代表目标是否detach相同。 空间耦合单向从第一阶段到第二阶段，两阶段target stop-gradient并由EMA更新。两个crop的位置坐标分别定义。full-grid不是输入未mask图像，也不是先加位置再把masked位置一起清零。
 
 对照来源：[cascadejepa](../../../foundation-models/2611.22686-cascadejepa/README.md) · [duojepa](../../../foundation-models/2611.15968-duojepa/README.md)
+
+### 接上视觉接口，与持续保存任务行为，是不同合同
+
+LLaVA让视觉encoder的输出经projector进入语言模型并接受指令监督；SEARS假设这样的多模态模型已经存在，再解决相似指令如何共享expert以及复用后如何合成有效LoRA。每个任务保留原型、每个root保存可执行状态，先算identity概率再按root求和是执行等式，不是分类准确率。ARS依赖激活相近时的权重幅度代理，按模块lower median与跨模块midpoint median校准，不把大矩阵变成更多票；SVD恢复rank仍有截断残差。projector直接采用新训练状态，其输出与LoRA路由一起影响历史响应，因而矩阵范数界不是不遗忘保证。本地外部feature/因子诊断既不训练LLaVA也不测SEARS持续学习；完整四benchmark多任务7B训练高成本终态不复现。
+
+对照来源：[sears](../../../multimodal-models/2611.36074-sears/README.md) · [llava](../../../reproductions/2304.08485-llava/README.md)
+
+### 奖励偏爱哪张图，与回答依赖哪份证据，需要不同对照
+
+CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉证据；weakness-targetedRWR从单张自产图像获得标量reward，再重加权文本CE与图像flowloss。固定v4明确图像分支不按权重和归一，平均权重73.9也改变loss尺度，不能把模态消融全归因奖励位置。双峰reward分布不证明有效，作者补独立detector/人类pairwise参考；prompt集收益还受奖励可学习性及语义重叠影响。learnedimage-start也未改变切换时点。两类约束可以互补，但crop蒸馏成功不证明图像质量，reward高不证明归因。本篇14B自产图文与多臂训练高成本仅审查，不能用普通加权lossfixture冒充复现。
+
+对照来源：[weakness-targeted-rwr](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [cv-opd](../../../reproductions/2610.13264-cv-opd/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -285,9 +299,37 @@ DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图�
 
     对照来源：[cascadejepa](../../../foundation-models/2611.22686-cascadejepa/README.md) · [duojepa](../../../foundation-models/2611.15968-duojepa/README.md)
 
+### LLaVA的projector训练能否替代SEARS的历史保留机制？ {#cross-cross-nov30-sears}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。视觉条件接口、expert访问与旧任务保留是不同合同；SEARS直接保留新projector，LoRA矩阵位移受控仍可能改变历史回答。
+
+    **教学例子：** 教学例：两个相似caption任务共享root可消除一类身份误路由，但新projector改变视觉embedding后，旧图像的回答仍需生成评测验证。
+
+    对照来源：[sears](../../../multimodal-models/2611.36074-sears/README.md) · [llava](../../../reproductions/2304.08485-llava/README.md)
+
+### 本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？ {#cross-cross-nov30-weakness-targeted-rwr}
+
+??? note "展开答案与例子"
+
+    **答案：** RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。
+
+    **教学例子：** 教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。
+
+    对照来源：[weakness-targeted-rwr](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [cv-opd](../../../reproductions/2610.13264-cv-opd/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 补入Meta历史首发的固定v4审查，区分scalarreward与视觉证据对照，补全不同loss分母、切换时点和prompt混杂边界；完整14B多臂实验成本过高，不复现（审查 DONE），无本地指标。
+
+涉及：[weakness-targeted-rwr](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [cv-opd](../../../reproductions/2610.13264-cv-opd/README.md)
+
+**2026-11-30** · 补入西电SEARS11月26日首发，区分VLM视觉接口与持续适配的root访问/ARS保留；记录两种median、空U+、projector输出混合和SVD误差。仅CPU L1外部输入核，完整7B多任务训练成本过高，不复现（审查 DONE）。
+
+涉及：[sears](../../../multimodal-models/2611.36074-sears/README.md) · [llava](../../../reproductions/2304.08485-llava/README.md)
 
 **2026-11-18** · DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图两crop并使用stop-gradient EMA target。都叫JEPA不代表目标是否detach相同。 本地边界与完整高成本不复现分别记录。
 
@@ -341,7 +383,7 @@ DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图�
 
 覆盖 20 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 31 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 33 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -376,6 +418,8 @@ DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图�
 - [FEND: Far-End Detection in Outbound Voice AI Calls](../../../multimodal-models/2611.18050-fend-protocol/README.md)
 - [VisHead-Spec: Head-Routed Visual Attention for Multimodal Speculative Decoding](../../../foundation-models/2611.21839-vishead-spec/README.md)
 - [CascadeJEPA: Enhancing 3D Geometric Representations via Spatially Coupled Cascaded Prediction](../../../foundation-models/2611.22686-cascadejepa/README.md)
+- [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../../multimodal-models/2611.36074-sears/README.md)
+- [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md)
 
 </details>
 

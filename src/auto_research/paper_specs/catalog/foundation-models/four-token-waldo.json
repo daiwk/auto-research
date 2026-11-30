@@ -1,0 +1,73 @@
+{
+  "domain": "foundation-models",
+  "key": "four-token-waldo",
+  "title": "Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs",
+  "paper_url": "https://arxiv.org/abs/2611.35551v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.35551v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2611.35551v1",
+  "detail_path": "foundation-models/2611.35551-four-token-waldo/README.md",
+  "first_author": "Feng Wang",
+  "first_author_affiliation": "Google / Johns Hopkins University",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.35551v1#page=1",
+  "organizations": [
+    "Google",
+    "Johns Hopkins University"
+  ],
+  "verified_priority_organizations": [
+    "Google"
+  ],
+  "affiliation_evidence": "Fixed-v1 PDF byline: Feng Wang1,2; Yaojie Liu1; Zeeshan Hayder1; Vu Minh Hieu Phan1; Alan Yuille2; Wen-Sheng Chu1.1Google,2Johns Hopkins University.",
+  "published": "2026-11-26",
+  "published_at": "2026-11-26T04:58:51Z",
+  "updated_at": "2026-11-26T04:58:51Z",
+  "discovered_on": "2026-11-30",
+  "reviewed_on": "2026-11-30",
+  "code": null,
+  "code_status": "固定v1/arXiv未找到可核实源码；作者项目页本轮未取回，不由不可访问推断确定未发布。",
+  "project_url": "https://4twaldo.github.io/",
+  "adapter": null,
+  "topic": [
+    "视觉证据预算",
+    "固定三轮搜索",
+    "连续prefix学习",
+    "冻结VLM"
+  ],
+  "priority": "P0",
+  "intake_class": "nov26_google_first_publication_newly_captured_nov30",
+  "implementation_status": "deferred_high_cost",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_command": null,
+  "evaluation_tier": null,
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "成本过高，不复现（审查 DONE）；不以便宜crop工具、gold框、随机prefix或DAG调度替代定义性学习与VLM搜索。",
+  "summary": "四个连续prefix经三轮轨迹SFT引导冻结VLM：一次提出全部crop/zoom，并行检查，再汇总局部证据。固定的是拓扑而非crop策略；冻结权重不免去backbone计算。",
+  "fidelity_note": "Review-only; no local module, model, crop agent, prefix optimization, training/inference metrics or CUDA path. Small trainable parameter bytes do not imply cheap training. Full author campaign terminally not reproduced, not an implementation TODO.",
+  "method_source_sha256": "1e7db3d58488f22823b291192ff3803f742f3f73996104144bb8be1e22e1136f",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.35551v1",
+    "source_location": "Appendix A Tables S1/S2",
+    "basis": "Gemma4-4B/26B and Qwen2.5-VL7B;8xA100FSDP; batch64(8/GPU),3epochs;140human trajectory seeds scaled to1400three-turn trajectories averaging9.2crops, plus five benchmarks, synthesis/human review and commercial baselines.20.5-28.7KBprefix parameters do not remove frozen-backbone forward/backward cost.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_full_experiments": 0
+    }
+  }
+}

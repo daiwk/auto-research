@@ -9,6 +9,7 @@
 
 | 方法族 | 论文 / 官方模型 | 机构与日期 | Adapter / 独立组件 |
 |---|---|---|---|
+| 持续指令适配与LoRA合成 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../multimodal-models/2611.36074-sears/README.md) | Xidian University，2026-11-26 | `sears` |
 | 长视频生成与Agent记忆 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../multimodal-models/2611.34907-agentic-longlive/README.md) | The Chinese University of Hong Kong (CUHK)，2026-11-25 | 未复现（高成本资料） |
 | 语音事件与人类误报评测 | [FEND: Far-End Detection in Outbound Voice AI Calls](../multimodal-models/2611.18050-fend-protocol/README.md) | Observe.AI, India，2026-11-13 | `fend-protocol` |
 | 页面检索与系统测量 | [Towards High-Performance Multimodal Discovery: Evaluating Retrieval Efficacy and Operational Scalability in Digital Libraries](../multimodal-models/2611.17726-multimodal-library-protocol/README.md) | Indiana University，2026-11-13 | `multimodal-library-protocol` |
@@ -34,6 +35,7 @@
 | 全模态嵌入与模态遵循 | [MMEB-V3: Measuring the Performance Gaps of Omni-Modality Embedding Models](../multimodal-models/2604.23321-mmeb-v3/README.md) | Eastern Institute of Technology, Ningbo，2026-04-25 | `mmeb-v3` |
 | 低资源语音翻译评测 | [NaijaS2ST: A Multi-Accent Benchmark for Speech-to-Speech Translation in Low-Resource Nigerian Languages](../multimodal-models/2604.16287-naijas2st/README.md) | Mila - Quebec AI Institute，2026-04-17 | 未复现（高成本资料） |
 | 音视频文化理解评测 | [AVMeme Exam: A Multimodal Multilingual Multicultural Benchmark for LLMs' Contextual and Cultural Knowledge and Thinking](../multimodal-models/2601.17645-avmeme-exam/README.md) | Columbia University，2026-01-25 | `avmeme-exam` |
+| 图文联合生成与奖励后训练 | [Unified Text-Image Generation with Weakness-Targeted Post-Training](../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) | FAIR at Meta SuperIntelligence Labs，2026-01-07 | 未复现（仅研究资料） |
 | 高效视觉 token 压缩 | [SmolVLM: Redefining small and efficient multimodal models](../reproductions/2504.05299-smolvlm/README.md) | Hugging Face，2025-04-07 | `smolvlm` |
 | 对比预训练与自蒸馏 | [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](../reproductions/2502.14786-siglip2/README.md) | Google DeepMind，2025-02-20 | `siglip2` |
 | 视觉 token 与跨模态检索 | [Visual Instruction Tuning](../reproductions/2304.08485-llava/README.md) | University of Wisconsin-Madison，2023-04-17 | `llava` |

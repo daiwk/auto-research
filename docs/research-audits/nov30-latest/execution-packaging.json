@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+  "raw_cpu_sha256": "1fc4e1f60b2da48db985b17016047829de919b268bbaaa9e7fd12b4c5597cba2",
+  "actual_execution_failures": [],
+  "packaging_attempt": "Strict put rejected three prematurely derived metric files. They were preserved in a named private directory, then canonical metrics were derived from the identical frozen raw output; no rerun or changed per-seed result.",
+  "packaging_differences": "Dataset ID/source wording, claim-policy wrapper and dataset fingerprint packaging were standardized by the unified curator. Aggregate rounding can differ because the shared curator uses its canonical reduction; raw per-seed values remain unchanged.",
+  "preserved_derived_files": [
+    {
+      "key": "abstention-opsd",
+      "preserved_initial_derived": ".cache/nov30-latest/post-derived-initial/abstention-opsd.json",
+      "initial_sha256": "63d3860fc57651929ebfb7796bcac4b7b57a5f7200391b7cf0eb5de3734d3f42",
+      "canonical_artifact": "docs/post-training/2611.36016-abstention-opsd/metrics/component-cpu-seeds42-44.json",
+      "canonical_sha256": "b5d721776cdf51d7b98c02ca47b7b3ce6204f7abb19da12738f02c9070fb5340",
+      "raw_experiment_repeated": false
+    },
+    {
+      "key": "serf",
+      "preserved_initial_derived": ".cache/nov30-latest/post-derived-initial/serf.json",
+      "initial_sha256": "45aab232d0c98f89f9f84e2a475aa0f889db48904174a701741369e723d822ea",
+      "canonical_artifact": "docs/foundation-models/2611.36026-serf/metrics/component-cpu-seeds42-44.json",
+      "canonical_sha256": "445d8c3ca27fbf2903369137e231207d4c7e5d88fcb326eaaa75ad32f3da4edb",
+      "raw_experiment_repeated": false
+    },
+    {
+      "key": "memory-descendant",
+      "preserved_initial_derived": ".cache/nov30-latest/post-derived-initial/memory-descendant.json",
+      "initial_sha256": "1495e1174431f0d5f12154e9ce244008c01937f00b8be0d39c16664e1ba795df",
+      "canonical_artifact": "docs/agent-research/2611.35443-memory-descendant/metrics/component-cpu-seeds42-44.json",
+      "canonical_sha256": "46f7b7f074bdd597f1b69a6046551945d50a45684e723e9f9269cb920516df29",
+      "raw_experiment_repeated": false
+    }
+  ]
+}

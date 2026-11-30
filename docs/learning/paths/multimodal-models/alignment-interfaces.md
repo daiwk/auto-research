@@ -7,7 +7,7 @@ hide:
 
 # 跨模态对齐：表征、连接器与监督
 
-[多模态](index.md) / 125 个问题 · 31 篇论文
+[多模态](index.md) / 133 个问题 · 33 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">125 个问题 · 31 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">133 个问题 · 33 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？ 任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。 教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-sears-a981c27d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0c2aaaee8c450a23">SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-0c2aaaee8c450a23">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 ARS的两个median口径和有效LoRA空间为什么重要？ 模块内部对平方变化取lower median，跨有效模块对median/mean比值取midpoint median，并让每个模块等权。幅度与变化用含execution scale的BA有效矩阵计算，避免等价因子分解改变合成；截断SVD后还要恢复原scale。 教学例：模块平方变化[1,4,9,16]的lower median是4，不是6.5。大矩阵也只贡献一个ratio；将B乘2、A除2不能改变同一有效更新的ARS结果。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-fe4d9cad97912f55">ARS的两个median口径和有效LoRA空间为什么重要？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>模块内部对平方变化取lower median，跨有效模块对median/mean比值取midpoint median，并让每个模块等权。幅度与变化用含execution scale的BA有效矩阵计算，避免等价因子分解改变合成；截断SVD后还要恢复原scale。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：模块平方变化[1,4,9,16]的lower median是4，不是6.5。大矩阵也只贡献一个ratio；将B乘2、A除2不能改变同一有效更新的ARS结果。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-fe4d9cad97912f55">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 LLaVA的projector训练能否替代SEARS的历史保留机制？ 不能。LLaVA通过视觉连接器和指令监督建立条件生成接口；SEARS组织持续适配expert并在复用后合成有效LoRA。视觉接口可用、root访问正确与历史任务不遗忘分别需要证据。 教学例：新projector能把新域图像接入LLM，却仍可能改变旧任务回答；SEARS也直接保留新projector，所以仅有LoRA更新范数界不保证旧loss不变。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-ed0c2d15ce35b8b1">LLaVA的projector训练能否替代SEARS的历史保留机制？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。LLaVA通过视觉连接器和指令监督建立条件生成接口；SEARS组织持续适配expert并在复用后合成有效LoRA。视觉接口可用、root访问正确与历史任务不遗忘分别需要证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：新projector能把新域图像接入LLM，却仍可能改变旧任务回答；SEARS也直接保留新projector，所以仅有LoRA更新范数界不保证旧loss不变。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-ed0c2d15ce35b8b1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 空U+与零median单模块能否都简单跳过？projector该怎样混？ 不能一概而论。所有模块都无正median时保留原来的LoRA因子；若其他模块可校准，零median模块仍用tau²=0和epsilon floor。推理混各nonlinear projector的输出，不平均参数；本地只接外部特征、因子与输出。 教学例：一个模块只有一个非零变化、另一模块具有正median时，第一个模块仍可能保留该变化；若两者都无正median则旧LoRA原样保留。两个平方projector输出的均值也不同于平均参数后再平方。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-de4da0f5df91a2ef">空U+与零median单模块能否都简单跳过？projector该怎样混？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Asears">SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Xidian University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能一概而论。所有模块都无正median时保留原来的LoRA因子；若其他模块可校准，零median模块仍用tau²=0和epsilon floor。推理混各nonlinear projector的输出，不平均参数；本地只接外部特征、因子与输出。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一个模块只有一个非零变化、另一模块具有正median时，第一个模块仍可能保留该变化；若两者都无正median则旧LoRA原样保留。两个平方projector输出的均值也不同于平均参数后再平方。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36074v1">原论文</a> · <a href="../../../../multimodal-models/2611.36074-sears/">实现解读</a> · <a href="#qa-de4da0f5df91a2ef">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:cascadejepa" data-paper-title="CascadeJEPA: Enhancing 3D Geometric Representations via Spatially Coupled Cascaded Prediction" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="CascadeJEPA: Enhancing 3D Geometric Representations via Spatially Coupled Cascaded Prediction 基础模型 Nanyang Technological University 2026-11-17 I-JEPA的高层语义改善不保证几何对应更好。CascadeJEPA对同图两个crop共享context和EMA target；第一crop把masked patch embedding置零后加位置、保留完整网格，第二crop只编码visible patches，再通过第一阶段full-grid KV引导预测。已核方法位置：3.2.1–3.2.4, 4.1–4.2。 完整实验成本过高，不复现（审查 DONE）；仅为合成张量机制诊断，不含公开能力benchmark。L1机制组件；不是完整模型。完整实验成本过高，不复现（审查 DONE）；无能力提升或Evolve晋级声明。执行小型共享token encoder、双predictor、residual cross-attention、zero-before-position、双L2与EMA。调用者提供patch特征和两个mask，不实现ImageNet图像pipeline、完整ViT、几何探针或规划器。  多模态基础模型 JEPA与几何表征 多模态 跨模态对齐：表征、连接器与监督 语义分类变好为什么还要看几何表征？ 同类对象的高层embedding可能接近而失去局部深度/对应区别。本文分析语义进步伴随几何下降，并用空间交互缓解。 教学例：两块同属汽车的patch可以语义相似，却处在不同深度位置。 2026-11-18">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
 <span id="paper-foundation-models-cascadejepa-32261c77" class="ar-learning-paper-anchor"></span>
@@ -1418,6 +1471,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：把ScoringKey留在被测进程可读的全局变量中，字段再干净也不隔离。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、复现边界与完整实验；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.17645">原论文</a> · <a href="../../../../multimodal-models/2601.17645-avmeme-exam/">实现解读</a> · <a href="#qa-2a0c055e2bb4c562">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 学会image-start token等于模型决定任意时点开始画图吗？ 不是。固定v4在reasoning结束的&lt;/think&gt;后训练image-start，模型生成这个token触发图像分支，prompt不重新插入；它并不改变切换时点。切换对照统计上无差别，且只用存活的OCR-reward checkpoint。 教学例：三种管线都在同一段推理末尾进入图像生成，区别是由模型输出还是外部代码触发；不能把可学习触发写成更长或自适应的推理预算。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-weakness-targeted-rwr-52cb61d4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-6f6a37861be0efcf">学会image-start token等于模型决定任意时点开始画图吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。固定v4在reasoning结束的&lt;/think&gt;后训练image-start，模型生成这个token触发图像分支，prompt不重新插入；它并不改变切换时点。切换对照统计上无差别，且只用存活的OCR-reward checkpoint。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三种管线都在同一段推理末尾进入图像生成，区别是由模型输出还是外部代码触发；不能把可学习触发写成更长或自适应的推理预算。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-6f6a37861be0efcf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 为什么不能把两个reward-weighted loss都除以权重和？ 固定v4文本CE除以权重和，图像MSE按图像token数平均。奖励用全训练集z-score、beta=5且不clip，平均权重73.9使图像分支还受到全局scale放大；统一分母会改变训练。 教学例：两个样本权重都从1变为10，归一化CE不变，但按固定token数归一的加权MSE会放大10倍；梯度clip也会改变实际更新关系。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ad7a6cde35d72e6c">为什么不能把两个reward-weighted loss都除以权重和？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定v4文本CE除以权重和，图像MSE按图像token数平均。奖励用全训练集z-score、beta=5且不clip，平均权重73.9使图像分支还受到全局scale放大；统一分母会改变训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个样本权重都从1变为10，归一化CE不变，但按固定token数归一的加权MSE会放大10倍；梯度clip也会改变实际更新关系。</p>
+<p class="ar-learning-sources">依据：核心公式、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-ad7a6cde35d72e6c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？ RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。 教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-30e18cb185cae402">本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-30e18cb185cae402">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:weakness-targeted-rwr" data-paper-title="Unified Text-Image Generation with Weakness-Targeted Post-Training" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Unified Text-Image Generation with Weakness-Targeted Post-Training 多模态大模型 FAIR at Meta SuperIntelligence Labs / University of Texas, Austin 2026-01-07 固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在后的时点，也不是每个去噪 step 都生成语言。 完整实验成本过高，不复现（审查 DONE）；仅文献审查，未复现。完整实验成本过高，不复现（审查 DONE）；没有本地 loss fixture、模型、指标或可执行算子。已核固定 v4 首页机构、§3 方法、§4–5 模态与数据策略、Table 1 奖励验证、Appendix D/F 与 Table 14 成本配置，并对照官方 v1 日期。未把元数据到达时间或 PDF 自署日期当新首发。未实现编码器、自产样本、reward labeling、BAGEL 更新、图像解码或 benchmark；没有本地 metrics，不进入 Evolve。  跨模态对齐 图文联合后训练 奖励有效性与混杂 多模态 跨模态对齐：表征、连接器与监督 用几个人工reward跑一次指数加权loss能算复现吗？ 不能。定义链路包括BAGEL自产图文、可核奖励标签、模态训练与生成评测。完整模型与357300样本、多臂5500steps超过当前预算，本项高成本审查结案，不建loss代理或本地分数。 教学例：给固定数组乘exp(5z)能检查代数，却没有验证reward区分真实好坏图、reasoning到图像的条件路径或任何benchmark收益。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-80ba5771d78fb114">用几个人工reward跑一次指数加权loss能算复现吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aweakness-targeted-rwr">Unified Text-Image Generation with Weakness-Targeted Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · FAIR at Meta SuperIntelligence Labs / University of Texas, Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。定义链路包括BAGEL自产图文、可核奖励标签、模态训练与生成评测。完整模型与357300样本、多臂5500steps超过当前预算，本项高成本审查结案，不建loss代理或本地分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：给固定数组乘exp(5z)能检查代数，却没有验证reward区分真实好坏图、reasoning到图像的条件路径或任何benchmark收益。</p>
+<p class="ar-learning-sources">依据：审查范围与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2601.04339v4">原论文</a> · <a href="../../../../multimodal-models/2601.04339-weakness-targeted-rwr/">实现解读</a> · <a href="#qa-80ba5771d78fb114">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:smolvlm" data-paper-title="SmolVLM: Redefining small and efficient multimodal models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SmolVLM: Redefining small and efficient multimodal models 基础模型 Hugging Face 2025-04-07 SmolVLM 重新分配小模型视觉/语言侧算力，以 pixel shuffle 将相邻空间 token 搬到 channel 维，再用 MLP 映射到 LM 空间；同时研究长上下文、图像切片、学习位置 token 和数据配比，使 256M/500M/2.2B 模型在低显存下保持图像与视频能力。 保真度：核心机制复现。保真度：核心机制复现。本地执行论文中心的 pixel-shuffle 视觉 token 压缩与投影；未复刻 256M–2.2B decoder、视频和完整数据配方。使用 32×32 真实服饰图像和 2×2 space-to-depth；没有复刻高分辨率切片、视频采样、8k/16k context、学习位置 token 或 SmolLM decoder。本地对照口径：基线为线性 mean-pooling connector，实验组为 r=2 pixel shuffle + projector；  multimodal efficient-vlm visual-token-compression 多模态 跨模态对齐：表征、连接器与监督 SmolVLM的小模型设计，只是把语言模型层数削少吗？ 不是。它重新安排视觉与语言侧的计算，同时涉及视觉token压缩、图像切片、位置token、长上下文和数据配比。模型参数较少与视觉输入较便宜是不同预算轴；先识别这些组成，才能理解为什么一个局部重排算子并不代表完整小VLM配方。 教学例子：换更小语言骨干后若仍输入大量高分辨率视觉token，视觉编码与上下文成本仍在，不能只看语言参数量。 2026-10-27">

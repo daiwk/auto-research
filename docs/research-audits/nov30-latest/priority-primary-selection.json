@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "review_sources": [
+    {
+      "group": "root",
+      "review": "root-primary-review.json",
+      "sha256": "2bea5d6b9a2d912b67ceecdf5fe2d029d37d5aa2f8081a9d105e64e876b5038d"
+    },
+    {
+      "group": "google",
+      "review": "google-primary-review.json",
+      "sha256": "6c4e511fa38bb2ceaff656e914497134223d4339ca6ddb8b8927786ebaca3b3f"
+    },
+    {
+      "group": "meta",
+      "review": "meta-primary-review.json",
+      "sha256": "690ce0e0ef2a9186793055ee02e36e66fe6b2bb2c461517035b36ec4f2218ef7"
+    },
+    {
+      "group": "post",
+      "review": "post-primary-review.json",
+      "sha256": "8fa97f9cc080d30927a50c9a0aa587bfa4a1e87ffb0a2bd47520665eb17b637e"
+    }
+  ],
+  "selected_papers": [
+    {
+      "paper": "recommendation:duoformer",
+      "original_published_at": "2026-11-26T01:31:31Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35395v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "recommendation:rem",
+      "original_published_at": "2026-11-26T04:08:13Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35508v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:conformal-unlearning",
+      "original_published_at": "2026-02-03T17:46:50Z",
+      "reviewed_version_url": "https://export.arxiv.org/pdf/2602.03787v2",
+      "local_scope": null,
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:memryoshka",
+      "original_published_at": "2026-11-26T03:06:29Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35456v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:fisher-allocation",
+      "original_published_at": "2026-11-26T05:50:41Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35589v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:four-token-waldo",
+      "original_published_at": "2026-11-26T04:58:51Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35551v1",
+      "local_scope": null,
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:universal-scaling",
+      "original_published_at": "2026-11-26T04:15:45Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35517v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "multimodal-models:sears",
+      "original_published_at": "2026-11-26T13:22:29Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.36074v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "multimodal-models:weakness-targeted-rwr",
+      "original_published_at": "2026-01-07T19:19:44Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2601.04339v4",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "recommendation:tesr",
+      "original_published_at": "2025-11-26T06:29:18Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2511.21095v3",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_private_assets"
+    },
+    {
+      "paper": "post-training:abstention-opsd",
+      "original_published_at": "2026-11-26T12:39:34Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.36016v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:serf",
+      "original_published_at": "2026-11-26T12:46:50Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.36026v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "agent-research:memory-descendant",
+      "original_published_at": "2026-11-26T02:52:14Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35443v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "agent-research:swe-sweep",
+      "original_published_at": "2026-11-25T21:43:50Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35250v1",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:scale4d",
+      "original_published_at": "2026-11-25T19:00:47Z",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.35119v1",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    }
+  ],
+  "selection_priority": "Protected Google/Meta primary-affiliation and revision checks, then quantified industrial production evidence and affordable defining mechanisms.",
+  "industrial_primary_checks": {
+    "duoformer": "Section4.6 seven-day5% production A/B; private17B rows/32H20 full training not reproduced.",
+    "rem": "Section4.3/Table6 two-week5% production A/B; different granularity baselines remain separate. Full teacher/student/service campaign not reproduced.",
+    "tesr": "Section3.3/Table4 controlled production A/B,90% confidence intervals; Advanced launch package confounded with other production changes. Private assets unavailable; compute unknown, not fabricated high cost."
+  },
+  "identity_policy": "Original release, revision, report-to-arXiv identity association, bulletin membership and capture date remain separate. SWE/Scale4D preserve older source observations and terminal cost decisions.",
+  "source_limits": [
+    "No automatic retry of4RROW or JEP-AV coming-soon observations.",
+    "Root13 direct transfer receipts and Meta wide32/eight README observations are different bounded queries, not exhaustive organization inventories.",
+    "Author-name collisions are resolved by fixed-paper affiliations, not remembered prior employers.",
+    "SWE/SCALE4D PDF signature dates differ from HTML/arXiv history; no invented reason or earliest global-publication timestamp.",
+    "Conformal fixedv2 is available via export.arxiv.org while standard fixed routes failed; generic current-page caches are not substituted for its method.",
+    "Weakness-targeted v4 direct PDF/API differs from cached genericv3 abstract; no mixed-version result.",
+    "Full candidate-pool method review and all-source exhaustion are not claimed."
+  ],
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false
+}

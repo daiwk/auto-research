@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 200 个问题 · 50 篇论文
+[Agent](index.md) / 204 个问题 · 51 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">200 个问题 · 50 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">204 个问题 · 51 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 不给issue的SWE-sweep多测了什么能力？ Actor只拿代码仓库，必须自己确定哪里违背可从仓库推知的预期，再修多个共存bug；不只是执行已给出的修复要求。issue、gold fix和隐藏测试只在构建/评分侧，披露定位是单独消融。 教学例：让Agent检查整个日期库是否有边界bug，和直接说闰年解析在某函数报错，不是同一信息合同。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-swe-sweep-ce5462ed" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b197dc7f59393550">不给issue的SWE-sweep多测了什么能力？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Actor只拿代码仓库，必须自己确定哪里违背可从仓库推知的预期，再修多个共存bug；不只是执行已给出的修复要求。issue、gold fix和隐藏测试只在构建/评分侧，披露定位是单独消融。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：让Agent检查整个日期库是否有边界bug，和直接说闰年解析在某函数报错，不是同一信息合同。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心评估合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-b197dc7f59393550">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 为什么不能平均每仓库修复比例，或忽略原suite的一次回归？ 主分数以所有已知bug为分母做微平均，仓库bug数不同。每bug需隐藏测试全过且原suite无新增失败；若回归门槛失败，该仓库任务分数归零，不能只保留成功hidden tests。 教学例：A仓库1个bug全修、B仓库9个全没修，微平均10%，等权仓库均值50%；若A还引入回归，主分数变0。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e0747ee121bfcddf">为什么不能平均每仓库修复比例，或忽略原suite的一次回归？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>主分数以所有已知bug为分母做微平均，仓库bug数不同。每bug需隐藏测试全过且原suite无新增失败；若回归门槛失败，该仓库任务分数归零，不能只保留成功hidden tests。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：A仓库1个bug全修、B仓库9个全没修，微平均10%，等权仓库均值50%；若A还引入回归，主分数变0。</p>
+<p class="ar-learning-sources">依据：核心评估合同、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-e0747ee121bfcddf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？ 不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。 教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0796740bbe642890">GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心评估合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-0796740bbe642890">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 为了省钱读gold计划再返回patch，能算SWE-sweep的低成本实现吗？ 不能。默认actor不得读issue定位、gold fix或隐藏测试，这样会把发现问题改为答案重放。当前只做固定原文/日期/成本审查，不创建Agent、scorer或fixture，也不因有公开仓库就忽略其review-only许可。 教学例：把已知修复文件名交给Agent，哪怕patch过了测试，也只对应有定位信息的消融；不能报告为默认自主发现成绩。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6f3421e555bde436">为了省钱读gold计划再返回patch，能算SWE-sweep的低成本实现吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aswe-sweep">SWE-sweep: Can Agents Autonomously Find and Fix Bugs?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。默认actor不得读issue定位、gold fix或隐藏测试，这样会把发现问题改为答案重放。当前只做固定原文/日期/成本审查，不创建Agent、scorer或fixture，也不因有公开仓库就忽略其review-only许可。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把已知修复文件名交给Agent，哪怕patch过了测试，也只对应有定位信息的消融；不能报告为默认自主发现成绩。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、完整实验与成本决定、来源与日期核对；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35250v1">原论文</a> · <a href="../../../../agent-research/2611.35250-swe-sweep/">实现解读</a> · <a href="#qa-6f3421e555bde436">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:execjudges" data-paper-title="Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling Agent Emory University 2026-11-18 对每个topic独立生成三个轻量Python评审程序，程序回答on-subject/some-answer/exact/dedicated四个证据问题，固定评分函数映射为等级，再对三个分数均值向下取整。LLM负责一次性的程序编写而不是逐文档调用，生成代码必须隔离执行。本地不执行来自网络或LLM的代码。 成本过高，不复现（审查 DONE）；CPU诊断。l0_interface：低成本组件/接口诊断，不是完整模型能力证据，不接入Evolve晋级。只运行固定grade mapping和floor聚合的L0接口，未生成或执行评审程序、未下载TREC、未调用模型，不输出相关性准确率。布尔值必须严格bool，整数0/1不会静默当证据。  Agent 评测与可靠性 可执行评审与共识 Agent 评测与可靠性：如何知道真的做对了 ExecJudges把LLM调用放到哪一步？ 每topic写独立程序，然后CPU复用程序给所有文档；本地只有映射接口，没有writer。 教学例：三程序可打分1000文档，不应伪称本地调用了3000次LLM。 2026-11-19">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-execjudges-d2ec0966" class="ar-learning-paper-anchor"></span>

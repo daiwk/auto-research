@@ -176,7 +176,8 @@
         "foundation-models:latent-feedback-scaling",
         "foundation-models:aimuon",
         "foundation-models:stablekl",
-        "foundation-models:udvr"
+        "foundation-models:udvr",
+        "foundation-models:universal-scaling"
       ]
     },
     {
@@ -239,7 +240,8 @@
         "foundation-models:loopcache-interface",
         "foundation-models:frontier-replay",
         "foundation-models:duomi",
-        "foundation-models:deco-attention"
+        "foundation-models:deco-attention",
+        "foundation-models:fisher-allocation"
       ]
     },
     {
@@ -276,7 +278,8 @@
         "foundation-models:windowed-mtp",
         "foundation-models:b3",
         "foundation-models:real-loss",
-        "foundation-models:narrow-spec"
+        "foundation-models:narrow-spec",
+        "foundation-models:serf"
       ]
     },
     {
@@ -325,7 +328,8 @@
         "foundation-models:e-rwsc",
         "foundation-models:disco",
         "foundation-models:spot-bench",
-        "foundation-models:hfe"
+        "foundation-models:hfe",
+        "foundation-models:conformal-unlearning"
       ]
     }
   ]

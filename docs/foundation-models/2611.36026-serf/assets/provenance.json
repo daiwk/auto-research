@@ -1,0 +1,18 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.36026v1",
+  "source_sha256": "c790c845531040ceffbbfbee36b7ad5fdac72c5514092e0a043077209b516dca",
+  "asset_sha256": "30bb975f3ddd07fdf27fb4efd0b57b70f80d94b44b01814f02d1d96b6b1563c4",
+  "figure": "Figure 1",
+  "page": 2,
+  "crop_points": [
+    100,
+    65,
+    510,
+    263
+  ],
+  "render_scale": 2,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "copyright": "Copyright belongs to the original authors. arXiv non-exclusive distribution license does not grant a separate image reuse license.",
+  "transformation": "Direct PDF crop/render; complete original figure and caption, no generative edits."
+}

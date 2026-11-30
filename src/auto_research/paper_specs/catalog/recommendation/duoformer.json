@@ -1,0 +1,73 @@
+{
+  "domain": "recommendation",
+  "key": "duoformer",
+  "title": "DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation",
+  "paper_url": "https://arxiv.org/abs/2611.35395v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.35395v1",
+  "reviewed_version": "v1",
+  "detail_path": "recommendation-components/2611.35395-duoformer/README.md",
+  "first_author": "Xiangming Li",
+  "first_author_affiliation": "Alibaba Group",
+  "browse_company": "Alibaba",
+  "published": "2026-11-26",
+  "published_at": "2026-11-26T01:31:31Z",
+  "announced_on": null,
+  "discovered_on": "2026-11-30",
+  "reviewed_on": "2026-11-30",
+  "code": null,
+  "code_status": "固定v1未给专属作者仓库；本轮未找到已独立核实的方法源码，不等同确定未发布。",
+  "adapter": null,
+  "topic": [
+    "训练目标与决策优化",
+    "多任务与联合建模"
+  ],
+  "browse_topic": [
+    "训练目标与决策优化",
+    "多任务与联合建模"
+  ],
+  "priority": "P0",
+  "priority_reason": "固定全文量化真实生产A/B及同期生产对照，低成本可分离机制。",
+  "verified_priority_organizations": [],
+  "implementation_status": "component_only",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "DuoFormer让共享特征与任务hub/facet从早期并行交互，角色掩码限制信息流，低秩K/V增量按任务解释特征，CDGR用上一步梯度分歧协调共享与适配更新。本地仅CPU掩码/显式增量/EMA与真实stop-gradient核，不是完整推荐训练。",
+  "local_operator": "auto_research.reproductions.duoformer_components.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.duoformer_components import diagnostic; print(diagnostic(42))'",
+  "method_source_sha256": "bbc1e1392b15f417ff4b7d0b5cc46ec143d0e1493ce4e0be768286e84b72fd98",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.35395v1",
+    "basis": "§4.1约170亿私有样本、32 H20从头训练，per-GPU batch4096，10baseline+消融/缩放/生产A/B。48.84M dense参数不包含完整私有链路成本；总GPU小时未知。单A100/A30或Mac不适用，完整实验成本过高，不复现（审查DONE），无下载/探跑/重试。",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_seconds_per_seed_cap": 30
+  },
+  "online_ab": [
+    {
+      "product": "Taobao sponsored search",
+      "metric": "CVR",
+      "lift_percent": 1.4,
+      "traffic": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control",
+      "source_url": "https://arxiv.org/pdf/2611.35395v1",
+      "source_location": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control"
+    },
+    {
+      "product": "Taobao sponsored search",
+      "metric": "GMV",
+      "lift_percent": 1.41,
+      "traffic": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control",
+      "source_url": "https://arxiv.org/pdf/2611.35395v1",
+      "source_location": "Section4.6; 7 days, 5% Taobao sponsored-search traffic vs production control"
+    }
+  ]
+}
