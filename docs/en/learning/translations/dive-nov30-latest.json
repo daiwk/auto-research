@@ -443,7 +443,7 @@
       }
     },
     "dive/agent-research/evaluation-and-reliability/update/2026-11-30/8": {
-      "source_sha256": "c9660568e30ddc92cf601bb0b71970d899ce82e66354d4b4d35d7e749d1217d9",
+      "source_sha256": "c308e6da334234c77297aca08e2699ab4087b286fc6a2d7eb58f8335bfc04aa2",
       "reviewed": true,
       "fields": {
         "summary": "GAIA supplies a question and checks a short answer; SWE-sweep also requires discovering the work and validates repair tests plus regressions. Information, success events and denominators differ. Historical priority-source formal identity backfill; prior cost-terminal status preserved, review only, no implementation or metrics."

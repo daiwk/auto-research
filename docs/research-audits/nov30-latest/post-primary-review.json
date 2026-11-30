@@ -122,7 +122,7 @@
         "visually_reviewed": true
       },
       "source_revisions": {
-        "agent-research:swe-sweep": "ad653d06cc4de2bc61964cba72bfc7dbbaeb46f2dae016bd0fa4f18f439c4f5a",
+        "agent-research:swe-sweep": "e70c96cd3a4918cb725aa806e4e19753d9cd752f8b7784ddc36eb775c0caee1b",
         "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
       },
       "local_experiments": 0,

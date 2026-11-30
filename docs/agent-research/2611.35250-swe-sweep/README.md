@@ -63,7 +63,7 @@ $$
 
 ### 完整实验与成本决定
 
-§3每仓库Docker环境16vCPU/64GiB，每次上限1000step与12小时；这是上限，不是每次实耗。100仓库、4068bug、7模型10配置，另有信息消融/搜索扩展与大量构建和隐藏测试。Table 4/$7k为作者当时测量，不是本轮调用或当前API报价；低价模型也不能消除完整环境/长轨迹/多配置开销。
+§3每仓库Docker环境16vCPU/64GiB，每次上限1000step与12小时；这是上限，不是每次实耗。100仓库、4068bug、7模型10配置，另有信息消融/搜索扩展与大量构建和隐藏测试。Table 4约7千美元为作者当时测量，不是本轮调用或当前API报价；低价模型也不能消除完整环境/长轨迹/多配置开销。
 
 单A100/A30或Mac的有界范围不承接完整API与容器campaign。**成本过高，不复现（审查 DONE）**：`not_reproduced_high_cost`、`full_experiment_review_done=true`；没有下载模型/benchmark仓库、没有Docker任务、付费API、探跑或自动重试，不创建廉价fixture充当自主找错。无metrics文件、GPU receipt或Evolve晋级。
 

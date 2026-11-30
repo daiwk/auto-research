@@ -5064,7 +5064,7 @@
             "agent-research:gaia"
           ],
           "source_revisions": {
-            "agent-research:swe-sweep": "ad653d06cc4de2bc61964cba72bfc7dbbaeb46f2dae016bd0fa4f18f439c4f5a",
+            "agent-research:swe-sweep": "e70c96cd3a4918cb725aa806e4e19753d9cd752f8b7784ddc36eb775c0caee1b",
             "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
           },
           "summary": "GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
