@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "batch": "2026-11-30-late-arriving-nov26-papers",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "duoformer": {"domain": "recommendation", "module": "reproductions/duoformer_components.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "rem": {"domain": "recommendation", "module": "reproductions/rem_components.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "memryoshka": {"domain": "foundation-models", "module": "foundation_models/memryoshka.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "fisher-allocation": {"domain": "foundation-models", "module": "foundation_models/fisher_allocation.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "universal-scaling": {"domain": "foundation-models", "module": "foundation_models/universal_scaling.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "sears": {"domain": "multimodal-models", "module": "multimodal/sears.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "abstention-opsd": {"domain": "post-training", "module": "post_training/abstention_opsd.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "serf": {"domain": "foundation-models", "module": "foundation_models/serf.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "memory-descendant": {"domain": "agent-research", "module": "agent_research/memory_descendant.py", "evaluation_tier": "l1_mechanism", "cuda": false}
+  },
+  "scope": "CPU-only mathematical/state/autograd kernels. No full models, agents, public capability benchmarks, external resources or Evolve promotion. High-cost complete experiments are terminal not reproduced."
+}
