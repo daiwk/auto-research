@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩：权重、KV 缓存与服务带宽
 
-[基础模型](index.md) / 176 个问题 · 44 篇论文
+[基础模型](index.md) / 180 个问题 · 45 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">176 个问题 · 44 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 Fisher分配器改变的是量化器本身吗？ 不是。它决定各层分到多少rank、密度或bit预算，底层压缩primitive仍可保持不变；只有固定同一primitive和匹配总大小，才能把质量差异归因于分配。 教学例：同一SVD压缩器给第一层rank2、第二层rank4，与每层都rank3，是预算安排变化，不是换了新的SVD。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-fisher-allocation-915cdee5" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5d4d399db5070de3">Fisher分配器改变的是量化器本身吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。它决定各层分到多少rank、密度或bit预算，底层压缩primitive仍可保持不变；只有固定同一primitive和匹配总大小，才能把质量差异归因于分配。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一SVD压缩器给第一层rank2、第二层rank4，与每层都rank3，是预算安排变化，不是换了新的SVD。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-5d4d399db5070de3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 DIFW_Fair把平均压缩比设成2，是否参数量必减半？ 不必。Fair约束各层compression ratio的算术均值，不考虑层大小；Total用size-weighted闭式alpha匹配sum(s/c)=S/2。经验Fisher也必须先逐样本平方再平均，不能把正负梯度抵消后再平方。 教学例：FI为[1,2,3]时Fair比率[2.5,2,1.5]均值2；层大小不等时保留参数比例不是简单1/2。梯度[1,-1]的FI为1而非0。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-081fc47e7cd2c815">DIFW_Fair把平均压缩比设成2，是否参数量必减半？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不必。Fair约束各层compression ratio的算术均值，不考虑层大小；Total用size-weighted闭式alpha匹配sum(s/c)=S/2。经验Fisher也必须先逐样本平方再平均，不能把正负梯度抵消后再平方。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：FI为[1,2,3]时Fair比率[2.5,2,1.5]均值2；层大小不等时保留参数比例不是简单1/2。梯度[1,-1]的FI为1而非0。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-081fc47e7cd2c815">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 它与AWQ的activation-aware缩放能直接当同一个改进比较吗？ 不能。AWQ通过层内等价通道缩放保护量化输出，Fisher方法分配层间预算；对象和校准信号不同。可以组合接口，但仍需相同primitive与全模型独立评测，不能把两种局部算术的收益相加。 教学例：AWQ给某输入通道放大再逆缩输入，不等于给整层从3bit改为4bit；输出MSE与七任务正确率不能直接混算。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-03e11e5426d79f8f">它与AWQ的activation-aware缩放能直接当同一个改进比较吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。AWQ通过层内等价通道缩放保护量化输出，Fisher方法分配层间预算；对象和校准信号不同。可以组合接口，但仍需相同primitive与全模型独立评测，不能把两种局部算术的收益相加。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：AWQ给某输入通道放大再逆缩输入，不等于给整层从3bit改为4bit；输出MSE与七任务正确率不能直接混算。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-03e11e5426d79f8f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 DTFMW的density heap对任意整数参数预算都全局最优吗？ 不是。分数knapsack松弛可有最优性，异成本整数增量可能留下预算空隙。本地按原Alg1实现并保留反例，不改成求整数全局最优，也不把分配器小测试当LLM压缩验证。 教学例：预算5，有cost4/value5与cost5/value6两个rank增量，density heap先取前者得到5，但整数最优可取后者得到6。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4c52b297d59063da">DTFMW的density heap对任意整数参数预算都全局最优吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afisher-allocation">Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Twente</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。分数knapsack松弛可有最优性，异成本整数增量可能留下预算空隙。本地按原Alg1实现并保留反例，不改成求整数全局最优，也不把分配器小测试当LLM压缩验证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预算5，有cost4/value5与cost5/value6两个rank增量，density heap先取前者得到5，但整数最优可取后者得到6。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35589v1">原论文</a> · <a href="../../../../foundation-models/2611.35589-fisher-allocation/">实现解读</a> · <a href="#qa-4c52b297d59063da">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:duomi" data-paper-title="DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers 基础模型 Huawei Foundation Model Lab 2026-11-25 两次调用共享expert FFN，但attention、router与normalization独立。仅看总体expert使用分布会漏掉每个token全部换expert的情况；仅看逐token变化又可能允许两轮偏好不同子池。DuoMI分别限制聚合round–expert依赖和token条件下的round–expert依赖，训练使用全部expert的softmax而非无梯度的硬Top-k集合。 成本过高，不复现（审查 DONE），指完整论文实验矩阵；本地默认诊断为激活下界梯度而显式使用D区间[.5,.8]，不是调参求能力收益；PairedSharedExperts确实用两个独立router/LayerNorm读取连续状态，两轮调用同一GELU FFN expert池，稀疏Top-k派发和原加权不受正则改变。duomi_penalty读取派发前logits，valid token对齐，按8序列分组并真实反传。仅FFN耦合组件，无attention/因果语言模型、全局负载均衡、expert parallel或MindSpeed集成，不能称完整looped Transformer。  条件计算与专家路由 基础模型 推理压缩：权重、KV 缓存与服务带宽 两轮总体expert使用相同，是否每个token都复用expert？ 不一定。不同token的变化可互相抵消，使聚合G=0但逐token D&gt;0。 教学例：第一轮x选A、y选B，第二轮交换；两轮总体各一半A/B，但每个token都换了expert。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
 <span id="paper-foundation-models-duomi-d6b64757" class="ar-learning-paper-anchor"></span>

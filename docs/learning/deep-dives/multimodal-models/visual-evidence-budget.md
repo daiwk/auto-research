@@ -7,7 +7,7 @@ hide:
 
 # 少看、晚看还是再看：把视觉预算放到正确阶段
 
-[多模态](../index.md) · 更新 2026-11-12 · 18 篇主题资料 / 8 篇重点对照
+[多模态](../index.md) · 更新 2026-11-30 · 20 篇主题资料 / 10 篇重点对照
 
 视觉预算不只有token数。StackTok选择已编码证据，PACE提前分配输入分辨率，ViMoD保留可恢复细节，Frames-on-Demand按需取帧，AdaLoop多算已有视觉状态，OmniKVQuant减少每份cache的位宽。必须同时追踪信息是否还在、哪段成本已支付。
 
@@ -33,6 +33,8 @@ hide:
 | [OmniKVQuant: KV Cache Quantization for Omni-LLMs](../../../foundation-models/2609.11582-omnikvquant/README.md) · [原始来源](https://arxiv.org/abs/2609.11582)<br>章节：背景与主要改动、复现边界 | key按短时间窗设量化范围，value按模态独立旋转，降低KV表示位宽。 | 压缩cache数值与减少cache条目不同；本地2-bit NumPy reference无真实GPU kernel加速证据。 |
 | [Rethinking in Spikes: Mitigating Hallucinations in MDLMs with Step-Aware Decoding](../../../multimodal-models/2611.12901-steprefine/README.md) · [原始来源](https://arxiv.org/abs/2611.12901v1)<br>章节：核心公式、数据协议与代码映射、结果与复现边界 | 相对已完成历史变化窗口检测mask平均熵尖峰，在mask位置用概率加权embedding额外refine，以新到旧KL稳定度停止，并把k次额外前向计入t-1-k索引。 | 改变的是扩散token语义计算而非多取新图像或重跑视觉encoder；不同于视觉AdaLoop的循环状态。CPU公式不含MDLM、图像或remasking闭环，不证明幻觉benchmark改善。 |
 | [C²-Routing: Complementary Cropping and Compression for Efficient Vision-Language Inference](../../../multimodal-models/2611.14469-c2-routing/README.md) · [原始来源](https://arxiv.org/abs/2611.14469)<br>章节：背景与主要改动、核心公式、结果、负控与边界 | 在裁剪/整图压缩之间先提议动作，再用原/缩输入联合正确性H−B与validation固定FLOPs比决定是否回退。 | PACE依据图像语义密度/局部细节分配budget并融合注意力选token；C²额外建模信息减少相对原图造成的正确率损益。本地没有学习风险头，不能以代数门控宣称超越PACE checkpoint结果。 |
+| [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](../../../foundation-models/2611.35456-memryoshka/README.md) · [原始来源](https://arxiv.org/abs/2611.35456v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界 | 问题未知时把视觉token写成嵌套码，共享价格分配帧/token/精度；存储和读出预算分离。 | ViMoD保留原Fine KV供生成中回取，Memryoshka截去的旧bit永久消失；前缀期望重建误差最优不保证QA最优。本地只数值codec/price核，无视觉encoder或reader。 |
+| [Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs](../../../foundation-models/2611.35551-four-token-waldo/README.md) · [原始来源](https://arxiv.org/abs/2611.35551v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 四个连续prefix通过SFT引导冻结VLM，一轮提出全部crop，下一轮并行检查，再聚合。 | ViMoD生成中按需恢复Fine KV；Waldo一次承诺crop后真实重新编码，固定的是三轮拓扑而非crop。小prefix参数并不免去8×A100训练配方；仅审查不实现替代crop能力。 |
 
 </div>
 
@@ -61,6 +63,18 @@ StepRefine在多模态扩散的mask token输入上保留概率加权语义，以
 PACE的APC/DDAE问如何分配视觉预算和保留证据，C²-Routing问当前缩减相对原图是否产生可补救伤害以及节省是否值得。高缩减错误率可能来自两边共同失败，也可能被缩减收益抵消；因此不能用错误率代替H−B。实际收益还依赖外部风险预测校准与validation固定策略，公式正确并不表示已训练可靠路由。
 
 对照来源：[c2-routing](../../../multimodal-models/2611.14469-c2-routing/README.md) · [pace-vlm](../../../reproductions/2608.27206-pace-vlm/README.md)
+
+### 变粗与可恢复细节，是两种不同承诺
+
+实读ViMoD：DART形成持久Coarse KV但原Fine KV保留，TRACE按已生成文本的因果状态HOLD或替换活动细节集；少激活不代表少存。Memryoshka在未来问题未知时把token编码成Gaussian区间均值重建的PCA前缀，涨价只允许截断或删除，已经删去的bit不可由读出恢复。它以长期存储换时间覆盖，ViMoD以Fine KV保留换按需精读。两者预算不可直接相乘：Memryoshka的e(r)只度量Gaussian/PCA surrogate，固定价最优也只是utility减字节价，不是问答最优。真实精度还需编码器、检索与冻结reader。此次只有CPU小数值codec和price/header检查，完整7B长视频矩阵高成本不复现，不借ViMoD已有CUDA证据。
+
+对照来源：[memryoshka](../../../foundation-models/2611.35456-memryoshka/README.md) · [vimod](../../../multimodal-models/2610.12060-vimod/README.md)
+
+### 固定轮数，不等于固定证据或低训练成本
+
+Waldo将候选区域的决策集中在第一次生成，Inspect各分支共享Turn1 KV却不互相顺序读出，Aggregate再看所有局部发现；训练的四个连续prefix引导这个VLM策略。ViMoD则保留原Fine KV，让TRACE在生成途中根据因果隐状态更新工作集。两者的证据访问和学习方式不同：一个提前承诺后并行重新编码，一个按后续需求恢复已保留细节。四个prefix只有20.5–28.7KB不代表只需四token计算，冻结backbone仍参与prefix训练；原配方8×A100、1400三轮轨迹和平均9.2crop。此次明确高成本review-only，不用gold框、固定网格或genericDAG替代搜索，不借其他论文GPU凭据，不把终态决定重新挂TODO。
+
+对照来源：[four-token-waldo](../../../foundation-models/2611.35551-four-token-waldo/README.md) · [vimod](../../../multimodal-models/2610.12060-vimod/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -116,9 +130,37 @@ PACE的APC/DDAE问如何分配视觉预算和保留证据，C²-Routing问当前
 
     对照来源：[c2-routing](../../../multimodal-models/2611.14469-c2-routing/README.md) · [pace-vlm](../../../reproductions/2608.27206-pace-vlm/README.md)
 
+### 保留可截断嵌套码，是否等于仍可恢复所有Fine KV？ {#cross-cross-nov30-memryoshka}
+
+??? note "展开答案与例子"
+
+    **答案：** 不等于。嵌套码保证当前保存前缀能逐级解码，涨价时只截断无需旧帧；已经删去的bit不能复活。ViMoD保留完整Fine KV，付出存储成本换取后续细节恢复。
+
+    **教学例子：** 教学例：保存128bit前缀后不能回答原4096bit码才能区分的细节；ViMoD若原Fine KV仍驻留，则可能再读取相应区域，但仍需可靠路由。
+
+    对照来源：[memryoshka](../../../foundation-models/2611.35456-memryoshka/README.md) · [vimod](../../../multimodal-models/2610.12060-vimod/README.md)
+
+### Waldo固定三轮与ViMoD动态回取，是否都只是同一种裁图工具？ {#cross-cross-nov30-four-token-waldo}
+
+??? note "展开答案与例子"
+
+    **答案：** 不是。Waldo定义了prefix学习、一次提出全部crop、并行Inspect和联合Aggregate；ViMoD定义了保留Fine KV与生成中因果路由。工具能裁出像素不证明这些策略、学习与读取合同已实现。
+
+    **教学例子：** 教学例：先给出正确框再调用crop工具，既跳过Waldo的候选提出，也没有ViMoD的因果工作集更新。
+
+    对照来源：[four-token-waldo](../../../foundation-models/2611.35551-four-token-waldo/README.md) · [vimod](../../../multimodal-models/2610.12060-vimod/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 收录Google/JHU 11月26日首发Waldo，明确四prefix学习与固定三轮访问机制。8×A100原配方成本过高，不复现（审查 DONE）；无本地crop/训练模块或指标，不推定公告日。
+
+涉及：[four-token-waldo](../../../foundation-models/2611.35551-four-token-waldo/README.md) · [vimod](../../../multimodal-models/2610.12060-vimod/README.md)
+
+**2026-11-30** · 新增11月26日首发、11月30日API捕获的Memryoshka，区分不可逆前缀截断与ViMoD保留Fine KV。仅CPU数值机制，真实视频问答完整矩阵成本过高，不复现（审查 DONE）；不推定公告日。
+
+涉及：[memryoshka](../../../foundation-models/2611.35456-memryoshka/README.md) · [vimod](../../../multimodal-models/2610.12060-vimod/README.md)
 
 **2026-11-12** · 增加联合正确性风险与validation成本效用轴，区别如何保留视觉证据和是否值得回退；CPU仅执行策略核，未训练视觉路由，完整18数据集矩阵不复现。
 
@@ -132,7 +174,7 @@ PACE的APC/DDAE问如何分配视觉预算和保留证据，C²-Routing问当前
 
 覆盖 16 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 18 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 20 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -154,6 +196,8 @@ PACE的APC/DDAE问如何分配视觉预算和保留证据，C²-Routing问当前
 - [Look Back, Think Ahead: Visual Memory on Demand for Efficient Multimodal Reasoning](../../../multimodal-models/2610.12060-vimod/README.md)
 - [Rethinking in Spikes: Mitigating Hallucinations in MDLMs with Step-Aware Decoding](../../../multimodal-models/2611.12901-steprefine/README.md)
 - [C²-Routing: Complementary Cropping and Compression for Efficient Vision-Language Inference](../../../multimodal-models/2611.14469-c2-routing/README.md)
+- [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](../../../foundation-models/2611.35456-memryoshka/README.md)
+- [Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs](../../../foundation-models/2611.35551-four-token-waldo/README.md)
 
 </details>
 

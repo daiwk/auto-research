@@ -633,6 +633,7 @@
 
 ### 上下文、状态与分支管理
 
+- [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../2611.35443-memory-descendant/README.md)（`memory-descendant`）：源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。
 - [Cache Engineering for Agents](../2610.28577-cache-engineering/README.md)（`cache-engineering`）：删改早期对话文本会使后续KV失效，重prefill又产生费用。作者保留逻辑文本，直接drop旧工具响应的KV，必要时repos重设保留键的位置；缓存状态取决于操作发生的历史，不能只根据最终token前缀判断是否可复用。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [Context Language Models](../2609.37725-context-lm/README.md)（`context-lm`）：把上下文视为模型可直接编辑的文件，使保留、删除和重组信息成为模型行为，而不是外部 harness 的固定策略；多 Agent 各自维护 context file，服务端从第一个不匹配 token 起重新 prefill。
 - [Continuous Context Management](../2609.35540-ccm/README.md)（`ccm`）：每轮输出动作和更新后的有界 memory；下一轮只读原任务、memory 与最新 observation，并用完整历史只在训练侧提供 privileged distillation。
@@ -679,3 +680,7 @@
 ### 安全与权限边界
 
 - [LLM Agent Authorization Across Context Compaction](../2611.32194-compaction-authorization/README.md)（`compaction-authorization`）：request-derived authorizer假定request slot是用户所说，压缩却可能把模型对用户、工具和注入文本的转述放回user角色。更强的摘要器不能凭字面区分格式一致的真/伪记录。
+
+### 自主软件缺陷发现与修复
+
+- [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../2611.35250-swe-sweep/README.md)（`swe-sweep`）：常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

@@ -7,7 +7,7 @@ hide:
 
 # 视觉证据预算：选 Token、选帧与按需回看
 
-[多模态](index.md) / 72 个问题 · 18 篇论文
+[多模态](index.md) / 80 个问题 · 20 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">72 个问题 · 18 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">80 个问题 · 20 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 只训练四个token为什么不意味着低成本四token推理？ 四个是连续prefix的可训练向量数；冻结VLM仍需看原图、提出多crop、并行编码检查并汇总长文本。训练梯度还须经过冻结backbone回到prefix。 教学例：只调整四个相机旋钮，不等于拍摄、冲洗与比较几十张照片的工作消失。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<span id="paper-foundation-models-four-token-waldo-5b922454" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b1d5106f26d20795">只训练四个token为什么不意味着低成本四token推理？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>四个是连续prefix的可训练向量数；冻结VLM仍需看原图、提出多crop、并行编码检查并汇总长文本。训练梯度还须经过冻结backbone回到prefix。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：只调整四个相机旋钮，不等于拍摄、冲洗与比较几十张照片的工作消失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-b1d5106f26d20795">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 固定三轮是否意味着crop框与数量也是固定的？ 不是。三轮计算拓扑固定，但第一次生成会根据图像与问题选择crop数量、位置和zoom；第二轮彼此独立检查patch，第三轮联合发现生成答案。不能用固定网格或gold boxes替代策略。 教学例：找Waldo可提出八个候选区域，数细小物体可能需要另一组区域；两次都走Propose/Inspect/Aggregate三轮。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c4c711b9f87c9c94">固定三轮是否意味着crop框与数量也是固定的？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。三轮计算拓扑固定，但第一次生成会根据图像与问题选择crop数量、位置和zoom；第二轮彼此独立检查patch，第三轮联合发现生成答案。不能用固定网格或gold boxes替代策略。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：找Waldo可提出八个候选区域，数细小物体可能需要另一组区域；两次都走Propose/Inspect/Aggregate三轮。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-c4c711b9f87c9c94">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 这个并行搜索与ViMoD按需回看有何关键区别？ 本文第一轮承诺所有crop，再并行看局部；ViMoD的TRACE在生成中依据已生成因果状态改变Fine KV工作集，并保留原Fine KV。两者的信息访问时间与训练机制不同。 教学例：先列所有待放大区域再分工检查，与解释到一半发现新需求再取回细节，是两种搜索决策。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-af9eb7f4d8ffa651">这个并行搜索与ViMoD按需回看有何关键区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>本文第一轮承诺所有crop，再并行看局部；ViMoD的TRACE在生成中依据已生成因果状态改变Fine KV工作集，并保留原Fine KV。两者的信息访问时间与训练机制不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先列所有待放大区域再分工检查，与解释到一半发现新需求再取回细节，是两种搜索决策。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-af9eb7f4d8ffa651">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:four-token-waldo" data-paper-title="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs 基础模型 Google / Johns Hopkins University 2026-11-26 高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，四token指参数数量，不是只做四token计算。 审查 DONE / 成本过高，不复现。审查 DONE / 成本过高，不复现。本页仅原文方法与成本审查；没有本地prefix训练、裁图Agent或指标，不注册可执行方法。无本地模型、训练或推理模块。只保留固定论文、原图与双语方法/教学资料。不存在用gold boxes、gold计划、随机prefix或固定crop夹具替代搜索能力的实现；无CUDA路径、GPU回执或Evolve映射。  视觉证据预算 固定三轮搜索 连续prefix学习 冻结VLM 多模态 视觉证据预算：选 Token、选帧与按需回看 本库为何只审查而不交一个便宜裁图Agent？ 定义性机制包括四prefix的SFT、冻结VLM真实搜索与跨分支汇总。原文8×A100、1400三轮样本与多模型五基准完整实验超出预算；固定crop夹具或DAG调度不能替代它。高成本决定是审查DONE，不是自动重试TODO。 教学例：手工给出Waldo真实框后让程序裁图，即使裁剪像素完全正确，也没有学会看图提出候选，且会泄露gold。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ee966915a44fc5c3">本库为何只审查而不交一个便宜裁图Agent？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afour-token-waldo">Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Google / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>定义性机制包括四prefix的SFT、冻结VLM真实搜索与跨分支汇总。原文8×A100、1400三轮样本与多模型五基准完整实验超出预算；固定crop夹具或DAG调度不能替代它。高成本决定是审查DONE，不是自动重试TODO。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：手工给出Waldo真实框后让程序裁图，即使裁剪像素完全正确，也没有学会看图提出候选，且会泄露gold。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35551v1">原论文</a> · <a href="../../../../foundation-models/2611.35551-four-token-waldo/">实现解读</a> · <a href="#qa-ee966915a44fc5c3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 Memryoshka为什么同时列存储预算和读出预算？ 存储决定未来还可找回哪些视频证据，读出决定这次问题送给冻结VLM多少位置。7.2MB长期码可以包含许多帧，但每次只选1000位置；压缩存储不等于减少同样比例的LLM计算。 教学例：档案柜可放一百页压缩记录，每次桌面只展开十页；柜子大小与这次阅读量是两个约束。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<span id="paper-foundation-models-memryoshka-96e2c924" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8a523cdd6bff227b">Memryoshka为什么同时列存储预算和读出预算？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>存储决定未来还可找回哪些视频证据，读出决定这次问题送给冻结VLM多少位置。7.2MB长期码可以包含许多帧，但每次只选1000位置；压缩存储不等于减少同样比例的LLM计算。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：档案柜可放一百页压缩记录，每次桌面只展开十页；柜子大小与这次阅读量是两个约束。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-8a523cdd6bff227b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 嵌套码为什么不能用区间中点代替Gaussian条件均值？ 条件均值使各bit的预期误差下降递减，按方差乘bit收益排序时高位先于同分量低位；中点解码下第二bit可能比第一bit更有价值，会破坏这个前缀次序与逐预算最优证明。 教学例：标准Gaussian第一个符号bit用条件均值正负sqrt(2/pi)，恢复约0.6366方差；有限区间中点不是同一重建。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e8f3088f03337ae7">嵌套码为什么不能用区间中点代替Gaussian条件均值？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>条件均值使各bit的预期误差下降递减，按方差乘bit收益排序时高位先于同分量低位；中点解码下第二bit可能比第一bit更有价值，会破坏这个前缀次序与逐预算最优证明。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：标准Gaussian第一个符号bit用条件均值正负sqrt(2/pi)，恢复约0.6366方差；有限区间中点不是同一重建。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-e8f3088f03337ae7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 Memryoshka截去的旧bit能像ViMoD的Fine KV那样再取回吗？ 不能。ViMoD仍保存原Fine KV并在生成中恢复活动细节；Memryoshka涨价后只保留当前前缀，丢掉的bit不再存在，也不回看原帧重编码。两者节约的是不同存储/活动工作集预算。 教学例：保存整张原图但暂不展开标签，和只留下低精度标签缩略信息不同；后者不能靠检索索引恢复未存小字。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f46f3e4b6f25ff91">Memryoshka截去的旧bit能像ViMoD的Fine KV那样再取回吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。ViMoD仍保存原Fine KV并在生成中恢复活动细节；Memryoshka涨价后只保留当前前缀，丢掉的bit不再存在，也不回看原帧重编码。两者节约的是不同存储/活动工作集预算。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：保存整张原图但暂不展开标签，和只留下低精度标签缩略信息不同；后者不能靠检索索引恢复未存小字。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-f46f3e4b6f25ff91">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:memryoshka" data-paper-title="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs 基础模型 University of Toronto / Vector Institute / University Health Network 2026-11-26 流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 核心机制诊断。复现级别：CPU L1 核心机制诊断。只执行给定数值的渐进编码和价格分配；没有视觉编码器、视频问答或模型能力结果。ProgressiveCodec读取显式PCA基、均值和标准差，执行真实量化bit序列、任意前缀截断与区间均值解码；allocate_at_price执行固定价token/frame判定；fit_price计算格式字节并涨价。importance和novelty是外部数值输入，不伪装为运行过视觉attention或LongCLIP。未实现检索reader、模型PCA拟合、完整memory文件读写或真实压缩部署。  视觉证据预算 流式视频记忆 渐进量化 存储与读出隔离 多模态 视觉证据预算：选 Token、选帧与按需回看 本地price与bit枚举测试通过，能证明千倍省显存又不损失问答吗？ 不能。测试检验给定数值的Gaussian编码与utility surrogate分配，格式字节算术不是进程显存；没有真实视觉encoder、LongCLIP、reader或问题答案。PCA期望误差与问答准确率也不是同一目标。 教学例：用二维正交基枚举全部bit分配可确认排序正确，但不能说明真实视频里唯一出现一秒的路牌仍能被7B模型读出。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9807bd446d5137e2">本地price与bit枚举测试通过，能证明千倍省显存又不损失问答吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amemryoshka">Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Toronto / Vector Institute / University Health Network</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。测试检验给定数值的Gaussian编码与utility surrogate分配，格式字节算术不是进程显存；没有真实视觉encoder、LongCLIP、reader或问题答案。PCA期望误差与问答准确率也不是同一目标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：用二维正交基枚举全部bit分配可确认排序正确，但不能说明真实视频里唯一出现一秒的路牌仍能被7B模型读出。</p>
+<p class="ar-learning-sources">依据：结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35456v1">原论文</a> · <a href="../../../../foundation-models/2611.35456-memryoshka/">实现解读</a> · <a href="#qa-9807bd446d5137e2">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:c2-routing" data-paper-title="C²-Routing: Complementary Cropping and Compression for Efficient Vision-Language Inference" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/visual-evidence-budget" data-search="C²-Routing: Complementary Cropping and Compression for Efficient Vision-Language Inference 多模态大模型 Leiden University 2026-11-10 小目标或局部文字适合裁剪放大，全局关系与分布式证据更需要保留整图。C²-Routing 用冻结 SmolVLM-500M 提取共享图文特征，学习裁剪或压缩选择；裁剪由 Grounding DINO-tiny 定位，压缩分支选择 256/512 视觉 token 预算。安全门不只预测“缩减输入会不会错”，而是联合预测原图与缩减图的正确性。两者都错时回退无济于事，缩减反而改善时回退还会损失收益；风险须将这两种情况区分开。 对本轮单卡短预算，成本过高，不复现（审查 DONE）；本地 42/43/44 合成概率诊断核对 (H-B) 与正确率差的代数等价、收益抵扣、共享失败不应自动触发回退、等号接受和 dataset-macro 成本比。L1 CPU 策略算子，不是已训练视觉路由器。本地实现联合正确性风险和 validation 成本效用判据，不提供 SmolVLM、Grounding DINO、风险分类器或真实 VQA 结果。reduction_risk 执行四状态风险；validation_cost_ratio 只接收标明 validation 的 FLOPs 与数据集 ID；  多模态推理效率 输入裁剪压缩与风险路由 多模态 视觉证据预算：选 Token、选帧与按需回看 C²-Routing为什么不总是裁剪得越小越好？ 裁剪能放大小目标与局部文字，却会删掉跨区域关系和背景证据；压缩保留整图布局但可能损失微小细节。应按图像和问题选择，计算少本身不保证回答正确。 教学例：读取船身编号适合局部裁剪；判断船是否位于两岸之间则需要保留更大的全景。 2026-11-12">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 视觉证据预算：选 Token、选帧与按需回看</a></p>
 <span id="paper-multimodal-models-c2-routing-e0d30eb8" class="ar-learning-paper-anchor"></span>

@@ -7,7 +7,7 @@ hide:
 
 # DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？
 
-[搜广推](../index.md) · 更新 2026-11-26 · 77 篇主题资料 / 9 篇重点对照
+[搜广推](../index.md) · 更新 2026-11-30 · 78 篇主题资料 / 10 篇重点对照
 
 比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。
 
@@ -34,6 +34,7 @@ hide:
 | [DNA: Unlocking Depth Scaling in CTR Models](../../../recommendation-components/2611.25659-dna/README.md) · [原始来源](https://arxiv.org/abs/2611.25659v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | DNA把请求U与历史S组成候选无关的双流：每层请求和候选F分别读取同一组历史K/V，随后历史token再反向读取刚更新的U。这样下一层看到的是受当前请求塑形的历史，而不是每层重投影同一S0。请求与历史状态可在同一请求的所有候选间共享。 | LONGER先用少量query读取长历史，后续主要在压缩token上计算；DNA不靠删掉历史token，而让每个历史token从少量请求token吸收上下文，下一层继续读更新后的完整S。两者都关注候选共享，但共享的对象和更新时机不同；本地诊断不提供二者推荐指标胜负。 |
 | [LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation](../../../recommendation-components/2611.32590-lazunirec/README.md) · [原始来源](https://arxiv.org/abs/2611.32590v1)<br>章节：与已有方法的关系、结果、负控与边界 | 执行Eq7低秩任务投影、Eq10/11 sparse shared/private输出组合、Eq12–14 EMA evidence/相对权重/停止梯度及Eq15–17请求内MaxSim/KL，并用真实autograd验证参数路径。输入router scores/expert outputs/已探测gradient与interest probabilities是显式张量，不虚构未给细节的条件router或概率头。未实现完整Transformer/RMSNorm/attention mask、embedding、场景数据管线、expert网络、MoE z-loss、训练调度与部署；因此不是完整模型、正式benchmark或Evolve算子。 | OneTrans-V2用阶段隔离token共享因果用户上下文，精排向预排传递中心化logits/sigmoid信号；LazUnirec关注召回与排序的梯度冲突，用task-private LoRA/expert及方向可靠性区分更新，并向检索蒸馏请求内softmax分布。共享上下文不等于所有参数完全共用，独立任务参数也不自动保证梯度正交。旧OneTrans-V2公开MovieLens链路是concept demo，本批则只验局部算子，不能比较二者的代理能力分数。 |
 | [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../../recommendation-components/2611.33628-camar/README.md) · [原始来源](https://arxiv.org/abs/2611.33628v1)<br>章节：与已有方法的关系、结果、负控与边界 | 只实现给定per-domain state/candidate张量上的Eq5–7、9–15：真实两层PCN、双线性factor、单层active-only MHA、域gate/classifier、GRL、正交和sampled-softmax。没有多模态encoder、RQ-VAE/语义码本、item/history backbone、Eq8 task-level冷启动Lcf、完整LTN或三阶段训练器；因此不宣称完整CAMAR。bias-free factor、MHA细节/MLP隐藏宽度等原文未唯一给出，显式采用本地参考配置。 | LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调权；CAMAR对song/playlist/podcast域显式拆invariant/specific，并只让invariant跨域。前者主要控制共享参数更新冲突，后者同时限制表示流动和域可辨识性。梯度稳定不等于域不变，内积正交也不等于统计独立；两者的私有数据与本地合成诊断都不能支持直接胜负比较。 |
+| [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../../recommendation-components/2511.21095-tesr/README.md) · [原始来源](https://arxiv.org/abs/2511.21095v3)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与资源决定 | 保留生产双塔，按action精确ID与候选到共享history的HSTU交互互补，以请求级复用/fusedkernel/AOT实现ESR服务；本地只读审查。 | SIM先搜索相关子历史减少精建模输入；TESR复用候选无关history编码并优化候选相关执行。共享K/V不消除NLd算术，模型核QPS下降与服务QPS上升可同时发生。 |
 
 </div>
 
@@ -74,6 +75,12 @@ OneTrans-V2用阶段隔离token共享因果用户上下文，精排向预排传�
 LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调权；CAMAR对song/playlist/podcast域显式拆invariant/specific，并只让invariant跨域。前者主要控制共享参数更新冲突，后者同时限制表示流动和域可辨识性。梯度稳定不等于域不变，内积正交也不等于统计独立；两者的私有数据与本地合成诊断都不能支持直接胜负比较。
 
 对照来源：[camar](../../../recommendation-components/2611.33628-camar/README.md) · [lazunirec](../../../recommendation-components/2611.32590-lazunirec/README.md)
+
+### 省历史长度与省重复执行，不是同一个复杂度结论
+
+SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR大量候选下保留双塔，新增action级author-ID精确匹配与候选到固定history的HSTU-derived注意力。它共享history编码和K/V，候选仍各有query，算术仍NLd；融合tile避免NL中间矩阵落盘。不能把它改成softmax或廉价标量打分再声称生产co-design复现。v3Basic模型推理QPS下降36%但端到端replay请求QPS升3.1%，不同协议不能硬比；真实BasicA/B与AdvancedlaunchpackageA/B必须分开归因。完整链路私有logs/weights与服务资产不可得，计算卡数/小时未知；reviewDONE/privateassets并非硬标高成本，也没有本地scorer或GPU结果。
+
+对照来源：[tesr](../../../recommendation-components/2511.21095-tesr/README.md) · [sim](../../../reproductions/2006.05639-sim/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -149,9 +156,23 @@ LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调
 
     对照来源：[camar](../../../recommendation-components/2611.33628-camar/README.md) · [lazunirec](../../../recommendation-components/2611.32590-lazunirec/README.md)
 
+### TESR与SIM都读target-aware历史，省成本的方法有什么不同？ {#cross-cross-nov30-tesr}
+
+??? note "展开答案与例子"
+
+    **答案：** SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。
+
+    **教学例子：** 教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。
+
+    对照来源：[tesr](../../../recommendation-components/2511.21095-tesr/README.md) · [sim](../../../reproductions/2006.05639-sim/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 保护补录Meta2025原始首发的TESRv3修订，核真实两组生产A/B并限制Advanced包归因；区分SIM检索压缩与TESR执行复用、模型/服务QPS。私有资产不可得终态未复现，成本未知，无本地代码/指标。
+
+涉及：[tesr](../../../recommendation-components/2511.21095-tesr/README.md) · [sim](../../../reproductions/2006.05639-sim/README.md)
 
 **2026-11-26** · 只实现给定per-domain state/candidate张量上的Eq5–7、9–15：真实两层PCN、双线性factor、单层active-only MHA、域gate/classifier、GRL、正交和sampled-softmax。没有多模态encoder、RQ-VAE/语义码本、item/history backbone、Eq8 task-level冷启动Lcf、完整LTN或三阶段训练器；因此不宣称完整CAMAR。bias-free factor、MHA细节/MLP隐藏宽度等原文未唯一给出，显式采用本地参考配置。
 
@@ -177,7 +198,7 @@ LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调
 
 覆盖 73 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 77 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 78 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -258,6 +279,7 @@ LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调
 - [DNA: Unlocking Depth Scaling in CTR Models](../../../recommendation-components/2611.25659-dna/README.md)
 - [LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation](../../../recommendation-components/2611.32590-lazunirec/README.md)
 - [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../../recommendation-components/2611.33628-camar/README.md)
+- [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../../recommendation-components/2511.21095-tesr/README.md)
 
 </details>
 

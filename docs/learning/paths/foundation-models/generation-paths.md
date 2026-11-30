@@ -7,7 +7,7 @@ hide:
 
 # 生成路径：草稿验证、并行去噪与少步迭代
 
-[基础模型](index.md) / 72 个问题 · 18 篇论文
+[基础模型](index.md) / 76 个问题 · 19 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">72 个问题 · 18 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">76 个问题 · 19 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 奖励只在干净样本上算，为什么还要独立重噪？ 生成端点后有可微reward gradient，但待更新velocity的输入是中间噪声状态。SERF用预训练corruption kernel独立构造这些状态，让同一端点梯度监督多个训练目标，不保存或反传完整rollout。 教学例：固定端点x1=2、t=0.5，两份独立noise为0和2，则xt=1和2；同一端点奖励导数可配两次不同状态回归。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<span id="paper-foundation-models-serf-2e60d5d4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8d95d805eef29206">奖励只在干净样本上算，为什么还要独立重噪？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>生成端点后有可微reward gradient，但待更新velocity的输入是中间噪声状态。SERF用预训练corruption kernel独立构造这些状态，让同一端点梯度监督多个训练目标，不保存或反传完整rollout。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：固定端点x1=2、t=0.5，两份独立noise为0和2，则xt=1和2；同一端点奖励导数可配两次不同状态回归。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-8d95d805eef29206">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 SERF为什么要detach整个target，且时间采样为何用sqrt(U)？ 只更新当前velocity，reference和端点reward gradient均是固定回归目标；否则会更新错误对象或引入额外高阶/轨迹梯度。默认p(t)=2t的CDF是t²，所以inverse CDF为sqrt(U)，不是均匀t。 教学例：U=0.25得到t=0.5。若直接取t=0.25，就把偏低噪声的训练采样改成均匀时间，尽管shape仍能通过。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-178f952bd246bdca">SERF为什么要detach整个target，且时间采样为何用sqrt(U)？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只更新当前velocity，reference和端点reward gradient均是固定回归目标；否则会更新错误对象或引入额外高阶/轨迹梯度。默认p(t)=2t的CDF是t²，所以inverse CDF为sqrt(U)，不是均匀t。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：U=0.25得到t=0.5。若直接取t=0.25，就把偏低噪声的训练采样改成均匀时间，尽管shape仍能通过。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-178f952bd246bdca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？ 不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。 教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1a14baf1cf120bee">SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-1a14baf1cf120bee">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 二维常速度flow的loss下降证明SD3.5奖励或图像质量提升吗？ 不能。它只验证条件重噪、梯度隔离、目标与解析导数；没有SD3.5、图像数据或学到的reward。SERF自身是SOC梯度的近似，其正对齐命题有条件，surrogate下降不保证任意真实reward上升。 教学例：dotx=mu+theta与线性reward给出梯度2(theta-a)，单步可精确下降；真实图像model的transport Jacobian可能不满足同样条件。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e6e876c526d68d36">二维常速度flow的loss下降证明SD3.5奖励或图像质量提升吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aserf">Simple Endpoint Reward Finetuning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · University of Oxford / AITHYRA</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。它只验证条件重噪、梯度隔离、目标与解析导数；没有SD3.5、图像数据或学到的reward。SERF自身是SOC梯度的近似，其正对齐命题有条件，surrogate下降不保证任意真实reward上升。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：dotx=mu+theta与线性reward给出梯度2(theta-a)，单步可精确下降；真实图像model的transport Jacobian可能不满足同样条件。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36026v1">原论文</a> · <a href="../../../../foundation-models/2611.36026-serf/">实现解读</a> · <a href="#qa-e6e876c526d68d36">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:narrow-spec" data-paper-title="NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding 基础模型 NVIDIA 2026-11-18 把DFlash/EAGLE-3的整个残差宽度设为目标的二分之一或四分之一，并从头训练窄草稿；边界adapter连接目标hidden和共享词表。DFlash输出adapter可与目标head相乘，EAGLE-3输入adapter可折进embedding。head数量和head维度保持不变，因此KV cache不因残差流变窄而自动缩小。Fixed-v1 source. 不是完整模型. 完整实验：成本过高，不复现（审查 DONE）。本地生成小张量/接口案例仅为诊断，不是公开能力benchmark；l1_mechanism组件；不是完整模型. 完整实验：成本过高，不复现（审查 DONE）。仅实现两种边界折叠及输入/输出、hidden梯度一致性；不构造或训练DFlash/EAGLE-3，不运行目标模型、token接受/拒绝或SGLang。量化不交换负控使用说明性均匀量化，不冒充论文NVFP4内核。  推理与系统效率 推测解码与权重折叠 基础模型 生成路径：草稿验证、并行去噪与少步迭代 只缩词表head是否等于NarrowSpec？ 不是。该方法缩整个残差流，包括读写残差的attention/MLP投影；词表head折叠只是边界处理。 教学例：只把head低秩化仍保留原宽度的每层MLP，没执行本文主要干预。 2026-11-19">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
 <span id="paper-foundation-models-narrow-spec-9b808416" class="ar-learning-paper-anchor"></span>

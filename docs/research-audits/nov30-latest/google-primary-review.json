@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "metadata_pool": ".cache/nov30-latest/metadata-pool.json",
+  "scope": "Bounded title/author and abstract institution-signal screening of313Nov26first releases plus400other deltas(383newly captured older identities and17changed common records), newly captured Nov30. Primary method/cost review of four selected papers only; not full-method closure of713metadata records.",
+  "announcement_dates_inferred": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "selected": [
+    {
+      "identity": "foundation-models:conformal-unlearning",
+      "source": "https://export.arxiv.org/pdf/2602.03787v2",
+      "capture": ".cache/nov30-latest/google/2602.03787v2.pdf",
+      "source_sha256": "3284d95248963cb579949cd74ce715151662f202ac62dc8475325af42f9445c6",
+      "reviewed_locations": [
+        "Fixed-v2 first-page GoogleResearch/Google byline",
+        "Sections3.1/3.2 Algorithm1 and Eq6",
+        "Section4 revised operational/evaluation verifier configuration",
+        "AppendixB.1/B.2/B.3 iteration counts,datasets,TPU/API cost",
+        "Fixed-v1 first page and Eq6 comparison"
+      ],
+      "decision": "Historical Google v2 revision review-only; high cost terminal not reproduced, no quantile/fake-verifier substitute",
+      "not_implemented": [
+        "LLM generation/refinement",
+        "operational verifier",
+        "calibration data/guarantee validation",
+        "training baselines",
+        "local inference/training metrics"
+      ],
+      "method_limits": [
+        "first publication2026-02-03T17:46:50Z;v2updated2026-11-26T06:06:53Z;announcement unknown",
+        "v2Eq6 1-alpha-epsilon versus v1(1-alpha)(1-epsilon)",
+        "v2 following alpha adjustment still old; direct algebra conflict flagged in both languages, not silently corrected into a theorem",
+        "v1 up-to93%unlearning-error reduction differs from v2 average~58%forget-quality improvement",
+        "operational verifier Gemini2Flash and3independent evaluation judges in v2;10learner/verifier pairs",
+        "output filtering is not removal of training influence from weights"
+      ],
+      "source_route": "Standard arxiv fixed-v2 PDF and HTML returned404; one export.arxiv.org fixed-v2 PDF alternative succeeded, actual byline/version checked"
+    },
+    {
+      "identity": "foundation-models:memryoshka",
+      "source": "https://arxiv.org/pdf/2611.35456v1",
+      "capture": ".cache/nov30-latest/google/2611.35456v1.pdf",
+      "source_sha256": "ef101d97e519287d120c89b1e81162052933395569928a83970155d7538f91df",
+      "reviewed_locations": [
+        "Title-page byline",
+        "Section3 Eqs3-10",
+        "AppendixA Eqs11-16 and Propositions1-3",
+        "AppendixB/C/E"
+      ],
+      "decision": "CPU L1 progressive codec, fixed-price and price-search numerical kernels; full campaign terminal not reproduced for cost",
+      "not_implemented": [
+        "vision encoder/importance extraction",
+        "LongCLIP embeddings",
+        "model-derived PCA fitting",
+        "query reader/QA",
+        "complete serialized-memory file"
+      ],
+      "method_limits": [
+        "interval means, not midpoints; Gaussian outer tails extend to infinity",
+        "bit prefix optimality only under stated Gaussian/quantizer surrogate",
+        "fixed-price utility optimum is not QA optimum",
+        "24-bit token metadata plus4152-bit frame information; complete format-size arithmetic additionally counts84-byte header,4112-byte novelty buffer,29-byte frame headers",
+        "stored-prefix caps prevent resurrection; no original-frame re-encoding"
+      ]
+    },
+    {
+      "identity": "foundation-models:fisher-allocation",
+      "source": "https://arxiv.org/pdf/2611.35589v1",
+      "capture": ".cache/nov30-latest/google/2611.35589v1.pdf",
+      "source_sha256": "d756781e0b57ff36b9a04124edaeb3d2cb26f20b0e5c988b6679a22a59b75fbe",
+      "reviewed_locations": [
+        "Title-page byline",
+        "Sections2/3 Eqs1/8-13",
+        "AppendixA Algorithm1",
+        "AppendixB Eq36",
+        "Section4.1/full-model cost"
+      ],
+      "decision": "CPU L1 per-example Fisher, DIFW Fair/Total, weighted spectra and DTFMW integer heap; full campaign terminal not reproduced for cost",
+      "not_implemented": [
+        "LLM calibration/backpropagation",
+        "SVD-LLM/Wanda/GPTQ",
+        "adaptive block curves",
+        "model PPL/seven-task comparison"
+      ],
+      "method_limits": [
+        "mean squared per-example gradients is not square of mean gradient",
+        "Fair matches mean compression ratio; Total matches size-weighted parameter budget",
+        "undefined expansion cW<1 is rejected, not silently clipped",
+        "unequal-cost integer heap is not globally optimal; test preserves counterexample",
+        "second-order/Fisher-Hessian/block-diagonal assumptions and DTFMW collapse retained"
+      ]
+    },
+    {
+      "identity": "foundation-models:four-token-waldo",
+      "source": "https://arxiv.org/pdf/2611.35551v1",
+      "capture": ".cache/nov30-latest/google/2611.35551v1.pdf",
+      "source_sha256": "1e7db3d58488f22823b291192ff3803f742f3f73996104144bb8be1e22e1136f",
+      "reviewed_locations": [
+        "Title-page Google/JHU byline",
+        "Section3 three-turn factorization and prefix SFT",
+        "AppendixA TablesS1/S2"
+      ],
+      "decision": "Review-only, high cost not reproduced; no local module or metrics",
+      "method_limits": [
+        "four continuous prefix vectors are trainable, not a four-token compute budget",
+        "all crops chosen in Turn1, independent inspection branches and aggregate context preserve defining policy",
+        "8xA100FSDP,3epochs,batch64,1400three-turn trajectories,average9.2crops",
+        "no gold-box/fixed-grid/DAG substitute; no Evolve promotion"
+      ]
+    }
+  ],
+  "priority_affiliation_checks": [
+    {
+      "id": "2602.03787",
+      "reviewed_version": "v2",
+      "affiliation": "Google Research / Google",
+      "evidence": "Fixed-v2 PDF first-page numbered byline; compared actual v1/v2 PDFs",
+      "selected": true,
+      "reason": "Substantive noisy-bound/evaluation/result revision of historical paper; high-cost review-only"
+    },
+    {
+      "id": "2605.06384",
+      "reviewed_version": "v4",
+      "affiliation": "IRIS-AI, Montefiascone, Italy",
+      "evidence": "Fixed-v4 PDF first-page byline,342-page extended version; no name-inferred Google affiliation",
+      "selected": false,
+      "reason": "General MinMax recurrent-network/automata theory with synthetic tasks and112MOWT; outside this bounded LLM/VLM/agent selection, no high-cost rationale invented",
+      "method_review_complete": false
+    },
+    {
+      "id": "2605.04230",
+      "reviewed_version": "v2",
+      "affiliation": "Mila / Universite de Montreal / Samsung SAIL Montreal",
+      "evidence": "Fixed-v2 first-page byline; RazvanPascanu=Mila/UdeM,notGoogle. Raw version isv2,notv4.",
+      "selected": false,
+      "reason": "General deep-network optimizer, outside current institution-priority addon scope; retained as bounded unselected metadata, not methodDONE or high-cost closure",
+      "method_review_complete": false
+    },
+    {
+      "id": "2611.35077",
+      "reviewed_version": "v1",
+      "affiliation": "Google DeepMind / Centre Borelli ENS Paris-Saclay",
+      "evidence": "Fixed-v1 first-page byline:Guigon,Dixon,Sander affiliation1GoogleDeepMind;Randon-Furling affiliation2CentreBorelli",
+      "selected": false,
+      "reason": "Proxi-adelic real/p-adic universal approximation and continuity/topology architecture theory, not current LLM/VLM/agent-centered scope; no high-cost reason invented",
+      "method_review_complete": false
+    },
+    {
+      "id": "2611.35190",
+      "reviewed_version": "v1",
+      "affiliation": "Anthropic / Anthropic Fellow Program",
+      "evidence": "Fixed-v1 first-page byline; NicholasCarlini not inferred as Google",
+      "selected": false,
+      "reason": "Author-affiliation disambiguation only; broader candidate selection delegated, not full method closure",
+      "method_review_complete": false
+    },
+    {
+      "id": "2611.35250",
+      "reviewed_version": "v1",
+      "affiliation": "Meta FAIR / Meta TBD and university collaborators",
+      "evidence": "Fixed-v1 arXiv HTML author block; PengchengYin=MetaTBD,notGoogle",
+      "selected": false,
+      "reason": "Handed to Meta/root priority review; arxivNov25registration does not erase earlier report identity clues"
+    },
+    {
+      "id": "2611.35551",
+      "affiliation": "Google / Johns Hopkins University",
+      "evidence": "Fixed-v1 PDF first-page numbered affiliations, verified, not name inference",
+      "selected": true
+    },
+    {
+      "id": "2611.36067",
+      "affiliation": "Google Research / Tel Aviv University",
+      "evidence": "Fixed-v1 PDF first-page affiliation2Google Research on all authors",
+      "selected": false,
+      "reason": "General tabular/linear adversarial-MDP theory, not current LLM/VLM/post-training/agent selection; no high-cost rationale fabricated",
+      "capture_retained_outside_batch": "/tmp/nov30-snpo.pdf"
+    },
+    {
+      "id": "2611.35347",
+      "affiliation": "University of British Columbia / Vector Institute",
+      "evidence": "Fixed-v1 PDF names both authors with UBC/Vector, no Google affiliation",
+      "selected": false,
+      "reason": "General image-classifier TTA; no need to expand the bounded accepted foundation scope",
+      "capture_retained_outside_batch": "/tmp/nov30-dynamic-duos.pdf"
+    },
+    {
+      "id": "2611.35388",
+      "affiliation": "UC Berkeley",
+      "evidence": "Fixed-v1 arXiv HTML author block, all four authors UC Berkeley",
+      "selected": false,
+      "reason": "No Google inference from Sergey Levine's name; handed to broader post-training screening"
+    }
+  ],
+  "checks": {
+    "component_test_command": "PYTHONPATH=src ../../.venv/bin/python -m pytest tests/test_nov30_google_components.py -q",
+    "component_tests_passed": 68,
+    "first_attempt": "Without PYTHONPATH the installed root environment could not import this checkout's foundation_models; collection failed before tests, corrected by required source path.",
+    "cuda_paths_added": 0,
+    "model_download_bytes": 0,
+    "dataset_download_bytes": 0,
+    "paid_api_calls": 0,
+    "formal_execution_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+    "formal_metrics_pending_root_freeze": false,
+    "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
+    "all_nine_components_three_seed_elapsed_seconds": 0.18743933364748955,
+    "timing_scope": "all nine CPU components x three seeds, not per-paper time or model throughput",
+    "cross_review_post": "Read fixed PDFs and checked reverse KL/full-vocabulary/per-completion weighting/four-closed-rollout selector; SERF fresh re-noising, p(t)=2t and detached vref+endpoint-gradient target; certificate-containing full-structural-parent topological re-derivation. All three post test files passed. Independent100random Boolean DAGs x8initial roots x8joint corrections=6400audits matched full-rebuild oracle. No blocker; no other-owner source edits."
+  },
+  "cleanup": {
+    "scope": ".cache/nov30-latest/google:12 original disposable full-page previews plus1unlearning-v2preview, after full-page/crop visual inspection",
+    "reclaimed_allocated_kib": 1952,
+    "retained": "four reviewed-paper fixed PDFs plus unlearning-v1 comparison and four affiliation-only PDFs; extraction/fingerprint helpers, original-figure crops/provenance, source/tests/documentation; no model/data caches or other agents' files touched"
+  },
+  "original_figures": {
+    "fixed_pdf_pages": {"2611.35456v1":4,"2611.35589v1":4,"2611.35551v1":4,"2602.03787v2":5},
+    "visually_inspected_full_pages_and_crops": true,
+    "provenance_files": [
+      "docs/foundation-models/2602.03787-conformal-unlearning/assets/provenance.json",
+      "docs/foundation-models/2611.35456-memryoshka/assets/provenance.json",
+      "docs/foundation-models/2611.35589-fisher-allocation/assets/provenance.json",
+      "docs/foundation-models/2611.35551-four-token-waldo/assets/provenance.json"
+    ]
+  }
+}

@@ -7,7 +7,7 @@ hide:
 
 # 轨迹蒸馏：学生、提案与前缀分布
 
-[LLM 后训练](index.md) / 196 个问题 · 49 篇论文
+[LLM 后训练](index.md) / 200 个问题 · 50 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">196 个问题 · 49 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">200 个问题 · 50 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 已经识别缺前提，模型为什么仍可能不弃答？ 识别缺前提与最终是否承诺答案是两种行为。论文认为可解题结果奖励形成了作答先验；同一模型加对称弃答提示后分布改变，提示教师把已有识别信号导向停止编造。单样本更新不是新增数学知识。 教学例：电话题只给第16分钟后的费率，模型指出初始费率缺失，却假设前16分钟免费并算总价；修的是作答边界，不是乘法能力。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<span id="paper-post-training-abstention-opsd-84b9f545" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b8b98bc16b6a8484">已经识别缺前提，模型为什么仍可能不弃答？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>识别缺前提与最终是否承诺答案是两种行为。论文认为可解题结果奖励形成了作答先验；同一模型加对称弃答提示后分布改变，提示教师把已有识别信号导向停止编造。单样本更新不是新增数学知识。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：电话题只给第16分钟后的费率，模型指出初始费率缺失，却假设前16分钟免费并算总价；修的是作答边界，不是乘法能力。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-b8b98bc16b6a8484">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 为什么不能用单token log-ratio或把所有completion token一起平均？ Eq1逐位置求完整词表student到teacher的KL，再按每条completion长度归一，最后rollout等权。单token比值不是精确分布KL；token池平均会让长链权重更大，改变论文目标。teacher需detach。 教学例：一条1token链KL=2，另一条3token链各KL=0；逐链等权loss=1，池化token均值=0.5。它们给不同更新。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-9515eac2880ead31">为什么不能用单token log-ratio或把所有completion token一起平均？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Eq1逐位置求完整词表student到teacher的KL，再按每条completion长度归一，最后rollout等权。单token比值不是精确分布KL；token池平均会让长链权重更大，改变论文目标。teacher需detach。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一条1token链KL=2，另一条3token链各KL=0；逐链等权loss=1，池化token均值=0.5。它们给不同更新。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-9515eac2880ead31">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？ 不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。 教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-6015300271070b4f">AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-6015300271070b4f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 selector返回最大分歧样本后，是否已实现缺前提识别与10步模型训练？ 没有。它只对四条由调用方声明初始化且闭合的外部logits做Eq3排序，不能核prefix来源或文本闭合，也不含模型、采样或judge。相同score按ID排序是本地约定，三seed只验数学核。 教学例：把四条未闭合轨迹的closed标记正确填False会被拒绝；若调用方谎填True，数值接口本身无法验证，不能据此宣称可靠弃答。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-50822d213a342cbd">selector返回最大分歧样本后，是否已实现缺前提识别与10步模型训练？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aabstention-opsd">AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。它只对四条由调用方声明初始化且闭合的外部logits做Eq3排序，不能核prefix来源或文本闭合，也不含模型、采样或judge。相同score按ID排序是本地约定，三seed只验数学核。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把四条未闭合轨迹的closed标记正确填False会被拒绝；若调用方谎填True，数值接口本身无法验证，不能据此宣称可靠弃答。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36016v1">原论文</a> · <a href="../../../../post-training/2611.36016-abstention-opsd/">实现解读</a> · <a href="#qa-50822d213a342cbd">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:vopd" data-paper-title="Verifiable On-Policy Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="Verifiable On-Policy Distillation LLM 后训练 Stanford University 2026-11-23 RLVR只给已采样整条response稀疏结果反馈；OPD给每个访问prefix的完整teacher分布，但该信号未被verifier验证。VOPD先对每组response计算teacher/reference累计log-ratio D，再以population标准差标准化V和D，最小二乘投影得到Pearson相关c。把投影信号乘回σ_D恢复原奖励尺度，然后采用immediate-token近似，在已观察组与prefix固定时，对一个新的假想next-token取全词表条件期望。 完整实验成本过高，不复现（审查 DONE）；多seed不升级机制诊断为能力比较，没有下载数据/权重、生成真实response、训练模型或调用judge。L1核心机制组件，diagnostic only；不是完整LLM训练或能力验证。纯CPU，无CUDA宣传路径，不接Evolve晋级。完整实验成本过高，不复现（审查 DONE）；不自动重试。纯CPU执行masked累计log-ratio之和、population Pearson系数、zero-verifier-variance固定0.25外推fallback、full-vocabulary KL目标/解析logit梯度及条件新token期望。  student-trajectory-distillation CPU机制组件 LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 稀疏verifier如何影响从未采样的token？ 先把response级verifier偏好投影到teacher/reference累计隐式奖励方向，再固定组统计，在每个访问prefix用teacher/reference全词表log-ratio构造局部奖励。它复用已有分布，不是猜未采样response的正确答案。 教学例：组内高D的回答通常答对时c&gt;0，未采样token也会按其teacher/reference log-ratio获得dense梯度；这不代表已验证该token后所有续写。 2026-11-24">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
 <span id="paper-post-training-vopd-e7ca22e5" class="ar-learning-paper-anchor"></span>

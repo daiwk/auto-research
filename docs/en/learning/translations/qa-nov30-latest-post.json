@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:abstention-opsd/premise-recognition-versus-commitment": {
+      "source_sha256": "ffca88e3adacf1b5dcdc7fbecb4474fd8ac7f55e845e19b8e8d2f642b8b9e3dd",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a model recognize a missing premise and still fail to abstain?",
+        "answer": "Premise recognition and answer commitment are different behaviors. The paper attributes part of the gap to an answer-producing prior from solvable-task training. A symmetric abstention prompt shifts the same model's distribution, making the frozen prompted teacher a boundary signal rather than a source of new mathematical facts.",
+        "example": "Teaching example: a phone problem gives only the rate after minute 16. The model notices the missing initial rate but assumes the first 16 minutes are free. The target is commitment, not multiplication skill."
+      }
+    },
+    "qa/post-training:abstention-opsd/completion-equal-full-reverse-kl": {
+      "source_sha256": "106726e872e047ab4dde94e207d3b6c7ff8a1546b8da11e984ea06a6432b7038",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not use one sampled-token ratio or average all completion tokens together?",
+        "answer": "Equation1 sums full-vocabulary student-to-teacher KL per position, normalizes each completion and then averages rollouts equally. A sampled-token ratio is not exact distribution KL; pooled-token reduction overweights long traces. Teacher targets must be detached.",
+        "example": "Teaching example: one 1-token completion has KL 2 and one 3-token completion has zero KL. Equal-response loss is 1; pooled-token loss is 0.5, producing a different update."
+      }
+    },
+    "qa/post-training:abstention-opsd/gkd-state-axis-versus-prompted-selfteacher": {
+      "source_sha256": "5b0466449fcbd1638ef9f184c22b2c15df8bad45af79206dca0ac97783b75b2d",
+      "reviewed": true,
+      "fields": {
+        "question": "Is AbstentionOPSD just GKD with one example instead of many?",
+        "answer": "No. GKD separates student-visited states from divergence choice. This paper additionally fixes a prompted self-teacher, full reverse KL and concentrated initial disagreement. A KL kernel cannot establish on-policy prefix origin, and local candidate/math metrics are not comparable capability scores.",
+        "example": "Teaching example: two KL functions may consume the same logits, but teacher-generated prefixes do not become student-on-policy merely because a loss is named OPSD."
+      }
+    },
+    "qa/post-training:abstention-opsd/selector-closure-and-origin-not-authenticated": {
+      "source_sha256": "2568aae89c045a2f843641f243d55757630284ab7576bb158ae3ddc621d40a77",
+      "reviewed": true,
+      "fields": {
+        "question": "Does selecting maximum disagreement implement premise detection and ten-step model training?",
+        "answer": "No. It ranks external logits from four caller-declared closed step-zero traces. It cannot authenticate their origin or inspect closure text, and contains no model, sampler or judge. Lexical tie-breaking is local; three seeds only check mathematics.",
+        "example": "Teaching example: honest False closure flags reject unfinished traces. If a caller falsely supplies True, this numerical interface cannot detect that lie or certify abstention reliability."
+      }
+    },
+    "qa/foundation-models:serf/endpoint-versus-noisy-state": {
+      "source_sha256": "ac97307cc484fec4ff0857b389d4390ee24de59f436f1e730436e42a27d3d8c7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why independently re-noise when reward is evaluated on a clean sample?",
+        "answer": "The endpoint supplies a differentiable reward gradient, while the trainable velocity acts at noisy states. SERF constructs those states through the pretraining corruption kernel so one endpoint derivative supervises multiple targets without storing or backpropagating a full rollout.",
+        "example": "Teaching example: with endpoint 2 and time 0.5, independent noise 0 or 2 gives state 1 or 2. The same endpoint reward derivative can supervise both regression inputs."
+      }
+    },
+    "qa/foundation-models:serf/detach-and-square-root-time": {
+      "source_sha256": "a89631afc9227dadd6a241ca0bfeb3589bda86447f0b13ae6c3bb20794a382b5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why detach the entire target, and why sample time as sqrt(U)?",
+        "answer": "Only current velocity is optimized; reference velocity and endpoint reward derivatives are fixed regression targets. Otherwise gradients update unintended objects or introduce higher-order/trajectory terms. The default density 2t has CDF t², giving inverse CDF sqrt(U), not uniform time.",
+        "example": "Teaching example: U=0.25 gives time 0.5. Taking time 0.25 instead changes the low-noise-biased distribution to uniform time even though tensor shapes remain valid."
+      }
+    },
+    "qa/foundation-models:serf/fresh-corruption-versus-fixed-noise-refinement": {
+      "source_sha256": "a17e68d59bb9fbf0a2f3abe13ca00e61758a7261322943be5576f45f4e7d3b1c",
+      "reviewed": true,
+      "fields": {
+        "question": "Can SERF and Data-Space Iteration exchange training states because neither backpropagates a prefix?",
+        "answer": "No. Data-Space Iteration refines data predictions at fixed original noise using teacher-minus-fake DMD. SERF draws fresh time/noise around current endpoints and supervises velocity with endpoint reward gradients plus reference. A shared detach boundary does not equate targets or states.",
+        "example": "Teaching example: refining a prediction with the same original z is data-space iteration; keeping endpoint x1 while changing epsilon to obtain another xt is SERF endpoint reuse."
+      }
+    },
+    "qa/foundation-models:serf/analytic-surrogate-not-image-quality": {
+      "source_sha256": "cddc5832e9833bfe5d1d99ddb35f8bc3b769288eb59cc8036eeb8acd4707072a",
+      "reviewed": true,
+      "fields": {
+        "question": "Does decreasing the two-dimensional analytic-flow loss prove SD3.5 reward or image-quality gains?",
+        "answer": "No. It checks corruption, gradient isolation, targets and analytic derivatives, without SD3.5, images or learned rewards. SERF approximates the SOC gradient and its alignment theorem has assumptions; surrogate descent does not guarantee arbitrary reward ascent.",
+        "example": "Teaching example: constant velocity mu+theta and a linear reward yield gradient 2(theta-a), allowing exact one-step descent. A real image model's transport Jacobian need not satisfy the same assumptions."
+      }
+    },
+    "qa/agent-research:memory-descendant/lineage-sensitive-stale-three-sets": {
+      "source_sha256": "33c546d650b42340111a371126cdcdb2df058d2bdec671d3ac1990c496f2bb57",
+      "reviewed": true,
+      "fields": {
+        "question": "Must every historical descendant be recomputed after a root correction?",
+        "answer": "Not necessarily. Structural lineage records dependency; sensitivity asks whether this update changes truth; staleness asks whether the stored value disagrees with updated truth. Original reader errors can make sensitivity and staleness nonnested.",
+        "example": "Teaching example: correcting a from true to false leaves a OR b true when b remains true. If the stored answer was incorrectly false, truth is unchanged yet storage is stale."
+      }
+    },
+    "qa/agent-research:memory-descendant/certificate-versus-but-for": {
+      "source_sha256": "9b1a47ad3fc44cf73eb5e185ed2ceeac6342f23736b1fc00649131eee421788a",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can neither true OR parent be but-for decisive while empty provenance is unsafe?",
+        "answer": "Flipping either true parent alone leaves the other support, so but-for retains nothing. Sequential corrections of both parents change the output. A certificate fixes retained values strongly enough to force the output under every omitted assignment: either true parent suffices, the empty set does not.",
+        "example": "Teaching example: retain a=true. When a becomes false, recompute from all parents, discover b=true and refresh support to b. A later b=false then correctly produces false."
+      }
+    },
+    "qa/agent-research:memory-descendant/paging-versus-derived-validity": {
+      "source_sha256": "8ad18768e3d3dbade7a0e23d365b86b78b28eff87b1b943032153b5977c06822",
+      "reviewed": true,
+      "fields": {
+        "question": "Does paging old memory back with MemGPT solve stale derived conclusions?",
+        "answer": "No. MemGPT mainly manages capacity, visibility and paging; this paper maintains derived consistency after trusted corrections. Retrieving a conclusion does not make it valid, and a valid certificate does not guarantee an LLM retrieves all required parents.",
+        "example": "Teaching example: paging an archived total retrieves it. If a source price changed, dependency-aware recomputation is still needed instead of repeating the old total."
+      }
+    },
+    "qa/agent-research:memory-descendant/trusted-boolean-state-not-llm-attribution": {
+      "source_sha256": "7aa032815d6787390063a8cef8faceac7eabad59ab9364f2d7827a02b48fc846",
+      "reviewed": true,
+      "fields": {
+        "question": "Does passing local certificate checks establish correct LLM attribution in the real world?",
+        "answer": "No. Enumeration establishes sufficiency only for trusted finite Boolean rules, with external root corrections. The kernel requires fixed DAGs, local correctness and certificates, rejecting initial reader errors and insufficient support. There is no LLM, truth audit, retrieval or public QA evaluation.",
+        "example": "Teaching example: XOR has a full-parent certificate but is not unate, so value agreement must reject it. Replacing XOR with OR merely to pass a cheap diagnostic would change the mechanism."
+      }
+    },
+    "qa/agent-research:swe-sweep/unspecified-bugs-not-issue-repair": {
+      "source_sha256": "f1a001fa6f2da4e93f62f6f225c873501974d1fad96ea8cbe84ae4e2b22d6991",
+      "reviewed": true,
+      "fields": {
+        "question": "What does SWE-sweep measure beyond issue-conditioned repair?",
+        "answer": "The actor receives a repository and must identify behavior violating expectations inferable from it, then repair concurrent defects. Issues, gold fixes and hidden tests remain construction/evaluation inputs; localization disclosure is a separate ablation.",
+        "example": "Teaching example: inspecting a date library for unspecified boundary bugs is not the same information contract as being told which function mishandles leap years."
+      }
+    },
+    "qa/agent-research:swe-sweep/micro-average-plus-regression-gate": {
+      "source_sha256": "f3849c0ffb14b4ab072a95c66fba06519312c37900762266d2b9ddd3c1e50a65",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not average repository repair percentages or ignore one original-suite regression?",
+        "answer": "The primary score micro-averages all known bugs, so repository bug counts matter. Each bug needs all hidden tests and no new original-suite failures; a failed regression gate zeros that repository's score.",
+        "example": "Teaching example: repairing 1/1 bugs in repository A and 0/9 in B gives 10% micro accuracy, not the 50% repository mean. A new regression in A reduces the primary score to zero."
+      }
+    },
+    "qa/agent-research:swe-sweep/gaia-goal-versus-autonomous-discovery": {
+      "source_sha256": "41684a96f87a30a4332bcfe4805b9587250d7cbef2c294a1eb5171527af97671",
+      "reviewed": true,
+      "fields": {
+        "question": "Are GAIA exact-answer evaluation and SWE-sweep hidden tests interchangeable?",
+        "answer": "No. GAIA supplies a question and judges the final answer. SWE-sweep also requires discovering the work and combines repair tests with repository regressions. Answer correctness, test coverage and discovery recall are distinct events; existing mini scores are not cross-paper capability evidence.",
+        "example": "Teaching example: extracting a specified version string permits exact matching. Repairing unspecified defects first requires finding the task and then checking that unrelated functionality remains intact."
+      }
+    },
+    "qa/agent-research:swe-sweep/review-only-no-gold-reading-fixture": {
+      "source_sha256": "994717eb8d4d4f4c98f47fa1929c9788d80350395ee55f04967ef243c5900b40",
+      "reviewed": true,
+      "fields": {
+        "question": "Can a cheap fixture read gold plans and return patches as a SWE-sweep implementation?",
+        "answer": "No. Default actors must not read issue localization, gold fixes or hidden tests. Doing so replaces discovery with answer replay. This intake is source/date/cost review only, with no agent, scorer or fixture; a public repository does not erase its review-only license restriction.",
+        "example": "Teaching example: giving an agent the gold repair filenames changes the run into a localization-informed ablation, even if its patch passes. It is not a default autonomous-discovery score."
+      }
+    },
+    "qa/foundation-models:scale4d/metric-scale-not-relative-shape": {
+      "source_sha256": "9d94e5232864e241d6280d01e35d4d4b92d94dee272be3bb916fa6f7849cc3cc",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are relative shape or GT-scale-aligned scores insufficient for metric 4D prediction?",
+        "answer": "Identical RGB can correspond to globally rescaled scenes. Correct shape need not mean correct meters. SCALE4D uses calibrated baselines as scale evidence and reports native metric results separately from GT-scale-aligned diagnostics.",
+        "example": "Teaching example: predicting a 2-meter separation when truth is 1 meter can preserve shape perfectly. Multiplying predictions by 0.5 removes that error without proving native scale estimation."
+      }
+    },
+    "qa/foundation-models:scale4d/span-regulation-retains-log-scale": {
+      "source_sha256": "a358f3fd98c4cad2bed25a9bf3305d468500611a7a92f79c894806bc37219376",
+      "reviewed": true,
+      "fields": {
+        "question": "How does MCPE regulate camera centers without discarding metric scale?",
+        "answer": "It sets s=max(1,Delta/20m), recenters at the first camera and divides translations by s, while a bias-free Phi(log s) preserves original scale. Rotations/intrinsics remain unchanged, and dual-frame key/value entries share one token-and-frame softmax.",
+        "example": "Teaching example: a 40-meter span gives s=2 and regulated span 20 meters, while retaining log 2. Dropping that embedding makes its regulated geometry indistinguishable from a native 20-meter layout."
+      }
+    },
+    "qa/foundation-models:scale4d/mv-jepa-latents-versus-metric-geometry": {
+      "source_sha256": "d24415d1c94b4076e187c2fc300c9a8a4523020a253f276a94d05646fa712d22",
+      "reviewed": true,
+      "fields": {
+        "question": "Do SCALE4D and MV-JEPA use the same multiview target and information asymmetry?",
+        "answer": "No. MV-JEPA predicts held-out-view teacher latents while withholding that visual content from student/predictor. SCALE4D predicts metric geometry; its asymmetric teacher additionally receives calibration while the student sees the same RGB without cameras. Both target and privileged information differ.",
+        "example": "Teaching example: latent tokens from another camera supervise MV-JEPA. Calibration baselines and metric trajectories for the same RGB support SCALE4D. Exchanging labels does not make the algorithms equivalent."
+      }
+    },
+    "qa/foundation-models:scale4d/nodes-not-gpus-no-probe": {
+      "source_sha256": "a702d0b0baf05faca1f7de18fa3228e9cd42bbdbe29ead71afaa4551e1ca69b9",
+      "reviewed": true,
+      "fields": {
+        "question": "Can a camera-transform fixture complete a SCALE4D model reproduction once the formula is known?",
+        "answer": "No. The defining path also includes multiview encoding, dual-frame MCPE, query decoding, metric supervision and asymmetric training. This is review only. Sixteen H100 GPU nodes does not specify GPUs per node, so neither 16 nor 128 GPUs may be inferred. The 500k-step/private-stereo campaign is already cost-terminal without a GPU probe.",
+        "example": "Teaching example: dividing 40-meter coordinates by two checks arithmetic, not 3D trajectory prediction. The author's node configuration does not authorize downloading models for a trial."
+      }
+    }
+  }
+}

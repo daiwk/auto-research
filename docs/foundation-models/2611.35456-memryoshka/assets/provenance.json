@@ -1,0 +1,19 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.35456v1",
+  "paper_url": "https://arxiv.org/abs/2611.35456v1",
+  "reviewed_version": "v1",
+  "retrieved_on": "2026-11-30",
+  "page": 4,
+  "figure": 2,
+  "crop_box_pdf_points": [
+    55,
+    65,
+    557,
+    270
+  ],
+  "caption": "Figure 2: Progressive token coding, online memory writing and query-conditioned reading",
+  "extraction": "Original PDF crop, no semantic editing; full page and crop visually inspected",
+  "source_pdf_sha256": "ef101d97e519287d120c89b1e81162052933395569928a83970155d7538f91df",
+  "asset_sha256": "b233dd0391af275a3e9b1126827a5ab9f4d790e511897af142229fe09ac31e54",
+  "copyright": "Copyright retained by original authors; paper evidence, not local results."
+}

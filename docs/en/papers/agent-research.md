@@ -8,6 +8,8 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](<https://arxiv.org/abs/2611.35443v1>) | 2026-11-26 | [English](../../agent-research/2611.35443-memory-descendant/README-en.md) · [Chinese](../../agent-research/2611.35443-memory-descendant/README.md) |
+| [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](<https://arxiv.org/abs/2611.35250v1>) | 2026-11-25 | [English](../../agent-research/2611.35250-swe-sweep/README-en.md) · [Chinese](../../agent-research/2611.35250-swe-sweep/README.md) |
 | [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](<https://arxiv.org/abs/2611.34624v1>) | 2026-11-25 | [English](../../agent-research/2611.34624-home/README-en.md) · [Chinese](../../agent-research/2611.34624-home/README.md) |
 | [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](<https://arxiv.org/abs/2611.33612v1>) | 2026-11-25 | [English](../../agent-research/2611.33612-dualpm/README-en.md) · [Chinese](../../agent-research/2611.33612-dualpm/README.md) |
 | [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](<https://arxiv.org/abs/2611.34211v1>) | 2026-11-25 | [English](../../agent-research/2611.34211-budgeted-submapl/README-en.md) · [Chinese](../../agent-research/2611.34211-budgeted-submapl/README.md) |

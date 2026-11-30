@@ -34,6 +34,10 @@
 
 - 2026-04-25 · [MMEB-V3: Measuring the Performance Gaps of Omni-Modality Embedding Models](../../multimodal-models/2604.23321-mmeb-v3/README.md)（`mmeb-v3`）：单一图文检索成绩不足以判断统一嵌入模型是否适合音频、文档、Agent 工具检索或跨模态混合候选。MMEB-V3 将评测扩展为六类、16 个元任务、190 个任务，其中新增 111 个任务：11 个音频、53 个文本和 47 个 Agent 任务。它不仅比较语义匹配，还检查请求的输出模态是否被遵循。
 
+## FAIR at Meta SuperIntelligence Labs
+
+- 2026-01-07 · [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md)（`weakness-targeted-rwr`）：固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的 `<|vision_start|>` 触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在 `</think>` 后的时点，也不是每个去噪 step 都生成语言。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Google
 
 - 2026-10-06 · [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](../../multimodal-models/embeddinggemma2/README.md)（`embedding-gemma2`）：EmbeddingGemma 2 将文本、图像、音频与视频映射到统一的 768 维空间，支持检索、分类和聚类。独立模态塔可以按需关闭；文本使用任务前缀，输出经 attention-mask 均值池化，MRL 允许保留前 128/256/512 维并重新归一化，以权衡质量与向量存储成本。
@@ -121,3 +125,7 @@
 ## Xiamen University
 
 - 2026-10-09 · [CV-OPD: Contrastive Vision On-policy Distillation](../../reproductions/2610.13264-cv-opd/README.md)（`cv-opd`）：原来的 crop-to-full-image OPD 可以教会模型答案分布，却不必然教会它依赖正确视觉区域。作者在移除答案相关区域后发现，Vision-OPD 仍取得明显高于随机的准确率。CV-OPD 用同图、同尺寸、低 IoU 的负区域构造第二个共享参数教师，把“接近正教师、远离负教师”的约束加入 JSD 蒸馏。
+
+## Xidian University
+
+- 2026-11-26 · [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../multimodal-models/2611.36074-sears/README.md)（`sears`）：多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。

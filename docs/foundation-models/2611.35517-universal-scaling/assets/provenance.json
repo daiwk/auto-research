@@ -1,0 +1,13 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.35517v1",
+  "source_sha256": "6a4dbf0e46a4a7511b9cd254a8e826ded68f83f7bb82dd13fba991ac7eee278c",
+  "asset_sha256": "047edc8c8d8a5c5914a92b0d85c507c2799b5fd17362b0a600d66fc5db64eaac",
+  "page": 5,
+  "figure": "Figure 2",
+  "crop_points": [67, 330, 546, 453],
+  "render_scale": 3,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "reviewed_on": "2026-11-30",
+  "copyright": "Original authors retain copyright; inclusion does not imply ownership or a separate figure license."
+}

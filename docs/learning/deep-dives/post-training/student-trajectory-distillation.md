@@ -7,7 +7,7 @@ hide:
 
 # 轨迹蒸馏：采样者、提案与散度方向分开看
 
-[LLM 后训练](../index.md) · 更新 2026-11-24 · 49 篇主题资料 / 15 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-11-30 · 50 篇主题资料 / 16 篇重点对照
 
 “on-policy”描述监督发生在哪些状态，FKL/RKL/JSD描述在这些状态怎样比较分布。GKD和MiniLLM建立这两个轴，DrOPD、AP-OPD再调整纠错位置或强度，Semi-OPD与学习信号诊断则提醒：离线复用和残余损失各有不同含义。 MPOPD再把采样者变成可学习proposal：几何混合是提案target，学生仍向教师做RKL，二者不能混成同一个蒸馏分布。
 
@@ -40,6 +40,7 @@ hide:
 | [Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts](../../../post-training/2611.24059-mrpd-replay/README.md) · [原始来源](https://arxiv.org/abs/2611.24059v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 显式chronological log schedule检查、teacher-top-k加tail的reverse KL、日志策略ratio与0.2/0.28非对称clip、response-mean损失和冻结teacher/logging policy梯度。无真实专家日志/训练器/环境集成。 | Streaming OPD在新学生生成prefix上拆开生成、交付、更新时钟，top-k部分KL不补tail且作截断；MRPD不生成新轨迹，按专家日志顺序重放，top-k和tail合成完整粗粒化分布，并使用reverse KL。二者不能仅因都写top-k而共用损失。 |
 | [Distillation with Errors: Sparse Unbiased Backpropagation for Knowledge Distillation](../../../post-training/2611.27131-dwe/README.md) · [原始来源](https://arxiv.org/abs/2611.27131v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 纯stdlib CPU实现完整正负配对、centered PCA固定顺序、共享分层quantile、forward/reverse KL logit梯度、仅选中行的hidden/weight梯度。小矩阵以多坐标起点的power iteration估计首主成分，与上游随机PCA实现不同但保留论文定义的几何顺序机制。精确积分所有CDF区间检验无偏性，有限差分独立核对KL梯度；top-coordinate丢弃是有偏负控。没有Transformer、CUDA kernel、真实teacher cache、学生生成、能力benchmark或吞吐测量。 | SimOPD在各自表示空间匹配回答间的相似度分布，改变监督目标；DWE保持既定KL目标，只改变反向梯度估计和输出行计算。二者可在设计上组合，但SimOPD的关系分布不是DWE已经支持的真实LLM路径；本轮也未验证联合训练。 |
 | [Verifiable On-Policy Distillation](../../../post-training/2611.30325-vopd/README.md) · [原始来源](https://arxiv.org/abs/2611.30325v1)<br>章节：背景与主要改动、核心公式、与已有方法的关系、结果、负控与边界 | 纯CPU执行masked累计log-ratio之和、population Pearson系数、zero-verifier-variance固定0.25外推fallback、full-vocabulary KL目标/解析logit梯度及条件新token期望。teacher方差为0但verifier变化时原文未规定，显式拒绝。没有teacher/student模型、rollout、verifier读取gold、训练器或benchmark；不猜测未发布top16实现。 | GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度；VOPD在学生访问状态上再用verifier与teacher/reference奖励相关性改变蒸馏目标。不是把GKD的on-policy比例λ换个名字：这里λ控制外推强度，另有冻结reference和组统计。现有GKD候选协议及本轮有限核都不能证明大模型能力收益。 |
+| [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](../../../post-training/2611.36016-abstention-opsd/README.md) · [原始来源](https://arxiv.org/abs/2611.36016v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在学生访问prefix上用冻结提示自身教师的完整reverse KL，把缺前提识别导向commitment边界；四条初始化闭合轨迹的长度归一KL选冲突样本。 | GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。 |
 
 </div>
 
@@ -110,6 +111,12 @@ SimOPD在各自表示空间匹配回答间的相似度分布，改变监督目�
 GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度；VOPD在学生访问状态上再用verifier与teacher/reference奖励相关性改变蒸馏目标。不是把GKD的on-policy比例λ换个名字：这里λ控制外推强度，另有冻结reference和组统计。现有GKD候选协议及本轮有限核都不能证明大模型能力收益。 来源：§4 Eq.6–18。A^V和A^D都用population方差，因而(1/n)Σ(A^D)²=1。c_x与prefix在本地反传中固定；Rao–Blackwellization只消去新token抽样方差，不消去组和轨迹方差，也不撤销immediate-token近似。等价target为q∝p_T^(1+λc)p_ref^(−λc)。verifier组内无方差时原文用固定0.25外推，不是把c置0退回普通OPD；teacher D无方差但V变化的情况未规定，本组件显式拒绝，不擅自补fallback。
 
 对照来源：[vopd](../../../post-training/2611.30325-vopd/README.md) · [gkd](../../../post-training/2306.13649-gkd/README.md)
+
+### on-policy状态、完整散度与弃答承诺不是同一证据
+
+GKD允许教师在学生访问的prefix上用多种散度监督；AbstentionOPSD保留学生prefix，改用冻结的提示自身教师并集中于一条高冲突无标签问题。每条completion等权可防长链主宰，四rollout初始化KL是选择准则而非缺前提真值。改变散度方向、用采样token代替全词表或把token池平均，都改变目标。两篇现有本地路径都不能单凭数学/候选指标证明真实模型改进；本轮不执行长链Qwen训练与27Bjudge。
+
+对照来源：[abstention-opsd](../../../post-training/2611.36016-abstention-opsd/README.md) · [gkd](../../../post-training/2306.13649-gkd/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -235,9 +242,23 @@ GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度�
 
     对照来源：[vopd](../../../post-training/2611.30325-vopd/README.md) · [gkd](../../../post-training/2306.13649-gkd/README.md)
 
+### AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？ {#cross-cross-nov30-abstention-opsd}
+
+??? note "展开答案与例子"
+
+    **答案：** 不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。
+
+    **教学例子：** 教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。
+
+    对照来源：[abstention-opsd](../../../post-training/2611.36016-abstention-opsd/README.md) · [gkd](../../../post-training/2306.13649-gkd/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。
+
+涉及：[abstention-opsd](../../../post-training/2611.36016-abstention-opsd/README.md) · [gkd](../../../post-training/2306.13649-gkd/README.md)
 
 **2026-11-24** · GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度；VOPD在学生访问状态上再用verifier与teacher/reference奖励相关性改变蒸馏目标。不是把GKD的on-policy比例λ换个名字：这里λ控制外推强度，另有冻结reference和组统计。现有GKD候选协议及本轮有限核都不能证明大模型能力收益。 L1核心机制组件，diagnostic only；不是完整LLM训练或能力验证。纯CPU，无CUDA宣传路径，不接Evolve晋级。 完整实验成本过高不复现，审查DONE。
 
@@ -279,7 +300,7 @@ GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度�
 
 覆盖 40 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 49 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 50 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -332,6 +353,7 @@ GKD区分监督状态来自学生还是固定轨迹，以及采用哪种散度�
 - [Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts](../../../post-training/2611.24059-mrpd-replay/README.md)
 - [Distillation with Errors: Sparse Unbiased Backpropagation for Knowledge Distillation](../../../post-training/2611.27131-dwe/README.md)
 - [Verifiable On-Policy Distillation](../../../post-training/2611.30325-vopd/README.md)
+- [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](../../../post-training/2611.36016-abstention-opsd/README.md)
 
 </details>
 

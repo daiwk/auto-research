@@ -1504,6 +1504,19 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:universal-scaling",
+          "position": "用偏移后的跨规模共同轨迹补足终点幂律，投影全部checkpoint后拟合系数；本地只做外部曲线与合成隔离尺度算术。",
+          "tradeoff": "Data Mixing Laws改变域mixture并预测域终点；Universal scaling预测固定scale family内的训练进度。前者的配比干预与后者的轨迹外推不共用系数，pilot成本、family假设和验证隔离都不能省略。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1603,6 +1616,14 @@
           "papers": [
             "foundation-models:udvr",
             "foundation-models:proland"
+          ]
+        },
+        {
+          "title": "先分清在改变数据，还是在预测同一次训练的进程",
+          "body": "Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系，再选择未训练配比；Universal scaling law将偏移后的归一化轨迹和终点幂律组合，利用全部checkpoint联合约束尺度系数。两者都需要小规模观测，但分别改变训练看什么与预测给定family的进程。共同轨迹需要固定TPP、合适规模与schedule等条件，跨尺度共享R只是额外假设；不能把合成数据上的精确恢复当成真实LLM泛化。选参只用验证，目标尺度loss必须留到最终评分。完整多规模LLM/MMLM矩阵成本过高终态不复现，本地CPU曲线核不生成模型候选，也不进入Evolve。",
+          "papers": [
+            "foundation-models:universal-scaling",
+            "foundation-models:data-mixing-laws"
           ]
         }
       ],
@@ -1737,9 +1758,19 @@
             "foundation-models:udvr",
             "foundation-models:proland"
           ]
+        },
+        {
+          "id": "cross-nov30-universal-scaling",
+          "question": "Data Mixing Laws与Universal scaling law可以共享拟合系数吗？",
+          "answer": "不能。域配比与训练进度是不同坐标，前者改变数据mixture，后者预测给定family的轨迹；拟合与外推假设必须分别验证。",
+          "example": "教学例：代码占比20%改40%是mixture干预；同一配比下40%进度预测80%进度是时间外推。即使都输出loss，也不能交换系数。",
+          "papers": [
+            "foundation-models:universal-scaling",
+            "foundation-models:data-mixing-laws"
+          ]
         }
       ],
-      "updated": "2026-11-25",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:adamw4bit",
         "foundation-models:af-muon",
@@ -1779,7 +1810,8 @@
         "foundation-models:latent-feedback-scaling",
         "foundation-models:aimuon",
         "foundation-models:stablekl",
-        "foundation-models:udvr"
+        "foundation-models:udvr",
+        "foundation-models:universal-scaling"
       ],
       "updates": [
         {
@@ -1965,6 +1997,18 @@
             "foundation-models:udvr": "73bc8da43095deda0dbc2394d5a1725fa6a502b961ab4e450aed30e379bca991",
             "foundation-models:proland": "275d98175b4b5d888c6ccc97f04fa6557753a442a671f465e091e376a8fc3e35"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:universal-scaling",
+            "foundation-models:data-mixing-laws"
+          ],
+          "source_revisions": {
+            "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b",
+            "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
+          },
+          "summary": "补入Meta11月26日新首发Universal scaling law，区分配比干预与进程预测，明确共享family/offset假设和train/validation/test隔离；仅CPU L1曲线核，完整多尺度训练高成本不复现（审查 DONE）。"
         }
       ]
     },
@@ -2183,6 +2227,17 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:fisher-allocation",
+          "position": "按经验Fisher分层分配压缩率或Fisher谱rank；保持底层压缩primitive不变。",
+          "tradeoff": "AWQ在层内保护通道量化重建，本方法决定层间预算。Fair不精确匹配参数总量，Total才匹配；异成本整数heap并非全局最优。CPU分配不验证真实LLM质量或低位部署。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2311,6 +2366,14 @@
           "papers": [
             "foundation-models:deco-attention",
             "foundation-models:dualquant"
+          ]
+        },
+        {
+          "title": "压缩器做什么，与预算给谁分开验证",
+          "body": "实读AWQ：校准激活决定等价缩放XW=(XS^-1)(SW)，再检查低位输出误差；本地MSE不代表TinyChat吞吐。Fisher论文固定同一primitive，从逐样本平方梯度获得FI份额或输入侧加权谱，改变各层rank/密度/bit预算。它不是更好的AWQ通道尺度。Fair匹配层ratio平均，参数大小不等时不保证目标模型大小；Total修正这个合同。DTFMW按谱收益/参数成本走rank前缀heap，分数松弛保证不可扩张成异成本整数最优。更重要的是二阶、Fisher/Hessian与块对角假设在激进压缩会失效，论文也报告DTFMW崩溃。此次只实现小数值FI/加权SVD与分配，不把精确公式或多个seed当全LLM压缩成功，完整7B/8B多compressor五seed矩阵高成本终态不复现。",
+          "papers": [
+            "foundation-models:fisher-allocation",
+            "foundation-models:awq"
           ]
         }
       ],
@@ -2476,9 +2539,19 @@
             "foundation-models:deco-attention",
             "foundation-models:dualquant"
           ]
+        },
+        {
+          "id": "cross-nov30-fisher-allocation",
+          "question": "AWQ与Fisher分配都保护重要权重，为什么不能直接叠加它们的收益？",
+          "answer": "AWQ缩放层内通道减少量化重建误差，Fisher改变层间预算；不同校准信号、primitive与预算匹配都可能影响结果。局部MSE与分配目标也不是同一个全模型质量指标，须在同primitive、同大小、独立test上重新验证。",
+          "example": "教学例：把重要通道缩放后，某层3bit输出误差更小，不说明将该层预算提高到4bit而压低另一层会让总体PPL更低。",
+          "papers": [
+            "foundation-models:fisher-allocation",
+            "foundation-models:awq"
+          ]
         }
       ],
-      "updated": "2026-11-27",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:agentkv",
         "foundation-models:e-means",
@@ -2523,7 +2596,8 @@
         "foundation-models:loopcache-interface",
         "foundation-models:frontier-replay",
         "foundation-models:duomi",
-        "foundation-models:deco-attention"
+        "foundation-models:deco-attention",
+        "foundation-models:fisher-allocation"
       ],
       "updates": [
         {
@@ -2755,6 +2829,18 @@
             "foundation-models:dualquant": "88f1833985537599b8a8db50bf43570b1d4dbea3004a4a9fc35dbb4d820e4f29"
           },
           "summary": "DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次attention从Q/K本身估计basis，补偿两边量化残差，不训练静态权重尺度。两者的浮点仿真都不等于packed低位CUDA kernel，更不能以A100浮点执行宣称原生FP4加速。 本轮为Nov24补漏CPU L1，完整实验高成本终态。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:fisher-allocation",
+            "foundation-models:awq"
+          ],
+          "source_revisions": {
+            "foundation-models:fisher-allocation": "c9a898aa2f9e231acb57702948881cca1f209dcda44150e8e774103b9cee7bb2",
+            "foundation-models:awq": "70f5ef31bcba296079d2bce8e6321adfd8e208f6a58c042b6d691afb8adfc0ee"
+          },
+          "summary": "新增Fisher层间分配；区分AWQ层内缩放、Fair平均ratio、Total参数预算及DTFMW整数边界。CPU小数值机制，不是LLM量化能力；完整矩阵成本过高，不复现（审查 DONE）。"
         }
       ]
     },
@@ -2856,6 +2942,19 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:serf",
+          "position": "独立重噪当前端点，以一次端点奖励梯度加冻结reference形成velocity回归目标；CPU只验解析常速度flow与梯度隔离。",
+          "tradeoff": "Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2899,6 +2998,14 @@
           "papers": [
             "foundation-models:narrow-spec",
             "foundation-models:loopspec"
+          ]
+        },
+        {
+          "title": "省反传轨迹，不代表生成状态与训练信号相同",
+          "body": "Data-Space Iteration把步号用于固定噪声下的数据预测精炼，只优化选定最后一步并用teacher–fake做DMD；SERF步内从当前ODE端点独立重噪，reference velocity加端点reward gradient构成固定target。前者学习分布匹配生成，后者做奖励后训练且用identity近似gradient transport。共享detach不会消除目标和条件分布差异。已有Data-Space A100缩比训练含负结果，不是本轮SERF的对照；SERF解析loss下降也不证明图像reward或SOC最优性，完整四GH200多臂评估高成本不复现。",
+          "papers": [
+            "foundation-models:serf",
+            "foundation-models:data-space-iteration"
           ]
         }
       ],
@@ -2962,9 +3069,19 @@
             "foundation-models:narrow-spec",
             "foundation-models:loopspec"
           ]
+        },
+        {
+          "question": "SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？",
+          "answer": "不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。",
+          "example": "教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。",
+          "id": "cross-nov30-serf",
+          "papers": [
+            "foundation-models:serf",
+            "foundation-models:data-space-iteration"
+          ]
         }
       ],
-      "updated": "2026-11-19",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:aspire",
         "foundation-models:data-space-iteration",
@@ -2983,7 +3100,8 @@
         "foundation-models:windowed-mtp",
         "foundation-models:b3",
         "foundation-models:real-loss",
-        "foundation-models:narrow-spec"
+        "foundation-models:narrow-spec",
+        "foundation-models:serf"
       ],
       "updates": [
         {
@@ -3057,6 +3175,18 @@
             "foundation-models:narrow-spec": "af0c3da4fb5afdcf2ccda4773e3d22f5e393cdc084f3bf89a8e2b958587c0947",
             "foundation-models:loopspec": "791bc00fc3c23fb9ccb926cc054f4d82a92d77d6fbdb18a2af907bf23778a23d"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:serf",
+            "foundation-models:data-space-iteration"
+          ],
+          "source_revisions": {
+            "foundation-models:serf": "bfd45234bb9b27419405c2b93f759f35198584e494baf3f5ff80050de02838a6",
+            "foundation-models:data-space-iteration": "346250a4450eef15a45bc519ab35068f813efae5b8ac72cf9a84a91308910907"
+          },
+          "summary": "Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
         }
       ]
     },
@@ -3298,6 +3428,18 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:conformal-unlearning",
+          "position": "用运行verifier的反馈迭代改写，在独立校准集以首次通过次数设推理预算；权重不变。",
+          "tradeoff": "FUSE估计多裁判质量并集成，Conformal Unlearning校准已有裁判驱动的迭代数；二者都依赖验证器假设。v2噪声界与后续旧alpha调整式冲突显式保留，仅review无替代quantile核。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "v2修订与论文结果",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -3452,6 +3594,14 @@
           "papers": [
             "foundation-models:hfe",
             "foundation-models:proeval"
+          ]
+        },
+        {
+          "title": "校准停止预算不能修复验证器，也不是参数遗忘",
+          "body": "实读FUSE：候选验证分数经变换和二三阶矩估计，形成正确后验并优化集成器，依赖多数优于随机、三元条件独立等识别假设，gold只用于独立评价。Conformal Unlearning不学集成器，而以一个运行verifier反复反馈改写，独立校准首次通过轮数后截断推理预算。对verifier通过的边际覆盖不是底层模型删除知识、每题正确或任意攻击安全。若裁判共同漏检，ensemble和分位预算都不能凭空提供真值。v2把噪声界改为1−α−ε，却保留旧alpha调整式；本库记录冲突，不暗修成可靠保证。旧最高93%错误下降与新平均约58%质量提升不能混比较。完整TPU12B/27B、多judge、多配对与最高100轮矩阵高成本终态不复现，不用固定分数或quantile替代反馈模型。",
+          "papers": [
+            "foundation-models:conformal-unlearning",
+            "foundation-models:fuse-verifiers"
           ]
         }
       ],
@@ -3655,9 +3805,19 @@
             "foundation-models:hfe",
             "foundation-models:proeval"
           ]
+        },
+        {
+          "id": "cross-nov30-conformal-unlearning",
+          "question": "FUSE集成与conformal预算能否相互替代可靠性验证？",
+          "answer": "不能。FUSE的无标签后验有识别假设，预算校准有输入交换性和verifier错误假设；改变裁判会改变首次通过分布，需要重新校准与独立评估。两者都不能证明参数遗忘。",
+          "example": "教学例：换一个更宽松裁判后平均只需两轮，不等于真实遗忘更好；原来10轮的预算覆盖也不能直接迁移。",
+          "papers": [
+            "foundation-models:conformal-unlearning",
+            "foundation-models:fuse-verifiers"
+          ]
         }
       ],
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:activation-model-scanner",
         "foundation-models:combinatorial-watermark",
@@ -3688,7 +3848,8 @@
         "foundation-models:e-rwsc",
         "foundation-models:disco",
         "foundation-models:spot-bench",
-        "foundation-models:hfe"
+        "foundation-models:hfe",
+        "foundation-models:conformal-unlearning"
       ],
       "updates": [
         {
@@ -3926,6 +4087,18 @@
             "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
           },
           "summary": "补入Google官方11月24日报告HFE，区分完整family的成功事件与主动选题的观测策略。历史官网补录，不是今日首发；仅CPU评估侧数学核，完整闭源API/私有holdout实验成本过高，不复现（审查 DONE）。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:conformal-unlearning",
+            "foundation-models:fuse-verifiers"
+          ],
+          "source_revisions": {
+            "foundation-models:conformal-unlearning": "18c00eca0cf53cc0b458ba8a89a0cd841ea0c515eedc7b92d7c5c383092abfc7",
+            "foundation-models:fuse-verifiers": "db9252a69f7df13458a0275206d6137bbc9ad0fbd671d3a4d96fe35da707d944"
+          },
+          "summary": "新增Google历史论文的11月26日v2修订审查，保留2月3日原始首发与未知公告日；区分噪声界/旧调整式冲突、评价judge与指标变化。仅高成本review-only，不做假verifier/quantile能力。"
         }
       ]
     }

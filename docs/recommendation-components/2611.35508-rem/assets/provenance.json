@@ -1,0 +1,20 @@
+{
+  "paper_url": "https://arxiv.org/abs/2611.35508v1",
+  "source_url": "https://arxiv.org/pdf/2611.35508v1#page=3",
+  "figure": "Figure 2",
+  "caption": "Overview of REM. Offline behavior-informed decision-relevant attribute learning, online retrieval and prediction, and reranking operate alongside the existing search components shown in purple.",
+  "page_index": 2,
+  "page_number": 3,
+  "clip_pdf_points": [
+    52,
+    23,
+    560,
+    282
+  ],
+  "source_pdf_sha256": "3837383e6b1218efc3b3e8e4d19cd659a84242608e55e59c804b77c08d8cf81a",
+  "asset_sha256": "39e171012590d87a3d144ce7c9490592d8370251dbd8a4a6c189d3f6c59dfb08",
+  "license": "arXiv non-exclusive distribution; figure copyright remains with authors",
+  "method": "PyMuPDF original PDF crop, full diagram and caption retained, no redraw or content modification",
+  "visually_inspected": true,
+  "reviewed_on": "2026-11-30"
+}

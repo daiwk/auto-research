@@ -816,7 +816,7 @@
     "history-ranking-backbones": {
       "title": "DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？",
       "thesis": "比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。",
-      "updated": "2026-11-26",
+      "updated": "2026-11-30",
       "axes": [
         "交互对象：历史内部、目标读取还是字段混合",
         "每层传播的状态及原始历史是否持续可读",
@@ -910,6 +910,19 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "recommendation:tesr",
+          "position": "保留生产双塔，按action精确ID与候选到共享history的HSTU交互互补，以请求级复用/fusedkernel/AOT实现ESR服务；本地只读审查。",
+          "tradeoff": "SIM先搜索相关子历史减少精建模输入；TESR复用候选无关history编码并优化候选相关执行。共享K/V不消除NLd算术，模型核QPS下降与服务QPS上升可同时发生。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果",
+            "审查范围与代码映射",
+            "同主题比较与边界",
+            "完整实验与资源决定"
+          ]
         }
       ],
       "analysis": [
@@ -965,6 +978,14 @@
           "papers": [
             "recommendation:camar",
             "recommendation:lazunirec"
+          ]
+        },
+        {
+          "title": "省历史长度与省重复执行，不是同一个复杂度结论",
+          "body": "SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR大量候选下保留双塔，新增action级author-ID精确匹配与候选到固定history的HSTU-derived注意力。它共享history编码和K/V，候选仍各有query，算术仍NLd；融合tile避免NL中间矩阵落盘。不能把它改成softmax或廉价标量打分再声称生产co-design复现。v3Basic模型推理QPS下降36%但端到端replay请求QPS升3.1%，不同协议不能硬比；真实BasicA/B与AdvancedlaunchpackageA/B必须分开归因。完整链路私有logs/weights与服务资产不可得，计算卡数/小时未知；reviewDONE/privateassets并非硬标高成本，也没有本地scorer或GPU结果。",
+          "papers": [
+            "recommendation:tesr",
+            "recommendation:sim"
           ]
         }
       ],
@@ -1040,6 +1061,16 @@
           "papers": [
             "recommendation:camar",
             "recommendation:lazunirec"
+          ]
+        },
+        {
+          "id": "cross-nov30-tesr",
+          "question": "TESR与SIM都读target-aware历史，省成本的方法有什么不同？",
+          "answer": "SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。",
+          "example": "教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。",
+          "papers": [
+            "recommendation:tesr",
+            "recommendation:sim"
           ]
         }
       ],
@@ -1120,7 +1151,8 @@
         "recommendation:xsplit-argus",
         "recommendation:dna",
         "recommendation:lazunirec",
-        "recommendation:camar"
+        "recommendation:camar",
+        "recommendation:tesr"
       ],
       "updates": [
         {
@@ -1334,6 +1366,18 @@
             "recommendation:camar": "5033a738391b4840fc81159daf71e68df54b806ac81804d18abdc23aa8881b91",
             "recommendation:lazunirec": "4b8f8e8c927aae755f07d2f5595315353dcfd7afabc5945ee519463012da577b"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "recommendation:tesr",
+            "recommendation:sim"
+          ],
+          "source_revisions": {
+            "recommendation:tesr": "a1016e5c248744923b8bd296eccda83acf0ee05965c0b01c4d28aa13bb955c32",
+            "recommendation:sim": "6902232492ce98b370c4fab0927d2b88b480b07922db65110e00b5ef31562170"
+          },
+          "summary": "保护补录Meta2025原始首发的TESRv3修订，核真实两组生产A/B并限制Advanced包归因；区分SIM检索压缩与TESR执行复用、模型/服务QPS。私有资产不可得终态未复现，成本未知，无本地代码/指标。"
         }
       ]
     },
@@ -1915,7 +1959,7 @@
     "feedback-multitask-causality": {
       "title": "从CTR到满意度与uplift：先定义监督对象，再决定怎样共享",
       "thesis": "ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。",
-      "updated": "2026-11-27",
+      "updated": "2026-11-30",
       "axes": [
         "标签是条件事件、反馈测量还是潜在结果差",
         "任务共享发生在哪些参数和路由上",
@@ -2009,6 +2053,17 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "recommendation:duoformer",
+          "position": "并行feature/hub/facet交互、任务低秩K/V与按前步梯度分歧路由；本地是CPU角色/梯度核。",
+          "tradeoff": "不是共享expert gate或CGC抽取；未训练完整骨干，不能拿旧MMoE/PLE公开实验数字当DuoFormer的可比baseline。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ]
         }
       ],
       "analysis": [
@@ -2060,6 +2115,15 @@
           "papers": [
             "recommendation:elbo-tds",
             "recommendation:cotti"
+          ]
+        },
+        {
+          "title": "任务专属性有不同位置：专家、表示解释与梯度路径",
+          "body": "MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并渐进抽取。DuoFormer把细粒度任务view放到早期feature交互，并通过gate调整同一feature的K/V解释；hub承担跨任务汇总，facet保持局部。CDGR不是再选expert，而是按上一时刻的梯度方向分歧重新分配共享和低秩更新。它前向不变、反向不同，因此仅做forward相等的检查不足。三篇在本库的保真与数据协议不同，局部CPU控制不能推出哪一种线上多任务模型更优。",
+          "papers": [
+            "recommendation:duoformer",
+            "recommendation:mmoe",
+            "recommendation:ple"
           ]
         }
       ],
@@ -2134,6 +2198,17 @@
             "recommendation:elbo-tds",
             "recommendation:cotti"
           ]
+        },
+        {
+          "id": "cross-nov30-duoformer",
+          "question": "DuoFormer与MMoE/PLE的任务专属机制一样吗？",
+          "answer": "不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。",
+          "example": "教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。",
+          "papers": [
+            "recommendation:duoformer",
+            "recommendation:mmoe",
+            "recommendation:ple"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -2175,7 +2250,8 @@
         "recommendation:kl-mopd",
         "recommendation:cotti",
         "recommendation:antom-3-in-1",
-        "recommendation:elbo-tds"
+        "recommendation:elbo-tds",
+        "recommendation:duoformer"
       ],
       "updates": [
         {
@@ -2301,13 +2377,27 @@
             "recommendation:elbo-tds": "e14f7cb94d9a8623d55a324e6d78c3b43be6937d8947b65ff72237754dc2faab",
             "recommendation:cotti": "98ca63f3d54543ec2dc479a6fd25bfefadfbe21f01c96dc95ca8bcc2f4b03abc"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "recommendation:duoformer",
+            "recommendation:mmoe",
+            "recommendation:ple"
+          ],
+          "summary": "补入duoformer的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。",
+          "source_revisions": {
+            "recommendation:duoformer": "a212a2b43fe58d91a1142501068cb37b904363726c684347ca8bf53da435f538",
+            "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1",
+            "recommendation:ple": "eab8131455b798e7c5e22ee907a207da513bc1535b061ea939f47874b8cc4af0"
+          }
         }
       ]
     },
     "slates-business-value": {
       "title": "从列表边际价值到出价控制：策略权重与约束",
       "thesis": "CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。",
-      "updated": "2026-11-06",
+      "updated": "2026-11-30",
       "axes": [
         "价值属于单物品、已选前缀还是整套策略",
         "训练期蒸馏与推理期搜索的分工",
@@ -2383,6 +2473,17 @@
           ],
           "position": "用达到概率与条件点击给固定生成器的候选列表算联合效用，另加列表点击分布监督。",
           "tradeoff": "深度先验适合顺序浏览，不适用于任意非前缀曝光界面；目标分布匹配不等于新策略。"
+        },
+        {
+          "paper": "recommendation:rem",
+          "position": "意图policy调节属性权重与两轴tier顺序，以个性化只打破最细joint tier平局；本地是显式tier的CPU计分/融合。",
+          "tradeoff": "词典序不等于加权和，也没有CDM/SORT-Gen的前缀多样性/列表边际建模；本地不生成属性或意图policy。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ]
         }
       ],
       "analysis": [
@@ -2427,6 +2528,15 @@
           ],
           "title": "区分评估器行为模型与生成策略",
           "body": "ICE 固定生成器，在曝光先于点击的假设下改变候选序列的估值。OneTrans-GSR 改变候选序列如何生成和如何以规则、奖励训练。前者的离线对照应固定候选集合，后者不能把训练奖励分数等同真实线上收入。"
+        },
+        {
+          "title": "强优先级、列表上下文与多样性不是同一个排序目标",
+          "body": "REM以schema pair计分，再用离线意图policy规定视觉与属性分级的严格优先级；没有让后级分数跨越前级tier。CDM按已选相似度调节边际收益，SORT-Gen以因果ordered-regression预测前缀累积价值，并结合队列和MMR。因此给REM接一个加权和会丢掉词典序约束，给CDM/SORT-Gen换成静态tier也会丢掉前缀依赖。REM未规定具体Q^g阈值，局部接口必须显式给tier，不可把用test真值构造的分档当成VLM能力。三者的生产收益和本地代理实验协议也不能直接混排比较。",
+          "papers": [
+            "recommendation:rem",
+            "recommendation:cdm",
+            "recommendation:sort-gen"
+          ]
         }
       ],
       "questions": [
@@ -2491,6 +2601,17 @@
           "question": "ICE 和 OneTrans-GSR 都影响最终整页，为什么不能把两者都叫生成策略改进？",
           "answer": "ICE 排同一组生成列表，改变的是评估信号；OneTrans-GSR 直接改变生成分布。对照时先对齐哪个候选池和哪个策略能变化。",
           "example": "示意：固定候选 A/B 两页，改评估器只可能切换 A 或 B；新生成策略可以提出原来没有的 C。"
+        },
+        {
+          "id": "cross-nov30-rem",
+          "question": "REM、加权打分与CDM的列表重排，排序原则能互换吗？",
+          "answer": "不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。",
+          "example": "教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。",
+          "papers": [
+            "recommendation:rem",
+            "recommendation:cdm",
+            "recommendation:sort-gen"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -2532,7 +2653,8 @@
         "recommendation:taiji",
         "recommendation:uame",
         "recommendation:youtube-freshness",
-        "recommendation:ice"
+        "recommendation:ice",
+        "recommendation:rem"
       ],
       "updates": [
         {
@@ -2650,6 +2772,20 @@
             "recommendation:onetrans-gsr": "4274257426dd3ae9815f43b7d08943474347ace3c76bd64730523517d332b06c"
           },
           "summary": "加入 ICE，区分固定生成器下的曝光条件估值与 OneTrans-GSR 生成策略；L1 公式检查不与线上提升混算。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "recommendation:rem",
+            "recommendation:cdm",
+            "recommendation:sort-gen"
+          ],
+          "summary": "补入rem的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。",
+          "source_revisions": {
+            "recommendation:rem": "0356bd95d8618a02e63a0b1f30b742fb08f5d2b0da4a053a13289c1a22158850",
+            "recommendation:cdm": "884477285fff2fd44b4116d22b7b1acd5fc3c26e4b0581f580dfc31a066df185",
+            "recommendation:sort-gen": "995cb655764c84cc0860e0851c53c4941f8c0929cbe94fac18684659705377dd"
+          }
         }
       ]
     },

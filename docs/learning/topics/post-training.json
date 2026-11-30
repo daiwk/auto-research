@@ -280,7 +280,8 @@
         "post-training:streaming-opd",
         "post-training:mrpd-replay",
         "post-training:dwe",
-        "post-training:vopd"
+        "post-training:vopd",
+        "post-training:abstention-opsd"
       ]
     },
     {

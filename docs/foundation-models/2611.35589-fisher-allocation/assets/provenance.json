@@ -1,0 +1,19 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.35589v1",
+  "paper_url": "https://arxiv.org/abs/2611.35589v1",
+  "reviewed_version": "v1",
+  "retrieved_on": "2026-11-30",
+  "page": 4,
+  "figure": 1,
+  "crop_box_pdf_points": [
+    65,
+    65,
+    295,
+    383
+  ],
+  "caption": "Figure 1: Testing distortion homogeneity on BERTbase and LLaMA-2-7B",
+  "extraction": "Original PDF crop, no semantic editing; full page and crop visually inspected",
+  "source_pdf_sha256": "d756781e0b57ff36b9a04124edaeb3d2cb26f20b0e5c988b6679a22a59b75fbe",
+  "asset_sha256": "d1b7b7007aaa93225982a232f286ea4fc3cdc38ee1ae8d9a47378eeaa865d6fa",
+  "copyright": "Copyright retained by original authors; paper evidence, not local results."
+}

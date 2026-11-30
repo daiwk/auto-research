@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "proposals": [
+    {
+      "paper": "recommendation:duoformer",
+      "target_card": "recommendation/feedback-multitask-causality",
+      "source_revisions": {
+        "recommendation:duoformer": "a212a2b43fe58d91a1142501068cb37b904363726c684347ca8bf53da435f538",
+        "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1",
+        "recommendation:ple": "eab8131455b798e7c5e22ee907a207da513bc1535b061ea939f47874b8cc4af0"
+      },
+      "comparison": {
+        "position": "并行feature/hub/facet交互、任务低秩K/V与按前步梯度分歧路由；本地是CPU角色/梯度核。",
+        "tradeoff": "不是共享expert gate或CGC抽取；未训练完整骨干，不能拿旧MMoE/PLE公开实验数字当DuoFormer的可比baseline。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果与负控"
+        ]
+      },
+      "analysis": {
+        "title": "任务专属性有不同位置：专家、表示解释与梯度路径",
+        "body": "MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并渐进抽取。DuoFormer把细粒度任务view放到早期feature交互，并通过gate调整同一feature的K/V解释；hub承担跨任务汇总，facet保持局部。CDGR不是再选expert，而是按上一时刻的梯度方向分歧重新分配共享和低秩更新。它前向不变、反向不同，因此仅做forward相等的检查不足。三篇在本库的保真与数据协议不同，局部CPU控制不能推出哪一种线上多任务模型更优。",
+        "papers": [
+          "recommendation:duoformer",
+          "recommendation:mmoe",
+          "recommendation:ple"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-duoformer",
+        "question": "DuoFormer与MMoE/PLE的任务专属机制一样吗？",
+        "answer": "不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。",
+        "example": "教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。",
+        "papers": [
+          "recommendation:duoformer",
+          "recommendation:mmoe",
+          "recommendation:ple"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "recommendation:duoformer",
+          "recommendation:mmoe",
+          "recommendation:ple"
+        ],
+        "summary": "补入duoformer的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Parallel feature/hub/facet interaction, task-specific low-rank K/V and previous-gradient routing; local scope is CPU role/gradient operators.",
+          "tradeoff": "Neither shared-expert gating nor CGC extraction. No full backbone training; older MMoE/PLE public metrics are not a comparable DuoFormer baseline."
+        },
+        "analysis": {
+          "title": "Task specificity lives in experts, interpretation and gradient paths",
+          "body": "MMoE separates task-specific combinations of shared experts. PLE separates shared/private experts and progressively extracts them. DuoFormer introduces fine-grained task views into early feature interactions and gates the interpretation of the same K/V feature; hubs consolidate across tasks while facets remain local. CDGR routes updates using previous gradient-direction disagreement rather than selecting experts. Its forward value is unchanged but backward differs, so forward equality alone is insufficient. Local entries use different fidelity/data contracts; CPU controls cannot establish a production winner."
+        },
+        "question": {
+          "question": "Is its task specialization the same as MMoE or PLE?",
+          "answer": "No. MMoE gates shared experts per task; PLE progressively extracts shared and task-specific experts. DuoFormer masks feature/hub/facet interaction, adapts K/V with low-rank factors, and routes disagreement across two gradient paths. Their common sharing goal does not make their operators interchangeable.",
+          "example": "Teaching example: zeroing an MMoE expert weight is not equivalent to blocking a foreign facet edge. The latter is a role constraint while still allowing hub-level exchange."
+        },
+        "update": "Add duoformer's original mechanism, production evidence and CPU limits. Distinguish same-topic methods by their operators; full experiments remain high-cost not reproduced."
+      }
+    },
+    {
+      "paper": "recommendation:rem",
+      "target_card": "recommendation/slates-business-value",
+      "source_revisions": {
+        "recommendation:rem": "0356bd95d8618a02e63a0b1f30b742fb08f5d2b0da4a053a13289c1a22158850",
+        "recommendation:cdm": "884477285fff2fd44b4116d22b7b1acd5fc3c26e4b0581f580dfc31a066df185",
+        "recommendation:sort-gen": "995cb655764c84cc0860e0851c53c4941f8c0929cbe94fac18684659705377dd"
+      },
+      "comparison": {
+        "position": "意图policy调节属性权重与两轴tier顺序，以个性化只打破最细joint tier平局；本地是显式tier的CPU计分/融合。",
+        "tradeoff": "词典序不等于加权和，也没有CDM/SORT-Gen的前缀多样性/列表边际建模；本地不生成属性或意图policy。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果与负控"
+        ]
+      },
+      "analysis": {
+        "title": "强优先级、列表上下文与多样性不是同一个排序目标",
+        "body": "REM以schema pair计分，再用离线意图policy规定视觉与属性分级的严格优先级；没有让后级分数跨越前级tier。CDM按已选相似度调节边际收益，SORT-Gen以因果ordered-regression预测前缀累积价值，并结合队列和MMR。因此给REM接一个加权和会丢掉词典序约束，给CDM/SORT-Gen换成静态tier也会丢掉前缀依赖。REM未规定具体Q^g阈值，局部接口必须显式给tier，不可把用test真值构造的分档当成VLM能力。三者的生产收益和本地代理实验协议也不能直接混排比较。",
+        "papers": [
+          "recommendation:rem",
+          "recommendation:cdm",
+          "recommendation:sort-gen"
+        ]
+      },
+      "question": {
+        "id": "cross-nov30-rem",
+        "question": "REM、加权打分与CDM的列表重排，排序原则能互换吗？",
+        "answer": "不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。",
+        "example": "教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。",
+        "papers": [
+          "recommendation:rem",
+          "recommendation:cdm",
+          "recommendation:sort-gen"
+        ]
+      },
+      "update": {
+        "date": "2026-11-30",
+        "papers": [
+          "recommendation:rem",
+          "recommendation:cdm",
+          "recommendation:sort-gen"
+        ],
+        "summary": "补入rem的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Intent policy modulates attribute weights and two-axis tier priority; personalization only breaks finest-tier ties. CPU scoring/fusion takes explicit tiers.",
+          "tradeoff": "Lexicographic sorting is not weighted summation or CDM/SORT-Gen prefix diversity/value modeling. Attributes and intent policies are not generated locally."
+        },
+        "analysis": {
+          "title": "Strict priority, list context and diversity are different ranking objectives",
+          "body": "REM scores schema pairs and uses an offline intent policy for strict visual/attribute tier priority; later scores cannot cross earlier tiers. CDM changes marginal utility using selected-item similarity. SORT-Gen predicts prefix cumulative value with causal ordered regression plus queues and MMR. A weighted sum removes REM's constraint; replacing CDM/SORT-Gen with static tiers removes prefix dependence. REM does not specify Q^g thresholds, so the local API requires tiers explicitly and cannot use test-truth bins as VLM capability evidence. Production lifts and local proxy protocols are not directly rankable."
+        },
+        "question": {
+          "question": "Are REM, weighted scoring and CDM's list reranking interchangeable?",
+          "answer": "No. REM orders two discrete tiers lexicographically before personalization; a weighted sum lets a later term overwhelm an earlier one. CDM changes marginal choice using similarity to the selected prefix. REM's local fusion has no prefix-diversity objective. One toy metric cannot rank their capabilities.",
+          "example": "Teaching example: a visual-tier-0 candidate wins over tier 1 despite low personalization. Weighted sums may reverse it; CDM can further change the next selection based on already chosen similar items."
+        },
+        "update": "Add rem's original mechanism, production evidence and CPU limits. Distinguish same-topic methods by their operators; full experiments remain high-cost not reproduced."
+      }
+    }
+  ]
+}

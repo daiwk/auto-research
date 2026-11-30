@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](<https://arxiv.org/abs/2611.36074v1>) | 2026-11-26 | [English](../../multimodal-models/2611.36074-sears/README-en.md) · [Chinese](../../multimodal-models/2611.36074-sears/README.md) |
 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](<https://arxiv.org/abs/2611.34907v1>) | 2026-11-25 | [English](../../multimodal-models/2611.34907-agentic-longlive/README-en.md) · [Chinese](../../multimodal-models/2611.34907-agentic-longlive/README.md) |
 | [JEPA Dots: Dual-Latent World Model for Language-Guided Robot Control](<https://arxiv.org/abs/2611.24062v1>) | 2026-11-18 | [English](../../multimodal-models/2611.24062-jepa-dots/README-en.md) · [Chinese](../../multimodal-models/2611.24062-jepa-dots/README.md) |
 | [Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers](<https://arxiv.org/abs/2611.22287v1>) | 2026-11-17 | [English](../../multimodal-models/2611.22287-dwd/README-en.md) · [Chinese](../../multimodal-models/2611.22287-dwd/README.md) |
@@ -41,3 +42,4 @@ Paper titles link to the original publication when available. An English write-u
 | [MMEB-V3: Measuring the Performance Gaps of Omni-Modality Embedding Models](<https://arxiv.org/abs/2604.23321>) | 2026-04-25 | [English](../../multimodal-models/2604.23321-mmeb-v3/README-en.md) · [Chinese](../../multimodal-models/2604.23321-mmeb-v3/README.md) |
 | [NaijaS2ST: A Multi-Accent Benchmark for Speech-to-Speech Translation in Low-Resource Nigerian Languages](<https://arxiv.org/abs/2604.16287v1>) | 2026-04-17 | [English](../../multimodal-models/2604.16287-naijas2st/README-en.md) · [Chinese](../../multimodal-models/2604.16287-naijas2st/README.md) |
 | [AVMeme Exam: A Multimodal Multilingual Multicultural Benchmark for LLMs' Contextual and Cultural Knowledge and Thinking](<https://arxiv.org/abs/2601.17645>) | 2026-01-25 | [English](../../multimodal-models/2601.17645-avmeme-exam/README-en.md) · [Chinese](../../multimodal-models/2601.17645-avmeme-exam/README.md) |
+| [Unified Text-Image Generation with Weakness-Targeted Post-Training](<https://arxiv.org/abs/2601.04339v4>) | 2026-01-07 | [English](../../multimodal-models/2601.04339-weakness-targeted-rwr/README-en.md) · [Chinese](../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) |

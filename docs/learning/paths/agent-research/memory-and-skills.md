@@ -7,7 +7,7 @@ hide:
 
 # 记忆与技能：让经验可取回、可失效
 
-[Agent](index.md) / 268 个问题 · 67 篇论文
+[Agent](index.md) / 272 个问题 · 68 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">268 个问题 · 67 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">272 个问题 · 68 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 历史上依赖某根的结论，都需要在根修正时重算吗？ 不一定。结构后代只说明曾依赖；敏感集合看真值是否因本次修正翻转；过时集合看stored value是否与修正后的真值不符。原先计算错误还会让敏感与过时不互相包含。 教学例：a或b在a=b=true时修正a=false，结论仍true。若原来错误存成false，则这次真值未变但存储仍过时。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-memory-descendant-2d70c46f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-44b53afcfbed0262">历史上依赖某根的结论，都需要在根修正时重算吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一定。结构后代只说明曾依赖；敏感集合看真值是否因本次修正翻转；过时集合看stored value是否与修正后的真值不符。原先计算错误还会让敏感与过时不互相包含。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：a或b在a=b=true时修正a=false，结论仍true。若原来错误存成false，则这次真值未变但存储仍过时。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-44b53afcfbed0262">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 为什么OR的两个true父都不满足but-for，却不能一条provenance边都不留？ 单独翻转任一true父，另一个仍支持true，所以but-for为空；但顺序修正两个父会令输出变false。证书要求固定保留父值后无论其余如何都强制当前输出，任一true父足够，空集不够。 教学例：先记录a=true为证书。修正a=false时必须读取全部父值发现b=true并刷新为b证书；再改b=false才能正确得到false。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4c51d781a4761c52">为什么OR的两个true父都不满足but-for，却不能一条provenance边都不留？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>单独翻转任一true父，另一个仍支持true，所以but-for为空；但顺序修正两个父会令输出变false。证书要求固定保留父值后无论其余如何都强制当前输出，任一true父足够，空集不够。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先记录a=true为证书。修正a=false时必须读取全部父值发现b=true并刷新为b证书；再改b=false才能正确得到false。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-4c51d781a4761c52">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？ 没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。 教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-fd322e6b5d5c6c06">MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-fd322e6b5d5c6c06">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 本地证书检查通过，可以声称LLM归因已找出真实世界正确依赖吗？ 不能。穷举证书只相对可信输入的有限Boolean规则成立；root修正也由外部给。核要求固定DAG、局部正确和充分证书，拒绝初始reader错误及不充分边；没有LLM、事实审计、检索或公共QA评价。 教学例：XOR可用完整父集证书，但不是unate，value-agreement必须拒绝；不能换成OR规则以让廉价诊断看起来通过。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7aacdfa8e8ddb36b">本地证书检查通过，可以声称LLM归因已找出真实世界正确依赖吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amemory-descendant">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。穷举证书只相对可信输入的有限Boolean规则成立；root修正也由外部给。核要求固定DAG、局部正确和充分证书，拒绝初始reader错误及不充分边；没有LLM、事实审计、检索或公共QA评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：XOR可用完整父集证书，但不是unate，value-agreement必须拒绝；不能换成OR规则以让廉价诊断看起来通过。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35443v1">原论文</a> · <a href="../../../../agent-research/2611.35443-memory-descendant/">实现解读</a> · <a href="#qa-7aacdfa8e8ddb36b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:dualpm" data-paper-title="Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory Agent University of Washington 2026-11-25 整条轨迹成功不表示每步都好，失败轨迹也可包含值得保留的局部行为。DualPM把任务流分块：块内所有任务只读同一个冻结记忆；完成后每轨迹先由LLM反思，再用第二次调用起草两种极性经验。之后两次独立维护调用分别合并成功/失败池，为下一块生成完整记忆列表；不做任务特定检索，整个记忆作为上下文。 完整实验成本过高，不复现（审查 DONE）；语义支持、隐私脱敏、因果有效性和记忆收益均未验证。component_only / l0_interface，只有CPU回调、状态与来源接口测试；固定fixture不代表LLM反思、记忆质量或Agent能力。完整实验成本过高，不复现（审查 DONE）；无Evolve晋级。VisibleEpisode只允许任务、可见instructions/steps/final文本与ID，未知gold字段拒绝；嵌套输入用不可变tuple与冻结dataclass。  记忆与技能 双极性程序经验 L0接口协议 Agent 记忆与技能：让经验可取回、可失效 失败的整条轨迹只能生成失败记忆吗？ 不能这样限制。局部有效行为可以出现在最终失败轨迹，局部错误也能出现在成功轨迹；两种极性依据可见行为分别归纳，不由隐藏最终得分决定。 教学例：正确查到联系人ID但后续漏发附件，既可记成功的ID解析，也可记失败的完整性检查。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
 <span id="paper-agent-research-dualpm-2610e28a" class="ar-learning-paper-anchor"></span>

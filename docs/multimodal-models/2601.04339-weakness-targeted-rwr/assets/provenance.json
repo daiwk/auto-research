@@ -1,0 +1,13 @@
+{
+  "source_url": "https://arxiv.org/pdf/2601.04339v4",
+  "source_sha256": "306d394489697303a6851cd5c3ec0c8ad8291021a5e55bab8193fdd08e66bd76",
+  "asset_sha256": "5c1c6b97a1c7d354ab6cdddb60cd6d4ef9bd4d02a71f51b0ee2a8825cb75457f",
+  "page": 4,
+  "figure": "Figure 2",
+  "crop_points": [68, 59, 545, 250],
+  "render_scale": 3,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "reviewed_on": "2026-11-30",
+  "copyright": "Original authors retain copyright; inclusion does not imply ownership or a separate figure license."
+}

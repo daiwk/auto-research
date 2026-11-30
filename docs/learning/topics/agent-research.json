@@ -131,7 +131,8 @@
         "agent-research:grepmem",
         "agent-research:memfolder",
         "agent-research:memlife",
-        "agent-research:dualpm"
+        "agent-research:dualpm",
+        "agent-research:memory-descendant"
       ]
     },
     {
@@ -460,7 +461,8 @@
         "agent-research:are-bench",
         "agent-research:alphaproof-code",
         "agent-research:mt-pingeval",
-        "agent-research:execjudges"
+        "agent-research:execjudges",
+        "agent-research:swe-sweep"
       ]
     }
   ]

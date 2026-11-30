@@ -10,6 +10,8 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 训练目标与决策优化 | [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../recommendation-components/2611.35395-duoformer/README.md) | Alibaba Group，2026-11-26 | 未发现官方代码 | `duoformer`：仅低成本组件，完整实验不复现 |
+| 多阶段排序与混排 | [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README.md) | Taobao & Tmall Group of Alibaba，2026-11-26 | 未发现官方代码 | `rem`：仅低成本组件，完整实验不复现 |
 | 生成、排序与冷启动 | [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../recommendation-components/2611.33628-camar/README.md) | Hangzhou Dianzi University / NetEase Cloud Music; co-first author Pengcheng Li, NetEase Cloud Music，2026-11-25 | 未发现官方代码 | `camar`：仅低成本组件，完整实验不复现 |
 | 大模型能力与推荐融合 | [OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding](../../recommendation-components/2611.33653-onequery/README.md) | Xiamen University; co-first author Jiejie Qin, Alibaba Group; Harbin Institute of Technology collaborator，2026-11-25 | 未发现官方代码 | `onequery`：仅低成本组件，完整实验不复现 |
 | retrieval-matching | [LARF: Learning-aligned Reasoning Framework for Search Relevance](../../recommendation-components/2611.32125-larf/README.md) | Yuanbao Team, Tencent，2026-11-24 | 未发现官方代码 | `larf`：仅低成本组件，完整实验不复现 |
@@ -23,7 +25,7 @@
 | 研究与服务闭环 | [MLE Agents: Autonomous ML Engineering in Large-scale Recommendation Systems](../../recommendation-components/2611.23910-mle-agents/README.md) | Meta Platforms，2026-11-18 | 未发现官方代码 | `mle-agents`：仅低成本组件，完整实验不复现 |
 | 排序网络与长序列 | [X-split Argus: Learning Reusable History Tokens for Efficient CTR Prediction](../../recommendation-components/2611.24283-xsplit-argus/README.md) | 固定v1未列一作机构（不由其他作者邮箱推断），2026-11-18 | 未发现官方代码 | `xsplit-argus`：仅低成本组件，完整实验不复现 |
 | 训练目标与决策优化 | [COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift](../../recommendation-components/2611.22597-cotti/README.md) | Alibaba Group，2026-11-17 | 未发现官方代码 | `cotti`：仅低成本组件，完整实验不复现 |
-| 广告与商业决策 | [CutAgent: Creative-Gene-Driven Planning and Experience-Guided Self-Refinement for High-CTR E-commerce Advertising Video Creation](../../recommendation-components/2611.22418-cutagent/README.md) | JD.com / Tsinghua University，2026-11-17 | 未发现官方代码 | `cutagent` |
+| 广告与商业决策 | [CutAgent: Creative-Gene-Driven Planning and Experience-Guided Self-Refinement for High-CTR E-commerce Advertising Video Creation](../../recommendation-components/2611.22418-cutagent/README.md) | JD.com / Tsinghua University，2026-11-17 | 未发现官方代码 | 资料键 `cutagent`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 检索与匹配 | [From Relevance to Utility: Rubric Alignment in Yuanbao Search](../../recommendation-components/2611.22503-yuanbao-rubric/README.md) | Tencent，2026-11-17 | 未发现官方代码 | `yuanbao-rubric`：仅低成本组件，完整实验不复现 |
 | 检索与匹配 | [IntentFlow: An Intent-Driven Real-Time Multimodal Search System with Image-Text Queries at Xiaohongshu](../../recommendation-components/2611.20448-intentflow/README.md) | Xiaohongshu，2026-11-16 | 未发现官方代码 | `intentflow`：仅低成本组件，完整实验不复现 |
 | 生成式推荐与语义ID | [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md) | University of Science and Technology of China，2026-11-12 | [原作者入口](https://github.com/cxli2333/KuaiRecV2)；论文链接作者仓库，但2026-11-15GitHubAPI404，未核实可访问实现/数据、license/SHA，未下载或接入官方benchmark。 | `kuairec-v2-protocol`：CPU 评测接口，不执行模型 |
@@ -302,6 +304,7 @@
 | 生成、排序与冷启动 | [HiGR: Industrial-Scale Hierarchical Generative Slate Recommendation Framework in Tencent](../2512.24787-higr/README.md) | Tencent，2025-12-31 | 未发现官方代码 | `higr` |
 | 大模型能力与推荐融合 | [RecGPT-V2 Technical Report](../2512.14503-recgpt-v2/README.md) | Alibaba / Taobao，2025-12-16 | 未发现官方代码 | `recgpt-v2` |
 | 训练目标与决策优化 | [ELBO_TDS: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems](../../recommendation-components/2511.21032-elbo-tds/README.md) | Shopee，2025-11-26 | [原作者入口](https://github.com/FuCongResearchSquad/ELBO4TDS)；公开作者仓库已核验，许可证未找到；按公式独立实现 | `elbo-tds`：仅低成本组件，完整实验不复现 |
+| 序列与图结构 | [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../recommendation-components/2511.21095-tesr/README.md) | Meta Platforms, Inc.，2025-11-26 | 未发现官方代码 | 资料键 `tesr`：私有资产缺失，不复现（审查 DONE）；成本未知，无可执行入口。 |
 | 生成、排序与冷启动 | [DualGR: Generative Retrieval with Long and Short-Term Interests Modeling](../2511.12518-dualgr/README.md) | USTC / Kuaishou Technology，2025-11-16 | 未发现官方代码 | `dualgr` |
 | 生成、排序与冷启动 | [OneTrans: Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender](../2510.26104-onetrans/README.md) | ByteDance，2025-10-30 | 未发现官方代码 | `onetrans` |
 | 大模型能力与推荐融合 | [From Reasoning LLMs to BERT: A Two-Stage Distillation Framework for Search Relevance](../2510.11056-crsd/README.md) | Meituan，2025-10-13 | 未发现官方代码 | `crsd` |

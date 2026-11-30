@@ -240,7 +240,8 @@
         "recommendation:xsplit-argus",
         "recommendation:dna",
         "recommendation:lazunirec",
-        "recommendation:camar"
+        "recommendation:camar",
+        "recommendation:tesr"
       ]
     },
     {
@@ -386,7 +387,8 @@
         "recommendation:kl-mopd",
         "recommendation:cotti",
         "recommendation:antom-3-in-1",
-        "recommendation:elbo-tds"
+        "recommendation:elbo-tds",
+        "recommendation:duoformer"
       ]
     },
     {
@@ -445,7 +447,8 @@
         "recommendation:youtube-freshness",
         "recommendation:pinterest-rlbp",
         "recommendation:onetrans-gsr",
-        "recommendation:ice"
+        "recommendation:ice",
+        "recommendation:rem"
       ]
     },
     {

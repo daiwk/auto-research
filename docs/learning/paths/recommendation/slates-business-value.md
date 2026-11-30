@@ -7,7 +7,7 @@ hide:
 
 # 列表与业务控制：重排、出价和长期价值
 
-[搜广推](index.md) / 156 个问题 · 39 篇论文
+[搜广推](index.md) / 160 个问题 · 40 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">156 个问题 · 39 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">160 个问题 · 40 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 视觉很像的商品为什么仍不该排到首位？ 外观相似可能掩盖容量、材质、型号等身份关键规格差异。REM将behavior-informed商品属性与schema约束的查询属性对齐，再按意图在视觉和属性tier间选择优先级；个性化只在最细joint tier内打平。 教学例：红色包装的250mL商品可能比200mL目标更像，但若当前意图关心容量，属性优先policy可提升规格一致的200mL候选。这不是本地VLM识别结果。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-rem-13fbdbc0" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a62c77356cd8a884">视觉很像的商品为什么仍不该排到首位？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>外观相似可能掩盖容量、材质、型号等身份关键规格差异。REM将behavior-informed商品属性与schema约束的查询属性对齐，再按意图在视觉和属性tier间选择优先级；个性化只在最细joint tier内打平。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：红色包装的250mL商品可能比200mL目标更像，但若当前意图关心容量，属性优先policy可提升规格一致的200mL候选。这不是本地VLM识别结果。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-a62c77356cd8a884">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 AVF和IPF都计算稀有度，为什么不能只留一个？ IPF比较全商品库，AVF比较当前候选集合；二者乘积偏好全局稀有且在本查询可区分的pair。统计拥有该pair的商品数量，重复字段行不能重复计数。再乘属性rho只改变相对强调，不产生新的事实属性。 教学例：三个教学商品全是红色，color:red权重为0；只有一个是200mL，query匹配该pair时分数为(log2)^2。重复列两次volume不应翻倍。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e759b6d6beb5189d">AVF和IPF都计算稀有度，为什么不能只留一个？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>IPF比较全商品库，AVF比较当前候选集合；二者乘积偏好全局稀有且在本查询可区分的pair。统计拥有该pair的商品数量，重复字段行不能重复计数。再乘属性rho只改变相对强调，不产生新的事实属性。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三个教学商品全是红色，color:red权重为0；只有一个是200mL，query匹配该pair时分数为(log2)^2。重复列两次volume不应翻倍。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-e759b6d6beb5189d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 REM、加权打分与CDM的列表重排，排序原则能互换吗？ 不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。 教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-142e5cc49286578f">REM、加权打分与CDM的列表重排，排序原则能互换吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-142e5cc49286578f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 为什么本地要求传入tier，而不自动把分数分成4档？ 原文只定义Q^g的有序tier语义，未给具体阈值。发明等宽或分位数量化会加入未验证算法。因此接口只验tier范围并执行Eq14；4/4默认是本地示例，不是作者参数。也没有VLM、teacher、intent clustering或policy生成。 教学例：若调用方把所有候选置同tier，排序只能依赖个性化；这不证明视觉理解失效，只表明外部量化未提供区分。用test真值分档更不能作为合法能力评测。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-10188b3e8b0591f2">为什么本地要求传入tier，而不自动把分数分成4档？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arem">From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文只定义Q^g的有序tier语义，未给具体阈值。发明等宽或分位数量化会加入未验证算法。因此接口只验tier范围并执行Eq14；4/4默认是本地示例，不是作者参数。也没有VLM、teacher、intent clustering或policy生成。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若调用方把所有候选置同tier，排序只能依赖个性化；这不证明视觉理解失效，只表明外部量化未提供区分。用test真值分档更不能作为合法能力评测。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35508v1">原论文</a> · <a href="../../../../recommendation-components/2611.35508-rem/">实现解读</a> · <a href="#qa-10188b3e8b0591f2">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ice" data-paper-title="Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking 搜广推与 LLM 应用 Alibaba Taobao &amp; Tmall Group 2026-11-05 重排器把整个列表交给用户，不代表用户看到了每个位置。ICE 将展示后的行为分解成「是否到达并曝光」与「曝光后是否点击」，让深度分布约束到达概率，再用曝光概率抑制点击分支的上下文噪声。点击分布的列表级监督建模位置间的竞争；原有生成器保持不变，由评估器为候选序列算期望价值。 完整实验成本过高，不复现（审查 DONE）。本地交付：L1 张量机制组件。只验证浏览深度、停止梯度门控和点击分布损失；不训练生产评估器。完整实验成本过高，不复现（审查 DONE）。输入为合成深度 logits、点击 logits、达到前缀和二值点击。实现 Eq. 8–13 的尾和、门控、损失与联合效用算术，不实现生成器、共享 embedding 或训练后的点击网络。用 log-tail/log-head 计算曝光 BCE，避免极端 logits 先饱和为 0/1；拒绝未到达位置上的点击、非前缀曝光及零深度输入，因为论文深度支持不含零。  重排与混排 曝光感知与序列评估 搜广推 列表与业务控制：重排、出价和长期价值 列表已经展示，为什么不能把条件 CTR 当成展示后点击概率？ 条件 CTR 的分母只含实际曝光，未到达的位置根本没有点击机会。ICE 把达到概率乘上条件 CTR，再求列表效用。 示意：两个位置条件 CTR 都是 0.4，达到概率分别为 1 和 0.25，则展示后点击概率分别是 0.4 和 0.1。 2026-11-06">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-ice-9a64b4f8" class="ar-learning-paper-anchor"></span>

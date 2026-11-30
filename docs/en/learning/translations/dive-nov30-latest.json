@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:duoformer": {
+      "source_sha256": "58bead3b427ae25cdbc4f87a3c4fb46107cb22e27b09511693f80771d80848ba",
+      "reviewed": true,
+      "fields": {
+        "position": "Parallel feature/hub/facet interaction, task-specific low-rank K/V and previous-gradient routing; local scope is CPU role/gradient operators.",
+        "tradeoff": "Neither shared-expert gating nor CGC extraction. No full backbone training; older MMoE/PLE public metrics are not a comparable DuoFormer baseline."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/6": {
+      "source_sha256": "4f1fc42bb98df765ce4f7d722bab1fd17b9bfe247c5030a7d06dd93cb755d06c",
+      "reviewed": true,
+      "fields": {
+        "title": "Task specificity lives in experts, interpretation and gradient paths",
+        "body": "MMoE separates task-specific combinations of shared experts. PLE separates shared/private experts and progressively extracts them. DuoFormer introduces fine-grained task views into early feature interactions and gates the interpretation of the same K/V feature; hubs consolidate across tasks while facets remain local. CDGR routes updates using previous gradient-direction disagreement rather than selecting experts. Its forward value is unchanged but backward differs, so forward equality alone is insufficient. Local entries use different fidelity/data contracts; CPU controls cannot establish a production winner."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/cross-nov30-duoformer": {
+      "source_sha256": "b728212fd7ec9662bcc773c024801cf1fd7081837f56c11d83d4f62316c1dcc1",
+      "reviewed": true,
+      "fields": {
+        "question": "Is its task specialization the same as MMoE or PLE?",
+        "answer": "No. MMoE gates shared experts per task; PLE progressively extracts shared and task-specific experts. DuoFormer masks feature/hub/facet interaction, adapts K/V with low-rank factors, and routes disagreement across two gradient paths. Their common sharing goal does not make their operators interchangeable.",
+        "example": "Teaching example: zeroing an MMoE expert weight is not equivalent to blocking a foreign facet edge. The latter is a role constraint while still allowing hub-level exchange."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-11-30/5": {
+      "source_sha256": "0ba82b2eaddc93a1468c623b7ff295973fd5493207d004dbd533a9ff145647d1",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add duoformer's original mechanism, production evidence and CPU limits. Distinguish same-topic methods by their operators; full experiments remain high-cost not reproduced."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:rem": {
+      "source_sha256": "9e4ee97123450999c456c1373d00f21b07a537f7873ae316cb521fbda44c2fec",
+      "reviewed": true,
+      "fields": {
+        "position": "Intent policy modulates attribute weights and two-axis tier priority; personalization only breaks finest-tier ties. CPU scoring/fusion takes explicit tiers.",
+        "tradeoff": "Lexicographic sorting is not weighted summation or CDM/SORT-Gen prefix diversity/value modeling. Attributes and intent policies are not generated locally."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/5": {
+      "source_sha256": "49344ee0f728a808d0f42b6c9bc6c4f602fa44257c412eeec649a1f5e4ab9b7f",
+      "reviewed": true,
+      "fields": {
+        "title": "Strict priority, list context and diversity are different ranking objectives",
+        "body": "REM scores schema pairs and uses an offline intent policy for strict visual/attribute tier priority; later scores cannot cross earlier tiers. CDM changes marginal utility using selected-item similarity. SORT-Gen predicts prefix cumulative value with causal ordered regression plus queues and MMR. A weighted sum removes REM's constraint; replacing CDM/SORT-Gen with static tiers removes prefix dependence. REM does not specify Q^g thresholds, so the local API requires tiers explicitly and cannot use test-truth bins as VLM capability evidence. Production lifts and local proxy protocols are not directly rankable."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/cross-nov30-rem": {
+      "source_sha256": "6dd3ebe34cba37bc9f37e36a8c0e36406a17480061eb7aea765884abe393fb9a",
+      "reviewed": true,
+      "fields": {
+        "question": "Are REM, weighted scoring and CDM's list reranking interchangeable?",
+        "answer": "No. REM orders two discrete tiers lexicographically before personalization; a weighted sum lets a later term overwhelm an earlier one. CDM changes marginal choice using similarity to the selected prefix. REM's local fusion has no prefix-diversity objective. One toy metric cannot rank their capabilities.",
+        "example": "Teaching example: a visual-tier-0 candidate wins over tier 1 despite low personalization. Weighted sums may reverse it; CDM can further change the next selection based on already chosen similar items."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-11-30/4": {
+      "source_sha256": "a0aeca3fe4086dd019a631933bbb29cfa1d493025a6f44f4b56adabcedc3dd36",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add rem's original mechanism, production evidence and CPU limits. Distinguish same-topic methods by their operators; full experiments remain high-cost not reproduced."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:conformal-unlearning": {
+      "source_sha256": "0798b83c33b6fa138362529dd870caf0999f79f8f5971671bb1c3dd026039f6d",
+      "reviewed": true,
+      "fields": {
+        "position": "Iteratively refine with an operational verifier and calibrate first-acceptance iteration budgets on independent prompts; weights remain unchanged.",
+        "tradeoff": "FUSE estimates and ensembles multiple judges; Conformal Unlearning calibrates an existing judge-driven loop. Both retain verifier assumptions. Explicitly flag the v2 noisy-bound/stale-alpha-adjustment conflict. Review only, without a substitute quantile kernel."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/19": {
+      "source_sha256": "53b41609bf89c0f92630cb21974802a988d035d778ebd543a17497ee75ea81f7",
+      "reviewed": true,
+      "fields": {
+        "title": "A stopping budget neither fixes the verifier nor deletes parameters",
+        "body": "FUSE transforms candidate scores and uses second/third moments to estimate correctness posteriors and learn an ensemble, under majority-better-than-random and triple-independence assumptions; truth labels remain in independent evaluation. Conformal Unlearning uses one operational verifier to refine outputs, calibrating first-acceptance rounds before limiting inference. Marginal verifier acceptance is not knowledge removal, per-input correctness or arbitrary-attack safety. Correlated missed disclosures are not repaired by an ensemble or quantile. V2 changes the noisy bound to 1-alpha-epsilon but retains the old alpha adjustment; record the inconsistency rather than silently manufacture a guarantee. The old up-to-93% error reduction and new average 58% quality improvement are not matched metrics. The TPU 12B/27B, multi-judge/multi-pair campaign with up to 100 rounds is terminally not reproduced for cost. Fixed scores or generic quantiles do not replace feedback models."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/cross-nov30-conformal-unlearning": {
+      "source_sha256": "105a63f651499f88fbb9228d4276714428d07664aac9e1e089c7186b446c3ce3",
+      "reviewed": true,
+      "fields": {
+        "question": "Can FUSE ensembling and conformal budgeting replace reliability validation?",
+        "answer": "No. FUSE posteriors require identification assumptions; budget calibration requires exchangeable inputs and verifier-error assumptions. Changing the judge changes first-acceptance distributions and requires recalibration and independent evaluation. Neither proves parameter unlearning.",
+        "example": "Teaching example: a more permissive judge accepts in two rounds, but that does not improve true forgetting. Coverage from the previous ten-round budget does not automatically transfer."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-11-30/18": {
+      "source_sha256": "a1f6140b71ed9b47ede182c4f4aa0fe5f235e6367c8c59a6fb4d663997c76fea",
+      "reviewed": true,
+      "fields": {
+        "summary": "Review the November 26 v2 revision of a historical Google paper, preserving February 3 original publication and unknown announcement. Separate the noisy-bound/stale-adjustment conflict from evaluator and metric changes. High-cost review-only, without fake-verifier or quantile capability."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/comparison/foundation-models:memryoshka": {
+      "source_sha256": "a5fa6d912a4af946ddbac8ef712c237d4f891c2abedb90c12c95e5fccdadfb5f",
+      "reviewed": true,
+      "fields": {
+        "position": "Write nested visual-token codes before future questions are known; a shared price allocates frames, tokens and precision under separate storage/readout budgets.",
+        "tradeoff": "ViMoD retains original Fine KV for recovery during generation; Memryoshka permanently discards old bits. Prefix reconstruction-error optimality does not guarantee QA optimality. Local numerical codec/price kernels have no vision encoder or reader."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/analysis/4": {
+      "source_sha256": "26c527a5609695ac5bf5e90c2420b7de7b390f1eaa1ced4a7f6354b193874680",
+      "reviewed": true,
+      "fields": {
+        "title": "Coarsening and recoverable details make different promises",
+        "body": "ViMoD DART creates persistent Coarse KV while retaining original Fine KV. TRACE holds or replaces the active detail set from causal generated text; less active data does not mean less stored data. Memryoshka instead writes Gaussian interval-mean PCA prefixes before future questions are known. A price increase only truncates or deletes; removed bits cannot be recovered by readout. It trades long-term fidelity for temporal coverage, whereas ViMoD pays Fine-KV storage for later detail recovery. These budgets cannot simply be multiplied. Prefix value measures a Gaussian/PCA surrogate and fixed-price optimality concerns utility minus storage price, not answer accuracy. Real quality still needs an encoder, retrieval and frozen reader. This round implements only CPU numerical coding and price/header checks; the full7Blong-video matrix is not reproduced for cost, and ViMoD's CUDA evidence is not borrowed."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/question/cross-nov30-memryoshka": {
+      "source_sha256": "163af0b4d311a2ee1d41c5966af8aad9e7ccbceff9ee7c78f3e183e717ad53e0",
+      "reviewed": true,
+      "fields": {
+        "question": "Do truncatable nested codes preserve all recoverable Fine KV?",
+        "answer": "No. A saved prefix supports progressive decoding and can be shortened without revisiting old frames, but discarded bits cannot return. ViMoD retains full Fine KV and pays storage for later recovery.",
+        "example": "Teaching example: a128-bit prefix cannot distinguish details requiring its original4096-bit code. ViMoD may retrieve the relevant region if Fine KV remains stored, but still needs reliable routing."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/update/2026-11-30/3": {
+      "source_sha256": "f508b86c6dbc122c836c57b61ff265e59d1ee815cbb83c68186885dea3921bbc",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add Memryoshka, first published November26and newly captured from the API November30. Distinguish irreversible prefix truncation from ViMoD Fine-KV retention. CPU numerical mechanism only; full video QA is not reproduced for cost, review DONE. No announcement date inferred."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:fisher-allocation": {
+      "source_sha256": "898630c60efefc736e113960f9ab8cef05556dbdba34281b7f87830b6a9e4694",
+      "reviewed": true,
+      "fields": {
+        "position": "Allocate per-layer ratios or Fisher-spectral rank using empirical Fisher while leaving the base compressor unchanged.",
+        "tradeoff": "AWQ protects within-layer channel quantization; this method assigns inter-layer budgets. Fair does not exactly match total parameters, Total does. Unequal-cost integer heaps need not be globally optimal. CPU allocation does not validate LLM quality or low-bit deployment."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/15": {
+      "source_sha256": "5352c1a9fa2f19d195551aeec201b6372790f3844e00e4045f4bf3621cb25330",
+      "reviewed": true,
+      "fields": {
+        "title": "Verify what compresses separately from who receives budget",
+        "body": "AWQ uses calibration activations for equivalent scaling XW=(XS^-1)(SW) and tests low-bit output error; local MSE is not TinyChat throughput. Fisher allocation fixes the primitive and uses squared per-example gradients or input-side weighted spectra to change per-layer rank, density or bits. It is not a better AWQ channel scale. Fair matches mean ratios, not model size with unequal layers; Total fixes that contract. DTFMW buys rank-prefix value per parameter, and fractional optimality cannot become an unequal-cost integer guarantee. Second-order, Fisher/Hessian and block-diagonal assumptions can fail under aggressive compression; the paper reports DTFMW collapse. This round implements only numerical FI, weighted SVD and allocation. Exact formulas or multiple seeds do not establish compressed-LLM success. The full7B/8Bmulti-compressor five-seed matrix remains terminally not reproduced for cost."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/cross-nov30-fisher-allocation": {
+      "source_sha256": "5b649551399161a7eddcef4dee137bf183bf2394639cf8b7ff539208ae9decc1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not simply add AWQ and Fisher-allocation gains?",
+        "answer": "AWQ scales within-layer channels to reduce quantization error; Fisher changes inter-layer budgets. Calibration signals, primitives and budget matching all affect outcomes. Local MSE and allocation objectives are not the same full-model quality metric. Re-evaluate with the same primitive, matched size and isolated test.",
+        "example": "Teaching example: scaling a channel reduces one layer's3-bit error, but allocating4bits there and fewer elsewhere need not improve overall perplexity."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-11-30/15": {
+      "source_sha256": "dafe453217a89418104a24739648c58a20ea7127be644e51211cac98cfc77ee0",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add Fisher inter-layer allocation; distinguish AWQ channel scaling, Fair mean ratios, Total parameter budgets and DTFMW integer limits. CPU numerical mechanisms only, not LLM quantization capability. The full campaign is not reproduced for cost, review DONE."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/comparison/foundation-models:four-token-waldo": {
+      "source_sha256": "cdeb2c497c0d8b7e259d3c1437ac574837b960ec432d0ce387b9309eebe3658b",
+      "reviewed": true,
+      "fields": {
+        "position": "Four continuous prefixes steer a frozen VLM through SFT: propose all crops, inspect in parallel, then aggregate.",
+        "tradeoff": "ViMoD recovers Fine KV during generation; Waldo commits crops then re-encodes them. Only topology is fixed, not crop policy. Tiny prefix weights do not remove the8xA100training recipe. Review only, without substitute crop capability."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/analysis/5": {
+      "source_sha256": "ab661679a4c927dc9f3dc3e40f69980f8b79bfc5f4fa18652c353efaef21a251",
+      "reviewed": true,
+      "fields": {
+        "title": "Fixed turns do not mean fixed evidence or cheap training",
+        "body": "Waldo concentrates region decisions in the first generation. Inspect branches share Turn1KV without sequential cross-branch reasoning; Aggregate receives all local findings. Four trained continuous prefixes steer this VLM policy. ViMoD instead retains original Fine KV and lets TRACE update the working set from causal hidden states during generation. One commits then re-encodes in parallel; the other recovers retained details as needs evolve. The20.5-28.7KBprefix size does not imply four-token computation: the frozen backbone still participates in prefix training. The recipe uses8xA100,1400three-turn trajectories and9.2crops on average. This round is high-cost review-only. No gold boxes, fixed grids or generic DAGs replace search, no GPU receipt is borrowed, and the terminal disposition is not reopened as a TODO."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/question/cross-nov30-four-token-waldo": {
+      "source_sha256": "967c2c3783054e9a90e0ba6524db692208e6da249148a3dc5102a62e3a1edcac",
+      "reviewed": true,
+      "fields": {
+        "question": "Are fixed-turn Waldo search and dynamic ViMoD retrieval merely the same crop tool?",
+        "answer": "No. Waldo specifies prefix learning, all-crop proposal, parallel Inspect and joint Aggregate. ViMoD specifies retained Fine KV and causal routing during generation. Producing cropped pixels does not implement these learning, policy or access contracts.",
+        "example": "Teaching example: providing the correct box before calling a crop tool skips Waldo candidate proposal and implements no ViMoD causal working-set update."
+      }
+    },
+    "dive/multimodal-models/visual-evidence-budget/update/2026-11-30/4": {
+      "source_sha256": "06d3af305a60f9d473b512d9887ce22b10b15f712961759a357466df1ea46fa6",
+      "reviewed": true,
+      "fields": {
+        "summary": "Catalog Google/JHU Waldo, originally published November26. Preserve four-prefix learning and deterministic three-turn evidence access. The8xA100campaign is not reproduced for cost, review DONE; no local crop/training module, metrics or inferred announcement date."
+      }
+    },
+    "dive/foundation-models/training-budget/comparison/foundation-models:universal-scaling": {
+      "source_sha256": "453840a2792d02f0346ecba3f87bc819dca4813d2584b95a1c09a34b999907e7",
+      "reviewed": true,
+      "fields": {
+        "position": "Combine an offset shared cross-scale trajectory with endpoint power laws and project all checkpoints; locally only external-curve arithmetic and manufactured held-out scales.",
+        "tradeoff": "Data Mixing Laws changes domain mixtures and predicts endpoints; the universal law forecasts progress within a fixed scale family. Coordinates and coefficients differ, while pilot cost, family assumptions and validation isolation remain necessary."
+      }
+    },
+    "dive/foundation-models/training-budget/analysis/12": {
+      "source_sha256": "8731f3b31590745620701c65ca67011bfac10534dc98e85588474ca35d81d72f",
+      "reviewed": true,
+      "fields": {
+        "title": "Distinguish changing the data from forecasting training progress",
+        "body": "Data Mixing Laws fits pilot mixtures to map domain proportions and scale to endpoint losses, then chooses an untrained mixture. Universal scaling combines offset normalized trajectories with endpoint laws, letting all checkpoints constrain scale coefficients. Both use smaller observations but intervene on different axes: what training sees versus progress in a given family. Fixed TPP, sufficient scale and schedules matter; shared cross-scale R is an additional assumption. Exact recovery on manufactured curves does not establish real LLM generalization. Tune on validation and reserve target-scale observations for final scoring. The full multi-scale LLM/MMLM campaign is terminally not reproduced for cost; the CPU curve kernel creates no model candidates or Evolve operator."
+      }
+    },
+    "dive/foundation-models/training-budget/question/cross-nov30-universal-scaling": {
+      "source_sha256": "ef1bd1890d1c955cd43b6bcf19c421d28a8a1f48f72a90824afb74d5ade413f7",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the two laws share fitting coefficients?",
+        "answer": "No. Domain proportions and training progress are different coordinates. One changes mixtures, the other forecasts a given family's trajectory; fitting and extrapolation assumptions need separate validation.",
+        "example": "Teaching example: changing code data from 20% to 40% is a mixture intervention. Forecasting 80% progress from 40% at one mixture is temporal extrapolation. A shared output called loss does not make coefficients interchangeable."
+      }
+    },
+    "dive/foundation-models/training-budget/update/2026-11-30/11": {
+      "source_sha256": "b7f0869f2270fd2a10bcace9d321ac14b45a0cfb9cac2e3ae8910077e1115be4",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add Meta's November26 first publication, distinguishing mixture intervention from progress forecasting, scale-family/offset assumptions and data isolation. CPU L1 curve arithmetic only; the full multi-scale training campaign is not reproduced for excessive cost, review DONE."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/comparison/multimodal-models:sears": {
+      "source_sha256": "6601f60f08c14c00b9f3afa96afee11443696d3e48585c6bf16153981685d914",
+      "reviewed": true,
+      "fields": {
+        "position": "On an existing VLM, retain task prototypes while sharing projector-LoRA roots; merge effective operators using amplitude, change confidence and SVD. Locally only external-feature/matrix arithmetic.",
+        "tradeoff": "LLaVA trains a visual-to-language instruction interface; SEARS manages continual access and retention. The acquired projector is retained directly, so contracted LoRA displacement alone does not establish response retention; output and parameter mixtures differ."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/analysis/14": {
+      "source_sha256": "eba0426db544c3cb782d352ad56ff83cd44006d668d7e80a224c913c09593196",
+      "reviewed": true,
+      "fields": {
+        "title": "Connecting vision and preserving task behavior are distinct contracts",
+        "body": "LLaVA projects visual encoder outputs into a language model under instruction supervision. SEARS assumes such a multimodal model exists and organizes shared experts plus effective-LoRA synthesis. Tasks retain prototypes while roots store executable states; identity-to-root probability aggregation is an execution identity, not classification accuracy. ARS uses weight amplitude as a proxy under similar activations, calibrating lower within-module medians and midpoint across-module medians without giving large matrices more votes. Rank restoration still has truncation residual. The acquired projector, mixed outputs and LoRA routing jointly affect historical responses, so matrix bounds do not guarantee no forgetting. External-feature/factor diagnostics neither train LLaVA nor evaluate SEARS continual learning. The full four-benchmark, sequential 7B training campaign remains terminally not reproduced for cost."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/question/cross-nov30-sears": {
+      "source_sha256": "fab9b46445a133bb207f43a0c312b2282d77cface4bec5fbc51d42e8c4812734",
+      "reviewed": true,
+      "fields": {
+        "question": "Can LLaVA projector training replace historical retention in SEARS?",
+        "answer": "No. A visual interface, expert access and task retention are separate contracts. SEARS retains the new projector directly, so controlled LoRA displacement can still accompany changed historical responses.",
+        "example": "Teaching example: sharing one root between two caption tasks removes one identity-routing ambiguity, but an updated visual projector can still change old-image answers and needs generative evaluation."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/update/2026-11-30/13": {
+      "source_sha256": "9a76e863ce4acc74ef09ec5f5e11aebb74e50bece37d7bf04427c53cf71f1429",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add Xidian SEARS's November26 first publication. Distinguish visual interfacing from root access and ARS retention, including median conventions, emptyU+, output mixing and SVD error. CPU L1 external-input kernel only; full sequential 7B training is not reproduced for excessive cost, review DONE."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/comparison/multimodal-models:weakness-targeted-rwr": {
+      "source_sha256": "62eae2933f99eddb701a14000030be7a95ffea78fbeaef6879398fa98ccbbe80",
+      "reviewed": true,
+      "fields": {
+        "position": "Offline RWR weights BAGEL text/image objectives using visual rewards and learns image-start. Locally, fixed v4 is reviewed only; training is not executed.",
+        "tradeoff": "CV-OPD constrains positive/negative crop distributions at a common prefix; RWR relies on scalar discrimination among generated samples. Different denominators introduce loss-scale confounding. High reward and correct evidence attribution do not establish one another."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/analysis/15": {
+      "source_sha256": "acd7657a90bbfe4cda04bdfbc105026ce5e2eecb456ce07e64eae7c1f54b1632",
+      "reviewed": true,
+      "fields": {
+        "title": "Which image a reward prefers and which evidence a response uses need distinct controls",
+        "body": "CV-OPD uses positive/negative crop teachers with JSD and a margin at a shared student prefix to teach visual evidence dependence. Weakness-targeted RWR obtains a generated image's scalar reward and weights text CE and image flow loss. Fixed v4 states that image loss is not normalized by the weight sum: the mean weight of 73.9 also changes the loss scale, so modality effects cannot be attributed solely to reward placement. Bimodal reward distributions need independent detector/human references; prompt-set comparisons also vary reward learnability and semantic overlap. Learned image-start does not change switch timing. These objectives may complement each other, but evidence distillation does not prove image quality, nor high reward correct attribution. Full 14B generation and multi-arm training remain review-only for cost; no generic weighted-loss fixture substitutes for the defining pipeline."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/question/cross-nov30-weakness-targeted-rwr": {
+      "source_sha256": "7597e7d639e7984132b02e8a81575e0c5a43dd65087b1723c4a070b4004d45ab",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are the visual-correctness constraints in RWR and CV-OPD not interchangeable?",
+        "answer": "RWR uses a generated image's scalar reward to prioritize training samples. CV-OPD changes positive/negative crop teachers at a shared student prefix to constrain evidence-dependent distributions. Reward preference and visual attribution target different objects.",
+        "example": "Teaching example: attractive rendered text may receive a high reward while violating an object's specified position. Crop contrasts can expose evidence shortcuts but do not themselves generate better images."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/update/2026-11-30/14": {
+      "source_sha256": "2c05e19bea6a5ac46a669781af5582a76952fd93064ecb984758450f9558bf1f",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add Meta's historical-first-publication fixed-v4 review, distinguishing scalar rewards from visual evidence contrasts, different loss denominators, switch timing and prompt confounds. Full 14B multi-arm experiments are not reproduced for excessive cost; review DONE, no local metrics."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:tesr": {
+      "source_sha256": "602fe93b84cabde1b638512174a887ad1d20773506ea8fa13cd81f27e40fa7ce",
+      "reviewed": true,
+      "fields": {
+        "position": "Retain production two towers, complementary exact action-ID and candidate-to-shared-history HSTU paths, with request-level reuse, fused kernels and AOT for ESR. Locally, review only.",
+        "tradeoff": "SIM reduces precise-model input by searching relevant history; TESR reuses candidate-independent encoding and optimizes repeated candidate-dependent execution. Shared K/V does not remove NLd arithmetic. Lower model QPS can coexist with higher service QPS."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/6": {
+      "source_sha256": "de5840836f0171f10eccb2dddefdcf945fcaddbe9f7fa741cf342344be382e6f",
+      "reviewed": true,
+      "fields": {
+        "title": "Reducing history and eliminating repeated execution are different complexity claims",
+        "body": "SIM retrieves a target-relevant subset of lifelong history before precise interest modeling. TESR retains two towers while adding action-specific exact author matches and HSTU-derived candidate-to-fixed-history interactions. Shared history encoding and K/V avoid repeated work, but queries remain candidate-specific and arithmetic remains NLd; fused tiles avoid writing global NL intermediates. Softmax attention or a cheap scalar scorer would not reproduce the production co-design. Basic's model-only inference QPS falls 36% while end-to-end replay request QPS rises 3.1%; the different protocols cannot be conflated. Basic's production A/B and the Advanced launch-package A/B require separate attribution. Full private logs, weights and serving assets are unavailable, and GPU counts/hours are unknown. Review DONE for private assets is not a claim of excessive compute cost. There is no local scorer or GPU result."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-nov30-tesr": {
+      "source_sha256": "7537204f647e92dafed5a364e5df70649667106c60bbf421a9c66ad860d34825",
+      "reviewed": true,
+      "fields": {
+        "question": "How do TESR and SIM economize differently when reading target-aware history?",
+        "answer": "SIM retrieves a candidate-relevant subsequence before exact interest modeling. TESR retains two towers, shares candidate-independent history encoding and fuses repeated EIM/HSTU execution for ESR candidate pools. Reducing history and reusing computation across candidates are different interventions.",
+        "example": "Teaching example: SIM can retrieve a small subset from 54,000 events. TESR's given 1,024-event history is shared, but each candidate still needs its own interaction. A state changed by candidate A is not an unconditional cache for B."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-11-30/6": {
+      "source_sha256": "d3590aa83d4277f60f844215584a8bf6f7ea1461ad72738b445803cd99c8d09e",
+      "reviewed": true,
+      "fields": {
+        "summary": "Protect Meta's historical 2025 first-publication TESR v3 revision. Verify two live-production A/B experiments while limiting the Advanced result to package attribution. Distinguish SIM search compression from TESR execution reuse and model QPS from service QPS. Terminal not reproduced for unavailable private assets; compute cost unknown, no local code or metrics."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/comparison/post-training:abstention-opsd": {
+      "source_sha256": "be0b243ab9167a8d7f2f4f6fff0814235bdb2762e525f5c78c89c94eedccf793",
+      "reviewed": true,
+      "fields": {
+        "position": "Full reverse KL from a frozen prompted self-teacher at student prefixes targets commitment; four closed step-zero traces rank initial conflict.",
+        "tradeoff": "GKD separates visited states from divergence choice; this paper additionally fixes teacher prompting and one-example concentration. Full-vocabulary kernels authenticate neither on-policy origin nor abstention capability."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/analysis/11": {
+      "source_sha256": "487b6d1e88304402bd9efa76bfa783d190bdf0e11c706b493df1e9641fe7b176",
+      "reviewed": true,
+      "fields": {
+        "title": "On-policy states, complete divergence and abstention commitment need distinct evidence",
+        "body": "GKD permits several divergences at student-visited prefixes. AbstentionOPSD retains those prefixes but uses a frozen prompted self-teacher and concentrates on one unlabeled conflict. Equal completion weighting prevents long traces dominating; four-rollout initial KL is a selection criterion, not answerability truth. Reversing KL, substituting sampled-token ratios or pooling tokens changes the objective. Existing candidate/math paths do not prove real-model improvement, and this batch does not run long Qwen traces or the 27B judge."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/question/cross-nov30-abstention-opsd": {
+      "source_sha256": "1916ea51cf0e9d7e96a00cfdeb79e832cd9fec558688e4c5c6a600672488f3a6",
+      "reviewed": true,
+      "fields": {
+        "question": "Is AbstentionOPSD just GKD with one example instead of many?",
+        "answer": "No. GKD separates student-visited states from divergence choice. This paper additionally fixes a prompted self-teacher, full reverse KL and concentrated initial disagreement. A KL kernel cannot establish on-policy prefix origin, and local candidate/math metrics are not comparable capability scores.",
+        "example": "Teaching example: two KL functions may consume the same logits, but teacher-generated prefixes do not become student-on-policy merely because a loss is named OPSD."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/update/2026-11-30/10": {
+      "source_sha256": "dfa977de04accea56be3d18c9a6707965b2fe766f10c027ff5a89ab4e446fc65",
+      "reviewed": true,
+      "fields": {
+        "summary": "GKD separates visited states from divergence choice; this paper additionally fixes teacher prompting and one-example concentration. Full-vocabulary kernels authenticate neither on-policy origin nor abstention capability. CPU L1 mechanism only; full experiment terminally not reproduced for cost, no capability/Evolve evidence."
+      }
+    },
+    "dive/foundation-models/generation-paths/comparison/foundation-models:serf": {
+      "source_sha256": "1ac603c854d2b6517a789333f709fc15dc9ed639c3e921dba8f348bc8f0c6f6d",
+      "reviewed": true,
+      "fields": {
+        "position": "Independently re-noise current endpoints and regress to frozen reference plus endpoint reward derivative; locally only analytic flow and gradient isolation.",
+        "tradeoff": "Data-Space Iteration refines predictions at fixed original noise with teacher-minus-fake DMD; SERF uses fresh corruption and endpoint reward. Avoiding prefix BPTT does not make them interchangeable."
+      }
+    },
+    "dive/foundation-models/generation-paths/analysis/5": {
+      "source_sha256": "d2c60a7f2aea62262719d03c311257acea681d634a80b6bfd4cbddbd15b79669",
+      "reviewed": true,
+      "fields": {
+        "title": "Avoiding trajectory backpropagation does not equate states or learning signals",
+        "body": "Data-Space Iteration indexes prediction refinement at fixed noise, updates the selected last step and uses teacher-minus-fake DMD. SERF independently corrupts current ODE endpoints and fixes reference velocity plus endpoint reward derivatives as targets. One learns distribution matching; the other reward fine-tuning with identity gradient-transport approximation. Shared detach does not remove target or conditional-state differences. Existing small A100 DMD runs include negative outcomes and are not SERF controls. Analytic surrogate descent proves neither image reward gains nor SOC optimality; the four-GH200 multi-arm campaign remains terminally deferred for cost."
+      }
+    },
+    "dive/foundation-models/generation-paths/question/cross-nov30-serf": {
+      "source_sha256": "6171611b3618473e2e6bd7f7a56141445f3dd982c8cf3928e55b2265c80d41f7",
+      "reviewed": true,
+      "fields": {
+        "question": "Can SERF and Data-Space Iteration exchange training states because neither backpropagates a prefix?",
+        "answer": "No. Data-Space Iteration refines data predictions at fixed original noise using teacher-minus-fake DMD. SERF draws fresh time/noise around current endpoints and supervises velocity with endpoint reward gradients plus reference. A shared detach boundary does not equate targets or states.",
+        "example": "Teaching example: refining a prediction with the same original z is data-space iteration; keeping endpoint x1 while changing epsilon to obtain another xt is SERF endpoint reuse."
+      }
+    },
+    "dive/foundation-models/generation-paths/update/2026-11-30/4": {
+      "source_sha256": "1e129abf8a6eab0a6d1645923f6fbf0fffeb8115ec42a3d3da60edd011831918",
+      "reviewed": true,
+      "fields": {
+        "summary": "Data-Space Iteration refines predictions at fixed original noise with teacher-minus-fake DMD; SERF uses fresh corruption and endpoint reward. Avoiding prefix BPTT does not make them interchangeable. CPU L1 mechanism only; full experiment terminally not reproduced for cost, no capability/Evolve evidence."
+      }
+    },
+    "dive/agent-research/memory-and-skills/comparison/agent-research:memory-descendant": {
+      "source_sha256": "bd4af5037a9a2d6f00614098ba60e3ff93ae1d42e5071986a3545fbfcd015eb1",
+      "reviewed": true,
+      "fields": {
+        "position": "After trusted corrections, reachability on sufficient certificate edges triggers topological recomputation from all structural parents and refreshed support; no LLM attribution.",
+        "tradeoff": "MemGPT manages layered capacity/retrieval; this paper manages derived validity. Retrievability does not imply correctness, and certificates do not establish real retrieval or source auditing."
+      }
+    },
+    "dive/agent-research/memory-and-skills/analysis/14": {
+      "source_sha256": "d9858c6b2e30b48c355b01693e1391aa39c81e8b502328e0dd778976352ebc18",
+      "reviewed": true,
+      "fields": {
+        "title": "Storage, retrieval and post-correction validity are separate axes",
+        "body": "MemGPT separates finite working context from archives and pages information on demand, but a retrieved conclusion can still depend on corrected sources. Memory Descendant separates structural lineage, update sensitivity and stored error, retaining sufficient certificate propagation paths under fixed rules. Overdetermined OR defeats empty but-for support, and re-derivation must still read all structural parents. Sufficiency requires local correctness and a fixed DAG; it does not cover erroneous LLM calculation, truth auditing or dynamic lookup rewiring. Local state consistency and fewer re-derivations are not model QA gains."
+      }
+    },
+    "dive/agent-research/memory-and-skills/question/cross-nov30-memory-descendant": {
+      "source_sha256": "f0650933dd14254be74f65801b047ace66fceba05a756625e2bb7fa5fac51b8a",
+      "reviewed": true,
+      "fields": {
+        "question": "Does paging old memory back with MemGPT solve stale derived conclusions?",
+        "answer": "No. MemGPT mainly manages capacity, visibility and paging; this paper maintains derived consistency after trusted corrections. Retrieving a conclusion does not make it valid, and a valid certificate does not guarantee an LLM retrieves all required parents.",
+        "example": "Teaching example: paging an archived total retrieves it. If a source price changed, dependency-aware recomputation is still needed instead of repeating the old total."
+      }
+    },
+    "dive/agent-research/memory-and-skills/update/2026-11-30/13": {
+      "source_sha256": "1b413d9f9b9603287ab07d5e49f7488ded62403cd16b0e995e5e9e7c8a1b2cb2",
+      "reviewed": true,
+      "fields": {
+        "summary": "MemGPT manages layered capacity/retrieval; this paper manages derived validity. Retrievability does not imply correctness, and certificates do not establish real retrieval or source auditing. CPU L1 mechanism only; full experiment terminally not reproduced for cost, no capability/Evolve evidence."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:swe-sweep": {
+      "source_sha256": "5b9639e07d3e42a85387c661101536521461a759c0aeb43527dc8d6413f4395a",
+      "reviewed": true,
+      "fields": {
+        "position": "Unspecified multi-bug repository maintenance, with construction/evaluation gold isolated and bug-level micro scoring gated by repository regressions.",
+        "tradeoff": "GAIA supplies a question and checks a short answer; SWE-sweep also requires discovering the work and validates repair tests plus regressions. Information, success events and denominators differ."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/9": {
+      "source_sha256": "0ee4a3ea50e73a30f4ca92d8d0bb83a6cc6c570c0d41b1e8e7d929a5e0944a31",
+      "reviewed": true,
+      "fields": {
+        "title": "Fix the actor's information set before comparing repair counts",
+        "body": "GAIA's question defines the requested answer, while SWE-sweep delegates defect discovery and exploration under a broad maintenance goal. Hidden tests and historical gold fixes belong only to isolated construction/evaluation. Providing issues, files or lines changes the task, not just performance under equal conditions. Bug micro-averaging and repository regression gates are not GAIA short-answer averages or existing mini scores. Historical bug sets also miss genuinely new defects. Both need gold isolation, but this batch adds only a Meta identity/cost review, no agent or scorer."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-nov30-swe-sweep": {
+      "source_sha256": "414994ad3745dbe225a79192c8c991375845c98b9c146a19388fe2ecc6386bc8",
+      "reviewed": true,
+      "fields": {
+        "question": "Are GAIA exact-answer evaluation and SWE-sweep hidden tests interchangeable?",
+        "answer": "No. GAIA supplies a question and judges the final answer. SWE-sweep also requires discovering the work and combines repair tests with repository regressions. Answer correctness, test coverage and discovery recall are distinct events; existing mini scores are not cross-paper capability evidence.",
+        "example": "Teaching example: extracting a specified version string permits exact matching. Repairing unspecified defects first requires finding the task and then checking that unrelated functionality remains intact."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-11-30/8": {
+      "source_sha256": "c308e6da334234c77297aca08e2699ab4087b286fc6a2d7eb58f8335bfc04aa2",
+      "reviewed": true,
+      "fields": {
+        "summary": "GAIA supplies a question and checks a short answer; SWE-sweep also requires discovering the work and validates repair tests plus regressions. Information, success events and denominators differ. Historical priority-source formal identity backfill; prior cost-terminal status preserved, review only, no implementation or metrics."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/comparison/foundation-models:scale4d": {
+      "source_sha256": "255f7115f8991a99725e5ce8a41838f269e4d175583a364c8738db566d9c2453",
+      "reviewed": true,
+      "fields": {
+        "position": "Explicit metric4D perception with optional calibration, scale-retaining MCPE and jointly normalized dual-frame rays; camera-on teacher supervises camera-off student. No local model.",
+        "tradeoff": "MV-JEPA predicts held-out-camera latents without exposing target visuals to student/predictor. SCALE4D predicts metric geometry with calibration privileged to the asymmetric teacher. Cross-view consistency, physical scale and action capability are distinct evidence."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/analysis/19": {
+      "source_sha256": "5e7238ef375e4fa9128df606f5144e98b2c6100f891f825d2e30370f90e4a74d",
+      "reviewed": true,
+      "fields": {
+        "title": "Multiview is not one objective: latent correspondence versus metric geometry",
+        "body": "MV-JEPA strengthens cross-view video representations using independently encoded visible context and a joint predictor, with held-out visuals teacher-only. SCALE4D incorporates calibrated camera span into MCPE and predicts metric trajectories; asymmetric training shares RGB while only the teacher receives calibration. Both separate teacher information from student inputs, but latent targets and metric coordinates are not interchangeable. GT scale alignment removes the native scale error at issue and must not be mixed with unaligned AJ. The old report was already cost-terminal; this adds formal identity/catalog association, not a camera-arithmetic fixture replacing a multinode model."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/question/cross-nov30-scale4d": {
+      "source_sha256": "540ecc897842b865a5a09bb486f1dbc39484634d6ce0bdbfda13eedecf976f02",
+      "reviewed": true,
+      "fields": {
+        "question": "Do SCALE4D and MV-JEPA use the same multiview target and information asymmetry?",
+        "answer": "No. MV-JEPA predicts held-out-view teacher latents while withholding that visual content from student/predictor. SCALE4D predicts metric geometry; its asymmetric teacher additionally receives calibration while the student sees the same RGB without cameras. Both target and privileged information differ.",
+        "example": "Teaching example: latent tokens from another camera supervise MV-JEPA. Calibration baselines and metric trajectories for the same RGB support SCALE4D. Exchanging labels does not make the algorithms equivalent."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/update/2026-11-30/18": {
+      "source_sha256": "66aa154326819461b7941a2caaaca2f4967e7651eee4ebea8fd02c00fd705e88",
+      "reviewed": true,
+      "fields": {
+        "summary": "MV-JEPA predicts held-out-camera latents without exposing target visuals to student/predictor. SCALE4D predicts metric geometry with calibration privileged to the asymmetric teacher. Cross-view consistency, physical scale and action capability are distinct evidence. Historical priority-source formal identity backfill; prior cost-terminal status preserved, review only, no implementation or metrics."
+      }
+    }
+  }
+}

@@ -4,23 +4,35 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1312 entries from the shared research manifest. English write-ups available: 1312.
+The catalog lists 1327 entries from the shared research manifest. English write-ups available: 1327.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 349 catalog entries, 349 English write-ups
-- [Foundation models](foundation-models.md): 276 catalog entries, 276 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 352 catalog entries, 352 English write-ups
+- [Foundation models](foundation-models.md): 283 catalog entries, 283 English write-ups
 - [Structured decisions / System One](system-one.md): 10 catalog entries, 10 English write-ups
-- [Multimodal models](multimodal-models.md): 33 catalog entries, 33 English write-ups
-- [LLM post-training](post-training.md): 303 catalog entries, 303 English write-ups
-- [Agents](agent-research.md): 341 catalog entries, 341 English write-ups
+- [Multimodal models](multimodal-models.md): 35 catalog entries, 35 English write-ups
+- [LLM post-training](post-training.md): 304 catalog entries, 304 English write-ups
+- [Agents](agent-research.md): 343 catalog entries, 343 English write-ups
 
 ## Read in English
 
+- [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../../agent-research/2611.35443-memory-descendant/README-en.md)
+- [Universal scaling law](../../foundation-models/2611.35517-universal-scaling/README-en.md)
+- [Simple Endpoint Reward Finetuning](../../foundation-models/2611.36026-serf/README-en.md)
+- [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../multimodal-models/2611.36074-sears/README-en.md)
+- [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](../../foundation-models/2611.35456-memryoshka/README-en.md)
+- [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README-en.md)
+- [Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs](../../foundation-models/2611.35551-four-token-waldo/README-en.md)
+- [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../recommendation-components/2611.35395-duoformer/README-en.md)
+- [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../foundation-models/2611.35589-fisher-allocation/README-en.md)
+- [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](../../post-training/2611.36016-abstention-opsd/README-en.md)
+- [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../../agent-research/2611.35250-swe-sweep/README-en.md)
 - [RAP: Radial-Angular Random Projection for Hyperbolic Representations](../../foundation-models/2611.34298-rap/README-en.md)
 - [OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding](../../recommendation-components/2611.33653-onequery/README-en.md)
 - [Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models](../../foundation-models/2611.34830-jepa-eu/README-en.md)
 - [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../recommendation-components/2611.33628-camar/README-en.md)
+- [Metric 4D Modeling for Embodied Perception](../../foundation-models/2611.35119-scale4d/README-en.md)
 - [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](../../agent-research/2611.34624-home/README-en.md)
 - [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](../../agent-research/2611.33612-dualpm/README-en.md)
 - [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](../../post-training/2611.33827-feast/README-en.md)
@@ -1112,6 +1124,7 @@ The catalog lists 1312 entries from the shared research manifest. English write-
 - [AIRS-Bench: a Suite of Tasks for Frontier AI Research Science Agents](../../agent-research/2602.06855-airs-bench/README-en.md)
 - [LUSPO](../../post-training/2602.05261-luspo/README-en.md)
 - [DOS: Dual-Flow Orthogonal Semantic IDs for Recommendation in Meituan](../../reproductions/2602.04460-dos/README-en.md)
+- [Inference-time Unlearning Using Conformal Prediction](../../foundation-models/2602.03787-conformal-unlearning/README-en.md)
 - [MemSkill](../../agent-research/2602.02474-memskill/README-en.md)
 - [MARS: Modular Agent with Reflective Search for Automated AI Research](../../agent-research/2602.02660-mars-research/README-en.md)
 - [Unifying Ranking and Generation in Query Auto-Completion via Retrieval-Augmented Generation and Multi-Objective Alignment](../../reproductions/2602.01023-rag-qac/README-en.md)
@@ -1137,6 +1150,7 @@ The catalog lists 1312 entries from the shared research manifest. English write-
 - [Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](../../reproductions/2601.07372-engram/README-en.md)
 - [Applying Embedding-Based Retrieval to Airbnb Search](../../reproductions/2601.06873-airbnb-ebr/README-en.md)
 - [PROMISE: Process Reward Models Unlock Test-Time Scaling Laws in Generative Recommendations](../../reproductions/2601.04674-promise/README-en.md)
+- [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../multimodal-models/2601.04339-weakness-targeted-rwr/README-en.md)
 - [Rethinking Multi-objective Ranking Ensemble in Recommender System: From Score Fusion to Rank Consistency](../../reproductions/2601.02955-harmonrank/README-en.md)
 - [Cold-Starting Podcast Ads and Promotions with Multi-Task Learning on Spotify](../../reproductions/2601.02306-podcast-mtl/README-en.md)
 - [mHC: Manifold-Constrained Hyper-Connections](../../reproductions/2512.24880-mhc/README-en.md)
@@ -1147,6 +1161,7 @@ The catalog lists 1312 entries from the shared research manifest. English write-
 - [Do Depth-Grown Models Overcome the Curse of Depth? An In-Depth Analysis](../../foundation-models/2512.08819-lidas/README-en.md)
 - [Learning Steerable Clarification Policies with Collaborative Self-play](../../agent-research/2512.04068-clarification-sgp/README-en.md)
 - [Stabilizing RL with LLMs](../../post-training/2512.01374-minirl/README-en.md)
+- [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../recommendation-components/2511.21095-tesr/README-en.md)
 - [ELBO&#95;TDS: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems](../../recommendation-components/2511.21032-elbo-tds/README-en.md)
 - [Budget-Aware Tool Use Enables Effective Agent Scaling](../../agent-research/2511.17006-bats/README-en.md)
 - [Agent0](../../agent-research/2511.16043-agent0/README-en.md)

@@ -7,7 +7,7 @@ hide:
 
 # 学习信号、多任务与反馈偏差
 
-[搜广推](index.md) / 156 个问题 · 39 篇论文
+[搜广推](index.md) / 160 个问题 · 40 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">156 个问题 · 39 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">160 个问题 · 40 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 DuoFormer为何不只在共享编码器后加任务头？ 其问题是早期交互已经任务无关。hub/facet从第一层与共享特征并行发展，facet检索不同特征，hub汇总并通信；低秩K/V再改变同一特征对任务的解释。仅加末端head不能等同该设计。 教学例：退款与购买任务对同一价格特征可能有不同依赖；多facet检索及任务专属K/V能在早期保留差异，并非复制整套特征编码器。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-duoformer-3a9bf3e9" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3bd04799843adf1f">DuoFormer为何不只在共享编码器后加任务头？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>其问题是早期交互已经任务无关。hub/facet从第一层与共享特征并行发展，facet检索不同特征，hub汇总并通信；低秩K/V再改变同一特征对任务的解释。仅加末端head不能等同该设计。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：退款与购买任务对同一价格特征可能有不同依赖；多facet检索及任务专属K/V能在早期保留差异，并非复制整套特征编码器。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-3bd04799843adf1f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 CDGR为什么必须使用上一步EMA？ 路由系数当前反向时固定，当前梯度先归一化再更新供下一步使用。将当前梯度立即用于同一步系数会改变时序甚至引入未定义的自依赖。相反方向给a=exp(-1/tau)，共享减弱、适配增强，前向仍不变。 教学例：tau=.25时a约.0183，rho=1时适配乘约1.9817。共享值2加增量.5仍为2.5，但两条路径反向不同；不是把输出乘a。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-0d239d200fb06012">CDGR为什么必须使用上一步EMA？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>路由系数当前反向时固定，当前梯度先归一化再更新供下一步使用。将当前梯度立即用于同一步系数会改变时序甚至引入未定义的自依赖。相反方向给a=exp(-1/tau)，共享减弱、适配增强，前向仍不变。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：tau=.25时a约.0183，rho=1时适配乘约1.9817。共享值2加增量.5仍为2.5，但两条路径反向不同；不是把输出乘a。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-0d239d200fb06012">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 DuoFormer与MMoE/PLE的任务专属机制一样吗？ 不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。 教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-66d09bf7705824a8">DuoFormer与MMoE/PLE的任务专属机制一样吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-66d09bf7705824a8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 零梯度状态能直接当无冲突，三seed能当训练复现吗？ 都不能。本地拒绝零范数signature/consensus，因为v1未给该cosine情形的规则；beta/epsilon显式提供。局部算子无tokenizer、learned gate、attention骨干和任务训练。三seed只检查数学和真实CPU反向，不证明CVR或线上收益。 教学例：两个其他任务的EMA恰好相反而相加为零，不能直接算a=1；应拒绝未定义输入或另经明确协议处理，不能暗中换算法。 2026-11-30">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c3e3c3fd7bf42218">零梯度状态能直接当无冲突，三seed能当训练复现吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aduoformer">DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-11-30 · Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>都不能。本地拒绝零范数signature/consensus，因为v1未给该cosine情形的规则；beta/epsilon显式提供。局部算子无tokenizer、learned gate、attention骨干和任务训练。三seed只检查数学和真实CPU反向，不证明CVR或线上收益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个其他任务的EMA恰好相反而相加为零，不能直接算a=1；应拒绝未定义输入或另经明确协议处理，不能暗中换算法。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.35395v1">原论文</a> · <a href="../../../../recommendation-components/2611.35395-duoformer/">实现解读</a> · <a href="#qa-c3e3c3fd7bf42218">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:antom-3-in-1" data-paper-title="Antom 3-in-1 Transformer: A Payment Foundation Model" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Antom 3-in-1 Transformer: A Payment Foundation Model 搜广推与 LLM 应用 Ant International 2026-11-19 Antom把用户/卡/设备历史、当前交易字段和滚动用户图分开编码，再用任务query、共享注意力与稀疏专家做多任务融合。序列先做prefix-future对比，图先做视图对比及关系计数重建；下游图encoder冻结，图表示离线生成并按交易时间查询，其余主要模块在线打分。Fixed-v1 primary source 没有可执行复现. 完整实验：成本过高，不复现（审查 DONE）。仅审查收录；没有可执行复现. 完整实验：成本过高，不复现（审查 DONE）。只收录经核对的生产证据、方法边界、原图和成本；没有本地模型、训练/推理代码、metrics、GPU回执或Evolve operator。公开IBM/图benchmark的存在不补全缺失配置和私有训练链路；不以小型拼接/MLP冒充7B支付基础模型。  内容理解、审核与风险控制 支付交易风险 搜广推 学习信号、多任务与反馈偏差 3-in-1指什么，图encoder也每笔交易重跑吗？ 指交易序列、表格字段和关系图三种模态。图encoder在微调时冻结、离线产出表示，在线只查满足时间条件的图向量。 教学例：新交易在线编码其历史和字段，但不能用交易发生后才形成的关系图作特征。 2026-11-20">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
 <span id="paper-recommendation-antom-3-in-1-f6dcb7f5" class="ar-learning-paper-anchor"></span>

@@ -61,6 +61,7 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "abstention-opsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "cafa": ("偏好建模与监督", "偏好评测与校准"),
         "elpsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "luce-similarity-audit": ("偏好建模与监督", "偏好评测与校准"),
@@ -181,6 +182,8 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "memory-descendant": ("记忆、技能与持续学习", "上下文、状态与分支管理"),
+        "swe-sweep": ("评测、安全与可靠性", "自主软件缺陷发现与修复"),
         "apex-prompt": ("规划、搜索与反思", "Harness 与自我改进"),
         "habitats": ("规划、搜索与反思", "Harness 与自我改进"),
         "compaction-authorization": ("评测、安全与可靠性", "安全与权限边界"),
@@ -351,6 +354,13 @@ POST_TRAINING_REPRODUCTION_KEYS = {
     "sis",
 }
 FOUNDATION_TOPIC_HIERARCHY = {
+    "memryoshka": ("多模态基础模型", "渐进视觉记忆与证据预算"),
+    "four-token-waldo": ("多模态基础模型", "渐进视觉记忆与证据预算"),
+    "fisher-allocation": ("推理与系统效率", "动态计算与模型压缩"),
+    "universal-scaling": ("预训练与数据", "训练预算与扩展规律"),
+    "serf": ("预训练与数据", "图像Flow模型的奖励后训练"),
+    "conformal-unlearning": ("推理与系统效率", "推理时遗忘与验证器可靠性"),
+    "scale4d": ("多模态基础模型", "度量四维感知与几何重建"),
     "integral-deltanet": ("注意力与长上下文", "线性注意力与状态空间"),
     "deco-attention": ("推理与系统效率", "量化与数值补偿"),
     "rap": ("推理与系统效率", "表征压缩与几何"),
@@ -562,6 +572,17 @@ def high_cost_notice(paper: dict) -> str:
     return "成本过高，暂不复现；待验收，未注册可执行入口。"
 
 
+def research_only_notice(paper: dict) -> str:
+    """Do not turn research-only keys into runnable adapter claims or fake costs."""
+    if paper.get("implementation_status") != "review_only":
+        return high_cost_notice(paper)
+    if paper.get("full_experiment_status") == "not_reproduced_private_assets":
+        return "私有资产缺失，不复现（审查 DONE）；成本未知，无可执行入口。"
+    if paper.get("full_experiment_status") == "not_reproduced_high_cost":
+        return "成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。"
+    return "仅研究资料，未复现；无可执行入口。"
+
+
 def read_rows(module: str, domain: str | None = None) -> list[dict[str, str]]:
     manifest = json.loads(
         (DOCS / "research-manifest.json").read_text(encoding="utf-8")
@@ -619,11 +640,14 @@ def read_rows(module: str, domain: str | None = None) -> list[dict[str, str]]:
             "first-author": author,
             "organization": organization,
             "summary": read_method_summary(module, link) + (
-                f" **{high_cost_notice(paper)}**"
-                if paper.get("implementation_status") == "deferred_high_cost" else ""
+                f" **{research_only_notice(paper)}**"
+                if paper.get("implementation_status") in {"deferred_high_cost", "review_only"} else ""
             ),
             "execution_label": (
-                f"计划键 `{paper['key']}`：{high_cost_notice(paper)}"
+                f"资料键 `{paper['key']}`：{research_only_notice(paper)}"
+                if paper.get("implementation_status") == "review_only"
+                else
+                f"计划键 `{paper['key']}`：{research_only_notice(paper)}"
                 if paper.get("implementation_status") == "deferred_high_cost"
                 else f"`{paper['key']}`：CPU 评测接口，不执行模型"
                 if paper.get("implementation_status") == "evaluation_protocol_interface"
@@ -895,8 +919,8 @@ def manifest_domain_rows(domain: str, hierarchy: dict[str, tuple[str, str]]) -> 
             "organization": _normalize_affiliation(paper["first_author_affiliation"].split(" / ", 1)[0]),
             "date": paper["published"],
             "summary": detail_summary(paper["detail_path"]) + (
-                f" **{high_cost_notice(paper)}**"
-                if paper.get("implementation_status") == "deferred_high_cost" else ""
+                f" **{research_only_notice(paper)}**"
+                if paper.get("implementation_status") in {"deferred_high_cost", "review_only"} else ""
             ),
             "domain": cluster[0], "cluster": cluster[1],
             "implementation_status": paper.get("implementation_status", ""),
@@ -938,6 +962,10 @@ def foundation_rows() -> list[dict[str, str]]:
             }
         )
     extra = manifest_domain_rows("foundation-models", {
+        **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in (
+            "memryoshka", "four-token-waldo", "fisher-allocation", "universal-scaling",
+            "serf", "conformal-unlearning", "scale4d",
+        )},
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("integral-deltanet", "deco-attention", "rap", "duomi", "jepa-eu")},
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("udvr", "thresholded-longce", "criticjepa")},
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("deep-cross-attention", "stablekl")},
@@ -1187,6 +1215,8 @@ def multimodal_rows() -> list[dict[str, str]]:
     for row in rows:
         row["index_href"] = f"../reproductions/{row['link']}"
     rows.extend(manifest_domain_rows("multimodal-models", {
+        "sears": ("多模态奖励与后训练", "持续指令适配与LoRA合成"),
+        "weakness-targeted-rwr": ("多模态奖励与后训练", "图文联合生成与奖励后训练"),
         "agentic-longlive": ("视觉生成与编辑", "长视频生成与Agent记忆"),
         "fend-protocol": ("多模态基础模型", "语音事件与人类误报评测"),
         "rslivebench-uav-protocol": ("视觉世界模型与时序推理", "持续航空空间评测"),
@@ -1230,7 +1260,7 @@ def render_multimodal_method_index() -> str:
         "|---|---|---|---|",
     ]
     for row in multimodal_rows():
-        entry = "未复现（高成本资料）" if row.get("implementation_status") == "deferred_high_cost" else f"`{row['key']}`"
+        entry = "未复现（仅研究资料）" if row.get("implementation_status") == "review_only" else "未复现（高成本资料）" if row.get("implementation_status") == "deferred_high_cost" else f"`{row['key']}`"
         lines.append(
             f"| {row['cluster']} | [{row['title']}]({row.get('index_href', row['link'].removeprefix('multimodal-models/'))}) | "
             f"{row['organization']}，{row['date']} | {entry} |"
@@ -1372,7 +1402,7 @@ def sync_recommendation_component_browse() -> None:
     papers = json.loads((DOCS / "research-manifest.json").read_text())["papers"]
     rows = [row for row in papers if row["domain"] == "recommendation" and row.get("adapter") is None
             and (row.get("implementation_status") in {"component_only", "evaluation_protocol_interface"}
-                 or (row.get("implementation_status") == "deferred_high_cost" and row.get("summary")))]
+                 or (row.get("implementation_status") in {"deferred_high_cost", "review_only"} and row.get("summary")))]
 
     def section_end(lines, start, level):
         for index in range(start + 1, len(lines)):
@@ -1404,8 +1434,8 @@ def sync_recommendation_component_browse() -> None:
                 lower = found + 1
                 upper = section_end(lines, found, level)
             summary = row["summary"].strip()
-            if row.get("implementation_status") == "deferred_high_cost":
-                summary += " **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**"
+            if row.get("implementation_status") in {"deferred_high_cost", "review_only"}:
+                summary += f" **{research_only_notice(row)}**"
             lines[lower:lower] = ["", f"- [{row['title']}]({link})：{summary}", ""]
         path.write_text("\n".join(lines).rstrip() + "\n")
 

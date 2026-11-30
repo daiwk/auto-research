@@ -7,7 +7,7 @@ hide:
 
 # 经验进入长期系统前，要解决存取、价值与准入
 
-[Agent](../index.md) · 更新 2026-11-26 · 67 篇主题资料 / 18 篇重点对照
+[Agent](../index.md) · 更新 2026-11-30 · 68 篇主题资料 / 19 篇重点对照
 
 MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，CMP 管效用如何识别；Voyager 把成功程序变技能，VaG 管技能进入库的风险，SkillRise 用后续任务检验整理价值。存得下、相关、合法和能帮助未来，是四个不同问题。 EMMA再把结构化记忆分配给controller、agent与skill，按失败scope限制单次编辑及下一次实际使用义务。
 
@@ -43,6 +43,7 @@ MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，C
 | [MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management](../../../agent-research/2611.26427-memfolder/README.md) · [原始来源](https://arxiv.org/abs/2611.26427v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、高成本完整实验 | MemFolder把记录数和取回上下文长度分开处理。RecordFolder先用LLM统一实体，再以密度峰选首锚点、以相对已有锚点的novelty渐进选互补锚点；语义/实体亲和与时间链修正分组，最后由LLM按时间合并。ContextFolder沿用这些分组，按事实重要性和token比例编码，通过看不到源记录和预期答案的blind reader检查可恢复性。分组不是摘要生成，校验也不是无损保证。 | MemForest按事件构建最大生成树并渐进合并，检索时从anchor传播到时间邻域；MemFolder先以全局互补锚点确定目标组数，再用实体/语义gain和Hungarian非分支时间链修正组，并另加独立的ContextFolder编码层。二者都保留结构，但树形层次与一入一出的链不等价。现有本地MemForest用词项重叠近似语义，本地MemFolder只收显式embedding，因此不能凭两者单测数值宣称谁的模型记忆更好。 |
 | [MemLife: Curating and Reasoning over Long-Term Egocentric Video Memories](../../../agent-research/2609.40195-memlife/README.md) · [原始来源](https://arxiv.org/abs/2609.40195v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、高成本完整实验 | MemLife先把每段第一视角视频和语音写成有时间锚点、实体落地的第一人称文本，再由reader按问题进行语义搜索和时间区间读取。MemOpt只训练writer，reader保持冻结；FIRM将逐token的faithfulness、逐候选的informativeness和retrievability相乘。前者看源视频是否支持内容，后两者分别看回答所需事实是否被保留、已缓存reader动作能否找回该候选，不把完整reader成败混成一个写入奖励。 | MemFolder主要改变已有记忆如何分组、合并与编码，MemOpt则改变writer生成什么文本以及如何分配训练credit；前者的结构压缩和后者的写入奖励不互相替代。MemFolder的ContextFolder blind reader看不到源记录/预期答案；MemOpt训练评审可用源视频和训练问答，但这些信息不得流向被评测reader。二者本地都是L1数学组件，不能把分组数或优势方差当QA准确率比较。 |
 | [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](../../../agent-research/2611.33612-dualpm/README.md) · [原始来源](https://arxiv.org/abs/2611.33612v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | DualPM有损归纳成功与失败程序经验，块内冻结、块后独立维护两池，整池进入下一块；本地只验证L0回调/来源合同，不声称LLM记忆质量。 | GrepMem保留完整原始轨迹并在压缩后按需词法检索；DualPM不检索、保留的是概括规则。原日志无损、程序经验容量受限与未来行为改善是三个不同命题。 |
+| [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../../../agent-research/2611.35443-memory-descendant/README.md) · [原始来源](https://arxiv.org/abs/2611.35443v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 可信源修正后，沿充分证书边求可达集，并从全部结构父值拓扑重算和刷新证书；Boolean状态核不做LLM归因。 | MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 |
 
 </div>
 
@@ -131,6 +132,12 @@ Eq.11先对每个候选的response token求均值，再对候选做宏平均，�
 DualPM局部极性不等于整轨迹标签，两次episode模型调用后每极性独立维护。冻结block保证同块无提前暴露，来源引用只是可追踪的模型声称而不是语义真实性。GrepMem的原日志与分页grep能找回摘要遗漏，但不能证明模型会检索或使用；DualPM的可迁移规则可能有效也可能错误推广。本地受控callbacks只证明L0不可变与原子合同，不是L1记忆策略或胜率；完整API矩阵成本过高终态不复现。
 
 对照来源：[dualpm](../../../agent-research/2611.33612-dualpm/README.md) · [grepmem](../../../agent-research/2611.25123-grepmem/README.md)
+
+### 存得住、取得到与修正后仍正确是三根轴
+
+MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访问；但旧结论被取回时仍可能依赖已修正源。Memory Descendant把结构依赖、更新敏感与实际存储错误分开，用固定规则下的充分证书保留必要传播路径。OR过度决定使but-for空边不安全，重新派生还必须读取全部结构父而非只读证书。该充分性依赖局部正确与固定DAG，不涵盖LLM算错、真实源审计或动态lookup重连。本轮只验有限状态一致性，不把更少重算节点称模型QA收益。
+
+对照来源：[memory-descendant](../../../agent-research/2611.35443-memory-descendant/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -286,9 +293,23 @@ DualPM局部极性不等于整轨迹标签，两次episode模型调用后每极�
 
     对照来源：[dualpm](../../../agent-research/2611.33612-dualpm/README.md) · [grepmem](../../../agent-research/2611.25123-grepmem/README.md)
 
+### MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？ {#cross-cross-nov30-memory-descendant}
+
+??? note "展开答案与例子"
+
+    **答案：** 没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。
+
+    **教学例子：** 教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。
+
+    对照来源：[memory-descendant](../../../agent-research/2611.35443-memory-descendant/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。
+
+涉及：[memory-descendant](../../../agent-research/2611.35443-memory-descendant/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
 
 **2026-11-26** · 仅L0：冻结block记忆、可见episode的reflect→draft实际typed callbacks、两极性独立维护回调、d/m/e与call-local引用校验、原子两池提交和重放拒绝。没有LLM、agent/runtime、语义grounding或记忆收益；fixture经验文本只验证接口，不是L1策略能力。 完整高成本campaign终态不复现，审查DONE。
 
@@ -342,7 +363,7 @@ DualPM局部极性不等于整轨迹标签，两次episode模型调用后每极�
 
 覆盖 55 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 67 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 68 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -413,6 +434,7 @@ DualPM局部极性不等于整轨迹标签，两次episode模型调用后每极�
 - [MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management](../../../agent-research/2611.26427-memfolder/README.md)
 - [MemLife: Curating and Reasoning over Long-Term Egocentric Video Memories](../../../agent-research/2609.40195-memlife/README.md)
 - [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](../../../agent-research/2611.33612-dualpm/README.md)
+- [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../../../agent-research/2611.35443-memory-descendant/README.md)
 
 </details>
 

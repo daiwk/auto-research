@@ -7,7 +7,7 @@ hide:
 
 # 从CTR到满意度与uplift：先定义监督对象，再决定怎样共享
 
-[搜广推](../index.md) · 更新 2026-11-27 · 39 篇主题资料 / 9 篇重点对照
+[搜广推](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 10 篇重点对照
 
 ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。
 
@@ -34,6 +34,7 @@ ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享
 | [COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift](../../../recommendation-components/2611.22597-cotti/README.md) · [原始来源](https://arxiv.org/abs/2611.22597v1)<br>章节：背景与主要改动、核心公式、同主题对照、高成本完整实验 | COTTI把训练时历史偏好连续性和上线时促销概率修正分开。CPC比较同一用户常态/促销双视图并用可微门控调节一致性；RW按相对历史距离重加权但截断其梯度；ABA在冻结预测器的logit上添加事件强度与预测头方差决定的有界修正。 | BAFF按竞价策略干扰过滤日志，COTTI按用户历史距离改变促销样本影响；两种权重/过滤都不自动成为因果无偏估计，COTTI的校准也不能证明A/B日志无污染。 |
 | [Antom 3-in-1 Transformer: A Payment Foundation Model](../../../recommendation-components/2611.25403-antom-3-in-1/README.md) · [原始来源](https://arxiv.org/abs/2611.25403v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | Antom把用户/卡/设备历史、当前交易字段和滚动用户图分开编码，再用任务query、共享注意力与稀疏专家做多任务融合。序列先做prefix-future对比，图先做视图对比及关系计数重建；下游图encoder冻结，图表示离线生成并按交易时间查询，其余主要模块在线打分。 | MMoE通过每任务gate组合共享专家；Antom在多模态编码之后，用任务query聚合共享信息再路由，并额外查离线图表示。多任务路由这一共性不表示两者可等价替换。原文生产对照是XGB/SAINT，不是MMoE；不能捏造两者实测胜负。 |
 | [ELBO_TDS: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems](../../../recommendation-components/2511.21032-elbo-tds/README.md) · [原始来源](https://arxiv.org/abs/2511.21032v2)<br>章节：与已有方法的关系、结果、负控与边界 | 本地L1只实现Eq3–7/Algorithm1的小型双encoder/decoder与dot-product预测器、单位高斯重参数采样和slot级增广。输入为调用者给定的分桶ID或已嵌入浮点slot：不读取生产特征或学习真实稳定因素。slot选择、各slot独立mask、MSE的元素均值是显式本地配置；没有完整字段embedding/dropout分组、时序增量trainer、MMoE、私有排序链路或公开benchmark效果比较。 | COTTI的CPC用常态/促销两视图的可微门控控制对比一致性，RW对历史距离重加权，ABA在服务logit上作促销校准。ELBO-TDS用多视图高斯prior与输入重建约束稳定因素，并把有标签任务留在原始观测上；没有ABA式上线概率修正。两者都依赖稳定语义假设，不能从对齐或重建直接推断因果可识别，也不能用不同生产A/B宣称彼此胜负。 |
+| [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../../recommendation-components/2611.35395-duoformer/README.md) · [原始来源](https://arxiv.org/abs/2611.35395v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 并行feature/hub/facet交互、任务低秩K/V与按前步梯度分歧路由；本地是CPU角色/梯度核。 | 不是共享expert gate或CGC抽取；未训练完整骨干，不能拿旧MMoE/PLE公开实验数字当DuoFormer的可比baseline。 |
 
 </div>
 
@@ -74,6 +75,12 @@ MMoE通过每任务gate组合共享专家；Antom在多模态编码之后，用�
 COTTI的CPC用常态/促销两视图的可微门控控制对比一致性，RW对历史距离重加权，ABA在服务logit上作促销校准。ELBO-TDS用多视图高斯prior与输入重建约束稳定因素，并把有标签任务留在原始观测上；没有ABA式上线概率修正。两者都依赖稳定语义假设，不能从对齐或重建直接推断因果可识别，也不能用不同生产A/B宣称彼此胜负。
 
 对照来源：[elbo-tds](../../../recommendation-components/2511.21032-elbo-tds/README.md) · [cotti](../../../recommendation-components/2611.22597-cotti/README.md)
+
+### 任务专属性有不同位置：专家、表示解释与梯度路径
+
+MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并渐进抽取。DuoFormer把细粒度任务view放到早期feature交互，并通过gate调整同一feature的K/V解释；hub承担跨任务汇总，facet保持局部。CDGR不是再选expert，而是按上一时刻的梯度方向分歧重新分配共享和低秩更新。它前向不变、反向不同，因此仅做forward相等的检查不足。三篇在本库的保真与数据协议不同，局部CPU控制不能推出哪一种线上多任务模型更优。
+
+对照来源：[duoformer](../../../recommendation-components/2611.35395-duoformer/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md) · [ple](../../../reproductions/recsys2020-ple-ple/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -149,9 +156,23 @@ COTTI的CPC用常态/促销两视图的可微门控控制对比一致性，RW对
 
     对照来源：[elbo-tds](../../../recommendation-components/2511.21032-elbo-tds/README.md) · [cotti](../../../recommendation-components/2611.22597-cotti/README.md)
 
+### DuoFormer与MMoE/PLE的任务专属机制一样吗？ {#cross-cross-nov30-duoformer}
+
+??? note "展开答案与例子"
+
+    **答案：** 不一样。MMoE以任务gate混合共享expert；PLE把共享和专属expert逐层抽取。DuoFormer以角色掩码组织feature/hub/facet交互，低秩适配K/V，并用分歧梯度协调两路径。它们都管理共享与个性，但操作对象和信息路由不同。
+
+    **教学例子：** 教学例：关闭一个MMoE专家权重不等于禁止另一任务facet的边；后者是DuoFormer角色约束，且允许hub间交换汇总信息。
+
+    对照来源：[duoformer](../../../recommendation-components/2611.35395-duoformer/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md) · [ple](../../../reproductions/recsys2020-ple-ple/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 补入duoformer的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。
+
+涉及：[duoformer](../../../recommendation-components/2611.35395-duoformer/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md) · [ple](../../../reproductions/recsys2020-ple-ple/README.md)
 
 **2026-11-27** · ELBO-TDS假设短期变化围绕相对稳定的用户/商品因素发生。它不只对齐增广表示：固定单位方差的encoder后验经重参数采样，decoder保留个体特征，跨视图prior约束抑制暂态噪声；任务预测只用原始观测的确定性均值。统计特征做分桶邻域扰动，序列随机mask，类别embedding dropout，再用全局特征选择限制增广强度。 本地L1只实现Eq3–7/Algorithm1的小型双encoder/decoder与dot-product预测器、单位高斯重参数采样和slot级增广。输入为调用者给定的分桶ID或已嵌入浮点slot：不读取生产特征或学习真实稳定因素。slot选择、各slot独立mask、MSE的元素均值是显式本地配置；没有完整字段embedding/dropout分组、时序增量trainer、MMoE、私有排序链路或公开benchmark效果比较。
 
@@ -173,7 +194,7 @@ COTTI的CPC用常态/促销两视图的可微门控控制对比一致性，RW对
 
 覆盖 35 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 39 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -216,6 +237,7 @@ COTTI的CPC用常态/促销两视图的可微门控控制对比一致性，RW对
 - [COTTI: Contrastive Training and Time-Aware Inference for Robust Industrial Recommendation under Promotional Drift](../../../recommendation-components/2611.22597-cotti/README.md)
 - [Antom 3-in-1 Transformer: A Payment Foundation Model](../../../recommendation-components/2611.25403-antom-3-in-1/README.md)
 - [ELBO_TDS: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems](../../../recommendation-components/2511.21032-elbo-tds/README.md)
+- [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../../recommendation-components/2611.35395-duoformer/README.md)
 
 </details>
 

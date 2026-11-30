@@ -1,0 +1,73 @@
+{
+  "domain": "recommendation",
+  "key": "rem",
+  "title": "From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search",
+  "paper_url": "https://arxiv.org/abs/2611.35508v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.35508v1",
+  "reviewed_version": "v1",
+  "detail_path": "recommendation-components/2611.35508-rem/README.md",
+  "first_author": "Qing Liu",
+  "first_author_affiliation": "Taobao & Tmall Group of Alibaba",
+  "browse_company": "Alibaba",
+  "published": "2026-11-26",
+  "published_at": "2026-11-26T04:08:13Z",
+  "announced_on": null,
+  "discovered_on": "2026-11-30",
+  "reviewed_on": "2026-11-30",
+  "code": null,
+  "code_status": "固定v1未给专属作者仓库；本轮未找到已独立核实的方法源码，不等同确定未发布。",
+  "adapter": null,
+  "topic": [
+    "多阶段排序与混排",
+    "重排与混排"
+  ],
+  "browse_topic": [
+    "多阶段排序与混排",
+    "重排与混排"
+  ],
+  "priority": "P0",
+  "priority_reason": "固定全文量化真实生产A/B及同期生产对照，低成本可分离机制。",
+  "verified_priority_organizations": [],
+  "implementation_status": "component_only",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "REM用行为监督teacher蒸馏内容student，检索schema约束查询VLM，并以AVF-IPF属性匹配和意图policy控制视觉/属性分级顺序，最后仅在同tier内按个性化打平。本地只执行CPU属性计分与显式tier词典序，不生成属性、policy或模型预测。",
+  "local_operator": "auto_research.reproductions.rem_components.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.rem_components import diagnostic; print(diagnostic(42))'",
+  "method_source_sha256": "3837383e6b1218efc3b3e8e4d19cd659a84242608e55e59c804b77c08d8cf81a",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.35508v1",
+    "basis": "§4.1私有110万商品SFT、Qwen3.7-Max付费teacher、30B-A3B student5epoch；query VLM420万pair×30epoch/32 H20，服务50 H20，约12000意图簇×8policy及独立t+1日志。单A100/A30或Mac不适用；完整实验成本过高，不复现（审查DONE），无模型/数据下载、API或探跑。",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_seconds_per_seed_cap": 30
+  },
+  "online_ab": [
+    {
+      "product": "Taobao visual search",
+      "metric": "Transactions",
+      "lift_percent": 2.16,
+      "traffic": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline",
+      "source_url": "https://arxiv.org/pdf/2611.35508v1",
+      "source_location": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline"
+    },
+    {
+      "product": "Taobao visual search",
+      "metric": "GMV",
+      "lift_percent": 4.11,
+      "traffic": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline",
+      "source_url": "https://arxiv.org/pdf/2611.35508v1",
+      "source_location": "Table6/Section4.3; two weeks, 5% eligible Taobao visual-search traffic vs contemporaneous weighted-sum production baseline"
+    }
+  ]
+}

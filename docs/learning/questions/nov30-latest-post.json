@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:abstention-opsd": {
+      "questions": [
+        {
+          "id": "premise-recognition-versus-commitment",
+          "level": "basics",
+          "question": "已经识别缺前提，模型为什么仍可能不弃答？",
+          "answer": "识别缺前提与最终是否承诺答案是两种行为。论文认为可解题结果奖励形成了作答先验；同一模型加对称弃答提示后分布改变，提示教师把已有识别信号导向停止编造。单样本更新不是新增数学知识。",
+          "example": "教学例：电话题只给第16分钟后的费率，模型指出初始费率缺失，却假设前16分钟免费并算总价；修的是作答边界，不是乘法能力。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "completion-equal-full-reverse-kl",
+          "level": "mechanism",
+          "question": "为什么不能用单token log-ratio或把所有completion token一起平均？",
+          "answer": "Eq1逐位置求完整词表student到teacher的KL，再按每条completion长度归一，最后rollout等权。单token比值不是精确分布KL；token池平均会让长链权重更大，改变论文目标。teacher需detach。",
+          "example": "教学例：一条1token链KL=2，另一条3token链各KL=0；逐链等权loss=1，池化token均值=0.5。它们给不同更新。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "gkd-state-axis-versus-prompted-selfteacher",
+          "level": "comparison",
+          "question": "AbstentionOPSD与GKD的区别只是数据从很多条变一条吗？",
+          "answer": "不只。GKD区分学生访问状态和散度方向；本篇另指定冻结提示自身教师、完整reverse KL与以初始化分歧集中的单样本冲突。一个可用KL组件不能证明prefix真为on-policy，也不能直接比较两篇本地候选/数学指标。",
+          "example": "教学例：同一组logits可输入两种KL函数，但若其prefix来自教师轨迹，就不能因loss叫OPSD而称学生on-policy训练。",
+          "source_sections": [
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "selector-closure-and-origin-not-authenticated",
+          "level": "implementation",
+          "question": "selector返回最大分歧样本后，是否已实现缺前提识别与10步模型训练？",
+          "answer": "没有。它只对四条由调用方声明初始化且闭合的外部logits做Eq3排序，不能核prefix来源或文本闭合，也不含模型、采样或judge。相同score按ID排序是本地约定，三seed只验数学核。",
+          "example": "教学例：把四条未闭合轨迹的closed标记正确填False会被拒绝；若调用方谎填True，数值接口本身无法验证，不能据此宣称可靠弃答。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "foundation-models:serf": {
+      "questions": [
+        {
+          "id": "endpoint-versus-noisy-state",
+          "level": "basics",
+          "question": "奖励只在干净样本上算，为什么还要独立重噪？",
+          "answer": "生成端点后有可微reward gradient，但待更新velocity的输入是中间噪声状态。SERF用预训练corruption kernel独立构造这些状态，让同一端点梯度监督多个训练目标，不保存或反传完整rollout。",
+          "example": "教学例：固定端点x1=2、t=0.5，两份独立noise为0和2，则xt=1和2；同一端点奖励导数可配两次不同状态回归。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "detach-and-square-root-time",
+          "level": "mechanism",
+          "question": "SERF为什么要detach整个target，且时间采样为何用sqrt(U)？",
+          "answer": "只更新当前velocity，reference和端点reward gradient均是固定回归目标；否则会更新错误对象或引入额外高阶/轨迹梯度。默认p(t)=2t的CDF是t²，所以inverse CDF为sqrt(U)，不是均匀t。",
+          "example": "教学例：U=0.25得到t=0.5。若直接取t=0.25，就把偏低噪声的训练采样改成均匀时间，尽管shape仍能通过。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "fresh-corruption-versus-fixed-noise-refinement",
+          "level": "comparison",
+          "question": "SERF与Data-Space Iteration都不反传前缀，可以互换训练状态吗？",
+          "answer": "不能。Data-Space Iteration在固定原始噪声上精炼数据预测，以teacher–fake做DMD；SERF从当前端点抽新的时间/噪声，用端点奖励梯度加reference监督velocity。相同detach边界不意味着目标或状态相同。",
+          "example": "教学例：重复同一z改善一张预测，是data-space refinement；固定同一x1却换epsilon得到不同xt，是SERF的endpoint reuse。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "analytic-surrogate-not-image-quality",
+          "level": "implementation",
+          "question": "二维常速度flow的loss下降证明SD3.5奖励或图像质量提升吗？",
+          "answer": "不能。它只验证条件重噪、梯度隔离、目标与解析导数；没有SD3.5、图像数据或学到的reward。SERF自身是SOC梯度的近似，其正对齐命题有条件，surrogate下降不保证任意真实reward上升。",
+          "example": "教学例：dotx=mu+theta与线性reward给出梯度2(theta-a)，单步可精确下降；真实图像model的transport Jacobian可能不满足同样条件。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "agent-research:memory-descendant": {
+      "questions": [
+        {
+          "id": "lineage-sensitive-stale-three-sets",
+          "level": "basics",
+          "question": "历史上依赖某根的结论，都需要在根修正时重算吗？",
+          "answer": "不一定。结构后代只说明曾依赖；敏感集合看真值是否因本次修正翻转；过时集合看stored value是否与修正后的真值不符。原先计算错误还会让敏感与过时不互相包含。",
+          "example": "教学例：a或b在a=b=true时修正a=false，结论仍true。若原来错误存成false，则这次真值未变但存储仍过时。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "certificate-versus-but-for",
+          "level": "mechanism",
+          "question": "为什么OR的两个true父都不满足but-for，却不能一条provenance边都不留？",
+          "answer": "单独翻转任一true父，另一个仍支持true，所以but-for为空；但顺序修正两个父会令输出变false。证书要求固定保留父值后无论其余如何都强制当前输出，任一true父足够，空集不够。",
+          "example": "教学例：先记录a=true为证书。修正a=false时必须读取全部父值发现b=true并刷新为b证书；再改b=false才能正确得到false。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "paging-versus-derived-validity",
+          "level": "comparison",
+          "question": "MemGPT能把旧记忆page-in，是否就解决了本篇的过时结论问题？",
+          "answer": "没有。MemGPT主要管容量、可见性和换入换出；本篇管可信源修正后的派生状态一致性。能取回一条结论并不保证其仍正确，证书正确也不保证LLM能检索到所有父值。",
+          "example": "教学例：旧总价已进归档，page-in可取回它；若单价后来修正，仍需要按依赖重算总价而不是原样复述。",
+          "source_sections": [
+            "同主题比较与边界",
+            "背景与主要改动"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "trusted-boolean-state-not-llm-attribution",
+          "level": "implementation",
+          "question": "本地证书检查通过，可以声称LLM归因已找出真实世界正确依赖吗？",
+          "answer": "不能。穷举证书只相对可信输入的有限Boolean规则成立；root修正也由外部给。核要求固定DAG、局部正确和充分证书，拒绝初始reader错误及不充分边；没有LLM、事实审计、检索或公共QA评价。",
+          "example": "教学例：XOR可用完整父集证书，但不是unate，value-agreement必须拒绝；不能换成OR规则以让廉价诊断看起来通过。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "agent-research:swe-sweep": {
+      "questions": [
+        {
+          "id": "unspecified-bugs-not-issue-repair",
+          "level": "basics",
+          "question": "不给issue的SWE-sweep多测了什么能力？",
+          "answer": "Actor只拿代码仓库，必须自己确定哪里违背可从仓库推知的预期，再修多个共存bug；不只是执行已给出的修复要求。issue、gold fix和隐藏测试只在构建/评分侧，披露定位是单独消融。",
+          "example": "教学例：让Agent检查整个日期库是否有边界bug，和直接说闰年解析在某函数报错，不是同一信息合同。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心评估合同"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "micro-average-plus-regression-gate",
+          "level": "mechanism",
+          "question": "为什么不能平均每仓库修复比例，或忽略原suite的一次回归？",
+          "answer": "主分数以所有已知bug为分母做微平均，仓库bug数不同。每bug需隐藏测试全过且原suite无新增失败；若回归门槛失败，该仓库任务分数归零，不能只保留成功hidden tests。",
+          "example": "教学例：A仓库1个bug全修、B仓库9个全没修，微平均10%，等权仓库均值50%；若A还引入回归，主分数变0。",
+          "source_sections": [
+            "核心评估合同",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "gaia-goal-versus-autonomous-discovery",
+          "level": "comparison",
+          "question": "GAIA的精确短答案评测与SWE-sweep隐藏测试能直接互换吗？",
+          "answer": "不能。GAIA给明确问题并判断最终答案；SWE-sweep还要求发现任务，用隐藏修复测试和全仓库回归门槛验收代码。最终答案、测试覆盖与自主发现召回是不同成功事件，既有mini分数不形成跨论文能力比较。",
+          "example": "教学例：已知要查某文件中的版本号，可以精确比对答案；未知缺陷的仓库修复还要先发现该做什么，并检查其他功能没坏。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心评估合同"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "review-only-no-gold-reading-fixture",
+          "level": "implementation",
+          "question": "为了省钱读gold计划再返回patch，能算SWE-sweep的低成本实现吗？",
+          "answer": "不能。默认actor不得读issue定位、gold fix或隐藏测试，这样会把发现问题改为答案重放。当前只做固定原文/日期/成本审查，不创建Agent、scorer或fixture，也不因有公开仓库就忽略其review-only许可。",
+          "example": "教学例：把已知修复文件名交给Agent，哪怕patch过了测试，也只对应有定位信息的消融；不能报告为默认自主发现成绩。",
+          "source_sections": [
+            "背景与主要改动",
+            "完整实验与成本决定",
+            "来源与日期核对"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "foundation-models:scale4d": {
+      "questions": [
+        {
+          "id": "metric-scale-not-relative-shape",
+          "level": "basics",
+          "question": "米制4D预测为什么不能只看形状或GT scale对齐后的分数？",
+          "answer": "相同RGB可对应整体按比例缩放的场景，形状正确不代表米数正确。SCALE4D利用标定相机baseline作物理尺度证据，默认metric表不拟合GT scale；另报scale-aligned表用于分离尺度误差，不能混为同一成绩。",
+          "example": "教学例：预测两个点相距2米而真实1米，整体形状可能完全一致；乘0.5对齐后误差消失，却没有证明模型原本会估米数。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心机制与公式",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "span-regulation-retains-log-scale",
+          "level": "mechanism",
+          "question": "MCPE归一化相机位置后怎样避免丢掉物理尺度？",
+          "answer": "以最大相机跨度Delta设s=max(1,Delta/20m)，围绕首相机平移后除以s调节attention几何；另用无bias投影Phi(logs)注入原尺度。旋转/内参不变，双帧KV还必须在token和frame轴共同softmax。",
+          "example": "教学例：跨度40米时s=2，归一跨度20米，同时保留log2；若丢掉尺度embedding，它会和本来20米的相机布局在归一几何上难以区分。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心机制与公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "mv-jepa-latents-versus-metric-geometry",
+          "level": "comparison",
+          "question": "SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？",
+          "answer": "不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。",
+          "example": "教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心机制与公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "nodes-not-gpus-no-probe",
+          "level": "implementation",
+          "question": "已知公式后做一个相机变换fixture，能关闭SCALE4D模型复现吗？",
+          "answer": "不能。定义路径还包括多视角encoder、双帧MCPE、query decoder、米制监督与非对称训练；本轮明确只收资料。16H100 GPU nodes未给每node卡数，不能改写为16卡或128卡；500k步和私有stereo数据已足以按成本终态不复现，无需GPU探跑。",
+          "example": "教学例：CPU把40米坐标除2只验证算术，不会产生3D轨迹；作者节点配置不是授权我们下载模型并试跑的理由。",
+          "source_sections": [
+            "完整实验与成本决定",
+            "来源与身份核对",
+            "核心机制与公式"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    }
+  }
+}

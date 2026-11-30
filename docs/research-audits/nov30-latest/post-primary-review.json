@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "reviews": [
+    {
+      "identity": "post-training:abstention-opsd",
+      "paper_url": "https://arxiv.org/abs/2611.36016v1",
+      "published_at": "2026-11-26T12:39:34Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/pdf/2611.36016v1",
+      "source_sha256": "beb85ff1e4eadb9b8326cadf48d4f66e72fed561423205d3c644f9a0d953f765",
+      "source_capture": ".cache/nov30-latest/post/2611.36016-pdf.pdf",
+      "read_scope": "Selected method Sections2–3 and AppendixA.2; split Section3.1; original Figure1/page2 visually reviewed. Not every appendix read.",
+      "scope": "Externally aligned full-vocabulary logits, detached teacher, completion-equal reverse KL and four closed-rollout selector mathematics only. No LM, tokenizer, prompt, on-policy generation, answerability detection, judge or abstention capability. Step-zero origin/closure/prefix alignment are trusted caller assertions.",
+      "cost_basis": "Qwen3-1.7B/4B/8B full-parameter bf16 training with FP32 CPU-offloaded AdamW states; 32 rollouts×10 steps, up to8192 new tokens each. One run upper bound2621440 completion tokens, not observed usage. Test744 allows32000/32768 tokens/item and27B judge;17 one-example arms, full-data controls and mechanism probes. Exact total time/fee unreported; exceeds bounded single-device campaign.",
+      "code_status": "本轮arXiv摘要、正文及附录未找到作者源码链接；不把未找到当作确定未发布。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "page": 2,
+        "figure": "Figure1",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e",
+        "post-training:gkd": "2ab62ef8abeb52d245df7464048bea93a0622c2239fa7baae80261321f6ecd3e"
+      },
+      "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+      "component_metrics": "docs/post-training/2611.36016-abstention-opsd/metrics/component-cpu-seeds42-44.json",
+      "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
+      "tests": "51 combined targeted component cases passed locally via repository python -m pytest. Actual unified frozen-source execution passed all three selected components at seeds42/43/44; total0.18743933364748955seconds covers all nine CPU components, not these papers alone."
+    },
+    {
+      "identity": "foundation-models:serf",
+      "paper_url": "https://arxiv.org/abs/2611.36026v1",
+      "published_at": "2026-11-26T12:46:50Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/pdf/2611.36026v1",
+      "source_sha256": "c790c845531040ceffbbfbee36b7ad5fdac72c5514092e0a043077209b516dca",
+      "source_capture": ".cache/nov30-latest/post/2611.36026-pdf.pdf",
+      "read_scope": "Selected method Sections2–3; cost Section4.1,AppendixE.1 and author README. Original Figure1/page2 visually reviewed; not all proofs/appendices read.",
+      "scope": "CPU p(t)=2t inverse-CDF, independent-noise corruption formula and detached full-feature-norm regression, plus analytic2D constant-velocity ODE/linear-reward control. No image model, SD3.5, learned reward, data, rollout BPTT or image-quality/capability comparison. Independence/current-policy origin remain caller obligations; surrogate descent is not an SOC optimum guarantee.",
+      "cost_basis": "Four GH200s,300 AdamW updates,64 trajectories×4 targets/update,10 Euler rollout steps,rank32/alpha64 LoRA; two reward sweeps and three seeds. Every20 updates400 prompts×16 images=6400 validation images at20 steps plus reward/FID/DreamSim assets. Author8.865s/update excludes validation and is not single-A100 timing. Four-card/multi-arm campaign exceeds oneA100/A30-or-Mac scope.",
+      "code_status": "作者MIT仓库公开，已只读核README中SERF/基线模块与默认四GPU训练；未运行作者代码或prepare下载。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "page": 2,
+        "figure": "Figure1",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "foundation-models:serf": "bfd45234bb9b27419405c2b93f759f35198584e494baf3f5ff80050de02838a6",
+        "foundation-models:data-space-iteration": "346250a4450eef15a45bc519ab35068f813efae5b8ac72cf9a84a91308910907"
+      },
+      "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+      "component_metrics": "docs/foundation-models/2611.36026-serf/metrics/component-cpu-seeds42-44.json",
+      "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
+      "tests": "51 combined targeted component cases passed locally via repository python -m pytest. Actual unified frozen-source execution passed all three selected components at seeds42/43/44; total0.18743933364748955seconds covers all nine CPU components, not these papers alone."
+    },
+    {
+      "identity": "agent-research:memory-descendant",
+      "paper_url": "https://arxiv.org/abs/2611.35443v1",
+      "published_at": "2026-11-26T02:52:14Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/pdf/2611.35443v1",
+      "source_sha256": "e27ac415c2e77081e9d1d44c223ed4c9953f93aebf9636f46a7ce521b3972b83",
+      "source_capture": ".cache/nov30-latest/post/2611.35443-pdf.pdf",
+      "read_scope": "Selected method Sections3–4 and cost AppendixH; results crosschecked abstract/introduction/Figure1. Original Figure1/page3 visually reviewed. No all-appendix completion claim.",
+      "scope": "CPU Boolean DAG certificate enumeration/unate signed-value support and immutable sequential/simultaneous repair only, relative to trusted supplied roots/rules. Requires fixed DAG/rules, locally correct writes, certificate containment and full-parent rederivation. No LLM attribution, source-truth audit, retrieval, public-agent benchmark or gold-reading actor; ten-parent local finite-domain limit.",
+      "cost_basis": "50episodes×5depths=250episode-depth runs/reader across provenance policies,replay/closed-loop,two readers/attributors and public lookup tasks. Author per-episode attribution13.9–15.5calls; thinking attributor88k–89k output tokens and315–321s, plus repair/public calls. These are author measurements, not local; caching/overlap prevents invented exact campaign multiplication. Full multi-arm API study has hours-scale cost risk beyond bounded oneA100/A30-or-Mac scope.",
+      "code_status": "本轮arXiv摘要、正文及附录未找到作者独立源码仓库链接；不将未核到声称确定未发布。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "page": 3,
+        "figure": "Figure1",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "agent-research:memory-descendant": "8f1616c1385935417cee01486c9263bf8cfa52b387fc4b04efec904dcdff262d",
+        "agent-research:memgpt": "468b0f83c09cf59f74f1961de490d034f5f454baae55fa2a36fcb391aa4407f3"
+      },
+      "executed_source_commit": "3f4482ef714cfd713362e4269367603c731c70b3",
+      "component_metrics": "docs/agent-research/2611.35443-memory-descendant/metrics/component-cpu-seeds42-44.json",
+      "raw_run": "docs/research-audits/nov30-latest/raw-cpu.json",
+      "tests": "51 combined targeted component cases passed locally via repository python -m pytest. Actual unified frozen-source execution passed all three selected components at seeds42/43/44; total0.18743933364748955seconds covers all nine CPU components, not these papers alone."
+    },
+    {
+      "identity": "agent-research:swe-sweep",
+      "paper_url": "https://arxiv.org/abs/2611.35250v1",
+      "published_at": "2026-11-25T21:43:50Z",
+      "announced_on": null,
+      "earlier_publication_unverified": true,
+      "source_date_note": "Verified arXivv1 registration only. Oct22 ledger already recorded earlier official report header2026-10-01 with exact first-public UTC unresolved. Captured v1PDF headerNov30 differs from v1HTMLNov25; neither replaces submission history; no cause or globally earliest date inferred.",
+      "source_url": "https://arxiv.org/pdf/2611.35250v1",
+      "source_sha256": "e47d11a8263eaf29d38168ffed35ba8926c31b002bcf2415b08082aca31a190b",
+      "html_sha256": "365e8acd6cc32982737d12fc448e7b384317c8e3714e57cd59bc5c967458884b",
+      "source_capture": ".cache/nov30-latest/post/review-only/2611.35250-pdf.pdf",
+      "read_scope": "Fixed-v1 Sections2–4.1,Table4 and author README/LICENSE; PDF first-page byline/date and complete Figure1 visually reviewed, not all64pages.",
+      "scope": "Review-only formal identity/method/cost documentation; no local model,agent,scorer,generic interface,fixture,operator,metrics or execution. Existing high-cost terminal is preserved, not reopened.",
+      "code_status": "公开作者仓库main7310266380f6a109297c14ad0a33760e4a9dee59含Harbor包装/评测材料，但LICENSE仍限匿名投稿审查、待公开发布另附许可；不称普通开源授权，本轮未复用代码。",
+      "cost_basis": "100repositories/4068bugs/22languages;7models/10configurations. Each container16vCPU/64GiB,capped1000steps/12h. Author best configuration averages$72.30,233turns,105koutput tokens/repo and roughly$7k/100repo, plus ablation/scaling/hidden-testing campaign. Historical author measurements, not current prices/local usage; beyond bounded oneA100/A30-or-Mac scope.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "prior_source_review": "docs/research-audits/oct22-priority-backfill/README.md",
+      "prior_cost_terminal_preserved": true,
+      "figure_review": {
+        "page": 2,
+        "figure": "Figure1",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "agent-research:swe-sweep": "e70c96cd3a4918cb725aa806e4e19753d9cd752f8b7784ddc36eb775c0caee1b",
+        "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
+      },
+      "local_experiments": 0,
+      "metrics_created": false,
+      "source_retrieval_exception": null
+    },
+    {
+      "identity": "foundation-models:scale4d",
+      "paper_url": "https://arxiv.org/abs/2611.35119v1",
+      "published_at": "2026-11-25T19:00:47Z",
+      "announced_on": null,
+      "earlier_publication_unverified": true,
+      "source_date_note": "ArXivv1 registration now verified; officialNov25-dated report was already method/cost reviewedNov26 without a formalID. Earlier exact public UTC remains unverified. Captured v1PDF headerNov30 and v1HTMLNov25 are separately preserved, not publication clocks. New formal identity/catalog association, not a newly discovered method.",
+      "source_url": "https://arxiv.org/pdf/2611.35119v1",
+      "source_sha256": "291c3fad162b2eee7ee6e9546da173c0bad7500500f92684774088423e77539c",
+      "html_sha256": "8e900af1b6dc1d8cb6a506a168bfedce08de4b8421bfa3b36c40d823f4a85bd9",
+      "source_capture": ".cache/nov30-latest/post/review-only/2611.35119-pdf.pdf",
+      "read_scope": "Fixed-v1 Sections3–4.3,4.6 and ExperimentalDetails; cost independently checked PDFp7/p21. First-page byline/date and complete Figure1 visually reviewed; earlier official report retained separately, no all-appendix rereview claim.",
+      "scope": "Review-only formal identity/method/cost documentation; no local model,agent,scorer,generic interface,fixture,operator,metrics or execution. Existing high-cost terminal is preserved, not reopened.",
+      "code_status": "作者仓库固定1b15ab896e68a787d3629b3f2a55537f76fdedb8的README仍称code/weights在final legal review，当前仓库/链接不当作已发布可运行实现；仓库主体CC-BY-NC-4.0与论文CC-BY-NC-ND-4.0分开记录。",
+      "cost_basis": "16H100 GPU nodes,500ksteps,batch4/GPU,48frames/view224x224,1–3trainingviews. GPUs/node unspecified: no16/128GPU orGPU-hour inference. Additional self-training2H100nodes/globalbatch64/30kstep comparison, plus private stereo clips omitted from publicTable5. Fixed-v1 author configuration, not local measurement; clearly exceeds oneA100/A30-or-Mac scope. PriorNov26 terminal cost decision preserved, not reopened.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "prior_source_review": "docs/research-audits/nov26-latest/scale4d-primary-report.json",
+      "prior_cost_terminal_preserved": true,
+      "figure_review": {
+        "page": 2,
+        "figure": "Figure1",
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb",
+        "foundation-models:mv-jepa": "6b68e252224045e8d7e1a5ecaa0c06ae2c256dafc9fb954bfe3c1f9085ab981a"
+      },
+      "local_experiments": 0,
+      "metrics_created": false,
+      "source_retrieval_exception": "One25-second PDF timeout followed by one bounded successful source retrieval; failure preserved at.cache/nov30-latest/post/review-only/retrieval-exception.json. Not an experiment probe."
+    }
+  ],
+  "selected_scope_complete": true,
+  "unified_frozen_execution_owner": "root",
+  "discovery_correction": "Announcement listings remaining Nov26 do not imply no newly readable Nov26 originals.313 newly captured originals were metadata/title-screened, not all fully reviewed.",
+  "unselected_primary_followup": [
+    {
+      "id": "2611.36061",
+      "title": "Simplicity is Enough: ReAct Agents for Prompt Optimization",
+      "paper_url": "https://arxiv.org/abs/2611.36061v1",
+      "published_at": "2026-11-26T13:15:28Z",
+      "code": "https://github.com/UiPath/agents-gym-core",
+      "selection_decision": "not_selected_in_this_batch",
+      "review_scope": "Selected Sections3–4,Algorithms1–2,AppendixE/Tables12–13 and author README only; no all59-page review claim.",
+      "reason": "Core includes actual ReAct LM reasoning/tool actions; a fixed-edit controller fixture would not implement that capability. Prefer exact independent math/state kernels this batch.",
+      "cost_basis": "Default5rounds(6IFBench),4512optimization rollouts/6benchmarks,author26.43Mtokens/$17.4 at its historical Mini prices for reported aggregate; GPT5 optimizer selected-prompt walltime5h20m/6benchmarks. Multiple evaluation repetitions and other models/enterprise tasks add cost. Not current API prices or a local measurement.",
+      "cataloged": false,
+      "full_text_done": false,
+      "automatic_implementation_queue": false
+    }
+  ],
+  "cross_review_root_components": {
+    "reviewed_files": [
+      "src/auto_research/reproductions/duoformer_components.py",
+      "src/auto_research/reproductions/rem_components.py"
+    ],
+    "source_sections": [
+      "DuoFormer3.2.1–3.3/Eq11,13,21–26",
+      "REM3.3/Eq7–14"
+    ],
+    "result": "No blocking formula mismatch found in bounded component scope. Query/key mask direction,previous-EMA routing and detached forward-preserving gradients agree; REM leaves unspecified quantization external and does not invent a teacher/policy-selection implementation.",
+    "full_model_review": false
+  },
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false
+}

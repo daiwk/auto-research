@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：改数据、改更新方向，还是改比较口径
 
-[基础模型](../index.md) · 更新 2026-11-25 · 39 篇主题资料 / 17 篇重点对照
+[基础模型](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 18 篇重点对照
 
 同一预算内训练得更好，可能来自更合适的数据、逐样本处理、更有效更新或更低状态开销。DoReMi、Mixing Laws、DataOrchestra、Muon 和 ECO 改动不同环节；Muon Paired Budget 则提醒先冻结选参规则，再分别回答等数据和等时间问题。ProLand改变LoRA乘积空间的更新几何，GAVAGAI则给captioning增加显式词区域对齐目标，二者不能仅因都改善训练就混为一类。
 
@@ -42,6 +42,7 @@ hide:
 | [Accelerating Muon with Spectral Residual Correction](../../../foundation-models/2611.27077-aimuon/README.md) · [原始来源](https://arxiv.org/abs/2611.27077v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 仅矩阵参数的函数式Algorithm1、NS5和20步合成二次矩阵损失autograd诊断。检查相同动量的步长匹配、c=0退回Muon、独立变换不等于预混合、零矩阵、转置和BF16溢出拒绝；没有语言模型预训练、FineWeb读取、超参数搜索或Evolve算子。CPU与真实A100三seed的指标是数值/机制诊断，不是模型能力比较。 | AF-Muon处理tied embedding上稀疏输入与稠密输出的冲突，以support/cap词表方向和一维RMS去掉AdamW；AIMuon改变的是矩阵参数的谱残差方向，不解决共享词表support问题，也不能自动替代AF-Muon全参数分工。相同步长只排除纯尺度效应，不保证新方向一定更优。 |
 | [The KL Divergence Is Never Negative, Except in PyTorch](../../../foundation-models/2611.30835-stablekl/README.md) · [原始来源](https://arxiv.org/abs/2611.30835v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 近等分布的真实KL是二阶小量，但教科书公式往往由一阶或常数量相减得到，容易返回零、负数或错误梯度。StableKL把闭式KL重写成非负小量的组合，配合差值、补偿算术和解析梯度；它还区分F.kl_div算子误差与输入log-prob本身已丢失的信息。本地只选择其中Exponential族的Rewrite核。 | 随机舍入处理的是FP32小更新转BF16时落回同一格点，靠随机相邻格点在条件期望上保留变化。StableKL处理的是已存参数上的确定性代数消去，靠公式重写与解析梯度减少误差。前者不修复错误KL公式，后者也不能恢复输入量化前已经消失的更新；提高precision、clamp和随机舍入都不是可互换的补丁。 |
 | [Weight Scale Rebalancing: Transferable Training Recipes for Transformers](../../../foundation-models/2611.32866-udvr/README.md) · [原始来源](https://arxiv.org/abs/2611.32866v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | UDVR固定U列/V行的长度，把尺度移入不参与优化的D；attention双侧吸收，FFN仅吸收U侧。它通过不同分支正则与形状规则设置更新尺度，不是训练一个独立幅值参数。 | ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR不要求正交，只固定长度。长度相等不保证方向独立，QR与单独Muon不是替代实现；两个L1诊断都不支持跨模型训练效果比较。 |
+| [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md) · [原始来源](https://arxiv.org/abs/2611.35517v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 用偏移后的跨规模共同轨迹补足终点幂律，投影全部checkpoint后拟合系数；本地只做外部曲线与合成隔离尺度算术。 | Data Mixing Laws改变域mixture并预测域终点；Universal scaling预测固定scale family内的训练进度。前者的配比干预与后者的轨迹外推不共用系数，pilot成本、family假设和验证隔离都不能省略。 |
 
 </div>
 
@@ -118,6 +119,12 @@ AF-Muon处理tied embedding上稀疏输入与稠密输出的冲突，以support/
 ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR不要求正交，只固定长度。长度相等不保证方向独立，QR与单独Muon不是替代实现；两个L1诊断都不支持跨模型训练效果比较。 原文FFN的D更新不含V侧尺度，故GELU路径不函数守恒；attention才有精确UDV守恒。D必须是buffer，真实任务梯度与分支正则先更新U/V，之后再重平衡，不能把投影放在梯度前充数。
 
 对照来源：[udvr](../../../foundation-models/2611.32866-udvr/README.md) · [proland](../../../foundation-models/2611.00236-proland/README.md)
+
+### 先分清在改变数据，还是在预测同一次训练的进程
+
+Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系，再选择未训练配比；Universal scaling law将偏移后的归一化轨迹和终点幂律组合，利用全部checkpoint联合约束尺度系数。两者都需要小规模观测，但分别改变训练看什么与预测给定family的进程。共同轨迹需要固定TPP、合适规模与schedule等条件，跨尺度共享R只是额外假设；不能把合成数据上的精确恢复当成真实LLM泛化。选参只用验证，目标尺度loss必须留到最终评分。完整多规模LLM/MMLM矩阵成本过高终态不复现，本地CPU曲线核不生成模型候选，也不进入Evolve。
+
+对照来源：[universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -253,9 +260,23 @@ ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR
 
     对照来源：[udvr](../../../foundation-models/2611.32866-udvr/README.md) · [proland](../../../foundation-models/2611.00236-proland/README.md)
 
+### Data Mixing Laws与Universal scaling law可以共享拟合系数吗？ {#cross-cross-nov30-universal-scaling}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。域配比与训练进度是不同坐标，前者改变数据mixture，后者预测给定family的轨迹；拟合与外推假设必须分别验证。
+
+    **教学例子：** 教学例：代码占比20%改40%是mixture干预；同一配比下40%进度预测80%进度是时间外推。即使都输出loss，也不能交换系数。
+
+    对照来源：[universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 补入Meta11月26日新首发Universal scaling law，区分配比干预与进程预测，明确共享family/offset假设和train/validation/test隔离；仅CPU L1曲线核，完整多尺度训练高成本不复现（审查 DONE）。
+
+涉及：[universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
 
 **2026-11-25** · ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR不要求正交，只固定长度。长度相等不保证方向独立，QR与单独Muon不是替代实现；两个L1诊断都不支持跨模型训练效果比较。 完整实验按成本终态收录，不以L1诊断或资料收录晋级Evolve。
 
@@ -301,7 +322,7 @@ ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR
 
 覆盖 28 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 39 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -344,6 +365,7 @@ ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR
 - [Accelerating Muon with Spectral Residual Correction](../../../foundation-models/2611.27077-aimuon/README.md)
 - [The KL Divergence Is Never Negative, Except in PyTorch](../../../foundation-models/2611.30835-stablekl/README.md)
 - [Weight Scale Rebalancing: Transferable Training Recipes for Transformers](../../../foundation-models/2611.32866-udvr/README.md)
+- [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md)
 
 </details>
 

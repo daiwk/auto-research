@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "foundation-models:universal-scaling": {
+      "questions": [
+        {
+          "id": "endpoint-plus-trajectory",
+          "level": "basics",
+          "question": "Universal scaling law比终点幂律多预测了什么？",
+          "answer": "终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。",
+          "example": "教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "projected-endpoints-not-last-points",
+          "level": "mechanism",
+          "question": "Appendix C.2为什么先投影出q_i，而不是只拟合最后一个checkpoint？",
+          "answer": "固定偏移与共同轨迹后，完整轨迹最小二乘可化为对q_i的终点幂律回归；q_i由所有checkpoint与共同轨迹的积分得到。固定beta时L*与alpha有闭式解，再做一维beta搜索。",
+          "example": "教学例：两条曲线的最后一点相同，但中途观测略有差异。投影利用整条曲线约束有效终点；本地独立的加权堆叠回归应给出相同系数。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "mixture-versus-progress",
+          "level": "comparison",
+          "question": "Data Mixing Laws与Universal scaling law可以共享拟合系数吗？",
+          "answer": "不能。Data Mixing Laws以域配比和规模预测域终点loss并选择mixture；本篇描述给定scale family内的训练进度和共同轨迹。输入坐标、目标和外推假设不同。",
+          "example": "教学例：把代码占比从20%提高到40%是数据干预；预测同一配比运行从40%进度到80%进度的loss是轨迹预测。前一种系数不能直接填进后一种模型。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "heldout-scale-no-target-values",
+          "level": "implementation",
+          "question": "本地隔离尺度误差很小能否证明可以预测真实7B模型？",
+          "answer": "不能。教学轨迹由指定公式生成，只核验拟合与预测算术。训练尺度用于拟合、验证尺度选择候选，隔离尺度的值最后才评分；predict不接受目标loss或终点。共享scale family和偏移边界仍是额外假设。",
+          "example": "教学例：若先读取大模型最终loss来决定L0或挑beta，即使画出的轨迹很准也发生泄漏；本地接口只给compute/horizon/steps，测试值留在评分侧。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "multimodal-models:sears": {
+      "questions": [
+        {
+          "id": "identity-and-logical-root",
+          "level": "basics",
+          "question": "SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？",
+          "answer": "任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。",
+          "example": "教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "two-medians-and-operator-space",
+          "level": "mechanism",
+          "question": "ARS的两个median口径和有效LoRA空间为什么重要？",
+          "answer": "模块内部对平方变化取lower median，跨有效模块对median/mean比值取midpoint median，并让每个模块等权。幅度与变化用含execution scale的BA有效矩阵计算，避免等价因子分解改变合成；截断SVD后还要恢复原scale。",
+          "example": "教学例：模块平方变化[1,4,9,16]的lower median是4，不是6.5。大矩阵也只贡献一个ratio；将B乘2、A除2不能改变同一有效更新的ARS结果。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "projector-interface-versus-retention",
+          "level": "comparison",
+          "question": "LLaVA的projector训练能否替代SEARS的历史保留机制？",
+          "answer": "不能。LLaVA通过视觉连接器和指令监督建立条件生成接口；SEARS组织持续适配expert并在复用后合成有效LoRA。视觉接口可用、root访问正确与历史任务不遗忘分别需要证据。",
+          "example": "教学例：新projector能把新域图像接入LLM，却仍可能改变旧任务回答；SEARS也直接保留新projector，所以仅有LoRA更新范数界不保证旧loss不变。",
+          "source_sections": [
+            "同主题比较与边界",
+            "结果、负控与边界"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "empty-calibration-and-output-mixture",
+          "level": "implementation",
+          "question": "空U+与零median单模块能否都简单跳过？projector该怎样混？",
+          "answer": "不能一概而论。所有模块都无正median时保留原来的LoRA因子；若其他模块可校准，零median模块仍用tau²=0和epsilon floor。推理混各nonlinear projector的输出，不平均参数；本地只接外部特征、因子与输出。",
+          "example": "教学例：一个模块只有一个非零变化、另一模块具有正median时，第一个模块仍可能保留该变化；若两者都无正median则旧LoRA原样保留。两个平方projector输出的均值也不同于平均参数后再平方。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "multimodal-models:weakness-targeted-rwr": {
+      "questions": [
+        {
+          "id": "learned-switch-not-extra-reasoning",
+          "level": "basics",
+          "question": "学会image-start token等于模型决定任意时点开始画图吗？",
+          "answer": "不是。固定v4在reasoning结束的</think>后训练image-start，模型生成这个token触发图像分支，prompt不重新插入；它并不改变切换时点。切换对照统计上无差别，且只用存活的OCR-reward checkpoint。",
+          "example": "教学例：三种管线都在同一段推理末尾进入图像生成，区别是由模型输出还是外部代码触发；不能把可学习触发写成更长或自适应的推理预算。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "global-weight-and-two-denominators",
+          "level": "mechanism",
+          "question": "为什么不能把两个reward-weighted loss都除以权重和？",
+          "answer": "固定v4文本CE除以权重和，图像MSE按图像token数平均。奖励用全训练集z-score、beta=5且不clip，平均权重73.9使图像分支还受到全局scale放大；统一分母会改变训练。",
+          "example": "教学例：两个样本权重都从1变为10，归一化CE不变，但按固定token数归一的加权MSE会放大10倍；梯度clip也会改变实际更新关系。",
+          "source_sections": [
+            "核心公式",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "reward-weight-versus-visual-contrast",
+          "level": "comparison",
+          "question": "本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？",
+          "answer": "RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。",
+          "example": "教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "review-not-weighted-loss-proxy",
+          "level": "implementation",
+          "question": "用几个人工reward跑一次指数加权loss能算复现吗？",
+          "answer": "不能。定义链路包括BAGEL自产图文、可核奖励标签、模态训练与生成评测。完整模型与357300样本、多臂5500steps超过当前预算，本项高成本审查结案，不建loss代理或本地分数。",
+          "example": "教学例：给固定数组乘exp(5z)能检查代数，却没有验证reward区分真实好坏图、reasoning到图像的条件路径或任何benchmark收益。",
+          "source_sections": [
+            "审查范围与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    },
+    "recommendation:tesr": {
+      "questions": [
+        {
+          "id": "exact-and-latent-history-paths",
+          "level": "basics",
+          "question": "TESR为什么既保留双塔，又同时加EIM和cross-attention？",
+          "answer": "双塔保留请求共享与item缓存效率；EIM按action统计候选作者ID的精确历史重合，cross-attention学习不要求ID相等的潜在兴趣。原文消融任一路径都会退化，二者不是互相替代。",
+          "example": "教学例：候选来自经常点赞的同一作者时EIM可直接计数；来自新作者但内容相近时，需要潜在候选–历史交互，两类证据可同时存在。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "request-cache-boundary-and-nonlinear-cost",
+          "level": "mechanism",
+          "question": "历史只编码一次是否让candidate-history attention变成次线性？",
+          "answer": "不是。请求共享H/K/V避免重复history编码，但每个candidate仍形成query，交互算术仍为O(NLd)。融合tile避免NL矩阵写到globalmemory，并不消除候选–历史乘法；历史保持固定，候选不彼此attention。",
+          "example": "教学例：800候选读取1024条历史仍有约819200个位置对；共享K/V省掉800次历史编码，却不把这些位置对变成只读1024次。",
+          "source_sections": [
+            "核心公式",
+            "同主题比较与边界"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "sim-search-versus-shared-execution",
+          "level": "comparison",
+          "question": "TESR与SIM都读target-aware历史，省成本的方法有什么不同？",
+          "answer": "SIM先用候选检索相关子序列，再精确建模；TESR面对ESR候选池，保留双塔并共享候选无关历史编码，融合反复执行的EIM和HSTU交互。缩减历史与复用执行频率不同。",
+          "example": "教学例：SIM可从54000条检索少量相关记录；TESR的给定1024历史由多个候选共用，但每个候选仍需自己的interaction，不能缓存已被候选A改变的状态供B直接使用。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-11-30"
+        },
+        {
+          "id": "ab-package-and-private-assets",
+          "level": "implementation",
+          "question": "Advanced launch的A/B能否算成孤立attention收益？为什么不做本地scorer替代？",
+          "answer": "不能。第二组还包含其他生产改动，只能归因launchpackage；Basic对生产双塔才是另一具名对照。完整链路依赖不公开的私有logs/weights/serving，卡数与小时未报告，故私有资产不可得终态不复现、成本未知，不捏造高成本或cheap scorer能力。",
+          "example": "教学例：即使本地精确复算author-ID count，也没有重建INT8embedding服务、共享请求缓存、生产replay或真实流量；不能把这个数组的结果叫+0.174%线上收益。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "审查范围与代码映射",
+            "完整实验与资源决定"
+          ],
+          "added": "2026-11-30"
+        }
+      ]
+    }
+  }
+}

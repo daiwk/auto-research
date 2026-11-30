@@ -7,7 +7,7 @@ hide:
 
 # 从列表边际价值到出价控制：策略权重与约束
 
-[搜广推](../index.md) · 更新 2026-11-06 · 39 篇主题资料 / 7 篇重点对照
+[搜广推](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 8 篇重点对照
 
 CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。
 
@@ -32,6 +32,7 @@ CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计
 | [Reinforcement Learning for Controller Parameters in the Auto-Bidding System at Pinterest](../../../recommendation-components/2610.33248-pinterest-rlbp/README.md) · [原始来源](https://arxiv.org/abs/2610.33248v1)<br>章节：背景与主要改动、核心公式、高成本完整实验 | 日级选择九种P/I倍率且D固定，生产gamma0回归BU/CPC相对lift，推理用Qbu−betaQcpc再topK softmax，服务保留PID。 | 不同于PRL-PUTS的Repin/P2P策略扫描；CPC改善的reward仍是负值，多步max/min是扩展，生产beta幅度与数值预处理外置。 |
 | [OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer](../../../recommendation-components/2611.04720-onetrans-gsr/README.md) · [原始来源](https://arxiv.org/abs/2611.04720v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界 | 以单个自回归policy统一重排与混排，RM仅离线训练使用；解码保留硬mask/有限偏置，RM和规则奖励分别标准化后组合。 | 几何奖励与集成惩罚是代理目标，不保证每个真实业务指标改善；局部规则不保证全局可行，本地仅CPU约束/算术参考，未训练整页模型。 |
 | [Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking](../../../recommendation-components/2611.07591-ice/README.md) · [原始来源](https://arxiv.org/abs/2611.07591)<br>章节：核心公式、数据协议、代码映射与结果边界 | 用达到概率与条件点击给固定生成器的候选列表算联合效用，另加列表点击分布监督。 | 深度先验适合顺序浏览，不适用于任意非前缀曝光界面；目标分布匹配不等于新策略。 |
+| [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../../recommendation-components/2611.35508-rem/README.md) · [原始来源](https://arxiv.org/abs/2611.35508v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 意图policy调节属性权重与两轴tier顺序，以个性化只打破最细joint tier平局；本地是显式tier的CPU计分/融合。 | 词典序不等于加权和，也没有CDM/SORT-Gen的前缀多样性/列表边际建模；本地不生成属性或意图policy。 |
 
 </div>
 
@@ -66,6 +67,12 @@ CDM用可控MMR教师产生列表边际监督，OneTrans-GSR则由整页RM指导
 ICE 固定生成器，在曝光先于点击的假设下改变候选序列的估值。OneTrans-GSR 改变候选序列如何生成和如何以规则、奖励训练。前者的离线对照应固定候选集合，后者不能把训练奖励分数等同真实线上收入。
 
 对照来源：[ice](../../../recommendation-components/2611.07591-ice/README.md) · [onetrans-gsr](../../../recommendation-components/2611.04720-onetrans-gsr/README.md)
+
+### 强优先级、列表上下文与多样性不是同一个排序目标
+
+REM以schema pair计分，再用离线意图policy规定视觉与属性分级的严格优先级；没有让后级分数跨越前级tier。CDM按已选相似度调节边际收益，SORT-Gen以因果ordered-regression预测前缀累积价值，并结合队列和MMR。因此给REM接一个加权和会丢掉词典序约束，给CDM/SORT-Gen换成静态tier也会丢掉前缀依赖。REM未规定具体Q^g阈值，局部接口必须显式给tier，不可把用test真值构造的分档当成VLM能力。三者的生产收益和本地代理实验协议也不能直接混排比较。
+
+对照来源：[rem](../../../recommendation-components/2611.35508-rem/README.md) · [cdm](../../../reproductions/2406.09021-cdm/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -131,9 +138,23 @@ ICE 固定生成器，在曝光先于点击的假设下改变候选序列的估�
 
     对照来源：[ice](../../../recommendation-components/2611.07591-ice/README.md) · [onetrans-gsr](../../../recommendation-components/2611.04720-onetrans-gsr/README.md)
 
+### REM、加权打分与CDM的列表重排，排序原则能互换吗？ {#cross-cross-nov30-rem}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。REM先按两个离散tier的既定优先级词典序，再按个性化打平；加权和允许后项跨越前项。CDM用与已选前缀的相似度改变边际选择，REM该局部融合没有前缀多样性目标。不能用同一toy指标比较能力。
+
+    **教学例子：** 教学例：视觉tier0的候选即使个性化很低，仍优先于视觉tier1；加权和可能逆转，CDM还会根据已选相似商品改变下一选。这是三种不同约束。
+
+    对照来源：[rem](../../../recommendation-components/2611.35508-rem/README.md) · [cdm](../../../reproductions/2406.09021-cdm/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 补入rem的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。
+
+涉及：[rem](../../../recommendation-components/2611.35508-rem/README.md) · [cdm](../../../reproductions/2406.09021-cdm/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
 
 **2026-11-06** · 加入 ICE，区分固定生成器下的曝光条件估值与 OneTrans-GSR 生成策略；L1 公式检查不与线上提升混算。
 
@@ -151,7 +172,7 @@ ICE 固定生成器，在曝光先于点击的假设下改变候选序列的估�
 
 覆盖 36 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 39 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -194,6 +215,7 @@ ICE 固定生成器，在曝光先于点击的假设下改变候选序列的估�
 - [Reinforcement Learning for Controller Parameters in the Auto-Bidding System at Pinterest](../../../recommendation-components/2610.33248-pinterest-rlbp/README.md)
 - [OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer](../../../recommendation-components/2611.04720-onetrans-gsr/README.md)
 - [Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking](../../../recommendation-components/2611.07591-ice/README.md)
+- [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../../recommendation-components/2611.35508-rem/README.md)
 
 </details>
 

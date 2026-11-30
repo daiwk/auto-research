@@ -1,0 +1,20 @@
+{
+  "source_url": "https://arxiv.org/pdf/2602.03787v2",
+  "retrieved_url": "https://export.arxiv.org/pdf/2602.03787v2",
+  "paper_url": "https://arxiv.org/abs/2602.03787v2",
+  "reviewed_version": "v2",
+  "retrieved_on": "2026-11-30",
+  "page": 5,
+  "figure": 1,
+  "crop_box_pdf_points": [
+    60,
+    80,
+    535,
+    392
+  ],
+  "caption": "Figure 1: Verifier-feedback refinement and conformal iteration limit",
+  "extraction": "Original PDF crop; full page and resulting crop visually inspected; no semantic editing",
+  "source_pdf_sha256": "3284d95248963cb579949cd74ce715151662f202ac62dc8475325af42f9445c6",
+  "asset_sha256": "00f05fd09300b9cb1bb25823f9a9a35484dbb5e01baddc4c753d4bc528a05536",
+  "copyright": "Copyright retained by original authors; not local execution."
+}

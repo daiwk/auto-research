@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: 18b2efbe9a2e9407c75c7fecb649665931f99c6a2031d83bc4199fd62cda73e8 -->
+<!-- source-sha256: 1f8cc3439e3c79faf34c1e73d6d7a1578376c641c7d2d063cc7f10ab084ec9b8 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,12 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### November30: derived state needs validation after memory changes
+
+[Memory Descendant](../../agent-research/2611.35443-memory-descendant/README-en.md) distinguishes memory entries from conclusions derived from them. Updating cached text after a parent changes does not establish downstream validity. The local component checks certificate sufficiency, value agreement and topological repair on explicit Boolean DAGs only. It does not infer real causality from LLM text or integrate with unified Evolve. This is a multi-round state-integrity component, not evidence of continual self-improvement capability.
+
+[SWE-sweep](../../agent-research/2611.35250-swe-sweep/README-en.md) offers an external reference for autonomous bug discovery and repair. Finding a patch does not establish inherited cross-task research capability. Its complete strong-model and repository-container matrix is high-cost and not reproduced; this batch adds its formal identity and bilingual research material only. No model calls or agent-capability promotion occurred.
 
 ### 2026-11-29: prompt-data selection is not reliability acceptance
 

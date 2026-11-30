@@ -5,7 +5,7 @@
     "alignment-interfaces": {
       "title": "多模态对齐到底对齐什么：向量、视觉接口还是证据依赖",
       "thesis": "CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。",
-      "updated": "2026-11-18",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:blip2",
         "foundation-models:clip",
@@ -37,7 +37,9 @@
         "multimodal-models:multimodal-library-protocol",
         "multimodal-models:fend-protocol",
         "foundation-models:vishead-spec",
-        "foundation-models:cascadejepa"
+        "foundation-models:cascadejepa",
+        "multimodal-models:sears",
+        "multimodal-models:weakness-targeted-rwr"
       ],
       "axes": [
         "输出对象：检索向量、视觉token、生成回答、reward",
@@ -221,6 +223,32 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "multimodal-models:sears",
+          "position": "在已有VLM上保留任务原型、共享projector-LoRA root，并用有效权重幅度/变化置信度与SVD控制复用后的LoRA状态；本地只有外部feature/矩阵核。",
+          "tradeoff": "LLaVA连接视觉到语言生成并用指令训练接口；SEARS管理持续适配的访问与保留。新projector仍直接保留，因此LoRA位移收缩不能单独证明旧响应保持；混合projector输出也不等于混合参数。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "multimodal-models:weakness-targeted-rwr",
+          "position": "离线RWR以视觉reward重加权BAGEL文本/图像目标，并学习image-start；本地只审固定v4，不执行训练。",
+          "tradeoff": "CV-OPD约束同前缀正负crop的分布关系，本篇依赖scalarreward区分自产样本。文本/图像分母不一致带来loss-scale混杂，reward高与证据归因正确不能互证。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果",
+            "审查范围与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -338,6 +366,22 @@
           "papers": [
             "foundation-models:cascadejepa",
             "foundation-models:duojepa"
+          ]
+        },
+        {
+          "title": "接上视觉接口，与持续保存任务行为，是不同合同",
+          "body": "LLaVA让视觉encoder的输出经projector进入语言模型并接受指令监督；SEARS假设这样的多模态模型已经存在，再解决相似指令如何共享expert以及复用后如何合成有效LoRA。每个任务保留原型、每个root保存可执行状态，先算identity概率再按root求和是执行等式，不是分类准确率。ARS依赖激活相近时的权重幅度代理，按模块lower median与跨模块midpoint median校准，不把大矩阵变成更多票；SVD恢复rank仍有截断残差。projector直接采用新训练状态，其输出与LoRA路由一起影响历史响应，因而矩阵范数界不是不遗忘保证。本地外部feature/因子诊断既不训练LLaVA也不测SEARS持续学习；完整四benchmark多任务7B训练高成本终态不复现。",
+          "papers": [
+            "multimodal-models:sears",
+            "foundation-models:llava"
+          ]
+        },
+        {
+          "title": "奖励偏爱哪张图，与回答依赖哪份证据，需要不同对照",
+          "body": "CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉证据；weakness-targetedRWR从单张自产图像获得标量reward，再重加权文本CE与图像flowloss。固定v4明确图像分支不按权重和归一，平均权重73.9也改变loss尺度，不能把模态消融全归因奖励位置。双峰reward分布不证明有效，作者补独立detector/人类pairwise参考；prompt集收益还受奖励可学习性及语义重叠影响。learnedimage-start也未改变切换时点。两类约束可以互补，但crop蒸馏成功不证明图像质量，reward高不证明归因。本篇14B自产图文与多臂训练高成本仅审查，不能用普通加权lossfixture冒充复现。",
+          "papers": [
+            "multimodal-models:weakness-targeted-rwr",
+            "multimodal-models:cv-opd"
           ]
         }
       ],
@@ -492,6 +536,26 @@
           "papers": [
             "foundation-models:cascadejepa",
             "foundation-models:duojepa"
+          ]
+        },
+        {
+          "id": "cross-nov30-sears",
+          "question": "LLaVA的projector训练能否替代SEARS的历史保留机制？",
+          "answer": "不能。视觉条件接口、expert访问与旧任务保留是不同合同；SEARS直接保留新projector，LoRA矩阵位移受控仍可能改变历史回答。",
+          "example": "教学例：两个相似caption任务共享root可消除一类身份误路由，但新projector改变视觉embedding后，旧图像的回答仍需生成评测验证。",
+          "papers": [
+            "multimodal-models:sears",
+            "foundation-models:llava"
+          ]
+        },
+        {
+          "id": "cross-nov30-weakness-targeted-rwr",
+          "question": "本篇RWR与CV-OPD都强调视觉正确，约束为何不能互换？",
+          "answer": "RWR以单张自产图像的标量奖励选择训练重点；CV-OPD在同一学生前缀改变正负crop教师，约束证据依赖的分布差异。奖励偏好和视觉归因是不同对象。",
+          "example": "教学例：文字很漂亮的图像可能被reward偏爱，却不满足指定物体位置；正负crop对照能检测另一类证据捷径，但不能直接生成更高质量图片。",
+          "papers": [
+            "multimodal-models:weakness-targeted-rwr",
+            "multimodal-models:cv-opd"
           ]
         }
       ],
@@ -683,13 +747,37 @@
             "foundation-models:cascadejepa": "a15fe54dfa63a05a308f4da8c3b7c413750e9799c91ff58bdf6c02ad089b27bb",
             "foundation-models:duojepa": "a9014f50664d09ff5dae4989e99ffb5db0b9ce66818b60edce48fc5cc68fb6e5"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "multimodal-models:sears",
+            "foundation-models:llava"
+          ],
+          "source_revisions": {
+            "multimodal-models:sears": "c6585261a102061d4e075134097f2b14679cafaeb0cd8e8fb7ae02e4d3a347de",
+            "foundation-models:llava": "8ff92bf3f10caa2c246ccbb054c2f1a29c5e792ce61ec1495f3dabc44a9bd71f"
+          },
+          "summary": "补入西电SEARS11月26日首发，区分VLM视觉接口与持续适配的root访问/ARS保留；记录两种median、空U+、projector输出混合和SVD误差。仅CPU L1外部输入核，完整7B多任务训练成本过高，不复现（审查 DONE）。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "multimodal-models:weakness-targeted-rwr",
+            "multimodal-models:cv-opd"
+          ],
+          "source_revisions": {
+            "multimodal-models:weakness-targeted-rwr": "4d3565a5e477886e82dbe3b9e480436e8312bfeca4cbd82febca0060d43a4400",
+            "multimodal-models:cv-opd": "7b091b054ee977ece744cb4a511fc1288438b9aeee17d5625925fe961ee71e79"
+          },
+          "summary": "补入Meta历史首发的固定v4审查，区分scalarreward与视觉证据对照，补全不同loss分母、切换时点和prompt混杂边界；完整14B多臂实验成本过高，不复现（审查 DONE），无本地指标。"
         }
       ]
     },
     "visual-evidence-budget": {
       "title": "少看、晚看还是再看：把视觉预算放到正确阶段",
       "thesis": "视觉预算不只有token数。StackTok选择已编码证据，PACE提前分配输入分辨率，ViMoD保留可恢复细节，Frames-on-Demand按需取帧，AdaLoop多算已有视觉状态，OmniKVQuant减少每份cache的位宽。必须同时追踪信息是否还在、哪段成本已支付。",
-      "updated": "2026-11-12",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:adaloop-vision",
         "foundation-models:frames-on-demand",
@@ -708,7 +796,9 @@
         "multimodal-models:videomm",
         "multimodal-models:vimod",
         "multimodal-models:steprefine",
-        "multimodal-models:c2-routing"
+        "multimodal-models:c2-routing",
+        "foundation-models:memryoshka",
+        "foundation-models:four-token-waldo"
       ],
       "axes": [
         "介入阶段：输入编码前、编码后、生成中、cache存储",
@@ -795,6 +885,29 @@
             "核心公式",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:memryoshka",
+          "position": "问题未知时把视觉token写成嵌套码，共享价格分配帧/token/精度；存储和读出预算分离。",
+          "tradeoff": "ViMoD保留原Fine KV供生成中回取，Memryoshka截去的旧bit永久消失；前缀期望重建误差最优不保证QA最优。本地只数值codec/price核，无视觉encoder或reader。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "foundation-models:four-token-waldo",
+          "position": "四个连续prefix通过SFT引导冻结VLM，一轮提出全部crop，下一轮并行检查，再聚合。",
+          "tradeoff": "ViMoD生成中按需恢复Fine KV；Waldo一次承诺crop后真实重新编码，固定的是三轮拓扑而非crop。小prefix参数并不免去8×A100训练配方；仅审查不实现替代crop能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -831,6 +944,22 @@
           "papers": [
             "multimodal-models:c2-routing",
             "foundation-models:pace-vlm"
+          ]
+        },
+        {
+          "title": "变粗与可恢复细节，是两种不同承诺",
+          "body": "实读ViMoD：DART形成持久Coarse KV但原Fine KV保留，TRACE按已生成文本的因果状态HOLD或替换活动细节集；少激活不代表少存。Memryoshka在未来问题未知时把token编码成Gaussian区间均值重建的PCA前缀，涨价只允许截断或删除，已经删去的bit不可由读出恢复。它以长期存储换时间覆盖，ViMoD以Fine KV保留换按需精读。两者预算不可直接相乘：Memryoshka的e(r)只度量Gaussian/PCA surrogate，固定价最优也只是utility减字节价，不是问答最优。真实精度还需编码器、检索与冻结reader。此次只有CPU小数值codec和price/header检查，完整7B长视频矩阵高成本不复现，不借ViMoD已有CUDA证据。",
+          "papers": [
+            "foundation-models:memryoshka",
+            "multimodal-models:vimod"
+          ]
+        },
+        {
+          "title": "固定轮数，不等于固定证据或低训练成本",
+          "body": "Waldo将候选区域的决策集中在第一次生成，Inspect各分支共享Turn1 KV却不互相顺序读出，Aggregate再看所有局部发现；训练的四个连续prefix引导这个VLM策略。ViMoD则保留原Fine KV，让TRACE在生成途中根据因果隐状态更新工作集。两者的证据访问和学习方式不同：一个提前承诺后并行重新编码，一个按后续需求恢复已保留细节。四个prefix只有20.5–28.7KB不代表只需四token计算，冻结backbone仍参与prefix训练；原配方8×A100、1400三轮轨迹和平均9.2crop。此次明确高成本review-only，不用gold框、固定网格或genericDAG替代搜索，不借其他论文GPU凭据，不把终态决定重新挂TODO。",
+          "papers": [
+            "foundation-models:four-token-waldo",
+            "multimodal-models:vimod"
           ]
         }
       ],
@@ -885,6 +1014,26 @@
           "papers": [
             "multimodal-models:c2-routing",
             "foundation-models:pace-vlm"
+          ]
+        },
+        {
+          "id": "cross-nov30-memryoshka",
+          "question": "保留可截断嵌套码，是否等于仍可恢复所有Fine KV？",
+          "answer": "不等于。嵌套码保证当前保存前缀能逐级解码，涨价时只截断无需旧帧；已经删去的bit不能复活。ViMoD保留完整Fine KV，付出存储成本换取后续细节恢复。",
+          "example": "教学例：保存128bit前缀后不能回答原4096bit码才能区分的细节；ViMoD若原Fine KV仍驻留，则可能再读取相应区域，但仍需可靠路由。",
+          "papers": [
+            "foundation-models:memryoshka",
+            "multimodal-models:vimod"
+          ]
+        },
+        {
+          "id": "cross-nov30-four-token-waldo",
+          "question": "Waldo固定三轮与ViMoD动态回取，是否都只是同一种裁图工具？",
+          "answer": "不是。Waldo定义了prefix学习、一次提出全部crop、并行Inspect和联合Aggregate；ViMoD定义了保留Fine KV与生成中因果路由。工具能裁出像素不证明这些策略、学习与读取合同已实现。",
+          "example": "教学例：先给出正确框再调用crop工具，既跳过Waldo的候选提出，也没有ViMoD的因果工作集更新。",
+          "papers": [
+            "foundation-models:four-token-waldo",
+            "multimodal-models:vimod"
           ]
         }
       ],
@@ -950,13 +1099,37 @@
           "source_revisions": {
             "multimodal-models:c2-routing": "82f974b798414331f7a5e9a955b3687441f2bdc560dfbe5c9a34e3d64a0ba542"
           }
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:memryoshka",
+            "multimodal-models:vimod"
+          ],
+          "source_revisions": {
+            "foundation-models:memryoshka": "e53018bd611538ee6d79c530826820fec961151d171763c9fb11b4f0c59d7546",
+            "multimodal-models:vimod": "bc6d1c67e26524c64b7aaf5b12d3e6ab643bfb82ff2d38571d61c914fefc1309"
+          },
+          "summary": "新增11月26日首发、11月30日API捕获的Memryoshka，区分不可逆前缀截断与ViMoD保留Fine KV。仅CPU数值机制，真实视频问答完整矩阵成本过高，不复现（审查 DONE）；不推定公告日。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:four-token-waldo",
+            "multimodal-models:vimod"
+          ],
+          "source_revisions": {
+            "foundation-models:four-token-waldo": "4a9cc579d14be8a41da04f1659b615740cd9ec4408049695136872447d7baa9e",
+            "multimodal-models:vimod": "bc6d1c67e26524c64b7aaf5b12d3e6ab643bfb82ff2d38571d61c914fefc1309"
+          },
+          "summary": "收录Google/JHU 11月26日首发Waldo，明确四prefix学习与固定三轮访问机制。8×A100原配方成本过高，不复现（审查 DONE）；无本地crop/训练模块或指标，不推定公告日。"
         }
       ]
     },
     "world-state-actions": {
       "title": "会预测下一幕，还不等于会行动或保持同一个世界",
       "thesis": "世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。",
-      "updated": "2026-11-26",
+      "updated": "2026-11-30",
       "reviewed_papers": [
         "foundation-models:alps",
         "multimodal-models:aw0",
@@ -996,7 +1169,8 @@
         "foundation-models:mv-jepa",
         "foundation-models:criticjepa",
         "foundation-models:jepa-eu",
-        "multimodal-models:agentic-longlive"
+        "multimodal-models:agentic-longlive",
+        "foundation-models:scale4d"
       ],
       "axes": [
         "学习对象：未来latent、动作分布、视觉转移、持久几何",
@@ -1238,6 +1412,16 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:scale4d",
+          "position": "可选标定相机的显式米制4D感知，MCPE保留尺度、双帧ray联合归一，camera-on教师向camera-off学生传递几何监督；无本地模型。",
+          "tradeoff": "MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。",
+          "sections": [
+            "背景与主要改动",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1393,6 +1577,14 @@
           "papers": [
             "multimodal-models:agentic-longlive",
             "multimodal-models:pixvid"
+          ]
+        },
+        {
+          "title": "多视图不是统一目标：latent对应与米制几何分开验收",
+          "body": "MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见context，联合predictor预测masked/context与完全held-out视图，held-out视觉只供teacher。SCALE4D则把相机标定的物理跨度带入MCPE并直接预测米制轨迹；camera-asymmetric阶段共享RGB，教师多看calibration，学生保持camera-off。两者都需把teacher额外信息与student可见输入分开，却不能交换latent目标和米制坐标。GT scale alignment会消去本篇关心的原生尺度误差，不能与未对齐AJ混表。旧官方报告已高成本结案；本轮只补正式身份与目录，不以相机算术fixture替代多节点模型。",
+          "papers": [
+            "foundation-models:scale4d",
+            "foundation-models:mv-jepa"
           ]
         }
       ],
@@ -1596,6 +1788,16 @@
           "papers": [
             "multimodal-models:agentic-longlive",
             "multimodal-models:pixvid"
+          ]
+        },
+        {
+          "question": "SCALE4D与MV-JEPA都用多视图，预测目标和信息不对称一样吗？",
+          "answer": "不一样。MV-JEPA从context视图预测held-out视图teacher latent，不把held-out视觉内容交给student/predictor；SCALE4D输出米制几何，非对称训练让teacher多看标定相机而student看同RGB不看相机。目标与teacher额外信息的含义不同。",
+          "example": "教学例：另一台摄像头的一组latent token是MV-JEPA监督；同一段RGB的camera baseline加米制轨迹是SCALE4D的几何监督，不能交换标签就当同一算法。",
+          "id": "cross-nov30-scale4d",
+          "papers": [
+            "foundation-models:scale4d",
+            "foundation-models:mv-jepa"
           ]
         }
       ],
@@ -1851,6 +2053,18 @@
             "multimodal-models:pixvid": "af14fd84ecf954028202fd5cf61ef0145afa848db73a106afc7f41fd4ff8a8ae"
           },
           "summary": "仅review-only：固定全文、在线prompt可见性、开放环实体记忆、KV预填充与边界交换、RL训练奖励隔离、作者结果和资源成本。无本地算法、adapter/operator/command、scorer、模型/视频、metrics或GPU回执；不运行CPU mock冒充视频能力。 完整高成本campaign终态不复现，审查DONE。"
+        },
+        {
+          "date": "2026-11-30",
+          "papers": [
+            "foundation-models:scale4d",
+            "foundation-models:mv-jepa"
+          ],
+          "source_revisions": {
+            "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb",
+            "foundation-models:mv-jepa": "6b68e252224045e8d7e1a5ecaa0c06ae2c256dafc9fb954bfe3c1f9085ab981a"
+          },
+          "summary": "MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
         }
       ]
     }

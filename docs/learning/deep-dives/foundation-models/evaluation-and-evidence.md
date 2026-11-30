@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：准确打分、节省观测与解释预测
 
-[基础模型](../index.md) · 更新 2026-11-29 · 30 篇主题资料 / 22 篇重点对照
+[基础模型](../index.md) · 更新 2026-11-30 · 31 篇主题资料 / 23 篇重点对照
 
 先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。
 
@@ -47,6 +47,7 @@ hide:
 | [Reliable Behavior Discovery via False Discovery Rate Control](../../../foundation-models/2611.27104-disco/README.md) · [原始来源](https://arxiv.org/abs/2611.27104v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | DISCO以冻结e-process与粗分箱选择接口控制行为发现集合的FDR，允许最终使用实际假设数；本地仅有未boosted二分箱统计核心。 | e-RWSC认证单题某答案的政策多数概率，不等于正确性；DISCO控制多行为假设集合的误发现比例，并为自适应假设池施加分箱、冻结与null分布校正约束。相同的e-process工具不使两类错误和证书等价。 |
 | [Don&#x27;t Pause! Every prediction matters in a streaming video](../../../foundation-models/2604.24317-spot-bench/README.md) · [原始来源](https://arxiv.org/abs/2604.24317v2)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 纯CPU、stdlib的非对称timeliness、按原时间索引语义矩阵、开放slot逐时吸收与K关闭、加权P/R/F1。合成trace负控包括错误语义、空输出、7次重复超过K=5、多slot重叠和早晚惩罚；完美合成trace得1只是定义检查，不是任何Agent能力。无Ctrl-SPOT的持久query/CPU-GPU KV/检索/总结，无视频、LLM或付费judge调用，不接Evolve晋级。 | e-RWSC依据固定政策iid答案流，检验的是多数占优而非答案真实正确；SPOT的slot则用评测gold时间和显式语义匹配计及时性，不提供在线显著性证书。两者都可在输入完美时给出漂亮数值，但一个是采样分布假设下的停止证据，一个是给定trace的离线计分，不能混作模型能力。 |
 | [Humanity’s First Exam: Measuring the Reliability Floor of LLMs](../../../foundation-models/hfe/README.md) · [原始来源](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在完整四题family上联合区分重复调用可靠性和表面变体稳健性；本地仅外部counts的组合估计与完整簇重采样。 | ProEval改变下一项观测和总分后验，HFE改变评价成功的事件。按失败可能性挑family后直接平均会改变估计对象；二者都不应把数学fixture当真实模型能力。 |
+| [Inference-time Unlearning Using Conformal Prediction](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [原始来源](https://arxiv.org/abs/2602.03787v2)<br>章节：背景与主要改动、核心公式、v2修订与论文结果、同主题比较与边界、完整实验与成本决定 | 用运行verifier的反馈迭代改写，在独立校准集以首次通过次数设推理预算；权重不变。 | FUSE估计多裁判质量并集成，Conformal Unlearning校准已有裁判驱动的迭代数；二者都依赖验证器假设。v2噪声界与后续旧alpha调整式冲突显式保留，仅review无替代quantile核。 |
 
 </div>
 
@@ -165,6 +166,12 @@ e-RWSC依据固定政策iid答案流，检验的是多数占优而非答案真�
 ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四个任务保持变体各四次全对，其family上限却只需16抽样里任意一次成功。上限饱和不证明每个变体都可解，无放回组合估计也不是正确率的简单幂。若将主动找到的失败family平均成总体分数，会混淆缺陷发现与代表性估计；重采样必须保留family相关结构。HFE自身经校准模型失败筛选且人类只验seed，不是日常总体错误率或Agent工作流可靠性。两篇本地CPU核均没有真实模型答案、judge或能力比较；HFE的52配置169728生成及私有holdout完整矩阵高成本终态不复现。
 
 对照来源：[hfe](../../../foundation-models/hfe/README.md) · [proeval](../../../foundation-models/2604.23099-proeval/README.md)
+
+### 校准停止预算不能修复验证器，也不是参数遗忘
+
+实读FUSE：候选验证分数经变换和二三阶矩估计，形成正确后验并优化集成器，依赖多数优于随机、三元条件独立等识别假设，gold只用于独立评价。Conformal Unlearning不学集成器，而以一个运行verifier反复反馈改写，独立校准首次通过轮数后截断推理预算。对verifier通过的边际覆盖不是底层模型删除知识、每题正确或任意攻击安全。若裁判共同漏检，ensemble和分位预算都不能凭空提供真值。v2把噪声界改为1−α−ε，却保留旧alpha调整式；本库记录冲突，不暗修成可靠保证。旧最高93%错误下降与新平均约58%质量提升不能混比较。完整TPU12B/27B、多judge、多配对与最高100轮矩阵高成本终态不复现，不用固定分数或quantile替代反馈模型。
+
+对照来源：[conformal-unlearning](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -370,9 +377,23 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 
     对照来源：[hfe](../../../foundation-models/hfe/README.md) · [proeval](../../../foundation-models/2604.23099-proeval/README.md)
 
+### FUSE集成与conformal预算能否相互替代可靠性验证？ {#cross-cross-nov30-conformal-unlearning}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。FUSE的无标签后验有识别假设，预算校准有输入交换性和verifier错误假设；改变裁判会改变首次通过分布，需要重新校准与独立评估。两者都不能证明参数遗忘。
+
+    **教学例子：** 教学例：换一个更宽松裁判后平均只需两轮，不等于真实遗忘更好；原来10轮的预算覆盖也不能直接迁移。
+
+    对照来源：[conformal-unlearning](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-11-30** · 新增Google历史论文的11月26日v2修订审查，保留2月3日原始首发与未知公告日；区分噪声界/旧调整式冲突、评价judge与指标变化。仅高成本review-only，不做假verifier/quantile能力。
+
+涉及：[conformal-unlearning](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
 
 **2026-11-29** · 补入Google官方11月24日报告HFE，区分完整family的成功事件与主动选题的观测策略。历史官网补录，不是今日首发；仅CPU评估侧数学核，完整闭源API/私有holdout实验成本过高，不复现（审查 DONE）。
 
@@ -446,7 +467,7 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 
 覆盖 13 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 30 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 31 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -480,6 +501,7 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 - [Reliable Behavior Discovery via False Discovery Rate Control](../../../foundation-models/2611.27104-disco/README.md)
 - [Don&#x27;t Pause! Every prediction matters in a streaming video](../../../foundation-models/2604.24317-spot-bench/README.md)
 - [Humanity’s First Exam: Measuring the Reliability Floor of LLMs](../../../foundation-models/hfe/README.md)
+- [Inference-time Unlearning Using Conformal Prediction](../../../foundation-models/2602.03787-conformal-unlearning/README.md)
 
 </details>
 
