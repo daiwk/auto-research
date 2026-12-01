@@ -4625,6 +4625,59 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:multiverse-scoring",
+          "position": "从任务metadata确定适用verifier，对已有三票与Boolean结果完整计分，将infra和未评分保留为独立状态。",
+          "tradeoff": "AgentPerturb按同目标干净/扰动双侧匹配计算差并保留请求分母未知界；MultiVerse完整case率只描述已完整评分attempt，不能当全请求稳健性。",
+          "sections": [
+            "核心公式",
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ]
+        },
+        {
+          "paper": "agent-research:ids",
+          "position": "在固定接口规格下让代码与证明共同增量演化，以实际Rocq反馈、策略修复/重载和非空洞审计约束搜索。",
+          "tradeoff": "AlphaProof Code对固定代码与获批传递规格验收；IDS搜索实现及证明并允许中途partial holes。二者都不能只凭内核接受某个命题宣称满足原要求。",
+          "sections": [
+            "核心机制与验收",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "agent-research:fuse-evaluator",
+          "position": "在隐藏真实动机的多Agent模拟中，让助手只通过用户转述推断动机；2026-11-30官方释码补全了可审查来源，不改变本地执行边界。",
+          "tradeoff": "ExecJudges将显式相关性证据映射并floor聚合；FUSE以隐藏动机提供评分依据。源码公开不等于任一生成或裁判阶段已经执行，也不把L1状态机变成12模型仿真结果。",
+          "sections": [
+            "论文信息",
+            "背景与主要改动",
+            "本地复现",
+            "复现边界"
+          ]
+        },
+        {
+          "paper": "agent-research:tame",
+          "position": "平均增益margin与分类start/record锚点联合接纳；fresh与仅释放bit的复用认证支持不同统计误差界。",
+          "tradeoff": "不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "post-training:hybrid-certified",
+          "position": "在预分配child与iid二元最大分parent选择条件下复用面板，完整二项尾控制false upgrade；可达completion极值允许不改终点判决的提前停止。",
+          "tradeoff": "不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -4709,6 +4762,46 @@
           "papers": [
             "agent-research:swe-sweep",
             "agent-research:gaia"
+          ]
+        },
+        {
+          "title": "完整评分分母，与全部请求覆盖，必须同时可见",
+          "body": "实读AgentPerturb的单目标目标保持验证、双侧已评分集合及未知上下界。MultiVerse四setting非同任务因子干预，跨harness表也不应作配对扰动结论。最新author summary要求所有适用维度有outcome才入分母，缺DB或instruction不能根据空输出当N/A。这里仅实现已有结果的三票/适用性/完整case账本，未调用服务、用户或LLM judge；计票正确不说明judge语义正确。论文71,280attempt矩阵高费终止，合成0.5成功率只测算术。",
+          "papers": [
+            "agent-research:multiverse-scoring",
+            "agent-research:agent-perturb"
+          ]
+        },
+        {
+          "title": "Partial proof可开发，但不可作为最终完成证据",
+          "body": "实读AlphaProof Code的获批只读规格、传递依赖comparator与新内核重放。IDS允许Admitted支撑partial开发，最终才要求闭合、无非法假设、接口保持和非空洞audit。源文件里没有某个词不等价于语义审计；为了让证明跑通而弱化性质同样无效。v2记录无audit时21runs仅7个真实证明，有audit20个闭合；这些是作者结果，不是本库验证。每spec6.9小时/106美元与5VMbenchmark已超过预算，保持review-only，不用状态机mock填充完成度。",
+          "papers": [
+            "agent-research:ids",
+            "agent-research:alphaproof-code"
+          ]
+        },
+        {
+          "title": "释码是新的来源证据，不是新的能力或运行证据",
+          "body": "实读FUSE既有basics/mechanism/comparison/implementation四题及EN overlay，原题明确public observation与私有动机隔离、仅执行本地observation-safe状态机，未声称没有源码，也未声称运行了外部矩阵，因此保留ID、日期及问答。固定官方README确认12LLM评测、21k静态样本、24k人工标注和30scenario模板；默认单scenario几分钟不能外推完整矩阵低成本。当前只修正官方source release事实，不下载数据、不调用Gemini、不运行Concordia仿真或judge。与ExecJudges一样，可检查聚合或观察接口并不产生正确语义判断；完整campaign仍成本高终态不复现。",
+          "papers": [
+            "agent-research:fuse-evaluator",
+            "agent-research:execjudges"
+          ]
+        },
+        {
+          "title": "分类锚点不是当前安全回退",
+          "body": "平均改善与逐类退化必须分别约束。TAME用start/record锚点让损失预算不随接纳次数累积，margin与认证数据条件才把经验比较连到高概率界。Safety Must Survive要求当前验证与可执行founder回退，处理的是运行时安全资格而非类别分数底线。两者可组合，但score门不执行verifier，fallback也不自动提供TAME的iid统计条件。完整LLM多臂实验终态高成本；本地只交可审计数学核。",
+          "papers": [
+            "agent-research:tame",
+            "agent-research:safe-self-improvement"
+          ]
+        },
+        {
+          "title": "精确尾概率、样本独立性与保判决停时分别成立",
+          "body": "HybridCertified的selection后保证依赖预分配child、iid二元行及固定parent最大分选择；full-tail精确计算并不补救自适应挑child。completion certificate则是分布无关的终点动作等价性，不能和统计保证混为一谈。Certified Selective Automation按任务簇bootstrap处理自动判断风险，其簇单位与升级null不同。固定作者outcome重放真实核对统计，但不产生新模型结果、多seed独立证据或GPU节省。",
+          "papers": [
+            "post-training:hybrid-certified",
+            "agent-research:certified-selective-eval"
           ]
         }
       ],
@@ -4824,9 +4917,59 @@
             "agent-research:swe-sweep",
             "agent-research:gaia"
           ]
+        },
+        {
+          "id": "cross-dec01-multiverse-scoring",
+          "question": "缺失judge时把它删出分母，是否就解决了评测可信度？",
+          "answer": "没有。分开unscored可避免错误打分，但完整case率仍可能选择偏差；还需公开请求总量、缺失原因与覆盖，必要时如AgentPerturb给未知边界。",
+          "example": "教学例：难任务更常judge超时，剩下任务的80%成功率不代表全部请求也80%；不能把超时算成功或凭空补失败。",
+          "papers": [
+            "agent-research:multiverse-scoring",
+            "agent-research:agent-perturb"
+          ]
+        },
+        {
+          "id": "cross-dec01-ids",
+          "question": "Rocq或Lean接受一个文件，为什么仍可能没完成用户要求？",
+          "answer": "可能存在未证洞、未经批准假设、弱化规格或命题与原需求不符。形式工具检查给定对象，最终系统还须固定并审计规格、依赖、闭合性和非空洞性。",
+          "example": "教学例：把一致性性质改成True后证明通过，与在partial state留下Admitted都不是完成原一致性规格。",
+          "papers": [
+            "agent-research:ids",
+            "agent-research:alphaproof-code"
+          ]
+        },
+        {
+          "id": "cross-dec01-fuse-source-release",
+          "question": "原作者代码现在公开，是否自动推翻本地“只执行状态机、未运行12LLM”的边界？",
+          "answer": "不会。代码可获取是来源状态，实际执行是另一个事实。可以据固定commit纠正原来“截至9月未找到”的历史说明，但不能修改旧运行证据、把作者样本当本地结果或将来源修订当能力升级。",
+          "example": "教学例：拿到完整仿真仓库却没有配置API或执行pipeline，仍只有已有状态机记录；开源链接不能替代rollout与judge日志。",
+          "papers": [
+            "agent-research:fuse-evaluator",
+            "agent-research:execjudges"
+          ]
+        },
+        {
+          "question": "TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？",
+          "answer": "不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。",
+          "example": "教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。",
+          "id": "cross-dec01-tame",
+          "papers": [
+            "agent-research:tame",
+            "agent-research:safe-self-improvement"
+          ]
+        },
+        {
+          "question": "能把HybridCertified的精确保证直接用于相关任务簇吗？",
+          "answer": "不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。",
+          "example": "教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。",
+          "id": "cross-dec01-hybrid-certified",
+          "papers": [
+            "post-training:hybrid-certified",
+            "agent-research:certified-selective-eval"
+          ]
         }
       ],
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "agent-research:physical-engineering-exam",
         "agent-research:scope-replay",
@@ -4878,7 +5021,11 @@
         "agent-research:alphaproof-code",
         "agent-research:mt-pingeval",
         "agent-research:execjudges",
-        "agent-research:swe-sweep"
+        "agent-research:swe-sweep",
+        "agent-research:multiverse-scoring",
+        "agent-research:ids",
+        "agent-research:tame",
+        "post-training:hybrid-certified"
       ],
       "updates": [
         {
@@ -5068,6 +5215,66 @@
             "agent-research:gaia": "d8d18cafe45824ad6fa4841b6479dcba2a378c11b88c2ae895ce595192a50d1f"
           },
           "summary": "GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "agent-research:multiverse-scoring",
+            "agent-research:agent-perturb"
+          ],
+          "source_revisions": {
+            "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
+            "agent-research:agent-perturb": "48a9e1dc9ba05b73631fee28a656c334e3f3d207d76bb6e1b08f3dee0110b68b"
+          },
+          "summary": "新增11月27日MultiVerse与12月1日作者评分修订审查；落CPU评分合同，保留gold隔离、缺失、infra和高费完整矩阵边界。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "agent-research:ids",
+            "agent-research:alphaproof-code"
+          ],
+          "source_revisions": {
+            "agent-research:ids": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c",
+            "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
+          },
+          "summary": "审查5月22日Google协作历史论文的11月29日v2；完成高成本终态与形式合同对照，无本地证明/Agent或伪指标。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "agent-research:fuse-evaluator",
+            "agent-research:execjudges"
+          ],
+          "source_revisions": {
+            "agent-research:fuse-evaluator": "e818b3c910769b40ec4518534b20907f2159baeeeafdcaa331e574ac90904e57",
+            "agent-research:execjudges": "c5aacad03190f07aa14abc86eff5e3808aa8f4f1689f8e358419c706904e117e"
+          },
+          "summary": "核验11月30日Google官方FUSE释码，纠正CNEN作者代码事实；既有四层QA没有陈旧开源断言，保持ID与原added不变。仅source-only审查，不重跑旧算法、不改旧冻结指标，完整12模型仿真campaign仍高成本不复现。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "agent-research:tame",
+            "agent-research:safe-self-improvement"
+          ],
+          "source_revisions": {
+            "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0",
+            "agent-research:safe-self-improvement": "6a5fc09f9c5fbc4d6936b5b2cada0b12d29576be9073a90079e42458232ffc0f"
+          },
+          "summary": "分类锚点不是当前安全回退。 CPU机制/统计重放不作模型能力证据。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "post-training:hybrid-certified",
+            "agent-research:certified-selective-eval"
+          ],
+          "source_revisions": {
+            "post-training:hybrid-certified": "0d5aad1f4937a98375092f1bbf027832925d823df92bda74dfd81508c737f4dd",
+            "agent-research:certified-selective-eval": "4c92b23970fc4ef39d114d11c69df0fe8556fb651ed38e70b25c9b67084eb89f"
+          },
+          "summary": "精确尾概率、样本独立性与保判决停时分别成立。 CPU机制/统计重放不作模型能力证据。"
         }
       ]
     }

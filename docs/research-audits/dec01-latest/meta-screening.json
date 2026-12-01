@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "source": ".cache/dec01-latest/metadata-pool.json",
+  "scope": "Bounded Meta name/abstract signals plus fixed-primary affiliation verification;not exhaustive affiliations for3541metadata records",
+  "accepted_identities": [
+    "post-training:tap",
+    "foundation-models:mobilellm-r2",
+    "post-training:fade",
+    "multimodal-models:ameli",
+    "post-training:phygdpo"
+  ],
+  "new_first_publications": 2,
+  "historical_revision_intakes": 3,
+  "full_method_review_done": 5,
+  "implementations": 1,
+  "capability_comparisons": 0,
+  "full_campaign_resolution": "all5 not_reproduced_high_cost,reviewDONE,no automatic retry",
+  "production_ab": "Full text inspected,not rejected solely from abstract;no quantitative productionAB claimed",
+  "source_index": "meta-primary-review.json",
+  "full_revision_diff_complete": false
+}

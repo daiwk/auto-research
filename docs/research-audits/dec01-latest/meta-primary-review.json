@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "reviews": [
+    {
+      "identity": "post-training:tap",
+      "paper_url": "https://arxiv.org/abs/2611.39004v1",
+      "source_url": "https://arxiv.org/pdf/2611.39004v1",
+      "source_sha256": "4f9a579747ac65635193804a8f626d27688e53711868bef07c362b85ae39b90a",
+      "source_capture": ".cache/dec01-latest/meta/2611.39004v1-pdf.pdf",
+      "published": "2026-11-28",
+      "published_at": "2026-11-28T17:43:50Z",
+      "updated_at": "2026-11-28T17:43:50Z",
+      "announced_on": null,
+      "reviewed_on": "2026-12-01",
+      "affiliation_source_location": "Fixed-version PDF title-page numbered/symbol affiliations, not author-name inference",
+      "affiliation": [
+        "Rutgers University",
+        "Meta"
+      ],
+      "first_author": "Bowen Dong",
+      "read_scope": "Method, experiment/cost passages and figure listed in README; not exhaustive revision-history diff",
+      "code": null,
+      "code_status": "Fixed v1 and bounded title searches found no independently verified author method repository; not asserted definitely unreleased.",
+      "scope": "CPU-only NumPy Eq9/10 and sampled synthetic two-choice bandit, not LLM/SafeTask capability. No importance-weighted CAPE extension, PPO, tools, classifier, gold plans or Evolve.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "cost_basis": "AppendixB.3/Table4: 4B/7B/8B models;2 GPUs/run for SafeTask/CAPE and4 for tau-bench;16 requests x32 episodes,20–40steps,up to22–32turns and1024 generated tokens/turn plus warm starts,baselines,ablations and deployment-repeat evaluation. Accelerator type and total hours not stated; full campaign exceeds bounded single-device scope.",
+      "readme_sha256": "7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901",
+      "online_ab": [],
+      "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
+      "figure_review": {
+        "source_url": "https://arxiv.org/pdf/2611.39004v1",
+        "source_sha256": "4f9a579747ac65635193804a8f626d27688e53711868bef07c362b85ae39b90a",
+        "asset_sha256": "ca565c3da4d8c61863d0ed77ddc158ef0e6abec6f9ccdcceae22b19ea551d3f2",
+        "figure": "Figure 2",
+        "page": 3,
+        "crop_points": [
+          103,
+          65,
+          509,
+          284
+        ],
+        "render_scale": 2,
+        "caption_preserved": true,
+        "visually_reviewed": true,
+        "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+        "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+      }
+    },
+    {
+      "identity": "foundation-models:mobilellm-r2",
+      "paper_url": "https://arxiv.org/abs/2611.39870v1",
+      "source_url": "https://arxiv.org/pdf/2611.39870v1",
+      "source_sha256": "2d17e6ef94dd0d449fa20166cd3832b7281a3d5494e07613046105814d76662c",
+      "source_capture": ".cache/dec01-latest/meta/2611.39870v1-pdf.pdf",
+      "published": "2026-11-29",
+      "published_at": "2026-11-29T16:55:26Z",
+      "updated_at": "2026-11-29T16:55:26Z",
+      "announced_on": null,
+      "reviewed_on": "2026-12-01",
+      "affiliation_source_location": "Fixed-version PDF title-page numbered/symbol affiliations, not author-name inference",
+      "affiliation": [
+        "Meta"
+      ],
+      "first_author": "Changsheng Zhao",
+      "read_scope": "Method, experiment/cost passages and figure listed in README; not exhaustive revision-history diff",
+      "code": "https://huggingface.co/facebook/MobileLLM-R2-2.5B",
+      "code_status": "Author model metadata revision de2f4b43fc62e409848016ee579d19072f93ed12 lists modeling/configuration and vLLM inference code with manual gating; full R2 training-chain code not verified. Old MobileLLM README is not R2 training release.",
+      "scope": "Review only: no model, KL fixture, readiness predictor, data mixing, checkpoint download, generation or capability metrics.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "cost_basis": "Sections2/5 Table11: >15T-token194-source pool,~2000 CPU-hours/mixing run,50B-token proxies;2.49B student+30B teacher,1.2T pretraining on256GPUs,then128GPU stages with2x105B midtraining and2.4M/8.8M/812K posttraining examples,32k sequence and30k rollouts. Clearly beyond oneA100/A30-or-Mac full campaign; not locally timed.",
+      "readme_sha256": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
+      "online_ab": [],
+      "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
+      "figure_review": {
+        "source_url": "https://arxiv.org/pdf/2611.39870v1",
+        "source_sha256": "2d17e6ef94dd0d449fa20166cd3832b7281a3d5494e07613046105814d76662c",
+        "asset_sha256": "9758ab2f20c92f92e6950796a49ad531f0d62b1a4bc149e83506f999e94a100a",
+        "figure": "Figure 2",
+        "page": 3,
+        "crop_points": [
+          65,
+          58,
+          548,
+          170
+        ],
+        "render_scale": 2,
+        "caption_preserved": true,
+        "visually_reviewed": true,
+        "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+        "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+      }
+    },
+    {
+      "identity": "post-training:fade",
+      "paper_url": "https://arxiv.org/abs/2607.01490v2",
+      "source_url": "https://arxiv.org/pdf/2607.01490v2",
+      "source_sha256": "bb1398344e333c8a8676c90ef934353d68a3c55c8459ea49f7169a18fbf7b455",
+      "source_capture": ".cache/dec01-latest/meta/2607.01490v2-pdf.pdf",
+      "published": "2026-07-01",
+      "published_at": "2026-07-01T21:39:19Z",
+      "updated_at": "2026-11-27T21:53:56Z",
+      "announced_on": null,
+      "reviewed_on": "2026-12-01",
+      "affiliation_source_location": "Fixed-version PDF title-page numbered/symbol affiliations, not author-name inference",
+      "affiliation": [
+        "Meta",
+        "Inria",
+        "Ecole Normale Superieure",
+        "UC San Diego"
+      ],
+      "first_author": "Juliette Decugis",
+      "read_scope": "Method, experiment/cost passages and figure listed in README; not exhaustive revision-history diff",
+      "code": null,
+      "code_status": "Fixed v2 describes internal RL code for code experiments and prime-rl for SWE. No dedicated author FADE method repository verified; framework is not method source.",
+      "scope": "Review only. No EMA, advantage fixture, model, training, metrics or Evolve. Current fixed-v2 claims, not a complete v1-to-v2 diff.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "cost_basis": "AppendixB/Table2: Qwen2.5-7B64GPUs,CWM32B256GPUs,Qwen3.5-35B-A3B32GB300;CPU execution cluster,25k code problems,4522SWE tasks,up to131k context/128turns and multiple advantage ablations. Full campaign beyond oneA100/A30-or-Mac; no GPU-hours invented.",
+      "readme_sha256": "c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c",
+      "online_ab": [],
+      "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
+      "figure_review": {
+        "source_url": "https://arxiv.org/pdf/2607.01490v2",
+        "source_sha256": "bb1398344e333c8a8676c90ef934353d68a3c55c8459ea49f7169a18fbf7b455",
+        "asset_sha256": "302cc3d38bd67939e8b95e04503154a29dae72adaf76357e56cdea728ebe5f42",
+        "figure": "Figure 1",
+        "page": 2,
+        "crop_points": [
+          65,
+          58,
+          548,
+          226
+        ],
+        "render_scale": 2,
+        "caption_preserved": true,
+        "visually_reviewed": true,
+        "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+        "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+      }
+    },
+    {
+      "identity": "multimodal-models:ameli",
+      "paper_url": "https://arxiv.org/abs/2305.14725v3",
+      "source_url": "https://arxiv.org/pdf/2305.14725v3",
+      "source_sha256": "b3e88862fce2d74d534182c3803e9311d1475c206258df2a4c700b9ea6dde145",
+      "source_capture": ".cache/dec01-latest/meta/2305.14725v3-pdf.pdf",
+      "published": "2023-05-24",
+      "published_at": "2023-05-24T05:01:48Z",
+      "updated_at": "2026-11-29T10:11:59Z",
+      "announced_on": null,
+      "reviewed_on": "2026-12-01",
+      "affiliation_source_location": "Fixed-version PDF title-page numbered/symbol affiliations, not author-name inference",
+      "affiliation": [
+        "Virginia Tech",
+        "Meta"
+      ],
+      "first_author": "Barry Menglong Yao",
+      "read_scope": "Method, experiment/cost passages and figure listed in README; not exhaustive revision-history diff",
+      "code": "https://github.com/PLUM-Lab/Ameli",
+      "code_status": "Paper links VT-NLP/Ameli, now redirects to PLUM-Lab/Ameli; author README/source folders verified. Apache-2.0 code,CC-BY-4.0 data. No run/download.",
+      "scope": "Review only. No attribute extraction, CLIP/DeBERTa training, checkpoint, lexical proxy, local scores or Evolve. Current v3, not full revision diff.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "cost_basis": "AppendixJ: retrieval1A40x10h and disambiguation4A40x7h per run;6 learning rates x5 batch sizes,extraction/baselines.16735mentions,30472review images,34690entities,177873product images,798216attributes. Full campaign clearly exceeds bounded oneA100/A30-or-Mac; not claiming every small inference subset infeasible.",
+      "readme_sha256": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988",
+      "online_ab": [],
+      "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
+      "figure_review": {
+        "source_url": "https://arxiv.org/pdf/2305.14725v3",
+        "source_sha256": "b3e88862fce2d74d534182c3803e9311d1475c206258df2a4c700b9ea6dde145",
+        "asset_sha256": "f1b85c32f0d413446f5aaddf55e4ff98cb1dabec01cea84dee0d135983ba2999",
+        "figure": "Figure 3",
+        "page": 6,
+        "crop_points": [
+          65,
+          58,
+          530,
+          278
+        ],
+        "render_scale": 2,
+        "caption_preserved": true,
+        "visually_reviewed": true,
+        "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+        "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+      }
+    },
+    {
+      "identity": "post-training:phygdpo",
+      "paper_url": "https://arxiv.org/abs/2512.24551v6",
+      "source_url": "https://arxiv.org/pdf/2512.24551v6",
+      "source_sha256": "940a98f602fa297e86b2231fd2f0ce4737315f2a05b67e88a5f21f46b37cdd7a",
+      "source_capture": ".cache/dec01-latest/meta/2512.24551v6-pdf.pdf",
+      "published": "2025-12-31",
+      "published_at": "2025-12-31T01:19:14Z",
+      "updated_at": "2026-11-29T05:46:29Z",
+      "announced_on": null,
+      "reviewed_on": "2026-12-01",
+      "affiliation_source_location": "Fixed-version PDF title-page numbered/symbol affiliations, not author-name inference",
+      "affiliation": [
+        "Meta",
+        "Johns Hopkins University",
+        "CUHK",
+        "Tencent Hunyuan"
+      ],
+      "first_author": "Yuanhao Cai",
+      "read_scope": "Method, experiment/cost passages and figure listed in README; not exhaustive revision-history diff",
+      "code": "https://github.com/caiyuanhao1998/Open-PhyGDPO",
+      "code_status": "Author public reimplementation verified on default master branch; main404 resolved, not unavailable code. PhyAugPipe+DiffSynth source; explicitly public-data/code retraining, not the full internal Meta pipeline.",
+      "scope": "Review only. No video model, VLM reward, data, generic DPO/LoRA fixture, metrics or Evolve; fixed v6, not a complete historical diff.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "cost_basis": "Section3: Wan2.1-14B,8H100x6days,10ksteps,batch8,480x832,LoRA rank/scale48.1M pairs->135k filtered->17k prompts with multi-seed generation/VideoCon-Physics scoring plus controls/ablations/I2V. Main run configuration arithmetic1152GPU-hours,not local timing. Full campaign beyond oneA100/A30-or-Mac;1.3B25.3GB ablation does not make campaign cheap.",
+      "readme_sha256": "d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d",
+      "online_ab": [],
+      "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
+      "figure_review": {
+        "source_url": "https://arxiv.org/pdf/2512.24551v6",
+        "source_sha256": "940a98f602fa297e86b2231fd2f0ce4737315f2a05b67e88a5f21f46b37cdd7a",
+        "asset_sha256": "2d113930228f1231ba3d784cd7be1ffec28979214e6c8e065f0e219f5d4687cc",
+        "figure": "Figure 2",
+        "page": 3,
+        "crop_points": [
+          53,
+          30,
+          560,
+          348
+        ],
+        "render_scale": 2,
+        "caption_preserved": true,
+        "visually_reviewed": true,
+        "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+        "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+      }
+    }
+  ],
+  "duplicate_check": "All five canonical IDs absent from pre-integration manifest/ledger; exact-ID rg done before proposals. Current metadata/Nov30 audit compared;2611.36009 false Meta collision inherited,not a new candidate.",
+  "source_observations": {
+    "github_created_count": 0,
+    "github_pushed_count": 16,
+    "window": "2026-11-30..2026-12-01",
+    "index_receipt": ".cache/dec01-latest/meta/source-receipts.json",
+    "commit_receipt": ".cache/dec01-latest/meta/repo-event-receipts.json",
+    "limitations": "Repository pushes are not paper first publications. atlas-lean first100 commits only,not exhaustive history;Meta legacy publications route returned unavailable, current route only bounded first page;blog dates remain older;no all-Meta exhaustiveness claim.",
+    "scale4d": "Nov30 README arXiv/video links are updates to already-cataloged2611.35119,not a new paper.",
+    "archived_exceptions_not_retried": [
+      "4RROW",
+      "JEP-AV"
+    ]
+  },
+  "affiliation_collisions": [
+    {
+      "arxiv_id": "2611.37957v1",
+      "decision": "Google/DeepMind+UCL+MLCommons+TAU,not Meta despite Riedel; forwarded to Google agent"
+    },
+    {
+      "arxiv_id": "2611.36436v1",
+      "decision": "Princeton/CMU,not Meta despite Zhuang Liu"
+    },
+    {
+      "arxiv_id": "2611.38804v1",
+      "decision": "Tsinghua/StridingAI and other numbered affiliations,not Meta Xinlei Chen"
+    },
+    {
+      "arxiv_id": "2611.37679v1",
+      "decision": "imec AI-Labs,not Meta despite Ludovic Denoyer"
+    },
+    {
+      "arxiv_id": "2611.36009v1",
+      "decision": "Inherited Nov30 fixed-primary false Meta affiliation collision,not retried as candidate"
+    }
+  ],
+  "local_execution": "TAP component tests passed; formal frozen-source multi-seed batch and metrics owned by root. No model/data/paidAPI/GPU runs."
+}

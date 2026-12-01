@@ -7,7 +7,7 @@ hide:
 
 # 类型化读出：从生成句子到候选分布
 
-[结构化决策](index.md) / 44 个问题 · 11 篇论文
+[结构化决策](index.md) / 48 个问题 · 12 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">44 个问题 · 11 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">48 个问题 · 12 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="system-one:jev-gr" data-paper-title="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="system-one" data-theme="system-one" data-topic="system-one/typed-readout" data-search="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation system-one Tianjin University 2026-11-30 Jev-GR把决策模型改为按catalog生成商品语义ID，并通过结构限制降低无效输出。虽然应用是推荐，作者来自高校、固定v1没有生产A/B；本轮按System One/JEV决策模型应用收录，不把它当工业线上证据例外，也不与工业收益混排。 完整实验成本过高，不复现（审查DONE），不先下载或探跑。CPU诊断只用三个商品和显式教学logits，并实际反向loss；L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。Catalog校验等长整数semantic codes并显式处理碰撞；Catalog.beam接受调用方提供的prefix logits，先合法归一化再过滤seen；fork_loss执行Eq9且拒绝singleton非零log概率。CPU诊断只用三个商品和显式教学logits，并实际反向loss；语义码、文本表示与分数都不是预训练模型输出。  JEV决策模型 生成式推荐 结构化决策 类型化读出：从生成句子到候选分布 为什么Jev-GR放在JEV决策模型应用而非工业线上论文？ 固定v1是高校作者的生成推荐离线研究，没有生产A/B。收录依据是决策模型结构应用，不降低工业搜广推线上门槛；不能把标题里的recommendation当上线证据。 教学例：公开离线Recall提升可以支持新方法讨论，但不等于已经在真实用户流量上部署。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">结构化决策 / 类型化读出：从生成句子到候选分布</a></p>
+<span id="paper-system-one-jev-gr-844f275c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c9c21d337af853ca">为什么Jev-GR放在JEV决策模型应用而非工业线上论文？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=system-one%3Ajev-gr">Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定v1是高校作者的生成推荐离线研究，没有生产A/B。收录依据是决策模型结构应用，不降低工业搜广推线上门槛；不能把标题里的recommendation当上线证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：公开离线Recall提升可以支持新方法讨论，但不等于已经在真实用户流量上部署。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41084v1">原论文</a> · <a href="../../../../system-one/2611.41084-jev-gr/">实现解读</a> · <a href="#qa-c9c21d337af853ca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="system-one:jev-gr" data-paper-title="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="system-one" data-theme="system-one" data-topic="system-one/typed-readout" data-search="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation system-one Tianjin University 2026-11-30 Jev-GR把决策模型改为按catalog生成商品语义ID，并通过结构限制降低无效输出。虽然应用是推荐，作者来自高校、固定v1没有生产A/B；本轮按System One/JEV决策模型应用收录，不把它当工业线上证据例外，也不与工业收益混排。 完整实验成本过高，不复现（审查DONE），不先下载或探跑。CPU诊断只用三个商品和显式教学logits，并实际反向loss；L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。Catalog校验等长整数semantic codes并显式处理碰撞；Catalog.beam接受调用方提供的prefix logits，先合法归一化再过滤seen；fork_loss执行Eq9且拒绝singleton非零log概率。CPU诊断只用三个商品和显式教学logits，并实际反向loss；语义码、文本表示与分数都不是预训练模型输出。  JEV决策模型 生成式推荐 结构化决策 类型化读出：从生成句子到候选分布 为什么先对合法子节点归一化，再过滤已见分支？ seen过滤只剔除不能返回的路径，不重新分配模型概率。若先过滤再softmax，某前缀下已见分支多就会抬高剩余分支概率，从而改变不同前缀的商品排序。 教学例：前缀A质量.6，两个等概率子分支之一已见；合法剩余叶质量仍.3，不应重归一化变.6压过质量.4的前缀B。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">结构化决策 / 类型化读出：从生成句子到候选分布</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3e20f5d652a09e67">为什么先对合法子节点归一化，再过滤已见分支？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=system-one%3Ajev-gr">Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>seen过滤只剔除不能返回的路径，不重新分配模型概率。若先过滤再softmax，某前缀下已见分支多就会抬高剩余分支概率，从而改变不同前缀的商品排序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：前缀A质量.6，两个等概率子分支之一已见；合法剩余叶质量仍.3，不应重归一化变.6压过质量.4的前缀B。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41084v1">原论文</a> · <a href="../../../../system-one/2611.41084-jev-gr/">实现解读</a> · <a href="#qa-3e20f5d652a09e67">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="system-one:jev-gr" data-paper-title="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation" data-learning-pending="false" data-level="comparison" data-domain="system-one" data-theme="system-one" data-topic="system-one/typed-readout" data-search="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation system-one Tianjin University 2026-11-30 Jev-GR把决策模型改为按catalog生成商品语义ID，并通过结构限制降低无效输出。虽然应用是推荐，作者来自高校、固定v1没有生产A/B；本轮按System One/JEV决策模型应用收录，不把它当工业线上证据例外，也不与工业收益混排。 完整实验成本过高，不复现（审查DONE），不先下载或探跑。CPU诊断只用三个商品和显式教学logits，并实际反向loss；L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。Catalog校验等长整数semantic codes并显式处理碰撞；Catalog.beam接受调用方提供的prefix logits，先合法归一化再过滤seen；fork_loss执行Eq9且拒绝singleton非零log概率。CPU诊断只用三个商品和显式教学logits，并实际反向loss；语义码、文本表示与分数都不是预训练模型输出。  JEV决策模型 生成式推荐 结构化决策 类型化读出：从生成句子到候选分布 Jev-GR与LLM2Jev都改读出，优化对象一样吗？ 不一样。LLM2Jev围绕决策模型的目标读出与转换；Jev-GR把输出类型收窄为catalog合法semantic ID，并按分叉位置计loss。可共享决策模型背景，但catalog trie约束、碰撞suffix和seen过滤是任务接口，不是通用文本生成能力。 教学例：给定三个catalog商品，合法路径只覆盖这三个ID；能稳定解码不意味着能回答任意开放问题。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">结构化决策 / 类型化读出：从生成句子到候选分布</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-89d61fb541127bbd">Jev-GR与LLM2Jev都改读出，优化对象一样吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=system-one%3Ajev-gr">Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一样。LLM2Jev围绕决策模型的目标读出与转换；Jev-GR把输出类型收窄为catalog合法semantic ID，并按分叉位置计loss。可共享决策模型背景，但catalog trie约束、碰撞suffix和seen过滤是任务接口，不是通用文本生成能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：给定三个catalog商品，合法路径只覆盖这三个ID；能稳定解码不意味着能回答任意开放问题。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41084v1">原论文</a> · <a href="../../../../system-one/2611.41084-jev-gr/">实现解读</a> · <a href="#qa-89d61fb541127bbd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="system-one:jev-gr" data-paper-title="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation" data-learning-pending="false" data-level="implementation" data-domain="system-one" data-theme="system-one" data-topic="system-one/typed-readout" data-search="Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation system-one Tianjin University 2026-11-30 Jev-GR把决策模型改为按catalog生成商品语义ID，并通过结构限制降低无效输出。虽然应用是推荐，作者来自高校、固定v1没有生产A/B；本轮按System One/JEV决策模型应用收录，不把它当工业线上证据例外，也不与工业收益混排。 完整实验成本过高，不复现（审查DONE），不先下载或探跑。CPU诊断只用三个商品和显式教学logits，并实际反向loss；L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。Catalog校验等长整数semantic codes并显式处理碰撞；Catalog.beam接受调用方提供的prefix logits，先合法归一化再过滤seen；fork_loss执行Eq9且拒绝singleton非零log概率。CPU诊断只用三个商品和显式教学logits，并实际反向loss；语义码、文本表示与分数都不是预训练模型输出。  JEV决策模型 生成式推荐 结构化决策 类型化读出：从生成句子到候选分布 不同样本分叉数不同时为什么不能全局token平均？ Eq9先按每个样本分叉数平均再batch平均，使每个样本权重相同。全局token平均会让分叉多的样本权重更大。singleton概率应为1，本地拒绝它的非零log概率；外部教学logits不等于已加载2B模型。 教学例：两样本分叉负log和1/0.8、分叉数2/1，逐样本均值为(.5+.8)/2=.65，全局为1.8/3=.6。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">结构化决策 / 类型化读出：从生成句子到候选分布</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-96abbe7b5295d398">不同样本分叉数不同时为什么不能全局token平均？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=system-one%3Ajev-gr">Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Eq9先按每个样本分叉数平均再batch平均，使每个样本权重相同。全局token平均会让分叉多的样本权重更大。singleton概率应为1，本地拒绝它的非零log概率；外部教学logits不等于已加载2B模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两样本分叉负log和1/0.8、分叉数2/1，逐样本均值为(.5+.8)/2=.65，全局为1.8/3=.6。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41084v1">原论文</a> · <a href="../../../../system-one/2611.41084-jev-gr/">实现解读</a> · <a href="#qa-96abbe7b5295d398">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="system-one:egojev" data-paper-title="EgoJev: Finding Evidence in Egocentric Video by Reading VLM Decisions" data-learning-pending="false" data-level="basics" data-domain="system-one" data-theme="system-one" data-topic="system-one/typed-readout" data-search="EgoJev: Finding Evidence in Egocentric Video by Reading VLM Decisions system-one Harvard University 2026-11-18 同一冻结VLM把带数字标签的候选缩略图放在一个prompt中，读取完整标签的条件概率而不是生成时间文本。粗分布决定细看窗口，细分布先保留窗口粗概率总量，再与对应粗分布做几何平均。最后在时间的分段均匀分布上取中点分位数，分配有限回答帧。 无VLM能力证据. 完整实验：成本过高，不复现（审查 DONE）。诊断概率是合成算例，不是VLM能力证据；仅L1 CPU后处理；无VLM能力证据. 完整实验：成本过高，不复现（审查 DONE）。CPU组件仅接受显式给定的候选概率，执行窗口质量/稳定top-k、细层质量缩放、几何融合和分段均匀逆CDF。输入不含gold证据或答案；未实现VLM标签打分、tokenizer、图像预填缓存、label permutation检查、视频解码或回答模型。诊断概率是合成算例，不是VLM能力证据；L1只指后处理机制。  类型化决策 视频证据与帧预算 结构化决策 类型化读出：从生成句子到候选分布 为什么候选分布而不只一个最优帧有用？ 分布同时表示多个可能证据位置，能让回答帧在确信处集中、不确定处展开；单个argmax会丢掉预算分配信息。 教学例：两个窗口各占50%时，8帧应覆盖两边，而非全堆在一个并列最优点。 2026-11-19">
 <p class="ar-learning-card__domain"><a href="./">结构化决策 / 类型化读出：从生成句子到候选分布</a></p>
 <span id="paper-system-one-egojev-f4f3b229" class="ar-learning-paper-anchor"></span>

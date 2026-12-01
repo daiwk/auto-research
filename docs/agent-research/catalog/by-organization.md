@@ -289,6 +289,10 @@
 - 2025-09-08 · 一作：Eser Aygün · [An AI system to help scientists write expert-level empirical software (ERA)](../2509.06503-era-flat-puct/README.md)（`era-flat-puct`）：ERA 把可评分的科研任务、已有方法或新研究思路交给 LLM，生成程序后在隔离环境中运行，以任务指标持续搜索改进。关键不是让模型连续改写同一段答案，而是保存已执行代码树，用质量与探索项决定下一个应变异的程序。
 - 2025-06-16 · 一作：Alexander Novikov · [AlphaEvolve: A coding agent for scientific and algorithmic discovery](../2506.13131-alphaevolve/README.md)（`alphaevolve`）：AlphaEvolve 把有自动评价器的算法改进问题写成程序进化：人类给出任务、初始程序和评价函数，提示采样器提供待改程序、已有高分构造及反馈；Gemini 2.0 Flash/Pro 混合提出代码修改，再由评估节点实际执行。带多维分数的程序进入进化数据库，为下一轮保留高质量和多样化材料。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+## Google DeepMind / UCL
+
+- 2026-11-27 · 一作：Sohee Yang · [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../2611.37957-multiverse-scoring/README.md)（`multiverse-scoring`）：MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。
+
 ## Google Inc.
 
 - 2026-04-27 · 一作：Yale Song · [Co-Director: Agentic Generative Video Storytelling](../2604.24842-co-director/README.md)（`co-director`）：Co-Director 将生成式视频拆为全局创意方向与局部多模态修正。创意方向有策略 3 类、叙事 3 类、美学 4 类；一次完整视频产生三个战略效果分，各自更新所属轴，而最终视频用独立质量分选择。
@@ -773,10 +777,15 @@
 
 - 2026-08-05 · 一作：Xuanyu Lei · [State2State: Environment-Derived Mid-Training for LLM Agents](../2608.04934-state2state/README.md)（`state2state`）：**主题：环境派生中训练。** 从环境探索自动采样起点与目标状态，用规则化状态匹配做 verifier，形成无需人工任务与专家轨迹的可扩展 mid-training。
 
+## Tulane University
+
+- 2026-11-30 · 一作：Jihun Hamm · [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../2611.40416-tame/README.md)（`tame`）：平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。
+
 ## UC Berkeley
 
 - 2026-10-08 · 一作：Hyunin Lee · [Recursive Self-Improvement through Multi-Agent Self-Supervision](../2610.12176-mass/README.md)（`mass`）：同一模型执行、提出工作流并成对评价。固定权重下搜索后，独立采集轨迹，以 Bradley–Terry 排名选择前 K−1 条训练、第 K 条验证；仅移除编排者初始工作流提示，保留工作者分工。
 - 2026-08-27 · 一作：Zineng Tang · [Decoupling Planning and Control for Instructable Agents](../2608.26788-instruct-to-act/README.md)（`instruct-to-act`）：VLM 擅长低频高层规划，但不擅长陌生环境的低延迟动作；world-model controller 能高频动作，却缺开放任务指导。Instruct-to-Act 用稀疏文本指令连接二者，并用自身rollout后标注指令，而非专家示范。
+- 2026-05-22 · 一作：Shubham Agarwal · [Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation](../2605.23109-ids/README.md)（`ids`）：固定v2§3–4把实现与证明一起增量构造。Deductive Synthesis Agent在Rocq反馈下递归分解代码/证明；Inductive Synthesis Agent在局部卡住时提出helper lemma，在战略死路时重载新设计。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ## UC Santa Barbara
 

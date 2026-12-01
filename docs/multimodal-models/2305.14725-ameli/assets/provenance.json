@@ -1,0 +1,18 @@
+{
+  "source_url": "https://arxiv.org/pdf/2305.14725v3",
+  "source_sha256": "b3e88862fce2d74d534182c3803e9311d1475c206258df2a4c700b9ea6dde145",
+  "asset_sha256": "f1b85c32f0d413446f5aaddf55e4ff98cb1dabec01cea84dee0d135983ba2999",
+  "figure": "Figure 3",
+  "page": 6,
+  "crop_points": [
+    65,
+    58,
+    530,
+    278
+  ],
+  "render_scale": 2,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+  "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+}

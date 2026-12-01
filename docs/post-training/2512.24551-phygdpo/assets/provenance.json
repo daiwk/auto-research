@@ -1,0 +1,18 @@
+{
+  "source_url": "https://arxiv.org/pdf/2512.24551v6",
+  "source_sha256": "940a98f602fa297e86b2231fd2f0ce4737315f2a05b67e88a5f21f46b37cdd7a",
+  "asset_sha256": "2d113930228f1231ba3d784cd7be1ffec28979214e6c8e065f0e219f5d4687cc",
+  "figure": "Figure 2",
+  "page": 3,
+  "crop_points": [
+    53,
+    30,
+    560,
+    348
+  ],
+  "render_scale": 2,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+  "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+}

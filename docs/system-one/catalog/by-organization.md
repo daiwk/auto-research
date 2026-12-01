@@ -2,6 +2,10 @@
 
 论文按第一作者所属机构聚合；产品和社区项目单独标明，避免把开源作者误写成论文机构。
 
+## Tianjin University
+
+- [Jev-GR](../2611.41084-jev-gr/README.md)（2026-11-30，一作Jingyu Li）：catalog分叉loss与合法子节点归一化后seen过滤；高校决策模型应用、无生产A/B，本地仅CPU核，完整实验不复现。
+
 ## Sichuan University
 
 - [LoopRoute](../2611.25363-looproute/README.md)（2026-11-19，一作Zeming Yu）：公共state-action重复对触发两步LLM接管，拦截提案不算已执行；CPU控制核不运行模型，不宣传节省磁盘或Agent能力提升。

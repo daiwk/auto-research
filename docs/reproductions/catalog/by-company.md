@@ -46,6 +46,7 @@
 - 2026-09 · [MIMA](../2609.12842-mima/README.md)：将同请求物品组成多正例集合，以排他匹配监督互补兴趣，并用 activation routing 校准多通道分数。
 
 ## Alibaba
+- [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../recommendation-components/2611.40289-omniprerank/README.md)：以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。
 - [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../recommendation-components/2611.35395-duoformer/README.md)：DuoFormer让共享特征与任务hub/facet从早期并行交互，角色掩码限制信息流，低秩K/V增量按任务解释特征，CDGR用上一步梯度分歧协调共享与适配更新。本地仅CPU掩码/显式增量/EMA与真实stop-gradient核，不是完整推荐训练。
 - [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README.md)：REM用行为监督teacher蒸馏内容student，检索schema约束查询VLM，并以AVF-IPF属性匹配和意图policy控制视觉/属性分级顺序，最后仅在同tier内按个性化打平。本地只执行CPU属性计分与显式tier词典序，不生成属性、policy或模型预测。
 - [OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding](../../recommendation-components/2611.33653-onequery/README.md)：OneQuery把语言识别、纠错、英语翻译和查询标注作为同一次schema引导JSON生成，而不是四个独立模型逐级传错。Stage1混合四类单任务SFT；Stage2从部分标注中保留真值、用Stage1补齐缺字段，清洗后混合3.6M伪标注与310K人工样本；Stage3用任务特定reward做GRPO。生产端14B离线缓存头部查询，蒸馏0.3B学生实时处理尾部。 本地只执行Eq5–13的reward、优势和clipping算术。QT输入为显式tuple列表，不发明私有标注串的parser；无效schema直接拒绝，不猜造格式reward。空串对空串编辑相似度取1、sigma采用总体标准差、delta=1e-8是显式边界约定。没有语言模型、schema约束解码、部分标注补齐、SFT、GRPO参数训练、蒸馏或服务；gold只作为reward计算输入，不存在读取gold的Agent。
@@ -193,6 +194,7 @@
 - 2024-03 · [LSVCR](../2403.13574-lsvcr/README.md)：用 LoRA 学习 LLM 偏好，通过 SSC/VCC 双序列目标对齐评论语义和用户行为。
 
 ## Meituan
+- [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services](../../recommendation-components/2611.36946-mt-star/README.md)：生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。
 - [SPADE: Spatiotemporal Preference Alignment and Diversity Enhancement for Local Search](../../recommendation-components/2611.04662-spade-local-search/README.md)：OA-BPE用业务价值加权token-pair计数，STAR以软门控编码时空位置，MARS-DPO对齐生产偏好，SDBS按父beam排序给予有界sigmoid奖励。本地只实现分词/解码算子；首beam自身零奖励不意味着任意参数下top1永不被其他beam超过。
 - [Hierarchical GTV Estimation: Bridging the Gap between Container-Level Ranking and Item-Level Conversion](../../recommendation-components/2610.32420-hge/README.md)：先以商品自注意力编码竞争，再注入用户/门店/上下文；将门店GTV拆为转化概率乘条件商品购买概率、数量和价格之和，再用有符号残差与按样本门控融合通用回归。本地是Eqs2--11可微L1组件，不含DIN/DCN、论文完整Dice塔或生产训练，不能声称复现+1.42%线上收益。
 - 2026-07 · [CORE](../2607.24417-core-relevance/README.md)：把三级电商相关性拆成两道条件边界，以 step-GRPO 提供细粒度 credit，再将 PostCoT LLM 蒸馏到在线双头模型。
@@ -535,3 +537,6 @@
 
 ## Meta Platforms, Inc.
 - [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../recommendation-components/2511.21095-tesr/README.md)：保留生产双塔，按action的author-ID EIM与候选到共享历史的HSTU-derived交互互补；历史请求级复用，fusedkernel与Inductor降低中间流量/重复工作。Basic真实生产A/B提升已核，Advanced结果仅属于混合launchpackage；本地仅文献审查。 **私有资产缺失，不复现（审查 DONE）；成本未知，无可执行入口。**
+
+## China Mobile
+- [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README.md)：每个view的FFN权重分解为中心乘相对offset，训练时共享中心以耦合view更新，服务前精确折叠为独立FFN；本地实现GELU前向、有限SGD恒等式与Adagrad后折叠。

@@ -7,7 +7,7 @@ hide:
 
 # 轨迹蒸馏：学生、提案与前缀分布
 
-[LLM 后训练](index.md) / 200 个问题 · 50 篇论文
+[LLM 后训练](index.md) / 204 个问题 · 51 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">200 个问题 · 50 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">204 个问题 · 51 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:add-opd" data-paper-title="Decoupled Visual On-Policy Self-Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="Decoupled Visual On-Policy Self-Distillation LLM 后训练 Tianjin University 2026-11-30 视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。ADD保留区域质量校准，将条件对齐的外层权重换成教师/学生质量较大者，并对权重stop-gradient。它不是简单切换forward/reverse KL，也不是按最大差异token截断后重新归一；student top-K之外仍有一个真实tail质量桶。 完整实验成本过高，不复现（审查 DONE）。固定logits一步loss下降只是局部目标诊断，不是视觉准确率。component_only / L1 CPU logits损失与梯度核；没有视觉编码、裁图教师、EMA或on-policy生成。完整实验成本过高，不复现（审查 DONE）。add_loss接形状、dtype相同的CPU有限logits，可覆盖单位置或多位置均值；按学生分布选top-K，教师使用同一候选集合；tail通过未选log-probabilities的logsumexp计算，避免把被截断质量丢掉。log域归一与空区域有限分支防止logsumexp(-inf)反传NaN。  视觉on-policy自蒸馏 区域min-max 梯度解耦 LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 区域内差异很大，为何reverse KL监督仍可能很弱？ 区域条件KL外乘student区域质量。若student几乎不给该区质量，内部相对概率差异即使大也被小权重遮住；改变区域质量还可能降低loss而不改善条件分布。 教学例：某区conditional KL为2但student质量.01，原外层贡献只有.02；这不表示该区候选已对齐。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<span id="paper-post-training-add-opd-d489d06b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fe1a76f88104b8e9">区域内差异很大，为何reverse KL监督仍可能很弱？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aadd-opd">Decoupled Visual On-Policy Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>区域条件KL外乘student区域质量。若student几乎不给该区质量，内部相对概率差异即使大也被小权重遮住；改变区域质量还可能降低loss而不改善条件分布。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某区conditional KL为2但student质量.01，原外层贡献只有.02；这不表示该区候选已对齐。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40583v1">原论文</a> · <a href="../../../../post-training/2611.40583-add-opd/">实现解读</a> · <a href="#qa-fe1a76f88104b8e9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:add-opd" data-paper-title="Decoupled Visual On-Policy Self-Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="Decoupled Visual On-Policy Self-Distillation LLM 后训练 Tianjin University 2026-11-30 视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。ADD保留区域质量校准，将条件对齐的外层权重换成教师/学生质量较大者，并对权重stop-gradient。它不是简单切换forward/reverse KL，也不是按最大差异token截断后重新归一；student top-K之外仍有一个真实tail质量桶。 完整实验成本过高，不复现（审查 DONE）。固定logits一步loss下降只是局部目标诊断，不是视觉准确率。component_only / L1 CPU logits损失与梯度核；没有视觉编码、裁图教师、EMA或on-policy生成。完整实验成本过高，不复现（审查 DONE）。add_loss接形状、dtype相同的CPU有限logits，可覆盖单位置或多位置均值；按学生分布选top-K，教师使用同一候选集合；tail通过未选log-probabilities的logsumexp计算，避免把被截断质量丢掉。log域归一与空区域有限分支防止logsumexp(-inf)反传NaN。  视觉on-policy自蒸馏 区域min-max 梯度解耦 LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 ADD为何同时取max并stop-gradient，而非只把权重变大？ max是teacher/student质量校准区间的最坏条件loss解，增强小质量区监督；stop-gradient阻断直接降外层权重捷径。质量校准与student条件分布仍须反传，teacher、topK和符号membership冻结。 教学例：wS=.02,wT=.2时条件项用固定.2；不能通过把.2降小来减该项，但仍能更新区域质量校准。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1151f3f1140a1a7f">ADD为何同时取max并stop-gradient，而非只把权重变大？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aadd-opd">Decoupled Visual On-Policy Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>max是teacher/student质量校准区间的最坏条件loss解，增强小质量区监督；stop-gradient阻断直接降外层权重捷径。质量校准与student条件分布仍须反传，teacher、topK和符号membership冻结。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：wS=.02,wT=.2时条件项用固定.2；不能通过把.2降小来减该项，但仍能更新区域质量校准。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40583v1">原论文</a> · <a href="../../../../post-training/2611.40583-add-opd/">实现解读</a> · <a href="#qa-1151f3f1140a1a7f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:add-opd" data-paper-title="Decoupled Visual On-Policy Self-Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="Decoupled Visual On-Policy Self-Distillation LLM 后训练 Tianjin University 2026-11-30 视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。ADD保留区域质量校准，将条件对齐的外层权重换成教师/学生质量较大者，并对权重stop-gradient。它不是简单切换forward/reverse KL，也不是按最大差异token截断后重新归一；student top-K之外仍有一个真实tail质量桶。 完整实验成本过高，不复现（审查 DONE）。固定logits一步loss下降只是局部目标诊断，不是视觉准确率。component_only / L1 CPU logits损失与梯度核；没有视觉编码、裁图教师、EMA或on-policy生成。完整实验成本过高，不复现（审查 DONE）。add_loss接形状、dtype相同的CPU有限logits，可覆盖单位置或多位置均值；按学生分布选top-K，教师使用同一候选集合；tail通过未选log-probabilities的logsumexp计算，避免把被截断质量丢掉。log域归一与空区域有限分支防止logsumexp(-inf)反传NaN。  视觉on-policy自蒸馏 区域min-max 梯度解耦 LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 ADD是否只是AbstentionOPSD完整reverse KL的等价拆分？ 不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。 教学例：同一position的原RKL数值与ADD可不同；把topK重新归一并丢tail，又会变成第三个目标。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-ec73481b69a044ca">ADD是否只是AbstentionOPSD完整reverse KL的等价拆分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aadd-opd">Decoupled Visual On-Policy Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一position的原RKL数值与ADD可不同；把topK重新归一并丢tail，又会变成第三个目标。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40583v1">原论文</a> · <a href="../../../../post-training/2611.40583-add-opd/">实现解读</a> · <a href="#qa-ec73481b69a044ca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:add-opd" data-paper-title="Decoupled Visual On-Policy Self-Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="Decoupled Visual On-Policy Self-Distillation LLM 后训练 Tianjin University 2026-11-30 视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。ADD保留区域质量校准，将条件对齐的外层权重换成教师/学生质量较大者，并对权重stop-gradient。它不是简单切换forward/reverse KL，也不是按最大差异token截断后重新归一；student top-K之外仍有一个真实tail质量桶。 完整实验成本过高，不复现（审查 DONE）。固定logits一步loss下降只是局部目标诊断，不是视觉准确率。component_only / L1 CPU logits损失与梯度核；没有视觉编码、裁图教师、EMA或on-policy生成。完整实验成本过高，不复现（审查 DONE）。add_loss接形状、dtype相同的CPU有限logits，可覆盖单位置或多位置均值；按学生分布选top-K，教师使用同一候选集合；tail通过未选log-probabilities的logsumexp计算，避免把被截断质量丢掉。log域归一与空区域有限分支防止logsumexp(-inf)反传NaN。  视觉on-policy自蒸馏 区域min-max 梯度解耦 LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 同分布或空符号区域为什么需要显式处理？ 同分布时负区为空，直接logsumexp全负无穷的反传可能NaN，即使后面where遮住也不安全。空区贡献0且梯度有限；这类loss核没有裁图、teacher模型或真实on-policy来源，不能代表视觉能力。 教学例：teacher=student应零loss、有限零梯度；不能靠加任意epsilon让异常消失并悄悄改公式。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c01706aff5b21af3">同分布或空符号区域为什么需要显式处理？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aadd-opd">Decoupled Visual On-Policy Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tianjin University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>同分布时负区为空，直接logsumexp全负无穷的反传可能NaN，即使后面where遮住也不安全。空区贡献0且梯度有限；这类loss核没有裁图、teacher模型或真实on-policy来源，不能代表视觉能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：teacher=student应零loss、有限零梯度；不能靠加任意epsilon让异常消失并悄悄改公式。</p>
+<p class="ar-learning-sources">依据：本地复现与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40583v1">原论文</a> · <a href="../../../../post-training/2611.40583-add-opd/">实现解读</a> · <a href="#qa-c01706aff5b21af3">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:abstention-opsd" data-paper-title="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/student-trajectory-distillation" data-search="AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains LLM 后训练 Tsinghua University 2026-11-26 推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。训练样本没有参考答案或answerability标签；这不等于被评测actor可以读取gold。作者将母题family分为Train-1125、Test-744与仅供机制分析的Dev-165，防止最小对照变体跨split泄漏。一步样本效用由初始化时四条自然闭合思维链的逐token KL估计； 完整实验成本过高，不复现（审查 DONE），不自动重试。component_only / L1 CPU 数学核；不是拒答能力、Qwen3训练或论文榜单复现。只接收外部对齐logits和completion mask，不含模型、文本、gold或judge。完整实验成本过高，不复现（审查 DONE），不自动重试。token_reverse_kl执行完整词表公式；reverse_kl_loss按mask做逐completion均值；disagreement_score要求调用方声明四条已自然闭合的初始化轨迹，select_example按最大score选样本。  学生轨迹蒸馏 弃答与可信度 全词表反向KL LLM 后训练 轨迹蒸馏：学生、提案与前缀分布 已经识别缺前提，模型为什么仍可能不弃答？ 识别缺前提与最终是否承诺答案是两种行为。论文认为可解题结果奖励形成了作答先验；同一模型加对称弃答提示后分布改变，提示教师把已有识别信号导向停止编造。单样本更新不是新增数学知识。 教学例：电话题只给第16分钟后的费率，模型指出初始费率缺失，却假设前16分钟免费并算总价；修的是作答边界，不是乘法能力。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 轨迹蒸馏：学生、提案与前缀分布</a></p>
 <span id="paper-post-training-abstention-opsd-84b9f545" class="ar-learning-paper-anchor"></span>

@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:tap",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:tap": "7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901",
+        "post-training:safety-budget-cgrpo": "8d5cbc553888cba6c873ba73acab1ceb14912631efae56688d780e4300fe9abe"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "标准化后用softmin重加权随机结局低尾；本地只执行组公式与真实采样的合成二臂bandit。",
+        "tradeoff": "Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "低尾效用与平均成本约束不要混成一个惩罚",
+        "body": "对同一请求随机结局的风险厌恶聚合，和用校准概率控制平均安全预算是不同合同。TAP每组先做人口标准化，再用负温度指数将负优势集中到最差rollout；固定更大penalty可能被GRPO标准差抵消。Safety as a Budget拆分原始排序与映射控制信号。一个bandit能实测两种目标学出不同策略，但不包含危险识别、工具核实或语言能力；双方完整LLM安全训练仍高成本终态不复现。",
+        "papers": [
+          "post-training:tap",
+          "post-training:safety-budget-cgrpo"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-tap",
+        "question": "TAP和Safety as a Budget都追求安全，为什么不能互换？",
+        "answer": "TAP针对同一善意请求的随机结局，用低尾效用改变rollout优势；后者校准控制通道并用dual multiplier约束平均成本。风险偏好、预算和信号校准是三个不同选择。",
+        "example": "教学例：两策略平均伤害相同但最坏损失不同，TAP可区分；一个平均成本预算控制器未必区分。",
+        "papers": [
+          "post-training:tap",
+          "post-training:safety-budget-cgrpo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "post-training:tap",
+          "post-training:safety-budget-cgrpo"
+        ],
+        "source_revisions": {
+          "post-training:tap": "7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901",
+          "post-training:safety-budget-cgrpo": "8d5cbc553888cba6c873ba73acab1ceb14912631efae56688d780e4300fe9abe"
+        },
+        "summary": "Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。 本轮仅CPU L1数学与合成bandit，非模型能力。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Standardize then softmin-weight the lower tail; locally only group equations and an actually sampled synthetic bandit.",
+          "tradeoff": "Safety as a Budget calibrates a mean-constraint channel and dual scale; TAP has no budget controller. Risk preference and calibration differ."
+        },
+        "analysis": {
+          "title": "Separate lower-tail utility from mean-cost constraints",
+          "body": "Risk-averse aggregation over stochastic outcomes differs from calibrated average-cost control. TAP population-normalizes each group then concentrates negative advantage with a negative-temperature exponential; larger fixed penalties can disappear under GRPO normalization. Safety as a Budget separates ranking from mapped control. A sampled bandit can demonstrate different objective preferences but not hazard recognition, tools or language capability. Full safety training remains terminally not reproduced for cost."
+        },
+        "question": {
+          "question": "Why are TAP and Safety as a Budget not interchangeable?",
+          "answer": "TAP changes advantages using low-tail utility for stochastic outcomes of one benign request. The other calibrates a constraint channel and controls mean cost with a dual multiplier. Risk preference, budgets and calibration are distinct choices.",
+          "example": "Teaching example: two policies can share mean harm but differ in worst losses; TAP may distinguish them while a mean-cost budget need not."
+        },
+        "update": "Safety as a Budget calibrates a mean-constraint channel and dual scale; TAP has no budget controller. Risk preference and calibration differ. CPU L1 mathematics/synthetic bandit only, not model capability. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    {
+      "paper": "foundation-models:mobilellm-r2",
+      "target_card": "foundation-models/training-budget",
+      "source_revisions": {
+        "foundation-models:mobilellm-r2": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
+        "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "将数据混合、bridge数据、早期readiness校准和协议/轨迹对齐后训练联结；只作文献审查。",
+        "tradeoff": "Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "混合配比预测不等于后训练就绪度",
+        "body": "Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候选，另用早期checkpoint的posttraining BFCL拟合冻结ridge。后者包括多次后训练校准成本，sampling lift也只是可触达额外正确率而非直接多样性指标。模板和学生状态教师改写与末端KL共同决定训练，不能用一个回归核或公开推理checkpoint冒充1.2T端到端链。完整128–256GPU campaign成本终态不复现。",
+        "papers": [
+          "foundation-models:mobilellm-r2",
+          "foundation-models:data-mixing-laws"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-mobilellm-r2",
+        "question": "Data Mixing Laws拟合的系数能直接给R2判断何时停止预训练吗？",
+        "answer": "不能。前者把域配比/规模映射到损失，后者用20个zero-shot分数及lift预测固定后训练后的工具能力。输入、目标与校准分布不同，不能交换回归系数。",
+        "example": "教学例：代码配比从20%到40%的loss变化，不等于同一混合checkpoint再做SFT后BFCL的增量。",
+        "papers": [
+          "foundation-models:mobilellm-r2",
+          "foundation-models:data-mixing-laws"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "foundation-models:mobilellm-r2",
+          "foundation-models:data-mixing-laws"
+        ],
+        "source_revisions": {
+          "foundation-models:mobilellm-r2": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
+          "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
+        },
+        "summary": "Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Connect mixing, bridge data, readiness calibration and protocol/trajectory-aligned post-training; review only.",
+          "tradeoff": "Mixing Laws predicts mixture-to-loss; readiness predicts fixed-posttraining BFCL. Inputs, targets and coefficients are neither interchangeable nor causal."
+        },
+        "analysis": {
+          "title": "Mixture prediction is not post-training readiness",
+          "body": "Mixing Laws fits pilot domain-loss surfaces. R2 ranks mixtures by category averages but separately fits a frozen ridge predictor from early post-trained BFCL. Calibration itself costs repeated post-training, and sampling lift is extra reachable correctness rather than direct diversity. Template/trajectory rewriting and KL jointly matter. Neither regression arithmetic nor an inference checkpoint reproduces the1.2T end-to-end pipeline. Full128–256GPU campaigns close for cost."
+        },
+        "question": {
+          "question": "Can Data Mixing Laws coefficients decide R2 pre-training readiness directly?",
+          "answer": "No. Mixing laws map domain proportions/scale to loss; readiness maps zero-shot scores and lift to tool capability after fixed post-training. Inputs, targets and calibration distributions differ.",
+          "example": "Teaching example: changing code share20%to40% and predicting post-SFT BFCL of a checkpoint are different interventions."
+        },
+        "update": "Mixing Laws predicts mixture-to-loss; readiness predicts fixed-posttraining BFCL. Inputs, targets and coefficients are neither interchangeable nor causal. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    {
+      "paper": "post-training:fade",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:fade": "c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c",
+        "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "以batch成功率和熵的独立EMA调度难度指数与失败质量，逐prompt均值不变；本轮无实现。",
+        "tradeoff": "GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "先分正负梯度质量，再问难题是否学得更多",
+        "body": "GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。成功率EMA决定梯度集中在哪个solve-rate区域，熵EMA决定失败权重，不能把当前batch成功率替代逐题均值。更高entropy target也可能导致rank-1更新集中；pass@1与长预算多样性需分别检验。本轮仅固定v2方法审查，没有把新SWE表当算法新首发或声称完成全部版本差分；64/256GPU及32GB300完整实验终态不复现。",
+        "papers": [
+          "post-training:fade",
+          "post-training:grpo"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-fade",
+        "question": "FADE只是在GRPO上乘一个时间衰减系数吗？",
+        "answer": "不是。它根据在线solve-rate和熵分别调难度指数与失败权重；论文确定性时间表消融会损失多样性。静态Power的幅度常数也不能无声明地加入动态算法。",
+        "example": "教学例：两run到相同步数，一条熵已低于目标另一条尚未，FADE的delta可以不同，固定时间表却相同。",
+        "papers": [
+          "post-training:fade",
+          "post-training:grpo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "post-training:fade",
+          "post-training:grpo"
+        ],
+        "source_revisions": {
+          "post-training:fade": "c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c",
+          "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
+        },
+        "summary": "GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Independent batch solve-rate/entropy EMAs schedule difficulty and failure mass, retaining prompt-local means; no implementation.",
+          "tradeoff": "GRPO uses group-relative normalization. FADE is neither a fixed time decay nor a fixed safety penalty; its online signals have distinct roles."
+        },
+        "analysis": {
+          "title": "Separate signed gradient mass before interpreting difficulty gains",
+          "body": "GRPO normalization and FADE's difficulty/sign axes are different contracts. Solve-rate EMA chooses the learning frontier; entropy EMA controls failure mass, without replacing prompt-local reward means. Higher entropy targets can induce rank-1 concentration; pass@1 and long-budget diversity need separate checks. This is current-v2 method review, not a new first publication inferred from SWE tables or a complete revision diff. Full64/256GPU and32GB300 experiments close for cost."
+        },
+        "question": {
+          "question": "Is FADE just GRPO times a time-decay factor?",
+          "answer": "No. Separate online solve-rate and entropy signals schedule difficulty and failure weights; deterministic-schedule ablations lose diversity. The static Power scale is not silently part of dynamic FADE.",
+          "example": "Teaching example: two runs at the same step can have different entropy and delta, unlike a fixed time schedule."
+        },
+        "update": "GRPO uses group-relative normalization. FADE is neither a fixed time decay nor a fixed safety penalty; its online signals have distinct roles. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    {
+      "paper": "multimodal-models:ameli",
+      "target_card": "multimodal-models/alignment-interfaces",
+      "source_revisions": {
+        "multimodal-models:ameli": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988",
+        "foundation-models:clip": "9a8c03405713d34f4c7af432f78e05830369fa6b5e331a67a6d540983a205fa1"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "检索后用属性NLI、视觉适配和开发集融合做细粒度实体消歧；只作文献审查。",
+        "tradeoff": "CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "表示相似不等于细粒度属性证据正确",
+        "body": "CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选，再用评论与商品属性的NLI、视觉残差适配和检索三路融合区分细型号。候选里没有gold时再强的消歧器也无法恢复。系统抽取属性与人工Gold Attribute对应不同可用信息；不能用测试实体清理属性后把oracle F1宣称部署能力。1A40十小时检索与4A40七小时消歧只是单run，超参/基线矩阵成本终态不复现，不造词项代理。",
+        "papers": [
+          "multimodal-models:ameli",
+          "foundation-models:clip"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-ameli",
+        "question": "AMELI等于把CLIP检索的图片数增加吗？",
+        "answer": "不等于。CLIP提供表示，AMELI另有属性抽取、DeBERTa配对NLI、残差视觉适配和分数融合；增加图片无法替代结构化属性矛盾证据。",
+        "example": "教学例：黑色和银色机型都与电脑评论图相似，但文本明确说银色时，属性NLI承担另一种判断。",
+        "papers": [
+          "multimodal-models:ameli",
+          "foundation-models:clip"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "multimodal-models:ameli",
+          "foundation-models:clip"
+        ],
+        "source_revisions": {
+          "multimodal-models:ameli": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988",
+          "foundation-models:clip": "9a8c03405713d34f4c7af432f78e05830369fa6b5e331a67a6d540983a205fa1"
+        },
+        "summary": "CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Retrieve then use attribute NLI, visual adaptation and Dev-selected fusion; review only.",
+          "tradeoff": "CLIP provides representations rather than attribute contradiction decisions. Retrieval bounds disambiguation, and Gold Attributes are oracle inputs."
+        },
+        "analysis": {
+          "title": "Representation similarity is not attribute correctness",
+          "body": "CLIP aligns paired modalities. AMELI retrieves candidates then uses attribute-review NLI, residual visual adaptation and retrieval fusion for exact products. Missing gold cannot be recovered by disambiguation. Extracted versus human Gold Attributes expose different information; cleaning with test entities and calling oracle F1 deployable would leak labels. Published single-run1A40×10h and4A40×7h costs understate the tuning/control matrix; full reproduction closes for cost without lexical proxies."
+        },
+        "question": {
+          "question": "Is AMELI just CLIP retrieval with more images?",
+          "answer": "No. It adds attribute extraction, DeBERTa NLI, residual visual adaptation and fusion. More images do not replace structured contradiction evidence.",
+          "example": "Teaching example: both black and silver laptops match a computer image, but explicit silver text calls for attribute reasoning."
+        },
+        "update": "CLIP provides representations rather than attribute contradiction decisions. Retrieval bounds disambiguation, and Gold Attributes are oracle inputs. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    {
+      "paper": "post-training:phygdpo",
+      "target_card": "post-training/preference-and-alignment",
+      "source_revisions": {
+        "post-training:phygdpo": "d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d",
+        "post-training:dpo": "a54594bea7a424401714d5eebff0524039aed35495680075243dab7355be9acd"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "以真实视频胜者和生成负例组推导PL目标双上界，以物理VLM调权和LoRA共享参考；本轮review-only。",
+        "tradeoff": "DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "分清组目标、采样上界和物理监督来源",
+        "body": "DPO的pairwise隐式奖励形式在PhyGDPO中扩展到真实胜者与生成负例组，再经时间Jensen和alpha/gamma约束的第二上界变成可采样训练。物理VLM影响权重而非制造真实视频的正确性证明，LoRA-SR只共享冻结backbone参数。一个sigmoid核既没有生成flow误差，也没有数据链；作者部署新闻不提供生产AB的量化流量证据。8H100六天主训练及多seed视频采集打分明确高成本终态不复现。",
+        "papers": [
+          "post-training:phygdpo",
+          "post-training:dpo"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-phygdpo",
+        "question": "复用DPO sigmoid和LoRA开关是否就复现PhyGDPO？",
+        "answer": "没有。还需要真实/生成视频组、物理VLM调权、flow误差margin和相应采样；LoRA-SR共享参考backbone只省权重副本，不消除参考前向。",
+        "example": "教学例：小矩阵开关可验证动作/参考两种数值，却不能生成物理正确的足球落脚与球轨迹。",
+        "papers": [
+          "post-training:phygdpo",
+          "post-training:dpo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "post-training:phygdpo",
+          "post-training:dpo"
+        ],
+        "source_revisions": {
+          "post-training:phygdpo": "d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d",
+          "post-training:dpo": "a54594bea7a424401714d5eebff0524039aed35495680075243dab7355be9acd"
+        },
+        "summary": "DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Real winners and generated negative groups yield two PL bounds, physics weighting and shared-reference LoRA; review only.",
+          "tradeoff": "Pairwise DPO log-ratios are not arbitrarily equivalent to the group objective. Shared reference parameters neither eliminate reference execution nor prove physics."
+        },
+        "analysis": {
+          "title": "Separate group objectives, sampled bounds and physics supervision",
+          "body": "PhyGDPO extends pairwise implicit rewards to real winners versus generated groups, then uses time Jensen and an alpha/gamma-constrained second bound for sampled training. VLMs change weights rather than certify real-video physics; LoRA-SR shares frozen backbone parameters. A sigmoid kernel lacks flow errors and the data pipeline, while deployment news lacks quantitative production A/B traffic evidence. The8H100×6day main run and multi-seed generation/scoring close for cost."
+        },
+        "question": {
+          "question": "Do a DPO sigmoid and LoRA switch reproduce PhyGDPO?",
+          "answer": "No. Real/generated groups, physics VLM weighting, flow-error margins and sampling are required. Shared reference weights save duplication, not reference computation.",
+          "example": "Teaching example: a matrix switch tests two numerical modes without generating physically correct foot-ball interaction."
+        },
+        "update": "Pairwise DPO log-ratios are not arbitrarily equivalent to the group objective. Shared reference parameters neither eliminate reference execution nor prove physics. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    }
+  ]
+}

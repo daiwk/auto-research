@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：数据配比、目标与优化器
 
-[基础模型](index.md) / 160 个问题 · 40 篇论文
+[基础模型](index.md) / 164 个问题 · 41 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">160 个问题 · 40 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">164 个问题 · 41 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mobilellm-r2" data-paper-title="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents 基础模型 Meta AI 2026-11-29 小模型的 Agent 潜力不只由末端 SFT/RL 决定。本文递归选择预训练/中训练数据配比，加入跨域 bridge data 缓解能力竞争；用 sampling lift 及早期 checkpoint 的固定后训练结果拟合 readiness predictor；随后联合长推理与多轮 Agent SFT，再做教师 KL 蒸馏。教师从学生实际访问的中间状态继续至终局的 Till-End 数据仍归 SFT 的交叉熵阶段，不等同于最终 per-token KL 阶段。 完整实验成本过高，不复现（审查 DONE）；review_only。完整实验成本过高，不复现（审查 DONE）；没有本地模型、损失夹具、能力指标或 Evolve 算子。只读固定论文、项目页、作者 README 和模型 metadata，未接受 gated 权重、下载 checkpoint/数据或运行代码。没有用一个 KL/回归核替代完整小模型构建。  training-budget mobilellm-r2 基础模型 训练预算：数据配比、目标与优化器 MobileLLM-R2为什么不把Agent能力只归因于末端蒸馏？ 预训练决定哪些行为和解法可被采样，后训练主要锐化已有支持；论文把数据配比、bridge数据、SFT协议和OPD连成链路，不能只用最后一个loss解释全部差异。 教学例：若base从来采不出可用工具调用，增加教师KL可能只修正格式，无法证明已经获得可靠多步行动。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-mobilellm-r2-5ea1c819" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ba437f36f44fd211">MobileLLM-R2为什么不把Agent能力只归因于末端蒸馏？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amobilellm-r2">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>预训练决定哪些行为和解法可被采样，后训练主要锐化已有支持；论文把数据配比、bridge数据、SFT协议和OPD连成链路，不能只用最后一个loss解释全部差异。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若base从来采不出可用工具调用，增加教师KL可能只修正格式，无法证明已经获得可靠多步行动。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39870v1">原论文</a> · <a href="../../../../foundation-models/2611.39870-mobilellm-r2/">实现解读</a> · <a href="#qa-ba437f36f44fd211">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mobilellm-r2" data-paper-title="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents 基础模型 Meta AI 2026-11-29 小模型的 Agent 潜力不只由末端 SFT/RL 决定。本文递归选择预训练/中训练数据配比，加入跨域 bridge data 缓解能力竞争；用 sampling lift 及早期 checkpoint 的固定后训练结果拟合 readiness predictor；随后联合长推理与多轮 Agent SFT，再做教师 KL 蒸馏。教师从学生实际访问的中间状态继续至终局的 Till-End 数据仍归 SFT 的交叉熵阶段，不等同于最终 per-token KL 阶段。 完整实验成本过高，不复现（审查 DONE）；review_only。完整实验成本过高，不复现（审查 DONE）；没有本地模型、损失夹具、能力指标或 Evolve 算子。只读固定论文、项目页、作者 README 和模型 metadata，未接受 gated 权重、下载 checkpoint/数据或运行代码。没有用一个 KL/回归核替代完整小模型构建。  training-budget mobilellm-r2 基础模型 训练预算：数据配比、目标与优化器 sampling lift和readiness系数分别说明什么？ pass@16减pass@1度量多次采样的额外可达正确率，不直接等于行为多样性。ridge用早期checkpoint后训练BFCL校准并冻结预测后期；系数是相关预测权重，不是代码数据的因果贡献。 教学例：pass@1从40升50而pass@16停在60，lift从20降10；单次准确率提高仍可伴随后训练潜力收窄。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ac12c5302565eff0">sampling lift和readiness系数分别说明什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amobilellm-r2">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>pass@16减pass@1度量多次采样的额外可达正确率，不直接等于行为多样性。ridge用早期checkpoint后训练BFCL校准并冻结预测后期；系数是相关预测权重，不是代码数据的因果贡献。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：pass@1从40升50而pass@16停在60，lift从20降10；单次准确率提高仍可伴随后训练潜力收窄。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39870v1">原论文</a> · <a href="../../../../foundation-models/2611.39870-mobilellm-r2/">实现解读</a> · <a href="#qa-ac12c5302565eff0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mobilellm-r2" data-paper-title="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents 基础模型 Meta AI 2026-11-29 小模型的 Agent 潜力不只由末端 SFT/RL 决定。本文递归选择预训练/中训练数据配比，加入跨域 bridge data 缓解能力竞争；用 sampling lift 及早期 checkpoint 的固定后训练结果拟合 readiness predictor；随后联合长推理与多轮 Agent SFT，再做教师 KL 蒸馏。教师从学生实际访问的中间状态继续至终局的 Till-End 数据仍归 SFT 的交叉熵阶段，不等同于最终 per-token KL 阶段。 完整实验成本过高，不复现（审查 DONE）；review_only。完整实验成本过高，不复现（审查 DONE）；没有本地模型、损失夹具、能力指标或 Evolve 算子。只读固定论文、项目页、作者 README 和模型 metadata，未接受 gated 权重、下载 checkpoint/数据或运行代码。没有用一个 KL/回归核替代完整小模型构建。  training-budget mobilellm-r2 基础模型 训练预算：数据配比、目标与优化器 Data Mixing Laws拟合的系数能直接给R2判断何时停止预训练吗？ 不能。前者把域配比/规模映射到损失，后者用20个zero-shot分数及lift预测固定后训练后的工具能力。输入、目标与校准分布不同，不能交换回归系数。 教学例：代码配比从20%到40%的loss变化，不等于同一混合checkpoint再做SFT后BFCL的增量。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7d1a9a98ae7f722f">Data Mixing Laws拟合的系数能直接给R2判断何时停止预训练吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amobilellm-r2">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。前者把域配比/规模映射到损失，后者用20个zero-shot分数及lift预测固定后训练后的工具能力。输入、目标与校准分布不同，不能交换回归系数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：代码配比从20%到40%的loss变化，不等于同一混合checkpoint再做SFT后BFCL的增量。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39870v1">原论文</a> · <a href="../../../../foundation-models/2611.39870-mobilellm-r2/">实现解读</a> · <a href="#qa-7d1a9a98ae7f722f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mobilellm-r2" data-paper-title="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents 基础模型 Meta AI 2026-11-29 小模型的 Agent 潜力不只由末端 SFT/RL 决定。本文递归选择预训练/中训练数据配比，加入跨域 bridge data 缓解能力竞争；用 sampling lift 及早期 checkpoint 的固定后训练结果拟合 readiness predictor；随后联合长推理与多轮 Agent SFT，再做教师 KL 蒸馏。教师从学生实际访问的中间状态继续至终局的 Till-End 数据仍归 SFT 的交叉熵阶段，不等同于最终 per-token KL 阶段。 完整实验成本过高，不复现（审查 DONE）；review_only。完整实验成本过高，不复现（审查 DONE）；没有本地模型、损失夹具、能力指标或 Evolve 算子。只读固定论文、项目页、作者 README 和模型 metadata，未接受 gated 权重、下载 checkpoint/数据或运行代码。没有用一个 KL/回归核替代完整小模型构建。  training-budget mobilellm-r2 基础模型 训练预算：数据配比、目标与优化器 作者给了2.5B checkpoint和推理代码，本地是否就能宣称复现训练配方？ 不能。推理模型/插件不等于递归混合、30B教师和128–256GPU训练链。当前只读metadata，不下载gated权重、不用小KL夹具替代；完整实验高成本审查DONE。 教学例：在Mac加载量化模型回答一句话，即便可行，也没有重做1.2T预训练和多臂Agent后训练对照。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6fd26783994e9b60">作者给了2.5B checkpoint和推理代码，本地是否就能宣称复现训练配方？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amobilellm-r2">MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。推理模型/插件不等于递归混合、30B教师和128–256GPU训练链。当前只读metadata，不下载gated权重、不用小KL夹具替代；完整实验高成本审查DONE。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：在Mac加载量化模型回答一句话，即便可行，也没有重做1.2T预训练和多臂Agent后训练对照。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39870v1">原论文</a> · <a href="../../../../foundation-models/2611.39870-mobilellm-r2/">实现解读</a> · <a href="#qa-6fd26783994e9b60">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:universal-scaling" data-paper-title="Universal scaling law" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Universal scaling law 基础模型 FAIR, Meta Superintelligence Labs 2026-11-26 传统 scaling law 通常预测训练终点，scaling collapse 描述归一化后的轨迹形状。本篇将两者组合，加入 burn-in 时间偏移与观测值偏移，用多尺度小运行的全部 checkpoint 拟合并预测更大尺度的完整轨迹。损失、参数范数和经过适当变换的评测量可以有不同的共同轨迹，不是共用一条万能曲线。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。合成隔离尺度 MSE 均为约，三次相同来自顺序置换诊断，不是三次独立模型训练。CPU L1 曲线数学核，diagnostic_only=true。合成轨迹上的数值检查不是大模型预测能力、训练效率或论文完整复现。CurveRun 接受外部 compute、递增 step 与观测值。normalize_curves、fit_curves 对应偏移与 Appendix C；select_forecast 只收验证曲线；  训练预算 训练轨迹预测 缩放律与评测量 基础模型 训练预算：数据配比、目标与优化器 Universal scaling law比终点幂律多预测了什么？ 终点幂律给定规模和预算后的最终观测值；本篇再用共同归一化轨迹与时间/数值偏移，预测同一scale family中任意训练进度。不同观测量可以有不同轨迹，不是所有指标共用一个函数。 教学例：两个模型的终点loss不同，但都在归一化进度一半时处于各自终点偏移量的1.3倍；将1.3与预测终点组合才能得到绝对loss。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
 <span id="paper-foundation-models-universal-scaling-1cb821a5" class="ar-learning-paper-anchor"></span>

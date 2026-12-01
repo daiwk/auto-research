@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: 1f8cc3439e3c79faf34c1e73d6d7a1578376c641c7d2d063cc7f10ab084ec9b8 -->
+<!-- source-sha256: de277061d60ed444b311192a2b2bf5b1e5a1f980587259c00f2ebc2cf325c665 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,12 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### December1: acceptance, statistical assumptions and proof audit have distinct limits
+
+[TAME](../../agent-research/2611.40416-tame/README-en.md) gates updates with a mean margin and per-category start/record anchors. Its local boundary only computes gates and bounds from external scores; it does not authenticate iid or secrecy. [HybridCertified](../../post-training/2611.41071-hybrid-certified/README-en.md) reuses panels under preallocated-child and iid binary parent-selection assumptions, using exact McNemar and endpoint-preserving stopping. CPU reanalysis of fixed author outcomes is not new model learning, nor does its finite-sample guarantee transfer automatically to correlated task clusters.
+
+[IDS](../../agent-research/2605.23109-ids/README-en.md) co-evolves code and proof: type-checking a partial state is not a closed, nonvacuous proof. Its complete Rocq/LLM/cluster campaign is high-cost and not reproduced. The existing [FUSE](../../agent-research/2609.17496-fuse-evaluator/README-en.md) record now includes public author code, without implying new local model or full-environment execution. No executable Evolve promotion or continual self-improvement capability is claimed. See the [December1 delivery and source limits](../research-audits/dec01-latest/README.md).
 
 ### November30: derived state needs validation after memory changes
 

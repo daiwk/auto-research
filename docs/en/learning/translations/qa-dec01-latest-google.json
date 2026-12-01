@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:pairwise-eprocess-ranking/budget-is-not-model-training": {
+      "source_sha256": "8897c7b0a8adfd1e1ba07c30e622eabcf9b4c47c28d8eabd37b6696300a6aaad",
+      "reviewed": true,
+      "fields": {
+        "question": "Is this training a stronger LLM?",
+        "answer": "No. It chooses comparisons and prompts and decides when evidence suffices, while model parameters remain fixed.",
+        "example": "Teaching example: selecting a discriminative math question does not teach either model new math."
+      }
+    },
+    "qa/foundation-models:pairwise-eprocess-ranking/importance-outside-and-predictable-bet": {
+      "source_sha256": "d4822a2db459e36bb2d52314abcf81b033f107a49b0a5dac0aef7ba8c79806d1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why multiply the entire betting factor by p/q and choose bets before labels?",
+        "answer": "The importance ratio restores the target expectation. Choosing the bet after seeing the label violates predictability and invalidates error control.",
+        "example": "Teaching example: ratio0.5, label1 and bet1 give factor0.75, not1.25; place the bet before seeing the result."
+      }
+    },
+    "qa/foundation-models:pairwise-eprocess-ranking/not-gp-total-score": {
+      "source_sha256": "96f84474f11cd01668c755087b7170fc4bd32866c4ea57be6e58d99586a189c9",
+      "reviewed": true,
+      "fields": {
+        "question": "Can it replace ProEval's GP estimator?",
+        "answer": "No. ProEval estimates a model's total score from historical item correlations; this method tests pairwise preference direction. Small posterior variance is not the same guarantee.",
+        "example": "Teaching example: confidence that A scores about80 does not certify that A beats B on the specified prompt distribution."
+      }
+    },
+    "qa/foundation-models:pairwise-eprocess-ranking/allocation-is-surrogate-not-q-regret": {
+      "source_sha256": "5f86e747bd531d4fedee72cc6b4261a6e156be3a2efd399e2e21c38258ca7d68",
+      "reviewed": true,
+      "fields": {
+        "question": "Does correct allocation imply an optimal cheap leaderboard?",
+        "answer": "No. It optimizes a leading-log cost surrogate, not exact adaptive-sort cost or global Q-regret. Predictors and real annotation are absent, and the full campaign is cost-deferred.",
+        "example": "Teaching example: reversing A/B can alter later sorter comparisons, so its effect is not confined to that pair."
+      }
+    },
+    "qa/foundation-models:seese3/neighborhood-versus-linear-geometry": {
+      "source_sha256": "3083e9b0e3687b328cd768b523f88395fe55fd05fda0d897dffd8048a6e833e2",
+      "reviewed": true,
+      "fields": {
+        "question": "Does neighborhood agreement establish linear motion geometry?",
+        "answer": "No. M1 tests neighborhood topology; M3/M4 separately test whether a common linear readout maps feature differences to body-frame motion.",
+        "example": "Teaching example: a nonlinear twist may preserve nearby points without preserving linear displacement."
+      }
+    },
+    "qa/foundation-models:seese3/body-log-not-translation-concat": {
+      "source_sha256": "fea4658e4194061e2df2bc9a256a423fd0d157d7ce702ea26858e552e6827dd2",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not concatenate translation and axis-angle rotation?",
+        "answer": "SE3 translation couples through the left Jacobian V; the twist uses V(omega)^-1t and the body-frame relative transform Pa^-1Pb.",
+        "example": "Teaching example: turning while moving differs from integrating a straight local translation; V=I only for zero rotation."
+      }
+    },
+    "qa/foundation-models:seese3/probe-not-backbone-pretraining": {
+      "source_sha256": "1130eb7fd334a500e2ec737aa8448a53eca107e2041e10637b746e08e7fe111e",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from CascadeJEPA?",
+        "answer": "SeeSE3 freezes the encoder and trains a probe; CascadeJEPA changes spatially coupled pretraining. Better probe R² does not mean the backbone or control policy improved.",
+        "example": "Teaching example: a better ruler improves map readings without rebuilding the roads."
+      }
+    },
+    "qa/foundation-models:seese3/real-adapter-not-synthetic-vision-evidence": {
+      "source_sha256": "0e30d90799541b87971594d8ede23d67184ea10efa98e9ecc7a306efdd33d8f8",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is actual M4 training still not a visual capability reproduction?",
+        "answer": "The shared MLP genuinely trains, but its inputs are explicit synthetic features, without visual encoders or public images. Disjoint splits and validation selection test the probe workflow only.",
+        "example": "Teaching example: decoding pose deliberately embedded in18numbers does not establish that DINO contains it on real images."
+      }
+    },
+    "qa/agent-research:multiverse-scoring/task-success-not-instruction-success": {
+      "source_sha256": "fea68417ed0b381f4eb3fd8918137a74ad48f7e66fa6bf88e7696dc477391501",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a correct final service state still fail?",
+        "answer": "Behavioral and communication constraints are separate requirements. Every applicable verifier must pass; correct state does not cancel a violated instruction.",
+        "example": "Teaching example: the reservation time is correct but a required confirmation or text message is missing."
+      }
+    },
+    "qa/agent-research:multiverse-scoring/missing-output-not-not-applicable": {
+      "source_sha256": "e2175f3a034b55c60330336f51afbf62451f998616701bd163567fc3cbff9c7b",
+      "reviewed": true,
+      "fields": {
+        "question": "Can absent judge output make a dimension not applicable?",
+        "answer": "No. Applicability follows task references and rubrics. Missing votes or verdicts mean incomplete scoring, not a passed or completely failed case.",
+        "example": "Teaching example: a crashed instruction judge does not remove a required email signature."
+      }
+    },
+    "qa/agent-research:multiverse-scoring/not-a-paired-perturbation-score": {
+      "source_sha256": "84dd3fddf0b0f1e530c48431c43d19dae3cdff5c3aa662b2acaead6af2d2080c",
+      "reviewed": true,
+      "fields": {
+        "question": "Is its complete-case rate comparable to AgentPerturb's paired drop?",
+        "answer": "No. Harness/settings differ from matched clean/perturbed instances. A complete-case rate neither supplies a paired effect nor bounds all unscored requests.",
+        "example": "Teaching example: success among90scored tasks does not determine robustness over100requested tasks."
+      }
+    },
+    "qa/agent-research:multiverse-scoring/aggregation-not-fake-judge": {
+      "source_sha256": "e2594c889505131e5838811672b2fef76d12822f905fe49d88f55b0c7231136f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is local aggregation not a full MultiVerse evaluator?",
+        "answer": "It consumes existing Booleans and checks votes, applicability and denominators. Judges,35services, users and actors are absent; fixed truth values cannot replace them.",
+        "example": "Teaching example: majority over true/false/true tests counting, not whether judges understood the email."
+      }
+    },
+    "qa/agent-research:ids/joint-code-proof-search": {
+      "source_sha256": "1cb80d1ca689cfd0349dbf34c3ee0a5e2e7bc6c18c10982b93e731be901eb7a7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not write the entire program before proving it?",
+        "answer": "An implementation may violate the specification, making late proof generation both difficult and futile. IDS extends code and proof together and uses early feedback to revise strategies.",
+        "example": "Teaching example: proof scripts cannot recover causal information omitted by a distributed data structure."
+      }
+    },
+    "qa/agent-research:ids/partial-typecheck-is-not-closed-proof": {
+      "source_sha256": "9fc0733f4d1804cfc8fa2f3d81394368c5a92d9140b3d590d5de2cfe9227478f",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a type-checked partial file prove the final property?",
+        "answer": "No. Partial files may contain Admitted. Completion needs closed, assumption-safe, nonvacuous proofs of the fixed interface and specification.",
+        "example": "Teaching example: a deferred key lemma helps development but is not a finished security guarantee."
+      }
+    },
+    "qa/agent-research:ids/synthesis-versus-fixed-code-verification": {
+      "source_sha256": "fcfa150f6fd2b7621385e3841df5cd15353ead6d18b1c7e170abf2bf5057d023",
+      "reviewed": true,
+      "fields": {
+        "question": "Does IDS change the same objects as AlphaProof Code?",
+        "answer": "No. IDS searches implementation and proof under an interface specification; AlphaProof Code checks fixed code against approved transitive specifications. Both must reject weakened claims.",
+        "example": "Teaching example: redesigning an implementation is synthesis; replacing a security claim with True is not verification."
+      }
+    },
+    "qa/agent-research:ids/review-done-not-toy-prover": {
+      "source_sha256": "706cbdee3452fa0172b50aa6b4a444cd89410f9fb14e3f42cc20e7f2e49e9eca",
+      "reviewed": true,
+      "fields": {
+        "question": "Why review only rather than a cheap stand-in prover?",
+        "answer": "The defining path requires real LLM/Rocq feedback, strategy changes and semantic nonvacuity checks. Schema, hashes or regex do not replace it, and the reported campaign exceeds the budget.",
+        "example": "Teaching example: absence of the word Admitted does not detect a specification redefined as a tautology."
+      }
+    }
+  }
+}

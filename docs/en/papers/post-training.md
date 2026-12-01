@@ -8,6 +8,9 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](<https://arxiv.org/abs/2611.41071v1>) | 2026-11-30 | [English](../../post-training/2611.41071-hybrid-certified/README-en.md) · [Chinese](../../post-training/2611.41071-hybrid-certified/README.md) |
+| [Decoupled Visual On-Policy Self-Distillation](<https://arxiv.org/abs/2611.40583v1>) | 2026-11-30 | [English](../../post-training/2611.40583-add-opd/README-en.md) · [Chinese](../../post-training/2611.40583-add-opd/README.md) |
+| [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](<https://arxiv.org/abs/2611.39004v1>) | 2026-11-28 | [English](../../post-training/2611.39004-tap/README-en.md) · [Chinese](../../post-training/2611.39004-tap/README.md) |
 | [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](<https://arxiv.org/abs/2611.36016v1>) | 2026-11-26 | [English](../../post-training/2611.36016-abstention-opsd/README-en.md) · [Chinese](../../post-training/2611.36016-abstention-opsd/README.md) |
 | [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](<https://arxiv.org/abs/2611.33827v1>) | 2026-11-25 | [English](../../post-training/2611.33827-feast/README-en.md) · [Chinese](../../post-training/2611.33827-feast/README.md) |
 | [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](<https://arxiv.org/abs/2611.34756v1>) | 2026-11-25 | [English](../../post-training/2611.34756-care-opd/README-en.md) · [Chinese](../../post-training/2611.34756-care-opd/README.md) |
@@ -247,6 +250,7 @@ Paper titles link to the original publication when available. An English write-u
 | [ARMOR](<https://arxiv.org/abs/2607.10481>) | 2026-07-11 | [English](../../post-training/2607.10481-armor/README-en.md) · [Chinese](../../post-training/2607.10481-armor/README.md) |
 | [TACO](<https://arxiv.org/abs/2607.07976>) | 2026-07-08 | [English](../../post-training/2607.07976-taco/README-en.md) · [Chinese](../../post-training/2607.07976-taco/README.md) |
 | [Turning Off-Policy Tokens On-Policy: A Plug-in Approach for Improving LLM Alignment](<https://arxiv.org/abs/2607.04728>) | 2026-07-06 | [English](../../reproductions/2607.04728-sis/README-en.md) · [Chinese](../../reproductions/2607.04728-sis/README.md) |
+| [Don't Let Gains FADE: Breaking Down Policy Gradient Weights in RL](<https://arxiv.org/abs/2607.01490v2>) | 2026-07-01 | [English](../../post-training/2607.01490-fade/README-en.md) · [Chinese](../../post-training/2607.01490-fade/README.md) |
 | [Reinforcement Learning with Metacognitive Feedback Elicits Faithful Uncertainty Expression in LLMs](<https://arxiv.org/abs/2606.32032v1>) | 2026-06-30 | [English](../../post-training/2606.32032-rlmf/README-en.md) · [Chinese](../../post-training/2606.32032-rlmf/README.md) |
 | [MOPD](<https://arxiv.org/abs/2606.30406>) | 2026-06-29 | [English](../../post-training/2606.30406-mopd/README-en.md) · [Chinese](../../post-training/2606.30406-mopd/README.md) |
 | [CoBA-RL](<https://arxiv.org/abs/2606.22317>) | 2026-06-21 | [English](../../post-training/2606.22317-coba-rl/README-en.md) · [Chinese](../../post-training/2606.22317-coba-rl/README.md) |
@@ -270,6 +274,7 @@ Paper titles link to the original publication when available. An English write-u
 | [LUSPO](<https://arxiv.org/abs/2602.05261>) | 2026-02-05 | [English](../../post-training/2602.05261-luspo/README-en.md) · [Chinese](../../post-training/2602.05261-luspo/README.md) |
 | [OPSD](<https://arxiv.org/abs/2601.18734>) | 2026-01-26 | [English](../../post-training/2601.18734-opsd/README-en.md) · [Chinese](../../post-training/2601.18734-opsd/README.md) |
 | [Balancing Classification and Calibration Performance in Decision-Making LLMs via Calibration Aware Reinforcement Learning](<https://arxiv.org/abs/2601.13284>) | 2026-01-19 | [English](../../post-training/2601.13284-calibration-aware-rl/README-en.md) · [Chinese](../../post-training/2601.13284-calibration-aware-rl/README.md) |
+| [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](<https://arxiv.org/abs/2512.24551v6>) | 2025-12-31 | [English](../../post-training/2512.24551-phygdpo/README-en.md) · [Chinese](../../post-training/2512.24551-phygdpo/README.md) |
 | Online IcePop | 2025-12-16 | [English](../../post-training/web-2025-online-icepop/README-en.md) · [Chinese](../../post-training/web-2025-online-icepop/README.md) |
 | [Stabilizing RL with LLMs](<https://arxiv.org/abs/2512.01374>) | 2025-12-01 | [English](../../post-training/2512.01374-minirl/README-en.md) · [Chinese](../../post-training/2512.01374-minirl/README.md) |
 | [IcePop](<https://arxiv.org/abs/2510.18855>) | 2025-10-21 | [English](../../post-training/2510.18855-icepop/README-en.md) · [Chinese](../../post-training/2510.18855-icepop/README.md) |

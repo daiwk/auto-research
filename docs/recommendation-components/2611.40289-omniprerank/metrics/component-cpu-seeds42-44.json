@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "method": "omniprerank",
+  "manifest_ref": "recommendation:omniprerank",
+  "dataset": {
+    "id": "synthetic:dec01-omniprerank-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:a61907408ea92908857d58f2b1ec2c51daee1a3876937ac8f77f0b7111749783",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "full_state_equivalence": true,
+        "keeps_full_token_axes": true,
+        "immutable_snapshot": true,
+        "model_mismatch_falls_back": true,
+        "no_recovered_filtered_candidate": true,
+        "reuse_removes_input_and_prefix": true
+      },
+      "metrics": {
+        "continuation_max_abs_error": 0.0,
+        "retained_candidates": 3.0,
+        "analytical_saved_work": 6000.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "full_state_equivalence": true,
+        "keeps_full_token_axes": true,
+        "immutable_snapshot": true,
+        "model_mismatch_falls_back": true,
+        "no_recovered_filtered_candidate": true,
+        "reuse_removes_input_and_prefix": true
+      },
+      "metrics": {
+        "continuation_max_abs_error": 0.0,
+        "retained_candidates": 3.0,
+        "analytical_saved_work": 6000.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "full_state_equivalence": true,
+        "keeps_full_token_axes": true,
+        "immutable_snapshot": true,
+        "model_mismatch_falls_back": true,
+        "no_recovered_filtered_candidate": true,
+        "reuse_removes_input_and_prefix": true
+      },
+      "metrics": {
+        "continuation_max_abs_error": 0.0,
+        "retained_candidates": 3.0,
+        "analytical_saved_work": 6000.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "analytical_saved_work": 6000.0,
+    "continuation_max_abs_error": 0.0,
+    "retained_candidates": 3.0
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+    "accelerator": "CPU",
+    "artifact_path": "docs/recommendation-components/2611.40289-omniprerank/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec01_latest_components.py": "7252d9093a890a0f602f949e04a26c28b5101bdde44d50cddc4b25803b52f36c",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec01-latest/preflight.json": "abfa8fdfd57fceec653dd503cc4a872a1b689940aa0f2eb67b02e02137fe67f6",
+      "scripts/run_dec01_hybrid_replay.py": "092225975511109427e52507b6a802a5645c5e4dec48f1a2ea8e89ce3a03b84c",
+      "src/auto_research/reproductions/omniprerank_continuation.py": "a61907408ea92908857d58f2b1ec2c51daee1a3876937ac8f77f0b7111749783",
+      "src/auto_research/reproductions/cc_rankmixer_components.py": "5c8aad68cab2ca338e27ddefb5c1e41a45a46691ee0ebf807e50c957d640292e",
+      "src/auto_research/reproductions/mt_star_bgpo.py": "08befed96d8bbcb1c6d9ab8fe7cf461d82ffdede3c1b3f156b680a4268850d78",
+      "src/auto_research/foundation_models/jev_gr.py": "917833de5ba87d95c70112b80336d5814b4663f60ac2beb5a6c76989c97f90bc",
+      "src/auto_research/foundation_models/pairwise_eprocess_ranking.py": "8596e1509998941b644b2aa992c006c1380bba38039f4ec6b4e0e26e64c4317b",
+      "src/auto_research/foundation_models/seese3.py": "dfaf9f0ae6d82f5832589fa73dfe3cbfe32f259f44e3d74855e831da8ceee467",
+      "src/auto_research/agent_research/multiverse_scoring.py": "ee243343c23c481ffcea4d4f9d89a2e265ec97061af28f62df9839a0aea6c14a",
+      "src/auto_research/agent_research/tame.py": "3f47630a667da437c4e026a723d98192a0db5631e0b7de7caa1751d664580787",
+      "src/auto_research/post_training/hybrid_certified.py": "c15ca33f1d696c914d0307b28bb7fd647f8c273d64658b6320ffa4198851837d",
+      "src/auto_research/post_training/adaptive_decoupled_distillation.py": "e94e784833f8c2bd851e67a0bf8b9b5537042e079b8d997e7a81258ab6210bdb",
+      "src/auto_research/post_training/tap.py": "2f61b6ccdb5e63cbb2c713666a180b67125f1b3066828df68007db0e7d4b146d"
+    },
+    "dataset_fingerprint": "sha256:9ab4a6ee9ead2521de07f0720cf5336cb0bf548f573a5f5bcf69ef495593e4b1",
+    "raw_runner_artifact_sha256": "0e6e4e0edbba64957751fb70febc683c8dea8bc4d65d26b3e4f9fc6cdf7be015"
+  }
+}

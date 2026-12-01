@@ -241,7 +241,9 @@
         "recommendation:dna",
         "recommendation:lazunirec",
         "recommendation:camar",
-        "recommendation:tesr"
+        "recommendation:tesr",
+        "recommendation:omniprerank",
+        "recommendation:cc-rankmixer"
       ]
     },
     {
@@ -328,7 +330,8 @@
         "recommendation:spade-local-search",
         "recommendation:resid",
         "recommendation:trigen",
-        "recommendation:kuairec-v2-protocol"
+        "recommendation:kuairec-v2-protocol",
+        "recommendation:mt-star"
       ]
     },
     {

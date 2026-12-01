@@ -28,6 +28,12 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-01：接纳、统计假设与证明审计各有边界
+
+[TAME](../agent-research/2611.40416-tame/README.md)用平均margin和逐类start/record锚点控制每轮接纳；本地只计算外部分数的门槛与统计界，不认证iid或保密条件。[HybridCertified](../post-training/2611.41071-hybrid-certified/README.md)在预分配child和iid二元parent选择条件下复用面板，以精确McNemar和保终点停时减少读取。固定作者outcome的CPU统计重放不是新模型学习，也不把有限sample的结果自动移植到相关任务簇。
+
+[IDS](../agent-research/2605.23109-ids/README.md)共同演化代码与证明，partial state的type-check不是最终闭合、非空洞证明；完整Rocq/LLM/集群矩阵高成本不复现。既有[FUSE](../agent-research/2609.17496-fuse-evaluator/README.md)已补作者公开源码事实，不因此冒称本地运行过新模型或完整环境。本批没有可执行Evolve晋级或持续自我改进能力声明，详见[12月1日交付与来源边界](../research-audits/dec01-latest/README.md)。
+
 ### 2026-11-30：更新记忆后，派生状态也需要验收
 
 [Memory Descendant](../agent-research/2611.35443-memory-descendant/README.md)区分记忆条目和依赖它的派生结论：修改父状态后，仅改缓存文字并不能保证下游仍有效。本地只对显式Boolean DAG执行证书充分性、值一致性和拓扑修复，不从LLM文本推断真实因果关系，也没有接入统一Evolve。它是多轮闭环的状态完整性组件，不是持续自我改进能力证据。

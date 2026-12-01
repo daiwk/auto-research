@@ -10,9 +10,12 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 网络架构 | [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](2611.40377-step-jepa/README.md) | MBZUAI / NICT, Japan，2026-11-30 | 未发现官方代码 | 计划键 `step-jepa`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| 预训练与数据 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](2611.39870-mobilellm-r2/README.md) | Meta AI，2026-11-29 | [原作者入口](https://huggingface.co/facebook/MobileLLM-R2-2.5B)；Author model metadata revision de2f4b43fc62e409848016ee579d19072f93ed12 lists modeling/configuration and vLLM inference code with manual gating; full R2 training-chain code not verified. Old MobileLLM README is not R2 training release. | 资料键 `mobilellm-r2`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 推理与系统效率 | [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](2611.35589-fisher-allocation/README.md) | University of Twente，2026-11-26 | 未发现官方代码 | `fisher-allocation`：仅低成本组件，完整实验不复现 |
 | 多模态基础模型 | [Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs](2611.35551-four-token-waldo/README.md) | Google / Johns Hopkins University，2026-11-26 | 未发现官方代码 | 计划键 `four-token-waldo`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 多模态基础模型 | [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](2611.35456-memryoshka/README.md) | University of Toronto / Vector Institute / University Health Network，2026-11-26 | 未发现官方代码 | `memryoshka`：仅低成本组件，完整实验不复现 |
+| 推理与系统效率 | [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](2611.36603-pairwise-eprocess-ranking/README.md) | Google Research，2026-11-26 | 未发现官方代码 | `pairwise-eprocess-ranking`：仅低成本组件，完整实验不复现 |
 | 预训练与数据 | [Simple Endpoint Reward Finetuning](2611.36026-serf/README.md) | University of Oxford / AITHYRA，2026-11-26 | [原作者入口](https://github.com/francescoshox/simple-endpoint-reward-finetuning)；作者MIT仓库公开，已只读核README中SERF/基线模块与默认四GPU训练；未运行作者代码或prepare下载。 | `serf`：仅低成本组件，完整实验不复现 |
 | 预训练与数据 | [Universal scaling law](2611.35517-universal-scaling/README.md) | FAIR, Meta Superintelligence Labs，2026-11-26 | 未发现官方代码 | `universal-scaling`：仅低成本组件，完整实验不复现 |
 | 网络架构 | [DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers](2611.33952-duomi/README.md) | Huawei Foundation Model Lab，2026-11-25 | 未发现官方代码 | `duomi`：仅低成本组件，完整实验不复现 |
@@ -242,6 +245,7 @@
 | 预训练与数据 | [PPL-Factory: Task-Aware and Budget-Aware Data Selection from Language Modeling to Reasoning](../reproductions/2607.18199-ppl-factory/README.md) | McGill University，2026-07-20 | 未发现官方代码 | `ppl-factory` |
 | 预训练与数据 | [OpenLanguageModel: Readable and Composable Small-Language-Model Pretraining for Education and Research](../reproductions/2607.16669-open-language-model/README.md) | Indian Institute of Technology Madras，2026-07-18 | [已开源](https://github.com/openlanguagemodel/openlanguagemodel) | `open-language-model` |
 | 注意力与长上下文 | [Looped Latent Attention: Cross-Loop KV Compression for Looped Transformers](../reproductions/2607.15456-looped-latent-attention/README.md) | University of Maryland / Meta AI，2026-07-16 | 未发现官方代码 | `looped-latent-attention` |
+| 多模态基础模型 | [SeeSE3: Emergence of 3D Space in Vision Features](2607.14228-seese3/README.md) | Google DeepMind，2026-07-15 | [原作者入口](https://github.com/google-deepmind/seese3)；Official repository initial commit27978a6f0c92296dbeb0e938ad91dec4fd3cab1e dated2026-11-30T11:04:39Z; fresh source release, not new original publication. | `seese3`：仅低成本组件，完整实验不复现 |
 | 多语言推理与评估 | [Cross-Lingual Exploration for Parametric Knowledge](2606.24579-cross-lingual-exploration/README.md) | The Hebrew University of Jerusalem，2026-06-23 | 未发现官方代码 | 计划键 `cross-lingual-exploration`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 注意力与长上下文 | [MiniMax Sparse Attention](../reproductions/2606.13392-minimax-sparse-attention/README.md) | MiniMax，2026-06-11 | [已开源](https://github.com/MiniMax-AI/MSA) | `minimax-sparse-attention` |
 | 持续学习 | [Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories](2606.03979-sleep-lti/README.md) | Google Research，2026-06-02 | 未发现官方代码 | `sleep-lti`：仅低成本组件，完整实验不复现 |

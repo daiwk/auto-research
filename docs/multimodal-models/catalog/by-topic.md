@@ -91,6 +91,10 @@
 
 - 2026-11-13 · [FEND: Far-End Detection in Outbound Voice AI Calls](../../multimodal-models/2611.18050-fend-protocol/README.md)（`fend-protocol`）：外呼语音系统要区分真人、语音信箱、IVR和另一个AI。误把真人当自动系统会切断有效对话，因此不能只优化AI检测AUC。FEND并行读音频、流式ASR和既有对话模型的工具事件：STFT提示音、多语种关键词、LLM voicemail／IVR工具，以及依赖首轮词间时序的AI节奏分类。工具沿用运行中的对话模型，不等于这里已经实现了“零成本LLM检测”。
 
+## 跨模态对齐与检索
+
+- 2023-05-24 · [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../multimodal-models/2305.14725-ameli/README.md)（`ameli`）：同名商品可能仅颜色、显存或容量不同。本文以评论文本/图片指向实体，知识库实体同时有描述、图片和结构化属性。第一阶段用 SBERT/CLIP 检索；第二阶段把属性与评论配对送 DeBERTa NLI、再融合适配后的视觉分数和检索分数。属性抽取用 OCR、字符串匹配、ChatGPT 与 GPT-2，但这些工具不是 NLI/视觉核心的替代品。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## 跨模态连接器与冻结骨干
 
 - 2023-01-30 · [BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models](../../reproductions/2301.12597-blip2/README.md)（`blip2`）：BLIP-2 冻结已有视觉 encoder 和 LLM，只训练轻量 Q-Former。固定数量的可学习 query 通过 cross-attention 从视觉 token 提取与语言最相关的信息；第一阶段做图文表征学习，第二阶段将 query 输出投影成冻结 LLM 的 soft visual prompt。

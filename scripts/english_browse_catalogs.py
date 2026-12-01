@@ -71,6 +71,36 @@ def _label_map(raw: str) -> dict[str, str]:
 
 
 _LABELS = _label_map("""
+粗排与精排 = Pre-ranking and ranking
+视觉on-policy自蒸馏 = Visual on-policy self-distillation
+区域min-max = Regional min-max
+梯度解耦 = Gradient decoupling
+自我改进接纳 = Self-improvement acceptance
+分类退化底线 = Per-category regression floors
+认证评估 = Certified evaluation
+升级审计 = Update audits
+精确McNemar = Exact McNemar
+保判决提前停止 = Decision-preserving early stopping
+主动评测 = Active evaluation
+序贯检验 = Sequential testing
+错误预算 = Error budgets
+模型排名 = Model ranking
+视觉几何探针 = Visual geometry probes
+冻结表征 = Frozen representations
+latent导航 = Latent navigation
+Agent评测 = Agent evaluation
+多轮澄清 = Multi-turn clarification
+行为约束 = Behavioral constraints
+评分完整性 = Scoring completeness
+代码证明共同演化 = Code-proof co-evolution
+非空洞审计 = Non-vacuity audits
+研究成本 = Research cost
+逻辑步骤潜状态 = Logical-step latent states
+JEPA转移监督 = JEPA transition supervision
+自适应halting = Adaptive halting
+JEV决策模型 = JEV decision models
+视觉几何探针与冻结表征 = Visual geometry probes and frozen representations
+L1 CPU算子；不加载Qwen/OpenJev，完整实验不复现 = L1 CPU kernels; no Qwen/OpenJev loading; full experiments not reproduced
 卷积与局部混合 = Convolution and local mixing
 决策模型与LLM协作 = Decision-model and LLM cooperation
 L1 CPU控制核；不调用Jev或LLM，完整Agent评测不复现 = L1 CPU control kernel; no Jev or LLM calls; full agent evaluation not reproduced

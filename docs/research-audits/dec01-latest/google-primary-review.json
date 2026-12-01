@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "metadata_pool": ".cache/dec01-latest/metadata-pool.json",
+  "announcement_pool": ".cache/dec01-latest/announcement-pool.json",
+  "scope": "Bounded Google-priority title/author/explicit-abstract institution-signal screening of root's3541metadata records, plus current official landing-page/repository-event comparison against Nov30. Full primary method/cost review of four explicitly accepted papers only. Not full-method closure of3541records, all Google publications or22pushed repositories.",
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "announcement_dates_inferred": false,
+  "source_receipts": [
+    {
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-research+created%3A2026-11-30..2026-12-01&per_page=100",
+      "capture": ".cache/dec01-latest/google/google-research-created.json",
+      "status": "captured",
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+      "bytes": 73,
+      "capture_finished_at": "2026-12-01T06:43:52.725912+00:00"
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-research+pushed%3A2026-11-30..2026-12-01&per_page=100",
+      "capture": ".cache/dec01-latest/google/google-research-pushed.json",
+      "status": "captured",
+      "sha256": "5b6d3d1b290c500011f66e1cb134352b2423bdf6984396ae744b0719baa760cd",
+      "bytes": 59687,
+      "capture_finished_at": "2026-12-01T06:43:55.524088+00:00"
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-deepmind+created%3A2026-11-30..2026-12-01&per_page=100",
+      "capture": ".cache/dec01-latest/google/google-deepmind-created.json",
+      "status": "captured",
+      "sha256": "eec97c97497c603e6155f7162c7cf023d7a4cfc53fa85f39082236b152431486",
+      "bytes": 6601,
+      "capture_finished_at": "2026-12-01T06:43:53.428566+00:00"
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=is%3Apublic+org%3Agoogle-deepmind+pushed%3A2026-11-30..2026-12-01&per_page=100",
+      "capture": ".cache/dec01-latest/google/google-deepmind-pushed.json",
+      "status": "captured",
+      "sha256": "895a2db007ff646ebf745f0447755d2caa85979fc222060ed9e0b124dad79f9f",
+      "bytes": 86273,
+      "capture_finished_at": "2026-12-01T06:43:35.741201+00:00"
+    },
+    {
+      "url": "https://api.github.com/repos/google-research/google-research/commits?since=2026-11-30T00%3A00%3A00Z&per_page=100",
+      "capture": ".cache/dec01-latest/google/google-monorepo-commits.json",
+      "status": "captured",
+      "sha256": "140b53923e7eaf1a2d25f83d27ea0d76f6d4ce1ff66be04ad1aa9685a66e9faa",
+      "bytes": 19787,
+      "capture_finished_at": "2026-12-01T06:43:52.925599+00:00"
+    },
+    {
+      "url": "https://research.google/blog/",
+      "capture": ".cache/dec01-latest/google/google-blog.html",
+      "status": "captured",
+      "sha256": "843ce6c23c3a071ac6fb93eb88c3132c3d17a72e6951dd057efee4b31c4b0602",
+      "bytes": 181639,
+      "capture_finished_at": "2026-12-01T06:43:54.278149+00:00"
+    },
+    {
+      "url": "https://research.google/pubs/",
+      "capture": ".cache/dec01-latest/google/google-pubs.html",
+      "status": "captured",
+      "sha256": "5e30d37e2086790368b9532970ffb0aeada109a757a81beba7786fd5e468d28e",
+      "bytes": 324016,
+      "capture_finished_at": "2026-12-01T06:43:53.975640+00:00"
+    },
+    {
+      "url": "https://deepmind.google/research/publications/",
+      "capture": ".cache/dec01-latest/google/deepmind-pubs.html",
+      "status": "captured",
+      "sha256": "42d1588d35ecacdd18a4cbc3f591cedda71ca82f6f8aeeecddfb077c4283ef58",
+      "bytes": 143232,
+      "capture_finished_at": "2026-12-01T06:43:52.959023+00:00"
+    },
+    {
+      "url": "https://deepmind.google/blog/",
+      "capture": ".cache/dec01-latest/google/deepmind-blog.html",
+      "status": "captured",
+      "sha256": "0b9f716b25e1923737925a1749618b3bf29370e835b23b8c30b578f8de150e81",
+      "bytes": 29811,
+      "capture_finished_at": "2026-12-01T06:43:53.679254+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/",
+      "capture": ".cache/dec01-latest/google/google-deepmind-announcements.html",
+      "status": "captured",
+      "sha256": "f36db2a1dec40bc19b6e2b2070c3b1b0d32276f39fd82b66dc7846cb2f5590fe",
+      "bytes": 364666,
+      "capture_finished_at": "2026-12-01T06:43:54.325118+00:00"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.36603v1",
+      "capture": ".cache/dec01-latest/google/2611.36603v1.pdf",
+      "status": "captured",
+      "sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
+      "bytes": 1691773,
+      "capture_finished_at": "2026-12-01T06:52:59.531247+00:00"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2607.14228v1",
+      "capture": ".cache/dec01-latest/google/2607.14228v1.pdf",
+      "status": "captured",
+      "sha256": "5be5090aeb18ad52b7b94b82072f7339c0be0d1d31bcb25c9c2fa1adb521db55",
+      "bytes": 5624452,
+      "capture_finished_at": "2026-12-01T06:53:36.189732+00:00"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.37957v1",
+      "capture": ".cache/dec01-latest/google/2611.37957v1.pdf",
+      "status": "captured",
+      "sha256": "6550081628b53ffa05c1b272e328f4f7e71b512c0be732045fa0cc3ee926655d",
+      "bytes": 2345091,
+      "capture_finished_at": "2026-12-01T06:53:13.335655+00:00"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2605.23109v2",
+      "capture": ".cache/dec01-latest/google/2605.23109v2.pdf",
+      "status": "captured",
+      "sha256": "92f5dff367f02406e9a7ef97fc22300844065978283c96091dce8e2f38e60206",
+      "bytes": 1926521,
+      "capture_finished_at": "2026-12-01T07:07:06.212177+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/seese3/27978a6f0c92296dbeb0e938ad91dec4fd3cab1e/seese3/geometry.py",
+      "capture": ".cache/dec01-latest/google/seese3-geometry.py",
+      "status": "captured",
+      "sha256": "3be4369b8aad276408ecfdac583ac87b475dbb8c0fd57e0d800313ccc67aa923",
+      "bytes": 14200,
+      "capture_finished_at": "2026-12-01T07:28:27.755999+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/seese3/27978a6f0c92296dbeb0e938ad91dec4fd3cab1e/seese3/probes/topology.py",
+      "capture": ".cache/dec01-latest/google/seese3-topology.py",
+      "status": "captured",
+      "sha256": "e96462064986b649f833c3bfb3afd5bb537634f8c752194cb140b0cca4f1c830",
+      "bytes": 8626,
+      "capture_finished_at": "2026-12-01T06:58:14.321029+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/seese3/main/seese3/probes/adapter.py",
+      "capture": ".cache/dec01-latest/google/seese3-adapter.py",
+      "status": "captured",
+      "sha256": "750016cdf362e0503cbd66beeb5aaed97b504976fa165df116f2489b2a8c21ed",
+      "bytes": 11956,
+      "capture_finished_at": "2026-12-01T06:57:52.097365+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/seese3/main/docs/REPRODUCE.md",
+      "capture": ".cache/dec01-latest/google/seese3-reproduce.md",
+      "status": "captured",
+      "sha256": "e91448bc81bfeaa949d031a38df16cbd04b43fbbf7b9d52aab375b1d7a291da5",
+      "bytes": 7607,
+      "capture_finished_at": "2026-12-01T06:57:51.304600+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/seese3/main/docs/DATA.md",
+      "capture": ".cache/dec01-latest/google/seese3-data.md",
+      "status": "captured",
+      "sha256": "5a89e629ff43b1faa7a0974fafaff934294e8ac8213c853d361639b941eaba9d",
+      "bytes": 4392,
+      "capture_finished_at": "2026-12-01T06:57:52.003713+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/MultiVerse/2dbed79133752118d58a3ee367f3fa9f0fbac3c8/multiverse/results/summary.py",
+      "capture": ".cache/dec01-latest/google/multiverse-summary.py",
+      "status": "captured",
+      "sha256": "9f26147957858300bce3e0feed8b8a58d7733690cc2ebf848faca54752616cff",
+      "bytes": 11710,
+      "capture_finished_at": "2026-12-01T07:03:48.015308+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/MultiVerse/2dbed79133752118d58a3ee367f3fa9f0fbac3c8/multiverse/verification/scoring.py",
+      "capture": ".cache/dec01-latest/google/multiverse-scoring.py",
+      "status": "captured",
+      "sha256": "ccde6e438c87c76451805d2ef3c992e8e258e846a9fca18447589bc5fcf30f04",
+      "bytes": 43815,
+      "capture_finished_at": "2026-12-01T07:03:49.239943+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/MultiVerse/2dbed79133752118d58a3ee367f3fa9f0fbac3c8/multiverse/verification/verdicts.py",
+      "capture": ".cache/dec01-latest/google/multiverse-verdicts.py",
+      "status": "captured",
+      "sha256": "c826f0ad112af6dcdbfded06346f81931236e003da3f7bd4f8a18a536360a120",
+      "bytes": 8153,
+      "capture_finished_at": "2026-12-01T07:03:49.931213+00:00"
+    },
+    {
+      "url": "https://arxiv.org/html/2601.20154v5",
+      "capture": ".cache/dec01-latest/google/spectral-ghost-v5.html",
+      "status": "captured",
+      "sha256": "5a0a78e70170b0209244acc0e576e0222672cbabd1c975ae89666ec69d6f9272",
+      "bytes": 1832536,
+      "capture_finished_at": "2026-12-01T06:57:59.028939+00:00"
+    }
+  ],
+  "priority_source_summary": {
+    "official_landing_pages": 5,
+    "repository_queries": 4,
+    "monorepo_query": 1,
+    "google_research": {
+      "created": 0,
+      "pushed": 9
+    },
+    "google_deepmind": {
+      "created": 1,
+      "pushed": 13
+    },
+    "google_monorepo_commits": 6,
+    "google_pub_first_page_link_additions": 5,
+    "deepmind_publication_link_additions": 0,
+    "deepmind_blog_link_additions": 0,
+    "deepmind_announcement_link_additions": 0,
+    "interpretation": "Landing-page URL additions can be old titles returning to page1. Repository push/created times alone do not establish paper publication. One new official repo SeeSE3 identifies a historical paper."
+  },
+  "selected": [
+    {
+      "identity": "foundation-models:pairwise-eprocess-ranking",
+      "fixed_source": "https://arxiv.org/pdf/2611.36603v1",
+      "source_sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
+      "first_published_at": "2026-11-26T19:40:31Z",
+      "revision_updated_at": "2026-11-26T19:40:31Z",
+      "announced_on": "2026-11-30",
+      "captured_on": "2026-12-01",
+      "affiliation": "Google Research",
+      "organizations": [
+        "Google Research",
+        "University of Southern California"
+      ],
+      "read_locations": [
+        "fixedv1titlepage",
+        "Section3Eqs4/8–12/17",
+        "AppendixB.3Eq70/Algorithm1",
+        "Section4/Table2 and AppendixE/Table5"
+      ],
+      "decision": "CPU L1 named defining subcomponents; complete campaign terminal not reproduced for cost",
+      "cost_basis": "Table5每次ranking选择器约USD 22 / USD 70 / USD 280、2.6k/9.1k/4.4k调用；三dataset三runs仅选择器估约USD 1,116，尚未计生成、人类标注与其他arm。",
+      "local_limit": "CPU numerical PairEval, active proposal, capped two-budget allocation and cached sorter; no LLM/BLR predictor, real human preferences or model ranking campaign.",
+      "readme_sha256": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f"
+    },
+    {
+      "identity": "foundation-models:seese3",
+      "fixed_source": "https://arxiv.org/pdf/2607.14228v1",
+      "source_sha256": "5be5090aeb18ad52b7b94b82072f7339c0be0d1d31bcb25c9c2fa1adb521db55",
+      "first_published_at": "2026-07-15T18:00:31Z",
+      "revision_updated_at": "2026-07-15T18:00:31Z",
+      "announced_on": null,
+      "captured_on": "2026-12-01",
+      "affiliation": "Google DeepMind",
+      "organizations": [
+        "Google DeepMind"
+      ],
+      "read_locations": [
+        "fixedv1titlepage",
+        "Sections3–5Eq1–4",
+        "AppendixA.1/A.2",
+        "official topology/adapter/geometry code and costnotes"
+      ],
+      "decision": "CPU L1 named defining subcomponents; complete campaign terminal not reproduced for cost",
+      "cost_basis": "官方REPRODUCE.md估全5dataset250–300 A100 GPU-h，M1约15h、全层M4约40h、跨房12.5h；ScanNet需申请与非商用数据许可。",
+      "local_limit": "Actual CPU Siamese M4 training on supplied features, M1, body-frame SE3 and pseudoinverse; no visual encoder, image data, M2, layer sweep or visual capability claim.",
+      "readme_sha256": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a"
+    },
+    {
+      "identity": "agent-research:multiverse-scoring",
+      "fixed_source": "https://arxiv.org/pdf/2611.37957v1",
+      "source_sha256": "6550081628b53ffa05c1b272e328f4f7e71b512c0be732045fa0cc3ee926655d",
+      "first_published_at": "2026-11-27T18:59:57Z",
+      "revision_updated_at": "2026-11-27T18:59:57Z",
+      "announced_on": "2026-11-30",
+      "captured_on": "2026-12-01",
+      "affiliation": "Google DeepMind / UCL",
+      "organizations": [
+        "Google DeepMind",
+        "Google",
+        "UCL",
+        "Tel Aviv University",
+        "MLCommons"
+      ],
+      "read_locations": [
+        "fixedv1titlepage",
+        "Sections4.3–5.1",
+        "AppendixD/Everifier and failure contracts",
+        "author latest scoring.py and results/summary.py"
+      ],
+      "decision": "CPU L1 named defining subcomponents; complete campaign terminal not reproduced for cost",
+      "cost_basis": "12models×5harnesses×396validation×3runs=71,280scoredattempts，加Gemini用户与多维三票judge、独立容器和重试；非本地实测美元预算。",
+      "local_limit": "Recorded-verdict aggregation and applicability/complete-case denominator contract only; no actor, simulated services, user model, LLM verifier or gold replay.",
+      "readme_sha256": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4"
+    },
+    {
+      "identity": "agent-research:ids",
+      "fixed_source": "https://arxiv.org/pdf/2605.23109v2",
+      "source_sha256": "92f5dff367f02406e9a7ef97fc22300844065978283c96091dce8e2f38e60206",
+      "first_published_at": "2026-05-22T00:05:36Z",
+      "revision_updated_at": "2026-11-29T06:43:40Z",
+      "announced_on": null,
+      "captured_on": "2026-12-01",
+      "affiliation": "UC Berkeley",
+      "organizations": [
+        "UC Berkeley",
+        "Google",
+        "UC Santa Cruz"
+      ],
+      "read_locations": [
+        "fixedv2titlepage",
+        "Sections3–5",
+        "AppendixFaudit/nonvacuity",
+        "cost configuration"
+      ],
+      "decision": "Review-only; complete campaign terminal not reproduced for cost",
+      "cost_basis": "作者均值每spec6.9h / USD 106；7spec三runs按均值估144.9h / USD 2,226，另5-VMGoogleCloud分布式bench与多语言证明矩阵。",
+      "local_limit": "Review-only; no prover, actor, semantic-audit mock, experiment or executable operator.",
+      "readme_sha256": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c"
+    }
+  ],
+  "source_conflicts": [
+    {
+      "paper": "foundation-models:seese3",
+      "paper_equation": "fixedv1Eq1 uses fullSE3 log(Pa^-1Pb)",
+      "author_code": "initialcommit geometry.py::relative_pose_cam_to_cam returns inv(Pb)@Pa; pose_delta_6d concatenates rawtranslation andSO3log",
+      "local_decision": "Explicitly follow paperEq1, preserve counterexample; no author-code numerical parity or matched-table reproduction claim",
+      "documented_in_both_languages": true
+    },
+    {
+      "paper": "foundation-models:seese3",
+      "issue": "Captured fixedPDF has malformed figure streams and blank main-text pages in MuPDF extraction",
+      "resolution": "Byline visually checked on page1; method reviewed in fixedHTML; originalFigure1 recovered from its fixedHTML asset, sourceSHA retained; no blank screenshot passed as a figure"
+    },
+    {
+      "paper": "agent-research:multiverse-scoring",
+      "issue": "PDF internal date2026-10-2 and repository created_atNov15 are not verified original public dates",
+      "resolution": "Use verified arXiv first-publicationNov27T18:59:57Z; November30announcement separately. Publiccapture initialauthorcommitNov30 and latestscoringDec1 separately."
+    }
+  ],
+  "inherited_or_source_only_dispositions": [
+    {
+      "title": "GenFocal / Regional climate risk assessment from climate models using probabilistic machine learning",
+      "source": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
+      "source_event": "2026-11-30 blog",
+      "decision": "Historical title already in Oct12/15 source review, climate-specific outside current LLM/agent scope; not newly first-published or cost-deferred without review",
+      "inherited_from": "docs/research-audits/oct15-review-closure/google-source-review.json"
+    },
+    {
+      "title": "FabScore",
+      "source": "https://research.google/pubs/fabscore-fine-grained-evaluation-of-fabrications-in-automated-ai-research/",
+      "decision": "Historical duplicate returned to first-page listing, current URL remains placeholder. Existing exact-original-public-date exception is not reopened; no repeated OpenReview/API retry",
+      "inherited_from": "docs/paper-discovery-ledger.json#2026-11-04-priority-components",
+      "automatic_retry": false
+    },
+    {
+      "title": "CoDaS",
+      "source": "https://research.google/pubs/codas-ai-co-data-scientist-for-biomarker-discovery-via-wearable-sensors/",
+      "paper": "2604.14615",
+      "decision": "Historical official title/arXiv identity already captured Oct12/15; returned listing is not new identity. No automatic historical implementation."
+    },
+    {
+      "title": "Cached Summary Embeddings for Memory-Efficient EHR Inference",
+      "source": "https://research.google/pubs/cached-summary-embeddings-for-memory-efficient-ehr-inference-2/",
+      "decision": "First-page URL appearance only; clinical EHR prediction rather than assigned LLM/agent mechanism scope; no new-paper or full-method-DONE claim."
+    },
+    {
+      "title": "Spectral Ghost v5",
+      "source": "https://arxiv.org/html/2601.20154v5",
+      "decision": "Existingcatalogv4 hasnewv5metadata. Fixedv5 bylineGeorgiaTech/Harvard/UAlberta; noGoogle inference from authorname. Root notified for broader existing-revision screening; no fullv4v5diff completed by this owner."
+    }
+  ],
+  "fuse_source_fact_update": {
+    "identity": "agent-research:fuse-evaluator",
+    "source": "https://github.com/google-research/google-research/commit/2d2ab0b38af27aebc06361ff095b50eacf268ec0",
+    "released_at": "2026-11-30T10:51:45Z",
+    "code": "https://github.com/google-research/google-research/tree/2d2ab0b38af27aebc06361ff095b50eacf268ec0/user_mediated_social_reasoning",
+    "decision": "UpdatecurrentCNENauthor-codefacts only; preserve historical first-publication and prior frozen metrics, no oldalgorithm rerun",
+    "root_owned_spec_patch": {
+      "code": "https://github.com/google-research/google-research/tree/2d2ab0b38af27aebc06361ff095b50eacf268ec0/user_mediated_social_reasoning",
+      "code_status": "Official Google Research source released2026-11-30; verified2026-12-01, not executed locally"
+    },
+    "new_readme_sha256": "e818b3c910769b40ec4518534b20907f2159baeeeafdcaa331e574ac90904e57",
+    "learning_audit": {
+      "question_source": "docs/learning/questions/agent-research-evaluation.json",
+      "english_overlay": "docs/en/learning/translations/qa-agent-research-evaluation-0001-0016.json",
+      "read_levels": [
+        "basics",
+        "mechanism",
+        "comparison",
+        "implementation"
+      ],
+      "stale_code_unavailable_claims_found": 0,
+      "unexecuted_new_source_claimed_as_run": false,
+      "question_ids_changed": 0,
+      "question_answers_changed": 0,
+      "english_question_overlays_changed": 0,
+      "documentation_correction_deep_proposal": "deep-dive-proposals-google.json proposal5",
+      "upstream_fixed_readme": "https://raw.githubusercontent.com/google-research/google-research/2d2ab0b38af27aebc06361ff095b50eacf268ec0/user_mediated_social_reasoning/README.md",
+      "upstream_read_scope": "Official release identity;12LLMs,21kexamples,24kannotations,30scenario templates; defaultfewminutes doesnot establish completecampaigncost. No installation or execution.",
+      "upstream_readme_sha256": "31a489c1f03ec45113c9b9c026bc87a9a4c0334582aaed30b182c37dc4d97deb"
+    }
+  },
+  "checks": {
+    "component_test_command": "PYTHONPATH=src ../../.venv/bin/python -m pytest tests/test_dec01_google_components.py -q",
+    "passed": 48,
+    "formal_metrics_written_by_this_owner": false,
+    "formal_execution_pending_root": true,
+    "source_models_downloaded": 0,
+    "dataset_download_bytes": 0,
+    "paid_api_calls": 0,
+    "gpu_runs": 0,
+    "new_cpu_modules": 3,
+    "review_only_papers": 1,
+    "new_bilingual_readmes": 4,
+    "per_paper_questions": 16,
+    "english_question_units": 16,
+    "deep_dive_proposals": 5,
+    "original_figures_visually_inspected": true,
+    "shared_registry_or_evolve_changes": 0,
+    "authored_structure_validation": {
+      "command": "../../.venv/bin/python .cache/dec01-latest/google/validate_authored.py",
+      "papers": 4,
+      "questions": 16,
+      "deep_proposals": 5,
+      "status": "passed",
+      "diff_check": "git diff --check passed"
+    },
+    "new_paper_deep_dive_proposals": 4,
+    "documentation_correction_deep_dive_proposals": 1
+  },
+  "limitations": [
+    "Author-name matching is candidate flagging, not institution evidence; only fixed bylines establish selected affiliations.",
+    "Only current landing-page lists were compared, not every publication pagination or all historical institution output.",
+    "Not every pushed repository was method-reviewed; generic infrastructure/topic metadata was screened, and no absence claim follows.",
+    "No DeepXiv, model/checkpoint/data download, paidAPI, expensive probes, GPU execution or oldexception automatic retry.",
+    "The publicweb route failed for API search; directlightweightpublicHTTPS succeeded. One invalid guessed topologycommit URL returned404, then the exact verified commitURL succeeded; no unavailable-source inference was made."
+  ],
+  "cleanup": {
+    "scope": "Seven disposable full-page/first-page PNG previews generated by this owner, removed after visual inspection; exact files listed in tool receipt",
+    "reclaimed_allocated_kib": 1328,
+    "retained": "Fixed PDFs/HTML/author-source captures, source fingerprints, extracted figure assets/provenance, validation/code/docs; no model/data cache, checkpoints, other agents' files or active directory removed",
+    "remaining_google_cache": "23MiB approximate du"
+  }
+}

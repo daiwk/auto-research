@@ -7,7 +7,7 @@ hide:
 
 # 按需计算：专家、弹性深宽与查表记忆
 
-[基础模型](index.md) / 112 个问题 · 28 篇论文
+[基础模型](index.md) / 116 个问题 · 29 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">112 个问题 · 28 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">116 个问题 · 29 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:step-jepa" data-paper-title="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models 基础模型 MBZUAI / NICT, Japan 2026-11-30 普通CoT逐token写过程；固定预算latent CoT可以省文本，却未必直接监督每一步语义转移。StepJEPA把每个逻辑步骤编码为个潜向量，由同一个严格因果Transformer兼任step encoder、latent predictor、step decoder和answer readout。角色embedding与结构化因果mask区分职责，不是另训练四套backbone。 成本过高，不复现（审查 DONE）。任何读gold计划的fixture只能是诊断，不是本方法的能力实现。仅论文审查；成本过高，不复现（审查 DONE）。没有本地算法、模型、loss fixture、operator、GPU运行或能力指标；adapter: null，不自动重试。只完成方法、配置、成本与边界审查。没有下载训练集/checkpoint、创建19M模型或跑loss示意来充数。未产生任何本地准确率、latency或GPU验证回执，也不进入Evolve。StepJEPA的训练gold步骤与推理潜链明确分开；任何读gold计划的fixture只能是诊断，不是本方法的能力实现。  逻辑步骤潜状态 JEPA转移监督 自适应halting 基础模型 按需计算：专家、弹性深宽与查表记忆 StepJEPA比固定数量latent CoT多监督了什么？ 每个逻辑步骤先编码成潜块，predictor直接匹配下一步stop-gradient目标，并学习何时完成；不是只靠最终答案间接要求若干latent有用。四角色共享因果Transformer，不是四模型。 教学例：算式3乘7、再乘4、再除12形成三次语义状态转移，而不是预先强塞六个无明确步骤目标的latent。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<span id="paper-foundation-models-step-jepa-35ce872f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-02c92bd40f2df0e8">StepJEPA比固定数量latent CoT多监督了什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Astep-jepa">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · MBZUAI / NICT, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个逻辑步骤先编码成潜块，predictor直接匹配下一步stop-gradient目标，并学习何时完成；不是只靠最终答案间接要求若干latent有用。四角色共享因果Transformer，不是四模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：算式3乘7、再乘4、再除12形成三次语义状态转移，而不是预先强塞六个无明确步骤目标的latent。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40377v1">原论文</a> · <a href="../../../../foundation-models/2611.40377-step-jepa/">实现解读</a> · <a href="#qa-02c92bd40f2df0e8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:step-jepa" data-paper-title="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models 基础模型 MBZUAI / NICT, Japan 2026-11-30 普通CoT逐token写过程；固定预算latent CoT可以省文本，却未必直接监督每一步语义转移。StepJEPA把每个逻辑步骤编码为个潜向量，由同一个严格因果Transformer兼任step encoder、latent predictor、step decoder和answer readout。角色embedding与结构化因果mask区分职责，不是另训练四套backbone。 成本过高，不复现（审查 DONE）。任何读gold计划的fixture只能是诊断，不是本方法的能力实现。仅论文审查；成本过高，不复现（审查 DONE）。没有本地算法、模型、loss fixture、operator、GPU运行或能力指标；adapter: null，不自动重试。只完成方法、配置、成本与边界审查。没有下载训练集/checkpoint、创建19M模型或跑loss示意来充数。未产生任何本地准确率、latency或GPU验证回执，也不进入Evolve。StepJEPA的训练gold步骤与推理潜链明确分开；任何读gold计划的fixture只能是诊断，不是本方法的能力实现。  逻辑步骤潜状态 JEPA转移监督 自适应halting 基础模型 按需计算：专家、弹性深宽与查表记忆 只实现步骤MSE是否保留了论文定义算法？ 没有。还需共享因果mask、步骤pooling/LN、两端SIGReg、重建、halting、答案与多步self-rollout。目标detach但context潜状态保梯度；推理不看gold步骤。SIGReg不是简单均值方差正则。 教学例：给predictor直接喂gold下一步会让MSE很好看，却违反推理信息合同，不能称latent reasoning成功。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3e35a64f4402f2fa">只实现步骤MSE是否保留了论文定义算法？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Astep-jepa">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · MBZUAI / NICT, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。还需共享因果mask、步骤pooling/LN、两端SIGReg、重建、halting、答案与多步self-rollout。目标detach但context潜状态保梯度；推理不看gold步骤。SIGReg不是简单均值方差正则。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：给predictor直接喂gold下一步会让MSE很好看，却违反推理信息合同，不能称latent reasoning成功。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40377v1">原论文</a> · <a href="../../../../foundation-models/2611.40377-step-jepa/">实现解读</a> · <a href="#qa-3e35a64f4402f2fa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:step-jepa" data-paper-title="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models 基础模型 MBZUAI / NICT, Japan 2026-11-30 普通CoT逐token写过程；固定预算latent CoT可以省文本，却未必直接监督每一步语义转移。StepJEPA把每个逻辑步骤编码为个潜向量，由同一个严格因果Transformer兼任step encoder、latent predictor、step decoder和answer readout。角色embedding与结构化因果mask区分职责，不是另训练四套backbone。 成本过高，不复现（审查 DONE）。任何读gold计划的fixture只能是诊断，不是本方法的能力实现。仅论文审查；成本过高，不复现（审查 DONE）。没有本地算法、模型、loss fixture、operator、GPU运行或能力指标；adapter: null，不自动重试。只完成方法、配置、成本与边界审查。没有下载训练集/checkpoint、创建19M模型或跑loss示意来充数。未产生任何本地准确率、latency或GPU验证回执，也不进入Evolve。StepJEPA的训练gold步骤与推理潜链明确分开；任何读gold计划的fixture只能是诊断，不是本方法的能力实现。  逻辑步骤潜状态 JEPA转移监督 自适应halting 基础模型 按需计算：专家、弹性深宽与查表记忆 StepJEPA与Looped Latent Attention的latent分别保存什么？ StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。 教学例：压缩两个loop的K/V不会自动提供乘法中间步骤target；给出步骤target也不会自动兑现KV压缩。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-295deafbba668ff0">StepJEPA与Looped Latent Attention的latent分别保存什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Astep-jepa">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · MBZUAI / NICT, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：压缩两个loop的K/V不会自动提供乘法中间步骤target；给出步骤target也不会自动兑现KV压缩。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40377v1">原论文</a> · <a href="../../../../foundation-models/2611.40377-step-jepa/">实现解读</a> · <a href="#qa-295deafbba668ff0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:step-jepa" data-paper-title="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models 基础模型 MBZUAI / NICT, Japan 2026-11-30 普通CoT逐token写过程；固定预算latent CoT可以省文本，却未必直接监督每一步语义转移。StepJEPA把每个逻辑步骤编码为个潜向量，由同一个严格因果Transformer兼任step encoder、latent predictor、step decoder和answer readout。角色embedding与结构化因果mask区分职责，不是另训练四套backbone。 成本过高，不复现（审查 DONE）。任何读gold计划的fixture只能是诊断，不是本方法的能力实现。仅论文审查；成本过高，不复现（审查 DONE）。没有本地算法、模型、loss fixture、operator、GPU运行或能力指标；adapter: null，不自动重试。只完成方法、配置、成本与边界审查。没有下载训练集/checkpoint、创建19M模型或跑loss示意来充数。未产生任何本地准确率、latency或GPU验证回执，也不进入Evolve。StepJEPA的训练gold步骤与推理潜链明确分开；任何读gold计划的fixture只能是诊断，不是本方法的能力实现。  逻辑步骤潜状态 JEPA转移监督 自适应halting 基础模型 按需计算：专家、弹性深宽与查表记忆 19M很小，为何本轮仍不启动最小训练试一下？ 作者最小单A100已测1.10小时/arm，多对照多seed成为数小时campaign；更大GSM8k约260–337GPU-h且多卡，代码尚待审批。已有只读成本证据足够终态不复现，不用探跑或假loss核填空。 教学例：一臂1.10小时不等于五个方法乘三个seed仍只用1.10小时；不能以模型参数少忽略总计划。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-dca245a8945df22a">19M很小，为何本轮仍不启动最小训练试一下？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Astep-jepa">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · MBZUAI / NICT, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>作者最小单A100已测1.10小时/arm，多对照多seed成为数小时campaign；更大GSM8k约260–337GPU-h且多卡，代码尚待审批。已有只读成本证据足够终态不复现，不用探跑或假loss核填空。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一臂1.10小时不等于五个方法乘三个seed仍只用1.10小时；不能以模型参数少忽略总计划。</p>
+<p class="ar-learning-sources">依据：本地复现与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40377v1">原论文</a> · <a href="../../../../foundation-models/2611.40377-step-jepa/">实现解读</a> · <a href="#qa-dca245a8945df22a">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:smart-model-routing" data-paper-title="Smart Model Routing for Order-of-Magnitude LLM Cost Reduction" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="Smart Model Routing for Order-of-Magnitude LLM Cost Reduction 基础模型 Independent Researcher 2026-11-11 本文研究应用层在多个完整模型/endpoint 之间选路，不是 MoE 内部 token→expert，也不是同一模型副本的负载均衡。核心问题是：在可接受质量下，让每个请求尽量使用便宜模型，同时计入 router、checker、被拒绝的小模型调用和长难题的额外 token 成本。作者区分 calibration 与 discrimination：所有请求都预测“便宜模型 90% 正确”可以完全校准，却无法辨别哪一条会错。 高成本完整矩阵标注不复现。状态：CPU L1 成本/策略算术组件，diagnostic only；不是训练好的 router，不发送真实模型请求。“10×”是条件化分析，不是本地或生产收益。完整模型/API 与跨任务实验不运行；高成本完整矩阵标注不复现。本地只实现影子价格 argmin、输入/输出 token 计费、frontier 最小份额、token 偏斜修正、K 阶段 cascade 成本、严格两阶段 breakeven 和条件质量求和。terminal stage 必须接受；负成本、无穷值、越界概率会拒绝。影子价格不由 test 选择，接口不接收 gold 答案。  推理与系统效率 模型选择与条件计算 基础模型 按需计算：专家、弹性深宽与查表记忆 Smart Model Routing和Switch Transformer的router是同一种东西吗？ 不是。本文在应用层选择完整模型endpoint，支付router/checker和每次推理费用；Switch在单个网络内部把token送给专家，关心激活参数和专家负载。两个层级的成本和质量约束不能混用。 教学例：选小LLM还是frontier是外部路由；同一个LLM中选expert3不等于省掉整个frontier API调用。 2026-11-18">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
 <span id="paper-foundation-models-smart-model-routing-6b2b5ae9" class="ar-learning-paper-anchor"></span>

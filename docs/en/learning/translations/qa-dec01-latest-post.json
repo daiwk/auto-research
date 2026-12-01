@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:tame/mean-gain-not-category-floor": {
+      "source_sha256": "d2bfaedad0adbc80c7de6eb4cd4553bde782ced6ab537af0c69d1f6a667deb93",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a category be forgotten while the average improves every round?",
+        "answer": "The average permits category trade-offs. Incumbent checks limit one-step loss, which can accumulate. Fixed start and nondecreasing record anchors protect the initial and best historical levels respectively.",
+        "example": "Teaching example: (.75,0)→(.625,.5)→(.5,.875) improves the average. An incumbent tolerance of .125 accepts both; the start gate rejects the second."
+      }
+    },
+    "qa/agent-research:tame/margin-and-secrecy-assumptions": {
+      "source_sha256": "1a26382aa075ff2160e00ca75458b850c97d9fe9ea9193445762b385de687b33",
+      "reviewed": true,
+      "fields": {
+        "question": "Do two gates automatically confer the paper's high-probability guarantee?",
+        "answer": "No. The margin must exceed nu. Fresh items are iid and drawn after fixing candidates; independent categories support the mean bound. Reuse exposes only acceptance bits and refreshes after a bounded acceptance count. A formula kernel cannot authenticate these conditions.",
+        "example": "Teaching example: exposing certification scores and failures to the editor violates bit-only reuse assumptions even if eta and tau remain unchanged."
+      }
+    },
+    "qa/agent-research:tame/anchor-versus-current-fallback": {
+      "source_sha256": "6944789ec708de43dd4b62f56eba8c23bca069d613d0fb4ac550aa52b1c74c5d",
+      "reviewed": true,
+      "fields": {
+        "question": "Is TAME's start anchor the same as founder fallback in Safety Must Survive?",
+        "answer": "No. TAME checks externally scored candidate floors. The fallback protocol revalidates current conditions and executes the founder when no candidate is usable. An anchor neither runs a verifier nor supplies a fallback.",
+        "example": "Teaching example: all programs fail a new environment's safety check. A TAME score anchor cannot create a safe program; founder fallback still needs an executable validated path."
+      }
+    },
+    "qa/agent-research:tame/theory-core-not-se-experiment": {
+      "source_sha256": "0c692e7bd8e204d5596c3f7fb146a4ad14046d4eccc5c7d537ae18842624cd14",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a passing local step reproduce Reasoning Gym prompt optimization?",
+        "answer": "No. It implements main-text equal-weight rules and error bounds, not Qwen editing, task sampling or appendix standard-error-adjusted experiments. Author runs take 2–8 hours each; the campaign is cost-terminal. Mathematical checks do not manufacture confidence or capability scores.",
+        "example": "Teaching example: supplied scores (.8,.1) verify nondecreasing records, not that a model actually solves multiplication."
+      }
+    },
+    "qa/post-training:hybrid-certified/winner-optimism-negative-gain": {
+      "source_sha256": "77154ff5a58e33d24d1113b223967288b1932c24e12c43cde3e3278f369276e3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can optimistic parent selection protect an upgrade audit?",
+        "answer": "The audit uses child minus parent, so parent optimism enters negatively and can create conservative drag. Validity rests on an exact proof under iid binary rows, max-score parent selection, fixed ties and preassigned children, not that intuition alone.",
+        "example": "Teaching example: a parent scores .9 on validation but is truly .8; a child scores .85. Reused gain is -.05, making promotion harder, without validating arbitrary adaptive children."
+      }
+    },
+    "qa/post-training:hybrid-certified/completion-not-repeated-p-testing": {
+      "source_sha256": "5b5ddc008eac2299e4a37868f33e3606e41000fa35abf901d64669cea6724183",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do completion certificates need no additional significance spending?",
+        "answer": "They bound all attainable completions and stop only when the fixed-endpoint action is inevitable. This is not repeated threshold testing. Unread parent-zero rows can repair, parent-one rows can regress, and fresh pairs permit either sign.",
+        "example": "Teaching example: five repairs and zero regressions give p=1/32. With one unread parent-one row, worst-case p=7/64, so early acceptance is not certified."
+      }
+    },
+    "qa/post-training:hybrid-certified/iid-mcnemar-versus-cluster-bootstrap": {
+      "source_sha256": "8b6fb0a6c23362f48f1cc93ba31d2e7721586c6e451f6dc32905dc1ea8002417",
+      "reviewed": true,
+      "fields": {
+        "question": "Does HybridCertified's exact guarantee directly cover correlated task clusters?",
+        "answer": "No. Certified Selective Automation uses task-cluster bootstrap for automation-region risk. Hybrid tests an upgrade null on iid binary parent-child rows. Arbitrary within-row candidate dependence does not permit correlated rows.",
+        "example": "Teaching example: ten paraphrases of one task are not ten independent rows; a full binomial tail does not fix the effective sample-size problem."
+      }
+    },
+    "qa/post-training:hybrid-certified/preassigned-child-replay-boundary": {
+      "source_sha256": "ad526e68d9510343d1f436fc028d6729256944f8b9c787bd867f16f5a19d45f7",
+      "reviewed": true,
+      "fields": {
+        "question": "Does exact testing retain 5% control after selecting the child on S?",
+        "answer": "Not generally. The paper's 19-item counterexample has exact false-upgrade probability 20531654/387420489, above .05. Frozen-array replay only recomputes existing observations: select parents on S and read T after decisions, without test-selected budgets.",
+        "example": "Teaching example: two boundary-null children specialize in a/b item types. Selecting the better child on S combines chance advantages and inflates acceptance."
+      }
+    },
+    "qa/post-training:add-opd/student-mass-masks-conditional-error": {
+      "source_sha256": "57dc6e1606eea8eb4229c78ae2c1d4a0cf1354077378143bab52e60eff25461b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can large conditional disagreement receive weak reverse-KL supervision?",
+        "answer": "Conditional regional KL is multiplied by student regional mass. Tiny mass masks internal discrepancies, and mass changes can reduce the penalty without correcting conditional probabilities.",
+        "example": "Teaching example: conditional KL 2 with student mass .01 contributes only .02; that does not mean the candidates are aligned."
+      }
+    },
+    "qa/post-training:add-opd/max-weight-stopgradient-not-all-detach": {
+      "source_sha256": "34ace3b2bf83cf890ec93fb8e5b03562b66a8fade5c767ea9e4b7c0707b2a045",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does ADD both maximize and detach regional weights?",
+        "answer": "The maximum solves the worst-case conditional loss over the mass-calibration interval. Detachment blocks direct weight reduction. Student mass calibration and conditional probabilities still receive gradients; teacher, top-K and sign memberships are fixed.",
+        "example": "Teaching example: wS=.02 and wT=.2 use a fixed .2 outer weight. Its direct decrease cannot reduce the conditional term, while mass calibration remains trainable."
+      }
+    },
+    "qa/post-training:add-opd/full-vocab-abstention-versus-regional-add": {
+      "source_sha256": "aea94863c93ee51eee1f303111ac0970da69416d6262485cd8016ae3fcffd0b3",
+      "reviewed": true,
+      "fields": {
+        "question": "Is ADD merely an equivalent decomposition of AbstentionOPSD's full reverse KL?",
+        "answer": "No. Original RKL decomposes with student masses; ADD substitutes lambda times detached maximum masses, changing the objective and gradients. It uses student top-K plus tail, unlike full-vocabulary, prompted-teacher, completion-equal AbstentionOPSD.",
+        "example": "Teaching example: original RKL and ADD can differ at the same position. Renormalizing top-K and dropping its tail creates yet another objective."
+      }
+    },
+    "qa/post-training:add-opd/empty-region-and-local-loss-boundary": {
+      "source_sha256": "83bcee81b72dac9bcf772a138544a7c9a074f56584a02607045650a823006061",
+      "reviewed": true,
+      "fields": {
+        "question": "Why handle identical distributions and empty sign regions explicitly?",
+        "answer": "An empty negative region makes all-negative-infinity logsumexp backward undefined, even if later masked. Empty regions must contribute zero with finite gradients. The kernel has no crops, teacher model or authenticated on-policy states and proves no visual capability.",
+        "example": "Teaching example: identical teacher/student distributions need zero loss and finite zero gradients, not an arbitrary epsilon that silently changes the objective."
+      }
+    },
+    "qa/foundation-models:step-jepa/step-transition-not-fixed-latent-budget": {
+      "source_sha256": "c63c967f2753214154e51475772f97fe78d45d60fe246b247b98aac02d9c5343",
+      "reviewed": true,
+      "fields": {
+        "question": "What does StepJEPA supervise beyond a fixed latent-CoT budget?",
+        "answer": "Logical steps become latent blocks with direct next-step stop-gradient targets and learned completion. Final-answer supervision alone does not impose those transitions. Four roles share one causal transformer rather than four models.",
+        "example": "Teaching example: 3×7, then ×4, then ÷12 supplies three semantic transitions instead of six fixed latent slots with no step targets."
+      }
+    },
+    "qa/foundation-models:step-jepa/jepa-sigreg-rollout-whole-algorithm": {
+      "source_sha256": "7fba5d685e10a5028f1506926976ce914b85b603071e362134a20b52013cff16",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a step-MSE function preserve the defining algorithm?",
+        "answer": "No. Shared causal masks, step pooling/LN, SIGReg on both sides, reconstruction, halting, answers and self-rollouts also matter. Targets detach while context latents retain gradients; inference sees no gold steps. SIGReg is not mere moment matching.",
+        "example": "Teaching example: feeding the gold next step to the predictor makes MSE look good while violating inference information boundaries."
+      }
+    },
+    "qa/foundation-models:step-jepa/reasoning-latents-versus-loop-kv": {
+      "source_sha256": "054aeeb1d946b82fca9670d5effb06815d1eba7cf55b813671146c48a52527b5",
+      "reviewed": true,
+      "fields": {
+        "question": "What do latents store in StepJEPA versus Looped Latent Attention?",
+        "answer": "StepJEPA represents semantic reasoning steps with transition/halting supervision. LLA compresses cross-loop K/V and reconstructs loop-specific caches. Shared weights do not erase the distinction between reasoning-state learning and cache redundancy control.",
+        "example": "Teaching example: compressing two loops' K/V supplies no multiplication-step target; step targets do not automatically compress K/V."
+      }
+    },
+    "qa/foundation-models:step-jepa/published-cost-no-probe-needed": {
+      "source_sha256": "4d22c1bb4bbc9fb74edab374e8091e91a2e4abeb06448ab8b4deeef2cda9e9e1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not try the smallest 19M run anyway?",
+        "answer": "Authors already measure 1.10 hours per A100 arm, making multiple controls/seeds an hours-long campaign. GSM8k needs about 260–337 GPU-hours and multiple devices; code awaits approval. Read-only cost evidence suffices for terminal deferral without probes or fake loss kernels.",
+        "example": "Teaching example: one 1.10-hour arm does not make five methods across three seeds cost 1.10 hours; parameter count is not total campaign cost."
+      }
+    }
+  }
+}

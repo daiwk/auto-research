@@ -1113,6 +1113,17 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:step-jepa",
+          "position": "单一严格因果Transformer以角色与mask兼任编码/预测/解码/答案，联合step JEPA、SIGReg、重建、halting和self-rollout训练；推理不读gold步骤。",
+          "tradeoff": "StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1148,6 +1159,14 @@
           "papers": [
             "foundation-models:deep-cross-attention",
             "foundation-models:rd-attnres"
+          ]
+        },
+        {
+          "title": "latent语义监督不等于loop缓存压缩",
+          "body": "LLA让共享loop的K/V进入低秩latent以减少缓存冗余；StepJEPA把逻辑步骤编码为可预测语义状态，用共享因果backbone、SIGReg、多步rollout与halting学习推理。词汇重叠不能让LLA缓存核替代StepJEPA，也不能用简单latent MSE省略其定义组件。19M单臂已1.10小时，完整多arm多seed和大配置明确过高；本轮只有原文审查，不制作没有模型的能力算子。",
+          "papers": [
+            "foundation-models:step-jepa",
+            "foundation-models:looped-latent-attention"
           ]
         }
       ],
@@ -1203,9 +1222,19 @@
             "foundation-models:deep-cross-attention",
             "foundation-models:rd-attnres"
           ]
+        },
+        {
+          "question": "StepJEPA与Looped Latent Attention的latent分别保存什么？",
+          "answer": "StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。",
+          "example": "教学例：压缩两个loop的K/V不会自动提供乘法中间步骤target；给出步骤target也不会自动兑现KV压缩。",
+          "id": "cross-dec01-step-jepa",
+          "papers": [
+            "foundation-models:step-jepa",
+            "foundation-models:looped-latent-attention"
+          ]
         }
       ],
-      "updated": "2026-11-24",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "foundation-models:adadsf",
         "foundation-models:blt",
@@ -1234,7 +1263,8 @@
         "foundation-models:telescopic-lm",
         "foundation-models:wide",
         "foundation-models:smart-model-routing",
-        "foundation-models:deep-cross-attention"
+        "foundation-models:deep-cross-attention",
+        "foundation-models:step-jepa"
       ],
       "updates": [
         {
@@ -1320,6 +1350,18 @@
             "foundation-models:deep-cross-attention": "a04f520759d0914ba4c5d624ec21617660ef1c3f52a39aec22b8430f772ac2d3",
             "foundation-models:rd-attnres": "4d60f1665f9c81ee267e18e423bc17e842efe332a4550f6f5f12c1b34c474684"
           }
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "foundation-models:step-jepa",
+            "foundation-models:looped-latent-attention"
+          ],
+          "source_revisions": {
+            "foundation-models:step-jepa": "df526e22a6192c20820db17987ec6bfa28f5a55c66e71c57eb6aa43eb2ad80fc",
+            "foundation-models:looped-latent-attention": "7ae31bde2489f4c6d5b2f15e7b4a9bd1753ffc570db37c04bbd2b294962456e5"
+          },
+          "summary": "latent语义监督不等于loop缓存压缩。 完整实验终态高成本，仅审查。"
         }
       ]
     },
@@ -1517,6 +1559,18 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:mobilellm-r2",
+          "position": "将数据混合、bridge数据、早期readiness校准和协议/轨迹对齐后训练联结；只作文献审查。",
+          "tradeoff": "Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1623,6 +1677,14 @@
           "body": "Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系，再选择未训练配比；Universal scaling law将偏移后的归一化轨迹和终点幂律组合，利用全部checkpoint联合约束尺度系数。两者都需要小规模观测，但分别改变训练看什么与预测给定family的进程。共同轨迹需要固定TPP、合适规模与schedule等条件，跨尺度共享R只是额外假设；不能把合成数据上的精确恢复当成真实LLM泛化。选参只用验证，目标尺度loss必须留到最终评分。完整多规模LLM/MMLM矩阵成本过高终态不复现，本地CPU曲线核不生成模型候选，也不进入Evolve。",
           "papers": [
             "foundation-models:universal-scaling",
+            "foundation-models:data-mixing-laws"
+          ]
+        },
+        {
+          "title": "混合配比预测不等于后训练就绪度",
+          "body": "Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候选，另用早期checkpoint的posttraining BFCL拟合冻结ridge。后者包括多次后训练校准成本，sampling lift也只是可触达额外正确率而非直接多样性指标。模板和学生状态教师改写与末端KL共同决定训练，不能用一个回归核或公开推理checkpoint冒充1.2T端到端链。完整128–256GPU campaign成本终态不复现。",
+          "papers": [
+            "foundation-models:mobilellm-r2",
             "foundation-models:data-mixing-laws"
           ]
         }
@@ -1768,9 +1830,19 @@
             "foundation-models:universal-scaling",
             "foundation-models:data-mixing-laws"
           ]
+        },
+        {
+          "id": "cross-dec01-mobilellm-r2",
+          "question": "Data Mixing Laws拟合的系数能直接给R2判断何时停止预训练吗？",
+          "answer": "不能。前者把域配比/规模映射到损失，后者用20个zero-shot分数及lift预测固定后训练后的工具能力。输入、目标与校准分布不同，不能交换回归系数。",
+          "example": "教学例：代码配比从20%到40%的loss变化，不等于同一混合checkpoint再做SFT后BFCL的增量。",
+          "papers": [
+            "foundation-models:mobilellm-r2",
+            "foundation-models:data-mixing-laws"
+          ]
         }
       ],
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "foundation-models:adamw4bit",
         "foundation-models:af-muon",
@@ -1811,7 +1883,8 @@
         "foundation-models:aimuon",
         "foundation-models:stablekl",
         "foundation-models:udvr",
-        "foundation-models:universal-scaling"
+        "foundation-models:universal-scaling",
+        "foundation-models:mobilellm-r2"
       ],
       "updates": [
         {
@@ -2009,6 +2082,18 @@
             "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
           },
           "summary": "补入Meta11月26日新首发Universal scaling law，区分配比干预与进程预测，明确共享family/offset假设和train/validation/test隔离；仅CPU L1曲线核，完整多尺度训练高成本不复现（审查 DONE）。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "foundation-models:mobilellm-r2",
+            "foundation-models:data-mixing-laws"
+          ],
+          "source_revisions": {
+            "foundation-models:mobilellm-r2": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
+            "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
+          },
+          "summary": "Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
         }
       ]
     },
@@ -3440,6 +3525,26 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:pairwise-eprocess-ranking",
+          "position": "对模型对维护重要性修正的双向e-process，按预测偏好主动选prompt，再将受控错误比较交给缓存排序器。",
+          "tradeoff": "ProEval用历史逐题GP估计总体分数；这里控制两两错误声明，不求总分后验。两者均不能看到未查询的目标标签，且都不把数值fixture当真实评测。",
+          "sections": [
+            "核心公式",
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ]
+        },
+        {
+          "paper": "foundation-models:seese3",
+          "position": "冻结特征上比较视觉/pose邻域，并实际训练共享非线性Poincaré投影，使局部相机运动由线性层读出。",
+          "tradeoff": "DetectorScope在外部SAE特征上训练可加稀疏检测头，归因精确到特征置零；SeeSE3检验局部几何可读出性。两者轻量head都不证明上游特征含义或因果能力。",
+          "sections": [
+            "核心公式",
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ]
         }
       ],
       "analysis": [
@@ -3602,6 +3707,22 @@
           "papers": [
             "foundation-models:conformal-unlearning",
             "foundation-models:fuse-verifiers"
+          ]
+        },
+        {
+          "title": "估计总体得分，与认证两两方向，需要不同的观测合同",
+          "body": "实读ProEval的经验协方差、BQ方差减少和目标分数按查询揭示接口。Pairwise Ranking则让prompt proposal和下注只依历史，Eq4整个因子乘p/q，保持目标分布下的序贯错误控制。下一题更有信息和最终排序全局最优不是同一个主张：偏好可循环，同一排序器的真胜者输出才是比较基准。Eq17双预算解针对估计log成本代理，gap加权不直接界定全局Q-regret。实际LLM选择器每ranking约22–280美元，CPU核正确不消除这部分成本。",
+          "papers": [
+            "foundation-models:pairwise-eprocess-ranking",
+            "foundation-models:proeval"
+          ]
+        },
+        {
+          "title": "读出探针的正确性，不能替代被读出特征的来源证据",
+          "body": "实读DetectorScope的有效token max-pool、训练集RMS、proximal L1及原尺度logit贡献。SeeSE3不同在于共享phi后差分及无bias W，读出对象是SE3运动而非文本检测标签。Siamese反对称性和伪逆投影是机制合同，不证明自然图像encoder有真实世界导航能力。固定v1 Eq1与官方初始释码存在方向和完整log/原平移冲突；本地显式选论文Eq1并保留反例，不能用作者表格暗示同协议重复。合成pose特征上的梯度更新不代替250–300 A100小时视觉矩阵。",
+          "papers": [
+            "foundation-models:seese3",
+            "foundation-models:detector-scope"
           ]
         }
       ],
@@ -3815,9 +3936,29 @@
             "foundation-models:conformal-unlearning",
             "foundation-models:fuse-verifiers"
           ]
+        },
+        {
+          "id": "cross-dec01-pairwise-eprocess-ranking",
+          "question": "能否把ProEval最不确定的一题直接当作Pairwise Ranking最省标签的一题？",
+          "answer": "不能。前者针对总体分数后验方差，后者针对偏好方向e-process的预期log增长，并承担proposal偏离p的KL成本。目标、先验和预算不同，需各自核对并保留未查询标签隔离。",
+          "example": "教学例：A/B在一题上很难分、π约0.5，可能是高不确定观察，却对迅速判定两者方向几乎无证据。",
+          "papers": [
+            "foundation-models:pairwise-eprocess-ranking",
+            "foundation-models:proeval"
+          ]
+        },
+        {
+          "id": "cross-dec01-seese3",
+          "question": "Siamese探针能回归pose，是否像DetectorScope精确归因一样证明了因果含义？",
+          "answer": "不能。前者说明在给定特征和split上局部运动可读出，后者说明池化特征置零的logit差可加；都没有自动证明原图或原文的因果干预效果。",
+          "example": "教学例：人为把pose写进向量可被探针解码，与把某SAE列置零后logit改变一样，只验证该表示接口，不证明移动相机会产生相同latent变化。",
+          "papers": [
+            "foundation-models:seese3",
+            "foundation-models:detector-scope"
+          ]
         }
       ],
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "foundation-models:activation-model-scanner",
         "foundation-models:combinatorial-watermark",
@@ -3849,7 +3990,9 @@
         "foundation-models:disco",
         "foundation-models:spot-bench",
         "foundation-models:hfe",
-        "foundation-models:conformal-unlearning"
+        "foundation-models:conformal-unlearning",
+        "foundation-models:pairwise-eprocess-ranking",
+        "foundation-models:seese3"
       ],
       "updates": [
         {
@@ -4099,6 +4242,30 @@
             "foundation-models:fuse-verifiers": "db9252a69f7df13458a0275206d6137bbc9ad0fbd671d3a4d96fe35da707d944"
           },
           "summary": "新增Google历史论文的11月26日v2修订审查，保留2月3日原始首发与未知公告日；区分噪声界/旧调整式冲突、评价judge与指标变化。仅高成本review-only，不做假verifier/quantile能力。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "foundation-models:pairwise-eprocess-ranking",
+            "foundation-models:proeval"
+          ],
+          "source_revisions": {
+            "foundation-models:pairwise-eprocess-ranking": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
+            "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
+          },
+          "summary": "新增Google11月26日首发、11月30日公告的两两序贯排名；实现CPU数值核，保留循环偏好、双预算代理和高费选择器边界。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "foundation-models:seese3",
+            "foundation-models:detector-scope"
+          ],
+          "source_revisions": {
+            "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
+            "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
+          },
+          "summary": "新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。"
         }
       ]
     }

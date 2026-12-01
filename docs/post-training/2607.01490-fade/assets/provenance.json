@@ -1,0 +1,18 @@
+{
+  "source_url": "https://arxiv.org/pdf/2607.01490v2",
+  "source_sha256": "bb1398344e333c8a8676c90ef934353d68a3c55c8459ea49f7169a18fbf7b455",
+  "asset_sha256": "302cc3d38bd67939e8b95e04503154a29dae72adaf76357e56cdea728ebe5f42",
+  "figure": "Figure 1",
+  "page": 2,
+  "crop_points": [
+    65,
+    58,
+    548,
+    226
+  ],
+  "render_scale": 2,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+  "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+}

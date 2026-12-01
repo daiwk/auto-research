@@ -7,7 +7,7 @@ hide:
 
 # 偏好与对齐：先看反馈长什么样
 
-[LLM 后训练](index.md) / 136 个问题 · 34 篇论文
+[LLM 后训练](index.md) / 140 个问题 · 35 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">136 个问题 · 34 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">140 个问题 · 35 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cafa" data-paper-title="Scoring What Matters: Exact Feedback Reduction for Language Model Comparison" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/preference-and-alignment" data-search="Scoring What Matters: Exact Feedback Reduction for Language Model Comparison LLM 后训练 Beijing Institute of Technology 2026-11-24 比较checkpoint常只需要分数差，而不需要每个绝对分数。相同回答的共同分数会在contrast中抵消，普通缓存仍可能多买一次不需要的反馈。CAFA先按请求的线性报告聚合精确scoring identity的系数，再决定评分支持；均值和普通样本协方差需要的支持不一定相同。 完整实验成本过高，不复现（审查 DONE）；CPU L1精确支持规划组件，diagnostic only；不是语言模型能力或真实judge节费实测。完整实验成本过高，不复现（审查 DONE）；无retry/evolve。本篇是11月24日首发的近期补漏，不是11月27日新发。plan_report执行Eq.2–4，输入完整decoded-response bank、任意线性系数矩阵与正prompt权重；用Fraction在除draw数前精确聚合，float按十进制拼写解释为有理数，无近零容差。identity为精确(prompt,text)，不归一化、不按token ID或语义合并。  报告驱动反馈采集 评测反馈预算 LLM 后训练 偏好与对齐：先看反馈长什么样 CAFA为什么能比普通缓存少买反馈？ 缓存只把同一评分输入的重复调用合成一次；CAFA还检查请求报告中该输入的系数是否完全抵消。若报告只要两个模型之差，共同回答的绝对分数就可能根本不需要。 教学例：base和update都答A，差值r(A)-r(A)=0；普通缓存仍买一次A，CAFA均值报告可零次。若追加base绝对分数，则A必须恢复。 2026-11-27">
@@ -1087,6 +1087,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如为省一次前向沿用上步系数，会变成陈旧近似，不能再声称当前梯度精确等价。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.15602v1">原论文</a> · <a href="../../../../post-training/2604.15602-group-dpo/">实现解读</a> · <a href="#qa-c09b70ec0aa149ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:phygdpo" data-paper-title="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/preference-and-alignment" data-search="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation LLM 后训练 Meta Superintelligence Labs / Johns Hopkins University 2025-12-31 生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。PhyGDPO 用真实视频作 winning case，多条生成视频作 losing group；以组式 Plackett–Luce 目标推导高效上界，结合 VLM 的语义/物理得分调权。LoRA-SR 在同一冻结 backbone 上切换参考/动作模式，省掉一份完整参考权重，不代表省掉参考前向。 完整实验成本过高，不复现（审查 DONE）。review_only。2025 年首发、当前 v6 的固定稿审查；完整实验成本过高，不复现（审查 DONE）。没有视频生成、VLM 打分、LoRA/损失夹具、指标或 Evolve 算子。只读固定论文与公开作者源码入口，不下载数据/权重、不生成视频、不接付费 VLM。没有用普通 sigmoid loss 或开关矩阵验证冒充已运行 PhyGDPO。  preference-and-alignment phygdpo LLM 后训练 偏好与对齐：先看反馈长什么样 为什么PhyGDPO不只从生成视频里挑最好的当胜者？ 生成组可能全都违反物理规律。论文用真实视频作胜者、生成组作负例提供外部物理监督，但真实视频正确性仍是数据假设，不是逐属性认证。 教学例：四个体操生成都多一条手臂，挑最不坏的仍会学错；真实运动视频提供不同监督来源。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 偏好与对齐：先看反馈长什么样</a></p>
+<span id="paper-post-training-phygdpo-ca652b43" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-239214cfcf99a87c">为什么PhyGDPO不只从生成视频里挑最好的当胜者？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aphygdpo">PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta Superintelligence Labs / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>生成组可能全都违反物理规律。论文用真实视频作胜者、生成组作负例提供外部物理监督，但真实视频正确性仍是数据假设，不是逐属性认证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：四个体操生成都多一条手臂，挑最不坏的仍会学错；真实运动视频提供不同监督来源。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2512.24551v6">原论文</a> · <a href="../../../../post-training/2512.24551-phygdpo/">实现解读</a> · <a href="#qa-239214cfcf99a87c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:phygdpo" data-paper-title="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/preference-and-alignment" data-search="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation LLM 后训练 Meta Superintelligence Labs / Johns Hopkins University 2025-12-31 生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。PhyGDPO 用真实视频作 winning case，多条生成视频作 losing group；以组式 Plackett–Luce 目标推导高效上界，结合 VLM 的语义/物理得分调权。LoRA-SR 在同一冻结 backbone 上切换参考/动作模式，省掉一份完整参考权重，不代表省掉参考前向。 完整实验成本过高，不复现（审查 DONE）。review_only。2025 年首发、当前 v6 的固定稿审查；完整实验成本过高，不复现（审查 DONE）。没有视频生成、VLM 打分、LoRA/损失夹具、指标或 Evolve 算子。只读固定论文与公开作者源码入口，不下载数据/权重、不生成视频、不接付费 VLM。没有用普通 sigmoid loss 或开关矩阵验证冒充已运行 PhyGDPO。  preference-and-alignment phygdpo LLM 后训练 偏好与对齐：先看反馈长什么样 单负例单时间训练为何还叫组式DPO？ 出发点是PL组概率，再先对时间作Jensen上界、再按alpha/gamma条件作可采样pair上界。高效损失来自这条推导，不是任意独立pair DPO与原组目标精确相等。 教学例：两个负例一起进入log(1+exp(a)+exp(b))，一般不等于两项log(1+exp)直接相加；上界需保留条件和权重。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 偏好与对齐：先看反馈长什么样</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-aa0f5e309f0749fd">单负例单时间训练为何还叫组式DPO？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aphygdpo">PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta Superintelligence Labs / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>出发点是PL组概率，再先对时间作Jensen上界、再按alpha/gamma条件作可采样pair上界。高效损失来自这条推导，不是任意独立pair DPO与原组目标精确相等。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个负例一起进入log(1+exp(a)+exp(b))，一般不等于两项log(1+exp)直接相加；上界需保留条件和权重。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2512.24551v6">原论文</a> · <a href="../../../../post-training/2512.24551-phygdpo/">实现解读</a> · <a href="#qa-aa0f5e309f0749fd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:phygdpo" data-paper-title="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/preference-and-alignment" data-search="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation LLM 后训练 Meta Superintelligence Labs / Johns Hopkins University 2025-12-31 生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。PhyGDPO 用真实视频作 winning case，多条生成视频作 losing group；以组式 Plackett–Luce 目标推导高效上界，结合 VLM 的语义/物理得分调权。LoRA-SR 在同一冻结 backbone 上切换参考/动作模式，省掉一份完整参考权重，不代表省掉参考前向。 完整实验成本过高，不复现（审查 DONE）。review_only。2025 年首发、当前 v6 的固定稿审查；完整实验成本过高，不复现（审查 DONE）。没有视频生成、VLM 打分、LoRA/损失夹具、指标或 Evolve 算子。只读固定论文与公开作者源码入口，不下载数据/权重、不生成视频、不接付费 VLM。没有用普通 sigmoid loss 或开关矩阵验证冒充已运行 PhyGDPO。  preference-and-alignment phygdpo LLM 后训练 偏好与对齐：先看反馈长什么样 复用DPO sigmoid和LoRA开关是否就复现PhyGDPO？ 没有。还需要真实/生成视频组、物理VLM调权、flow误差margin和相应采样；LoRA-SR共享参考backbone只省权重副本，不消除参考前向。 教学例：小矩阵开关可验证动作/参考两种数值，却不能生成物理正确的足球落脚与球轨迹。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 偏好与对齐：先看反馈长什么样</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-805cc914c51580e3">复用DPO sigmoid和LoRA开关是否就复现PhyGDPO？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aphygdpo">PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta Superintelligence Labs / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有。还需要真实/生成视频组、物理VLM调权、flow误差margin和相应采样；LoRA-SR共享参考backbone只省权重副本，不消除参考前向。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：小矩阵开关可验证动作/参考两种数值，却不能生成物理正确的足球落脚与球轨迹。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2512.24551v6">原论文</a> · <a href="../../../../post-training/2512.24551-phygdpo/">实现解读</a> · <a href="#qa-805cc914c51580e3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:phygdpo" data-paper-title="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/preference-and-alignment" data-search="PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation LLM 后训练 Meta Superintelligence Labs / Johns Hopkins University 2025-12-31 生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。PhyGDPO 用真实视频作 winning case，多条生成视频作 losing group；以组式 Plackett–Luce 目标推导高效上界，结合 VLM 的语义/物理得分调权。LoRA-SR 在同一冻结 backbone 上切换参考/动作模式，省掉一份完整参考权重，不代表省掉参考前向。 完整实验成本过高，不复现（审查 DONE）。review_only。2025 年首发、当前 v6 的固定稿审查；完整实验成本过高，不复现（审查 DONE）。没有视频生成、VLM 打分、LoRA/损失夹具、指标或 Evolve 算子。只读固定论文与公开作者源码入口，不下载数据/权重、不生成视频、不接付费 VLM。没有用普通 sigmoid loss 或开关矩阵验证冒充已运行 PhyGDPO。  preference-and-alignment phygdpo LLM 后训练 偏好与对齐：先看反馈长什么样 有公开重实现和部署新闻，为什么仍不跑完整实验或记录线上lift？ 公开代码不改变8H100六天主训练及视频采集/生成/打分成本。作者采用声明与demo没有受控生产流量、时长和lift；本轮只审查，不下载、不试训、不造A/B。 教学例：1.3B消融显存25.3GB不等于17k多seed视频和全部基线能在单卡短时完成。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 偏好与对齐：先看反馈长什么样</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-d6a3ba0de0af9ee3">有公开重实现和部署新闻，为什么仍不跑完整实验或记录线上lift？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aphygdpo">PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meta Superintelligence Labs / Johns Hopkins University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>公开代码不改变8H100六天主训练及视频采集/生成/打分成本。作者采用声明与demo没有受控生产流量、时长和lift；本轮只审查，不下载、不试训、不造A/B。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：1.3B消融显存25.3GB不等于17k多seed视频和全部基线能在单卡短时完成。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2512.24551v6">原论文</a> · <a href="../../../../post-training/2512.24551-phygdpo/">实现解读</a> · <a href="#qa-d6a3ba0de0af9ee3">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:benchmark-self-bias" data-paper-title="When LLMs Benchmark Themselves: Deconstructing Self-Bias in Automated Evaluation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/preference-and-alignment" data-search="When LLMs Benchmark Themselves: Deconstructing Self-Bias in Automated Evaluation LLM 后训练 Google 2025-09-30 Sec.2 Eq.1使用[segment,target,benchmark-role]的逐segment排名，先按segment平均，再diag−leave-self-out peers。原始分数方向必须明确，MetricX-QE越低越好。论文未公开ties细节，本地平均tie是显式约定；不把peer consensus当绝对真值，不在合成表上宣称真实模型有偏。 完整实验：成本过高，不复现（审查 DONE），不下载权重/数据、不自动重试。seed42/43/44并不把合成诊断变成真实能力评测。状态：独立 L1 数值/协议组件，diagnostic only；不代表真实LLM能力、训练收益或完整论文复现。完整实验：成本过高，不复现（审查 DONE），不下载权重/数据、不自动重试。此为用户指定的历史会议补漏，不是本日新发表。本地仅执行 self_bias 及配套数值协议。外部真实模型/数据观测是调用方前提，不由fixture伪造。  LLM评估与校准 自偏好与生成式benchmark LLM 后训练 偏好与对齐：先看反馈长什么样 自评偏差表中的target与benchmark-role分别是谁，哪一格才算自评？ target是被评价的模型，benchmark-role是用于评价它的模型角色；两轴相同时才是自评的对角格。固定同一个target，再比较自身角色与其他角色，才是在观察评价者变化，不能把不同target的成绩差直接叫自评偏差。 教学例子：模型甲回答、模型乙评价是非对角格；甲回答并由甲评价才是对角格，二者的被测对象应保持甲。 2026-10-27">

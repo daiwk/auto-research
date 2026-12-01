@@ -11,7 +11,7 @@
   "first_author": "Amir Taubenfeld",
   "first_author_affiliation": "Google Research / Hebrew University of Jerusalem / University of Cambridge",
   "published": "2026-09-15",
-  "code": null,
+  "code": "https://github.com/google-research/google-research/tree/2d2ab0b38af27aebc06361ff095b50eacf268ec0/user_mediated_social_reasoning",
   "adapter": "fuse-evaluator",
   "priority": "P0"
 }

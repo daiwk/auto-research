@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：准确打分、节省观测与解释预测
 
-[基础模型](../index.md) · 更新 2026-11-30 · 31 篇主题资料 / 23 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-01 · 33 篇主题资料 / 25 篇重点对照
 
 先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。
 
@@ -48,6 +48,8 @@ hide:
 | [Don&#x27;t Pause! Every prediction matters in a streaming video](../../../foundation-models/2604.24317-spot-bench/README.md) · [原始来源](https://arxiv.org/abs/2604.24317v2)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 纯CPU、stdlib的非对称timeliness、按原时间索引语义矩阵、开放slot逐时吸收与K关闭、加权P/R/F1。合成trace负控包括错误语义、空输出、7次重复超过K=5、多slot重叠和早晚惩罚；完美合成trace得1只是定义检查，不是任何Agent能力。无Ctrl-SPOT的持久query/CPU-GPU KV/检索/总结，无视频、LLM或付费judge调用，不接Evolve晋级。 | e-RWSC依据固定政策iid答案流，检验的是多数占优而非答案真实正确；SPOT的slot则用评测gold时间和显式语义匹配计及时性，不提供在线显著性证书。两者都可在输入完美时给出漂亮数值，但一个是采样分布假设下的停止证据，一个是给定trace的离线计分，不能混作模型能力。 |
 | [Humanity’s First Exam: Measuring the Reliability Floor of LLMs](../../../foundation-models/hfe/README.md) · [原始来源](https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在完整四题family上联合区分重复调用可靠性和表面变体稳健性；本地仅外部counts的组合估计与完整簇重采样。 | ProEval改变下一项观测和总分后验，HFE改变评价成功的事件。按失败可能性挑family后直接平均会改变估计对象；二者都不应把数学fixture当真实模型能力。 |
 | [Inference-time Unlearning Using Conformal Prediction](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [原始来源](https://arxiv.org/abs/2602.03787v2)<br>章节：背景与主要改动、核心公式、v2修订与论文结果、同主题比较与边界、完整实验与成本决定 | 用运行verifier的反馈迭代改写，在独立校准集以首次通过次数设推理预算；权重不变。 | FUSE估计多裁判质量并集成，Conformal Unlearning校准已有裁判驱动的迭代数；二者都依赖验证器假设。v2噪声界与后续旧alpha调整式冲突显式保留，仅review无替代quantile核。 |
+| [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md) · [原始来源](https://arxiv.org/abs/2611.36603v1)<br>章节：核心公式、同主题比较与边界、数据协议与代码映射 | 对模型对维护重要性修正的双向e-process，按预测偏好主动选prompt，再将受控错误比较交给缓存排序器。 | ProEval用历史逐题GP估计总体分数；这里控制两两错误声明，不求总分后验。两者均不能看到未查询的目标标签，且都不把数值fixture当真实评测。 |
+| [SeeSE3: Emergence of 3D Space in Vision Features](../../../foundation-models/2607.14228-seese3/README.md) · [原始来源](https://arxiv.org/abs/2607.14228v1)<br>章节：核心公式、同主题比较与边界、数据协议与代码映射 | 冻结特征上比较视觉/pose邻域，并实际训练共享非线性Poincaré投影，使局部相机运动由线性层读出。 | DetectorScope在外部SAE特征上训练可加稀疏检测头，归因精确到特征置零；SeeSE3检验局部几何可读出性。两者轻量head都不证明上游特征含义或因果能力。 |
 
 </div>
 
@@ -172,6 +174,18 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 实读FUSE：候选验证分数经变换和二三阶矩估计，形成正确后验并优化集成器，依赖多数优于随机、三元条件独立等识别假设，gold只用于独立评价。Conformal Unlearning不学集成器，而以一个运行verifier反复反馈改写，独立校准首次通过轮数后截断推理预算。对verifier通过的边际覆盖不是底层模型删除知识、每题正确或任意攻击安全。若裁判共同漏检，ensemble和分位预算都不能凭空提供真值。v2把噪声界改为1−α−ε，却保留旧alpha调整式；本库记录冲突，不暗修成可靠保证。旧最高93%错误下降与新平均约58%质量提升不能混比较。完整TPU12B/27B、多judge、多配对与最高100轮矩阵高成本终态不复现，不用固定分数或quantile替代反馈模型。
 
 对照来源：[conformal-unlearning](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
+
+### 估计总体得分，与认证两两方向，需要不同的观测合同
+
+实读ProEval的经验协方差、BQ方差减少和目标分数按查询揭示接口。Pairwise Ranking则让prompt proposal和下注只依历史，Eq4整个因子乘p/q，保持目标分布下的序贯错误控制。下一题更有信息和最终排序全局最优不是同一个主张：偏好可循环，同一排序器的真胜者输出才是比较基准。Eq17双预算解针对估计log成本代理，gap加权不直接界定全局Q-regret。实际LLM选择器每ranking约22–280美元，CPU核正确不消除这部分成本。
+
+对照来源：[pairwise-eprocess-ranking](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md) · [proeval](../../../foundation-models/2604.23099-proeval/README.md)
+
+### 读出探针的正确性，不能替代被读出特征的来源证据
+
+实读DetectorScope的有效token max-pool、训练集RMS、proximal L1及原尺度logit贡献。SeeSE3不同在于共享phi后差分及无bias W，读出对象是SE3运动而非文本检测标签。Siamese反对称性和伪逆投影是机制合同，不证明自然图像encoder有真实世界导航能力。固定v1 Eq1与官方初始释码存在方向和完整log/原平移冲突；本地显式选论文Eq1并保留反例，不能用作者表格暗示同协议重复。合成pose特征上的梯度更新不代替250–300 A100小时视觉矩阵。
+
+对照来源：[seese3](../../../foundation-models/2607.14228-seese3/README.md) · [detector-scope](../../../foundation-models/2610.30006-detector-scope/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -387,9 +401,37 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 
     对照来源：[conformal-unlearning](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
 
+### 能否把ProEval最不确定的一题直接当作Pairwise Ranking最省标签的一题？ {#cross-cross-dec01-pairwise-eprocess-ranking}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。前者针对总体分数后验方差，后者针对偏好方向e-process的预期log增长，并承担proposal偏离p的KL成本。目标、先验和预算不同，需各自核对并保留未查询标签隔离。
+
+    **教学例子：** 教学例：A/B在一题上很难分、π约0.5，可能是高不确定观察，却对迅速判定两者方向几乎无证据。
+
+    对照来源：[pairwise-eprocess-ranking](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md) · [proeval](../../../foundation-models/2604.23099-proeval/README.md)
+
+### Siamese探针能回归pose，是否像DetectorScope精确归因一样证明了因果含义？ {#cross-cross-dec01-seese3}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。前者说明在给定特征和split上局部运动可读出，后者说明池化特征置零的logit差可加；都没有自动证明原图或原文的因果干预效果。
+
+    **教学例子：** 教学例：人为把pose写进向量可被探针解码，与把某SAE列置零后logit改变一样，只验证该表示接口，不证明移动相机会产生相同latent变化。
+
+    对照来源：[seese3](../../../foundation-models/2607.14228-seese3/README.md) · [detector-scope](../../../foundation-models/2610.30006-detector-scope/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · 新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。
+
+涉及：[seese3](../../../foundation-models/2607.14228-seese3/README.md) · [detector-scope](../../../foundation-models/2610.30006-detector-scope/README.md)
+
+**2026-12-01** · 新增Google11月26日首发、11月30日公告的两两序贯排名；实现CPU数值核，保留循环偏好、双预算代理和高费选择器边界。
+
+涉及：[pairwise-eprocess-ranking](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md) · [proeval](../../../foundation-models/2604.23099-proeval/README.md)
 
 **2026-11-30** · 新增Google历史论文的11月26日v2修订审查，保留2月3日原始首发与未知公告日；区分噪声界/旧调整式冲突、评价judge与指标变化。仅高成本review-only，不做假verifier/quantile能力。
 
@@ -467,7 +509,7 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 
 覆盖 13 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 31 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 33 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -502,6 +544,8 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 - [Don&#x27;t Pause! Every prediction matters in a streaming video](../../../foundation-models/2604.24317-spot-bench/README.md)
 - [Humanity’s First Exam: Measuring the Reliability Floor of LLMs](../../../foundation-models/hfe/README.md)
 - [Inference-time Unlearning Using Conformal Prediction](../../../foundation-models/2602.03787-conformal-unlearning/README.md)
+- [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md)
+- [SeeSE3: Emergence of 3D Space in Vision Features](../../../foundation-models/2607.14228-seese3/README.md)
 
 </details>
 

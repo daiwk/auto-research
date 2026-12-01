@@ -7,7 +7,7 @@ hide:
 
 # 多模态对齐到底对齐什么：向量、视觉接口还是证据依赖
 
-[多模态](../index.md) · 更新 2026-11-30 · 33 篇主题资料 / 19 篇重点对照
+[多模态](../index.md) · 更新 2026-12-01 · 34 篇主题资料 / 20 篇重点对照
 
 CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。
 
@@ -44,6 +44,7 @@ CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条�
 | [CascadeJEPA: Enhancing 3D Geometric Representations via Spatially Coupled Cascaded Prediction](../../../foundation-models/2611.22686-cascadejepa/README.md) · [原始来源](https://arxiv.org/abs/2611.22686v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | I-JEPA的高层语义改善不保证几何对应更好。CascadeJEPA对同图两个crop共享context和EMA target；第一crop把masked patch embedding置零后加位置、保留完整网格，第二crop只编码visible patches，再通过第一阶段full-grid KV引导预测。 | DuoJEPA在对方模态own space做可微target translation；CascadeJEPA同图两crop并使用stop-gradient EMA target。都叫JEPA不代表目标是否detach相同。 |
 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../../multimodal-models/2611.36074-sears/README.md) · [原始来源](https://arxiv.org/abs/2611.36074v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在已有VLM上保留任务原型、共享projector-LoRA root，并用有效权重幅度/变化置信度与SVD控制复用后的LoRA状态；本地只有外部feature/矩阵核。 | LLaVA连接视觉到语言生成并用指令训练接口；SEARS管理持续适配的访问与保留。新projector仍直接保留，因此LoRA位移收缩不能单独证明旧响应保持；混合projector输出也不等于混合参数。 |
 | [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [原始来源](https://arxiv.org/abs/2601.04339v4)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与成本决定 | 离线RWR以视觉reward重加权BAGEL文本/图像目标，并学习image-start；本地只审固定v4，不执行训练。 | CV-OPD约束同前缀正负crop的分布关系，本篇依赖scalarreward区分自产样本。文本/图像分母不一致带来loss-scale混杂，reward高与证据归因正确不能互证。 |
+| [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../../multimodal-models/2305.14725-ameli/README.md) · [原始来源](https://arxiv.org/abs/2305.14725v3)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 检索后用属性NLI、视觉适配和开发集融合做细粒度实体消歧；只作文献审查。 | CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 |
 
 </div>
 
@@ -144,6 +145,12 @@ LLaVA让视觉encoder的输出经projector进入语言模型并接受指令监�
 CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉证据；weakness-targetedRWR从单张自产图像获得标量reward，再重加权文本CE与图像flowloss。固定v4明确图像分支不按权重和归一，平均权重73.9也改变loss尺度，不能把模态消融全归因奖励位置。双峰reward分布不证明有效，作者补独立detector/人类pairwise参考；prompt集收益还受奖励可学习性及语义重叠影响。learnedimage-start也未改变切换时点。两类约束可以互补，但crop蒸馏成功不证明图像质量，reward高不证明归因。本篇14B自产图文与多臂训练高成本仅审查，不能用普通加权lossfixture冒充复现。
 
 对照来源：[weakness-targeted-rwr](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [cv-opd](../../../reproductions/2610.13264-cv-opd/README.md)
+
+### 表示相似不等于细粒度属性证据正确
+
+CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选，再用评论与商品属性的NLI、视觉残差适配和检索三路融合区分细型号。候选里没有gold时再强的消歧器也无法恢复。系统抽取属性与人工Gold Attribute对应不同可用信息；不能用测试实体清理属性后把oracle F1宣称部署能力。1A40十小时检索与4A40七小时消歧只是单run，超参/基线矩阵成本终态不复现，不造词项代理。
+
+对照来源：[ameli](../../../multimodal-models/2305.14725-ameli/README.md) · [clip](../../../reproductions/2103.00020-clip/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -319,9 +326,23 @@ CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉�
 
     对照来源：[weakness-targeted-rwr](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [cv-opd](../../../reproductions/2610.13264-cv-opd/README.md)
 
+### AMELI等于把CLIP检索的图片数增加吗？ {#cross-cross-dec01-ameli}
+
+??? note "展开答案与例子"
+
+    **答案：** 不等于。CLIP提供表示，AMELI另有属性抽取、DeBERTa配对NLI、残差视觉适配和分数融合；增加图片无法替代结构化属性矛盾证据。
+
+    **教学例子：** 教学例：黑色和银色机型都与电脑评论图相似，但文本明确说银色时，属性NLI承担另一种判断。
+
+    对照来源：[ameli](../../../multimodal-models/2305.14725-ameli/README.md) · [clip](../../../reproductions/2103.00020-clip/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
+
+涉及：[ameli](../../../multimodal-models/2305.14725-ameli/README.md) · [clip](../../../reproductions/2103.00020-clip/README.md)
 
 **2026-11-30** · 补入Meta历史首发的固定v4审查，区分scalarreward与视觉证据对照，补全不同loss分母、切换时点和prompt混杂边界；完整14B多臂实验成本过高，不复现（审查 DONE），无本地指标。
 
@@ -383,7 +404,7 @@ CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉�
 
 覆盖 20 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 33 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 34 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -420,6 +441,7 @@ CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉�
 - [CascadeJEPA: Enhancing 3D Geometric Representations via Spatially Coupled Cascaded Prediction](../../../foundation-models/2611.22686-cascadejepa/README.md)
 - [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../../multimodal-models/2611.36074-sears/README.md)
 - [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md)
+- [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../../multimodal-models/2305.14725-ameli/README.md)
 
 </details>
 

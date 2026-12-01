@@ -11595,6 +11595,32 @@
         "fingerprint": "f04efee27f780cc5e8578f59179d0bb7ca8c11e40c12bc04897c98bdec2dd872"
       }
     ],
+    "src/auto_research/foundation_models/pairwise_eprocess_ranking.py": [
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "observe",
+        "line": 114,
+        "qualified_name": "PairwiseState.observe",
+        "expression": "self.log_positive += math.log(ratio) + math.log1p(bet * (y - 0.5))",
+        "fingerprint": "0c07d8eb3699ef9f1915149873798274a47d318286d317d420d93963444946b4"
+      },
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "observe",
+        "line": 115,
+        "qualified_name": "PairwiseState.observe",
+        "expression": "self.log_negative += math.log(ratio) + math.log1p(-bet * (y - 0.5))",
+        "fingerprint": "9b7ff78d17d7286b0e756db7f69493e559c1c8cc60b788acfbd5a850f1d532e6"
+      },
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "observe",
+        "line": 116,
+        "qualified_name": "PairwiseState.observe",
+        "expression": "self.weighted_labels += ratio * y",
+        "fingerprint": "1031e54a2a02984734073c9efc7064acb780fdd8f4ef2c95129453f1b314d622"
+      }
+    ],
     "src/auto_research/foundation_models/replayssm.py": [
       {
         "kind": "state_update_not_execution_evidence",

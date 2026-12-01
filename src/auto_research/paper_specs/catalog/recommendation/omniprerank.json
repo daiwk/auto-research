@@ -1,0 +1,86 @@
+{
+  "domain": "recommendation",
+  "key": "omniprerank",
+  "title": "OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking",
+  "paper_url": "https://arxiv.org/abs/2611.40289v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.40289v1",
+  "reviewed_version": "v1",
+  "detail_path": "recommendation-components/2611.40289-omniprerank/README.md",
+  "first_author": "Zhi Kou",
+  "first_author_affiliation": "Alibaba / Taobao & Tmall Group",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.40289v1#page=1",
+  "published": "2026-11-30",
+  "published_at": "2026-11-30T02:32:44Z",
+  "updated_at": "2026-11-30T02:32:44Z",
+  "announced_on": null,
+  "discovered_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "code": null,
+  "code_status": "固定v1/arXiv与本轮有界作者源码检索中未找到已核实专属仓库；不等同确认从未发布。",
+  "adapter": null,
+  "topic": [
+    "多阶段排序与混排",
+    "粗排与精排"
+  ],
+  "browse_topic": [
+    "多阶段排序与混排",
+    "粗排与精排"
+  ],
+  "priority": "P0",
+  "verified_priority_organizations": [],
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。",
+  "local_operator": "auto_research.reproductions.omniprerank_continuation.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.omniprerank_continuation import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "method_source_sha256": "1aec8ceee15fef945e55e96cef42f53150cb6736a517c2c75c099e489bb4614f",
+  "readme_sha256": "9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.40289v1",
+    "basis": "§5.1及Appendix A.1/Table4使用128张H20（96GB）、超过十亿条私有日志、每GPU batch20k训练一轮，另有生产服务和在线实验；单A100/A30或Mac完整矩阵成本过高，不复现（审查DONE）。",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "full_experiment_hours": null,
+    "local_seconds_per_seed_cap": 30
+  },
+  "browse_company": "Alibaba",
+  "online_ab": [
+    {
+      "product": "Taobao advertising",
+      "metric": "RPM",
+      "lift_percent": 2.14,
+      "traffic": "7days,10%perarm, concurrent production control",
+      "source_url": "https://arxiv.org/pdf/2611.40289v1",
+      "source_location": "Section5.4 online experiments"
+    },
+    {
+      "product": "Taobao advertising",
+      "metric": "ROI",
+      "lift_percent": 1.09,
+      "traffic": "7days,10%perarm, concurrent production control",
+      "source_url": "https://arxiv.org/pdf/2611.40289v1",
+      "source_location": "Section5.4 online experiments"
+    },
+    {
+      "product": "Taobao advertising",
+      "metric": "CTR",
+      "lift_percent": 1.34,
+      "traffic": "7days,10%perarm, concurrent production control",
+      "source_url": "https://arxiv.org/pdf/2611.40289v1",
+      "source_location": "Section5.4 online experiments"
+    }
+  ]
+}

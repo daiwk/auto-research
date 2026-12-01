@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：改数据、改更新方向，还是改比较口径
 
-[基础模型](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 18 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-01 · 41 篇主题资料 / 19 篇重点对照
 
 同一预算内训练得更好，可能来自更合适的数据、逐样本处理、更有效更新或更低状态开销。DoReMi、Mixing Laws、DataOrchestra、Muon 和 ECO 改动不同环节；Muon Paired Budget 则提醒先冻结选参规则，再分别回答等数据和等时间问题。ProLand改变LoRA乘积空间的更新几何，GAVAGAI则给captioning增加显式词区域对齐目标，二者不能仅因都改善训练就混为一类。
 
@@ -43,6 +43,7 @@ hide:
 | [The KL Divergence Is Never Negative, Except in PyTorch](../../../foundation-models/2611.30835-stablekl/README.md) · [原始来源](https://arxiv.org/abs/2611.30835v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 近等分布的真实KL是二阶小量，但教科书公式往往由一阶或常数量相减得到，容易返回零、负数或错误梯度。StableKL把闭式KL重写成非负小量的组合，配合差值、补偿算术和解析梯度；它还区分F.kl_div算子误差与输入log-prob本身已丢失的信息。本地只选择其中Exponential族的Rewrite核。 | 随机舍入处理的是FP32小更新转BF16时落回同一格点，靠随机相邻格点在条件期望上保留变化。StableKL处理的是已存参数上的确定性代数消去，靠公式重写与解析梯度减少误差。前者不修复错误KL公式，后者也不能恢复输入量化前已经消失的更新；提高precision、clamp和随机舍入都不是可互换的补丁。 |
 | [Weight Scale Rebalancing: Transferable Training Recipes for Transformers](../../../foundation-models/2611.32866-udvr/README.md) · [原始来源](https://arxiv.org/abs/2611.32866v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | UDVR固定U列/V行的长度，把尺度移入不参与优化的D；attention双侧吸收，FFN仅吸收U侧。它通过不同分支正则与形状规则设置更新尺度，不是训练一个独立幅值参数。 | ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR不要求正交，只固定长度。长度相等不保证方向独立，QR与单独Muon不是替代实现；两个L1诊断都不支持跨模型训练效果比较。 |
 | [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md) · [原始来源](https://arxiv.org/abs/2611.35517v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 用偏移后的跨规模共同轨迹补足终点幂律，投影全部checkpoint后拟合系数；本地只做外部曲线与合成隔离尺度算术。 | Data Mixing Laws改变域mixture并预测域终点；Universal scaling预测固定scale family内的训练进度。前者的配比干预与后者的轨迹外推不共用系数，pilot成本、family假设和验证隔离都不能省略。 |
+| [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [原始来源](https://arxiv.org/abs/2611.39870v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 将数据混合、bridge数据、早期readiness校准和协议/轨迹对齐后训练联结；只作文献审查。 | Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 |
 
 </div>
 
@@ -125,6 +126,12 @@ ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR
 Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系，再选择未训练配比；Universal scaling law将偏移后的归一化轨迹和终点幂律组合，利用全部checkpoint联合约束尺度系数。两者都需要小规模观测，但分别改变训练看什么与预测给定family的进程。共同轨迹需要固定TPP、合适规模与schedule等条件，跨尺度共享R只是额外假设；不能把合成数据上的精确恢复当成真实LLM泛化。选参只用验证，目标尺度loss必须留到最终评分。完整多规模LLM/MMLM矩阵成本过高终态不复现，本地CPU曲线核不生成模型候选，也不进入Evolve。
 
 对照来源：[universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
+
+### 混合配比预测不等于后训练就绪度
+
+Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候选，另用早期checkpoint的posttraining BFCL拟合冻结ridge。后者包括多次后训练校准成本，sampling lift也只是可触达额外正确率而非直接多样性指标。模板和学生状态教师改写与末端KL共同决定训练，不能用一个回归核或公开推理checkpoint冒充1.2T端到端链。完整128–256GPU campaign成本终态不复现。
+
+对照来源：[mobilellm-r2](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -270,9 +277,23 @@ Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系
 
     对照来源：[universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
 
+### Data Mixing Laws拟合的系数能直接给R2判断何时停止预训练吗？ {#cross-cross-dec01-mobilellm-r2}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。前者把域配比/规模映射到损失，后者用20个zero-shot分数及lift预测固定后训练后的工具能力。输入、目标与校准分布不同，不能交换回归系数。
+
+    **教学例子：** 教学例：代码配比从20%到40%的loss变化，不等于同一混合checkpoint再做SFT后BFCL的增量。
+
+    对照来源：[mobilellm-r2](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
+
+涉及：[mobilellm-r2](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
 
 **2026-11-30** · 补入Meta11月26日新首发Universal scaling law，区分配比干预与进程预测，明确共享family/offset假设和train/validation/test隔离；仅CPU L1曲线核，完整多尺度训练高成本不复现（审查 DONE）。
 
@@ -322,7 +343,7 @@ Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系
 
 覆盖 28 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 41 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -366,6 +387,7 @@ Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系
 - [The KL Divergence Is Never Negative, Except in PyTorch](../../../foundation-models/2611.30835-stablekl/README.md)
 - [Weight Scale Rebalancing: Transferable Training Recipes for Transformers](../../../foundation-models/2611.32866-udvr/README.md)
 - [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md)
+- [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../../foundation-models/2611.39870-mobilellm-r2/README.md)
 
 </details>
 

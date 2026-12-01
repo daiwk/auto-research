@@ -1,0 +1,73 @@
+{
+  "domain": "multimodal-models",
+  "key": "ameli",
+  "title": "AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes",
+  "paper_url": "https://arxiv.org/abs/2305.14725v3",
+  "reviewed_version_url": "https://arxiv.org/pdf/2305.14725v3",
+  "reviewed_version": "v3",
+  "reviewed_arxiv_id": "2305.14725v3",
+  "detail_path": "multimodal-models/2305.14725-ameli/README.md",
+  "first_author": "Barry Menglong Yao",
+  "first_author_affiliation": "Virginia Tech",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2305.14725v3#page=1",
+  "organizations": [
+    "Virginia Tech",
+    "Meta"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2023-05-24",
+  "published_at": "2023-05-24T05:01:48Z",
+  "updated_at": "2026-11-29T10:11:59Z",
+  "announced_on": null,
+  "discovered_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "code": "https://github.com/PLUM-Lab/Ameli",
+  "code_status": "Paper links VT-NLP/Ameli, now redirects to PLUM-Lab/Ameli; author README/source folders verified. Apache-2.0 code,CC-BY-4.0 data. No run/download.",
+  "adapter": null,
+  "topic": [
+    "alignment-interfaces",
+    "ameli"
+  ],
+  "priority": "P0",
+  "intake_class": "historical_first_publication_current_fixed_revision_review",
+  "implementation_status": "review_only",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_command": null,
+  "evaluation_tier": "review_only",
+  "diagnostic_only": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "成本过高，不复现（审查 DONE）；仅文献审查，不造廉价代理。",
+  "summary": "SBERT/CLIP先召回实体，OCR/语言模型抽取系统属性，DeBERTa NLI及视觉残差适配消歧，开发集选择融合权重；gold属性仅oracle分析。",
+  "fidelity_note": "Review only. No attribute extraction, CLIP/DeBERTa training, checkpoint, lexical proxy, local scores or Evolve. Current v3, not full revision diff.",
+  "method_source_sha256": "b3e88862fce2d74d534182c3803e9311d1475c206258df2a4c700b9ea6dde145",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2305.14725v3",
+    "source_location": "See fixed-paper cost section in README and primary review",
+    "basis": "AppendixJ: retrieval1A40x10h and disambiguation4A40x7h per run;6 learning rates x5 batch sizes,extraction/baselines.16735mentions,30472review images,34690entities,177873product images,798216attributes. Full campaign clearly exceeds bounded oneA100/A30-or-Mac; not claiming every small inference subset infeasible.",
+    "model_scale": "SBERT,CLIP,DeBERTa plus OCR/ChatGPT/GPT2",
+    "data_scale": "16735mentions;34690entities;208345images",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，完整实验不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_component_seconds_per_seed_cap": 0
+    }
+  },
+  "readme_sha256": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988"
+}

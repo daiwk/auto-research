@@ -7,7 +7,7 @@ hide:
 
 # 跨模态对齐：表征、连接器与监督
 
-[多模态](index.md) / 133 个问题 · 33 篇论文
+[多模态](index.md) / 137 个问题 · 34 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">133 个问题 · 33 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">137 个问题 · 34 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？ 任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。 教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。 2026-11-30">
@@ -1630,6 +1630,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如负 pair 取 z=-1 时，高相似度会增加损失；若误取 z=0，损失恒定，模型便收不到排斥负例的梯度。</p>
 <p class="ar-learning-sources">依据：核心公式、本地复现、复现边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2502.14786">原论文</a> · <a href="../../../../reproductions/2502.14786-siglip2/">实现解读</a> · <a href="#qa-15aecb074ef6effd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:ameli" data-paper-title="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes 多模态大模型 Virginia Tech 2023-05-24 同名商品可能仅颜色、显存或容量不同。本文以评论文本/图片指向实体，知识库实体同时有描述、图片和结构化属性。第一阶段用 SBERT/CLIP 检索；第二阶段把属性与评论配对送 DeBERTa NLI、再融合适配后的视觉分数和检索分数。属性抽取用 OCR、字符串匹配、ChatGPT 与 GPT-2，但这些工具不是 NLI/视觉核心的替代品。 完整实验成本过高，不复现（审查 DONE）；review_only。这是 2023 年首发论文的当前 v3 审查，不是 2026 年 11 月新论文。完整实验成本过高，不复现（审查 DONE）；无本地 scorer、指标或 Evolve 算子。只读论文和作者 README；没有下载图片、运行 ChatGPT、训练 DeBERTa/CLIP 或加载作者 checkpoints。未用词项相似度/人工属性规则冒充多模态消歧。没有本地测量。  alignment-interfaces ameli 多模态 跨模态对齐：表征、连接器与监督 为什么商品实体不能只看一个名字或图文embedding？ 相似商品可能仅容量、颜色等属性不同。AMELI先召回再用属性NLI和视觉适配消歧，检索相似度不足以保证精确型号。 教学例：外观相同的16GB和32GB笔记本应由评论中的内存证据区分，而非都匹配同一张营销图片。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-ameli-90507fb9" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2f41427bc27ccda0">为什么商品实体不能只看一个名字或图文embedding？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aameli">AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Virginia Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>相似商品可能仅容量、颜色等属性不同。AMELI先召回再用属性NLI和视觉适配消歧，检索相似度不足以保证精确型号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：外观相同的16GB和32GB笔记本应由评论中的内存证据区分，而非都匹配同一张营销图片。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2305.14725v3">原论文</a> · <a href="../../../../multimodal-models/2305.14725-ameli/">实现解读</a> · <a href="#qa-2f41427bc27ccda0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:ameli" data-paper-title="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes 多模态大模型 Virginia Tech 2023-05-24 同名商品可能仅颜色、显存或容量不同。本文以评论文本/图片指向实体，知识库实体同时有描述、图片和结构化属性。第一阶段用 SBERT/CLIP 检索；第二阶段把属性与评论配对送 DeBERTa NLI、再融合适配后的视觉分数和检索分数。属性抽取用 OCR、字符串匹配、ChatGPT 与 GPT-2，但这些工具不是 NLI/视觉核心的替代品。 完整实验成本过高，不复现（审查 DONE）；review_only。这是 2023 年首发论文的当前 v3 审查，不是 2026 年 11 月新论文。完整实验成本过高，不复现（审查 DONE）；无本地 scorer、指标或 Evolve 算子。只读论文和作者 README；没有下载图片、运行 ChatGPT、训练 DeBERTa/CLIP 或加载作者 checkpoints。未用词项相似度/人工属性规则冒充多模态消歧。没有本地测量。  alignment-interfaces ameli 多模态 跨模态对齐：表征、连接器与监督 消歧器很强为何全流程F1仍更低？ gold实体可能未进入topK。检索的多图最大cosine与文本融合先决定候选，NLI/视觉/检索三路分数再消歧；开发集权重不能补回缺失实体。 教学例：top10里没有32GB型号时，后续NLI即使完全理解评论，也只能在错误候选中选择。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-f93b0b5ece7e7be2">消歧器很强为何全流程F1仍更低？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aameli">AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Virginia Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>gold实体可能未进入topK。检索的多图最大cosine与文本融合先决定候选，NLI/视觉/检索三路分数再消歧；开发集权重不能补回缺失实体。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：top10里没有32GB型号时，后续NLI即使完全理解评论，也只能在错误候选中选择。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2305.14725v3">原论文</a> · <a href="../../../../multimodal-models/2305.14725-ameli/">实现解读</a> · <a href="#qa-f93b0b5ece7e7be2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:ameli" data-paper-title="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes 多模态大模型 Virginia Tech 2023-05-24 同名商品可能仅颜色、显存或容量不同。本文以评论文本/图片指向实体，知识库实体同时有描述、图片和结构化属性。第一阶段用 SBERT/CLIP 检索；第二阶段把属性与评论配对送 DeBERTa NLI、再融合适配后的视觉分数和检索分数。属性抽取用 OCR、字符串匹配、ChatGPT 与 GPT-2，但这些工具不是 NLI/视觉核心的替代品。 完整实验成本过高，不复现（审查 DONE）；review_only。这是 2023 年首发论文的当前 v3 审查，不是 2026 年 11 月新论文。完整实验成本过高，不复现（审查 DONE）；无本地 scorer、指标或 Evolve 算子。只读论文和作者 README；没有下载图片、运行 ChatGPT、训练 DeBERTa/CLIP 或加载作者 checkpoints。未用词项相似度/人工属性规则冒充多模态消歧。没有本地测量。  alignment-interfaces ameli 多模态 跨模态对齐：表征、连接器与监督 AMELI等于把CLIP检索的图片数增加吗？ 不等于。CLIP提供表示，AMELI另有属性抽取、DeBERTa配对NLI、残差视觉适配和分数融合；增加图片无法替代结构化属性矛盾证据。 教学例：黑色和银色机型都与电脑评论图相似，但文本明确说银色时，属性NLI承担另一种判断。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8914d837467ad7d7">AMELI等于把CLIP检索的图片数增加吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aameli">AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Virginia Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不等于。CLIP提供表示，AMELI另有属性抽取、DeBERTa配对NLI、残差视觉适配和分数融合；增加图片无法替代结构化属性矛盾证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：黑色和银色机型都与电脑评论图相似，但文本明确说银色时，属性NLI承担另一种判断。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2305.14725v3">原论文</a> · <a href="../../../../multimodal-models/2305.14725-ameli/">实现解读</a> · <a href="#qa-8914d837467ad7d7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:ameli" data-paper-title="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes 多模态大模型 Virginia Tech 2023-05-24 同名商品可能仅颜色、显存或容量不同。本文以评论文本/图片指向实体，知识库实体同时有描述、图片和结构化属性。第一阶段用 SBERT/CLIP 检索；第二阶段把属性与评论配对送 DeBERTa NLI、再融合适配后的视觉分数和检索分数。属性抽取用 OCR、字符串匹配、ChatGPT 与 GPT-2，但这些工具不是 NLI/视觉核心的替代品。 完整实验成本过高，不复现（审查 DONE）；review_only。这是 2023 年首发论文的当前 v3 审查，不是 2026 年 11 月新论文。完整实验成本过高，不复现（审查 DONE）；无本地 scorer、指标或 Evolve 算子。只读论文和作者 README；没有下载图片、运行 ChatGPT、训练 DeBERTa/CLIP 或加载作者 checkpoints。未用词项相似度/人工属性规则冒充多模态消歧。没有本地测量。  alignment-interfaces ameli 多模态 跨模态对齐：表征、连接器与监督 能否把Gold Attribute送入本地模型来达到论文更高分？ 只能作为明确oracle诊断，不能当可执行系统能力。训练/开发gold由实体清理，测试gold由人工给出；真实系统必须用System Attribute。完整训练和超参矩阵已高成本审查DONE，本轮不实现。 教学例：先查测试gold_entity再删掉不匹配属性，会泄漏标签，即使最终F1更高也不是可靠部署。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-32cf9e7bca70b14c">能否把Gold Attribute送入本地模型来达到论文更高分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Aameli">AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Virginia Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只能作为明确oracle诊断，不能当可执行系统能力。训练/开发gold由实体清理，测试gold由人工给出；真实系统必须用System Attribute。完整训练和超参矩阵已高成本审查DONE，本轮不实现。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先查测试gold_entity再删掉不匹配属性，会泄漏标签，即使最终F1更高也不是可靠部署。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2305.14725v3">原论文</a> · <a href="../../../../multimodal-models/2305.14725-ameli/">实现解读</a> · <a href="#qa-32cf9e7bca70b14c">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:llava" data-paper-title="Visual Instruction Tuning" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="Visual Instruction Tuning 基础模型 University of Wisconsin-Madison / Microsoft Research / Columbia University 2023-04-17 冻结视觉 encoder，用可训练 projector 把视觉特征映射到 LLM token 空间，再在 GPT-4 生成的多模态指令数据上做端到端 instruction tuning。 保真度：核心机制复现。保真度：核心机制复现。原文结论、本地公开数据实验和未复刻部分分开陈述。使用 Fashion-MNIST 真实像素、冻结的轻量 patch encoder、可训练 projector 与问答分类头；未调用 GPT-4，未执行多模态 instruction data generation，也未复刻 LLaVA-13B。单 seed 结果仅用于检验 projector 结构，不能外推到大模型指令微调。  multimodal instruction-tuning 多模态 跨模态对齐：表征、连接器与监督 视觉 projector 在 LLaVA 的图像到回答路径中承担什么角色？ 视觉编码器先产生图像特征，projector 将其变成语言模型可以读取的视觉 token 表示，再与问题和历史文本一起用于预测回答。它解决输入接口的连接，但能否遵循指令还依赖多模态指令训练，维度相同本身并不等于语义对齐。 例如图像编码器输出的维度与语言模型隐藏层不同，需要先投影；投影矩阵形状正确后，模型仍需学会哪些视觉信息对应用户问题。 2026-10-27">

@@ -1,0 +1,80 @@
+{
+  "domain": "recommendation",
+  "key": "cc-rankmixer",
+  "title": "CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking",
+  "paper_url": "https://arxiv.org/abs/2611.40710v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.40710v1",
+  "reviewed_version": "v1",
+  "detail_path": "recommendation-components/2611.40710-cc-rankmixer/README.md",
+  "first_author": "Chao Ma",
+  "first_author_affiliation": "China Mobile / Migu Music",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.40710v1#page=1",
+  "published": "2026-11-30",
+  "published_at": "2026-11-30T08:58:06Z",
+  "updated_at": "2026-11-30T08:58:06Z",
+  "announced_on": null,
+  "discovered_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "code": null,
+  "code_status": "固定v1/arXiv与本轮有界作者源码检索中未找到已核实专属仓库；不等同确认从未发布。",
+  "adapter": null,
+  "topic": [
+    "生成、排序与冷启动",
+    "粗排与精排"
+  ],
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "粗排与精排"
+  ],
+  "priority": "P0",
+  "verified_priority_organizations": [],
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "每个view的FFN权重分解为中心乘相对offset，训练时共享中心以耦合view更新，服务前精确折叠为独立FFN；本地实现GELU前向、有限SGD恒等式与Adagrad后折叠。",
+  "local_operator": "auto_research.reproductions.cc_rankmixer_components.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.cc_rankmixer_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "method_source_sha256": "734f4beccd6963a2845fabb6470e973d6ec926bd109f3a87e502fceae05fdacc",
+  "readme_sha256": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.40710v1",
+    "basis": "§4完整模型1.19B参数（embedding约1.03B、dense约160M）、私有音乐日志、四数据集多baseline/消融与超参矩阵。全文未给总GPU小时或卡数，不推断无法单卡装载；完整研究链路仍成本过高，不复现（审查DONE）。",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "full_experiment_hours": null,
+    "local_seconds_per_seed_cap": 30
+  },
+  "browse_company": "China Mobile",
+  "online_ab": [
+    {
+      "product": "Migu Music",
+      "metric": "duration/play",
+      "lift_percent": 3.83,
+      "p_value": 0.1169,
+      "traffic": "5day usercohort A/B, RankMixer control; author business threshold p<.20, not conventional p<.05",
+      "source_url": "https://arxiv.org/pdf/2611.40710v1",
+      "source_location": "Section4 online evaluation"
+    },
+    {
+      "product": "Migu Music",
+      "metric": "duration/user",
+      "lift_percent": 7.41,
+      "p_value": 0.1575,
+      "traffic": "5day usercohort A/B, RankMixer control; author business threshold p<.20, not conventional p<.05",
+      "source_url": "https://arxiv.org/pdf/2611.40710v1",
+      "source_location": "Section4 online evaluation"
+    }
+  ]
+}

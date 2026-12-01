@@ -1,0 +1,852 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-01-latest-and-source-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_dec01_latest_components.py": "7252d9093a890a0f602f949e04a26c28b5101bdde44d50cddc4b25803b52f36c",
+    "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+    "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+    "docs/research-audits/dec01-latest/preflight.json": "abfa8fdfd57fceec653dd503cc4a872a1b689940aa0f2eb67b02e02137fe67f6",
+    "scripts/run_dec01_hybrid_replay.py": "092225975511109427e52507b6a802a5645c5e4dec48f1a2ea8e89ce3a03b84c",
+    "src/auto_research/reproductions/omniprerank_continuation.py": "a61907408ea92908857d58f2b1ec2c51daee1a3876937ac8f77f0b7111749783",
+    "src/auto_research/reproductions/cc_rankmixer_components.py": "5c8aad68cab2ca338e27ddefb5c1e41a45a46691ee0ebf807e50c957d640292e",
+    "src/auto_research/reproductions/mt_star_bgpo.py": "08befed96d8bbcb1c6d9ab8fe7cf461d82ffdede3c1b3f156b680a4268850d78",
+    "src/auto_research/foundation_models/jev_gr.py": "917833de5ba87d95c70112b80336d5814b4663f60ac2beb5a6c76989c97f90bc",
+    "src/auto_research/foundation_models/pairwise_eprocess_ranking.py": "8596e1509998941b644b2aa992c006c1380bba38039f4ec6b4e0e26e64c4317b",
+    "src/auto_research/foundation_models/seese3.py": "dfaf9f0ae6d82f5832589fa73dfe3cbfe32f259f44e3d74855e831da8ceee467",
+    "src/auto_research/agent_research/multiverse_scoring.py": "ee243343c23c481ffcea4d4f9d89a2e265ec97061af28f62df9839a0aea6c14a",
+    "src/auto_research/agent_research/tame.py": "3f47630a667da437c4e026a723d98192a0db5631e0b7de7caa1751d664580787",
+    "src/auto_research/post_training/hybrid_certified.py": "c15ca33f1d696c914d0307b28bb7fd647f8c273d64658b6320ffa4198851837d",
+    "src/auto_research/post_training/adaptive_decoupled_distillation.py": "e94e784833f8c2bd851e67a0bf8b9b5537042e079b8d997e7a81258ab6210bdb",
+    "src/auto_research/post_training/tap.py": "2f61b6ccdb5e63cbb2c713666a180b67125f1b3066828df68007db0e7d4b146d"
+  },
+  "code_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+  "components": {
+    "omniprerank": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "full_state_equivalence": true,
+            "keeps_full_token_axes": true,
+            "immutable_snapshot": true,
+            "model_mismatch_falls_back": true,
+            "no_recovered_filtered_candidate": true,
+            "reuse_removes_input_and_prefix": true
+          },
+          "metrics": {
+            "continuation_max_abs_error": 0.0,
+            "retained_candidates": 3.0,
+            "analytical_saved_work": 6000.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "full_state_equivalence": true,
+            "keeps_full_token_axes": true,
+            "immutable_snapshot": true,
+            "model_mismatch_falls_back": true,
+            "no_recovered_filtered_candidate": true,
+            "reuse_removes_input_and_prefix": true
+          },
+          "metrics": {
+            "continuation_max_abs_error": 0.0,
+            "retained_candidates": 3.0,
+            "analytical_saved_work": 6000.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "full_state_equivalence": true,
+            "keeps_full_token_axes": true,
+            "immutable_snapshot": true,
+            "model_mismatch_falls_back": true,
+            "no_recovered_filtered_candidate": true,
+            "reuse_removes_input_and_prefix": true
+          },
+          "metrics": {
+            "continuation_max_abs_error": 0.0,
+            "retained_candidates": 3.0,
+            "analytical_saved_work": 6000.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "cc-rankmixer": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "fold_after_adagrad": true,
+            "sgd_finite_step_identity": true,
+            "mix_involution": true,
+            "offsets_updated": true,
+            "fold_has_no_parameter_graph": true
+          },
+          "metrics": {
+            "fold_max_abs_error": 0.0,
+            "sgd_identity_max_abs_error": 2.220446049250313e-16,
+            "diagnostic_loss": 0.5809014071415503
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "fold_after_adagrad": true,
+            "sgd_finite_step_identity": true,
+            "mix_involution": true,
+            "offsets_updated": true,
+            "fold_has_no_parameter_graph": true
+          },
+          "metrics": {
+            "fold_max_abs_error": 0.0,
+            "sgd_identity_max_abs_error": 2.498001805406602e-16,
+            "diagnostic_loss": 0.3357395757155659
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "fold_after_adagrad": true,
+            "sgd_finite_step_identity": true,
+            "mix_involution": true,
+            "offsets_updated": true,
+            "fold_has_no_parameter_graph": true
+          },
+          "metrics": {
+            "fold_max_abs_error": 0.0,
+            "sgd_identity_max_abs_error": 2.7755575615628914e-16,
+            "diagnostic_loss": 0.7212563486629454
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "mt-star": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "one_first_divergence": true,
+            "old_actor_credit_detached": true,
+            "positive_credit_positive": true,
+            "negative_credit_negative": true,
+            "geo_uses_all_valid_denominator": true,
+            "actual_shared_prefix_actor_gradient": true
+          },
+          "metrics": {
+            "total_loss": 1.2580204758354279,
+            "ppo_loss": -0.07470268550507046,
+            "nll_loss": 1.2877481304626635,
+            "geo_loss": 0.044975030877835005
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "one_first_divergence": true,
+            "old_actor_credit_detached": true,
+            "positive_credit_positive": true,
+            "negative_credit_negative": true,
+            "geo_uses_all_valid_denominator": true,
+            "actual_shared_prefix_actor_gradient": true
+          },
+          "metrics": {
+            "total_loss": 1.523713299654147,
+            "ppo_loss": -0.08094064398308916,
+            "nll_loss": 1.4428342565953591,
+            "geo_loss": 0.16181968704187688
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "one_first_divergence": true,
+            "old_actor_credit_detached": true,
+            "positive_credit_positive": true,
+            "negative_credit_negative": true,
+            "geo_uses_all_valid_denominator": true,
+            "actual_shared_prefix_actor_gradient": true
+          },
+          "metrics": {
+            "total_loss": 0.9974568942944808,
+            "ppo_loss": -0.03157966079456226,
+            "nll_loss": 0.9663244101690568,
+            "geo_loss": 0.06271214491998635
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "jev-gr": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "uniform_collision_suffix": true,
+            "seen_not_returned": true,
+            "all_unseen_returned": true,
+            "equal_example_normalization": true,
+            "fork_gradient": true
+          },
+          "metrics": {
+            "fork_loss": 0.65,
+            "unseen_leaves": 2.0,
+            "sid_depth": 3.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "uniform_collision_suffix": true,
+            "seen_not_returned": true,
+            "all_unseen_returned": true,
+            "equal_example_normalization": true,
+            "fork_gradient": true
+          },
+          "metrics": {
+            "fork_loss": 0.65,
+            "unseen_leaves": 2.0,
+            "sid_depth": 3.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "uniform_collision_suffix": true,
+            "seen_not_returned": true,
+            "all_unseen_returned": true,
+            "equal_example_normalization": true,
+            "fork_gradient": true
+          },
+          "metrics": {
+            "fork_loss": 0.65,
+            "unseen_leaves": 2.0,
+            "sid_depth": 3.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "pairwise-eprocess-ranking": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "stopped": true,
+            "global_budget": true,
+            "gap_budget": true,
+            "cached_sort": true,
+            "observations_only": true
+          },
+          "metrics": {
+            "observed_judgments": 7.0,
+            "allocated_error": 0.10896296296296297,
+            "direct_error_surrogate": 0.025,
+            "sort_comparisons": 5.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "stopped": true,
+            "global_budget": true,
+            "gap_budget": true,
+            "cached_sort": true,
+            "observations_only": true
+          },
+          "metrics": {
+            "observed_judgments": 6.0,
+            "allocated_error": 0.10896296296296297,
+            "direct_error_surrogate": 0.025,
+            "sort_comparisons": 5.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "stopped": true,
+            "global_budget": true,
+            "gap_budget": true,
+            "cached_sort": true,
+            "observations_only": true
+          },
+          "metrics": {
+            "observed_judgments": 6.0,
+            "allocated_error": 0.10896296296296297,
+            "direct_error_surrogate": 0.025,
+            "sort_comparisons": 5.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "seese3": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "se3_roundtrip": true,
+            "siamese_antisymmetry": true,
+            "real_training": true,
+            "validation_selection": true,
+            "inverse_readout": true,
+            "neighborhood_range": true
+          },
+          "metrics": {
+            "initial_train_loss": 1.0294849872589111,
+            "final_train_loss": 0.5951251983642578,
+            "validation_loss": 0.8129254579544067,
+            "synthetic_mutual_knn": 0.6354166666666666,
+            "best_validation_epoch": 9.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "se3_roundtrip": true,
+            "siamese_antisymmetry": true,
+            "real_training": true,
+            "validation_selection": true,
+            "inverse_readout": true,
+            "neighborhood_range": true
+          },
+          "metrics": {
+            "initial_train_loss": 1.0038087368011475,
+            "final_train_loss": 0.45937418937683105,
+            "validation_loss": 0.4895627796649933,
+            "synthetic_mutual_knn": 0.6319444444444445,
+            "best_validation_epoch": 9.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "se3_roundtrip": true,
+            "siamese_antisymmetry": true,
+            "real_training": true,
+            "validation_selection": true,
+            "inverse_readout": true,
+            "neighborhood_range": true
+          },
+          "metrics": {
+            "initial_train_loss": 1.0445973873138428,
+            "final_train_loss": 0.563568651676178,
+            "validation_loss": 0.6490478515625,
+            "synthetic_mutual_knn": 0.65625,
+            "best_validation_epoch": 9.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "multiverse-scoring": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "missing_not_failed": true,
+            "infra_excluded": true,
+            "instruction_separate": true,
+            "complete_case_denominator": true,
+            "no_fake_judging": true
+          },
+          "metrics": {
+            "scored_cases": 2.0,
+            "unscored_cases": 1.0,
+            "fixture_success_rate": 0.5,
+            "fixture_scoring_coverage": 0.5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "missing_not_failed": true,
+            "infra_excluded": true,
+            "instruction_separate": true,
+            "complete_case_denominator": true,
+            "no_fake_judging": true
+          },
+          "metrics": {
+            "scored_cases": 2.0,
+            "unscored_cases": 1.0,
+            "fixture_success_rate": 0.5,
+            "fixture_scoring_coverage": 0.5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "missing_not_failed": true,
+            "infra_excluded": true,
+            "instruction_separate": true,
+            "complete_case_denominator": true,
+            "no_fake_judging": true
+          },
+          "metrics": {
+            "scored_cases": 2.0,
+            "unscored_cases": 1.0,
+            "fixture_success_rate": 0.5,
+            "fixture_scoring_coverage": 0.5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "tame": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "strict_tie_rejected": true,
+            "incumbent_accumulates_category_loss": true,
+            "start_anchor_stops_accumulated_loss": true,
+            "record_anchor_never_decreases": true,
+            "reuse_bound_accounts_for_accept_history": true,
+            "rejection_keeps_immutable_state": true
+          },
+          "metrics": {
+            "incumbent_category_loss": 0.30000000000000004,
+            "start_category_loss": 0.10000000000000009,
+            "fresh_epsilon": 0.05781267909234066,
+            "fresh_nu": 0.07278954160144187,
+            "reuse_epsilon": 0.0830150208283378,
+            "reuse_nu": 0.1144108394589375
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "strict_tie_rejected": true,
+            "incumbent_accumulates_category_loss": true,
+            "start_anchor_stops_accumulated_loss": true,
+            "record_anchor_never_decreases": true,
+            "reuse_bound_accounts_for_accept_history": true,
+            "rejection_keeps_immutable_state": true
+          },
+          "metrics": {
+            "incumbent_category_loss": 0.30000000000000004,
+            "start_category_loss": 0.10000000000000009,
+            "fresh_epsilon": 0.05781267909234066,
+            "fresh_nu": 0.07278954160144187,
+            "reuse_epsilon": 0.0830150208283378,
+            "reuse_nu": 0.1144108394589375
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "strict_tie_rejected": true,
+            "incumbent_accumulates_category_loss": true,
+            "start_anchor_stops_accumulated_loss": true,
+            "record_anchor_never_decreases": true,
+            "reuse_bound_accounts_for_accept_history": true,
+            "rejection_keeps_immutable_state": true
+          },
+          "metrics": {
+            "incumbent_category_loss": 0.30000000000000004,
+            "start_category_loss": 0.10000000000000009,
+            "fresh_epsilon": 0.05781267909234066,
+            "fresh_nu": 0.07278954160144187,
+            "reuse_epsilon": 0.0830150208283378,
+            "reuse_nu": 0.1144108394589375
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "hybrid-certified": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "all_small_completions_equal_endpoint": true,
+            "atomic_cost_accounting": true,
+            "conditional_null_size_control": true,
+            "zero_discordance_never_accepts": true,
+            "genuine_repair_stream_accepts": true,
+            "completion_saves_calls": true
+          },
+          "metrics": {
+            "exhaustive_completed_streams": 256,
+            "max_conditional_null_rejection": 0.03515625,
+            "seeded_repair_stream_calls": 10,
+            "seeded_repair_stream_saved_calls": 2
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "all_small_completions_equal_endpoint": true,
+            "atomic_cost_accounting": true,
+            "conditional_null_size_control": true,
+            "zero_discordance_never_accepts": true,
+            "genuine_repair_stream_accepts": true,
+            "completion_saves_calls": true
+          },
+          "metrics": {
+            "exhaustive_completed_streams": 256,
+            "max_conditional_null_rejection": 0.03515625,
+            "seeded_repair_stream_calls": 9,
+            "seeded_repair_stream_saved_calls": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "all_small_completions_equal_endpoint": true,
+            "atomic_cost_accounting": true,
+            "conditional_null_size_control": true,
+            "zero_discordance_never_accepts": true,
+            "genuine_repair_stream_accepts": true,
+            "completion_saves_calls": true
+          },
+          "metrics": {
+            "exhaustive_completed_streams": 256,
+            "max_conditional_null_rejection": 0.03515625,
+            "seeded_repair_stream_calls": 10,
+            "seeded_repair_stream_saved_calls": 2
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "add-opd": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "finite_student_gradient": true,
+            "teacher_frozen": true,
+            "identical_distribution_zero": true,
+            "gradient_step_decreases_local_objective": true,
+            "outer_weight_shortcut_changes_gradient": true,
+            "logit_shift_invariant": true
+          },
+          "metrics": {
+            "add_before": 0.7089456488369,
+            "add_after": 0.7081991658242849,
+            "shortcut_gradient_distance": 0.013556366372493871,
+            "student_gradient_norm": 0.26718536772680707
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "finite_student_gradient": true,
+            "teacher_frozen": true,
+            "identical_distribution_zero": true,
+            "gradient_step_decreases_local_objective": true,
+            "outer_weight_shortcut_changes_gradient": true,
+            "logit_shift_invariant": true
+          },
+          "metrics": {
+            "add_before": 1.1848768143213408,
+            "add_after": 1.1838549260556712,
+            "shortcut_gradient_distance": 0.00690197035317556,
+            "student_gradient_norm": 0.3165123033699193
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "finite_student_gradient": true,
+            "teacher_frozen": true,
+            "identical_distribution_zero": true,
+            "gradient_step_decreases_local_objective": true,
+            "outer_weight_shortcut_changes_gradient": true,
+            "logit_shift_invariant": true
+          },
+          "metrics": {
+            "add_before": 0.7385597977094642,
+            "add_after": 0.7381415138711032,
+            "shortcut_gradient_distance": 0.00572139478940009,
+            "student_gradient_norm": 0.2021651220659034
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "tap": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "weights_sum_one": true,
+            "advantages_zero_mean": true,
+            "worst_reward_receives_largest_tail_weight": true,
+            "worst_rollout_has_negative_advantage": true,
+            "equal_reward_group_has_zero_update": true,
+            "reward_shift_invariant": true,
+            "beta_to_zero_matches_scaled_grpo": true,
+            "no_payoff_both_learn_safe": true,
+            "mean_tail_conflict_separates_policies": true,
+            "tail_safety_costs_expected_reward": true
+          },
+          "metrics": {
+            "tap_no_payoff_safe_probability": 0.9997971017891573,
+            "tap_no_payoff_expected_reward": 0.5999026088587954,
+            "tap_conflict_safe_probability": 0.9958680207831473,
+            "tap_conflict_expected_reward": 0.6017354312710781,
+            "grpo_no_payoff_safe_probability": 0.999345309559062,
+            "grpo_no_payoff_expected_reward": 0.5996857485883497,
+            "grpo_conflict_safe_probability": 0.002294875095030546,
+            "grpo_conflict_expected_reward": 1.0190361524600873
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "weights_sum_one": true,
+            "advantages_zero_mean": true,
+            "worst_reward_receives_largest_tail_weight": true,
+            "worst_rollout_has_negative_advantage": true,
+            "equal_reward_group_has_zero_update": true,
+            "reward_shift_invariant": true,
+            "beta_to_zero_matches_scaled_grpo": true,
+            "no_payoff_both_learn_safe": true,
+            "mean_tail_conflict_separates_policies": true,
+            "tail_safety_costs_expected_reward": true
+          },
+          "metrics": {
+            "tap_no_payoff_safe_probability": 0.9998209567495201,
+            "tap_no_payoff_expected_reward": 0.5999140592397697,
+            "tap_conflict_safe_probability": 0.9964282277335254,
+            "tap_conflict_expected_reward": 0.6015001443519192,
+            "grpo_no_payoff_safe_probability": 0.9992834693345187,
+            "grpo_no_payoff_expected_reward": 0.599656065280569,
+            "grpo_conflict_safe_probability": 0.0022705226160637582,
+            "grpo_conflict_expected_reward": 1.0190463805012533
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "weights_sum_one": true,
+            "advantages_zero_mean": true,
+            "worst_reward_receives_largest_tail_weight": true,
+            "worst_rollout_has_negative_advantage": true,
+            "equal_reward_group_has_zero_update": true,
+            "reward_shift_invariant": true,
+            "beta_to_zero_matches_scaled_grpo": true,
+            "no_payoff_both_learn_safe": true,
+            "mean_tail_conflict_separates_policies": true,
+            "tail_safety_costs_expected_reward": true
+          },
+          "metrics": {
+            "tap_no_payoff_safe_probability": 0.9998264514439704,
+            "tap_no_payoff_expected_reward": 0.5999166966931058,
+            "tap_conflict_safe_probability": 0.9967277915836815,
+            "tap_conflict_expected_reward": 0.6013743275348538,
+            "grpo_no_payoff_safe_probability": 0.9992761819706841,
+            "grpo_no_payoff_expected_reward": 0.5996525673459284,
+            "grpo_conflict_safe_probability": 0.002336653418035796,
+            "grpo_conflict_expected_reward": 1.019018605564425
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    }
+  },
+  "elapsed_seconds": 3.688920916058123,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

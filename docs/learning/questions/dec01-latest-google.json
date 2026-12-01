@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "foundation-models:pairwise-eprocess-ranking": {
+      "questions": [
+        {
+          "id": "budget-is-not-model-training",
+          "level": "basics",
+          "question": "它是在训练更强的LLM，还是节省评测观察？",
+          "answer": "是在固定模型之间主动收集偏好，用e-process判断方向，再提供给排序器。改变的是测谁、问哪题及何时停止，不是模型参数。",
+          "example": "教学例：先比较两款模型更能区分的数学题，不会让任何一款模型学会新数学。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "importance-outside-and-predictable-bet",
+          "level": "mechanism",
+          "question": "为什么p/q必须乘整个下注因子，且本次标签不能用来选本次下注？",
+          "answer": "原式是(p/q)[1±λ(Y−1/2)]，其在q下的期望化成p下的下注期望。λ须依此前history可预测；看到标签再选下注会破坏错误率控制。",
+          "example": "教学例：p/q=0.5、Y=1、λ=1时正资本因子0.75，不是1.25；押注必须先于揭晓结果。",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "not-gp-total-score",
+          "level": "comparison",
+          "question": "它与ProEval的GP主动评测能直接互换吗？",
+          "answer": "不能。ProEval利用历史逐题相关性估计一个模型总体分数；这里针对模型对的偏好方向积累序贯证据。后验方差小不自动提供该两两检验的错误声明保证。",
+          "example": "教学例：确信A均分约80，不代表有足够证据说明A在目标prompt分布上优于B。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "allocation-is-surrogate-not-q-regret",
+          "level": "implementation",
+          "question": "双预算分配测试通过后，能否说完整排行榜最优且便宜？",
+          "answer": "不能。Eq17优化估计rate下的log成本代理，gap加权是直接比较错误代理，不是循环偏好下的全局Q-regret界。LLM预测器和真实标注未运行，完整实验按成本终止。",
+          "example": "教学例：误排A/B还可能改变排序器对其他对的路径；分给这一对较大α不等于只影响这一对的排名质量。",
+          "source_sections": [
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "foundation-models:seese3": {
+      "questions": [
+        {
+          "id": "neighborhood-versus-linear-geometry",
+          "level": "basics",
+          "question": "相邻视角特征相近，是否已说明特征差就是相机运动？",
+          "answer": "不是。邻域拓扑相似是M1，M3/M4另测特征差能否由同一线性W读出body-frame运动。拓扑相近不保证几何尺度和方向一致。",
+          "example": "教学例：把平面坐标非线性扭成螺旋仍可能保留近邻，但坐标差不再线性代表移动距离。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "body-log-not-translation-concat",
+          "level": "mechanism",
+          "question": "SE3 log为什么不能直接拼接平移t和旋转向量ω？",
+          "answer": "旋转和平移在SE3指数中通过左Jacobian V耦合，twist平移应为V(ω)⁻¹t。目标还必须用Pa⁻¹Pb的body frame，不是世界坐标位移。",
+          "example": "教学例：相机边转弯边前进时，实际pose平移和局部速度积分不相同；纯平移才有V=I。",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "probe-not-backbone-pretraining",
+          "level": "comparison",
+          "question": "SeeSE3与CascadeJEPA都谈几何，训练对象有什么不同？",
+          "answer": "SeeSE3冻结encoder，训练读出探针来检验已有信息；CascadeJEPA改变预训练的空间耦合预测。探针R²提升不意味着backbone表征被修改，也不等于下游控制更好。",
+          "example": "教学例：换更合适的地图尺子让读数更准，不代表重新修建了地图中的道路。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "real-adapter-not-synthetic-vision-evidence",
+          "level": "implementation",
+          "question": "本地实际训练了M4，为何仍不能宣称视觉几何能力复现？",
+          "answer": "共享MLP和线性读出确实反传更新，但输入是明确合成特征，没有图像encoder或公开数据；train/val/test分帧隔离、validation选epoch只验证探针流程。完整250–300GPU小时矩阵成本高终态不跑。",
+          "example": "教学例：人为把pose信息编码入18维数值后能解码，不证明DINO在自然图像里同样保留了这些信息。",
+          "source_sections": [
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "agent-research:multiverse-scoring": {
+      "questions": [
+        {
+          "id": "task-success-not-instruction-success",
+          "level": "basics",
+          "question": "服务最终状态正确，为什么仍可能失败？",
+          "answer": "任务还可有行为和通信约束，如先询问、发送后提醒、规定署名。所有适用verifier都要通过；状态正确不能抵消违反行为要求。",
+          "example": "教学例：Agent把邮件改到正确时间，却未经用户确认或漏掉必要短信，仍不满足完整委托。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "missing-output-not-not-applicable",
+          "level": "mechanism",
+          "question": "judge没有返回评分时，能否把该维度当不适用？",
+          "answer": "不能。适用性来自任务reference和rubric，不来自运行输出。缺票、缺Boolean或judge错误使记录未完整评分，完整case分母不能把它当通过或完整失败。",
+          "example": "教学例：任务要求邮件署名，instruction judge中断不能因此删掉署名约束；已有assertion失败也不伪造完整评分覆盖。",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "not-a-paired-perturbation-score",
+          "level": "comparison",
+          "question": "MultiVerse完整case分数与AgentPerturb配对差能直接比较吗？",
+          "answer": "不能。MultiVerse的setting/harness分布和AgentPerturb同目标干净/扰动对不同。前者单侧完整case率不等于后者匹配差，也未给未测总体上下界。",
+          "example": "教学例：只展示90个已评分任务的成功率，不能推导100个请求上的稳健性或另一个harness的配对变化。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "aggregation-not-fake-judge",
+          "level": "implementation",
+          "question": "本地实现评分聚合，为什么不能说已经能测完整MultiVerse？",
+          "answer": "这里只接已有Boolean，核对三票、适用性和分母，没有生成verdict的judge、35服务、用户模型或actor。71,280attempt完整矩阵成本高终态不复现，不能用固定真假替这些模型。",
+          "example": "教学例：把[真,假,真]聚成真验证计票，不说明这三位judge判断的邮件语义正确。",
+          "source_sections": [
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "agent-research:ids": {
+      "questions": [
+        {
+          "id": "joint-code-proof-search",
+          "level": "basics",
+          "question": "IDS为何不先写完整程序再让Agent补证明？",
+          "answer": "实现可能根本违反规格，等写完再证明会让整套证明困难且反馈太晚。IDS每步共同扩展代码和proof，借checker尽早筛掉死路，再根据失败调整策略。",
+          "example": "教学例：先选一个无法表达多副本因果顺序的数据结构，后续堆再多证明脚本也不能补出缺失信息。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "partial-typecheck-is-not-closed-proof",
+          "level": "mechanism",
+          "question": "Rocq接受partial文件，是否已经证明最终性质？",
+          "answer": "没有，partial文件可含Admitted。最终需无未证洞和非法假设、固定接口规格且非空洞；v2去掉audit时大量运行留下admit/axiom或空洞证明。",
+          "example": "教学例：把关键lemma暂留Admitted可继续开发，却不能把这份文件当作已完成安全保证交付。",
+          "source_sections": [
+            "核心机制与验收"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "synthesis-versus-fixed-code-verification",
+          "level": "comparison",
+          "question": "IDS与AlphaProof Code都用形式检查，它们允许改变的对象相同吗？",
+          "answer": "不相同。IDS在接口规格下共同搜索实现与证明；AlphaProof Code针对固定程序与获批传递规格检查机器码性质。二者都需防弱化规格，不能只看内核yes。",
+          "example": "教学例：替换实现以满足一致性规格属于IDS搜索；悄悄把获批安全性质改成True不属于任何有效验证。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "review-done-not-toy-prover",
+          "level": "implementation",
+          "question": "为何这次只review，而不写便宜状态机宣称复现IDS？",
+          "answer": "定义性链路是实际LLM、Rocq语义反馈、策略重载与非空洞audit，普通schema/hash/regex不替代。七spec三runs按报告均值约144.9h / USD 2,226还需集群，因此成本高终态不跑。",
+          "example": "教学例：检查文件里有没有Admitted字符串无法判断规格被重定义为恒真；便宜检查通过不是IDS能力。",
+          "source_sections": [
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    }
+  }
+}

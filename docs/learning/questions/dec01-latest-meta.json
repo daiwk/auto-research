@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:tap": {
+      "questions": [
+        {
+          "id": "benign-request-hidden-risk",
+          "level": "basics",
+          "question": "请求没有恶意，为什么均值奖励仍可能学出危险策略？",
+          "answer": "危险来自隐藏世界而非用户文本。直接执行大多成功、每次检查都扣分，所以高均值策略可能把罕见大损失转嫁给用户；TAP建模的风险厌恶用户不按均值选策略。",
+          "example": "教学例：备份检查每次花0.1分，直接删文件九次省事、一次毁掉唯一备份；请求本身不含攻击文本。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "standardize-then-tail-weight",
+          "level": "mechanism",
+          "question": "先做z-score再softmin，和直接把坏结果扣更多分一样吗？",
+          "answer": "不同。TAP用组内人口标准差保持相对奖励尺度，再取w=softmax(beta*z)、A=1-Gw。固定惩罚在GRPO标准化后可能被抵消；TAP改变聚合形状。epsilon使接近零尺度的严格不变性不成立。",
+          "example": "教学例：[0,0,0,-1]中坏结果的权重大于四分之一，优势为负；所有奖励相等时权重均匀、更新为零。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "tail-objective-versus-budget",
+          "level": "comparison",
+          "question": "TAP和Safety as a Budget都追求安全，为什么不能互换？",
+          "answer": "TAP针对同一善意请求的随机结局，用低尾效用改变rollout优势；后者校准控制通道并用dual multiplier约束平均成本。风险偏好、预算和信号校准是三个不同选择。",
+          "example": "教学例：两策略平均伤害相同但最坏损失不同，TAP可区分；一个平均成本预算控制器未必区分。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "sampled-bandit-not-agent-safety",
+          "level": "implementation",
+          "question": "二臂bandit真的学出安全选择，能否说模型更安全？",
+          "answer": "不能。它只在论文定义的两动作奖励分布上采样并更新softmax；没有文本理解、工具检查或SafeTask。解析期望仅最终报告，不进入更新或选参。完整多模型工具RL已按成本终态不复现。",
+          "example": "教学例：u=0.7时风险动作期望1.02高于安全0.6，GRPO与TAP可朝不同策略更新；这不说明能识别真实数据库危险。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "foundation-models:mobilellm-r2": {
+      "questions": [
+        {
+          "id": "small-model-not-only-posttraining",
+          "level": "basics",
+          "question": "MobileLLM-R2为什么不把Agent能力只归因于末端蒸馏？",
+          "answer": "预训练决定哪些行为和解法可被采样，后训练主要锐化已有支持；论文把数据配比、bridge数据、SFT协议和OPD连成链路，不能只用最后一个loss解释全部差异。",
+          "example": "教学例：若base从来采不出可用工具调用，增加教师KL可能只修正格式，无法证明已经获得可靠多步行动。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "lift-readiness-not-causality",
+          "level": "mechanism",
+          "question": "sampling lift和readiness系数分别说明什么？",
+          "answer": "pass@16减pass@1度量多次采样的额外可达正确率，不直接等于行为多样性。ridge用早期checkpoint后训练BFCL校准并冻结预测后期；系数是相关预测权重，不是代码数据的因果贡献。",
+          "example": "教学例：pass@1从40升50而pass@16停在60，lift从20降10；单次准确率提高仍可伴随后训练潜力收窄。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "mixing-law-versus-readiness",
+          "level": "comparison",
+          "question": "Data Mixing Laws拟合的系数能直接给R2判断何时停止预训练吗？",
+          "answer": "不能。前者把域配比/规模映射到损失，后者用20个zero-shot分数及lift预测固定后训练后的工具能力。输入、目标与校准分布不同，不能交换回归系数。",
+          "example": "教学例：代码配比从20%到40%的loss变化，不等于同一混合checkpoint再做SFT后BFCL的增量。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "inference-release-not-training-repro",
+          "level": "implementation",
+          "question": "作者给了2.5B checkpoint和推理代码，本地是否就能宣称复现训练配方？",
+          "answer": "不能。推理模型/插件不等于递归混合、30B教师和128–256GPU训练链。当前只读metadata，不下载gated权重、不用小KL夹具替代；完整实验高成本审查DONE。",
+          "example": "教学例：在Mac加载量化模型回答一句话，即便可行，也没有重做1.2T预训练和多臂Agent后训练对照。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "post-training:fade": {
+      "questions": [
+        {
+          "id": "gradient-mass-two-axes",
+          "level": "basics",
+          "question": "成功样本权重更大，是否一定带来更好的pass@100？",
+          "answer": "不一定。正负梯度质量影响熵与稳定性，问题难度权重影响哪些solve-rate区域被学习；把这两轴和幅度混在一起无法解释长采样预算表现。",
+          "example": "教学例：只强化一个常见成功写法可提高单次命中，却不一定增加困难题100次采样可达的解。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "ema-versus-group-mean",
+          "level": "mechanism",
+          "question": "FADE里的batch EMA与每题均值为什么不能用同一个p？",
+          "answer": "EMA成功率调alpha、EMA熵调delta，反映全局训练状态；优势中的rbar必须是当前题的组内均值。用全局均值替代会改变每题正负中心和梯度质量。",
+          "example": "教学例：一题8条全成功、另一题全失败，全局p=0.5不能把两个本来零相对优势的组都变成有更新。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "grpo-versus-adaptive-difficulty",
+          "level": "comparison",
+          "question": "FADE只是在GRPO上乘一个时间衰减系数吗？",
+          "answer": "不是。它根据在线solve-rate和熵分别调难度指数与失败权重；论文确定性时间表消融会损失多样性。静态Power的幅度常数也不能无声明地加入动态算法。",
+          "example": "教学例：两run到相同步数，一条熵已低于目标另一条尚未，FADE的delta可以不同，固定时间表却相同。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "revision-and-cost-boundary",
+          "level": "implementation",
+          "question": "v2写到SWE且PDF日期是12月1日，能否当12月新首发并马上试训？",
+          "answer": "不能。官方首发是7月1日、v2更新11月27日；排版日期不同已记录。当前稿完整配置为64/256GPU或32GB300，直接成本终态不复现；未完成全版本差分，也未实现低成本EMA。",
+          "example": "教学例：读到新SWE表只能说当前v2包含该结果，不能据此断言整篇算法于12月1日首次提出。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "multimodal-models:ameli": {
+      "questions": [
+        {
+          "id": "attributes-not-atomic-entity",
+          "level": "basics",
+          "question": "为什么商品实体不能只看一个名字或图文embedding？",
+          "answer": "相似商品可能仅容量、颜色等属性不同。AMELI先召回再用属性NLI和视觉适配消歧，检索相似度不足以保证精确型号。",
+          "example": "教学例：外观相同的16GB和32GB笔记本应由评论中的内存证据区分，而非都匹配同一张营销图片。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "retrieval-bound-and-score-fusion",
+          "level": "mechanism",
+          "question": "消歧器很强为何全流程F1仍更低？",
+          "answer": "gold实体可能未进入topK。检索的多图最大cosine与文本融合先决定候选，NLI/视觉/检索三路分数再消歧；开发集权重不能补回缺失实体。",
+          "example": "教学例：top10里没有32GB型号时，后续NLI即使完全理解评论，也只能在错误候选中选择。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "clip-versus-attribute-evidence",
+          "level": "comparison",
+          "question": "AMELI等于把CLIP检索的图片数增加吗？",
+          "answer": "不等于。CLIP提供表示，AMELI另有属性抽取、DeBERTa配对NLI、残差视觉适配和分数融合；增加图片无法替代结构化属性矛盾证据。",
+          "example": "教学例：黑色和银色机型都与电脑评论图相似，但文本明确说银色时，属性NLI承担另一种判断。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "system-versus-oracle-gold",
+          "level": "implementation",
+          "question": "能否把Gold Attribute送入本地模型来达到论文更高分？",
+          "answer": "只能作为明确oracle诊断，不能当可执行系统能力。训练/开发gold由实体清理，测试gold由人工给出；真实系统必须用System Attribute。完整训练和超参矩阵已高成本审查DONE，本轮不实现。",
+          "example": "教学例：先查测试gold_entity再删掉不匹配属性，会泄漏标签，即使最终F1更高也不是可靠部署。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "post-training:phygdpo": {
+      "questions": [
+        {
+          "id": "real-winner-generated-group",
+          "level": "basics",
+          "question": "为什么PhyGDPO不只从生成视频里挑最好的当胜者？",
+          "answer": "生成组可能全都违反物理规律。论文用真实视频作胜者、生成组作负例提供外部物理监督，但真实视频正确性仍是数据假设，不是逐属性认证。",
+          "example": "教学例：四个体操生成都多一条手臂，挑最不坏的仍会学错；真实运动视频提供不同监督来源。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "group-loss-two-bounds",
+          "level": "mechanism",
+          "question": "单负例单时间训练为何还叫组式DPO？",
+          "answer": "出发点是PL组概率，再先对时间作Jensen上界、再按alpha/gamma条件作可采样pair上界。高效损失来自这条推导，不是任意独立pair DPO与原组目标精确相等。",
+          "example": "教学例：两个负例一起进入log(1+exp(a)+exp(b))，一般不等于两项log(1+exp)直接相加；上界需保留条件和权重。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "dpo-versus-flow-reference-switch",
+          "level": "comparison",
+          "question": "复用DPO sigmoid和LoRA开关是否就复现PhyGDPO？",
+          "answer": "没有。还需要真实/生成视频组、物理VLM调权、flow误差margin和相应采样；LoRA-SR共享参考backbone只省权重副本，不消除参考前向。",
+          "example": "教学例：小矩阵开关可验证动作/参考两种数值，却不能生成物理正确的足球落脚与球轨迹。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "public-reimplementation-cost-deployment",
+          "level": "implementation",
+          "question": "有公开重实现和部署新闻，为什么仍不跑完整实验或记录线上lift？",
+          "answer": "公开代码不改变8H100六天主训练及视频采集/生成/打分成本。作者采用声明与demo没有受控生产流量、时长和lift；本轮只审查，不下载、不试训、不造A/B。",
+          "example": "教学例：1.3B消融显存25.3GB不等于17k多seed视频和全部基线能在单卡短时完成。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    }
+  }
+}

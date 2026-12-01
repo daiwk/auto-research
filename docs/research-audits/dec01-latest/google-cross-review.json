@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "reviewer": "independent non-Google-paper implementation agent",
+  "scope": "Independent bounded mathematical, source-contract, bilingual-documentation and deep-dive review of the three accepted Google CPU components. No model/data download, full campaign or exhaustive-paper review.",
+  "result": "One material coverage-denominator mismatch found and repaired under root authorization; 49 affected tests pass. Other reviewed defining formulas and stated diagnostic boundaries match the fixed primary sources. Root owns preservation of attempt1 and refreshed source-bound execution.",
+  "source_commit_before_fix": "0262c1d2e57d34068499db28500ef049ebf83dd1",
+  "findings": [
+    {
+      "id": "multiverse-skipped-planned-coverage",
+      "severity": "must_fix",
+      "status": "fixed_and_targeted_tests_passed",
+      "file": "src/auto_research/agent_research/multiverse_scoring.py",
+      "function": "summarize",
+      "source": "https://github.com/google-deepmind/MultiVerse/blob/2dbed79133752118d58a3ee367f3fa9f0fbac3c8/multiverse/results/summary.py",
+      "source_location": "model_statistics: planned=len(attempted_df), including skipped and unresolved attempts; comments around lines310–314",
+      "previous_behavior": "scoring_coverage excluded skipped records from its denominator. One completely scored success plus one skipped request incorrectly yielded coverage1.0 under the advertised author-planned accounting.",
+      "expected_behavior": "All visible attempts remain in the planned coverage denominator, including skipped, infrastructure-error and unresolved records. The success-rate denominator remains only complete success/failure cases.",
+      "old_source_sha256": "f58413fe85905051100b8aefa8f0cda720127734abf5e066f0a595f7d2e27b43",
+      "fixed_source_sha256": "ee243343c23c481ffcea4d4f9d89a2e265ec97061af28f62df9839a0aea6c14a",
+      "authorized_change": "Root explicitly authorized only the summarize denominator and tests/test_dec01_google_components.py regression checks; no other implementation/shared source changed by this reviewer.",
+      "regression_checks": [
+        "One success plus one skip: success_rate1.0, complete-case denominator1, scoring_coverage0.5.",
+        "Two skipped attempts: coverage0.0; empty record list: coverageNone.",
+        "One success, one skipped, one missing and one infrastructure error: coverage0.25.",
+        "Existing five-record fixture corrected from2/4 to2/5 coverage0.4; no complete-case success assertions weakened."
+      ],
+      "verification_command": "PYTHONPATH=src /Users/bytedance/Documents/git_daiwk/auto-research/.venv/bin/python -m pytest tests/test_dec01_google_components.py -q",
+      "verification_result": "49 tests passed",
+      "test_source_sha256": "62b434da923d4be42fb86b7d06d35bb24446051693082f28ddee100ea57a5691",
+      "execution_receipt_owner": "root; retain initial proof/raw/replay as attempt1 and generate a new committed source freeze, proof and bounded CPU execution. Initial evidence is not erased or relabeled."
+    }
+  ],
+  "reviews": [
+    {
+      "identity": "foundation-models:pairwise-eprocess-ranking",
+      "paper": "https://arxiv.org/abs/2611.36603v1",
+      "primary_sources_read": [
+        {
+          "capture": ".cache/dec01-latest/google/2611.36603v1.pdf",
+          "sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
+          "read_scope": "§3.1 Eqs3–12, §3.2 Eq17 and AppendixB.3 Eq70/KKT. Text extraction crosschecked against the fixed HTML equation nodes; not all proofs or experiments reread."
+        },
+        {
+          "capture": ".cache/dec01-latest/google/ranking-html.html",
+          "source_url": "https://arxiv.org/html/2611.36603v1",
+          "read_scope": "Equation nodes S3.E4,E8,E11,E12,E17 resolve extracted formula placement."
+        }
+      ],
+      "module": "src/auto_research/foundation_models/pairwise_eprocess_ranking.py",
+      "source_sha256": "8596e1509998941b644b2aa992c006c1380bba38039f4ec6b4e0e26e64c4317b",
+      "mathematics": [
+        "The entire directional betting factor is multiplied by p/q, matching Eq4, not1+lambda*(p/q)*(Y−1/2). Log-space updates preserve this factorization.",
+        "nu uses clipped importance-weighted labels from previous observations only; newly revealed labels cannot select their own bet. Wealth mixture and directional odds-exponential proposals match Eqs8–12.",
+        "Exploration kappa*p preserves full support in the accepted numerical domain. Label/judge access is separated from predictor callbacks, which receive observed history only.",
+        "The standard1/alpha and tie-safe2/alpha thresholds are distinguished. Budget exhaustion remains unresolved rather than forcing a winner.",
+        "Error allocation matches the capped convex leading-log surrogate with both global and estimated-gap budgets. Nested searches return nonnegative multipliers and preserve caps; the estimated-gap constraint is not falsely advertised as global Q-regret or adaptive-sort optimality."
+      ],
+      "independent_read_only_checks": {
+        "null_expectation": {"computed": 0.808, "analytic": 0.808},
+        "both_active_dual_example": {
+          "rates": [1, 1, 1],
+          "gaps": [0, 0.5, 1],
+          "epsilon": 0.05,
+          "delta": 0.3,
+          "cap": 0.9,
+          "alpha": [0.22637626, 0.04724748, 0.02637626],
+          "xi": 33.49545416973504,
+          "zeta": 4.41742430504416,
+          "sum_alpha": 0.3,
+          "gap_weighted_alpha": 0.05,
+          "free_stationarity_maxabs": 2.6645352591003757e-15
+        },
+        "additional_kkt_cases": "Gap-only active, inactive global/cap, equal-gap and all-cap cases inspected; free stationarity residual at most1.5e-14, complementary slacks correct."
+      },
+      "english_and_deep_claims": "CN/EN both preserve the whole-factor importance correction, predictable betting, tie caveat, two-budget surrogate and cyclic-preference limitation. The deep comparison with ProEval correctly separates total-score posterior variance from pairwise sequential evidence; ProEval README was independently read. No LLM predictor, real label-saving or ranking-capability claim is made for the synthetic diagnostic.",
+      "disposition": "No further must-fix found in accepted CPU numerical scope."
+    },
+    {
+      "identity": "foundation-models:seese3",
+      "paper": "https://arxiv.org/abs/2607.14228v1",
+      "primary_sources_read": [
+        {
+          "capture": ".cache/dec01-latest/google/2607.14228v1.pdf",
+          "sha256": "5be5090aeb18ad52b7b94b82072f7339c0be0d1d31bcb25c9c2fa1adb521db55",
+          "read_scope": "Fixed-v1 §3 Eq1–2, §4 Eq3–4, AppendixA.1–A.2 and relevant local-Lie-algebra caveats, crosschecked with official HTML. Not the full source/model campaign."
+        },
+        {
+          "source_revision": "27978a6f0c92296dbeb0e938ad91dec4fd3cab1e",
+          "captures": [".cache/dec01-latest/google/seese3-geometry.py", ".cache/dec01-latest/google/seese3-adapter.py", ".cache/dec01-latest/google/seese3-topology.py"],
+          "pin_verification": "Computed Git blob SHA1 for all three cached files matches the pinned seese3-tree.json entry, including files initially captured through a main URL."
+        }
+      ],
+      "module": "src/auto_research/foundation_models/seese3.py",
+      "source_sha256": "dfaf9f0ae6d82f5832589fa73dfe3cbfe32f259f44e3d74855e831da8ceee467",
+      "mathematics": [
+        "relative_twists follows paper Eq1: log(Pa^-1 Pb), with translation twist V(omega)^-1*t. The independent scipy.linalg.logm coordinate check agrees to5.551115123125783e-16.",
+        "The pinned official geometry.py instead uses Pb^-1 Pa and concatenates raw translation with SO3 log. CN/EN and deep notes explicitly disclose this paper/code conflict, select paper Eq1 and do not claim numerical upstream parity.",
+        "M1 uses one ordered scene/window, per-component z-score, cosine feature neighbors, Euclidean9D world-pose neighbors, sampled-position temporal exclusion and average normalized intersection, matching the source topology kernel.",
+        "M4 is a genuinely shared Siamese Linear-LayerNorm-GELU-Linear projection followed by bias-free6D readout. AdamW/lr/weight-decay/batch/clip defaults match the appendix/source; targets normalize on train only.",
+        "Local disjoint train/validation/test frames and validation-only epoch selection are an explicit repository-integrity adaptation, not a hidden claim of paper test-selected sweep equivalence.",
+        "Inverse Poincare is a pseudoinverse row-space projection on supplied compatible units, not guaranteed arbitrary physical displacement or global additive SE3 isomorphism."
+      ],
+      "english_and_deep_claims": "CN/EN consistently distinguish supplied synthetic pose-bearing features from natural-image encoder evidence. The deep comparison with DetectorScope correctly distinguishes geometric decodability from additive pooled-feature-zeroing attribution; DetectorScope README was independently read. Neither exact probe arithmetic nor actual small-head gradients are promoted to upstream feature semantics, natural-image navigation or causal capability.",
+      "disposition": "No further must-fix found. Preserve the explicit paper/initial-code coordinate mismatch rather than silently choosing whichever makes tables match."
+    },
+    {
+      "identity": "agent-research:multiverse-scoring",
+      "paper": "https://arxiv.org/abs/2611.37957v1",
+      "primary_sources_read": [
+        {
+          "capture": ".cache/dec01-latest/google/2611.37957v1.pdf",
+          "sha256": "6550081628b53ffa05c1b272e328f4f7e71b512c0be732045fa0cc3ee926655d",
+          "read_scope": "Relevant verifier/user/protocol passages §§4.3–4.5 and campaign count; not every benchmark appendix."
+        },
+        {
+          "source_revision": "2dbed79133752118d58a3ee367f3fa9f0fbac3c8",
+          "captures": [".cache/dec01-latest/google/multiverse-summary.py", ".cache/dec01-latest/google/multiverse-scoring.py", ".cache/dec01-latest/google/multiverse-verdicts.py"],
+          "read_scope": "Task-based verifier applicability, complete vote contract, explicit-status complete-case filtering, planned/skip/unscored denominator accounting."
+        }
+      ],
+      "module": "src/auto_research/agent_research/multiverse_scoring.py",
+      "source_sha256_after_fix": "ee243343c23c481ffcea4d4f9d89a2e265ec97061af28f62df9839a0aea6c14a",
+      "contract": [
+        "Applicability comes from persisted reference/rubric metadata, not whether a judge returned output. Mandatory DB and optional response/instruction dimensions match author scoring.py.",
+        "Exactly three supplied Boolean votes are aggregated for the paper-default contract; missing votes remain incomplete rather than being coerced to success, failure or N/A.",
+        "Known-false assertion plus unresolved applicable judge is unscored under the author's complete-case path, not a fabricated complete failure. Infrastructure errors remain separately retryable.",
+        "Complete-case success_rate correctly uses success/(success+failure). After the authorized fix, scoring_coverage keeps skipped, infrastructure and unresolved records in the all-visible planned denominator.",
+        "The module never generates semantic verdicts, executes services, simulates users or exposes gold plans to an actor. Its fixture_success_rate is explicitly arithmetic-only and cannot support MultiVerse capability."
+      ],
+      "english_and_deep_claims": "CN/EN and the AgentPerturb deep comparison explicitly reject interpreting complete-case scores as all-request robustness or causal single-factor effects. AgentPerturb README was independently read. The corrected planned coverage now matches that stated missingness discipline; there is no missing-judge-as-capability-success claim.",
+      "disposition": "Coverage must-fix resolved in code and regression tests; root must refresh frozen proof/raw/metrics while preserving attempt1."
+    }
+  ],
+  "remaining_boundaries": [
+    "All three implementations remain CPU L1 diagnostics; no GPU receipt or full-model capability is asserted.",
+    "Full expensive campaigns retain terminal review-DONE/not-reproduced status and are not reopened by this review.",
+    "Validation cannot authenticate arbitrary caller-provided feature origins, judgment independence or schema truth. These remain explicit external contracts.",
+    "No implementation files were edited except the two specifically authorized MultiVerse coverage files. No shared specs, ledger, formal metrics or documentation files were edited by this cross-review."
+  ]
+}

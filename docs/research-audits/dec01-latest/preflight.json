@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-01-latest-and-source-release-papers",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "omniprerank": {"domain": "recommendation", "module": "reproductions/omniprerank_continuation.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "cc-rankmixer": {"domain": "recommendation", "module": "reproductions/cc_rankmixer_components.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "mt-star": {"domain": "recommendation", "module": "reproductions/mt_star_bgpo.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "jev-gr": {"domain": "system-one", "module": "foundation_models/jev_gr.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "pairwise-eprocess-ranking": {"domain": "foundation-models", "module": "foundation_models/pairwise_eprocess_ranking.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "seese3": {"domain": "foundation-models", "module": "foundation_models/seese3.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "multiverse-scoring": {"domain": "agent-research", "module": "agent_research/multiverse_scoring.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "tame": {"domain": "agent-research", "module": "agent_research/tame.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "hybrid-certified": {"domain": "post-training", "module": "post_training/hybrid_certified.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "add-opd": {"domain": "post-training", "module": "post_training/adaptive_decoupled_distillation.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "tap": {"domain": "post-training", "module": "post_training/tap.py", "evaluation_tier": "l1_mechanism", "cuda": false}
+  },
+  "separate_public_outcome_replay": {"key": "hybrid-certified", "public_array_bytes": 103106, "new_model_calls": 0, "independent_model_seeds": 0, "raw_file": "hybrid-public-outcomes.json", "scope": "Separate deterministic replay of two pinned official fixed-outcome arrays. Not a new LLM evaluation or three-seed capability comparison."},
+  "scope": "Unified diagnostics download no data or checkpoints and call no provider. CPU mathematical/state/autograd kernels only; supplemental 103106-byte public fixed-outcome replay is separately disclosed. No full models/agents, CUDA path, capability reproduction or Evolve promotion. Full high-cost campaigns are terminal not reproduced."
+}

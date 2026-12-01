@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "reviews": [
+    {
+      "identity": "agent-research:tame",
+      "paper_url": "https://arxiv.org/abs/2611.40416v1",
+      "published_at": "2026-11-30T04:32:21Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/html/2611.40416v1",
+      "source_sha256": "433a815c0e3cffe8f79de838d6cce5992db1b7ce60963f418a8057f2972286de",
+      "source_capture": ".cache/dec01-latest/other/2611.40416.html",
+      "read_scope": "Fixed-v1 §§2–3,A.4,G.1; Figure1/page2 visually reviewed. Not every37-page appendix read.",
+      "scope": "CPU exact main-text equal-category acceptance rules, immutable start/record anchors and Lemma1/Proposition2 error bounds. External paired scores only; no proposer, model, evaluation items or authentication of iid/secrecy. Not the appendix standard-error-adjusted LLM experiment.",
+      "cost_basis": "Qwen3-4B task model/editor on two RTX6000Ada. Each decision scores600–1200answers and every deployed prompt is tested. Authors measure5–8h per anchor/margin run and2–3h per evaluation run;15/10/20runs per arm. Full multi-arm campaign exceeds oneA100/A30-or-Mac budget without any probe.",
+      "code_status": "本轮固定v1正文与附录未找到作者代码仓库；不把未找到写成确定未发布。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "agent-research:tame": "e377109489d7551c5f2fe538b0b65f02c244a3f3880ca4e203aa85ce74d6408a",
+        "agent-research:safe-self-improvement": "6a5fc09f9c5fbc4d6936b5b2cada0b12d29576be9073a90079e42458232ffc0f"
+      },
+      "executed_source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+      "raw_run": "docs/research-audits/dec01-latest/raw-cpu.json",
+      "tests": "51 targeted cases for three selected CPU components passed; unified11component frozen execution passed. No full model experiment."
+    },
+    {
+      "identity": "post-training:hybrid-certified",
+      "paper_url": "https://arxiv.org/abs/2611.41071v1",
+      "published_at": "2026-11-30T12:42:24Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/html/2611.41071v1",
+      "source_sha256": "440df75299a845113f701c1ab08815f7e004883f904ed2ef5fc53efe4549d757",
+      "source_capture": ".cache/dec01-latest/other/2611.41071.html",
+      "read_scope": "Fixed-v1 §§2–3,A.8,B.4; authorREADME/tree; Figure1/page2. Not every47-page proof/appendix read.",
+      "scope": "Integer-exact full-tail McNemar and lazy S→F atomic completion certificates; finite null/completion checks and adaptive-child counterexample. Deterministic replay of frozen public correctness arrays is statistical reanalysis, not new model sampling or independent seeds; no FreshUnconditional calibration.",
+      "cost_basis": "Prospective main studies:336parent and112child training runs,44288optimizer steps,630784physical endpoint evaluations; additional historical and35B-A3B studies. Release omits full retraining pipeline, raw text/responses and checkpoints. Full generation/training campaign is not reproduced; separate103106B frozen-outcome CPU replay completed in4.984147083s at source1c2b8e99.",
+      "code_status": "作者公开统计重放仓库；README明确尚未选择research-code license。未复制上游源码；103106B事实数组仅cache、不提交，固定commit与SHA已记录。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "post-training:hybrid-certified": "88e7ef35dc566623d8b1404eb9b32c53d88ffdddee55d50542e896afa39cefd0",
+        "agent-research:certified-selective-eval": "4c92b23970fc4ef39d114d11c69df0fe8556fb651ed38e70b25c9b67084eb89f"
+      },
+      "executed_source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+      "raw_run": "docs/research-audits/dec01-latest/raw-cpu.json",
+      "tests": "51 targeted cases for three selected CPU components passed; unified11component frozen execution passed. No full model experiment.",
+      "public_outcome_replay": {
+        "artifact": "docs/research-audits/dec01-latest/hybrid-public-outcomes.json",
+        "public_sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Cqyiiii/when-winner-curse-protects/8c2600e1326d7c21b6d30bcae66e1f932deb4020/data/banking77_released_compact.npz",
+            "public_revision": "8c2600e1326d7c21b6d30bcae66e1f932deb4020",
+            "bytes": 42508,
+            "sha256": "f034d719a618dabfddb50569487afbf42adb6c04bb14522581b8e0f81eb73ffe",
+            "license": "No research-code license selected upstream; cached arrays not redistributed."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Cqyiiii/when-winner-curse-protects/8c2600e1326d7c21b6d30bcae66e1f932deb4020/data/v2_released_compact.npz",
+            "public_revision": "8c2600e1326d7c21b6d30bcae66e1f932deb4020",
+            "bytes": 60598,
+            "sha256": "8d13a1523a2e5683061fac7bcf43fe36cfb24f4cc4494c37ea746fdd127ac907",
+            "license": "No research-code license selected upstream; cached arrays not redistributed."
+          }
+        ],
+        "policy_decisions": 304,
+        "fresh_exact_decisions": 304,
+        "elapsed_seconds": 4.98414708301425,
+        "new_model_sampling": false,
+        "independent_training_seeds": 0,
+        "all_author_actions_matched": true,
+        "summaries": [
+          {
+            "study": "Banking77-Mixed",
+            "budget": 256,
+            "cohorts": 48,
+            "accepted": 22,
+            "mean_hybrid_calls_saved": 96.14583333333334,
+            "mean_fresh_exact_calls_saved": 48.625,
+            "deployment_accuracy": 0.7901204427083334,
+            "deployment_gain_pp": 5.37109375
+          },
+          {
+            "study": "Banking77-Mixed",
+            "budget": 300,
+            "cohorts": 48,
+            "accepted": 23,
+            "mean_hybrid_calls_saved": 106.70833333333334,
+            "mean_fresh_exact_calls_saved": 57.125,
+            "deployment_accuracy": 0.7920328776041666,
+            "deployment_gain_pp": 5.562337239583334
+          },
+          {
+            "study": "Banking77-Mixed",
+            "budget": 334,
+            "cohorts": 48,
+            "accepted": 23,
+            "mean_hybrid_calls_saved": 112.5,
+            "mean_fresh_exact_calls_saved": 63.208333333333314,
+            "deployment_accuracy": 0.7931722005208334,
+            "deployment_gain_pp": 5.67626953125
+          },
+          {
+            "study": "Banking77-Mixed",
+            "budget": 400,
+            "cohorts": 48,
+            "accepted": 24,
+            "mean_hybrid_calls_saved": 122.95833333333331,
+            "mean_fresh_exact_calls_saved": 75.29166666666669,
+            "deployment_accuracy": 0.7950846354166666,
+            "deployment_gain_pp": 5.867513020833334
+          },
+          {
+            "study": "Banking77-Mixed",
+            "budget": 512,
+            "cohorts": 48,
+            "accepted": 24,
+            "mean_hybrid_calls_saved": 142.14583333333331,
+            "mean_fresh_exact_calls_saved": 95.95833333333331,
+            "deployment_accuracy": 0.7950846354166666,
+            "deployment_gain_pp": 5.867513020833334
+          },
+          {
+            "study": "SIGMORPHON-Mixed",
+            "budget": 334,
+            "cohorts": 64,
+            "accepted": 27,
+            "mean_hybrid_calls_saved": 45.453125,
+            "mean_fresh_exact_calls_saved": 26.0625,
+            "deployment_accuracy": 0.6204452514648438,
+            "deployment_gain_pp": 4.512786865234375
+          }
+        ],
+        "initial_cache_run_preserved": ".cache/dec01-latest/other/hybrid-replay-raw.json"
+      }
+    },
+    {
+      "identity": "post-training:add-opd",
+      "paper_url": "https://arxiv.org/abs/2611.40583v1",
+      "published_at": "2026-11-30T07:07:17Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/html/2611.40583v1",
+      "source_sha256": "8db296736dba74486bebd21111403e202a3c27a424673d229c0d31fc450dd964",
+      "source_capture": ".cache/dec01-latest/other/2611.40583.html",
+      "read_scope": "Fixed-v1 §3,§§4.1–4.2,AppendixB.1–B.2; officialHTML Figure2 visually reviewed. PDF transport failures retained; no complete-PDF claim.",
+      "scope": "CPU Eq14 externally aligned logit loss with student topK+tail, frozen memberships/teacher/outer maximum weights, live student mass and conditional gradients; finite empty-region handling. No vision backbone,crops,EMA,on-policy generation,position selector,training or capability evaluation.",
+      "cost_basis": "Qwen3.5-2B/4B oneepoch on6241synthetic visualQA pairs,8192prompt/1024response limits,three baseline/ADD pairs at both scales,plus math/code tasks. RTXPRO6000 GPU server; EMA0.05 or frozenVAD teacher. Total single-A100/A30 time not reported; long-context generation/teacher-scoring multi-arm campaign cost-deferred without probing.",
+      "code_status": "固定v1正文、附录未找到作者源码仓库；不把未找到声称确定未发布。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 2",
+        "page": null,
+        "complete_caption_preserved": false,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "post-training:add-opd": "617129a45e5ef8c8f8381baf172e19cfabf3ec1eeedc1ec1c1e63145cc61f952",
+        "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e"
+      },
+      "executed_source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+      "raw_run": "docs/research-audits/dec01-latest/raw-cpu.json",
+      "tests": "51 targeted cases for three selected CPU components passed; unified11component frozen execution passed. No full model experiment."
+    },
+    {
+      "identity": "foundation-models:step-jepa",
+      "paper_url": "https://arxiv.org/abs/2611.40377v1",
+      "published_at": "2026-11-30T03:59:21Z",
+      "announced_on": null,
+      "announcement_membership_unverified": true,
+      "source_url": "https://arxiv.org/html/2611.40377v1",
+      "source_sha256": "f1d9ab48ea29e43f611bfe771abf784b453099e25143843a4f9b38388ee5d9d1",
+      "source_capture": ".cache/dec01-latest/other/2611.40377.html",
+      "read_scope": "Fixed-v1 §3,Tables1/4/10–12,relevantAppendixE,releasefootnote; Figure1/page2. Not all21pages read word-for-word.",
+      "scope": "Review-only method/configuration/cost documentation; no local algorithm,loss fixture,model,operator,GPU run,metric or Evolve integration.",
+      "cost_basis": "Author measured19MProntoQA1×A100-40GB1.10h/arm;NoJEPA1.10h and other baselines0.63–1.62h,so multiarm/multiseed already hours.124MiGSM1×H2008.07h;124MGSM8k4×A10065.1h(~260GPU-h),Jacobi84.3h(~337GPU-h). Full campaign clearly exceeds oneA100/A30-or-Mac scope; no trial needed.",
+      "code_status": "原文明示代码与模型计划待internal approval后发布；本轮未找到现有发布链接，不把计划算开源。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "source_revisions": {
+        "foundation-models:step-jepa": "df526e22a6192c20820db17987ec6bfa28f5a55c66e71c57eb6aa43eb2ad80fc",
+        "foundation-models:looped-latent-attention": "7ae31bde2489f4c6d5b2f15e7b4a9bd1753ffc570db37c04bbd2b294962456e5"
+      },
+      "executed_source_commit": null,
+      "raw_run": null,
+      "tests": "Review only; no algorithm test or local experiment requested."
+    }
+  ],
+  "selected_scope_complete": true,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Exactly4selected nonGoogle/nonMeta first-v1 papers from current official raw pool;3CPU components+1review-only. Other metadata captures not represented as fully reviewed.",
+  "source_failures": [
+    {
+      "source": "https://arxiv.org/pdf/2611.40583v1",
+      "status": "PDF transport failure; official HTML method and unmodified Figure2 available",
+      "automatic_retry": false
+    }
+  ],
+  "unselected_metadata_only": [
+    {
+      "id": "2611.40944",
+      "status": "not_selected_in_fixed_four_paper_scope",
+      "full_text_review_claimed": false
+    },
+    {
+      "id": "2611.41048",
+      "status": "not_selected_in_fixed_four_paper_scope",
+      "full_text_review_claimed": false
+    },
+    {
+      "id": "2611.40543",
+      "status": "not_selected_in_fixed_four_paper_scope",
+      "full_text_review_claimed": false
+    },
+    {
+      "id": "2611.40926",
+      "status": "not_selected_in_fixed_four_paper_scope",
+      "full_text_review_claimed": false
+    },
+    {
+      "id": "2611.40290",
+      "status": "not_selected_in_fixed_four_paper_scope",
+      "full_text_review_claimed": false
+    },
+    {
+      "id": "2611.40240",
+      "status": "not_selected_in_fixed_four_paper_scope",
+      "full_text_review_claimed": false
+    }
+  ]
+}

@@ -30,7 +30,8 @@
         "foundation-models:pathjev",
         "multimodal-models:system-one-rerank",
         "system-one:jeveration",
-        "system-one:egojev"
+        "system-one:egojev",
+        "system-one:jev-gr"
       ]
     },
     {

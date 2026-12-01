@@ -11,7 +11,7 @@ hide:
 
 每个子主题维护一张卡片。新论文进入后，更新对应卡片的比较或结论，并记录这次变化；不必再从头读整批论文。
 
-31 张精读卡片 · 1327 篇主题资料 · 按主题折叠
+31 张精读卡片 · 1344 篇主题资料 · 按主题折叠
 
 <details class="ar-deep-shelf"><summary>搜广推 · 7 张</summary>
 <div class="ar-deep-grid">
@@ -28,12 +28,12 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="recommendation/history-ranking-backbones/">DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？</a></h2>
 <p>比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。</p>
-<p class="ar-learning-topic-meta">10 篇重点对照 · 8 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">12 篇重点对照 · 10 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/generative-retrieval-reasoning/">生成一个物品，先后跨过码本、模型分布与合法目录三道关</a></h2>
 <p>TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。</p>
-<p class="ar-learning-topic-meta">12 篇重点对照 · 9 个跨论文问答 · 2026-11-15</p>
+<p class="ar-learning-topic-meta">13 篇重点对照 · 10 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/feedback-multitask-causality/">从CTR到满意度与uplift：先定义监督对象，再决定怎样共享</a></h2>
@@ -62,12 +62,12 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/conditional-compute/">按需算力：选择专家、跳过计算，还是查回旧知识</a></h2>
 <p>参数容量、每 token 激活量与部署时延是三件事。Switch 选择计算专家，Engram 和 Memory Grafting 查局部模式；AdaDSF、Telescopic LM 与 WIDE 则分别从 token—层、整体深度和组宽度分配计算。先识别路由对象，才能讨论容量和省算。</p>
-<p class="ar-learning-topic-meta">8 篇重点对照 · 5 个跨论文问答 · 2026-11-24</p>
+<p class="ar-learning-topic-meta">9 篇重点对照 · 6 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/training-budget/">训练预算：改数据、改更新方向，还是改比较口径</a></h2>
 <p>同一预算内训练得更好，可能来自更合适的数据、逐样本处理、更有效更新或更低状态开销。DoReMi、Mixing Laws、DataOrchestra、Muon 和 ECO 改动不同环节；Muon Paired Budget 则提醒先冻结选参规则，再分别回答等数据和等时间问题。ProLand改变LoRA乘积空间的更新几何，GAVAGAI则给captioning增加显式词区域对齐目标，二者不能仅因都改善训练就混为一类。</p>
-<p class="ar-learning-topic-meta">18 篇重点对照 · 14 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">19 篇重点对照 · 15 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/compression-and-cache/">推理压缩先找瓶颈：权重、KV 内容与缓存层级</a></h2>
@@ -82,7 +82,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/evaluation-and-evidence/">能力证据：准确打分、节省观测与解释预测</a></h2>
 <p>先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。</p>
-<p class="ar-learning-topic-meta">23 篇重点对照 · 21 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">25 篇重点对照 · 23 个跨论文问答 · 2026-12-01</p>
 </article>
 </div></details>
 
@@ -91,7 +91,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="system-one/typed-readout/">同样输出候选分布，读出位置与缓存边界为何不同？</a></h2>
 <p>类型化决策先把输出空间限定下来，但“无需生成长句”并不指定唯一架构。LLM2Jev读选项标签的语言概率，System One重排读首答案位置的候选字母，MJev-Spatial复用原生注意力Q/K，MetaEncoder则把请求和候选独立编码。先看打分依赖谁，再判断是否可缓存、能否开放检索，以及连续输出怎样离散化。</p>
-<p class="ar-learning-topic-meta">6 篇重点对照 · 5 个跨论文问答 · 2026-11-19</p>
+<p class="ar-learning-topic-meta">7 篇重点对照 · 6 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="system-one/candidate-invariance/">排序不变、概率校准与完整集合恢复，是三种不同承诺</a></h2>
@@ -110,7 +110,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/alignment-interfaces/">多模态对齐到底对齐什么：向量、视觉接口还是证据依赖</a></h2>
 <p>CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。</p>
-<p class="ar-learning-topic-meta">19 篇重点对照 · 17 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">20 篇重点对照 · 18 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/visual-evidence-budget/">少看、晚看还是再看：把视觉预算放到正确阶段</a></h2>
@@ -129,12 +129,12 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="post-training/preference-and-alignment/">偏好不是一个分数：先确定反馈格式，再选对齐目标</a></h2>
 <p>DPO、KTO、SimPO、ORPO和IPO主要改变“怎样使用反馈”，CleanRM先处理“反馈是否可信”。参考模型、长度归一化、有限间隔和噪声校正是不同设计轴，不能因都在扩大好坏回答差异就当成同一方法。</p>
-<p class="ar-learning-topic-meta">15 篇重点对照 · 12 个跨论文问答 · 2026-11-27</p>
+<p class="ar-learning-topic-meta">16 篇重点对照 · 13 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="post-training/policy-optimization/">同一个GRPO名字之外：优势尺度、裁剪单位与训推失配</a></h2>
 <p>GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。</p>
-<p class="ar-learning-topic-meta">19 篇重点对照 · 15 个跨论文问答 · 2026-11-25</p>
+<p class="ar-learning-topic-meta">21 篇重点对照 · 17 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="post-training/reward-and-credit/">奖励从哪里来，信用才该分到哪里</a></h2>
@@ -144,7 +144,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="post-training/student-trajectory-distillation/">轨迹蒸馏：采样者、提案与散度方向分开看</a></h2>
 <p>“on-policy”描述监督发生在哪些状态，FKL/RKL/JSD描述在这些状态怎样比较分布。GKD和MiniLLM建立这两个轴，DrOPD、AP-OPD再调整纠错位置或强度，Semi-OPD与学习信号诊断则提醒：离线复用和残余损失各有不同含义。 MPOPD再把采样者变成可学习proposal：几何混合是提案target，学生仍向教师做RKL，二者不能混成同一个蒸馏分布。</p>
-<p class="ar-learning-topic-meta">16 篇重点对照 · 13 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">17 篇重点对照 · 14 个跨论文问答 · 2026-12-01</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="post-training/teacher-and-context/">教师更强仍可能教错：信息、兼容性与成功行为保护</a></h2>
@@ -188,7 +188,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="agent-research/evaluation-and-reliability/">评测追问四件事：完成了、稳健吗、靠什么、花多少</a></h2>
 <p>GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。</p>
-<p class="ar-learning-topic-meta">14 篇重点对照 · 11 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">19 篇重点对照 · 16 个跨论文问答 · 2026-12-01</p>
 </article>
 </div></details>
 

@@ -1,0 +1,17 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.36603v1",
+  "source_sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
+  "figure": "Figure 1",
+  "page": 6,
+  "crop_bbox_points": [
+    80,
+    65,
+    540,
+    243
+  ],
+  "transformation": "Original fixed-PDF crop at 2x; no scientific redrawing",
+  "output_file": "paper-figure-01.png",
+  "output_sha256": "3a597378e63d3f75ede2fdad397e675e844bd65aa01d592c44c2b4cc811f68c3",
+  "reviewed_on": "2026-12-01",
+  "copyright": "Original authors"
+}

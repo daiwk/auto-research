@@ -462,7 +462,11 @@
         "agent-research:alphaproof-code",
         "agent-research:mt-pingeval",
         "agent-research:execjudges",
-        "agent-research:swe-sweep"
+        "agent-research:swe-sweep",
+        "agent-research:multiverse-scoring",
+        "agent-research:ids",
+        "agent-research:tame",
+        "post-training:hybrid-certified"
       ]
     }
   ]

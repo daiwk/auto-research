@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-11-30 · 51 篇主题资料 / 14 篇重点对照
+[Agent](../index.md) · 更新 2026-12-01 · 55 篇主题资料 / 19 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -39,6 +39,11 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [MT-PingEval: Evaluating Multi-Turn Collaboration with Private Information Games](../../../agent-research/2602.24188-mt-pingeval/README.md) · [原始来源](https://arxiv.org/abs/2602.24188)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、复现边界 | 用各方私有视图与固定token总预算区分交互收益、额外输出和多次猜测机会；Name-game按完整记录判定。 | UserProxyBench审计模拟用户是否提前泄露，MT-PingEval测受控信息博弈中的协作。任务成功不替代信息边界合规，更多轮次也不自动代表协作更好。 |
 | [Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling](../../../agent-research/2611.24849-execjudges/README.md) · [原始来源](https://arxiv.org/abs/2611.24849v1)<br>章节：背景与主要改动、核心公式、同主题对照 | 对每个topic独立生成三个轻量Python评审程序，程序回答on-subject/some-answer/exact/dedicated四个证据问题，固定评分函数映射为等级，再对三个分数均值向下取整。LLM负责一次性的程序编写而不是逐文档调用，生成代码必须隔离执行。本地不执行来自网络或LLM的代码。 | FUSE用隐藏真实动机和可验证模拟状态评估社会推理；ExecJudges将检索证据映射为显式等级。确定性聚合能提高可检查性，却不产生正确的证据判断，也不代替隐藏状态评测。 |
 | [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../../../agent-research/2611.35250-swe-sweep/README.md) · [原始来源](https://arxiv.org/abs/2611.35250v1)<br>章节：背景与主要改动、同主题比较与边界、完整实验与成本决定 | 不给issue定位的多bug仓库自主维护评测，构建/评分侧gold隔离，主分数为带仓库回归门槛的bug微平均。 | GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 |
+| [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../../../agent-research/2611.37957-multiverse-scoring/README.md) · [原始来源](https://arxiv.org/abs/2611.37957v1)<br>章节：核心公式、同主题比较与边界、数据协议与代码映射 | 从任务metadata确定适用verifier，对已有三票与Boolean结果完整计分，将infra和未评分保留为独立状态。 | AgentPerturb按同目标干净/扰动双侧匹配计算差并保留请求分母未知界；MultiVerse完整case率只描述已完整评分attempt，不能当全请求稳健性。 |
+| [Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation](../../../agent-research/2605.23109-ids/README.md) · [原始来源](https://arxiv.org/abs/2605.23109v2)<br>章节：核心机制与验收、同主题比较与边界、完整实验与成本决定 | 在固定接口规格下让代码与证明共同增量演化，以实际Rocq反馈、策略修复/重载和非空洞审计约束搜索。 | AlphaProof Code对固定代码与获批传递规格验收；IDS搜索实现及证明并允许中途partial holes。二者都不能只凭内核接受某个命题宣称满足原要求。 |
+| [Verifiable Social Reasoning for LLM Assistants](../../../agent-research/2609.17496-fuse-evaluator/README.md) · [原始来源](https://arxiv.org/abs/2609.17496)<br>章节：论文信息、背景与主要改动、本地复现、复现边界 | 在隐藏真实动机的多Agent模拟中，让助手只通过用户转述推断动机；2026-11-30官方释码补全了可审查来源，不改变本地执行边界。 | ExecJudges将显式相关性证据映射并floor聚合；FUSE以隐藏动机提供评分依据。源码公开不等于任一生成或裁判阶段已经执行，也不把L1状态机变成12模型仿真结果。 |
+| [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../../agent-research/2611.40416-tame/README.md) · [原始来源](https://arxiv.org/abs/2611.40416v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 平均增益margin与分类start/record锚点联合接纳；fresh与仅释放bit的复用认证支持不同统计误差界。 | 不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。 |
+| [When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection](../../../post-training/2611.41071-hybrid-certified/README.md) · [原始来源](https://arxiv.org/abs/2611.41071v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 在预分配child与iid二元最大分parent选择条件下复用面板，完整二项尾控制false upgrade；可达completion极值允许不改终点判决的提前停止。 | 不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。 |
 
 </div>
 
@@ -103,6 +108,36 @@ UserProxyBench把用户合同保真与任务reward分开，并审计请求前披
 GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目标，将缺陷识别和优先探索也交给Agent。隐藏测试和历史gold fix只属于独立评分/构建侧；给出issue、文件或行号是在改变任务，而不是同条件提升。SWE-sweep用bug微平均与原suite回归门槛，不能与GAIA短答案均值或旧gaia-mini数字直接排名。历史bug集合也会漏记真正新缺陷，低分不等于所有潜在bug的完整召回。两篇都需保持gold隔离，但本轮仅补Meta来源的正式身份与成本资料，没有Agent/scorer实现。
 
 对照来源：[swe-sweep](../../../agent-research/2611.35250-swe-sweep/README.md) · [gaia](../../../agent-research/2311.12983-gaia/README.md)
+
+### 完整评分分母，与全部请求覆盖，必须同时可见
+
+实读AgentPerturb的单目标目标保持验证、双侧已评分集合及未知上下界。MultiVerse四setting非同任务因子干预，跨harness表也不应作配对扰动结论。最新author summary要求所有适用维度有outcome才入分母，缺DB或instruction不能根据空输出当N/A。这里仅实现已有结果的三票/适用性/完整case账本，未调用服务、用户或LLM judge；计票正确不说明judge语义正确。论文71,280attempt矩阵高费终止，合成0.5成功率只测算术。
+
+对照来源：[multiverse-scoring](../../../agent-research/2611.37957-multiverse-scoring/README.md) · [agent-perturb](../../../agent-research/2610.21624-agent-perturb/README.md)
+
+### Partial proof可开发，但不可作为最终完成证据
+
+实读AlphaProof Code的获批只读规格、传递依赖comparator与新内核重放。IDS允许Admitted支撑partial开发，最终才要求闭合、无非法假设、接口保持和非空洞audit。源文件里没有某个词不等价于语义审计；为了让证明跑通而弱化性质同样无效。v2记录无audit时21runs仅7个真实证明，有audit20个闭合；这些是作者结果，不是本库验证。每spec6.9小时/106美元与5VMbenchmark已超过预算，保持review-only，不用状态机mock填充完成度。
+
+对照来源：[ids](../../../agent-research/2605.23109-ids/README.md) · [alphaproof-code](../../../agent-research/alphaproof-code/README.md)
+
+### 释码是新的来源证据，不是新的能力或运行证据
+
+实读FUSE既有basics/mechanism/comparison/implementation四题及EN overlay，原题明确public observation与私有动机隔离、仅执行本地observation-safe状态机，未声称没有源码，也未声称运行了外部矩阵，因此保留ID、日期及问答。固定官方README确认12LLM评测、21k静态样本、24k人工标注和30scenario模板；默认单scenario几分钟不能外推完整矩阵低成本。当前只修正官方source release事实，不下载数据、不调用Gemini、不运行Concordia仿真或judge。与ExecJudges一样，可检查聚合或观察接口并不产生正确语义判断；完整campaign仍成本高终态不复现。
+
+对照来源：[fuse-evaluator](../../../agent-research/2609.17496-fuse-evaluator/README.md) · [execjudges](../../../agent-research/2611.24849-execjudges/README.md)
+
+### 分类锚点不是当前安全回退
+
+平均改善与逐类退化必须分别约束。TAME用start/record锚点让损失预算不随接纳次数累积，margin与认证数据条件才把经验比较连到高概率界。Safety Must Survive要求当前验证与可执行founder回退，处理的是运行时安全资格而非类别分数底线。两者可组合，但score门不执行verifier，fallback也不自动提供TAME的iid统计条件。完整LLM多臂实验终态高成本；本地只交可审计数学核。
+
+对照来源：[tame](../../../agent-research/2611.40416-tame/README.md) · [safe-self-improvement](../../../agent-research/2610.01073-safe-self-improvement/README.md)
+
+### 精确尾概率、样本独立性与保判决停时分别成立
+
+HybridCertified的selection后保证依赖预分配child、iid二元行及固定parent最大分选择；full-tail精确计算并不补救自适应挑child。completion certificate则是分布无关的终点动作等价性，不能和统计保证混为一谈。Certified Selective Automation按任务簇bootstrap处理自动判断风险，其簇单位与升级null不同。固定作者outcome重放真实核对统计，但不产生新模型结果、多seed独立证据或GPU节省。
+
+对照来源：[hybrid-certified](../../../post-training/2611.41071-hybrid-certified/README.md) · [certified-selective-eval](../../../agent-research/2609.34320-certified-selective-eval/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -218,9 +253,79 @@ GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目�
 
     对照来源：[swe-sweep](../../../agent-research/2611.35250-swe-sweep/README.md) · [gaia](../../../agent-research/2311.12983-gaia/README.md)
 
+### 缺失judge时把它删出分母，是否就解决了评测可信度？ {#cross-cross-dec01-multiverse-scoring}
+
+??? note "展开答案与例子"
+
+    **答案：** 没有。分开unscored可避免错误打分，但完整case率仍可能选择偏差；还需公开请求总量、缺失原因与覆盖，必要时如AgentPerturb给未知边界。
+
+    **教学例子：** 教学例：难任务更常judge超时，剩下任务的80%成功率不代表全部请求也80%；不能把超时算成功或凭空补失败。
+
+    对照来源：[multiverse-scoring](../../../agent-research/2611.37957-multiverse-scoring/README.md) · [agent-perturb](../../../agent-research/2610.21624-agent-perturb/README.md)
+
+### Rocq或Lean接受一个文件，为什么仍可能没完成用户要求？ {#cross-cross-dec01-ids}
+
+??? note "展开答案与例子"
+
+    **答案：** 可能存在未证洞、未经批准假设、弱化规格或命题与原需求不符。形式工具检查给定对象，最终系统还须固定并审计规格、依赖、闭合性和非空洞性。
+
+    **教学例子：** 教学例：把一致性性质改成True后证明通过，与在partial state留下Admitted都不是完成原一致性规格。
+
+    对照来源：[ids](../../../agent-research/2605.23109-ids/README.md) · [alphaproof-code](../../../agent-research/alphaproof-code/README.md)
+
+### 原作者代码现在公开，是否自动推翻本地“只执行状态机、未运行12LLM”的边界？ {#cross-cross-dec01-fuse-source-release}
+
+??? note "展开答案与例子"
+
+    **答案：** 不会。代码可获取是来源状态，实际执行是另一个事实。可以据固定commit纠正原来“截至9月未找到”的历史说明，但不能修改旧运行证据、把作者样本当本地结果或将来源修订当能力升级。
+
+    **教学例子：** 教学例：拿到完整仿真仓库却没有配置API或执行pipeline，仍只有已有状态机记录；开源链接不能替代rollout与judge日志。
+
+    对照来源：[fuse-evaluator](../../../agent-research/2609.17496-fuse-evaluator/README.md) · [execjudges](../../../agent-research/2611.24849-execjudges/README.md)
+
+### TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？ {#cross-cross-dec01-tame}
+
+??? note "展开答案与例子"
+
+    **答案：** 不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。
+
+    **教学例子：** 教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。
+
+    对照来源：[tame](../../../agent-research/2611.40416-tame/README.md) · [safe-self-improvement](../../../agent-research/2610.01073-safe-self-improvement/README.md)
+
+### 能把HybridCertified的精确保证直接用于相关任务簇吗？ {#cross-cross-dec01-hybrid-certified}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。
+
+    **教学例子：** 教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。
+
+    对照来源：[hybrid-certified](../../../post-training/2611.41071-hybrid-certified/README.md) · [certified-selective-eval](../../../agent-research/2609.34320-certified-selective-eval/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · 精确尾概率、样本独立性与保判决停时分别成立。 CPU机制/统计重放不作模型能力证据。
+
+涉及：[hybrid-certified](../../../post-training/2611.41071-hybrid-certified/README.md) · [certified-selective-eval](../../../agent-research/2609.34320-certified-selective-eval/README.md)
+
+**2026-12-01** · 分类锚点不是当前安全回退。 CPU机制/统计重放不作模型能力证据。
+
+涉及：[tame](../../../agent-research/2611.40416-tame/README.md) · [safe-self-improvement](../../../agent-research/2610.01073-safe-self-improvement/README.md)
+
+**2026-12-01** · 核验11月30日Google官方FUSE释码，纠正CNEN作者代码事实；既有四层QA没有陈旧开源断言，保持ID与原added不变。仅source-only审查，不重跑旧算法、不改旧冻结指标，完整12模型仿真campaign仍高成本不复现。
+
+涉及：[fuse-evaluator](../../../agent-research/2609.17496-fuse-evaluator/README.md) · [execjudges](../../../agent-research/2611.24849-execjudges/README.md)
+
+**2026-12-01** · 审查5月22日Google协作历史论文的11月29日v2；完成高成本终态与形式合同对照，无本地证明/Agent或伪指标。
+
+涉及：[ids](../../../agent-research/2605.23109-ids/README.md) · [alphaproof-code](../../../agent-research/alphaproof-code/README.md)
+
+**2026-12-01** · 新增11月27日MultiVerse与12月1日作者评分修订审查；落CPU评分合同，保留gold隔离、缺失、infra和高费完整矩阵边界。
+
+涉及：[multiverse-scoring](../../../agent-research/2611.37957-multiverse-scoring/README.md) · [agent-perturb](../../../agent-research/2610.21624-agent-perturb/README.md)
 
 **2026-11-30** · GAIA给定明确问题并验最终短答案；SWE-sweep要求先发现任务，再以隐藏修复测试与原suite回归共同验收。信息合同、成功事件与分母不同。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。
 
@@ -258,7 +363,7 @@ GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目�
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 51 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 55 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -313,6 +418,10 @@ GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目�
 - [MT-PingEval: Evaluating Multi-Turn Collaboration with Private Information Games](../../../agent-research/2602.24188-mt-pingeval/README.md)
 - [Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling](../../../agent-research/2611.24849-execjudges/README.md)
 - [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../../../agent-research/2611.35250-swe-sweep/README.md)
+- [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../../../agent-research/2611.37957-multiverse-scoring/README.md)
+- [Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation](../../../agent-research/2605.23109-ids/README.md)
+- [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../../agent-research/2611.40416-tame/README.md)
+- [When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection](../../../post-training/2611.41071-hybrid-certified/README.md)
 
 </details>
 

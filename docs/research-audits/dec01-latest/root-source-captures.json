@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "receipts": [
+    {
+      "id": "2611.40289",
+      "url": "https://arxiv.org/html/2611.40289v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.40289v1.html",
+      "sha256": "e73d27a44124a6a1081587153957bfcd255e29e9f277db248cca0321218b727e"
+    },
+    {
+      "id": "2611.40289",
+      "url": "https://arxiv.org/pdf/2611.40289v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.40289v1.pdf",
+      "sha256": "1aec8ceee15fef945e55e96cef42f53150cb6736a517c2c75c099e489bb4614f",
+      "pages": 11
+    },
+    {
+      "id": "2611.40710",
+      "url": "https://arxiv.org/html/2611.40710v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.40710v1.html",
+      "sha256": "273d06ef41763bf9625979b1855be3c1d6f88816c16207fc09111a80303d46bd"
+    },
+    {
+      "id": "2611.40710",
+      "url": "https://arxiv.org/pdf/2611.40710v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.40710v1.pdf",
+      "sha256": "734f4beccd6963a2845fabb6470e973d6ec926bd109f3a87e502fceae05fdacc",
+      "pages": 8
+    },
+    {
+      "id": "2611.36946",
+      "url": "https://arxiv.org/html/2611.36946v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.36946v1.html",
+      "sha256": "cc144a94e75c67bf29fcb63cb8c2e6bfc9bfd3546363112c608410fa8b861ad2"
+    },
+    {
+      "id": "2611.36946",
+      "url": "https://arxiv.org/pdf/2611.36946v1",
+      "status": "source_exception",
+      "returncode": 28,
+      "automatic_retry": false
+    },
+    {
+      "id": "2611.41084",
+      "url": "https://arxiv.org/html/2611.41084v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.41084v1.html",
+      "sha256": "2576e357fea148e402efc42440b8ce83d0e3c3b96258bbdf7d7a97a7abf867e0"
+    },
+    {
+      "id": "2611.41084",
+      "url": "https://arxiv.org/pdf/2611.41084v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.41084v1.pdf",
+      "sha256": "e5d70a2d730662b76117f0ad61c69ecefcc771f02f251dec10de2765c8d7fc02",
+      "pages": 14
+    },
+    {
+      "id": "2611.36946",
+      "url": "https://export.arxiv.org/pdf/2611.36946v1",
+      "status": "captured",
+      "path": ".cache/dec01-latest/root-primary/2611.36946v1-export.pdf",
+      "sha256": "ed1c38f441eafc79a57b898c7d8bfd8f5ace9ce71d09976010facdc58efef22c",
+      "scope": "One alternate official fixed-v1 PDF after preserved standard-route timeout; not a retry loop."
+    }
+  ],
+  "historical_identity_capture": {
+    "schema_version": 1,
+    "reviewed_on": "2026-12-01",
+    "scope": "One independently verified historical identity brought in by a new official repository release. Not part of the3541identity bounded API capture and not a new original paper.",
+    "identities": [
+      {
+        "canonical_id": "2607.14228",
+        "title": "SeeSE3: Emergence of 3D Space in Vision Features",
+        "published": "2026-07-15T18:00:31Z",
+        "updated": "2026-07-15T18:00:31Z",
+        "source_url": "https://arxiv.org/abs/2607.14228",
+        "capture": ".cache/dec01-latest/root-primary/seese3-abs.html",
+        "capture_sha256": "752c2246a6bebbc516c38be52f2c0526c7dc2d58ec9fbb0a29d5fe93bdc58358",
+        "verified_submission_history": "v1 Wed,15Jul2026 18:00:31UTC",
+        "new_source_event": "https://github.com/google-deepmind/seese3/commit/27978a6f0c92296dbeb0e938ad91dec4fd3cab1e",
+        "new_source_event_at": "2026-11-30T11:04:39Z",
+        "review_scope": "Official submission history directly checked independently of the fixed-paper primary method and author-code review. Announcement date not inferred."
+      }
+    ]
+  },
+  "semantics": "Paper-specific primary sources, separate from13official listing/repository transfer captures."
+}

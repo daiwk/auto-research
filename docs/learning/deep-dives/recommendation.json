@@ -816,7 +816,7 @@
     "history-ranking-backbones": {
       "title": "DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？",
       "thesis": "比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "axes": [
         "交互对象：历史内部、目标读取还是字段混合",
         "每层传播的状态及原始历史是否持续可读",
@@ -923,6 +923,28 @@
             "同主题比较与边界",
             "完整实验与资源决定"
           ]
+        },
+        {
+          "paper": "recommendation:omniprerank",
+          "position": "以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。",
+          "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ]
+        },
+        {
+          "paper": "recommendation:cc-rankmixer",
+          "position": "每个view的FFN权重分解为中心乘相对offset，训练时共享中心以耦合view更新，服务前精确折叠为独立FFN；本地实现GELU前向、有限SGD恒等式与Adagrad后折叠。",
+          "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ]
         }
       ],
       "analysis": [
@@ -986,6 +1008,22 @@
           "papers": [
             "recommendation:tesr",
             "recommendation:sim"
+          ]
+        },
+        {
+          "title": "结构统一不自动带来跨阶段续算",
+          "body": "OneTransV2统一输入和主干建模，OmniPreRank解决粗精排截断后的前缀重算。前者是模型结构，后者还包含完整状态交接与缓存协议：请求/版本错配、TTL和部分命中都会破坏跨阶段语义。只传浅分会丢掉后续token交互输入，局部命中混排又引入浅深分校准问题。因此本地整包回退和状态等价是机制负控，不是生产吞吐或CTR验证；两篇原文服务数字不能与CPU计费式直接比较。",
+          "papers": [
+            "recommendation:omniprerank",
+            "recommendation:onetrans-v2"
+          ]
+        },
+        {
+          "title": "前向独立与训练耦合可以同时成立",
+          "body": "RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享center、通过offset保留差异，最后折叠回同一类独立FFN。因此前向等价不表示训练等价：view梯度会经center影响其他view，而且有限SGD展开有二阶交叉项。Adagrad的状态又不同，不能挪用SGD公式冒称准确更新。局部GELU与折叠测试只证明算子约束；作者线上p<.20业务门槛、非p<.05及Taobao-UB回退必须保留，不能从形式耦合推断能力必胜。",
+          "papers": [
+            "recommendation:cc-rankmixer",
+            "recommendation:rankmixer"
           ]
         }
       ],
@@ -1072,6 +1110,26 @@
             "recommendation:tesr",
             "recommendation:sim"
           ]
+        },
+        {
+          "id": "cross-dec01-omniprerank",
+          "question": "OmniPreRank和OneTransV2都强调统一，区别在哪里？",
+          "answer": "OneTransV2统一推荐输入和主干交互；OmniPreRank在粗排截断与后续精排之间复用前缀计算和完整状态。两者可以在不同层次组合，但一个统一backbone不会自动提供请求版本、TTL及整包回退协议。",
+          "example": "教学例：同一个Transformer被两个独立进程从头调用两次，结构统一但没有续算复用。",
+          "papers": [
+            "recommendation:omniprerank",
+            "recommendation:onetrans-v2"
+          ]
+        },
+        {
+          "id": "cross-dec01-cc-rankmixer",
+          "question": "与RankMixer相比，新意在前向token mixing还是优化耦合？",
+          "answer": "主要在独立FFN的训练参数化及有效更新耦合，不是把无参数token mixing换成attention。折叠后的FFN与普通独立FFN可前向等价，但训练轨迹受跨view中心梯度影响。",
+          "example": "教学例：view0的梯度通过center影响view1的有效权重；普通独立FFN不具有这条参数更新路径。",
+          "papers": [
+            "recommendation:cc-rankmixer",
+            "recommendation:rankmixer"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1152,7 +1210,9 @@
         "recommendation:dna",
         "recommendation:lazunirec",
         "recommendation:camar",
-        "recommendation:tesr"
+        "recommendation:tesr",
+        "recommendation:omniprerank",
+        "recommendation:cc-rankmixer"
       ],
       "updates": [
         {
@@ -1378,13 +1438,37 @@
             "recommendation:sim": "6902232492ce98b370c4fab0927d2b88b480b07922db65110e00b5ef31562170"
           },
           "summary": "保护补录Meta2025原始首发的TESRv3修订，核真实两组生产A/B并限制Advanced包归因；区分SIM检索压缩与TESR执行复用、模型/服务QPS。私有资产不可得终态未复现，成本未知，无本地代码/指标。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "recommendation:omniprerank",
+            "recommendation:onetrans-v2"
+          ],
+          "summary": "补入omniprerank原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。",
+          "source_revisions": {
+            "recommendation:omniprerank": "9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7",
+            "recommendation:onetrans-v2": "92e6c9f6f31c4d398bc8b963728618f17f0887dab50b5c6d6752d455b382ac4c"
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "recommendation:cc-rankmixer",
+            "recommendation:rankmixer"
+          ],
+          "summary": "补入cc-rankmixer原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。",
+          "source_revisions": {
+            "recommendation:cc-rankmixer": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971",
+            "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
+          }
         }
       ]
     },
     "generative-retrieval-reasoning": {
       "title": "生成一个物品，先后跨过码本、模型分布与合法目录三道关",
       "thesis": "TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。",
-      "updated": "2026-11-15",
+      "updated": "2026-12-01",
       "axes": [
         "物品表示：离散码、稀疏—稠密级联与LLM继续预训练",
         "学习分布与推理搜索分别改变什么",
@@ -1513,6 +1597,17 @@
             "数据协议与代码映射",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "recommendation:mt-star",
+          "position": "生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。",
+          "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ]
         }
       ],
       "analysis": [
@@ -1582,6 +1677,14 @@
           "body": "TIGER原文静态数据下的生成检索与KuaiRecV2的动态候选池回答不同问题。持续学习协议每天保留每用户最后一条作validation，FullMonth按实例加权，并保留每日轨迹观察适应/遗忘；同请求多任务子集必须复用单次召回。评价器gold不得回流producer。当前L0接口不实现候选池、history、官方数据或模型，不能据有限HR与TIGER真实本地NDCG比较。",
           "papers": [
             "recommendation:kuairec-v2-protocol",
+            "recommendation:tiger"
+          ]
+        },
+        {
+          "title": "语义标识、策略信用与履约约束分属不同层",
+          "body": "TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空构造与课程，再在生成树上区分路径级和首分叉token级偏好信用；GA处理履约范围，不取代语义模型。若负路径每个错误token都反复罚，会改变论文责任归因；若GA只除越界数，会改变候选数量变化下的权重。共享prefix的同一策略约束也必须保持。本地只实现旧策略信用和loss反向，没有RQ-VAE/生成模型训练，不能把loss下降或三seed检查与TIGER召回数字混排。",
+          "papers": [
+            "recommendation:mt-star",
             "recommendation:tiger"
           ]
         }
@@ -1678,6 +1781,16 @@
             "recommendation:kuairec-v2-protocol",
             "recommendation:tiger"
           ]
+        },
+        {
+          "id": "cross-dec01-mt-star",
+          "question": "TIGER的semantic ID与MT-STAR的BGPO是一回事吗？",
+          "answer": "TIGER重点是内容量化ID和生成检索。MT-STAR还引入本地生活时空构造、课程及分支级偏好优化。复用semantic ID概念不意味着TIGER已有首分叉信用或地理GA，也不能用本地loss值比较两者召回能力。",
+          "example": "教学例：固定同一个ID序列，替换loss可以改变优化目标而不改变ID本身；完整效果仍需同协议训练比较。",
+          "papers": [
+            "recommendation:mt-star",
+            "recommendation:tiger"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1747,7 +1860,8 @@
         "recommendation:xrec",
         "recommendation:resid",
         "recommendation:trigen",
-        "recommendation:kuairec-v2-protocol"
+        "recommendation:kuairec-v2-protocol",
+        "recommendation:mt-star"
       ],
       "updates": [
         {
@@ -1951,6 +2065,18 @@
           "summary": "加入KuaiRecV2公共评测协议入口，明确daily validation、按实例加权与single-retrieval evaluate-all；未核实官方仓库可访问，不伪称benchmark已接入，完整大规模评测高成本不复现。",
           "source_revisions": {
             "recommendation:kuairec-v2-protocol": "c660e4e753d0e01f56d3aa95feec51d3ebe96b7b06d0ce3f597686f2e170dd37",
+            "recommendation:tiger": "8baf748cca80fb5364e9dd7280b98de93249f38e0f8f6930149c1c64afee63d5"
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "recommendation:mt-star",
+            "recommendation:tiger"
+          ],
+          "summary": "补入mt-star原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。",
+          "source_revisions": {
+            "recommendation:mt-star": "53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347",
             "recommendation:tiger": "8baf748cca80fb5364e9dd7280b98de93249f38e0f8f6930149c1c64afee63d5"
           }
         }

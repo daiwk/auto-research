@@ -1,0 +1,78 @@
+{
+  "domain": "recommendation",
+  "key": "mt-star",
+  "title": "MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services",
+  "paper_url": "https://arxiv.org/abs/2611.36946v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.36946v1",
+  "reviewed_version": "v1",
+  "detail_path": "recommendation-components/2611.36946-mt-star/README.md",
+  "first_author": "Yingbin Mo",
+  "first_author_affiliation": "Meituan",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.36946v1#page=1",
+  "published": "2026-11-27",
+  "published_at": "2026-11-27T06:00:17Z",
+  "updated_at": "2026-11-27T06:00:17Z",
+  "announced_on": "2026-11-30",
+  "discovered_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "code": null,
+  "code_status": "固定v1/arXiv与本轮有界作者源码检索中未找到已核实专属仓库；不等同确认从未发布。",
+  "adapter": null,
+  "topic": [
+    "生成、排序与冷启动",
+    "生成式推荐"
+  ],
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "生成式推荐"
+  ],
+  "priority": "P0",
+  "verified_priority_organizations": [],
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。",
+  "local_operator": "auto_research.reproductions.mt_star_bgpo.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.mt_star_bgpo import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "method_source_sha256": "ed1c38f441eafc79a57b898c7d8bfd8f5ace9ce71d09976010facdc58efef22c",
+  "readme_sha256": "53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.36946v1",
+    "basis": "§4.1私有15M训练/200k测试、0.5B生成模型（8层、d1536、24 heads/12 KV heads），课程训练16 A100、BGPO32 A100及生产A/B；完整实验成本过高，不复现（审查DONE）。",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "full_experiment_hours": null,
+    "local_seconds_per_seed_cap": 30
+  },
+  "browse_company": "Meituan",
+  "online_ab": [
+    {
+      "product": "Meituan local-life services",
+      "metric": "OC",
+      "lift_percent": 1.74,
+      "traffic": "actualonlineAB;p<.05; fraction/duration/control details undisclosed",
+      "source_url": "https://arxiv.org/pdf/2611.36946v1",
+      "source_location": "Section5.2/Table7"
+    },
+    {
+      "product": "Meituan local-life services",
+      "metric": "UV_CTCVR",
+      "lift_percent": 0.26,
+      "traffic": "actualonlineAB;p<.05; fraction/duration/control details undisclosed",
+      "source_url": "https://arxiv.org/pdf/2611.36946v1",
+      "source_location": "Section5.2/Table7"
+    }
+  ]
+}

@@ -165,6 +165,10 @@
 
 - 2026-07-28 · 一作：Pierre Chambon · [Reinforcement Learning for Code Optimization](../2607.25970-code-optimization-rl/README.md)（`code-optimization-rl`）：代码正确不等于运行快；直接加入耗时奖励会被小测试、共享worker负载和稀疏优势淹没。作者构造DMC-Optim，用独立服务校准时长，再组合正确性、优化测试和人类参考百分位。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+## FAIR at Meta / Inria, ENS
+
+- 2026-07-01 · 一作：Juliette Decugis · [Don't Let Gains FADE: Breaking Down Policy Gradient Weights in RL](../2607.01490-fade/README.md)（`fade`）：优势函数往往同时改变学习哪些问题、成功与失败的梯度平衡以及总幅度，因而不能只比较最终分数。本文把二值奖励下的成功/失败梯度质量写为 $m_S=w_Sp$、$m_F=w_F(1-p)$；难度权重控制 pass@k 形状，baseline/sign bias 影响熵和稳定性。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Fudan University
 
 - 2026-08-27 · 一作：Siye Wu · [Consolidating RLVR Capabilities Across Domains: A Deep Dive into Fusion Paradigms](../2608.27409-rlvr-fusion/README.md)（`rlvr-fusion`）：论文统一比较三种复用产物不同的跨域能力融合：Merge 合并专家 task vector，Mix RL 合并训练数据，MOPD 同时复用专家和数据。平均差距不超过 1.4 points，但单项可达 8.6 points，因此选择取决于专家、数据和成本条件。
@@ -342,6 +346,10 @@
 - 2026-10-21 · 一作：Wen Ye · [Edit, Don't Imitate: Minimal-Edit On-Policy Distillation for Multimodal Reasoning](../2610.30231-minimal-edit-opd/README.md)（`minimal-edit-opd`）：ME-OPD 用训练专属描述与参考解法，让教师为错误的学生回答打分，只纠正教师不支持的 token；正确回答只走任务奖励，避免整段模仿。它针对小型视觉语言模型误读斜边、标签或几何关系的问题，保留原回答中无需修改的推导与措辞。
 - 2026-09-12 · 一作：Sourabh Kulkarni · [MaD-RL: Matching Distributions for Calibrating LLMs with Reinforcement Learning](../2609.31644-mad-rl/README.md)（`mad-rl`）：逐条最大化正确性奖励可能令输出类别坍缩；MaD-RL为输出的类别频率拟合指定分布，而非仅提高token熵。它将组内频率与目标类别分布构造的L2、forward-KL、reverse-KL或JSD奖励，与任务正确性结合后用于GRPO。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+## Meta Superintelligence Labs / Johns Hopkins University
+
+- 2025-12-31 · 一作：Yuanhao Cai · [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../2512.24551-phygdpo/README.md)（`phygdpo`）：生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Meta Superintelligence Labs / University of Wisconsin–Madison
 
 - 2026-10-01 · 一作：Changdae Oh · [Sharpening Tax in Post-Training](../2610.01509-sharpening-tax/README.md)（`sharpening-tax`）：比较 base 与后训练策略在固定采样预算下的任务覆盖；再用 posterior-tempered group sampling 按估计难度调温，兼顾 pass@1 与覆盖率。
@@ -495,6 +503,7 @@
 
 ## Rutgers University
 
+- 2026-11-28 · 一作：Bowen Dong · [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../2611.39004-tap/README.md)（`tap`）：用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。
 - 2026-09-29 · 一作：Zhenyu Wang · [Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models](../2609.38025-dr-opd/README.md)（`dr-opd`）：普通 OPD 对每个 teacher token 信号等权，但改正关键推理错误与替换同义措辞的下游价值不同。Dr. OPD 用双层优化定义“更新学生后预期 reward 最大”的 token 权重，并在每轮先闭式更新权重，再执行一次加权 OPD。
 
 ## S-Lab, Nanyang Technological University
@@ -508,6 +517,10 @@
 ## Scale AI
 
 - 2026-08-12 · 一作：Minglai Yang · [Rubric Dropout: A Simple Way to Mitigate Reward Hacking in Rubric-as-Reward RL](../2608.11669-rubric-dropout/README.md)（`rubric-dropout`）：每个 rollout group 共享随机丢弃的 rubric 子集，使策略无法持续利用固定 judge proxy。
+
+## School of Economics and Management, Tsinghua University
+
+- 2026-11-30 · 一作：Qianyi Chen · [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](../2611.41071-hybrid-certified/README.md)（`hybrid-certified`）：验证集选出的最佳parent分数偏乐观，但升级检验看的是child减parent，因此parent乐观在差值中取负。论文并未仅凭平均偏差声称安全，而在预分配child、iid评估行、相同二元得分选parent和固定最小index平局等条件下，证明复用面板的精确单侧McNemar仍控制false upgrade。
 
 ## Seoul National University
 
@@ -603,6 +616,7 @@
 
 ## Tianjin University
 
+- 2026-11-30 · 一作：Baoquan Gong · [Decoupled Visual On-Policy Self-Distillation](../2611.40583-add-opd/README.md)（`add-opd`）：视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。
 - 2026-08-01 · 一作：Zhuowen Han · [Distill Where You Fail: Recovering Learning Signals of Negative RL-Groups from Adaptive Teacher Guidance](../2608.00782-rstg/README.md)（`rstg`）：只对负向零方差 group 启用教师，并在高熵或大 teacher-student gap token 上蒸馏，同时注入教师正确轨迹 SFT。
 - 2026-05-12 · 一作：Zhong Guan · [Missing Old Logits](../2605.12070-missing-old-logits/README.md)（`missing-old-logits`）：指出异步 RL 丢失历史训练侧 logits 后，训推校正与策略陈旧校正发生语义混叠；给出快照、old-logit model、中断同步和 PPO-EWMA 修复。
 

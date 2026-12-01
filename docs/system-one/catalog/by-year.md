@@ -4,6 +4,8 @@
 
 ## 2026
 
+- **2026-11-30** — [Jev-GR](../2611.41084-jev-gr/README.md)：catalog分叉归一化loss与概率保持的seen过滤；L1 CPU核不等于决策模型推荐能力，完整实验高成本不复现。
+
 - **2026-11-19** — [LoopRoute](../2611.25363-looproute/README.md)：重复公共state-action对触发两步LLM接管；仅CPU控制核，完整模型评测不复现。
 
 - **2026-11-18** — [EgoJev](../2611.24616-egojev/README.md)：显式决策概率的窗口融合和分位数选帧；CPU后处理组件，完整VLM视频矩阵不复现。

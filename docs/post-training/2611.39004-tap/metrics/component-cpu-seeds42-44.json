@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "method": "tap",
+  "manifest_ref": "post-training:tap",
+  "dataset": {
+    "id": "synthetic:dec01-tap-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:2f61b6ccdb5e63cbb2c713666a180b67125f1b3066828df68007db0e7d4b146d",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "weights_sum_one": true,
+        "advantages_zero_mean": true,
+        "worst_reward_receives_largest_tail_weight": true,
+        "worst_rollout_has_negative_advantage": true,
+        "equal_reward_group_has_zero_update": true,
+        "reward_shift_invariant": true,
+        "beta_to_zero_matches_scaled_grpo": true,
+        "no_payoff_both_learn_safe": true,
+        "mean_tail_conflict_separates_policies": true,
+        "tail_safety_costs_expected_reward": true
+      },
+      "metrics": {
+        "tap_no_payoff_safe_probability": 0.9997971017891573,
+        "tap_no_payoff_expected_reward": 0.5999026088587954,
+        "tap_conflict_safe_probability": 0.9958680207831473,
+        "tap_conflict_expected_reward": 0.6017354312710781,
+        "grpo_no_payoff_safe_probability": 0.999345309559062,
+        "grpo_no_payoff_expected_reward": 0.5996857485883497,
+        "grpo_conflict_safe_probability": 0.002294875095030546,
+        "grpo_conflict_expected_reward": 1.0190361524600873
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "weights_sum_one": true,
+        "advantages_zero_mean": true,
+        "worst_reward_receives_largest_tail_weight": true,
+        "worst_rollout_has_negative_advantage": true,
+        "equal_reward_group_has_zero_update": true,
+        "reward_shift_invariant": true,
+        "beta_to_zero_matches_scaled_grpo": true,
+        "no_payoff_both_learn_safe": true,
+        "mean_tail_conflict_separates_policies": true,
+        "tail_safety_costs_expected_reward": true
+      },
+      "metrics": {
+        "tap_no_payoff_safe_probability": 0.9998209567495201,
+        "tap_no_payoff_expected_reward": 0.5999140592397697,
+        "tap_conflict_safe_probability": 0.9964282277335254,
+        "tap_conflict_expected_reward": 0.6015001443519192,
+        "grpo_no_payoff_safe_probability": 0.9992834693345187,
+        "grpo_no_payoff_expected_reward": 0.599656065280569,
+        "grpo_conflict_safe_probability": 0.0022705226160637582,
+        "grpo_conflict_expected_reward": 1.0190463805012533
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "checks": {
+        "weights_sum_one": true,
+        "advantages_zero_mean": true,
+        "worst_reward_receives_largest_tail_weight": true,
+        "worst_rollout_has_negative_advantage": true,
+        "equal_reward_group_has_zero_update": true,
+        "reward_shift_invariant": true,
+        "beta_to_zero_matches_scaled_grpo": true,
+        "no_payoff_both_learn_safe": true,
+        "mean_tail_conflict_separates_policies": true,
+        "tail_safety_costs_expected_reward": true
+      },
+      "metrics": {
+        "tap_no_payoff_safe_probability": 0.9998264514439704,
+        "tap_no_payoff_expected_reward": 0.5999166966931058,
+        "tap_conflict_safe_probability": 0.9967277915836815,
+        "tap_conflict_expected_reward": 0.6013743275348538,
+        "grpo_no_payoff_safe_probability": 0.9992761819706841,
+        "grpo_no_payoff_expected_reward": 0.5996525673459284,
+        "grpo_conflict_safe_probability": 0.002336653418035796,
+        "grpo_conflict_expected_reward": 1.019018605564425
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "grpo_conflict_expected_reward": 1.0190337128419218,
+    "grpo_conflict_safe_probability": 0.0023006837097100333,
+    "grpo_no_payoff_expected_reward": 0.5996647937382824,
+    "grpo_no_payoff_safe_probability": 0.9993016536214215,
+    "tap_conflict_expected_reward": 0.6015366343859504,
+    "tap_conflict_safe_probability": 0.9963413467001181,
+    "tap_no_payoff_expected_reward": 0.5999111215972236,
+    "tap_no_payoff_safe_probability": 0.9998148366608826
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+    "accelerator": "CPU",
+    "artifact_path": "docs/post-training/2611.39004-tap/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec01_latest_components.py": "7252d9093a890a0f602f949e04a26c28b5101bdde44d50cddc4b25803b52f36c",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec01-latest/preflight.json": "abfa8fdfd57fceec653dd503cc4a872a1b689940aa0f2eb67b02e02137fe67f6",
+      "scripts/run_dec01_hybrid_replay.py": "092225975511109427e52507b6a802a5645c5e4dec48f1a2ea8e89ce3a03b84c",
+      "src/auto_research/reproductions/omniprerank_continuation.py": "a61907408ea92908857d58f2b1ec2c51daee1a3876937ac8f77f0b7111749783",
+      "src/auto_research/reproductions/cc_rankmixer_components.py": "5c8aad68cab2ca338e27ddefb5c1e41a45a46691ee0ebf807e50c957d640292e",
+      "src/auto_research/reproductions/mt_star_bgpo.py": "08befed96d8bbcb1c6d9ab8fe7cf461d82ffdede3c1b3f156b680a4268850d78",
+      "src/auto_research/foundation_models/jev_gr.py": "917833de5ba87d95c70112b80336d5814b4663f60ac2beb5a6c76989c97f90bc",
+      "src/auto_research/foundation_models/pairwise_eprocess_ranking.py": "8596e1509998941b644b2aa992c006c1380bba38039f4ec6b4e0e26e64c4317b",
+      "src/auto_research/foundation_models/seese3.py": "dfaf9f0ae6d82f5832589fa73dfe3cbfe32f259f44e3d74855e831da8ceee467",
+      "src/auto_research/agent_research/multiverse_scoring.py": "ee243343c23c481ffcea4d4f9d89a2e265ec97061af28f62df9839a0aea6c14a",
+      "src/auto_research/agent_research/tame.py": "3f47630a667da437c4e026a723d98192a0db5631e0b7de7caa1751d664580787",
+      "src/auto_research/post_training/hybrid_certified.py": "c15ca33f1d696c914d0307b28bb7fd647f8c273d64658b6320ffa4198851837d",
+      "src/auto_research/post_training/adaptive_decoupled_distillation.py": "e94e784833f8c2bd851e67a0bf8b9b5537042e079b8d997e7a81258ab6210bdb",
+      "src/auto_research/post_training/tap.py": "2f61b6ccdb5e63cbb2c713666a180b67125f1b3066828df68007db0e7d4b146d"
+    },
+    "dataset_fingerprint": "sha256:a9ed08c1ee9634a44bda01fde88644b161843aba2c26e893298ec3f1f814e7e1",
+    "raw_runner_artifact_sha256": "0e6e4e0edbba64957751fb70febc683c8dea8bc4d65d26b3e4f9fc6cdf7be015"
+  }
+}

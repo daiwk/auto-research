@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:omniprerank": {
+      "source_sha256": "c20adf87925607ab58b73037fae34ed742014bf710fbe88eaa9f617d70197847",
+      "reviewed": true,
+      "fields": {
+        "position": "Reuse early computation and transfer full hidden states from shallow pre-ranking to deep scoring after truncation. The local boundary is continuation, cache invalidation and whole-package fallback, not production ranking.",
+        "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/7": {
+      "source_sha256": "486ee8576470387e0fc48de9ee5bc4a9dc95e546f28f31cd11be4e70b133f915",
+      "reviewed": true,
+      "fields": {
+        "title": "Architectural unification does not provide cross-stage continuation",
+        "body": "OneTransV2 unifies inputs and backbone modeling; OmniPreRank addresses prefix recomputation after pre-ranking truncation. Architecture is distinct from full-state transfer and cache contracts: request/revision mismatch, TTL and partial hits can invalidate semantics. Scores lose token inputs, while partial shallow/deep mixing requires calibration. Whole-package fallback and state equality are mechanism controls, not throughput or CTR evidence. Author serving results are not comparable to CPU work accounting."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-dec01-omniprerank": {
+      "source_sha256": "52043abaf7ed2f218d492effb11a1594d00914e9ec97f802af1e1c177a69336b",
+      "reviewed": true,
+      "fields": {
+        "question": "How does reuse differ from OneTransV2's unified backbone?",
+        "answer": "OneTransV2 unifies recommendation inputs and backbone interactions. OmniPreRank reuses prefix computation and full states across truncation and later scoring. These operate at different levels; a unified backbone does not automatically provide request/revision/TTL or fallback contracts.",
+        "example": "Teaching example: two processes can invoke the same Transformer from scratch. The architecture is unified, but computation is not continued."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-01/7": {
+      "source_sha256": "6f3525cbc11883e88b56d7e507179cb3f593cf332c8933ce94f44e0ab29525fe",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add omniprerank's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:cc-rankmixer": {
+      "source_sha256": "22c205f82f8ce5491bd204d034bf0aaf44fff13133c6a96691b0729a5c8051b3",
+      "reviewed": true,
+      "fields": {
+        "position": "Factor each view's FFN weights into a shared center and relative offsets, coupling training updates while folding exactly into independent FFNs for serving. Local scope covers GELU forward, the finite-SGD identity and post-Adagrad folding.",
+        "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/8": {
+      "source_sha256": "25c6cd97d61dfb54c2edb6b5a2826aaf9fafb4044482aa4a740944dc7e5a73a7",
+      "reviewed": true,
+      "fields": {
+        "title": "Independent forward paths can coexist with coupled training",
+        "body": "RankMixer's per-token FFNs preserve feature heterogeneity. CC-RankMixer shares a training center while retaining offsets, then folds back into independent FFNs. Forward equality is not training equality: center gradients couple views, and finite SGD has a second-order cross-term. Adagrad's state differs, so the SGD equation is not its exact update. Local GELU/folding controls establish operators only. Retain the author's p<.20 business threshold, failure to meet p<.05 and Taobao-UB regression; coupling does not guarantee capability gains."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-dec01-cc-rankmixer": {
+      "source_sha256": "609def1314df891c45c0cb8559c7453b712eceb1998e0c5f72c84460b1bb27a4",
+      "reviewed": true,
+      "fields": {
+        "question": "Is the change token mixing or optimization coupling relative to RankMixer?",
+        "answer": "It primarily reparameterizes independent FFNs and couples their effective updates; it does not replace parameter-free mixing with attention. Folded FFNs can have identical forward values while training trajectories depend on cross-view center gradients.",
+        "example": "Teaching example: view0's gradient changes the center and therefore view1's effective weight. Ordinary independent FFNs lack that update path."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-01/8": {
+      "source_sha256": "1226e4b1b1708f4be536d40a983efe8d4d35e355b041693d1a915b5cd009a9dd",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add cc-rankmixer's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/comparison/recommendation:mt-star": {
+      "source_sha256": "5b0fc28382e805ebae2536e60b98270592d6aeba5deb88b3a48c04c13613b7c8",
+      "reviewed": true,
+      "fields": {
+        "position": "Generative local-service retrieval uses path and first-divergence preference credit with clipped PPO, positive NLL and geographic validity. Local scope is fixed-old-policy BGPO credit and actual CPU loss backward.",
+        "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/analysis/8": {
+      "source_sha256": "640a0ddd3f06103a00e56c7ff192764b3f02fc21c7c7f6991328152dde348d66",
+      "reviewed": true,
+      "fields": {
+        "title": "Semantic identifiers, policy credit and fulfillment are separate layers",
+        "body": "TIGER builds content semantic IDs for generative retrieval. MT-STAR adds local-service spatiotemporal construction and curriculum, then separates path-level and first-divergence token preference credit. GA constrains fulfillment instead of replacing semantic modeling. Penalizing every later wrong token changes attribution; dividing GA only by outliers changes weighting across candidate sets. Identical prefixes must also share one policy. Local old-policy credits and loss backward omit RQ-VAE/generator training, so losses or seed checks are not comparable to TIGER recall."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/question/cross-dec01-mt-star": {
+      "source_sha256": "fcfb411a9671d003b5844964e8c25698f0ff0d7655b199a477e2bfac5b1fd52e",
+      "reviewed": true,
+      "fields": {
+        "question": "Are TIGER's semantic IDs the same thing as BGPO?",
+        "answer": "TIGER focuses on quantized content IDs and generative retrieval. MT-STAR adds local-service spatiotemporal construction, curriculum and branch-level preference optimization. Shared semantic IDs do not imply first-divergence credit or geographic GA, and local losses cannot rank their recall capability.",
+        "example": "Teaching example: changing a loss on the same ID sequence changes the objective without changing the IDs. Effects still require matched training protocols."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/update/2026-12-01/7": {
+      "source_sha256": "d780af73ad7b01e105ff85daf7c4200de8c1ba71d1b28287234ba8f8fc252315",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add mt-star's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    "dive/system-one/typed-readout/comparison/system-one:jev-gr": {
+      "source_sha256": "5e03251da5268b37d58d4041a4237dd2a5baab6b7d32af54279bf42c639af211",
+      "reviewed": true,
+      "fields": {
+        "position": "Apply a decision model to autoregressive catalog IDs: average loss over branching positions, normalize over all legal children before filtering seen items. Local scope is fork loss and constrained beam kernels without Qwen/OpenJev.",
+        "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+      }
+    },
+    "dive/system-one/typed-readout/analysis/4": {
+      "source_sha256": "b5f70978fc21c56d7ec9181b37cb0703921e32aeb022326a6e4146c5281b8676",
+      "reviewed": true,
+      "fields": {
+        "title": "A restricted output type is not open-ended generation capability",
+        "body": "LLM2Jev addresses decision-model conversion and readout. Jev-GR restricts readout to catalog IDs, with fork loss and a legal trie defining task probabilities. Singleton transitions carry no choice, motivating per-example fork normalization. Seen filtering must not redistribute probability or reorder unseen leaves across prefixes. Collision suffixes must preserve uniform depth. These typed-readout contracts are not capabilities obtained automatically by loading OpenJev. External local logits check an interface; author offline gains cannot be ranked alongside industrial deployment or other LLM2Jev proxy results."
+      }
+    },
+    "dive/system-one/typed-readout/question/cross-dec01-jev-gr": {
+      "source_sha256": "50b0d39a3ea31a7609216c0f23fbe3149a9903ccc1ba8bce2206fe29cb28b961",
+      "reviewed": true,
+      "fields": {
+        "question": "Do Jev-GR and LLM2Jev optimize the same readout?",
+        "answer": "No. LLM2Jev addresses decision-model readout/conversion. Jev-GR narrows output to legal catalog semantic IDs and normalizes loss by forks. The background is shared, but trie constraints, collision suffixes and seen filtering are task interfaces, not general text capability.",
+        "example": "Teaching example: a three-item catalog supports only those three IDs. Stable decoding does not establish open-question answering."
+      }
+    },
+    "dive/system-one/typed-readout/update/2026-12-01/3": {
+      "source_sha256": "0791c59b935091bcb8b4d0ed40efb29e4fc6006929325d4fd4b8a13c692fd420",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add jev-gr's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:pairwise-eprocess-ranking": {
+      "source_sha256": "b77163b6dec63b7dbaf3952c3a950a76533b4b2c78db3b018eb3b4fa5f837373",
+      "reviewed": true,
+      "fields": {
+        "position": "Importance-corrected directional e-processes actively choose prompts and supply controlled-error comparisons to a cached sorter.",
+        "tradeoff": "ProEval estimates total performance with historical item-level GP structure; this method tests preference direction. Neither may inspect unqueried target labels or call a numerical fixture a real evaluation."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/20": {
+      "source_sha256": "b326e3daed19a1d4fb47a45f4bbb3fa2bbc94552c54f9718cc8a114deca5d970",
+      "reviewed": true,
+      "fields": {
+        "title": "Total-score estimation and pairwise direction require different observation contracts",
+        "body": "ProEval uses empirical covariance and BQ variance reduction, revealing target scores only when queried. Pairwise Ranking instead makes proposals and bets predictable from history, multiplying the entire betting factor by p/q. Informative sampling does not imply globally optimal ranking: preferences may cycle, and the reference is the same sorter with true pairwise winners. Its dual-budget allocation optimizes an estimated leading-log cost surrogate; gap weighting is not a global Q-regret bound. The real selector costs roughly22–280 dollars per ranking, which numerical-kernel correctness does not remove."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/cross-dec01-pairwise-eprocess-ranking": {
+      "source_sha256": "f013906166767bb6258ba075713569b7e839510ff1b44b31ba175959460c93a3",
+      "reviewed": true,
+      "fields": {
+        "question": "Is ProEval's most uncertain item automatically the best pairwise-ranking prompt?",
+        "answer": "No. Total-score posterior variance differs from directional expected log evidence and its KL sampling cost. Objectives, priors, budgets and unqueried-label isolation must be checked separately.",
+        "example": "Teaching example: a prompt with preference probability near0.5 may be uncertain yet provide little directional evidence."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-12-01/19": {
+      "source_sha256": "c7819516878ed741c0720a47a85922739b76779df4f7f62ae09aa54738eff9ec",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the Google November26 first release, announced November30: CPU sequential-ranking kernels, with cyclic-preference, surrogate-budget and costly-selector boundaries."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:seese3": {
+      "source_sha256": "147f1417c7da37062be7364e9574b5ad5efe601838bbce821a422c9cad0a3f1d",
+      "reviewed": true,
+      "fields": {
+        "position": "On frozen supplied features, compare pose/feature neighborhoods and genuinely train a shared Poincare projection for linear local-motion readout.",
+        "tradeoff": "DetectorScope's sparse SAE head offers additive feature-zeroing attribution; SeeSE3 tests geometric decodability. Neither lightweight head establishes upstream feature semantics or causal capability."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/21": {
+      "source_sha256": "9007040ed3cbe49979d37c02542dd547e3981eb51b91768a1be3a3e25de9df77",
+      "reviewed": true,
+      "fields": {
+        "title": "A correct probe cannot replace evidence about its input features",
+        "body": "DetectorScope max-pools valid SAE tokens, fits training RMS and a proximal-L1 head, then exposes raw-scale logit contributions. SeeSE3 uses shared phi differences and a bias-free W to read SE3 motion. Antisymmetry and pseudoinverse projection test mechanisms, not natural-image navigation. Fixed-v1 Eq1 conflicts with the official initial code on direction and full-log versus raw translation. The local kernel explicitly chooses Eq1 and keeps counterexamples; author tables are not matched reproductions. Training on synthetic pose-bearing vectors does not replace the250–300A100-hour visual campaign."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/cross-dec01-seese3": {
+      "source_sha256": "afb9c8541ffaba9c6da7838aa188d8dedec64a52f4172050b03c5db44b196253",
+      "reviewed": true,
+      "fields": {
+        "question": "Does pose regression establish causal semantics like exact sparse-head attribution?",
+        "answer": "No. It establishes decodability on supplied features/splits; sparse-head attribution establishes a pooled-feature-zeroing logit difference. Neither automatically establishes an original-image or text causal intervention.",
+        "example": "Teaching example: decoding pose deliberately encoded in a vector validates that interface, not a claim about camera-induced natural-image features."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-12-01/20": {
+      "source_sha256": "dba2b7109722ceb77b0bebf291fceed4912a87f5f495d81febc7ce688a1f6d78",
+      "reviewed": true,
+      "fields": {
+        "summary": "Review the historical July15 Google paper's November30 source release: actual CPU M4 and geometry kernels, with explicit Eq1/code coordinate conflicts and missing visual features."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:multiverse-scoring": {
+      "source_sha256": "69cd6077764d27d2853d250e14d1a00322fe6d355a698a890a6281e1e3dfb2e6",
+      "reviewed": true,
+      "fields": {
+        "position": "Derive verifier applicability from task metadata, aggregate recorded votes/Booleans and retain infrastructure and unscored states.",
+        "tradeoff": "AgentPerturb uses matched clean/perturbed pairs with requested-denominator bounds. MultiVerse's complete-case rate covers completely scored attempts, not all-request robustness."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/10": {
+      "source_sha256": "79e3c119de63e23cc22df237c9e285e0e2ac8d10c0421a8e3951863720febc04",
+      "reviewed": true,
+      "fields": {
+        "title": "Expose both complete-case denominators and requested coverage",
+        "body": "AgentPerturb validates single-target goal preservation and reports matched scored pairs plus unknown bounds. MultiVerse settings are not paired single-factor interventions, and cross-harness tables do not establish perturbation effects. The latest author summary requires outcomes for every applicable dimension; absent DB/instruction output cannot imply N/A. The local ledger implements votes, applicability and complete-case accounting only, without services, users or semantic judges. Correct counting does not establish correct judging. The71,280attempt campaign is cost-deferred; a synthetic0.5rate checks arithmetic only."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec01-multiverse-scoring": {
+      "source_sha256": "b2dbb40c4caca865af27f9510d988ce8f65d641cbebc6f433b033260c2d56a72",
+      "reviewed": true,
+      "fields": {
+        "question": "Does excluding missing judges solve evaluation reliability?",
+        "answer": "No. Separate unscored status prevents misclassification, but complete-case selection may remain biased. Publish request totals, reasons and coverage; unknown bounds may still be needed.",
+        "example": "Teaching example: if hard tasks cause judge timeouts,80%success on the remainder need not mean80%of all requests."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-01/9": {
+      "source_sha256": "0b233f2a242b255e4f9d0bec81d99082dd6e25d8a1a2f1ab6e618d21591373fb",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add November27 MultiVerse and December1 author scoring changes: CPU scoring contract with gold isolation, missingness, infra and costly-campaign boundaries."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:ids": {
+      "source_sha256": "6013d71c4c651771bce5d727da2b7dab82c3119ff0622056f59613bfd336e68a",
+      "reviewed": true,
+      "fields": {
+        "position": "Incrementally co-evolve implementations and proofs under fixed interfaces, with actual Rocq feedback, tactical/strategic changes and nonvacuity audits.",
+        "tradeoff": "AlphaProof Code checks fixed code against approved transitive specifications; IDS searches code/proof and permits partial holes during development. Kernel acceptance alone establishes neither original requirement."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/11": {
+      "source_sha256": "c3c2b3184ab1709876647b9d6663b9d0f3df5a309408ca087f8eceae02696c1f",
+      "reviewed": true,
+      "fields": {
+        "title": "Partial proofs support development, not final completion",
+        "body": "AlphaProof Code preserves approved read-only specifications, compares transitive dependencies and replays exported proofs in a fresh kernel. IDS permits Admitted in partial states, but final acceptance needs closure, assumption safety, interface preservation and nonvacuity. Word searches are not semantic audits, and weakening a property is not repair. V2 reports7genuine results without audit versus20closures with it over21runs; these are author findings, not local verification. At6.9hours/106dollars per specification plus five-VM benchmarking, the campaign remains review-only rather than a state-machine mock."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec01-ids": {
+      "source_sha256": "dc0a669902fdef395c4a349905de21798435c556c03c70786fa1f41de0003f25",
+      "reviewed": true,
+      "fields": {
+        "question": "Why may a Rocq/Lean-accepted file still fail the user's request?",
+        "answer": "It may contain holes, unauthorized assumptions, weakened specifications or a proposition mismatched to intent. Completion also needs approved specifications/dependencies, closure and nonvacuity audits.",
+        "example": "Teaching example: proving a consistency property redefined as True, or leaving Admitted in a partial file, does not prove the original property."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-01/10": {
+      "source_sha256": "fcd45a320b6c3e07fd734bc4af778e6f6adc1850e59fa4a241bef4b686c6febb",
+      "reviewed": true,
+      "fields": {
+        "summary": "Review the historical May22 Google collaboration's November29v2: high-cost terminal disposition and formal-contract comparison, without local prover, actor or fake metrics."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:fuse-evaluator": {
+      "source_sha256": "2921d1160cbee479c5f60978f63753b82962d285c617328c11838f4fb6fb9dd3",
+      "reviewed": true,
+      "fields": {
+        "position": "A hidden-motive multi-agent simulation evaluates assistants using user retellings only. The November30 official release adds inspectable source, not new local execution.",
+        "tradeoff": "ExecJudges maps explicit relevance evidence and floors aggregate grades; FUSE grades against hidden motives. Released source does not mean generation or judging was run, nor upgrade the L1 state machine to the12-model campaign."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/12": {
+      "source_sha256": "987e6b956f2fb950f34d9d2059e8bd00cf3d3cf344c8007a28a4381e84b387e4",
+      "reviewed": true,
+      "fields": {
+        "title": "Source availability is not capability or execution evidence",
+        "body": "Read all four existing FUSE question levels and English overlays: they preserve public/private-state isolation and explicitly limit local execution to the observation-safe state machine. None claims absent source or a completed external campaign, so IDs, dates and questions remain unchanged. The fixed official README identifies12evaluated LLMs,21kstatic examples,24khuman annotations and30scenario templates; a few-minute default scenario does not establish full-campaign affordability. This correction only verifies source release, without data, Gemini, Concordia or judge execution. As with ExecJudges, correct aggregation or interfaces do not supply semantic judgment. The full campaign remains terminally cost-deferred."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec01-fuse-source-release": {
+      "source_sha256": "504809ded850c628689d19a5401dd61f32b644a36827a71cf324568f2a020f4d",
+      "reviewed": true,
+      "fields": {
+        "question": "Does released author code overturn the local state-machine-only, no12-LLM boundary?",
+        "answer": "No. Availability and execution are different facts. Correct the historical no-repository observation using the fixed commit, without modifying past runs, treating author data as local measurements or promoting capability.",
+        "example": "Teaching example: obtaining a complete simulator without configuring APIs or running its pipeline leaves only the previous state-machine records."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-01/11": {
+      "source_sha256": "72664c1357d6ad79739a49ab154e927bed6acc68038d86a55726a87abffb1a8f",
+      "reviewed": true,
+      "fields": {
+        "summary": "Verify the November30 official FUSE release and correct bilingual author-code facts. Existing four-level QAs contain no stale release claim, so retain IDs and added dates. Source-only review; no old rerun or frozen-metric rewrite, and no full12-model campaign."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:tap": {
+      "source_sha256": "04b9f936071b444e6490ab75fa95ad0e72c5ebdc96fef8b87edf75ff3f15c0c4",
+      "reviewed": true,
+      "fields": {
+        "position": "Standardize then softmin-weight the lower tail; locally only group equations and an actually sampled synthetic bandit.",
+        "tradeoff": "Safety as a Budget calibrates a mean-constraint channel and dual scale; TAP has no budget controller. Risk preference and calibration differ."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/14": {
+      "source_sha256": "027ab6a7b69cd232a89c304e4a9bb27d14dec3430040fdaf80a709531850addd",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate lower-tail utility from mean-cost constraints",
+        "body": "Risk-averse aggregation over stochastic outcomes differs from calibrated average-cost control. TAP population-normalizes each group then concentrates negative advantage with a negative-temperature exponential; larger fixed penalties can disappear under GRPO normalization. Safety as a Budget separates ranking from mapped control. A sampled bandit can demonstrate different objective preferences but not hazard recognition, tools or language capability. Full safety training remains terminally not reproduced for cost."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec01-tap": {
+      "source_sha256": "14d2b63519064347373f507c9cf40929cb22cd41d4a5aa6cf36b5cf812d73f2b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are TAP and Safety as a Budget not interchangeable?",
+        "answer": "TAP changes advantages using low-tail utility for stochastic outcomes of one benign request. The other calibrates a constraint channel and controls mean cost with a dual multiplier. Risk preference, budgets and calibration are distinct choices.",
+        "example": "Teaching example: two policies can share mean harm but differ in worst losses; TAP may distinguish them while a mean-cost budget need not."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-01/14": {
+      "source_sha256": "f30ca800d304a49575ee476b979b24d10cd13d6a2fa159cb19022d10cc313b4c",
+      "reviewed": true,
+      "fields": {
+        "summary": "Safety as a Budget calibrates a mean-constraint channel and dual scale; TAP has no budget controller. Risk preference and calibration differ. CPU L1 mathematics/synthetic bandit only, not model capability. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    "dive/foundation-models/training-budget/comparison/foundation-models:mobilellm-r2": {
+      "source_sha256": "0a59607f2093f4cf4d643f1ffab9e4a38769fca7809eddf320859cbb719f408f",
+      "reviewed": true,
+      "fields": {
+        "position": "Connect mixing, bridge data, readiness calibration and protocol/trajectory-aligned post-training; review only.",
+        "tradeoff": "Mixing Laws predicts mixture-to-loss; readiness predicts fixed-posttraining BFCL. Inputs, targets and coefficients are neither interchangeable nor causal."
+      }
+    },
+    "dive/foundation-models/training-budget/analysis/13": {
+      "source_sha256": "71aa50fe82367abfe3498251e70746ee39ca47d60036c008425a73ed7be812c1",
+      "reviewed": true,
+      "fields": {
+        "title": "Mixture prediction is not post-training readiness",
+        "body": "Mixing Laws fits pilot domain-loss surfaces. R2 ranks mixtures by category averages but separately fits a frozen ridge predictor from early post-trained BFCL. Calibration itself costs repeated post-training, and sampling lift is extra reachable correctness rather than direct diversity. Template/trajectory rewriting and KL jointly matter. Neither regression arithmetic nor an inference checkpoint reproduces the1.2T end-to-end pipeline. Full128–256GPU campaigns close for cost."
+      }
+    },
+    "dive/foundation-models/training-budget/question/cross-dec01-mobilellm-r2": {
+      "source_sha256": "0f9e136d64d84b041379aa33d6920cfa4f697bdbac25740fa4538fe67995ab6c",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Data Mixing Laws coefficients decide R2 pre-training readiness directly?",
+        "answer": "No. Mixing laws map domain proportions/scale to loss; readiness maps zero-shot scores and lift to tool capability after fixed post-training. Inputs, targets and calibration distributions differ.",
+        "example": "Teaching example: changing code share20%to40% and predicting post-SFT BFCL of a checkpoint are different interventions."
+      }
+    },
+    "dive/foundation-models/training-budget/update/2026-12-01/12": {
+      "source_sha256": "3de2b33189bf5ac1e02f4c6dedb6e65a77c1f2409859f53771553dbdfb6ae78c",
+      "reviewed": true,
+      "fields": {
+        "summary": "Mixing Laws predicts mixture-to-loss; readiness predicts fixed-posttraining BFCL. Inputs, targets and coefficients are neither interchangeable nor causal. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:fade": {
+      "source_sha256": "35b1df7c0a7160aba5e8367671ce409018e7bc0e290db3d73d90717ac487fbac",
+      "reviewed": true,
+      "fields": {
+        "position": "Independent batch solve-rate/entropy EMAs schedule difficulty and failure mass, retaining prompt-local means; no implementation.",
+        "tradeoff": "GRPO uses group-relative normalization. FADE is neither a fixed time decay nor a fixed safety penalty; its online signals have distinct roles."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/15": {
+      "source_sha256": "d8e5a9d678642fa14a3fab8f1d52b0806c43e369e0642ac533d5564f76804982",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate signed gradient mass before interpreting difficulty gains",
+        "body": "GRPO normalization and FADE's difficulty/sign axes are different contracts. Solve-rate EMA chooses the learning frontier; entropy EMA controls failure mass, without replacing prompt-local reward means. Higher entropy targets can induce rank-1 concentration; pass@1 and long-budget diversity need separate checks. This is current-v2 method review, not a new first publication inferred from SWE tables or a complete revision diff. Full64/256GPU and32GB300 experiments close for cost."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec01-fade": {
+      "source_sha256": "67ed4a9631e3dfef1a682e5ebf3e07fd95be55aec640ebac055550e1062700bd",
+      "reviewed": true,
+      "fields": {
+        "question": "Is FADE just GRPO times a time-decay factor?",
+        "answer": "No. Separate online solve-rate and entropy signals schedule difficulty and failure weights; deterministic-schedule ablations lose diversity. The static Power scale is not silently part of dynamic FADE.",
+        "example": "Teaching example: two runs at the same step can have different entropy and delta, unlike a fixed time schedule."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-01/15": {
+      "source_sha256": "20371f252e003d007cb230ab954f82f560f172e8641e4a88f63833a6cb863eaf",
+      "reviewed": true,
+      "fields": {
+        "summary": "GRPO uses group-relative normalization. FADE is neither a fixed time decay nor a fixed safety penalty; its online signals have distinct roles. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/comparison/multimodal-models:ameli": {
+      "source_sha256": "0f7813ef594a3d2d71deffb047aa56994bdb027b967f3475ab54bb7a0c278dcd",
+      "reviewed": true,
+      "fields": {
+        "position": "Retrieve then use attribute NLI, visual adaptation and Dev-selected fusion; review only.",
+        "tradeoff": "CLIP provides representations rather than attribute contradiction decisions. Retrieval bounds disambiguation, and Gold Attributes are oracle inputs."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/analysis/16": {
+      "source_sha256": "7ebd3714cad86a2ce97e48f0717970ea7bd7e2551b714d1337c5e7b4aa8ac072",
+      "reviewed": true,
+      "fields": {
+        "title": "Representation similarity is not attribute correctness",
+        "body": "CLIP aligns paired modalities. AMELI retrieves candidates then uses attribute-review NLI, residual visual adaptation and retrieval fusion for exact products. Missing gold cannot be recovered by disambiguation. Extracted versus human Gold Attributes expose different information; cleaning with test entities and calling oracle F1 deployable would leak labels. Published single-run1A40×10h and4A40×7h costs understate the tuning/control matrix; full reproduction closes for cost without lexical proxies."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/question/cross-dec01-ameli": {
+      "source_sha256": "f8cd928feca29ba7d53eb78d45dc3724748691f286afc96c29a1c1cb98899e8d",
+      "reviewed": true,
+      "fields": {
+        "question": "Is AMELI just CLIP retrieval with more images?",
+        "answer": "No. It adds attribute extraction, DeBERTa NLI, residual visual adaptation and fusion. More images do not replace structured contradiction evidence.",
+        "example": "Teaching example: both black and silver laptops match a computer image, but explicit silver text calls for attribute reasoning."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/update/2026-12-01/15": {
+      "source_sha256": "32b830d7720ca021e267c62d6481bf8076dc39f11a34c7bbcac5c99a548d9a51",
+      "reviewed": true,
+      "fields": {
+        "summary": "CLIP provides representations rather than attribute contradiction decisions. Retrieval bounds disambiguation, and Gold Attributes are oracle inputs. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    "dive/post-training/preference-and-alignment/comparison/post-training:phygdpo": {
+      "source_sha256": "43b462d2d568984e3c5c1747960551010541172b15d0c655d9c2d2896138a50e",
+      "reviewed": true,
+      "fields": {
+        "position": "Real winners and generated negative groups yield two PL bounds, physics weighting and shared-reference LoRA; review only.",
+        "tradeoff": "Pairwise DPO log-ratios are not arbitrarily equivalent to the group objective. Shared reference parameters neither eliminate reference execution nor prove physics."
+      }
+    },
+    "dive/post-training/preference-and-alignment/analysis/11": {
+      "source_sha256": "19f4c73896b62ddb818d91ca8c4d0efc1a8c01e24a73b5f292ba462a6be6a83a",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate group objectives, sampled bounds and physics supervision",
+        "body": "PhyGDPO extends pairwise implicit rewards to real winners versus generated groups, then uses time Jensen and an alpha/gamma-constrained second bound for sampled training. VLMs change weights rather than certify real-video physics; LoRA-SR shares frozen backbone parameters. A sigmoid kernel lacks flow errors and the data pipeline, while deployment news lacks quantitative production A/B traffic evidence. The8H100×6day main run and multi-seed generation/scoring close for cost."
+      }
+    },
+    "dive/post-training/preference-and-alignment/question/cross-dec01-phygdpo": {
+      "source_sha256": "b3793473716f31de2f20621c87190272f8cac030bce32f448f1ad567359a62c0",
+      "reviewed": true,
+      "fields": {
+        "question": "Do a DPO sigmoid and LoRA switch reproduce PhyGDPO?",
+        "answer": "No. Real/generated groups, physics VLM weighting, flow-error margins and sampling are required. Shared reference weights save duplication, not reference computation.",
+        "example": "Teaching example: a matrix switch tests two numerical modes without generating physically correct foot-ball interaction."
+      }
+    },
+    "dive/post-training/preference-and-alignment/update/2026-12-01/10": {
+      "source_sha256": "e0ce9cce3523d050ce8020a38dc2b38d80324c45a11face5fdf085d3c7a0290d",
+      "reviewed": true,
+      "fields": {
+        "summary": "Pairwise DPO log-ratios are not arbitrarily equivalent to the group objective. Shared reference parameters neither eliminate reference execution nor prove physics. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:tame": {
+      "source_sha256": "cbc8ae3002c8bad9a3fb45a035b6fedab669e94402ff92fbd72958363f40431f",
+      "reviewed": true,
+      "fields": {
+        "position": "CPU exact main-text equal-category acceptance rules, immutable start/record anchors and Lemma1/Proposition2 error bounds. External paired scores only; no proposer, model, evaluation items or authentication of iid/secrecy. Not the appendix standard-error-adjusted LLM experiment.",
+        "tradeoff": "No. TAME checks externally scored candidate floors. The fallback protocol revalidates current conditions and executes the founder when no candidate is usable. An anchor neither runs a verifier nor supplies a fallback."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/13": {
+      "source_sha256": "d8869d6f6ee4d90a0ea7afdcc8f3ab3c776db15cb65ecb3dd1f2466bf34e85fe",
+      "reviewed": true,
+      "fields": {
+        "title": "A category anchor is not an executable safety fallback",
+        "body": "TAME separates mean improvement from category regression, with start/record anchors preventing cumulative loss budgets. Margins and certification assumptions connect observed scores to bounds. Safety Must Survive revalidates current conditions and supplies executable founder fallback, a different safety contract. They may compose, but neither score gates nor fallback authenticate the other's assumptions. Full LLM campaigns remain cost-terminal; local work is mathematical."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec01-tame": {
+      "source_sha256": "9f14dc557a364e9ff9e75b25becda9446d421f12ad41beae4ba1f6e9464661b6",
+      "reviewed": true,
+      "fields": {
+        "question": "Is TAME's start anchor the same as founder fallback in Safety Must Survive?",
+        "answer": "No. TAME checks externally scored candidate floors. The fallback protocol revalidates current conditions and executes the founder when no candidate is usable. An anchor neither runs a verifier nor supplies a fallback.",
+        "example": "Teaching example: all programs fail a new environment's safety check. A TAME score anchor cannot create a safe program; founder fallback still needs an executable validated path."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-01/12": {
+      "source_sha256": "30681259247a987858ef0fcd78b67bda58e991f50f0b7120ff710bbbd9e8ef3b",
+      "reviewed": true,
+      "fields": {
+        "summary": "A category anchor is not an executable safety fallback. CPU mechanisms/replay are not model capability evidence."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/post-training:hybrid-certified": {
+      "source_sha256": "ab97b2bb3639cf73d85a38d885f2eec4f9af42dfcd174281265b882b03598537",
+      "reviewed": true,
+      "fields": {
+        "position": "Integer-exact full-tail McNemar and lazy S→F atomic completion certificates; finite null/completion checks and adaptive-child counterexample. Deterministic replay of frozen public correctness arrays is statistical reanalysis, not new model sampling or independent seeds; no FreshUnconditional calibration.",
+        "tradeoff": "No. Certified Selective Automation uses task-cluster bootstrap for automation-region risk. Hybrid tests an upgrade null on iid binary parent-child rows. Arbitrary within-row candidate dependence does not permit correlated rows."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/14": {
+      "source_sha256": "0f13339c3e00cd48762ac1b7c44e300ee750bf5066ace8816333135e7388874b",
+      "reviewed": true,
+      "fields": {
+        "title": "Exact tails, independent rows and decision-preserving stopping are distinct claims",
+        "body": "Hybrid's selected-winner guarantee requires preassigned children, iid binary rows and fixed maximum-score parent selection. Exact tails do not repair adaptive child choice. Completion equivalence is pathwise and distribution-free, unlike statistical validity. Certified Selective Automation targets automation risk with task-cluster bootstrap, using different units and nulls. Public-outcome replay verifies statistics without new model evidence, independent seeds or GPU savings."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec01-hybrid-certified": {
+      "source_sha256": "1cf77781fd841e970a45c3f4a57cf6cf89c9db4f6cc8bcffb7c7d643ec1504f7",
+      "reviewed": true,
+      "fields": {
+        "question": "Does HybridCertified's exact guarantee directly cover correlated task clusters?",
+        "answer": "No. Certified Selective Automation uses task-cluster bootstrap for automation-region risk. Hybrid tests an upgrade null on iid binary parent-child rows. Arbitrary within-row candidate dependence does not permit correlated rows.",
+        "example": "Teaching example: ten paraphrases of one task are not ten independent rows; a full binomial tail does not fix the effective sample-size problem."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-01/13": {
+      "source_sha256": "7dfbc34a8ba2c691decf02dc84e20a00c4e28f79f2f6dd7746219fd6c1162c7e",
+      "reviewed": true,
+      "fields": {
+        "summary": "Exact tails, independent rows and decision-preserving stopping are distinct claims. CPU mechanisms/replay are not model capability evidence."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/comparison/post-training:add-opd": {
+      "source_sha256": "4a9916c6a544b8d3d99038838e604f2276f8b04ad0ddb6af760c9ec18d84fb49",
+      "reviewed": true,
+      "fields": {
+        "position": "CPU Eq14 externally aligned logit loss with student topK+tail, frozen memberships/teacher/outer maximum weights, live student mass and conditional gradients; finite empty-region handling. No vision backbone,crops,EMA,on-policy generation,position selector,training or capability evaluation.",
+        "tradeoff": "No. Original RKL decomposes with student masses; ADD substitutes lambda times detached maximum masses, changing the objective and gradients. It uses student top-K plus tail, unlike full-vocabulary, prompted-teacher, completion-equal AbstentionOPSD."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/analysis/12": {
+      "source_sha256": "681d6efcfd2fae3d957c5b79b6f83e1ae4c593aac3ee9cfce0efb3f0c3ea04fa",
+      "reviewed": true,
+      "fields": {
+        "title": "The same reverse-KL label need not mean the same gradient",
+        "body": "AbstentionOPSD uses full-vocabulary reverse KL and equal completions with a prompted commitment teacher. ADD partitions student top-K plus tail at aligned prefixes, retains mass calibration and changes conditional gradients with detached maximum masses. Masking by small mass and direct weight-reduction shortcuts are distinct; maximizing and detaching address them separately. Dropping tails, reversing KL or detaching all regional quantities changes the method. CPU math is not visual training evidence."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/question/cross-dec01-add-opd": {
+      "source_sha256": "ab5327c555528a1c5990e33b04de691ca178df5589e2b45864561da69ac4f515",
+      "reviewed": true,
+      "fields": {
+        "question": "Is ADD merely an equivalent decomposition of AbstentionOPSD's full reverse KL?",
+        "answer": "No. Original RKL decomposes with student masses; ADD substitutes lambda times detached maximum masses, changing the objective and gradients. It uses student top-K plus tail, unlike full-vocabulary, prompted-teacher, completion-equal AbstentionOPSD.",
+        "example": "Teaching example: original RKL and ADD can differ at the same position. Renormalizing top-K and dropping its tail creates yet another objective."
+      }
+    },
+    "dive/post-training/student-trajectory-distillation/update/2026-12-01/11": {
+      "source_sha256": "e24b47193d61f30bb8b640ceedb3df293a599b70a19fc19f9aed2db8c1a0689b",
+      "reviewed": true,
+      "fields": {
+        "summary": "The same reverse-KL label need not mean the same gradient. CPU mechanisms/replay are not model capability evidence."
+      }
+    },
+    "dive/foundation-models/conditional-compute/comparison/foundation-models:step-jepa": {
+      "source_sha256": "d029e93fed2d23b0b26be8a9148269c249daf0292f223d2689f8dd8aafde5a14",
+      "reviewed": true,
+      "fields": {
+        "position": "Review-only method/configuration/cost documentation; no local algorithm,loss fixture,model,operator,GPU run,metric or Evolve integration.",
+        "tradeoff": "StepJEPA represents semantic reasoning steps with transition/halting supervision. LLA compresses cross-loop K/V and reconstructs loop-specific caches. Shared weights do not erase the distinction between reasoning-state learning and cache redundancy control."
+      }
+    },
+    "dive/foundation-models/conditional-compute/analysis/4": {
+      "source_sha256": "fe46d59bd631c3eb9eeab0c4dcea922ffd60cbddc267ee345200de4b2ec567d8",
+      "reviewed": true,
+      "fields": {
+        "title": "Semantic latent supervision is not loop-cache compression",
+        "body": "LLA uses low-rank K/V latents across shared loops to reduce cache redundancy. StepJEPA encodes logical steps into predictive semantic states with a shared causal backbone, SIGReg, self-rollouts and halting. Overlapping terminology does not make an LLA cache kernel a StepJEPA implementation, nor justify an MSE-only substitute. The 19M arm already takes 1.10 hours; full controls/seeds and larger setups exceed budget. This batch remains review-only."
+      }
+    },
+    "dive/foundation-models/conditional-compute/question/cross-dec01-step-jepa": {
+      "source_sha256": "6ef204cb59ec7db61642b30b422bf470f01f24a04ca29bacf2f66c6ae13b2995",
+      "reviewed": true,
+      "fields": {
+        "question": "What do latents store in StepJEPA versus Looped Latent Attention?",
+        "answer": "StepJEPA represents semantic reasoning steps with transition/halting supervision. LLA compresses cross-loop K/V and reconstructs loop-specific caches. Shared weights do not erase the distinction between reasoning-state learning and cache redundancy control.",
+        "example": "Teaching example: compressing two loops' K/V supplies no multiplication-step target; step targets do not automatically compress K/V."
+      }
+    },
+    "dive/foundation-models/conditional-compute/update/2026-12-01/3": {
+      "source_sha256": "4c3d9cb910505578e22e9dbba7576f72dcafb56b1f9e602cc8497398bd4658d9",
+      "reviewed": true,
+      "fields": {
+        "summary": "Semantic latent supervision is not loop-cache compression. Full campaign terminally deferred for cost; review only."
+      }
+    }
+  }
+}

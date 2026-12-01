@@ -61,6 +61,11 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "tap": ("在线强化学习与稳定性", "约束与安全预算"),
+        "hybrid-certified": ("偏好建模与监督", "独立校验与部署门"),
+        "add-opd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
+        "fade": ("蒸馏与训练闭环", "教师锚点与 SFT-RL 混合"),
+        "phygdpo": ("奖励、信用与课程", "优势估计与多目标优化"),
         "abstention-opsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "cafa": ("偏好建模与监督", "偏好评测与校准"),
         "elpsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
@@ -182,6 +187,9 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "multiverse-scoring": ("工具调用与环境执行", "电脑操作与 reward 评测"),
+        "ids": ("规划、搜索与反思", "Harness 与自我改进"),
+        "tame": ("规划、搜索与反思", "Harness 与自我改进"),
         "memory-descendant": ("记忆、技能与持续学习", "上下文、状态与分支管理"),
         "swe-sweep": ("评测、安全与可靠性", "自主软件缺陷发现与修复"),
         "apex-prompt": ("规划、搜索与反思", "Harness 与自我改进"),
@@ -354,6 +362,10 @@ POST_TRAINING_REPRODUCTION_KEYS = {
     "sis",
 }
 FOUNDATION_TOPIC_HIERARCHY = {
+    "pairwise-eprocess-ranking": ("推理与系统效率", "主动评测与性能估计"),
+    "seese3": ("多模态基础模型", "视觉几何探针与冻结表征"),
+    "mobilellm-r2": ("预训练与数据", "预训练与后训练协同"),
+    "step-jepa": ("网络架构", "JEPA 与几何表征"),
     "memryoshka": ("多模态基础模型", "渐进视觉记忆与证据预算"),
     "four-token-waldo": ("多模态基础模型", "渐进视觉记忆与证据预算"),
     "fisher-allocation": ("推理与系统效率", "动态计算与模型压缩"),
@@ -963,6 +975,9 @@ def foundation_rows() -> list[dict[str, str]]:
         )
     extra = manifest_domain_rows("foundation-models", {
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in (
+            "pairwise-eprocess-ranking", "seese3", "mobilellm-r2", "step-jepa",
+        )},
+        **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in (
             "memryoshka", "four-token-waldo", "fisher-allocation", "universal-scaling",
             "serf", "conformal-unlearning", "scale4d",
         )},
@@ -1215,6 +1230,7 @@ def multimodal_rows() -> list[dict[str, str]]:
     for row in rows:
         row["index_href"] = f"../reproductions/{row['link']}"
     rows.extend(manifest_domain_rows("multimodal-models", {
+        "ameli": ("多模态检索", "跨模态对齐与检索"),
         "sears": ("多模态奖励与后训练", "持续指令适配与LoRA合成"),
         "weakness-targeted-rwr": ("多模态奖励与后训练", "图文联合生成与奖励后训练"),
         "agentic-longlive": ("视觉生成与编辑", "长视频生成与Agent记忆"),

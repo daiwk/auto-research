@@ -7,7 +7,7 @@ hide:
 
 # 同样输出候选分布，读出位置与缓存边界为何不同？
 
-[结构化决策](../index.md) · 更新 2026-11-19 · 11 篇主题资料 / 6 篇重点对照
+[结构化决策](../index.md) · 更新 2026-12-01 · 12 篇主题资料 / 7 篇重点对照
 
 类型化决策先把输出空间限定下来，但“无需生成长句”并不指定唯一架构。LLM2Jev读选项标签的语言概率，System One重排读首答案位置的候选字母，MJev-Spatial复用原生注意力Q/K，MetaEncoder则把请求和候选独立编码。先看打分依赖谁，再判断是否可缓存、能否开放检索，以及连续输出怎样离散化。
 
@@ -31,6 +31,7 @@ hide:
 | [Multimodal Reranking Is a System One Decision](../../../multimodal-models/2610.28435-system-one-rerank/README.md) · [原始来源](https://arxiv.org/abs/2610.28435v1)<br>章节：背景与主要改动、核心公式、复现边界 | query和首阶段top-K候选进入同一多模态prompt，在首答案位置读取不同单token字母logits并候选内归一化。 | 联合看候选便于setwise比较，候选表示不能直接当独立缓存。只重排top-K，外部保持原序；本地是诊断组件，未复现完整大模型检索矩阵或decision head训练。 |
 | [Jeveration: System One Models Now Generate](../../../system-one/2611.24738-jeveration/README.md) · [原始来源](https://arxiv.org/abs/2611.24738v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 把图像表示为128个离散code的联合Choice，所有位置共享随机状态，而不是把各位置的边缘分布独立采样。冻结Qwen3.5-4B配共享LoRA与任务head，先学masked图像分布，再以distribution matching和置信纠正训练单步决策；同一checkpoint还做图到图与dense prediction。 | LLM2Jev把候选标签读成有限决策分布；Jeveration还必须协调空间上众多输出，并学会使用共同随机状态。单选候选打分成功，不证明整图联合分布或图像质量。 |
 | [EgoJev: Finding Evidence in Egocentric Video by Reading VLM Decisions](../../../system-one/2611.24616-egojev/README.md) · [原始来源](https://arxiv.org/abs/2611.24616v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 同一冻结VLM把带数字标签的候选缩略图放在一个prompt中，读取完整标签的条件概率而不是生成时间文本。粗分布决定细看窗口，细分布先保留窗口粗概率总量，再与对应粗分布做几何平均。最后在时间的分段均匀分布上取中点分位数，分配有限回答帧。 | System One多模态重排把一个联合候选分布用于排序；EgoJev将分布用于时间预算分配。前者单token字母读出不能不加检查地替代后者多token数字标签概率，frame quantile也不是单纯top-k帧。 |
+| [Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation](../../../system-one/2611.41084-jev-gr/README.md) · [原始来源](https://arxiv.org/abs/2611.41084v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 将决策模型用于catalog语义ID自回归预测：只在catalog分叉位置平均loss，先按全部合法子节点归一化再过滤已见商品；本地不加载Qwen/OpenJev，只实现fork loss和合法beam核。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
 
 </div>
 
@@ -59,6 +60,12 @@ LLM2Jev把候选标签读成有限决策分布；Jeveration还必须协调空间
 System One多模态重排把一个联合候选分布用于排序；EgoJev将分布用于时间预算分配。前者单token字母读出不能不加检查地替代后者多token数字标签概率，frame quantile也不是单纯top-k帧。 细读窗口的局部分布归一后乘该窗口的粗概率总量；未细读窗口均摊其窗口质量。平方根不同于普通乘积，后者过度锐化。k=0直接保留单层粗分布。分位数需在bin内插值而不是一律取bin中心。标签如17]可能多token，完整读出需逐条件概率相乘并含终止]，本地不实现这部分。
 
 对照来源：[egojev](../../../system-one/2611.24616-egojev/README.md) · [system-one-rerank](../../../multimodal-models/2610.28435-system-one-rerank/README.md)
+
+### 限定输出类型不等于开放生成能力
+
+LLM2Jev讨论决策模型的转换与读出；Jev-GR把读出限定在catalog semantic ID，分叉loss与合法trie共同确定任务概率。singleton不产生选择信息，故逐样本按分叉计平均；seen过滤不能重新分配概率，否则未见叶跨prefix排序改变。碰撞suffix又必须统一路径深度，不能只修碰撞组。这些是typed-readout接口约束，不是加载OpenJev后自然得到的能力。本地外部logits只检验接口，原文离线提升与工业上线证据、其他LLM2Jev代理结果都不可直接排序。
+
+对照来源：[jev-gr](../../../system-one/2611.41084-jev-gr/README.md) · [llm2jev](../../../foundation-models/2610.02076-llm2jev/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -114,9 +121,23 @@ System One多模态重排把一个联合候选分布用于排序；EgoJev将分�
 
     对照来源：[egojev](../../../system-one/2611.24616-egojev/README.md) · [system-one-rerank](../../../multimodal-models/2610.28435-system-one-rerank/README.md)
 
+### Jev-GR与LLM2Jev都改读出，优化对象一样吗？ {#cross-cross-dec01-jev-gr}
+
+??? note "展开答案与例子"
+
+    **答案：** 不一样。LLM2Jev围绕决策模型的目标读出与转换；Jev-GR把输出类型收窄为catalog合法semantic ID，并按分叉位置计loss。可共享决策模型背景，但catalog trie约束、碰撞suffix和seen过滤是任务接口，不是通用文本生成能力。
+
+    **教学例子：** 教学例：给定三个catalog商品，合法路径只覆盖这三个ID；能稳定解码不意味着能回答任意开放问题。
+
+    对照来源：[jev-gr](../../../system-one/2611.41084-jev-gr/README.md) · [llm2jev](../../../foundation-models/2610.02076-llm2jev/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · 补入jev-gr原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。
+
+涉及：[jev-gr](../../../system-one/2611.41084-jev-gr/README.md) · [llm2jev](../../../foundation-models/2610.02076-llm2jev/README.md)
 
 **2026-11-19** · System One多模态重排把一个联合候选分布用于排序；EgoJev将分布用于时间预算分配。前者单token字母读出不能不加检查地替代后者多token数字标签概率，frame quantile也不是单纯top-k帧。 高成本完整实验不复现，组件与能力证据分开。
 
@@ -130,7 +151,7 @@ System One多模态重排把一个联合候选分布用于排序；EgoJev将分�
 
 覆盖 9 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 11 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 12 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -145,6 +166,7 @@ System One多模态重排把一个联合候选分布用于排序；EgoJev将分�
 - [Multimodal Reranking Is a System One Decision](../../../multimodal-models/2610.28435-system-one-rerank/README.md)
 - [Jeveration: System One Models Now Generate](../../../system-one/2611.24738-jeveration/README.md)
 - [EgoJev: Finding Evidence in Egocentric Video by Reading VLM Decisions](../../../system-one/2611.24616-egojev/README.md)
+- [Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation](../../../system-one/2611.41084-jev-gr/README.md)
 
 </details>
 

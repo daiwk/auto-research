@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "selected_papers": [
+    "agent-research:tame",
+    "post-training:hybrid-certified",
+    "post-training:add-opd",
+    "foundation-models:step-jepa"
+  ],
+  "metadata_captures_are_not_new_publications": true,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "selection": "3defining affordableCPU mathematics components and1highcost review-only; other captured source reads are not a full-paper audit."
+}

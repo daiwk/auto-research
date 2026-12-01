@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-11-25 · 67 篇主题资料 / 19 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-01 · 69 篇主题资料 / 21 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -44,6 +44,8 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [Decision-Focused Reinforcement Learning for LLM Post-Training](../../../post-training/2611.25597-dfrl/README.md) · [原始来源](https://arxiv.org/abs/2611.25597v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 纯stdlib、CPU-only的实际成本RLOO优势、单批共享Bernoulli逆概率校正与lazy整批精确成本回调、显式warm-start边界、小规模枚举knapsack。诊断对三个可采样参数预测的真实可行决策计算观测成本，穷举两个独立categorical样本的score-gradient期望并与解析梯度比较；偏置cheap成本仅为明确的负控输入，不冒充训练好的估计器。没有LLM、token生成、参数JSON解析器、H&amp;M处理、Adam训练或能力评测；非Evolve算子。 | 已有RLOO实现把整条response作为action，用其他response的奖励均值作baseline，并可加KL shaping。DFRL在这里指定奖励来自下游真实决策成本；其文中RLOO分析抵消共同hindsight常数，reward correction用整批开关减少昂贵反馈调用。RLOO没有自动定义什么是业务regret；DFRL也没有使任意归一化、clipping或候选相关baseline都保持无偏。两者是目标/反馈与估计器两个维度，而非互斥算法。 |
 | [How Far Does Lossless Re-tokenization Move an RLVR Update?](../../../post-training/2611.27083-retokenization-update/README.md) · [原始来源](https://arxiv.org/abs/2611.27083v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 纯CPU prefix-softmax表从同一正的完整字符串分布按chain rule初始化，执行λ_t(e_token−π_row)完整梯度；检验未访问行、coarse未采样logit和字符串分布差异。独立实现c及ratio-of-means R，但不把两套独立tabular参数假装成共享LLM参数来计算R；R函数仅接受调用方已在同一参数空间测得的更新。包含均匀分布非零一致步的对称正控，避免过度概括定理。没有真实BPE、LoRA、AdamW、rollout或修复算法；这是一项机制诊断，不是后训练能力实现。 | DFRL改变奖励来自何种下游决策成本，RLOO消去同一实例共有常数；本篇固定奖励和优势，检查编码怎样改变score-gradient。baseline消去共同regret常数并不使不同token路径的Jacobian相同；不能把reward不变误写成更新不变。 |
 | [EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor](../../../post-training/2611.32810-epro/README.md) · [原始来源](https://arxiv.org/abs/2611.32810v1)<br>章节：核心公式、与已有方法的关系、结果、负控与边界 | 从旧执行锚点按训练分布变化transport中心，结合old-training下log-ratio方差与outward-only软衰减；importance和gate在反传时冻结。CPU执行full-vocab和附B head-tail公式，不运行执行引擎或RL。 | RSC在固定behavior下用独立auxiliary动作估计center并加reverse-KL；EPRO使center随transport变化，再按分布移动衰减outward更新。固定behavior校正、预测执行策略和实际执行误差是不同对象，不能把两者都简化成reward减均值。没有共同LLM训练测量，不比较能力。 |
+| [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../../post-training/2611.39004-tap/README.md) · [原始来源](https://arxiv.org/abs/2611.39004v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 标准化后用softmin重加权随机结局低尾；本地只执行组公式与真实采样的合成二臂bandit。 | Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。 |
+| [Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL](../../../post-training/2607.01490-fade/README.md) · [原始来源](https://arxiv.org/abs/2607.01490v2)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 以batch成功率和熵的独立EMA调度难度指数与失败质量，逐prompt均值不变；本轮无实现。 | GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 |
 
 </div>
 
@@ -132,6 +134,18 @@ DFRL改变奖励来自何种下游决策成本，RLOO消去同一实例共有常
 EPRO Eq.2通过mu0*pi_current/pi0归一化构造当前执行策略预测；当learner不动时恢复mu0。RSC固定behavior中心并用reverse-KL限制漂移，EPRO中心随transport演进，再由Policy Shift衰减outward贡献。预测误差上界的理论假设不由一个低Policy Shift自动保证；附B单tail bucket还会隐藏尾部内部变化。CPU有限差分必须固定importance与SSC系数，否则检验的是另一条梯度。full/head-tail梯度差是公开的近似边界，不是要求消掉的失败。
 
 对照来源：[epro](../../../post-training/2611.32810-epro/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
+
+### 低尾效用与平均成本约束不要混成一个惩罚
+
+对同一请求随机结局的风险厌恶聚合，和用校准概率控制平均安全预算是不同合同。TAP每组先做人口标准化，再用负温度指数将负优势集中到最差rollout；固定更大penalty可能被GRPO标准差抵消。Safety as a Budget拆分原始排序与映射控制信号。一个bandit能实测两种目标学出不同策略，但不包含危险识别、工具核实或语言能力；双方完整LLM安全训练仍高成本终态不复现。
+
+对照来源：[tap](../../../post-training/2611.39004-tap/README.md) · [safety-budget-cgrpo](../../../post-training/2611.16628-safety-budget-cgrpo/README.md)
+
+### 先分正负梯度质量，再问难题是否学得更多
+
+GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。成功率EMA决定梯度集中在哪个solve-rate区域，熵EMA决定失败权重，不能把当前batch成功率替代逐题均值。更高entropy target也可能导致rank-1更新集中；pass@1与长预算多样性需分别检验。本轮仅固定v2方法审查，没有把新SWE表当算法新首发或声称完成全部版本差分；64/256GPU及32GB300完整实验终态不复现。
+
+对照来源：[fade](../../../post-training/2607.01490-fade/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -287,9 +301,37 @@ EPRO Eq.2通过mu0*pi_current/pi0归一化构造当前执行策略预测；当le
 
     对照来源：[epro](../../../post-training/2611.32810-epro/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
 
+### TAP和Safety as a Budget都追求安全，为什么不能互换？ {#cross-cross-dec01-tap}
+
+??? note "展开答案与例子"
+
+    **答案：** TAP针对同一善意请求的随机结局，用低尾效用改变rollout优势；后者校准控制通道并用dual multiplier约束平均成本。风险偏好、预算和信号校准是三个不同选择。
+
+    **教学例子：** 教学例：两策略平均伤害相同但最坏损失不同，TAP可区分；一个平均成本预算控制器未必区分。
+
+    对照来源：[tap](../../../post-training/2611.39004-tap/README.md) · [safety-budget-cgrpo](../../../post-training/2611.16628-safety-budget-cgrpo/README.md)
+
+### FADE只是在GRPO上乘一个时间衰减系数吗？ {#cross-cross-dec01-fade}
+
+??? note "展开答案与例子"
+
+    **答案：** 不是。它根据在线solve-rate和熵分别调难度指数与失败权重；论文确定性时间表消融会损失多样性。静态Power的幅度常数也不能无声明地加入动态算法。
+
+    **教学例子：** 教学例：两run到相同步数，一条熵已低于目标另一条尚未，FADE的delta可以不同，固定时间表却相同。
+
+    对照来源：[fade](../../../post-training/2607.01490-fade/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
+
+涉及：[fade](../../../post-training/2607.01490-fade/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+**2026-12-01** · Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。 本轮仅CPU L1数学与合成bandit，非模型能力。完整实验高成本终态不复现（审查 DONE），不自动重试。
+
+涉及：[tap](../../../post-training/2611.39004-tap/README.md) · [safety-budget-cgrpo](../../../post-training/2611.16628-safety-budget-cgrpo/README.md)
 
 **2026-11-25** · 实际重读RSC当前README并对照EPRO固定v1 Eq.2/8/10–12与附B，新增固定behavior中心和transport预测中心的区别，保留STE/预测误差假设、冻结乘数和tail粗粒化边界。两者本地组件不能构成同预算能力比较；EPRO完整四模型RL高成本不复现，审查DONE。
 
@@ -347,7 +389,7 @@ EPRO Eq.2通过mu0*pi_current/pi0归一化构造当前执行策略预测；当le
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 67 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 69 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -418,6 +460,8 @@ EPRO Eq.2通过mu0*pi_current/pi0归一化构造当前执行策略预测；当le
 - [Decision-Focused Reinforcement Learning for LLM Post-Training](../../../post-training/2611.25597-dfrl/README.md)
 - [How Far Does Lossless Re-tokenization Move an RLVR Update?](../../../post-training/2611.27083-retokenization-update/README.md)
 - [EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor](../../../post-training/2611.32810-epro/README.md)
+- [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../../post-training/2611.39004-tap/README.md)
+- [Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL](../../../post-training/2607.01490-fade/README.md)
 
 </details>
 
