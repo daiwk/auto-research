@@ -2,12 +2,16 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
+ROOT = Path(__file__).resolve().parents[1]
+# Match a plain CI invocation: the installed package exposes src, not scripts.
+# Do not rely on another test's collection order or local PYTHONPATH settings.
+sys.path.insert(0, str(ROOT / "scripts"))
 import run_dec01_latest_components as runner
 
-ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/research-audits/dec01-latest"
 
 
