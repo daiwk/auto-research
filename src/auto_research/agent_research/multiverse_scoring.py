@@ -83,7 +83,9 @@ def summarize(records):
             raise ValueError('classified records required')
         counts[record['outcome']] += 1
     denominator = counts['success'] + counts['failure']
-    attempted = sum(counts.values()) - counts['skipped']
+    # Author summary's planned denominator retains every visible attempt,
+    # including skipped and unresolved records; neither can inflate coverage.
+    attempted = sum(counts.values())
     return {**counts, 'denominator': denominator,
             'success_rate': counts['success'] / denominator if denominator else None,
             'scoring_coverage': denominator / attempted if attempted else None}

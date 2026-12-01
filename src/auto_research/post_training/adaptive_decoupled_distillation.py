@@ -41,10 +41,14 @@ def add_loss(student_logits: torch.Tensor, teacher_logits: torch.Tensor, *,
         raise ValueError("detach_weights must be Boolean")
     log_s = student_logits.log_softmax(-1)
     log_t = teacher_logits.detach().log_softmax(-1)
+    if not torch.isfinite(log_s).all() or not torch.isfinite(log_t).all():
+        raise ValueError("log-probability overflow: logit range is not representable")
     selected = log_s.detach().topk(top_k, dim=-1, sorted=False).indices
     kept_s, kept_t = log_s.gather(-1, selected), log_t.gather(-1, selected)
     signs = kept_t.detach() >= kept_s.detach()
-    total = student_logits.sum(-1) * 0
+    # Summing large, equal finite logits can overflow even though log_softmax
+    # is finite. Keep a connected zero without an avoidable reduction.
+    total = log_s[..., 0] * 0
     for membership in (signs, ~signs):
         # logsumexp over an empty region is -inf; replace before subtraction.
         nonempty = membership.any(-1)
@@ -71,7 +75,10 @@ def add_loss(student_logits: torch.Tensor, teacher_logits: torch.Tensor, *,
         ls_tail = log_s.masked_fill(~tail, -torch.inf).logsumexp(-1)
         lt_tail = log_t.masked_fill(~tail, -torch.inf).logsumexp(-1)
         total = total + ls_tail.exp() * (ls_tail - lt_tail)
-    return total.mean()
+    result = total.mean()
+    if not torch.isfinite(result):
+        raise ValueError("ADD objective overflow: finite output required")
+    return result
 
 
 def diagnostic(seed: int = 42, device: str = "cpu") -> dict:

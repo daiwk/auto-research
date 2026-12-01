@@ -172,8 +172,22 @@ def test_infrastructure_and_missing_not_failures_and_empty_rate_is_none():
              multiverse.score_record({},None,{},skipped=True)]
     summary=multiverse.summarize(records)
     assert summary['denominator']==2 and summary['success_rate']==.5
-    assert summary['scoring_coverage']==.5
+    assert summary['scoring_coverage']==.4
     assert multiverse.summarize([])['success_rate'] is None
+
+
+def test_skipped_attempts_remain_in_planned_coverage_denominator():
+    success=multiverse.score_record({},True,{'dblevel':True})
+    skipped=multiverse.score_record({},None,{},skipped=True)
+    summary=multiverse.summarize([success,skipped])
+    assert summary['success_rate']==1.0  # complete-case rate is unchanged
+    assert summary['denominator']==1 and summary['skipped']==1
+    assert summary['scoring_coverage']==.5
+    assert multiverse.summarize([skipped,skipped])['scoring_coverage']==0.0
+    assert multiverse.summarize([])['scoring_coverage'] is None
+    missing=multiverse.score_record({},False,{})
+    infra=multiverse.score_record({},True,{},infrastructure_error=True)
+    assert multiverse.summarize([success,skipped,missing,infra])['scoring_coverage']==.25
 
 
 @pytest.mark.parametrize('module',[ranking,seese3,multiverse])

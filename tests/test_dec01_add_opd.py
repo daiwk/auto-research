@@ -79,6 +79,27 @@ def test_invalid_logits_and_weight():
     with pytest.raises(ValueError):add_loss(torch.ones(3),torch.zeros(3),top_k=1,alignment_weight=0)
 
 
+@pytest.mark.parametrize("dtype,limit", [(torch.float64,1e308),(torch.float32,3e38)])
+@pytest.mark.parametrize("extreme_teacher", [False,True])
+def test_finite_extreme_logit_range_is_explicitly_rejected(dtype,limit,extreme_teacher):
+    extreme=torch.tensor([limit,-limit,0.],dtype=dtype)
+    ordinary=torch.tensor([0.,1.,2.],dtype=dtype)
+    s,t=(ordinary,extreme) if extreme_teacher else (extreme,ordinary)
+    assert torch.isfinite(s).all() and torch.isfinite(t).all()
+    with pytest.raises(ValueError,match="log-probability overflow"):
+        add_loss(s,t,top_k=2)
+
+
+@pytest.mark.parametrize("dtype,limit", [(torch.float64,1e308),(torch.float32,3e38)])
+def test_large_equal_finite_logits_do_not_overflow_connected_zero(dtype,limit):
+    student=torch.full((3,),limit,dtype=dtype,requires_grad=True)
+    teacher=torch.full((3,),limit,dtype=dtype)
+    loss=add_loss(student,teacher,top_k=2)
+    loss.backward()
+    assert torch.isfinite(loss) and abs(float(loss.detach()))<1e-6
+    assert torch.isfinite(student.grad).all() and student.grad.abs().max()<1e-6
+
+
 @pytest.mark.parametrize("seed", [42,43,44])
 def test_diagnostic(seed):
     result=diagnostic(seed)
