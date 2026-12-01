@@ -54,7 +54,8 @@
         "post-training:confidence-adaptive-granularity",
         "post-training:mpg-dpo",
         "post-training:shpo",
-        "post-training:cafa"
+        "post-training:cafa",
+        "post-training:phygdpo"
       ]
     },
     {
@@ -141,7 +142,9 @@
         "post-training:led-edits",
         "post-training:dfrl",
         "post-training:retokenization-update",
-        "post-training:epro"
+        "post-training:epro",
+        "post-training:tap",
+        "post-training:fade"
       ]
     },
     {
@@ -281,7 +284,8 @@
         "post-training:mrpd-replay",
         "post-training:dwe",
         "post-training:vopd",
-        "post-training:abstention-opsd"
+        "post-training:abstention-opsd",
+        "post-training:add-opd"
       ]
     },
     {

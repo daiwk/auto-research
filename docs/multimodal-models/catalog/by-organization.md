@@ -122,6 +122,10 @@
 
 - 2023-04-17 · [Visual Instruction Tuning](../../reproductions/2304.08485-llava/README.md)（`llava`）：冻结视觉 encoder，用可训练 projector 把视觉特征映射到 LLM token 空间，再在 GPT-4 生成的多模态指令数据上做端到端 instruction tuning。
 
+## Virginia Tech
+
+- 2023-05-24 · [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../multimodal-models/2305.14725-ameli/README.md)（`ameli`）：同名商品可能仅颜色、显存或容量不同。本文以评论文本/图片指向实体，知识库实体同时有描述、图片和结构化属性。第一阶段用 SBERT/CLIP 检索；第二阶段把属性与评论配对送 DeBERTa NLI、再融合适配后的视觉分数和检索分数。属性抽取用 OCR、字符串匹配、ChatGPT 与 GPT-2，但这些工具不是 NLI/视觉核心的替代品。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Xiamen University
 
 - 2026-10-09 · [CV-OPD: Contrastive Vision On-policy Distillation](../../reproductions/2610.13264-cv-opd/README.md)（`cv-opd`）：原来的 crop-to-full-image OPD 可以教会模型答案分布，却不必然教会它依赖正确视觉区域。作者在移除答案相关区域后发现，Vision-OPD 仍取得明显高于随机的准确率。CV-OPD 用同图、同尺寸、低 IoU 的负区域构造第二个共享参数教师，把“接近正教师、远离负教师”的约束加入 JSD 蒸馏。

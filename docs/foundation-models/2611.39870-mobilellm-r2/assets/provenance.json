@@ -1,0 +1,18 @@
+{
+  "source_url": "https://arxiv.org/pdf/2611.39870v1",
+  "source_sha256": "2d17e6ef94dd0d449fa20166cd3832b7281a3d5494e07613046105814d76662c",
+  "asset_sha256": "9758ab2f20c92f92e6950796a49ad531f0d62b1a4bc149e83506f999e94a100a",
+  "figure": "Figure 2",
+  "page": 3,
+  "crop_points": [
+    65,
+    58,
+    548,
+    170
+  ],
+  "render_scale": 2,
+  "caption_preserved": true,
+  "visually_reviewed": true,
+  "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+  "transformation": "Direct PDF crop/render, original figure and caption, no generative edits."
+}

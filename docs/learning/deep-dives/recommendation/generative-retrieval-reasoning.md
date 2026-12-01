@@ -7,7 +7,7 @@ hide:
 
 # 生成一个物品，先后跨过码本、模型分布与合法目录三道关
 
-[搜广推](../index.md) · 更新 2026-11-15 · 67 篇主题资料 / 12 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-01 · 68 篇主题资料 / 13 篇重点对照
 
 TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。
 
@@ -37,6 +37,7 @@ TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补�
 | [ReSID: Rethinking Long-Tail Retrieval in Generative Recommendation through item Reachability](../../../recommendation-components/2611.16404-resid/README.md) · [原始来源](https://arxiv.org/abs/2611.16404v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、高成本完整实验 | 独立子空间parallel SID，加训练prior校准与prefix语义势能guided beam，再按Hamming mismatch和beam score恢复候选。 | TIGER逐层量化residual并要求有效SID检索；ReSID同时改变token结构与候选可达性，不能仅用tail bonus解释。局部冻结输入核不训练量化器或生成器。 |
 | [TriGen: A Generative Paradigm for Trigger-Induced Recommendation](../../../recommendation-components/2611.16395-trigen/README.md) · [原始来源](https://arxiv.org/abs/2611.16395v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界 | 固定窗口tail注入trigger，pristine history上的trigger/default双路径经pooled router和独立level PFFN持续调制生成。 | TIGER定义内容量化和自回归ID检索；TriGen处理即时trigger与历史偏好的条件冲突。局部可微条件不含完整encoder/decoder，随机梯度不能当Recall。 |
 | [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md) · [原始来源](https://arxiv.org/abs/2611.16795v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界 | 以逐用户/日validation、实例加权FullMonth和一次召回多行为评测定义持续学习协议；本地仅有限split/HR/NDCG接口。 | TIGER是生成检索模型，KuaiRecV2是可评不同模型的动态item-pool benchmark。官方链接API404，L0接口不代表已下载官方数据或完成能力排名。 |
+| [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md) · [原始来源](https://arxiv.org/abs/2611.36946v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
 
 </div>
 
@@ -89,6 +90,12 @@ TIGER按历史条件生成Semantic ID，TriGen还处理最近点击引起的意�
 TIGER原文静态数据下的生成检索与KuaiRecV2的动态候选池回答不同问题。持续学习协议每天保留每用户最后一条作validation，FullMonth按实例加权，并保留每日轨迹观察适应/遗忘；同请求多任务子集必须复用单次召回。评价器gold不得回流producer。当前L0接口不实现候选池、history、官方数据或模型，不能据有限HR与TIGER真实本地NDCG比较。
 
 对照来源：[kuairec-v2-protocol](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
+
+### 语义标识、策略信用与履约约束分属不同层
+
+TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空构造与课程，再在生成树上区分路径级和首分叉token级偏好信用；GA处理履约范围，不取代语义模型。若负路径每个错误token都反复罚，会改变论文责任归因；若GA只除越界数，会改变候选数量变化下的权重。共享prefix的同一策略约束也必须保持。本地只实现旧策略信用和loss反向，没有RQ-VAE/生成模型训练，不能把loss下降或三seed检查与TIGER召回数字混排。
+
+对照来源：[mt-star](../../../recommendation-components/2611.36946-mt-star/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -184,9 +191,23 @@ TIGER原文静态数据下的生成检索与KuaiRecV2的动态候选池回答不
 
     对照来源：[kuairec-v2-protocol](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
 
+### TIGER的semantic ID与MT-STAR的BGPO是一回事吗？ {#cross-cross-dec01-mt-star}
+
+??? note "展开答案与例子"
+
+    **答案：** TIGER重点是内容量化ID和生成检索。MT-STAR还引入本地生活时空构造、课程及分支级偏好优化。复用semantic ID概念不意味着TIGER已有首分叉信用或地理GA，也不能用本地loss值比较两者召回能力。
+
+    **教学例子：** 教学例：固定同一个ID序列，替换loss可以改变优化目标而不改变ID本身；完整效果仍需同协议训练比较。
+
+    对照来源：[mt-star](../../../recommendation-components/2611.36946-mt-star/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · 补入mt-star原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。
+
+涉及：[mt-star](../../../recommendation-components/2611.36946-mt-star/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
 
 **2026-11-15** · 加入KuaiRecV2公共评测协议入口，明确daily validation、按实例加权与single-retrieval evaluate-all；未核实官方仓库可访问，不伪称benchmark已接入，完整大规模评测高成本不复现。
 
@@ -216,7 +237,7 @@ TIGER原文静态数据下的生成检索与KuaiRecV2的动态候选池回答不
 
 覆盖 60 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 67 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 68 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -287,6 +308,7 @@ TIGER原文静态数据下的生成检索与KuaiRecV2的动态候选池回答不
 - [ReSID: Rethinking Long-Tail Retrieval in Generative Recommendation through item Reachability](../../../recommendation-components/2611.16404-resid/README.md)
 - [TriGen: A Generative Paradigm for Trigger-Induced Recommendation](../../../recommendation-components/2611.16395-trigen/README.md)
 - [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md)
+- [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md)
 
 </details>
 

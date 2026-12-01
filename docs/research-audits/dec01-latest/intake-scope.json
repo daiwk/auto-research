@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-01-latest-and-source-release-papers",
+  "reviewed_on": "2026-12-01",
+  "base_commit": "e646b857f5699b9e3dd205791fe33bb46f186be6",
+  "accepted_arxiv_ids": ["2611.40289", "2611.40710", "2611.36946", "2611.41084", "2611.36603", "2607.14228", "2611.37957", "2605.23109", "2611.40416", "2611.41071", "2611.40583", "2611.40377", "2611.39004", "2611.39870", "2607.01490", "2512.24551", "2305.14725"],
+  "accepted_papers": ["recommendation:omniprerank", "recommendation:cc-rankmixer", "recommendation:mt-star", "system-one:jev-gr", "foundation-models:pairwise-eprocess-ranking", "foundation-models:seese3", "agent-research:multiverse-scoring", "agent-research:ids", "agent-research:tame", "post-training:hybrid-certified", "post-training:add-opd", "foundation-models:step-jepa", "post-training:tap", "foundation-models:mobilellm-r2", "post-training:fade", "post-training:phygdpo", "multimodal-models:ameli"],
+  "review_only_arxiv_ids": ["2605.23109", "2611.40377", "2611.39870", "2607.01490", "2512.24551", "2305.14725"],
+  "documentation_corrections": ["agent-research:fuse-evaluator"],
+  "all_sources_exhaustive": false,
+  "all_captured_methods_reviewed": false,
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "semantics": "Finite high-value selection from official captures, not exhaustive method review or closure of the whole captured pool. Original release, bulletin announcement, revision and new source release are separate. Full high-cost experiments are terminal not reproduced; affordable CPU components remain L1 diagnostics. No automatic retries or backlog inference."
+}

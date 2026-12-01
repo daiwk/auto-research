@@ -1,5 +1,9 @@
 # 结构化决策：按主题
 
+## 生成式推荐
+
+- [Jev-GR](../2611.41084-jev-gr/README.md)：只在catalog分叉位置计loss，先对全部合法子节点归一化再去掉seen分支；本地仅外部logits上的CPU机制，不加载2B模型或声称工业上线。
+
 ## 决策模型与LLM协作
 
 - [LoopRoute](../2611.25363-looproute/README.md)：默认决策模型与循环触发LLM接管分离，严格只按真实环境执行更新计数；本地为CPU控制核，不运行Jev/LLM或完整Agent评测。

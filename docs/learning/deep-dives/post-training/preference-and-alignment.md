@@ -7,7 +7,7 @@ hide:
 
 # 偏好不是一个分数：先确定反馈格式，再选对齐目标
 
-[LLM 后训练](../index.md) · 更新 2026-11-27 · 34 篇主题资料 / 15 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-01 · 35 篇主题资料 / 16 篇重点对照
 
 DPO、KTO、SimPO、ORPO和IPO主要改变“怎样使用反馈”，CleanRM先处理“反馈是否可信”。参考模型、长度归一化、有限间隔和噪声校正是不同设计轴，不能因都在扩大好坏回答差异就当成同一方法。
 
@@ -40,6 +40,7 @@ DPO、KTO、SimPO、ORPO和IPO主要改变“怎样使用反馈”，CleanRM先�
 | [Sample-efficient Personalization of Large Language Model Alignment with Multidimensional User Preference Data](../../../post-training/2611.22210-mpg-dpo/README.md) · [原始来源](https://arxiv.org/abs/2611.22210v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果 | 只收录cone+ridge confidence+非支配trade-off主动选对的完整算法；不将一个pair selector宣称完整个性化DPO。 | 不是，核心在带ridge置信界的主动pair选择及cone在线更新，随后才用标准在线DPO。只调用DPO loss或从固定pair池挑最高差分不能冒充完整MPG-DPO。 |
 | [Sparse Hodge Preference Optimization: Fine-Tuning Language Models toward Alignment beyond Transitive Preferences](../../../post-training/2611.30135-shpo/README.md) · [原始来源](https://arxiv.org/abs/2611.30135v1)<br>章节：背景与主要改动、核心公式、与已有方法的关系、结果、负控与边界 | 纯CPU执行response-only mean pool、无bias d×2K投影与L2归一化、antisymmetric plane特征、DPO+curl logistic loss及gamma L1 subgradient；解析返回W/gamma/输入hidden/sequence logp梯度，hidden梯度未detach。zero projection的反向取0及gamma0处subgradient0是显式本地约定。无LLM/QLoRA/GPT judge或完整训练。 | DPO的reference-relative log-ratio保持一维标量势，SHPO在同一logit上加可表示局部循环的反对称残差，并保留对shared hidden的训练梯度。引入更多pairwise容量不意味着生成时直接使用curl head，论文因此把accπ和acc_dpo+c分开报告；本地也不把有环的三点教学例当作真实偏好数据收益。 |
 | [Scoring What Matters: Exact Feedback Reduction for Language Model Comparison](../../../post-training/2611.31931-cafa/README.md) · [原始来源](https://arxiv.org/abs/2611.31931v1)<br>章节：核心公式、与已有方法的关系、结果、负控与边界 | 给定fixed/versioned scalar scorer，按精确identity对报告系数做评分前抵消，分开mean与ordinary covariance支持；本地是CPU精确算法，不生成模型或判断文本。 | Probabilistic Autorater优化评分概率的校准与proper reward；CAFA不改变评分者，只减少请求报告所需的分数。exact恢复不等于judge正确，节省评分输入不等于已测总workflow成本下降。 |
+| [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../../../post-training/2512.24551-phygdpo/README.md) · [原始来源](https://arxiv.org/abs/2512.24551v6)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 以真实视频胜者和生成负例组推导PL目标双上界，以物理VLM调权和LoRA共享参考；本轮review-only。 | DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。 |
 
 </div>
 
@@ -110,6 +111,12 @@ DPO的reference-relative log-ratio保持一维标量势，SHPO在同一logit上�
 实际重读Probabilistic Autorater README：proper reward和parser数值核并不构成生成式autorater能力。CAFA同样不能把外部scorer当成本地已实现judge，但它的定义性算法可在固定bank上精确执行。mean支持按跨draw系数和判零，普通covariance支持保留任一draw非零的identity；镜像差值的mean为零不代表variance为零。cache必须区分rubric/deployment版本，identity不做语义合并，缺失反馈不得补0。少买反馈不校准裁判；不同sampler和draw预算的workflow成本也不能全部归给固定bank抵消。
 
 对照来源：[cafa](../../../post-training/2611.31931-cafa/README.md) · [probabilistic-autorater](../../../post-training/2510.00263-probabilistic-autorater/README.md)
+
+### 分清组目标、采样上界和物理监督来源
+
+DPO的pairwise隐式奖励形式在PhyGDPO中扩展到真实胜者与生成负例组，再经时间Jensen和alpha/gamma约束的第二上界变成可采样训练。物理VLM影响权重而非制造真实视频的正确性证明，LoRA-SR只共享冻结backbone参数。一个sigmoid核既没有生成flow误差，也没有数据链；作者部署新闻不提供生产AB的量化流量证据。8H100六天主训练及多seed视频采集打分明确高成本终态不复现。
+
+对照来源：[phygdpo](../../../post-training/2512.24551-phygdpo/README.md) · [dpo](../../../post-training/2305.18290-dpo/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -235,9 +242,23 @@ DPO的reference-relative log-ratio保持一维标量势，SHPO在同一logit上�
 
     对照来源：[cafa](../../../post-training/2611.31931-cafa/README.md) · [probabilistic-autorater](../../../post-training/2510.00263-probabilistic-autorater/README.md)
 
+### 复用DPO sigmoid和LoRA开关是否就复现PhyGDPO？ {#cross-cross-dec01-phygdpo}
+
+??? note "展开答案与例子"
+
+    **答案：** 没有。还需要真实/生成视频组、物理VLM调权、flow误差margin和相应采样；LoRA-SR共享参考backbone只省权重副本，不消除参考前向。
+
+    **教学例子：** 教学例：小矩阵开关可验证动作/参考两种数值，却不能生成物理正确的足球落脚与球轨迹。
+
+    对照来源：[phygdpo](../../../post-training/2512.24551-phygdpo/README.md) · [dpo](../../../post-training/2305.18290-dpo/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
+
+涉及：[phygdpo](../../../post-training/2512.24551-phygdpo/README.md) · [dpo](../../../post-training/2305.18290-dpo/README.md)
 
 **2026-11-27** · 实际重读Probabilistic Autorater并对照CAFA固定v1 Eq2–4/Algorithm2，增加评分者校准与评分需求规划的区分，明确mean/covariance支持、版本缓存、缺失不补0和fixed-bank/总体不确定性的界限。CAFA仅CPU算法；完整LLM/judge矩阵高成本不复现，审查DONE。
 
@@ -279,7 +300,7 @@ DPO的reference-relative log-ratio保持一维标量势，SHPO在同一logit上�
 
 覆盖 25 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 34 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 35 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -317,6 +338,7 @@ DPO的reference-relative log-ratio保持一维标量势，SHPO在同一logit上�
 - [Sample-efficient Personalization of Large Language Model Alignment with Multidimensional User Preference Data](../../../post-training/2611.22210-mpg-dpo/README.md)
 - [Sparse Hodge Preference Optimization: Fine-Tuning Language Models toward Alignment beyond Transitive Preferences](../../../post-training/2611.30135-shpo/README.md)
 - [Scoring What Matters: Exact Feedback Reduction for Language Model Comparison](../../../post-training/2611.31931-cafa/README.md)
+- [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../../../post-training/2512.24551-phygdpo/README.md)
 
 </details>
 

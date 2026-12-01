@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "agent-research:tame",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0",
+        "agent-research:safe-self-improvement": "6a5fc09f9c5fbc4d6936b5b2cada0b12d29576be9073a90079e42458232ffc0f"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "平均增益margin与分类start/record锚点联合接纳；fresh与仅释放bit的复用认证支持不同统计误差界。",
+        "tradeoff": "不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "分类锚点不是当前安全回退",
+        "body": "平均改善与逐类退化必须分别约束。TAME用start/record锚点让损失预算不随接纳次数累积，margin与认证数据条件才把经验比较连到高概率界。Safety Must Survive要求当前验证与可执行founder回退，处理的是运行时安全资格而非类别分数底线。两者可组合，但score门不执行verifier，fallback也不自动提供TAME的iid统计条件。完整LLM多臂实验终态高成本；本地只交可审计数学核。",
+        "papers": [
+          "agent-research:tame",
+          "agent-research:safe-self-improvement"
+        ]
+      },
+      "question": {
+        "question": "TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？",
+        "answer": "不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。",
+        "example": "教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。",
+        "id": "cross-dec01-tame",
+        "papers": [
+          "agent-research:tame",
+          "agent-research:safe-self-improvement"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "agent-research:tame",
+          "agent-research:safe-self-improvement"
+        ],
+        "source_revisions": {
+          "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0",
+          "agent-research:safe-self-improvement": "6a5fc09f9c5fbc4d6936b5b2cada0b12d29576be9073a90079e42458232ffc0f"
+        },
+        "summary": "分类锚点不是当前安全回退。 CPU机制/统计重放不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CPU exact main-text equal-category acceptance rules, immutable start/record anchors and Lemma1/Proposition2 error bounds. External paired scores only; no proposer, model, evaluation items or authentication of iid/secrecy. Not the appendix standard-error-adjusted LLM experiment.",
+          "tradeoff": "No. TAME checks externally scored candidate floors. The fallback protocol revalidates current conditions and executes the founder when no candidate is usable. An anchor neither runs a verifier nor supplies a fallback."
+        },
+        "analysis": {
+          "title": "A category anchor is not an executable safety fallback",
+          "body": "TAME separates mean improvement from category regression, with start/record anchors preventing cumulative loss budgets. Margins and certification assumptions connect observed scores to bounds. Safety Must Survive revalidates current conditions and supplies executable founder fallback, a different safety contract. They may compose, but neither score gates nor fallback authenticate the other's assumptions. Full LLM campaigns remain cost-terminal; local work is mathematical."
+        },
+        "question": {
+          "question": "Is TAME's start anchor the same as founder fallback in Safety Must Survive?",
+          "answer": "No. TAME checks externally scored candidate floors. The fallback protocol revalidates current conditions and executes the founder when no candidate is usable. An anchor neither runs a verifier nor supplies a fallback.",
+          "example": "Teaching example: all programs fail a new environment's safety check. A TAME score anchor cannot create a safe program; founder fallback still needs an executable validated path."
+        },
+        "update": "A category anchor is not an executable safety fallback. CPU mechanisms/replay are not model capability evidence."
+      }
+    },
+    {
+      "paper": "post-training:hybrid-certified",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "post-training:hybrid-certified": "0d5aad1f4937a98375092f1bbf027832925d823df92bda74dfd81508c737f4dd",
+        "agent-research:certified-selective-eval": "4c92b23970fc4ef39d114d11c69df0fe8556fb651ed38e70b25c9b67084eb89f"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "在预分配child与iid二元最大分parent选择条件下复用面板，完整二项尾控制false upgrade；可达completion极值允许不改终点判决的提前停止。",
+        "tradeoff": "不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "精确尾概率、样本独立性与保判决停时分别成立",
+        "body": "HybridCertified的selection后保证依赖预分配child、iid二元行及固定parent最大分选择；full-tail精确计算并不补救自适应挑child。completion certificate则是分布无关的终点动作等价性，不能和统计保证混为一谈。Certified Selective Automation按任务簇bootstrap处理自动判断风险，其簇单位与升级null不同。固定作者outcome重放真实核对统计，但不产生新模型结果、多seed独立证据或GPU节省。",
+        "papers": [
+          "post-training:hybrid-certified",
+          "agent-research:certified-selective-eval"
+        ]
+      },
+      "question": {
+        "question": "能把HybridCertified的精确保证直接用于相关任务簇吗？",
+        "answer": "不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。",
+        "example": "教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。",
+        "id": "cross-dec01-hybrid-certified",
+        "papers": [
+          "post-training:hybrid-certified",
+          "agent-research:certified-selective-eval"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "post-training:hybrid-certified",
+          "agent-research:certified-selective-eval"
+        ],
+        "source_revisions": {
+          "post-training:hybrid-certified": "0d5aad1f4937a98375092f1bbf027832925d823df92bda74dfd81508c737f4dd",
+          "agent-research:certified-selective-eval": "4c92b23970fc4ef39d114d11c69df0fe8556fb651ed38e70b25c9b67084eb89f"
+        },
+        "summary": "精确尾概率、样本独立性与保判决停时分别成立。 CPU机制/统计重放不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Integer-exact full-tail McNemar and lazy S→F atomic completion certificates; finite null/completion checks and adaptive-child counterexample. Deterministic replay of frozen public correctness arrays is statistical reanalysis, not new model sampling or independent seeds; no FreshUnconditional calibration.",
+          "tradeoff": "No. Certified Selective Automation uses task-cluster bootstrap for automation-region risk. Hybrid tests an upgrade null on iid binary parent-child rows. Arbitrary within-row candidate dependence does not permit correlated rows."
+        },
+        "analysis": {
+          "title": "Exact tails, independent rows and decision-preserving stopping are distinct claims",
+          "body": "Hybrid's selected-winner guarantee requires preassigned children, iid binary rows and fixed maximum-score parent selection. Exact tails do not repair adaptive child choice. Completion equivalence is pathwise and distribution-free, unlike statistical validity. Certified Selective Automation targets automation risk with task-cluster bootstrap, using different units and nulls. Public-outcome replay verifies statistics without new model evidence, independent seeds or GPU savings."
+        },
+        "question": {
+          "question": "Does HybridCertified's exact guarantee directly cover correlated task clusters?",
+          "answer": "No. Certified Selective Automation uses task-cluster bootstrap for automation-region risk. Hybrid tests an upgrade null on iid binary parent-child rows. Arbitrary within-row candidate dependence does not permit correlated rows.",
+          "example": "Teaching example: ten paraphrases of one task are not ten independent rows; a full binomial tail does not fix the effective sample-size problem."
+        },
+        "update": "Exact tails, independent rows and decision-preserving stopping are distinct claims. CPU mechanisms/replay are not model capability evidence."
+      }
+    },
+    {
+      "paper": "post-training:add-opd",
+      "target_card": "post-training/student-trajectory-distillation",
+      "source_revisions": {
+        "post-training:add-opd": "617129a45e5ef8c8f8381baf172e19cfabf3ec1eeedc1ec1c1e63145cc61f952",
+        "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "student topK与tail按teacher/student概率差分区，保留区域质量reverse KL，用stop-gradient最大区域质量加权conditional KL，阻断降权捷径。",
+        "tradeoff": "不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "相同reverse KL名字不代表相同梯度",
+        "body": "AbstentionOPSD用完整词表reverse KL和completion等权，改变提示教师与commitment信号；ADD在外部同prefix的student topK+tail中按概率差分区，保留质量校准却以sg(max质量)改变条件项梯度。student小质量的监督屏蔽与直接降权捷径是不同机制，max与detach分别针对它们。丢tail、反转KL或把全部区域detach都会改变算法。CPU核只验证公式和梯度，完整视觉自蒸馏高成本终态不运行。",
+        "papers": [
+          "post-training:add-opd",
+          "post-training:abstention-opsd"
+        ]
+      },
+      "question": {
+        "question": "ADD是否只是AbstentionOPSD完整reverse KL的等价拆分？",
+        "answer": "不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。",
+        "example": "教学例：同一position的原RKL数值与ADD可不同；把topK重新归一并丢tail，又会变成第三个目标。",
+        "id": "cross-dec01-add-opd",
+        "papers": [
+          "post-training:add-opd",
+          "post-training:abstention-opsd"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "post-training:add-opd",
+          "post-training:abstention-opsd"
+        ],
+        "source_revisions": {
+          "post-training:add-opd": "617129a45e5ef8c8f8381baf172e19cfabf3ec1eeedc1ec1c1e63145cc61f952",
+          "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e"
+        },
+        "summary": "相同reverse KL名字不代表相同梯度。 CPU机制/统计重放不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CPU Eq14 externally aligned logit loss with student topK+tail, frozen memberships/teacher/outer maximum weights, live student mass and conditional gradients; finite empty-region handling. No vision backbone,crops,EMA,on-policy generation,position selector,training or capability evaluation.",
+          "tradeoff": "No. Original RKL decomposes with student masses; ADD substitutes lambda times detached maximum masses, changing the objective and gradients. It uses student top-K plus tail, unlike full-vocabulary, prompted-teacher, completion-equal AbstentionOPSD."
+        },
+        "analysis": {
+          "title": "The same reverse-KL label need not mean the same gradient",
+          "body": "AbstentionOPSD uses full-vocabulary reverse KL and equal completions with a prompted commitment teacher. ADD partitions student top-K plus tail at aligned prefixes, retains mass calibration and changes conditional gradients with detached maximum masses. Masking by small mass and direct weight-reduction shortcuts are distinct; maximizing and detaching address them separately. Dropping tails, reversing KL or detaching all regional quantities changes the method. CPU math is not visual training evidence."
+        },
+        "question": {
+          "question": "Is ADD merely an equivalent decomposition of AbstentionOPSD's full reverse KL?",
+          "answer": "No. Original RKL decomposes with student masses; ADD substitutes lambda times detached maximum masses, changing the objective and gradients. It uses student top-K plus tail, unlike full-vocabulary, prompted-teacher, completion-equal AbstentionOPSD.",
+          "example": "Teaching example: original RKL and ADD can differ at the same position. Renormalizing top-K and dropping its tail creates yet another objective."
+        },
+        "update": "The same reverse-KL label need not mean the same gradient. CPU mechanisms/replay are not model capability evidence."
+      }
+    },
+    {
+      "paper": "foundation-models:step-jepa",
+      "target_card": "foundation-models/conditional-compute",
+      "source_revisions": {
+        "foundation-models:step-jepa": "df526e22a6192c20820db17987ec6bfa28f5a55c66e71c57eb6aa43eb2ad80fc",
+        "foundation-models:looped-latent-attention": "7ae31bde2489f4c6d5b2f15e7b4a9bd1753ffc570db37c04bbd2b294962456e5"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "单一严格因果Transformer以角色与mask兼任编码/预测/解码/答案，联合step JEPA、SIGReg、重建、halting和self-rollout训练；推理不读gold步骤。",
+        "tradeoff": "StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "latent语义监督不等于loop缓存压缩",
+        "body": "LLA让共享loop的K/V进入低秩latent以减少缓存冗余；StepJEPA把逻辑步骤编码为可预测语义状态，用共享因果backbone、SIGReg、多步rollout与halting学习推理。词汇重叠不能让LLA缓存核替代StepJEPA，也不能用简单latent MSE省略其定义组件。19M单臂已1.10小时，完整多arm多seed和大配置明确过高；本轮只有原文审查，不制作没有模型的能力算子。",
+        "papers": [
+          "foundation-models:step-jepa",
+          "foundation-models:looped-latent-attention"
+        ]
+      },
+      "question": {
+        "question": "StepJEPA与Looped Latent Attention的latent分别保存什么？",
+        "answer": "StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。",
+        "example": "教学例：压缩两个loop的K/V不会自动提供乘法中间步骤target；给出步骤target也不会自动兑现KV压缩。",
+        "id": "cross-dec01-step-jepa",
+        "papers": [
+          "foundation-models:step-jepa",
+          "foundation-models:looped-latent-attention"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "foundation-models:step-jepa",
+          "foundation-models:looped-latent-attention"
+        ],
+        "source_revisions": {
+          "foundation-models:step-jepa": "df526e22a6192c20820db17987ec6bfa28f5a55c66e71c57eb6aa43eb2ad80fc",
+          "foundation-models:looped-latent-attention": "7ae31bde2489f4c6d5b2f15e7b4a9bd1753ffc570db37c04bbd2b294962456e5"
+        },
+        "summary": "latent语义监督不等于loop缓存压缩。 完整实验终态高成本，仅审查。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Review-only method/configuration/cost documentation; no local algorithm,loss fixture,model,operator,GPU run,metric or Evolve integration.",
+          "tradeoff": "StepJEPA represents semantic reasoning steps with transition/halting supervision. LLA compresses cross-loop K/V and reconstructs loop-specific caches. Shared weights do not erase the distinction between reasoning-state learning and cache redundancy control."
+        },
+        "analysis": {
+          "title": "Semantic latent supervision is not loop-cache compression",
+          "body": "LLA uses low-rank K/V latents across shared loops to reduce cache redundancy. StepJEPA encodes logical steps into predictive semantic states with a shared causal backbone, SIGReg, self-rollouts and halting. Overlapping terminology does not make an LLA cache kernel a StepJEPA implementation, nor justify an MSE-only substitute. The 19M arm already takes 1.10 hours; full controls/seeds and larger setups exceed budget. This batch remains review-only."
+        },
+        "question": {
+          "question": "What do latents store in StepJEPA versus Looped Latent Attention?",
+          "answer": "StepJEPA represents semantic reasoning steps with transition/halting supervision. LLA compresses cross-loop K/V and reconstructs loop-specific caches. Shared weights do not erase the distinction between reasoning-state learning and cache redundancy control.",
+          "example": "Teaching example: compressing two loops' K/V supplies no multiplication-step target; step targets do not automatically compress K/V."
+        },
+        "update": "Semantic latent supervision is not loop-cache compression. Full campaign terminally deferred for cost; review only."
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     "alignment-interfaces": {
       "title": "多模态对齐到底对齐什么：向量、视觉接口还是证据依赖",
       "thesis": "CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "foundation-models:blip2",
         "foundation-models:clip",
@@ -39,7 +39,8 @@
         "foundation-models:vishead-spec",
         "foundation-models:cascadejepa",
         "multimodal-models:sears",
-        "multimodal-models:weakness-targeted-rwr"
+        "multimodal-models:weakness-targeted-rwr",
+        "multimodal-models:ameli"
       ],
       "axes": [
         "输出对象：检索向量、视觉token、生成回答、reward",
@@ -249,6 +250,18 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "multimodal-models:ameli",
+          "position": "检索后用属性NLI、视觉适配和开发集融合做细粒度实体消歧；只作文献审查。",
+          "tradeoff": "CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -382,6 +395,14 @@
           "papers": [
             "multimodal-models:weakness-targeted-rwr",
             "multimodal-models:cv-opd"
+          ]
+        },
+        {
+          "title": "表示相似不等于细粒度属性证据正确",
+          "body": "CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选，再用评论与商品属性的NLI、视觉残差适配和检索三路融合区分细型号。候选里没有gold时再强的消歧器也无法恢复。系统抽取属性与人工Gold Attribute对应不同可用信息；不能用测试实体清理属性后把oracle F1宣称部署能力。1A40十小时检索与4A40七小时消歧只是单run，超参/基线矩阵成本终态不复现，不造词项代理。",
+          "papers": [
+            "multimodal-models:ameli",
+            "foundation-models:clip"
           ]
         }
       ],
@@ -556,6 +577,16 @@
           "papers": [
             "multimodal-models:weakness-targeted-rwr",
             "multimodal-models:cv-opd"
+          ]
+        },
+        {
+          "id": "cross-dec01-ameli",
+          "question": "AMELI等于把CLIP检索的图片数增加吗？",
+          "answer": "不等于。CLIP提供表示，AMELI另有属性抽取、DeBERTa配对NLI、残差视觉适配和分数融合；增加图片无法替代结构化属性矛盾证据。",
+          "example": "教学例：黑色和银色机型都与电脑评论图相似，但文本明确说银色时，属性NLI承担另一种判断。",
+          "papers": [
+            "multimodal-models:ameli",
+            "foundation-models:clip"
           ]
         }
       ],
@@ -771,6 +802,18 @@
             "multimodal-models:cv-opd": "7b091b054ee977ece744cb4a511fc1288438b9aeee17d5625925fe961ee71e79"
           },
           "summary": "补入Meta历史首发的固定v4审查，区分scalarreward与视觉证据对照，补全不同loss分母、切换时点和prompt混杂边界；完整14B多臂实验成本过高，不复现（审查 DONE），无本地指标。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "multimodal-models:ameli",
+            "foundation-models:clip"
+          ],
+          "source_revisions": {
+            "multimodal-models:ameli": "efc683b3d9ce283efa152fa1eba859210e5048f4baea4609890ada2380db363a",
+            "foundation-models:clip": "9a8c03405713d34f4c7af432f78e05830369fa6b5e331a67a6d540983a205fa1"
+          },
+          "summary": "CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
         }
       ]
     },

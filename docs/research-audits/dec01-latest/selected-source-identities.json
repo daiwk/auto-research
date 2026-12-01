@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "scope": "One independently verified historical identity brought in by a new official repository release. Not part of the3541identity bounded API capture and not a new original paper.",
+  "identities": [{
+    "canonical_id": "2607.14228",
+    "title": "SeeSE3: Emergence of 3D Space in Vision Features",
+    "published": "2026-07-15T18:00:31Z",
+    "updated": "2026-07-15T18:00:31Z",
+    "source_url": "https://arxiv.org/abs/2607.14228",
+    "capture": ".cache/dec01-latest/root-primary/seese3-abs.html",
+    "capture_sha256": "752c2246a6bebbc516c38be52f2c0526c7dc2d58ec9fbb0a29d5fe93bdc58358",
+    "verified_submission_history": "v1 Wed,15Jul2026 18:00:31UTC",
+    "new_source_event": "https://github.com/google-deepmind/seese3/commit/27978a6f0c92296dbeb0e938ad91dec4fd3cab1e",
+    "new_source_event_at": "2026-11-30T11:04:39Z",
+    "review_scope": "Official submission history directly checked independently of the fixed-paper primary method and author-code review. Announcement date not inferred."
+  }]
+}

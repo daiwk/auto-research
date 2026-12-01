@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "reviewer": "independent_google_agent",
+  "review_status": "passed_after_documentation_corrections",
+  "initial_review_status": "changes_requested",
+  "scope": {
+    "papers": 4,
+    "chinese_readmes": 4,
+    "english_readmes": 4,
+    "chinese_questions": 16,
+    "english_question_units": 16,
+    "deep_dive_proposals": 4,
+    "peer_readmes_read": 4,
+    "primary_sources": "Fixed-v1 PDFs and existing official arXiv metadata captures; no new network capture.",
+    "method": "Read-only cross-review of selected method equations, production/offline results, statistical qualifications, cost basis, bilingual numeric examples, peer comparisons and source fingerprints.",
+    "exclusions": "Not a full proof audit, exhaustive author-repository search, capability evaluation, production reproduction, or new experiment run. Implementation source remained frozen and unchanged."
+  },
+  "reviewed_input_sha256": {
+    "paper-proposals-root.json": "22836f69f348632311d4177245f8980d3f4720b8f41015c011f5e49151c8f236",
+    "root-authored-bundle.json": "69dd591afaad2e077ed4e400e022c115f0d5883071d23ab2d8f70703f07a505d",
+    "deep-dive-proposals-root.json": "8790c95218cf20b0a105d5cdcf63e3f300b4f263b090c7446ebc3e24535428f5",
+    "root-primary-review.json": "cee0c343e94120185fd93bb2fa8c9044d84f70d3dccb99cfc0f275c7305b0e21"
+  },
+  "findings": [
+    {
+      "id": "omniprerank-first-round-bidding-cost",
+      "severity": "must_fix",
+      "status": "reported_to_integrator",
+      "files": [
+        "docs/recommendation-components/2611.40289-omniprerank/README.md",
+        "docs/recommendation-components/2611.40289-omniprerank/README-en.md"
+      ],
+      "line_at_review": 30,
+      "claim_at_review": "Wreuse=|C|(cinput+cS)+|R|(cD+cbid)",
+      "evidence": "Fixed-v1 Section 3.4, Eq15 includes bidding in BOTH rounds: |C|(cin+sum(prefix layers)+cbid)+|R|(sum(suffix layers)+cbid). Frozen work_cost already implements the correct expression.",
+      "minimal_correction": "Add +cbid inside the first |C| term in both languages. Refresh only affected documentation fingerprints and deep source revisions; do not change frozen implementation or run evidence.",
+      "source_url": "https://arxiv.org/pdf/2611.40289v1#page=5"
+    },
+    {
+      "id": "primary-section-locators",
+      "severity": "minor_source_accuracy",
+      "status": "reported_to_integrator",
+      "affected_papers": [
+        "recommendation:omniprerank",
+        "recommendation:mt-star",
+        "system-one:jev-gr"
+      ],
+      "corrections": [
+        "OmniPreRank online A/B is Section 5.4/Table3, not Section4. Dataset is Section5.1; 128 H20s, batch20k and one epoch are Appendix A.1/Table4, not Section4.1.",
+        "MT-STAR data and training configuration are Section4.1, not Section5. Its online Section5.2/Table7 citation is already correct.",
+        "Jev-GR offline results are Section5.2/Table1; model configuration is Section5.1 and runtime is Section5.5/Table3, not Section4."
+      ],
+      "minimal_correction": "Correct CN/EN locators and matching proposal/primary-review cost or evidence locator fields, then refresh affected README fingerprints. Numeric results themselves match the papers."
+    }
+  ],
+  "checks": {
+    "four_levels_per_paper": "passed: basics, mechanism, comparison, implementation exactly once for all four papers",
+    "questions_paper_specific": "passed: direct answers and concrete illustrative examples; no benchmark victory inferred from a teaching example",
+    "question_source_headings": "passed: all 16 questions reference actual headings in their own Chinese README",
+    "english_question_fingerprints": "passed: all 16 reviewed English units exactly match question_units canonical hashes",
+    "english_question_numeric_examples": "passed: center2/offset0,.5 gives2,3; finite SGD gives1.52 versus1.5; 4-valid GA denominator; JEV .6/2=.3 versus .4 and (.5+.8)/2=.65 versus1.8/3=.6 are consistent across languages",
+    "bilingual_readme_fingerprints": "passed at initial review: all four EN source-sha256 markers match their CN README; must refresh after reported corrections",
+    "deep_source_revisions": "passed at initial review: all eight new-paper/peer entries match actual README SHA256",
+    "peer_topic_membership": "passed: OneTransV2 and RankMixer belong to history-ranking-backbones, TIGER to generative-retrieval-reasoning, and foundation-models:llm2jev is already a member of system-one/typed-readout",
+    "deep_analysis_boundaries": "passed: operator-level comparisons distinguish architecture, training parameterization, preference credit and typed readout without ranking incompatible capability results",
+    "figure_provenance": "passed: all four source PDF and output PNG SHA256 values match provenance.json; this pass did not repeat the author's earlier visual crop inspection",
+    "publication_and_affiliation": "passed: fixed first-page affiliations match metadata blocks; original dates match captured official API records, and MT-STAR distinguishes first publication from announcement",
+    "cost_disposition": "passed apart from section locators: all four full campaigns are terminal high-cost/not reproduced; CPU kernels do not imply checkpoint loading, production serving, CUDA validation, formal comparison or Evolve promotion"
+  },
+  "paper_reviews": [
+    {
+      "paper": "recommendation:omniprerank",
+      "primary_url": "https://arxiv.org/pdf/2611.40289v1",
+      "source_pdf_sha256": "1aec8ceee15fef945e55e96cef42f53150cb6736a517c2c75c099e489bb4614f",
+      "readme_sha256_at_initial_review": "07c7b6423d7ae6c8e7ba6ab5b330d4e1e83842828a46d63e39d8eab9670290a4",
+      "verified": [
+        "Eq14 transfers complete candidate token states, not scores/means; candidate-independent forward is an explicit source condition.",
+        "Seven days, 10% per arm; RPM+2.14%, ROI+1.09%, CTR+1.34%; full deep RPM+2.35%; 91.1% is retained lift, not accuracy.",
+        "36.7% fleet reduction compares with combined LTR+GMV; Table2's Production throughput row covers only LTR.",
+        "Pro5000 package throughput1950 and P9945ms versus full800/56 and recompute1200/63 are author results.",
+        "Dataset exceeds one billion requests; Appendix A.1 specifies128 H20 96GB GPUs and batch20000 per GPU for one epoch."
+      ],
+      "boundary_note": "The local fallback guard applies to a whole local package. The paper explicitly permits shallow scores from a failed package to merge with deep scores from other packages without cross-depth calibration; do not generalize the local guard into a claim that production never mixes packages across depths.",
+      "result": "requires_documentation_cost_formula_correction"
+    },
+    {
+      "paper": "recommendation:cc-rankmixer",
+      "primary_url": "https://arxiv.org/pdf/2611.40710v1",
+      "source_pdf_sha256": "734f4beccd6963a2845fabb6470e973d6ec926bd109f3a87e502fceae05fdacc",
+      "readme_sha256_at_initial_review": "27b5eeb2bee9eda78e6047233df39cd71b47c79cf46bc3ba9ecdd192764a9c01",
+      "verified": [
+        "Eq8/10/12 use multiplicative offsets and contain the finite-step second-order product. Plain SGD analysis is explicitly separate from Adagrad experiments.",
+        "Both FFN layers retain GELU; folding final effective parameters is optimizer-independent and does not establish equal training trajectories.",
+        "Five-day user-cohort A/B,166.49→172.88 duration/play and1437.69→1544.17 duration/user; reported lifts3.83% and7.41% with p=.1169/.1575.",
+        "Both p values satisfy the author's operational p<.20 criterion but not p<.05; stopping and undisclosed sequential correction are retained.",
+        "Taobao-UB regression and absence of matched serving-latency evidence are not hidden;1.19B total/1.03B embedding/160M nonembedding counts do not imply inability to fit one GPU."
+      ],
+      "result": "no_additional_must_fix"
+    },
+    {
+      "paper": "recommendation:mt-star",
+      "primary_url": "https://arxiv.org/pdf/2611.36946v1",
+      "captured_alternative_url": "https://export.arxiv.org/pdf/2611.36946v1",
+      "source_pdf_sha256": "ed1c38f441eafc79a57b898c7d8bfd8f5ace9ce71d09976010facdc58efef22c",
+      "readme_sha256_at_initial_review": "7e079a0f176e46878370618f73458002994086eaf52ac11c6489c7dcade8704a",
+      "verified": [
+        "Preference credits are frozen old-policy negative gradients; path credit broadcasts and token credit targets first divergence. Ambiguous legal-child choice is explicit locally rather than invented as a paper rule.",
+        "GA divides by all candidates with valid geographic supervision, exempts observed positives, and becomes zero without valid supervision.",
+        "Table7 OC+1.74% and UV_CTCVR+.26% both carry p<.05; traffic fraction/duration/control-system details are not invented.",
+        "DSSM64.96%→MT-STAR88.21% OrderRecall@30 is+35.79% relative, not percentage points. GA2.57%/88.21% versus noGA6.43%/88.07% and distancefilter2.55%/88.13% match Table5.",
+        "15M training/200k test,0.5B,8 layers,d1536,24 attention/12 KV heads,16 A100 curriculum and32 A100 BGPO match Section4.1."
+      ],
+      "boundary_note": "The restaurant-delivery teaching example is illustrative local-service geography, not an assertion that the paper evaluated restaurants; the actual deployment is Meituan hotel search.",
+      "result": "minor_locator_correction_only"
+    },
+    {
+      "paper": "system-one:jev-gr",
+      "primary_url": "https://arxiv.org/pdf/2611.41084v1",
+      "source_pdf_sha256": "e5d70a2d730662b76117f0ad61c69ecefcc771f02f251dec10de2765c8d7fc02",
+      "readme_sha256_at_initial_review": "226e2e6f6228eeecd794600ea6c9a3b156b52c061176018c74a2ae0258a7dfd0",
+      "verified": [
+        "Eq6 normalizes all catalog-valid children before removing fully seen subtrees, without redistributing their probability mass.",
+        "Eq9 normalizes per example by max(1,fork count), then averages the batch. Singleton probability is1 and loss0.",
+        "When any code collision exists, all item codes receive one identity suffix to retain equal depth, including singleton code groups.",
+        "Amazon Industrial and Scientific Recall@20 .0893 versus SASRec .0721; Tools .0453 versus TIGER .0349. These are academic offline results, not industrial production A/B.",
+        "Qwen3.5-2B/OpenJev-2B,LoRA rank8/alpha16; single RTX4090 job times64.1/106.5min and final tests2h32min/4h29min match Section5.5. Validation is a large part of those training jobs."
+      ],
+      "result": "minor_locator_correction_only"
+    }
+  ],
+  "integration_requirements": [
+    "After documentary corrections, regenerate only affected CN→EN and proposal/readme fingerprints and recheck them against the final text.",
+    "Copy each proposal's source_revisions into its final dated deep-card update entry; the proposals currently expose them at top level only. This is an integration requirement, not a request to edit the shared bank in this review.",
+    "Add each new stable identity to its selected learning subtopic and reviewed_papers during root-owned integration; existing peer membership has been verified.",
+    "Preserve frozen source, source dates, experimental receipts and high-cost terminal dispositions."
+  ],
+  "source_freeze_sha256_at_review": {
+    "src/auto_research/reproductions/cc_rankmixer_components.py": "5c8aad68cab2ca338e27ddefb5c1e41a45a46691ee0ebf807e50c957d640292e",
+    "src/auto_research/reproductions/omniprerank_continuation.py": "a61907408ea92908857d58f2b1ec2c51daee1a3876937ac8f77f0b7111749783",
+    "src/auto_research/reproductions/mt_star_bgpo.py": "08befed96d8bbcb1c6d9ab8fe7cf461d82ffdede3c1b3f156b680a4268850d78",
+    "src/auto_research/foundation_models/jev_gr.py": "917833de5ba87d95c70112b80336d5814b4663f60ac2beb5a6c76989c97f90bc"
+  },
+  "final_recheck": {
+    "reviewed_on": "2026-12-01",
+    "status": "passed",
+    "scope": "Only the reported corrected formula/locators and the affected bilingual/proposal/deep-source fingerprints; no source edit, diagnostic rerun, new source capture, or expanded implementation review.",
+    "resolved_findings": [
+      {
+        "id": "omniprerank-first-round-bidding-cost",
+        "resolution": "CN and EN now both state Wreuse=|C|(cinput+cS+cbid)+|R|(cD+cbid), matching fixed-v1 Eq15 and the unchanged frozen work_cost."
+      },
+      {
+        "id": "primary-section-locators",
+        "resolution": "Omni CN/EN and proposal/primary-review fields now cite Section5.4 for online A/B and Section5.1/AppendixA.1/Table4 for data/training; MT cost cites Section4.1; JEV results cite Section5.2/Table1 and configuration/cost Sections5.1/5.5."
+      }
+    ],
+    "reviewed_input_sha256": {
+      "paper-proposals-root.json": "0c8754a93808b46b0324e0a95620cbc8dd3b5f2cb48453c9bd2aa9f62d42f8b9",
+      "root-authored-bundle.json": "69dd591afaad2e077ed4e400e022c115f0d5883071d23ab2d8f70703f07a505d",
+      "deep-dive-proposals-root.json": "8456d01bdf508666bf11b36f7772990a674df86309f1a462bd5a54b0a2d01594",
+      "root-primary-review.json": "29e9a53019171e9ea275a83874f241e5a609e2679b4e8b43fea784bcedebf861"
+    },
+    "final_readme_fingerprints": {
+      "recommendation:omniprerank": {
+        "cn_sha256": "edef573f200cb4f503d43535c70720265fad3133c4e631e7b66fbe842bb79fd7",
+        "en_sha256": "bbb25c8a3dcb51996a51a1f3e446863567de674fd615c7a6d89d13bc055b9088"
+      },
+      "recommendation:cc-rankmixer": {
+        "cn_sha256": "27b5eeb2bee9eda78e6047233df39cd71b47c79cf46bc3ba9ecdd192764a9c01",
+        "en_sha256": "28a45abaf8b1122dd4af1f389c691e2cf55cb3f8db09200ac7c0d9dd5a581a72"
+      },
+      "recommendation:mt-star": {
+        "cn_sha256": "5bb71e6d443e426fc78a1ddc450c0fbb50a09734d9dadab8e7b7de66801c160d",
+        "en_sha256": "4428deaee1cd0d90a78941cf78fda95b6adc8b4208790585787cc3e0c8005171"
+      },
+      "system-one:jev-gr": {
+        "cn_sha256": "9a5369bece7bf83c9a1edcee6480c32b08c710c3dee4307a0b1ca4135883382a",
+        "en_sha256": "b34e7b7bb85598ca2bb403551037c56134f62dfc5429a3d3078d49df9e836d06"
+      }
+    },
+    "checks": {
+      "corrected_cn_en_formula_and_locators": "passed",
+      "four_en_source_sha_markers": "passed",
+      "four_paper_proposal_readme_sha_fields": "passed",
+      "four_primary_review_readme_sha_fields": "passed",
+      "eight_deep_proposal_new_and_peer_source_revisions": "passed",
+      "authored_question_bundle_unchanged": "passed: exact file SHA matches initial review; earlier sixteen-question review remains applicable",
+      "four_frozen_implementation_sha_unchanged": "passed: exact match to source_freeze_sha256_at_review"
+    },
+    "conclusion": "All reported documentary findings are resolved. No remaining must-fix within the reviewed four-paper CNEN/QA/deep proposal scope. Initial findings and initial source snapshot are retained above. Root-owned shared-bank integration requirements remain separate and are not claimed as executed by this recheck."
+  },
+  "verification_in_this_review": {
+    "new_experiments": 0,
+    "cuda_runs": 0,
+    "network_downloads": 0,
+    "source_or_document_edits": 0,
+    "owned_output": "docs/research-audits/dec01-latest/root-cross-review.json"
+  }
+}

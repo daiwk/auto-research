@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 生成、排序与冷启动 | [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README.md) | China Mobile / Migu Music，2026-11-30 | 未发现官方代码 | `cc-rankmixer`：仅低成本组件，完整实验不复现 |
+| 多阶段排序与混排 | [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../recommendation-components/2611.40289-omniprerank/README.md) | Alibaba / Taobao & Tmall Group，2026-11-30 | 未发现官方代码 | `omniprerank`：仅低成本组件，完整实验不复现 |
+| 生成、排序与冷启动 | [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services](../../recommendation-components/2611.36946-mt-star/README.md) | Meituan，2026-11-27 | 未发现官方代码 | `mt-star`：仅低成本组件，完整实验不复现 |
 | 训练目标与决策优化 | [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../recommendation-components/2611.35395-duoformer/README.md) | Alibaba Group，2026-11-26 | 未发现官方代码 | `duoformer`：仅低成本组件，完整实验不复现 |
 | 多阶段排序与混排 | [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README.md) | Taobao & Tmall Group of Alibaba，2026-11-26 | 未发现官方代码 | `rem`：仅低成本组件，完整实验不复现 |
 | 生成、排序与冷启动 | [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../recommendation-components/2611.33628-camar/README.md) | Hangzhou Dianzi University / NetEase Cloud Music; co-first author Pengcheng Li, NetEase Cloud Music，2026-11-25 | 未发现官方代码 | `camar`：仅低成本组件，完整实验不复现 |

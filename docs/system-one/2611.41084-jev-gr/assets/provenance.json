@@ -1,0 +1,17 @@
+{
+  "figure": "Figure 2",
+  "source_url": "https://arxiv.org/pdf/2611.41084v1",
+  "source_pdf_sha256": "e5d70a2d730662b76117f0ad61c69ecefcc771f02f251dec10de2765c8d7fc02",
+  "page": 6,
+  "clip_pdf_points": [
+    130,
+    115,
+    483,
+    311
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "dff0b425fd8a2441fd9481d3f874215fc77c2d485eeffe7f6b46bb4dadeef453",
+  "extraction": "original fixed-v1 PDF figure and complete caption; no generative redraw",
+  "copyright": "Original authors; source attribution retained",
+  "visual_review": "complete figure, legend and caption visually checked"
+}

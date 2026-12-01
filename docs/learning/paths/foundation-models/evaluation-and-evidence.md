@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：评测采样、读出与可靠性
 
-[基础模型](index.md) / 124 个问题 · 31 篇论文
+[基础模型](index.md) / 132 个问题 · 33 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">124 个问题 · 31 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">132 个问题 · 33 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:pairwise-eprocess-ranking" data-paper-title="Sample Efficient Ranking of Language Models Using Pairwise Comparisons" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Sample Efficient Ranking of Language Models Using Pairwise Comparisons 基础模型 Google Research 2026-11-26 LLM排名同时决定比较哪两个模型、用哪个prompt收集偏好。本文对一对模型维护两个方向的e-process；预测器只用prompt文本及已观察历史提出有区分力的问题，真实标注才更新证据。排序器请求比较，误差预算按估计难度分配。偏好可能循环，因此保证针对同一排序器在真实两两胜者下的输出，不是全局最优排行榜。 成本过高，不复现（审查 DONE）。诊断中显式给定的概率和小型排序比较器仅为算术测试，绝非模型评估结果。CPU L1 数值机制诊断；不调用LLM预测器或人工标注服务，不声称复现完整排行榜。active_proposal执行Eq8–10；PairwiseState执行Eq4/11/12；allocate_error实现Eq17；cached_mergesort缓存无序对并保留返回方向。预测器仅收到已经观察的history；judge独立提供被采样prompt的标签。组件不实现Gemini预测、embedding/BLR、真实模型响应生成或人类评分。  主动评测 序贯检验 错误预算 模型排名 基础模型 能力证据：评测采样、读出与可靠性 它是在训练更强的LLM，还是节省评测观察？ 是在固定模型之间主动收集偏好，用e-process判断方向，再提供给排序器。改变的是测谁、问哪题及何时停止，不是模型参数。 教学例：先比较两款模型更能区分的数学题，不会让任何一款模型学会新数学。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-pairwise-eprocess-ranking-acd137eb" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c89d322e1d108f22">它是在训练更强的LLM，还是节省评测观察？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Apairwise-eprocess-ranking">Sample Efficient Ranking of Language Models Using Pairwise Comparisons</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>是在固定模型之间主动收集偏好，用e-process判断方向，再提供给排序器。改变的是测谁、问哪题及何时停止，不是模型参数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先比较两款模型更能区分的数学题，不会让任何一款模型学会新数学。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36603v1">原论文</a> · <a href="../../../../foundation-models/2611.36603-pairwise-eprocess-ranking/">实现解读</a> · <a href="#qa-c89d322e1d108f22">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:pairwise-eprocess-ranking" data-paper-title="Sample Efficient Ranking of Language Models Using Pairwise Comparisons" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Sample Efficient Ranking of Language Models Using Pairwise Comparisons 基础模型 Google Research 2026-11-26 LLM排名同时决定比较哪两个模型、用哪个prompt收集偏好。本文对一对模型维护两个方向的e-process；预测器只用prompt文本及已观察历史提出有区分力的问题，真实标注才更新证据。排序器请求比较，误差预算按估计难度分配。偏好可能循环，因此保证针对同一排序器在真实两两胜者下的输出，不是全局最优排行榜。 成本过高，不复现（审查 DONE）。诊断中显式给定的概率和小型排序比较器仅为算术测试，绝非模型评估结果。CPU L1 数值机制诊断；不调用LLM预测器或人工标注服务，不声称复现完整排行榜。active_proposal执行Eq8–10；PairwiseState执行Eq4/11/12；allocate_error实现Eq17；cached_mergesort缓存无序对并保留返回方向。预测器仅收到已经观察的history；judge独立提供被采样prompt的标签。组件不实现Gemini预测、embedding/BLR、真实模型响应生成或人类评分。  主动评测 序贯检验 错误预算 模型排名 基础模型 能力证据：评测采样、读出与可靠性 为什么p/q必须乘整个下注因子，且本次标签不能用来选本次下注？ 原式是(p/q)[1±λ(Y−1/2)]，其在q下的期望化成p下的下注期望。λ须依此前history可预测；看到标签再选下注会破坏错误率控制。 教学例：p/q=0.5、Y=1、λ=1时正资本因子0.75，不是1.25；押注必须先于揭晓结果。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a557b7a940f54db8">为什么p/q必须乘整个下注因子，且本次标签不能用来选本次下注？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Apairwise-eprocess-ranking">Sample Efficient Ranking of Language Models Using Pairwise Comparisons</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原式是(p/q)[1±λ(Y−1/2)]，其在q下的期望化成p下的下注期望。λ须依此前history可预测；看到标签再选下注会破坏错误率控制。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：p/q=0.5、Y=1、λ=1时正资本因子0.75，不是1.25；押注必须先于揭晓结果。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36603v1">原论文</a> · <a href="../../../../foundation-models/2611.36603-pairwise-eprocess-ranking/">实现解读</a> · <a href="#qa-a557b7a940f54db8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:pairwise-eprocess-ranking" data-paper-title="Sample Efficient Ranking of Language Models Using Pairwise Comparisons" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Sample Efficient Ranking of Language Models Using Pairwise Comparisons 基础模型 Google Research 2026-11-26 LLM排名同时决定比较哪两个模型、用哪个prompt收集偏好。本文对一对模型维护两个方向的e-process；预测器只用prompt文本及已观察历史提出有区分力的问题，真实标注才更新证据。排序器请求比较，误差预算按估计难度分配。偏好可能循环，因此保证针对同一排序器在真实两两胜者下的输出，不是全局最优排行榜。 成本过高，不复现（审查 DONE）。诊断中显式给定的概率和小型排序比较器仅为算术测试，绝非模型评估结果。CPU L1 数值机制诊断；不调用LLM预测器或人工标注服务，不声称复现完整排行榜。active_proposal执行Eq8–10；PairwiseState执行Eq4/11/12；allocate_error实现Eq17；cached_mergesort缓存无序对并保留返回方向。预测器仅收到已经观察的history；judge独立提供被采样prompt的标签。组件不实现Gemini预测、embedding/BLR、真实模型响应生成或人类评分。  主动评测 序贯检验 错误预算 模型排名 基础模型 能力证据：评测采样、读出与可靠性 它与ProEval的GP主动评测能直接互换吗？ 不能。ProEval利用历史逐题相关性估计一个模型总体分数；这里针对模型对的偏好方向积累序贯证据。后验方差小不自动提供该两两检验的错误声明保证。 教学例：确信A均分约80，不代表有足够证据说明A在目标prompt分布上优于B。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-08ed740cd956ca7a">它与ProEval的GP主动评测能直接互换吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Apairwise-eprocess-ranking">Sample Efficient Ranking of Language Models Using Pairwise Comparisons</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。ProEval利用历史逐题相关性估计一个模型总体分数；这里针对模型对的偏好方向积累序贯证据。后验方差小不自动提供该两两检验的错误声明保证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：确信A均分约80，不代表有足够证据说明A在目标prompt分布上优于B。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36603v1">原论文</a> · <a href="../../../../foundation-models/2611.36603-pairwise-eprocess-ranking/">实现解读</a> · <a href="#qa-08ed740cd956ca7a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:pairwise-eprocess-ranking" data-paper-title="Sample Efficient Ranking of Language Models Using Pairwise Comparisons" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Sample Efficient Ranking of Language Models Using Pairwise Comparisons 基础模型 Google Research 2026-11-26 LLM排名同时决定比较哪两个模型、用哪个prompt收集偏好。本文对一对模型维护两个方向的e-process；预测器只用prompt文本及已观察历史提出有区分力的问题，真实标注才更新证据。排序器请求比较，误差预算按估计难度分配。偏好可能循环，因此保证针对同一排序器在真实两两胜者下的输出，不是全局最优排行榜。 成本过高，不复现（审查 DONE）。诊断中显式给定的概率和小型排序比较器仅为算术测试，绝非模型评估结果。CPU L1 数值机制诊断；不调用LLM预测器或人工标注服务，不声称复现完整排行榜。active_proposal执行Eq8–10；PairwiseState执行Eq4/11/12；allocate_error实现Eq17；cached_mergesort缓存无序对并保留返回方向。预测器仅收到已经观察的history；judge独立提供被采样prompt的标签。组件不实现Gemini预测、embedding/BLR、真实模型响应生成或人类评分。  主动评测 序贯检验 错误预算 模型排名 基础模型 能力证据：评测采样、读出与可靠性 双预算分配测试通过后，能否说完整排行榜最优且便宜？ 不能。Eq17优化估计rate下的log成本代理，gap加权是直接比较错误代理，不是循环偏好下的全局Q-regret界。LLM预测器和真实标注未运行，完整实验按成本终止。 教学例：误排A/B还可能改变排序器对其他对的路径；分给这一对较大α不等于只影响这一对的排名质量。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-1a95f1c6b6e6235f">双预算分配测试通过后，能否说完整排行榜最优且便宜？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Apairwise-eprocess-ranking">Sample Efficient Ranking of Language Models Using Pairwise Comparisons</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Eq17优化估计rate下的log成本代理，gap加权是直接比较错误代理，不是循环偏好下的全局Q-regret界。LLM预测器和真实标注未运行，完整实验按成本终止。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：误排A/B还可能改变排序器对其他对的路径；分给这一对较大α不等于只影响这一对的排名质量。</p>
+<p class="ar-learning-sources">依据：完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36603v1">原论文</a> · <a href="../../../../foundation-models/2611.36603-pairwise-eprocess-ranking/">实现解读</a> · <a href="#qa-1a95f1c6b6e6235f">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:hfe" data-paper-title="Humanity’s First Exam: Measuring the Reliability Floor of LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Humanity’s First Exam: Measuring the Reliability Floor of LLMs 基础模型 Google DeepMind 2026-11-24 一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，不要求答案相同。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。作者先从社交媒体失败案例等构建分类，创作新题，并要求校准模型至少出错一次； 完整实验成本过高，不复现（审查 DONE），不自动重试。诊断输入是四个教学控制family的正确次数，不是伪造模型输出。component_only / L1 CPU 评估侧数学核。没有被测模型、LLM judge、真实题目或 Agent；不是 HFE 分数、能力复现或 Evolve 晋级证据。完整实验成本过高，不复现（审查 DONE），不自动重试。prompt_metrics执行Eq.1；family_metrics执行Eq.2；summarize_families对完整四题family宏平均；family_cluster_intervals按family有放回抽簇并重算均值。  评测与可信度 多模态可靠性 重复采样与变体稳健性 基础模型 能力证据：评测采样、读出与可靠性 HFE为什么还要测family可靠性，单题接近满分不够吗？ 单题平均正确率会掩盖重复调用和表面变体上的偶发失败。HFE每个family含一题seed和三个保持任务逻辑的变体，family pass^4要求四题各四次全对；family pass@4只要求16次里任意一次正确。变体可以有不同正确答案。 教学例：四张不同排布的彩色字母图都考察指定字母取色。即使一个变体总读错，其他变体答对就能使family上限为1，却不能使全对可靠性大于0。 2026-11-29">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
 <span id="paper-foundation-models-hfe-bf17ffdb" class="ar-learning-paper-anchor"></span>
@@ -769,6 +822,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>报告block9应读取hidden_states[10]，不能把embedding当作第一个block输出。</p>
 <p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.05578">原论文</a> · <a href="../../../../foundation-models/2608.05578-activation-model-scanner/">实现解读</a> · <a href="#qa-00d402cba51d2174">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:seese3" data-paper-title="SeeSE3: Emergence of 3D Space in Vision Features" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="SeeSE3: Emergence of 3D Space in Vision Features 基础模型 Google DeepMind 2026-07-15 论文区分“相近视角的特征也相近”和“特征差可线性还原相机运动”。M1比较视觉与pose邻域；M2估计内在维度；M3对原始特征差做线性读出；M4先用共享非线性投影解缠，再用无偏置线性层读出6DoF。本文不把深度回归或一个非线性pair网络误当成特征空间本身的线性结构。 成本过高，不复现（审查 DONE）。诊断只在显式合成特征上检查机制，不称作自然视觉几何能力。CPU L1 核心数值探针；实际训练小型Siamese Poincaré adapter，但不提取视觉模型特征，不证明视觉模型涌现了三维空间。relative_twists执行完整SE3 log；mutual_neighborhood实现单scene M1；PoincareAdapter/train_adapter实际共享非线性投影训练，inverse_poincare_step执行伪逆步。train/validation/test帧集合互斥，best epoch只看validation；  视觉几何探针 冻结表征 SE3 latent导航 基础模型 能力证据：评测采样、读出与可靠性 相邻视角特征相近，是否已说明特征差就是相机运动？ 不是。邻域拓扑相似是M1，M3/M4另测特征差能否由同一线性W读出body-frame运动。拓扑相近不保证几何尺度和方向一致。 教学例：把平面坐标非线性扭成螺旋仍可能保留近邻，但坐标差不再线性代表移动距离。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-seese3-76368168" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5731696dc1076601">相邻视角特征相近，是否已说明特征差就是相机运动？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aseese3">SeeSE3: Emergence of 3D Space in Vision Features</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。邻域拓扑相似是M1，M3/M4另测特征差能否由同一线性W读出body-frame运动。拓扑相近不保证几何尺度和方向一致。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把平面坐标非线性扭成螺旋仍可能保留近邻，但坐标差不再线性代表移动距离。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.14228v1">原论文</a> · <a href="../../../../foundation-models/2607.14228-seese3/">实现解读</a> · <a href="#qa-5731696dc1076601">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:seese3" data-paper-title="SeeSE3: Emergence of 3D Space in Vision Features" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="SeeSE3: Emergence of 3D Space in Vision Features 基础模型 Google DeepMind 2026-07-15 论文区分“相近视角的特征也相近”和“特征差可线性还原相机运动”。M1比较视觉与pose邻域；M2估计内在维度；M3对原始特征差做线性读出；M4先用共享非线性投影解缠，再用无偏置线性层读出6DoF。本文不把深度回归或一个非线性pair网络误当成特征空间本身的线性结构。 成本过高，不复现（审查 DONE）。诊断只在显式合成特征上检查机制，不称作自然视觉几何能力。CPU L1 核心数值探针；实际训练小型Siamese Poincaré adapter，但不提取视觉模型特征，不证明视觉模型涌现了三维空间。relative_twists执行完整SE3 log；mutual_neighborhood实现单scene M1；PoincareAdapter/train_adapter实际共享非线性投影训练，inverse_poincare_step执行伪逆步。train/validation/test帧集合互斥，best epoch只看validation；  视觉几何探针 冻结表征 SE3 latent导航 基础模型 能力证据：评测采样、读出与可靠性 SE3 log为什么不能直接拼接平移t和旋转向量ω？ 旋转和平移在SE3指数中通过左Jacobian V耦合，twist平移应为V(ω)⁻¹t。目标还必须用Pa⁻¹Pb的body frame，不是世界坐标位移。 教学例：相机边转弯边前进时，实际pose平移和局部速度积分不相同；纯平移才有V=I。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-649991acc2f54916">SE3 log为什么不能直接拼接平移t和旋转向量ω？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aseese3">SeeSE3: Emergence of 3D Space in Vision Features</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>旋转和平移在SE3指数中通过左Jacobian V耦合，twist平移应为V(ω)⁻¹t。目标还必须用Pa⁻¹Pb的body frame，不是世界坐标位移。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：相机边转弯边前进时，实际pose平移和局部速度积分不相同；纯平移才有V=I。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.14228v1">原论文</a> · <a href="../../../../foundation-models/2607.14228-seese3/">实现解读</a> · <a href="#qa-649991acc2f54916">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:seese3" data-paper-title="SeeSE3: Emergence of 3D Space in Vision Features" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="SeeSE3: Emergence of 3D Space in Vision Features 基础模型 Google DeepMind 2026-07-15 论文区分“相近视角的特征也相近”和“特征差可线性还原相机运动”。M1比较视觉与pose邻域；M2估计内在维度；M3对原始特征差做线性读出；M4先用共享非线性投影解缠，再用无偏置线性层读出6DoF。本文不把深度回归或一个非线性pair网络误当成特征空间本身的线性结构。 成本过高，不复现（审查 DONE）。诊断只在显式合成特征上检查机制，不称作自然视觉几何能力。CPU L1 核心数值探针；实际训练小型Siamese Poincaré adapter，但不提取视觉模型特征，不证明视觉模型涌现了三维空间。relative_twists执行完整SE3 log；mutual_neighborhood实现单scene M1；PoincareAdapter/train_adapter实际共享非线性投影训练，inverse_poincare_step执行伪逆步。train/validation/test帧集合互斥，best epoch只看validation；  视觉几何探针 冻结表征 SE3 latent导航 基础模型 能力证据：评测采样、读出与可靠性 SeeSE3与CascadeJEPA都谈几何，训练对象有什么不同？ SeeSE3冻结encoder，训练读出探针来检验已有信息；CascadeJEPA改变预训练的空间耦合预测。探针R²提升不意味着backbone表征被修改，也不等于下游控制更好。 教学例：换更合适的地图尺子让读数更准，不代表重新修建了地图中的道路。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-02dd7565d66512ab">SeeSE3与CascadeJEPA都谈几何，训练对象有什么不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aseese3">SeeSE3: Emergence of 3D Space in Vision Features</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SeeSE3冻结encoder，训练读出探针来检验已有信息；CascadeJEPA改变预训练的空间耦合预测。探针R²提升不意味着backbone表征被修改，也不等于下游控制更好。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：换更合适的地图尺子让读数更准，不代表重新修建了地图中的道路。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.14228v1">原论文</a> · <a href="../../../../foundation-models/2607.14228-seese3/">实现解读</a> · <a href="#qa-02dd7565d66512ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:seese3" data-paper-title="SeeSE3: Emergence of 3D Space in Vision Features" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="SeeSE3: Emergence of 3D Space in Vision Features 基础模型 Google DeepMind 2026-07-15 论文区分“相近视角的特征也相近”和“特征差可线性还原相机运动”。M1比较视觉与pose邻域；M2估计内在维度；M3对原始特征差做线性读出；M4先用共享非线性投影解缠，再用无偏置线性层读出6DoF。本文不把深度回归或一个非线性pair网络误当成特征空间本身的线性结构。 成本过高，不复现（审查 DONE）。诊断只在显式合成特征上检查机制，不称作自然视觉几何能力。CPU L1 核心数值探针；实际训练小型Siamese Poincaré adapter，但不提取视觉模型特征，不证明视觉模型涌现了三维空间。relative_twists执行完整SE3 log；mutual_neighborhood实现单scene M1；PoincareAdapter/train_adapter实际共享非线性投影训练，inverse_poincare_step执行伪逆步。train/validation/test帧集合互斥，best epoch只看validation；  视觉几何探针 冻结表征 SE3 latent导航 基础模型 能力证据：评测采样、读出与可靠性 本地实际训练了M4，为何仍不能宣称视觉几何能力复现？ 共享MLP和线性读出确实反传更新，但输入是明确合成特征，没有图像encoder或公开数据；train/val/test分帧隔离、validation选epoch只验证探针流程。完整250–300GPU小时矩阵成本高终态不跑。 教学例：人为把pose信息编码入18维数值后能解码，不证明DINO在自然图像里同样保留了这些信息。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-21bf046eb664d204">本地实际训练了M4，为何仍不能宣称视觉几何能力复现？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aseese3">SeeSE3: Emergence of 3D Space in Vision Features</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>共享MLP和线性读出确实反传更新，但输入是明确合成特征，没有图像encoder或公开数据；train/val/test分帧隔离、validation选epoch只验证探针流程。完整250–300GPU小时矩阵成本高终态不跑。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：人为把pose信息编码入18维数值后能解码，不证明DINO在自然图像里同样保留了这些信息。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.14228v1">原论文</a> · <a href="../../../../foundation-models/2607.14228-seese3/">实现解读</a> · <a href="#qa-21bf046eb664d204">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:cross-lingual-exploration" data-paper-title="Cross-Lingual Exploration for Parametric Knowledge" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Cross-Lingual Exploration for Parametric Knowledge 基础模型 The Hebrew University of Jerusalem 2026-06-23 Sec.3.1–4.4与Appendix C/E：完整提示保持原问题语言，majority/minority-aware实际使用语言模型提示聚合而非简单字符串计数，语义正确性和跨语言一致性也由Gemini判定。把counter或字符串翻译器当主模型会破坏核心；本轮不造heuristic组件。 完整实验：成本过高，不复现（审查 DONE），不下载权重/数据、不自动重试。状态：仅文献与成本收录，没有可执行能力adapter，不以heuristic冒充核心模型。完整实验：成本过高，不复现（审查 DONE），不下载权重/数据、不自动重试。此为用户指定的历史会议补漏，不是本日新发表。本轮不提供可运行模型、loss包装或伪测试。库里已有通用KL/RL/统计工具并不构成本文核心流程；原文语义模型、API多轮生成或大规模训练不能用手工规则替换。仅保存经过核验的方法、资源、源码状态与原图，终态为 not_reproduced_high_cost。后续不得自动移回待训练队列。  多语言推理与评估 参数知识探索与聚合 基础模型 能力证据：评测采样、读出与可靠性 跨语言探索为什么会对同一个知识问题走多条语言路径？ 模型参数中的知识在不同语言表达下可能呈现不同可访问性，方法通过多语探索再聚合语义回答。它不是仅把同一个字符串翻译多遍，也不是多数票天然正确。 示意：不同语言路径给出不同表述，需要判断它们是否在语义上指向同一实体。 2026-10-27">

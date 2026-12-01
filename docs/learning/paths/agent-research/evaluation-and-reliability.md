@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 204 个问题 · 51 篇论文
+[Agent](index.md) / 220 个问题 · 55 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,168 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">204 个问题 · 51 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">220 个问题 · 55 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tame" data-paper-title="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees Agent Tulane University 2026-11-30 平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。初始锚点不移动，record锚点只在接纳后取逐类历史最大值；incumbent锚点随当前状态下降，缺少相同的全程底线。保证针对每一个部署状态，而非只看最后一轮。fresh certification必须在候选固定后抽样；复用认证集时，提案方只能看accept/reject bit，不能看题目、输出或分数。 完整LLM实验成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 接纳规则与统计边界核；没有LLM编辑、推理或能力评测。完整LLM实验成本过高，不复现（审查 DONE）。step只接外部类别分数，使用不可变AnchorState；拒绝不改record，接纳才更新record。fresh_bounds和reuse_bounds按原式计算误差界。没有模型、题目、gold、搜索或认证集访问；配对、iid、独立类别与bit隔离都是调用方责任。均值使用等权，不擅自新增加权目标；浮点比较不加未经论文授权的宽松epsilon。  自我改进接纳 分类退化底线 认证评估 Agent 评测与可靠性：如何知道真的做对了 平均分每轮升高，为什么某类仍会被逐渐遗忘？ 平均允许类别间交换；incumbent回归检查每轮只限制一次损失，多次损失可累加。start锚点固定初始水平，record锚点不下降，分别保护初始与历史最好水平。 教学例：两类从(.75,0)到(.625,.5)，再到(.5,.875)，均值升高；容忍.125的incumbent每步通过，但start会阻止第二步。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-tame-abab0538" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3cc90dc5316234d5">平均分每轮升高，为什么某类仍会被逐渐遗忘？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atame">TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tulane University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>平均允许类别间交换；incumbent回归检查每轮只限制一次损失，多次损失可累加。start锚点固定初始水平，record锚点不下降，分别保护初始与历史最好水平。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两类从(.75,0)到(.625,.5)，再到(.5,.875)，均值升高；容忍.125的incumbent每步通过，但start会阻止第二步。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40416v1">原论文</a> · <a href="../../../../agent-research/2611.40416-tame/">实现解读</a> · <a href="#qa-3cc90dc5316234d5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tame" data-paper-title="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees Agent Tulane University 2026-11-30 平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。初始锚点不移动，record锚点只在接纳后取逐类历史最大值；incumbent锚点随当前状态下降，缺少相同的全程底线。保证针对每一个部署状态，而非只看最后一轮。fresh certification必须在候选固定后抽样；复用认证集时，提案方只能看accept/reject bit，不能看题目、输出或分数。 完整LLM实验成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 接纳规则与统计边界核；没有LLM编辑、推理或能力评测。完整LLM实验成本过高，不复现（审查 DONE）。step只接外部类别分数，使用不可变AnchorState；拒绝不改record，接纳才更新record。fresh_bounds和reuse_bounds按原式计算误差界。没有模型、题目、gold、搜索或认证集访问；配对、iid、独立类别与bit隔离都是调用方责任。均值使用等权，不擅自新增加权目标；浮点比较不加未经论文授权的宽松epsilon。  自我改进接纳 分类退化底线 认证评估 Agent 评测与可靠性：如何知道真的做对了 有双gate是否就自动获得论文的高概率保证？ 不是。平均margin须超过估计误差nu；fresh候选先固定后抽iid题，类别独立支持更紧均值界。复用集必须只释放accept bit并限制接纳数后刷新。数学核不能认证这些数据条件。 教学例：把认证分数和错题全文发给编辑器，即使仍用相同eta/tau比较，也破坏bit-only复用保证。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-6392662d673f5150">有双gate是否就自动获得论文的高概率保证？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atame">TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tulane University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。平均margin须超过估计误差nu；fresh候选先固定后抽iid题，类别独立支持更紧均值界。复用集必须只释放accept bit并限制接纳数后刷新。数学核不能认证这些数据条件。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把认证分数和错题全文发给编辑器，即使仍用相同eta/tau比较，也破坏bit-only复用保证。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40416v1">原论文</a> · <a href="../../../../agent-research/2611.40416-tame/">实现解读</a> · <a href="#qa-6392662d673f5150">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tame" data-paper-title="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees Agent Tulane University 2026-11-30 平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。初始锚点不移动，record锚点只在接纳后取逐类历史最大值；incumbent锚点随当前状态下降，缺少相同的全程底线。保证针对每一个部署状态，而非只看最后一轮。fresh certification必须在候选固定后抽样；复用认证集时，提案方只能看accept/reject bit，不能看题目、输出或分数。 完整LLM实验成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 接纳规则与统计边界核；没有LLM编辑、推理或能力评测。完整LLM实验成本过高，不复现（审查 DONE）。step只接外部类别分数，使用不可变AnchorState；拒绝不改record，接纳才更新record。fresh_bounds和reuse_bounds按原式计算误差界。没有模型、题目、gold、搜索或认证集访问；配对、iid、独立类别与bit隔离都是调用方责任。均值使用等权，不擅自新增加权目标；浮点比较不加未经论文授权的宽松epsilon。  自我改进接纳 分类退化底线 认证评估 Agent 评测与可靠性：如何知道真的做对了 TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？ 不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。 教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-12f95aaaa0754c1c">TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atame">TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tulane University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40416v1">原论文</a> · <a href="../../../../agent-research/2611.40416-tame/">实现解读</a> · <a href="#qa-12f95aaaa0754c1c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tame" data-paper-title="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees Agent Tulane University 2026-11-30 平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。初始锚点不移动，record锚点只在接纳后取逐类历史最大值；incumbent锚点随当前状态下降，缺少相同的全程底线。保证针对每一个部署状态，而非只看最后一轮。fresh certification必须在候选固定后抽样；复用认证集时，提案方只能看accept/reject bit，不能看题目、输出或分数。 完整LLM实验成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 接纳规则与统计边界核；没有LLM编辑、推理或能力评测。完整LLM实验成本过高，不复现（审查 DONE）。step只接外部类别分数，使用不可变AnchorState；拒绝不改record，接纳才更新record。fresh_bounds和reuse_bounds按原式计算误差界。没有模型、题目、gold、搜索或认证集访问；配对、iid、独立类别与bit隔离都是调用方责任。均值使用等权，不擅自新增加权目标；浮点比较不加未经论文授权的宽松epsilon。  自我改进接纳 分类退化底线 认证评估 Agent 评测与可靠性：如何知道真的做对了 本地step通过能否宣称Reasoning Gym提示优化已复现？ 不能。实现是正文等权接纳与理论误差界，没有Qwen编辑、题目采样或附录SE修正实验。作者单run已2–8小时，多臂终态高成本；只验证数学规则，不制造置信或能力分数。 教学例：输入外部(.8,.1)分数能验证record不下降，却不能证明某模型实际算对乘法。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a5134305ab9a8ec1">本地step通过能否宣称Reasoning Gym提示优化已复现？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atame">TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Tulane University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。实现是正文等权接纳与理论误差界，没有Qwen编辑、题目采样或附录SE修正实验。作者单run已2–8小时，多臂终态高成本；只验证数学规则，不制造置信或能力分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：输入外部(.8,.1)分数能验证record不下降，却不能证明某模型实际算对乘法。</p>
+<p class="ar-learning-sources">依据：本地复现与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40416v1">原论文</a> · <a href="../../../../agent-research/2611.40416-tame/">实现解读</a> · <a href="#qa-a5134305ab9a8ec1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:hybrid-certified" data-paper-title="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection LLM 后训练 School of Economics and Management, Tsinghua University 2026-11-30 验证集选出的最佳parent分数偏乐观，但升级检验看的是child减parent，因此parent乐观在差值中取负。论文并未仅凭平均偏差声称安全，而在预分配child、iid评估行、相同二元得分选parent和固定最小index平局等条件下，证明复用面板的精确单侧McNemar仍控制false upgrade。行内不同候选可任意相关；跨行iid不能删掉。复用一个已知parent结果只需再评分child，fresh pair则需要两次评分。 完整模型campaign成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 精确统计核；另有作者冻结correctness数组的确定性重放。没有新训练或模型采样，不把重放冒充独立多seed能力实验。完整模型campaign成本过高，不复现（审查 DONE）。exact_tail用整数与Fraction计算完整二项尾，不用normal、mid-p或浮点近似做判决。audit通过lazy callback只读实际查询的child/fresh结果；固定S→F次序、固定horizon与cutoff。  升级审计 精确McNemar 保判决提前停止 Agent 评测与可靠性：如何知道真的做对了 为什么选出的parent乐观，反而可能保护升级检验？ 检验看child减parent，parent乐观以负号进入差值，通常形成保守拖拽。论文的false-upgrade保证不是只靠该平均直觉，而靠iid二元行、最大分选parent、固定tie和预分配child的精确证明。 教学例：parent验证看成.9但真实.8，child看成.85；复用差值-.05更难升级，不代表任意自适应child也安全。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-post-training-hybrid-certified-b76b165a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2e910221d7d74403">为什么选出的parent乐观，反而可能保护升级检验？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ahybrid-certified">When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · School of Economics and Management, Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>检验看child减parent，parent乐观以负号进入差值，通常形成保守拖拽。论文的false-upgrade保证不是只靠该平均直觉，而靠iid二元行、最大分选parent、固定tie和预分配child的精确证明。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：parent验证看成.9但真实.8，child看成.85；复用差值-.05更难升级，不代表任意自适应child也安全。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41071v1">原论文</a> · <a href="../../../../post-training/2611.41071-hybrid-certified/">实现解读</a> · <a href="#qa-2e910221d7d74403">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:hybrid-certified" data-paper-title="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection LLM 后训练 School of Economics and Management, Tsinghua University 2026-11-30 验证集选出的最佳parent分数偏乐观，但升级检验看的是child减parent，因此parent乐观在差值中取负。论文并未仅凭平均偏差声称安全，而在预分配child、iid评估行、相同二元得分选parent和固定最小index平局等条件下，证明复用面板的精确单侧McNemar仍控制false upgrade。行内不同候选可任意相关；跨行iid不能删掉。复用一个已知parent结果只需再评分child，fresh pair则需要两次评分。 完整模型campaign成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 精确统计核；另有作者冻结correctness数组的确定性重放。没有新训练或模型采样，不把重放冒充独立多seed能力实验。完整模型campaign成本过高，不复现（审查 DONE）。exact_tail用整数与Fraction计算完整二项尾，不用normal、mid-p或浮点近似做判决。audit通过lazy callback只读实际查询的child/fresh结果；固定S→F次序、固定horizon与cutoff。  升级审计 精确McNemar 保判决提前停止 Agent 评测与可靠性：如何知道真的做对了 completion证书为何不需要额外花显著性预算？ 它用未读结果的可达最小/最大p值判断所有completion是否给同一终点动作，而非每读一条就用原alpha重新赌显著性。parent0只能增加repair可能，parent1只能增加regression可能，fresh允许两种。 教学例：5个repair、0regression时p=1/32；若还有一个未读parent1，最坏p=7/64，不能提前接纳。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-35c705aa23b88eee">completion证书为何不需要额外花显著性预算？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ahybrid-certified">When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · School of Economics and Management, Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它用未读结果的可达最小/最大p值判断所有completion是否给同一终点动作，而非每读一条就用原alpha重新赌显著性。parent0只能增加repair可能，parent1只能增加regression可能，fresh允许两种。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：5个repair、0regression时p=1/32；若还有一个未读parent1，最坏p=7/64，不能提前接纳。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41071v1">原论文</a> · <a href="../../../../post-training/2611.41071-hybrid-certified/">实现解读</a> · <a href="#qa-35c705aa23b88eee">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:hybrid-certified" data-paper-title="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection LLM 后训练 School of Economics and Management, Tsinghua University 2026-11-30 验证集选出的最佳parent分数偏乐观，但升级检验看的是child减parent，因此parent乐观在差值中取负。论文并未仅凭平均偏差声称安全，而在预分配child、iid评估行、相同二元得分选parent和固定最小index平局等条件下，证明复用面板的精确单侧McNemar仍控制false upgrade。行内不同候选可任意相关；跨行iid不能删掉。复用一个已知parent结果只需再评分child，fresh pair则需要两次评分。 完整模型campaign成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 精确统计核；另有作者冻结correctness数组的确定性重放。没有新训练或模型采样，不把重放冒充独立多seed能力实验。完整模型campaign成本过高，不复现（审查 DONE）。exact_tail用整数与Fraction计算完整二项尾，不用normal、mid-p或浮点近似做判决。audit通过lazy callback只读实际查询的child/fresh结果；固定S→F次序、固定horizon与cutoff。  升级审计 精确McNemar 保判决提前停止 Agent 评测与可靠性：如何知道真的做对了 能把HybridCertified的精确保证直接用于相关任务簇吗？ 不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。 教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-5f86edc80bee3e4f">能把HybridCertified的精确保证直接用于相关任务簇吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ahybrid-certified">When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · School of Economics and Management, Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41071v1">原论文</a> · <a href="../../../../post-training/2611.41071-hybrid-certified/">实现解读</a> · <a href="#qa-5f86edc80bee3e4f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:hybrid-certified" data-paper-title="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection LLM 后训练 School of Economics and Management, Tsinghua University 2026-11-30 验证集选出的最佳parent分数偏乐观，但升级检验看的是child减parent，因此parent乐观在差值中取负。论文并未仅凭平均偏差声称安全，而在预分配child、iid评估行、相同二元得分选parent和固定最小index平局等条件下，证明复用面板的精确单侧McNemar仍控制false upgrade。行内不同候选可任意相关；跨行iid不能删掉。复用一个已知parent结果只需再评分child，fresh pair则需要两次评分。 完整模型campaign成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 精确统计核；另有作者冻结correctness数组的确定性重放。没有新训练或模型采样，不把重放冒充独立多seed能力实验。完整模型campaign成本过高，不复现（审查 DONE）。exact_tail用整数与Fraction计算完整二项尾，不用normal、mid-p或浮点近似做判决。audit通过lazy callback只读实际查询的child/fresh结果；固定S→F次序、固定horizon与cutoff。  升级审计 精确McNemar 保判决提前停止 Agent 评测与可靠性：如何知道真的做对了 用同一S挑最好的child后再精确检验，仍有5%控制吗？ 不保证。论文19项反例的精确false-upgrade为20531654/387420489，超过.05。固定事实数组重放只复算已有观测；parent用S选，决定冻结后才看T，不能拿test或多预算挑最优结果。 教学例：两个boundary-null child分别擅长a/b型题，按S挑分高者会把偶然优势叠加成超额接纳。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-54c68a11acb831a8">用同一S挑最好的child后再精确检验，仍有5%控制吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ahybrid-certified">When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · School of Economics and Management, Tsinghua University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不保证。论文19项反例的精确false-upgrade为20531654/387420489，超过.05。固定事实数组重放只复算已有观测；parent用S选，决定冻结后才看T，不能拿test或多预算挑最优结果。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个boundary-null child分别擅长a/b型题，按S挑分高者会把偶然优势叠加成超额接纳。</p>
+<p class="ar-learning-sources">依据：本地复现与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41071v1">原论文</a> · <a href="../../../../post-training/2611.41071-hybrid-certified/">实现解读</a> · <a href="#qa-54c68a11acb831a8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:multiverse-scoring" data-paper-title="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses Agent Google DeepMind / UCL 2026-11-27 MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。四setting并非同一任务简单加减因素，不能直接把差值当单因素因果效应。 成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。CPU L1评分接口诊断；只聚合已有Boolean verdict，不实现或假冒模型、用户模拟器、LLM judge或35个服务。majority只聚合三份外部Boolean票；expected_dimensions从任务metadata决定适用性；score_record执行完整case与infra隔离；summarize保留覆盖率、未评分和分母。没有生成verdict的替代函数、服务执行器、自然语言解析兼容层或假用户。  Agent评测 多轮澄清 行为约束 评分完整性 Agent 评测与可靠性：如何知道真的做对了 服务最终状态正确，为什么仍可能失败？ 任务还可有行为和通信约束，如先询问、发送后提醒、规定署名。所有适用verifier都要通过；状态正确不能抵消违反行为要求。 教学例：Agent把邮件改到正确时间，却未经用户确认或漏掉必要短信，仍不满足完整委托。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-multiverse-scoring-2caa03cc" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8217b0ebc5b3e1fc">服务最终状态正确，为什么仍可能失败？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amultiverse-scoring">MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind / UCL</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>任务还可有行为和通信约束，如先询问、发送后提醒、规定署名。所有适用verifier都要通过；状态正确不能抵消违反行为要求。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：Agent把邮件改到正确时间，却未经用户确认或漏掉必要短信，仍不满足完整委托。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.37957v1">原论文</a> · <a href="../../../../agent-research/2611.37957-multiverse-scoring/">实现解读</a> · <a href="#qa-8217b0ebc5b3e1fc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:multiverse-scoring" data-paper-title="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses Agent Google DeepMind / UCL 2026-11-27 MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。四setting并非同一任务简单加减因素，不能直接把差值当单因素因果效应。 成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。CPU L1评分接口诊断；只聚合已有Boolean verdict，不实现或假冒模型、用户模拟器、LLM judge或35个服务。majority只聚合三份外部Boolean票；expected_dimensions从任务metadata决定适用性；score_record执行完整case与infra隔离；summarize保留覆盖率、未评分和分母。没有生成verdict的替代函数、服务执行器、自然语言解析兼容层或假用户。  Agent评测 多轮澄清 行为约束 评分完整性 Agent 评测与可靠性：如何知道真的做对了 judge没有返回评分时，能否把该维度当不适用？ 不能。适用性来自任务reference和rubric，不来自运行输出。缺票、缺Boolean或judge错误使记录未完整评分，完整case分母不能把它当通过或完整失败。 教学例：任务要求邮件署名，instruction judge中断不能因此删掉署名约束；已有assertion失败也不伪造完整评分覆盖。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-aa9f924d58a8ae31">judge没有返回评分时，能否把该维度当不适用？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amultiverse-scoring">MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind / UCL</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。适用性来自任务reference和rubric，不来自运行输出。缺票、缺Boolean或judge错误使记录未完整评分，完整case分母不能把它当通过或完整失败。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：任务要求邮件署名，instruction judge中断不能因此删掉署名约束；已有assertion失败也不伪造完整评分覆盖。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.37957v1">原论文</a> · <a href="../../../../agent-research/2611.37957-multiverse-scoring/">实现解读</a> · <a href="#qa-aa9f924d58a8ae31">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:multiverse-scoring" data-paper-title="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses Agent Google DeepMind / UCL 2026-11-27 MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。四setting并非同一任务简单加减因素，不能直接把差值当单因素因果效应。 成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。CPU L1评分接口诊断；只聚合已有Boolean verdict，不实现或假冒模型、用户模拟器、LLM judge或35个服务。majority只聚合三份外部Boolean票；expected_dimensions从任务metadata决定适用性；score_record执行完整case与infra隔离；summarize保留覆盖率、未评分和分母。没有生成verdict的替代函数、服务执行器、自然语言解析兼容层或假用户。  Agent评测 多轮澄清 行为约束 评分完整性 Agent 评测与可靠性：如何知道真的做对了 MultiVerse完整case分数与AgentPerturb配对差能直接比较吗？ 不能。MultiVerse的setting/harness分布和AgentPerturb同目标干净/扰动对不同。前者单侧完整case率不等于后者匹配差，也未给未测总体上下界。 教学例：只展示90个已评分任务的成功率，不能推导100个请求上的稳健性或另一个harness的配对变化。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7db2f3011d440457">MultiVerse完整case分数与AgentPerturb配对差能直接比较吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amultiverse-scoring">MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind / UCL</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。MultiVerse的setting/harness分布和AgentPerturb同目标干净/扰动对不同。前者单侧完整case率不等于后者匹配差，也未给未测总体上下界。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：只展示90个已评分任务的成功率，不能推导100个请求上的稳健性或另一个harness的配对变化。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.37957v1">原论文</a> · <a href="../../../../agent-research/2611.37957-multiverse-scoring/">实现解读</a> · <a href="#qa-7db2f3011d440457">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:multiverse-scoring" data-paper-title="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses Agent Google DeepMind / UCL 2026-11-27 MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。四setting并非同一任务简单加减因素，不能直接把差值当单因素因果效应。 成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。CPU L1评分接口诊断；只聚合已有Boolean verdict，不实现或假冒模型、用户模拟器、LLM judge或35个服务。majority只聚合三份外部Boolean票；expected_dimensions从任务metadata决定适用性；score_record执行完整case与infra隔离；summarize保留覆盖率、未评分和分母。没有生成verdict的替代函数、服务执行器、自然语言解析兼容层或假用户。  Agent评测 多轮澄清 行为约束 评分完整性 Agent 评测与可靠性：如何知道真的做对了 本地实现评分聚合，为什么不能说已经能测完整MultiVerse？ 这里只接已有Boolean，核对三票、适用性和分母，没有生成verdict的judge、35服务、用户模型或actor。71,280attempt完整矩阵成本高终态不复现，不能用固定真假替这些模型。 教学例：把[真,假,真]聚成真验证计票，不说明这三位judge判断的邮件语义正确。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b2b47c9ce29ca14a">本地实现评分聚合，为什么不能说已经能测完整MultiVerse？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amultiverse-scoring">MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Google DeepMind / UCL</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这里只接已有Boolean，核对三票、适用性和分母，没有生成verdict的judge、35服务、用户模型或actor。71,280attempt完整矩阵成本高终态不复现，不能用固定真假替这些模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把[真,假,真]聚成真验证计票，不说明这三位judge判断的邮件语义正确。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.37957v1">原论文</a> · <a href="../../../../agent-research/2611.37957-multiverse-scoring/">实现解读</a> · <a href="#qa-b2b47c9ce29ca14a">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:swe-sweep" data-paper-title="SWE-sweep: Can Agents Autonomously Find and Fix Bugs?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SWE-sweep: Can Agents Autonomously Find and Fix Bugs? Agent Meta FAIR 2026-11-25 常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。LM rebase、测试重现、单工作单元、仅凭仓库可发现性与相互兼容等过滤后，100仓库保留4068个bug，覆盖22语言。“可发现”不等于给Agent泄露答案。默认actor看不到issue、gold fix、隐藏测试或定位线索；这些属于构建/独立评分侧。 成本过高，不复现（审查 DONE）。仅论文/成本审查，未复现。deferred_high_cost；成本过高，不复现（审查 DONE）。没有本地Agent、scorer、fixture、模型运行或能力指标；local_operator: null。本轮将既有来源例外关联到正式arXiv身份，不是11月30日新方法，也不重开旧成本终态。  统一评测与可靠性 自主bug发现 隐藏测试与回归 Agent 评测与可靠性：如何知道真的做对了 不给issue的SWE-sweep多测了什么能力？ Actor只拿代码仓库，必须自己确定哪里违背可从仓库推知的预期，再修多个共存bug；不只是执行已给出的修复要求。issue、gold fix和隐藏测试只在构建/评分侧，披露定位是单独消融。 教学例：让Agent检查整个日期库是否有边界bug，和直接说闰年解析在某函数报错，不是同一信息合同。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-swe-sweep-ce5462ed" class="ar-learning-paper-anchor"></span>
@@ -2200,6 +2359,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如日志含删除命令，诊断器可以建议修正，不应直接再次运行。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心机制与评测边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.18754v1">原论文</a> · <a href="../../../../agent-research/2607.18754-agentdebugx/">实现解读</a> · <a href="#qa-68e7cd5de654ac2b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:ids" data-paper-title="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation Agent UC Berkeley 2026-05-22 固定v2§3–4把实现与证明一起增量构造。Deductive Synthesis Agent在Rocq反馈下递归分解代码/证明；Inductive Synthesis Agent在局部卡住时提出helper lemma，在战略死路时重载新设计。已完成实现可提前benchmark，把性能反馈送回策略；最终还需确定性审计，拒绝空洞、弱规格、遗留假设。不是先生成整套程序再把证明当附属文档。 成本过高，不复现（审查 DONE）；Review-only，deferred_high_cost。成本过高，不复现（审查 DONE）；无本地Agent、证明器、假审计或实验指标。实读固定v2署名、§3–5、Appendix F audit和成本。v1首发与v2修订日期从arXiv历史分开记录；本轮未对v1/v2全文作逐行diff，不宣称所有变化已穷尽。没有初始化LLM环境、Rocq/OCaml、Google Cloud cluster或昂贵试运行；无本地结果文件、无GPU回执、无可执行Evolve算子。  形式验证 代码证明共同演化 非空洞审计 研究成本 Agent 评测与可靠性：如何知道真的做对了 IDS为何不先写完整程序再让Agent补证明？ 实现可能根本违反规格，等写完再证明会让整套证明困难且反馈太晚。IDS每步共同扩展代码和proof，借checker尽早筛掉死路，再根据失败调整策略。 教学例：先选一个无法表达多副本因果顺序的数据结构，后续堆再多证明脚本也不能补出缺失信息。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-ids-c74e4032" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-f07345a838231e3e">IDS为何不先写完整程序再让Agent补证明？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aids">Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>实现可能根本违反规格，等写完再证明会让整套证明困难且反馈太晚。IDS每步共同扩展代码和proof，借checker尽早筛掉死路，再根据失败调整策略。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先选一个无法表达多副本因果顺序的数据结构，后续堆再多证明脚本也不能补出缺失信息。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2605.23109v2">原论文</a> · <a href="../../../../agent-research/2605.23109-ids/">实现解读</a> · <a href="#qa-f07345a838231e3e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:ids" data-paper-title="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation Agent UC Berkeley 2026-05-22 固定v2§3–4把实现与证明一起增量构造。Deductive Synthesis Agent在Rocq反馈下递归分解代码/证明；Inductive Synthesis Agent在局部卡住时提出helper lemma，在战略死路时重载新设计。已完成实现可提前benchmark，把性能反馈送回策略；最终还需确定性审计，拒绝空洞、弱规格、遗留假设。不是先生成整套程序再把证明当附属文档。 成本过高，不复现（审查 DONE）；Review-only，deferred_high_cost。成本过高，不复现（审查 DONE）；无本地Agent、证明器、假审计或实验指标。实读固定v2署名、§3–5、Appendix F audit和成本。v1首发与v2修订日期从arXiv历史分开记录；本轮未对v1/v2全文作逐行diff，不宣称所有变化已穷尽。没有初始化LLM环境、Rocq/OCaml、Google Cloud cluster或昂贵试运行；无本地结果文件、无GPU回执、无可执行Evolve算子。  形式验证 代码证明共同演化 非空洞审计 研究成本 Agent 评测与可靠性：如何知道真的做对了 Rocq接受partial文件，是否已经证明最终性质？ 没有，partial文件可含Admitted。最终需无未证洞和非法假设、固定接口规格且非空洞；v2去掉audit时大量运行留下admit/axiom或空洞证明。 教学例：把关键lemma暂留Admitted可继续开发，却不能把这份文件当作已完成安全保证交付。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-239a0dadfb3285f1">Rocq接受partial文件，是否已经证明最终性质？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aids">Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>没有，partial文件可含Admitted。最终需无未证洞和非法假设、固定接口规格且非空洞；v2去掉audit时大量运行留下admit/axiom或空洞证明。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把关键lemma暂留Admitted可继续开发，却不能把这份文件当作已完成安全保证交付。</p>
+<p class="ar-learning-sources">依据：核心机制与验收；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2605.23109v2">原论文</a> · <a href="../../../../agent-research/2605.23109-ids/">实现解读</a> · <a href="#qa-239a0dadfb3285f1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:ids" data-paper-title="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation Agent UC Berkeley 2026-05-22 固定v2§3–4把实现与证明一起增量构造。Deductive Synthesis Agent在Rocq反馈下递归分解代码/证明；Inductive Synthesis Agent在局部卡住时提出helper lemma，在战略死路时重载新设计。已完成实现可提前benchmark，把性能反馈送回策略；最终还需确定性审计，拒绝空洞、弱规格、遗留假设。不是先生成整套程序再把证明当附属文档。 成本过高，不复现（审查 DONE）；Review-only，deferred_high_cost。成本过高，不复现（审查 DONE）；无本地Agent、证明器、假审计或实验指标。实读固定v2署名、§3–5、Appendix F audit和成本。v1首发与v2修订日期从arXiv历史分开记录；本轮未对v1/v2全文作逐行diff，不宣称所有变化已穷尽。没有初始化LLM环境、Rocq/OCaml、Google Cloud cluster或昂贵试运行；无本地结果文件、无GPU回执、无可执行Evolve算子。  形式验证 代码证明共同演化 非空洞审计 研究成本 Agent 评测与可靠性：如何知道真的做对了 IDS与AlphaProof Code都用形式检查，它们允许改变的对象相同吗？ 不相同。IDS在接口规格下共同搜索实现与证明；AlphaProof Code针对固定程序与获批传递规格检查机器码性质。二者都需防弱化规格，不能只看内核yes。 教学例：替换实现以满足一致性规格属于IDS搜索；悄悄把获批安全性质改成True不属于任何有效验证。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-997fb30b802ecd13">IDS与AlphaProof Code都用形式检查，它们允许改变的对象相同吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aids">Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不相同。IDS在接口规格下共同搜索实现与证明；AlphaProof Code针对固定程序与获批传递规格检查机器码性质。二者都需防弱化规格，不能只看内核yes。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：替换实现以满足一致性规格属于IDS搜索；悄悄把获批安全性质改成True不属于任何有效验证。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2605.23109v2">原论文</a> · <a href="../../../../agent-research/2605.23109-ids/">实现解读</a> · <a href="#qa-997fb30b802ecd13">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:ids" data-paper-title="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation Agent UC Berkeley 2026-05-22 固定v2§3–4把实现与证明一起增量构造。Deductive Synthesis Agent在Rocq反馈下递归分解代码/证明；Inductive Synthesis Agent在局部卡住时提出helper lemma，在战略死路时重载新设计。已完成实现可提前benchmark，把性能反馈送回策略；最终还需确定性审计，拒绝空洞、弱规格、遗留假设。不是先生成整套程序再把证明当附属文档。 成本过高，不复现（审查 DONE）；Review-only，deferred_high_cost。成本过高，不复现（审查 DONE）；无本地Agent、证明器、假审计或实验指标。实读固定v2署名、§3–5、Appendix F audit和成本。v1首发与v2修订日期从arXiv历史分开记录；本轮未对v1/v2全文作逐行diff，不宣称所有变化已穷尽。没有初始化LLM环境、Rocq/OCaml、Google Cloud cluster或昂贵试运行；无本地结果文件、无GPU回执、无可执行Evolve算子。  形式验证 代码证明共同演化 非空洞审计 研究成本 Agent 评测与可靠性：如何知道真的做对了 为何这次只review，而不写便宜状态机宣称复现IDS？ 定义性链路是实际LLM、Rocq语义反馈、策略重载与非空洞audit，普通schema/hash/regex不替代。七spec三runs按报告均值约144.9h / USD 2,226还需集群，因此成本高终态不跑。 教学例：检查文件里有没有Admitted字符串无法判断规格被重定义为恒真；便宜检查通过不是IDS能力。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-bd38f83b9b503232">为何这次只review，而不写便宜状态机宣称复现IDS？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aids">Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>定义性链路是实际LLM、Rocq语义反馈、策略重载与非空洞audit，普通schema/hash/regex不替代。七spec三runs按报告均值约144.9h / USD 2,226还需集群，因此成本高终态不跑。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：检查文件里有没有Admitted字符串无法判断规格被重定义为恒真；便宜检查通过不是IDS能力。</p>
+<p class="ar-learning-sources">依据：完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2605.23109v2">原论文</a> · <a href="../../../../agent-research/2605.23109-ids/">实现解读</a> · <a href="#qa-bd38f83b9b503232">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:logact" data-paper-title="LogAct: Enabling Agentic Reliability via Shared Logs" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="LogAct: Enabling Agentic Reliability via Shared Logs Agent Meta 2026-04-09 LogAct 将 Agent 拆成 Driver、Voter、Decider 和 Executor，用持久共享日志记录意图、独立投票、commit/abort和执行结果，只有达到批准条件的已提交动作才能执行。它将安全审查与动作执行解耦，并保留崩溃后的不确定状态；外部副作用恢复仍需要明确的幂等或事务契约，不能只凭对话记录盲目重放。 模型具体身份、内部系统和完整复现费用无法用本轮单 A100/A30 或 Mac 的短时预算确定，依成本门槛标为成本过高，不复现（审查 DONE），不探测付费接口、不展开多机或长轨迹实验。DurableLogAct 用单机 SQLite 的 WAL、synchronous=FULL 和事务，将意图/投票/决策/执行状态与追加日志共同落盘。策略和 bus identity 在创建时固定，重开数据库不能悄悄降低 quorum；同一个 intent ID 也不能绑定另一动作。每个逻辑 Agent 至多一个未完成意图，失败未决会阻止后续意图越过它。  工具调用与环境执行 动作投票、持久提交与故障恢复 Agent 评测与可靠性：如何知道真的做对了 LogAct为什么把投票提交与执行分开？ 意图、审查与commit持久记录后才允许执行，让授权判断与外部副作用解耦，并可审计崩溃状态。对话里说同意不等于已有可信持久commit。 例如先写入批准结果，再让执行器调用支付接口。 2026-10-27">

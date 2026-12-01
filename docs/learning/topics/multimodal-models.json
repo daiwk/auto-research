@@ -52,7 +52,8 @@
         "foundation-models:vishead-spec",
         "foundation-models:cascadejepa",
         "multimodal-models:sears",
-        "multimodal-models:weakness-targeted-rwr"
+        "multimodal-models:weakness-targeted-rwr",
+        "multimodal-models:ameli"
       ]
     },
     {

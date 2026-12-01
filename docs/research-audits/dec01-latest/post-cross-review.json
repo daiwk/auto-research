@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "reviewer_scope": "Independent cross-review of TAME, HybridCertified and ADD CPU components against fixed primary methods, existing tests and CN/EN claims. No new model/data experiment or statistical-guarantee claim.",
+  "result": "No unresolved defining-formula or statistical-gate discrepancy found in the bounded review. One numerical input-domain defect and one run/iteration wording ambiguity were found and repaired under root authorization; root owns refreeze, raw execution and shared documentation fingerprints.",
+  "sources": [
+    {
+      "paper": "agent-research:tame",
+      "url": "https://arxiv.org/pdf/2611.40416v1",
+      "capture": ".cache/dec01-latest/other/2611.40416.pdf",
+      "sha256": "1fc2cc5a54dc03877246096d981974985d7fa0363aa6218f0e4abd76da175d6b",
+      "read_scope": "Sections2,3.1-3.4; fixed-start/record definitions, strict zero-margin ties, Lemma1, Proposition2, Theorems1-2; original primary HTML used for searchable equation transcription. Not an independent full37-page review."
+    },
+    {
+      "paper": "post-training:hybrid-certified",
+      "url": "https://arxiv.org/pdf/2611.41071v1",
+      "capture": ".cache/dec01-latest/other/2611.41071.pdf",
+      "sha256": "6176301265ce94a1cb47bb057e52d84f9650c4f8372e9990743481e276cadb87",
+      "read_scope": "Section3.1-3.3, Definition3.1, Theorems3.2/3.3, Proposition3.5, Algorithm1 and selected experimental-scope statements. Frozen-array replay was inspected as a declared separate evidence tier, not independently rerun here."
+    },
+    {
+      "paper": "post-training:add-opd",
+      "url": "https://arxiv.org/html/2611.40583v1",
+      "capture": ".cache/dec01-latest/other/2611.40583.html",
+      "sha256": "8db296736dba74486bebd21111403e202a3c27a424673d229c0d31fc450dd964",
+      "read_scope": "Section3 Eqs1-14, student topK and tail, sign regions, min-max interval, conditional-descent assumption and stop-gradient. Primary PDF retrieval exception remains recorded; this review does not claim a PDF was read for ADD."
+    }
+  ],
+  "component_findings": [
+    {
+      "paper": "agent-research:tame",
+      "module": "src/auto_research/agent_research/tame.py",
+      "reviewed_source_sha256": "3f47630a667da437c4e026a723d98192a0db5631e0b7de7caa1751d664580787",
+      "defining_contract": [
+        "Equal category weights; mean gain >= positive margin, but strictly >0 at margin0.",
+        "Start estimates stay fixed; records rise categorywise only after acceptance; rejection preserves immutable state.",
+        "Fresh epsilon=sqrt(log(2Km/delta)/(2n)); nu=sqrt(2log(2/delta)/(Kn)). The latter additionally requires independent category samples.",
+        "Reuse bounds add kmax*log(T+1); simultaneous epsilon/nu coverage is1-2delta, not automatically1-delta. Candidate preassignment, pairing, iid and accept-bit-only disclosure remain external assumptions."
+      ],
+      "test_coverage_observed": "20 collected cases cover accumulating incumbent regression, start/record distinction, strict tie/positive-margin boundary, immutable rejection, both bound formulas and invalid execution. Functions compute mathematics; they do not enforce certification data secrecy or an entire-run error schedule.",
+      "claims_review": "No model capability or unconditional statistical certification advertised. A Chinese run/iteration ambiguity in the13-of30 result was corrected in CN/EN, explicitly counting independent runs rather than iterations."
+    },
+    {
+      "paper": "post-training:hybrid-certified",
+      "module": "src/auto_research/post_training/hybrid_certified.py",
+      "reviewed_source_sha256": "c15ca33f1d696c914d0307b28bb7fd647f8c273d64658b6320ffa4198851837d",
+      "defining_contract": [
+        "Full fair-binomial upper tail with p(0,0)=1 and inclusive p<=cutoff; exact Fraction arithmetic rather than mid-p or normal approximation.",
+        "Completion extrema pmin=p(b+u0+f,c),pmax=p(b,c+u1+f); accept only if every completion accepts, reject only if every completion rejects.",
+        "S-to-F order and horizon frozen; reused query costs1, fresh parent/child pair is atomic cost2; callbacks do not expose unqueried outcomes.",
+        "Deterministic endpoint equivalence is distinct from selected-winner type-I validity. The latter requires iid rows, children fixed independently ofS, winner chosen using binary parent score and fixed lowest-index ties; arbitrary within-row checkpoint dependence is allowed."
+      ],
+      "test_coverage_observed": "15 collected cases include exact threshold boundaries, exhaustive small completion extrema, lazy callbacks, atomic costs, conditional null size and the adaptive-child counterexample20531654/387420489>1/20. No claim that an arbitrary callback authenticates the theorem's assumptions.",
+      "claims_review": "Docs distinguish frozen correctness-array deterministic replay from new training seeds, virtual endpoint-call savings from time/money, and FreshExact from unimplemented FreshUnconditional calibration. No independent replay rerun or new model capability measurement in this cross-review."
+    },
+    {
+      "paper": "post-training:add-opd",
+      "module": "src/auto_research/post_training/adaptive_decoupled_distillation.py",
+      "initial_source_sha256": "d15dcc262e66aadbf87cb2af14d5a854bedc96361ea1cfcf0b3c7aeef222a83e",
+      "repaired_source_sha256": "e94e784833f8c2bd851e67a0bf8b9b5537042e079b8d997e7a81258ab6210bdb",
+      "defining_contract": [
+        "Student-selected topK; teacher uses the same candidate set; teacher>=student ties belong to positive region; remaining vocabulary contributes an aggregated tail mass.",
+        "Mass-calibration reverse KL remains differentiable; conditional reverse KL uses detached max(student_mass,teacher_mass), preserving the paper's removal of the outer-weight shortcut.",
+        "Teacher, discrete topK/sign membership and outer max weights are frozen; student regional masses and conditional probabilities are not detached.",
+        "The min-max derivation's conditional descent requires an aligned update direction and sufficiently small step. A local combined-logit decrease does not establish that every conditional region or real visual capability improves."
+      ],
+      "independent_gradient_check": {
+        "description": "Ten small float64 topK4/vocabulary7 cases: independent direct probability-domain region/tail objective with frozen outer weights, compared to implementation autograd.",
+        "max_absolute_logit_gradient_difference": 3.3306690738754696e-16,
+        "evidence_tier": "local mathematical diagnostic only"
+      },
+      "test_coverage_observed": "Original16 cases cover independent forward expression, teacher freeze, identical-distribution empty-region zero gradient, outer-weight shortcut negative control, RKL decomposition, input/topK and CPU restrictions. Six numerical regressions were added;22 cases now pass.",
+      "numerical_defect": {
+        "initial_observation": "Finite student logits[1e308,-1e308,0] in float64 or[3e38,-3e38,0] in float32 produced nonfinite log_softmax/loss instead of rejecting an unrepresentable range. Reducing large equal logits via sum()*0 could also yieldNaN despite finite log_softmax.",
+        "root_authorization": "Scoped authorization to modify only ADD module/tests, keeping normal formula and gradient unchanged.",
+        "repair": "Reject nonfinite computed student/teacher log-probabilities; construct a connected zero from one verified-finite log-probability rather than a potentially overflowing sum; reject nonfinite final objective.",
+        "regressions": "Both dtypes with extreme student and extreme teacher explicitly raiseValueError(4cases); large equal logits return finite near-zero loss/gradient(2cases).",
+        "verification": "python -m pytest tests/test_dec01_add_opd.py -q:22passed; Ruff on the two modified files passed. No other execution source changed by this reviewer.",
+        "status": "fixed_and_verified_in_root_source_bound_batch",
+        "verified_frozen_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+        "verified_raw_artifact": "docs/research-audits/dec01-latest/raw-cpu.json",
+        "batch_elapsed_seconds": 3.688920916058123,
+        "timing_scope": "All11CPU components x3seeds, not ADD-only runtime"
+      }
+    }
+  ],
+  "documentation_fix": {
+    "paper": "agent-research:tame",
+    "old_readme_sha256": "e377109489d7551c5f2fe538b0b65f02c244a3f3880ca4e203aa85ce74d6408a",
+    "wording_fix_readme_sha256": "1f2239b7b1c30bbd76332c55e813cf66b5f808a2d471b46cb23b279a68e2fb70",
+    "root_finalized_readme_sha256": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0",
+    "change": "13of30 counts independent runs, not iteration count; corresponding start/record30-run groups had zero such runs.",
+    "fingerprint_owner": "Root explicitly owns finalizer synchronization of English source hash, proposal/primary/deep and integrated learning-bank revisions; reviewer did not edit shared banks. Root finalizer reported completed synchronization, test-count correction and metric links.",
+    "test_count_note": "Three components originally collected51cases; ADD adds6, so current total is57. Root finalizer updated the three component documents."
+  },
+  "final_artifact_check": {
+    "frozen_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+    "component_raw": "docs/research-audits/dec01-latest/raw-cpu.json",
+    "all_reviewed_component_checks_pass": true,
+    "hybrid_replay": "docs/research-audits/dec01-latest/hybrid-public-outcomes.json",
+    "hybrid_replay_elapsed_seconds": 4.98414708301425,
+    "hybrid_actions": 304,
+    "fresh_exact_actions": 304,
+    "all_author_actions_matched": true,
+    "all_completion_actions_match_endpoint": true,
+    "scope": "Read existing final source-bound artifacts, no replay or model rerun by this reviewer."
+  },
+  "verification_limits": [
+    "No model, benchmark generation, GPU, paid API or large download.",
+    "No complete proof reconstruction of every theorem or exhaustive full-paper review.",
+    "No new approval of candidate generation, test-based hyperparameter selection or executable Evolve integration.",
+    "No change to high-cost full-campaign terminal decisions."
+  ]
+}

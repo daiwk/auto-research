@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "papers": {
+    "agent-research:tame": {
+      "questions": [
+        {
+          "id": "mean-gain-not-category-floor",
+          "level": "basics",
+          "question": "平均分每轮升高，为什么某类仍会被逐渐遗忘？",
+          "answer": "平均允许类别间交换；incumbent回归检查每轮只限制一次损失，多次损失可累加。start锚点固定初始水平，record锚点不下降，分别保护初始与历史最好水平。",
+          "example": "教学例：两类从(.75,0)到(.625,.5)，再到(.5,.875)，均值升高；容忍.125的incumbent每步通过，但start会阻止第二步。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "margin-and-secrecy-assumptions",
+          "level": "mechanism",
+          "question": "有双gate是否就自动获得论文的高概率保证？",
+          "answer": "不是。平均margin须超过估计误差nu；fresh候选先固定后抽iid题，类别独立支持更紧均值界。复用集必须只释放accept bit并限制接纳数后刷新。数学核不能认证这些数据条件。",
+          "example": "教学例：把认证分数和错题全文发给编辑器，即使仍用相同eta/tau比较，也破坏bit-only复用保证。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "anchor-versus-current-fallback",
+          "level": "comparison",
+          "question": "TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？",
+          "answer": "不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。",
+          "example": "教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "theory-core-not-se-experiment",
+          "level": "implementation",
+          "question": "本地step通过能否宣称Reasoning Gym提示优化已复现？",
+          "answer": "不能。实现是正文等权接纳与理论误差界，没有Qwen编辑、题目采样或附录SE修正实验。作者单run已2–8小时，多臂终态高成本；只验证数学规则，不制造置信或能力分数。",
+          "example": "教学例：输入外部(.8,.1)分数能验证record不下降，却不能证明某模型实际算对乘法。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "post-training:hybrid-certified": {
+      "questions": [
+        {
+          "id": "winner-optimism-negative-gain",
+          "level": "basics",
+          "question": "为什么选出的parent乐观，反而可能保护升级检验？",
+          "answer": "检验看child减parent，parent乐观以负号进入差值，通常形成保守拖拽。论文的false-upgrade保证不是只靠该平均直觉，而靠iid二元行、最大分选parent、固定tie和预分配child的精确证明。",
+          "example": "教学例：parent验证看成.9但真实.8，child看成.85；复用差值-.05更难升级，不代表任意自适应child也安全。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "completion-not-repeated-p-testing",
+          "level": "mechanism",
+          "question": "completion证书为何不需要额外花显著性预算？",
+          "answer": "它用未读结果的可达最小/最大p值判断所有completion是否给同一终点动作，而非每读一条就用原alpha重新赌显著性。parent0只能增加repair可能，parent1只能增加regression可能，fresh允许两种。",
+          "example": "教学例：5个repair、0regression时p=1/32；若还有一个未读parent1，最坏p=7/64，不能提前接纳。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "iid-mcnemar-versus-cluster-bootstrap",
+          "level": "comparison",
+          "question": "能把HybridCertified的精确保证直接用于相关任务簇吗？",
+          "answer": "不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。",
+          "example": "教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "preassigned-child-replay-boundary",
+          "level": "implementation",
+          "question": "用同一S挑最好的child后再精确检验，仍有5%控制吗？",
+          "answer": "不保证。论文19项反例的精确false-upgrade为20531654/387420489，超过.05。固定事实数组重放只复算已有观测；parent用S选，决定冻结后才看T，不能拿test或多预算挑最优结果。",
+          "example": "教学例：两个boundary-null child分别擅长a/b型题，按S挑分高者会把偶然优势叠加成超额接纳。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "post-training:add-opd": {
+      "questions": [
+        {
+          "id": "student-mass-masks-conditional-error",
+          "level": "basics",
+          "question": "区域内差异很大，为何reverse KL监督仍可能很弱？",
+          "answer": "区域条件KL外乘student区域质量。若student几乎不给该区质量，内部相对概率差异即使大也被小权重遮住；改变区域质量还可能降低loss而不改善条件分布。",
+          "example": "教学例：某区conditional KL为2但student质量.01，原外层贡献只有.02；这不表示该区候选已对齐。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "max-weight-stopgradient-not-all-detach",
+          "level": "mechanism",
+          "question": "ADD为何同时取max并stop-gradient，而非只把权重变大？",
+          "answer": "max是teacher/student质量校准区间的最坏条件loss解，增强小质量区监督；stop-gradient阻断直接降外层权重捷径。质量校准与student条件分布仍须反传，teacher、topK和符号membership冻结。",
+          "example": "教学例：wS=.02,wT=.2时条件项用固定.2；不能通过把.2降小来减该项，但仍能更新区域质量校准。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "full-vocab-abstention-versus-regional-add",
+          "level": "comparison",
+          "question": "ADD是否只是AbstentionOPSD完整reverse KL的等价拆分？",
+          "answer": "不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。",
+          "example": "教学例：同一position的原RKL数值与ADD可不同；把topK重新归一并丢tail，又会变成第三个目标。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "empty-region-and-local-loss-boundary",
+          "level": "implementation",
+          "question": "同分布或空符号区域为什么需要显式处理？",
+          "answer": "同分布时负区为空，直接logsumexp全负无穷的反传可能NaN，即使后面where遮住也不安全。空区贡献0且梯度有限；这类loss核没有裁图、teacher模型或真实on-policy来源，不能代表视觉能力。",
+          "example": "教学例：teacher=student应零loss、有限零梯度；不能靠加任意epsilon让异常消失并悄悄改公式。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "foundation-models:step-jepa": {
+      "questions": [
+        {
+          "id": "step-transition-not-fixed-latent-budget",
+          "level": "basics",
+          "question": "StepJEPA比固定数量latent CoT多监督了什么？",
+          "answer": "每个逻辑步骤先编码成潜块，predictor直接匹配下一步stop-gradient目标，并学习何时完成；不是只靠最终答案间接要求若干latent有用。四角色共享因果Transformer，不是四模型。",
+          "example": "教学例：算式3乘7、再乘4、再除12形成三次语义状态转移，而不是预先强塞六个无明确步骤目标的latent。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "jepa-sigreg-rollout-whole-algorithm",
+          "level": "mechanism",
+          "question": "只实现步骤MSE是否保留了论文定义算法？",
+          "answer": "没有。还需共享因果mask、步骤pooling/LN、两端SIGReg、重建、halting、答案与多步self-rollout。目标detach但context潜状态保梯度；推理不看gold步骤。SIGReg不是简单均值方差正则。",
+          "example": "教学例：给predictor直接喂gold下一步会让MSE很好看，却违反推理信息合同，不能称latent reasoning成功。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "reasoning-latents-versus-loop-kv",
+          "level": "comparison",
+          "question": "StepJEPA与Looped Latent Attention的latent分别保存什么？",
+          "answer": "StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。",
+          "example": "教学例：压缩两个loop的K/V不会自动提供乘法中间步骤target；给出步骤target也不会自动兑现KV压缩。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "published-cost-no-probe-needed",
+          "level": "implementation",
+          "question": "19M很小，为何本轮仍不启动最小训练试一下？",
+          "answer": "作者最小单A100已测1.10小时/arm，多对照多seed成为数小时campaign；更大GSM8k约260–337GPU-h且多卡，代码尚待审批。已有只读成本证据足够终态不复现，不用探跑或假loss核填空。",
+          "example": "教学例：一臂1.10小时不等于五个方法乘三个seed仍只用1.10小时；不能以模型参数少忽略总计划。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/agent-research:tame/mean-gain-not-category-floor": {
+      "source_sha256": "d2bfaedad0adbc80c7de6eb4cd4553bde782ced6ab537af0c69d1f6a667deb93",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a category be forgotten while the average improves every round?",
+        "answer": "The average permits category trade-offs. Incumbent checks limit one-step loss, which can accumulate. Fixed start and nondecreasing record anchors protect the initial and best historical levels respectively.",
+        "example": "Teaching example: (.75,0)→(.625,.5)→(.5,.875) improves the average. An incumbent tolerance of .125 accepts both; the start gate rejects the second."
+      }
+    },
+    "qa/agent-research:tame/margin-and-secrecy-assumptions": {
+      "source_sha256": "1a26382aa075ff2160e00ca75458b850c97d9fe9ea9193445762b385de687b33",
+      "reviewed": true,
+      "fields": {
+        "question": "Do two gates automatically confer the paper's high-probability guarantee?",
+        "answer": "No. The margin must exceed nu. Fresh items are iid and drawn after fixing candidates; independent categories support the mean bound. Reuse exposes only acceptance bits and refreshes after a bounded acceptance count. A formula kernel cannot authenticate these conditions.",
+        "example": "Teaching example: exposing certification scores and failures to the editor violates bit-only reuse assumptions even if eta and tau remain unchanged."
+      }
+    },
+    "qa/agent-research:tame/anchor-versus-current-fallback": {
+      "source_sha256": "6944789ec708de43dd4b62f56eba8c23bca069d613d0fb4ac550aa52b1c74c5d",
+      "reviewed": true,
+      "fields": {
+        "question": "Is TAME's start anchor the same as founder fallback in Safety Must Survive?",
+        "answer": "No. TAME checks externally scored candidate floors. The fallback protocol revalidates current conditions and executes the founder when no candidate is usable. An anchor neither runs a verifier nor supplies a fallback.",
+        "example": "Teaching example: all programs fail a new environment's safety check. A TAME score anchor cannot create a safe program; founder fallback still needs an executable validated path."
+      }
+    },
+    "qa/agent-research:tame/theory-core-not-se-experiment": {
+      "source_sha256": "0c692e7bd8e204d5596c3f7fb146a4ad14046d4eccc5c7d537ae18842624cd14",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a passing local step reproduce Reasoning Gym prompt optimization?",
+        "answer": "No. It implements main-text equal-weight rules and error bounds, not Qwen editing, task sampling or appendix standard-error-adjusted experiments. Author runs take 2–8 hours each; the campaign is cost-terminal. Mathematical checks do not manufacture confidence or capability scores.",
+        "example": "Teaching example: supplied scores (.8,.1) verify nondecreasing records, not that a model actually solves multiplication."
+      }
+    },
+    "qa/post-training:hybrid-certified/winner-optimism-negative-gain": {
+      "source_sha256": "77154ff5a58e33d24d1113b223967288b1932c24e12c43cde3e3278f369276e3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can optimistic parent selection protect an upgrade audit?",
+        "answer": "The audit uses child minus parent, so parent optimism enters negatively and can create conservative drag. Validity rests on an exact proof under iid binary rows, max-score parent selection, fixed ties and preassigned children, not that intuition alone.",
+        "example": "Teaching example: a parent scores .9 on validation but is truly .8; a child scores .85. Reused gain is -.05, making promotion harder, without validating arbitrary adaptive children."
+      }
+    },
+    "qa/post-training:hybrid-certified/completion-not-repeated-p-testing": {
+      "source_sha256": "5b5ddc008eac2299e4a37868f33e3606e41000fa35abf901d64669cea6724183",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do completion certificates need no additional significance spending?",
+        "answer": "They bound all attainable completions and stop only when the fixed-endpoint action is inevitable. This is not repeated threshold testing. Unread parent-zero rows can repair, parent-one rows can regress, and fresh pairs permit either sign.",
+        "example": "Teaching example: five repairs and zero regressions give p=1/32. With one unread parent-one row, worst-case p=7/64, so early acceptance is not certified."
+      }
+    },
+    "qa/post-training:hybrid-certified/iid-mcnemar-versus-cluster-bootstrap": {
+      "source_sha256": "8b6fb0a6c23362f48f1cc93ba31d2e7721586c6e451f6dc32905dc1ea8002417",
+      "reviewed": true,
+      "fields": {
+        "question": "Does HybridCertified's exact guarantee directly cover correlated task clusters?",
+        "answer": "No. Certified Selective Automation uses task-cluster bootstrap for automation-region risk. Hybrid tests an upgrade null on iid binary parent-child rows. Arbitrary within-row candidate dependence does not permit correlated rows.",
+        "example": "Teaching example: ten paraphrases of one task are not ten independent rows; a full binomial tail does not fix the effective sample-size problem."
+      }
+    },
+    "qa/post-training:hybrid-certified/preassigned-child-replay-boundary": {
+      "source_sha256": "ad526e68d9510343d1f436fc028d6729256944f8b9c787bd867f16f5a19d45f7",
+      "reviewed": true,
+      "fields": {
+        "question": "Does exact testing retain 5% control after selecting the child on S?",
+        "answer": "Not generally. The paper's 19-item counterexample has exact false-upgrade probability 20531654/387420489, above .05. Frozen-array replay only recomputes existing observations: select parents on S and read T after decisions, without test-selected budgets.",
+        "example": "Teaching example: two boundary-null children specialize in a/b item types. Selecting the better child on S combines chance advantages and inflates acceptance."
+      }
+    },
+    "qa/post-training:add-opd/student-mass-masks-conditional-error": {
+      "source_sha256": "57dc6e1606eea8eb4229c78ae2c1d4a0cf1354077378143bab52e60eff25461b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can large conditional disagreement receive weak reverse-KL supervision?",
+        "answer": "Conditional regional KL is multiplied by student regional mass. Tiny mass masks internal discrepancies, and mass changes can reduce the penalty without correcting conditional probabilities.",
+        "example": "Teaching example: conditional KL 2 with student mass .01 contributes only .02; that does not mean the candidates are aligned."
+      }
+    },
+    "qa/post-training:add-opd/max-weight-stopgradient-not-all-detach": {
+      "source_sha256": "34ace3b2bf83cf890ec93fb8e5b03562b66a8fade5c767ea9e4b7c0707b2a045",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does ADD both maximize and detach regional weights?",
+        "answer": "The maximum solves the worst-case conditional loss over the mass-calibration interval. Detachment blocks direct weight reduction. Student mass calibration and conditional probabilities still receive gradients; teacher, top-K and sign memberships are fixed.",
+        "example": "Teaching example: wS=.02 and wT=.2 use a fixed .2 outer weight. Its direct decrease cannot reduce the conditional term, while mass calibration remains trainable."
+      }
+    },
+    "qa/post-training:add-opd/full-vocab-abstention-versus-regional-add": {
+      "source_sha256": "aea94863c93ee51eee1f303111ac0970da69416d6262485cd8016ae3fcffd0b3",
+      "reviewed": true,
+      "fields": {
+        "question": "Is ADD merely an equivalent decomposition of AbstentionOPSD's full reverse KL?",
+        "answer": "No. Original RKL decomposes with student masses; ADD substitutes lambda times detached maximum masses, changing the objective and gradients. It uses student top-K plus tail, unlike full-vocabulary, prompted-teacher, completion-equal AbstentionOPSD.",
+        "example": "Teaching example: original RKL and ADD can differ at the same position. Renormalizing top-K and dropping its tail creates yet another objective."
+      }
+    },
+    "qa/post-training:add-opd/empty-region-and-local-loss-boundary": {
+      "source_sha256": "83bcee81b72dac9bcf772a138544a7c9a074f56584a02607045650a823006061",
+      "reviewed": true,
+      "fields": {
+        "question": "Why handle identical distributions and empty sign regions explicitly?",
+        "answer": "An empty negative region makes all-negative-infinity logsumexp backward undefined, even if later masked. Empty regions must contribute zero with finite gradients. The kernel has no crops, teacher model or authenticated on-policy states and proves no visual capability.",
+        "example": "Teaching example: identical teacher/student distributions need zero loss and finite zero gradients, not an arbitrary epsilon that silently changes the objective."
+      }
+    },
+    "qa/foundation-models:step-jepa/step-transition-not-fixed-latent-budget": {
+      "source_sha256": "c63c967f2753214154e51475772f97fe78d45d60fe246b247b98aac02d9c5343",
+      "reviewed": true,
+      "fields": {
+        "question": "What does StepJEPA supervise beyond a fixed latent-CoT budget?",
+        "answer": "Logical steps become latent blocks with direct next-step stop-gradient targets and learned completion. Final-answer supervision alone does not impose those transitions. Four roles share one causal transformer rather than four models.",
+        "example": "Teaching example: 3×7, then ×4, then ÷12 supplies three semantic transitions instead of six fixed latent slots with no step targets."
+      }
+    },
+    "qa/foundation-models:step-jepa/jepa-sigreg-rollout-whole-algorithm": {
+      "source_sha256": "7fba5d685e10a5028f1506926976ce914b85b603071e362134a20b52013cff16",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a step-MSE function preserve the defining algorithm?",
+        "answer": "No. Shared causal masks, step pooling/LN, SIGReg on both sides, reconstruction, halting, answers and self-rollouts also matter. Targets detach while context latents retain gradients; inference sees no gold steps. SIGReg is not mere moment matching.",
+        "example": "Teaching example: feeding the gold next step to the predictor makes MSE look good while violating inference information boundaries."
+      }
+    },
+    "qa/foundation-models:step-jepa/reasoning-latents-versus-loop-kv": {
+      "source_sha256": "054aeeb1d946b82fca9670d5effb06815d1eba7cf55b813671146c48a52527b5",
+      "reviewed": true,
+      "fields": {
+        "question": "What do latents store in StepJEPA versus Looped Latent Attention?",
+        "answer": "StepJEPA represents semantic reasoning steps with transition/halting supervision. LLA compresses cross-loop K/V and reconstructs loop-specific caches. Shared weights do not erase the distinction between reasoning-state learning and cache redundancy control.",
+        "example": "Teaching example: compressing two loops' K/V supplies no multiplication-step target; step targets do not automatically compress K/V."
+      }
+    },
+    "qa/foundation-models:step-jepa/published-cost-no-probe-needed": {
+      "source_sha256": "4d22c1bb4bbc9fb74edab374e8091e91a2e4abeb06448ab8b4deeef2cda9e9e1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not try the smallest 19M run anyway?",
+        "answer": "Authors already measure 1.10 hours per A100 arm, making multiple controls/seeds an hours-long campaign. GSM8k needs about 260–337 GPU-hours and multiple devices; code awaits approval. Read-only cost evidence suffices for terminal deferral without probes or fake loss kernels.",
+        "example": "Teaching example: one 1.10-hour arm does not make five methods across three seeds cost 1.10 hours; parameter count is not total campaign cost."
+      }
+    }
+  }
+}

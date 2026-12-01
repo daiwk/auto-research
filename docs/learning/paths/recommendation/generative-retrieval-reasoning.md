@@ -7,7 +7,7 @@ hide:
 
 # 生成式召回与推理推荐
 
-[搜广推](index.md) / 268 个问题 · 67 篇论文
+[搜广推](index.md) / 272 个问题 · 68 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">268 个问题 · 67 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">272 个问题 · 68 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:mt-star" data-paper-title="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services 搜广推与 LLM 应用 Meituan 2026-11-27 本地生活商品能否推荐与当前时间、位置及服务半径相关，语义相近不保证可以履约。MT-STAR先构建时空语义ID和课程训练，再用BGPO处理生成树上负路径：路径级信用影响整条序列，token级信用只归给首次离开合法正前缀的位置，地理损失约束远距离负候选。 完整实验成本过高，不复现（审查DONE）。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。  生成、排序与冷启动 生成式推荐 搜广推 生成式召回与推理推荐 为什么本地生活生成推荐还需要地理约束？ 语义ID相近的商户可能超出用户当前履约范围。MT-STAR同时建模语义和时空信息，并以地理负项约束不合适候选；不能只靠语义相似度保证服务可达。 教学例：两家相同菜系餐厅相距很远，远处餐厅语义匹配但可能不能配送。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<span id="paper-recommendation-mt-star-c92feea8" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-095e75cab979ecb7">为什么本地生活生成推荐还需要地理约束？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amt-star">MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>语义ID相近的商户可能超出用户当前履约范围。MT-STAR同时建模语义和时空信息，并以地理负项约束不合适候选；不能只靠语义相似度保证服务可达。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两家相同菜系餐厅相距很远，远处餐厅语义匹配但可能不能配送。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36946v1">原论文</a> · <a href="../../../../recommendation-components/2611.36946-mt-star/">实现解读</a> · <a href="#qa-095e75cab979ecb7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:mt-star" data-paper-title="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services 搜广推与 LLM 应用 Meituan 2026-11-27 本地生活商品能否推荐与当前时间、位置及服务半径相关，语义相近不保证可以履约。MT-STAR先构建时空语义ID和课程训练，再用BGPO处理生成树上负路径：路径级信用影响整条序列，token级信用只归给首次离开合法正前缀的位置，地理损失约束远距离负候选。 完整实验成本过高，不复现（审查DONE）。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。  生成、排序与冷启动 生成式推荐 搜广推 生成式召回与推理推荐 路径信用与首分叉token信用为什么分开？ 错误路径整体可能劣于正路径，但首个离开合法正前缀的token才是分支选择的直接责任点。路径信用广播到整条路径，token信用只归给首分叉；二者从冻结旧策略算出，不能在当前actor更新中穿透反向。 教学例：正码(1,2,3)、负码(1,4,5)在第二位首次分叉，token信用不再追加到第三位5。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-029846d88bdeade7">路径信用与首分叉token信用为什么分开？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amt-star">MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>错误路径整体可能劣于正路径，但首个离开合法正前缀的token才是分支选择的直接责任点。路径信用广播到整条路径，token信用只归给首分叉；二者从冻结旧策略算出，不能在当前actor更新中穿透反向。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：正码(1,2,3)、负码(1,4,5)在第二位首次分叉，token信用不再追加到第三位5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36946v1">原论文</a> · <a href="../../../../recommendation-components/2611.36946-mt-star/">实现解读</a> · <a href="#qa-029846d88bdeade7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:mt-star" data-paper-title="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services 搜广推与 LLM 应用 Meituan 2026-11-27 本地生活商品能否推荐与当前时间、位置及服务半径相关，语义相近不保证可以履约。MT-STAR先构建时空语义ID和课程训练，再用BGPO处理生成树上负路径：路径级信用影响整条序列，token级信用只归给首次离开合法正前缀的位置，地理损失约束远距离负候选。 完整实验成本过高，不复现（审查DONE）。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。  生成、排序与冷启动 生成式推荐 搜广推 生成式召回与推理推荐 TIGER的semantic ID与MT-STAR的BGPO是一回事吗？ TIGER重点是内容量化ID和生成检索。MT-STAR还引入本地生活时空构造、课程及分支级偏好优化。复用semantic ID概念不意味着TIGER已有首分叉信用或地理GA，也不能用本地loss值比较两者召回能力。 教学例：固定同一个ID序列，替换loss可以改变优化目标而不改变ID本身；完整效果仍需同协议训练比较。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-5d010a56d04100de">TIGER的semantic ID与MT-STAR的BGPO是一回事吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amt-star">MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>TIGER重点是内容量化ID和生成检索。MT-STAR还引入本地生活时空构造、课程及分支级偏好优化。复用semantic ID概念不意味着TIGER已有首分叉信用或地理GA，也不能用本地loss值比较两者召回能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：固定同一个ID序列，替换loss可以改变优化目标而不改变ID本身；完整效果仍需同协议训练比较。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36946v1">原论文</a> · <a href="../../../../recommendation-components/2611.36946-mt-star/">实现解读</a> · <a href="#qa-5d010a56d04100de">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:mt-star" data-paper-title="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services 搜广推与 LLM 应用 Meituan 2026-11-27 本地生活商品能否推荐与当前时间、位置及服务半径相关，语义相近不保证可以履约。MT-STAR先构建时空语义ID和课程训练，再用BGPO处理生成树上负路径：路径级信用影响整条序列，token级信用只归给首次离开合法正前缀的位置，地理损失约束远距离负候选。 完整实验成本过高，不复现（审查DONE）。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。  生成、排序与冷启动 生成式推荐 搜广推 生成式召回与推理推荐 本地实现为什么强调GA分母和共享prefix？ GA除以全部有效地理候选，不只除越界数量，正样本豁免。相同因果prefix也必须对应相同actor分布，否则独立路径数值不是一个策略。测试仅验证这些loss/梯度约束，未训练0.5B模型。 教学例：4个有效负候选仅1个越界时，把惩罚除1而非4会放大4倍；不能当无害实现差异。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-aa7338ab496a3479">本地实现为什么强调GA分母和共享prefix？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amt-star">MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>GA除以全部有效地理候选，不只除越界数量，正样本豁免。相同因果prefix也必须对应相同actor分布，否则独立路径数值不是一个策略。测试仅验证这些loss/梯度约束，未训练0.5B模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：4个有效负候选仅1个越界时，把惩罚除1而非4会放大4倍；不能当无害实现差异。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.36946v1">原论文</a> · <a href="../../../../recommendation-components/2611.36946-mt-star/">实现解读</a> · <a href="#qa-aa7338ab496a3479">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:kuairec-v2-protocol" data-paper-title="KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation 搜广推与 LLM 应用 University of Science and Technology of China 2026-11-12 静态 item pool 和一次性切分会掩盖生成式推荐的持续学习难题。KuaiRecV2提供30天交互、滚动7天创建窗口、跨日历史和多行为反馈，要求观察每天候选池变化后的适应与遗忘，而不只报最终一个分数。本文的协议价值在于明确三点：每天每用户最后一次交互是validation；FullMonth汇总按验证实例数加权而不是天数宏平均；同一请求只做一次召回，再对不同反馈子集评价，不能为“like”“click”分别生成有利列表。本地仅把这三点变为有限接口，不宣称已实现数据流水线或持续学习系统。 完整持续训练/评测成本过高，不复现（审查 DONE）。本轮未验证仓库或下载数据，未复现其表格。L0 有限协议接口，diagnostic only。没有下载 KuaiRecV2 数据、接入模型或完成 benchmark；完整持续训练/评测成本过高，不复现（审查 DONE）。以公共评测基础设施收录，不伪称工业 A/B 论文。Interaction只含user/day/timestamp/item。split接口没有模型；有限metric接口把retrieval producer与evaluator labels分开，producer并不存在，函数接收的gold只能属于评价器，不应回传给Agent或生成器。  生成式推荐与语义ID 持续学习与多任务公共评测 搜广推 生成式召回与推理推荐 KuaiRecV2每日最后交互是test吗？ §3.1明确是每用户每天的validation。FullMonth另有online leaderboard hold-out test，不能混称。每日切分也不同于每用户整个月只留最后一条。 教学例：同一用户两天各有两条交互，daily leave-one-out留下两个validation，而不是只留月末那一个。 2026-11-15">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
 <span id="paper-recommendation-kuairec-v2-protocol-57ce6025" class="ar-learning-paper-anchor"></span>

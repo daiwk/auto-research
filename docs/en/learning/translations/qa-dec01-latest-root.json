@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:omniprerank/full-state-not-score": {
+      "source_sha256": "fc4cc6bc4036be03bf9592ac4036b3f3995e9a8919e990df6be2942246290f01",
+      "reviewed": true,
+      "fields": {
+        "question": "Why transfer full states when a coarse score already exists?",
+        "answer": "The suffix consumes token states, not a score or mean vector. Compression discards information used by later interaction. Transfer full states only for retained candidates to avoid recomputing their prefix.",
+        "example": "Teaching example: two four-token states may have the same mean yet produce different nonlinear suffix outputs. Equal scores do not make states interchangeable."
+      }
+    },
+    "qa/recommendation:omniprerank/whole-package-cache-miss": {
+      "source_sha256": "76bbc426a5f541c60fced93324eef023e953d4b7ce6014391d38ba62b5433700",
+      "reviewed": true,
+      "fields": {
+        "question": "Why fall back for the whole package on a partial cache miss?",
+        "answer": "Uncalibrated shallow and deep scores need not share a ranking scale. The interface returns supplied shallow scores for the whole package if identity, revision, TTL or candidate checks fail, without invoking the suffix.",
+        "example": "Teaching example: nine cached candidates out of ten do not justify ranking nine deep scores alongside one shallow score. A resumable candidate is not a valid whole request."
+      }
+    },
+    "qa/recommendation:omniprerank/reuse-versus-unified-backbone": {
+      "source_sha256": "2cad10593b9ed663673f37499145aac15636bf6e1039a50e67fdedc9ee5ccd7b",
+      "reviewed": true,
+      "fields": {
+        "question": "How does reuse differ from OneTransV2's unified backbone?",
+        "answer": "OneTransV2 unifies recommendation inputs and backbone interactions. OmniPreRank reuses prefix computation and full states across truncation and later scoring. These operate at different levels; a unified backbone does not automatically provide request/revision/TTL or fallback contracts.",
+        "example": "Teaching example: two processes can invoke the same Transformer from scratch. The architecture is unified, but computation is not continued."
+      }
+    },
+    "qa/recommendation:omniprerank/work-not-latency": {
+      "source_sha256": "f501e7b6da544b1409a1b40f839cc597924e155a103c295799dabc5a34bde7da",
+      "reviewed": true,
+      "fields": {
+        "question": "Does lower arithmetic work establish GPU throughput improvement?",
+        "answer": "No. Accounting omits transfer, queues, cache capacity and kernel efficiency. CPU teaching blocks check continuation and fallback, not EST/LCA training or production RPC. Three seeds do not turn the author's Pro5000 measurement into a local result.",
+        "example": "Teaching example: transferring full states can save computation yet worsen P99 on a slow link. Measure the actual serving system."
+      }
+    },
+    "qa/recommendation:cc-rankmixer/coupled-training-independent-serving": {
+      "source_sha256": "b1b93bae51aba99503433d9fd015287fe2247f040382437f44aaab8810ca4103",
+      "reviewed": true,
+      "fields": {
+        "question": "Does CC-RankMixer replace independent FFNs with one shared FFN?",
+        "answer": "No. Training shares a center while offsets retain different effective weights. Folding restores independent serving weights; the forward architecture remains per-view FFNs.",
+        "example": "Teaching example: center2 with offsets0 and.5 gives effective weights2 and3, not2 for both views."
+      }
+    },
+    "qa/recommendation:cc-rankmixer/finite-sgd-cross-term": {
+      "source_sha256": "4abff38a783afeba9f1094ec91b4a9f7b6d27397cb6c53e8d56915cc4dfecf57",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain the second-order term in the finite SGD change?",
+        "answer": "Both center and offset change in the same step, so their product includes a learning-rate cross-term. First-order truncation is an approximation, not a finite-step identity. Adagrad adds separate accumulator state and is not the same update.",
+        "example": "Teaching example: center2,offset0,gradient1 and both rates.1 give1.9×.8=1.52. The first-order change−.5 incorrectly predicts1.5."
+      }
+    },
+    "qa/recommendation:cc-rankmixer/rankmixer-training-reparameterization": {
+      "source_sha256": "1e4a961cb3aee1b689f8020a69b4ebc7841ed0ce96ca4979eaced4884a38739b",
+      "reviewed": true,
+      "fields": {
+        "question": "Is the change token mixing or optimization coupling relative to RankMixer?",
+        "answer": "It primarily reparameterizes independent FFNs and couples their effective updates; it does not replace parameter-free mixing with attention. Folded FFNs can have identical forward values while training trajectories depend on cross-view center gradients.",
+        "example": "Teaching example: view0's gradient changes the center and therefore view1's effective weight. Ordinary independent FFNs lack that update path."
+      }
+    },
+    "qa/recommendation:cc-rankmixer/business-threshold-not-five-percent": {
+      "source_sha256": "fe80cbdd34bde71f14e3bb3b6c029301caa3dfe82058ee1490cc521c70bab1e5",
+      "reviewed": true,
+      "fields": {
+        "question": "What do the online p-values and local folding tests establish?",
+        "answer": "The online p=.1169/.1575 meet the author's p<.20 business threshold, not p<.05; no sequential correction is disclosed. Local checks establish GELU forward, gradient identities and exact post-Adagrad folding, not statistically significant online lift or full recommendation training.",
+        "example": "Teaching example: near-zero floating-point folding error does not locally reproduce the7.41% duration lift. They measure different things."
+      }
+    },
+    "qa/recommendation:mt-star/semantic-match-not-serviceable": {
+      "source_sha256": "1278e7063cddd390bc3d3af63cb7e042989fdeed7eac8777e1f148f8aa1b5d3f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does generative local-service recommendation need geographic constraints?",
+        "answer": "A semantically similar merchant can be outside the current service range. MT-STAR combines semantic and spatiotemporal information and geographic negative penalties; semantic similarity alone does not establish fulfillment.",
+        "example": "Teaching example: two distant restaurants share a cuisine, but the distant semantic match may not deliver."
+      }
+    },
+    "qa/recommendation:mt-star/path-versus-first-divergence": {
+      "source_sha256": "58a8ab2231d9be144ffa30ed2ef74f14e4ccd6df872cb3fa799f4351b463ffbf",
+      "reviewed": true,
+      "fields": {
+        "question": "Why separate path credit from first-divergence token credit?",
+        "answer": "A whole negative path may be worse, but the first departure from a legal positive prefix is the direct branch-choice error. Path credit broadcasts across the path; token credit targets that first fork. Both come from the frozen old policy and must not receive current-actor gradients.",
+        "example": "Teaching example: positive(1,2,3) and negative(1,4,5) first diverge at position2; token credit is not additionally assigned to the later5."
+      }
+    },
+    "qa/recommendation:mt-star/tiger-versus-bgpo": {
+      "source_sha256": "73b87661206459c802dc4c66721a3da9399f65e66c9172de9c9e4cb13ac8f463",
+      "reviewed": true,
+      "fields": {
+        "question": "Are TIGER's semantic IDs the same thing as BGPO?",
+        "answer": "TIGER focuses on quantized content IDs and generative retrieval. MT-STAR adds local-service spatiotemporal construction, curriculum and branch-level preference optimization. Shared semantic IDs do not imply first-divergence credit or geographic GA, and local losses cannot rank their recall capability.",
+        "example": "Teaching example: changing a loss on the same ID sequence changes the objective without changing the IDs. Effects still require matched training protocols."
+      }
+    },
+    "qa/recommendation:mt-star/geo-denominator-and-prefix-sharing": {
+      "source_sha256": "1756a85dd7b1d4a8abddbbbb2b473fa14bdc01a11c3e6b59fcac29dfd740aa6f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why emphasize the GA denominator and shared prefixes?",
+        "answer": "GA divides by all geographically valid candidates, not just outliers, and exempts positives. Identical causal prefixes must share one actor distribution; independent path numbers would not be one policy. Tests check these loss/gradient contracts, not a trained0.5B model.",
+        "example": "Teaching example: one outlier among four valid negatives gets a penalty four times larger if divided by1 instead of4. That is not an innocuous implementation difference."
+      }
+    },
+    "qa/system-one:jev-gr/academic-decision-application": {
+      "source_sha256": "2edcf87ef447b2786ed47e2326aad8f29b7bb71d6f41d7066eb828256e6723cd",
+      "reviewed": true,
+      "fields": {
+        "question": "Why place Jev-GR under JEV applications rather than industrial production papers?",
+        "answer": "Fixed v1 is academic offline generative recommendation, with no production A/B. Admission is based on a decision-model application and does not relax the industrial production-evidence threshold. Recommendation in a title is not deployment evidence.",
+        "example": "Teaching example: improved public offline recall can motivate a method without establishing real-user deployment."
+      }
+    },
+    "qa/system-one:jev-gr/normalize-before-seen-filter": {
+      "source_sha256": "9a90e4a93d0c50fe4a684704e4bbc25ffd529bc108454fc5346ea4c9f9a4d07e",
+      "reviewed": true,
+      "fields": {
+        "question": "Why normalize legal children before filtering seen branches?",
+        "answer": "Filtering removes unreturnable paths without reallocating model probability. Filtering before softmax inflates remaining children when a prefix has seen branches, changing item ranking across prefixes.",
+        "example": "Teaching example: prefixA has mass.6 and two equal children, one seen. The remaining leaf stays.3; it must not become.6 and overtake prefixB with mass.4."
+      }
+    },
+    "qa/system-one:jev-gr/llm2jev-typed-readout": {
+      "source_sha256": "f9fd94b2be249db6bf4610273d3e7568646393da00799bba96da07dd3a07ceb5",
+      "reviewed": true,
+      "fields": {
+        "question": "Do Jev-GR and LLM2Jev optimize the same readout?",
+        "answer": "No. LLM2Jev addresses decision-model readout/conversion. Jev-GR narrows output to legal catalog semantic IDs and normalizes loss by forks. The background is shared, but trie constraints, collision suffixes and seen filtering are task interfaces, not general text capability.",
+        "example": "Teaching example: a three-item catalog supports only those three IDs. Stable decoding does not establish open-question answering."
+      }
+    },
+    "qa/system-one:jev-gr/fork-example-mean": {
+      "source_sha256": "d1e2909d495bf417c4dc81eb297791cab0ee2e547981fb095a888ad8e95da02f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not globally average tokens when examples have different fork counts?",
+        "answer": "Eq9 normalizes each example by its forks before the batch mean, giving equal example weight. Global averaging overweights examples with more forks. Singleton probability must be1 and nonzero singleton log probability is rejected. Teaching logits do not imply a loaded2B model.",
+        "example": "Teaching example: negative log sums1/.8 over2/1 forks give(.5+.8)/2=.65 per-example, versus1.8/3=.6 globally."
+      }
+    }
+  }
+}

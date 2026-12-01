@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:pairwise-eprocess-ranking",
+      "target_card": "foundation-models/evaluation-and-evidence",
+      "source_revisions": {
+        "foundation-models:pairwise-eprocess-ranking": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+        "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "对模型对维护重要性修正的双向e-process，按预测偏好主动选prompt，再将受控错误比较交给缓存排序器。",
+        "tradeoff": "ProEval用历史逐题GP估计总体分数；这里控制两两错误声明，不求总分后验。两者均不能看到未查询的目标标签，且都不把数值fixture当真实评测。",
+        "sections": [
+          "核心公式",
+          "同主题比较与边界",
+          "数据协议与代码映射"
+        ]
+      },
+      "analysis": {
+        "title": "估计总体得分，与认证两两方向，需要不同的观测合同",
+        "body": "实读ProEval的经验协方差、BQ方差减少和目标分数按查询揭示接口。Pairwise Ranking则让prompt proposal和下注只依历史，Eq4整个因子乘p/q，保持目标分布下的序贯错误控制。下一题更有信息和最终排序全局最优不是同一个主张：偏好可循环，同一排序器的真胜者输出才是比较基准。Eq17双预算解针对估计log成本代理，gap加权不直接界定全局Q-regret。实际LLM选择器每ranking约22–280美元，CPU核正确不消除这部分成本。",
+        "papers": [
+          "foundation-models:pairwise-eprocess-ranking",
+          "foundation-models:proeval"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-pairwise-eprocess-ranking",
+        "question": "能否把ProEval最不确定的一题直接当作Pairwise Ranking最省标签的一题？",
+        "answer": "不能。前者针对总体分数后验方差，后者针对偏好方向e-process的预期log增长，并承担proposal偏离p的KL成本。目标、先验和预算不同，需各自核对并保留未查询标签隔离。",
+        "example": "教学例：A/B在一题上很难分、π约0.5，可能是高不确定观察，却对迅速判定两者方向几乎无证据。",
+        "papers": [
+          "foundation-models:pairwise-eprocess-ranking",
+          "foundation-models:proeval"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "foundation-models:pairwise-eprocess-ranking",
+          "foundation-models:proeval"
+        ],
+        "source_revisions": {
+          "foundation-models:pairwise-eprocess-ranking": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+          "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
+        },
+        "summary": "新增Google11月26日首发、11月30日公告的两两序贯排名；实现CPU数值核，保留循环偏好、双预算代理和高费选择器边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Importance-corrected directional e-processes actively choose prompts and supply controlled-error comparisons to a cached sorter.",
+          "tradeoff": "ProEval estimates total performance with historical item-level GP structure; this method tests preference direction. Neither may inspect unqueried target labels or call a numerical fixture a real evaluation."
+        },
+        "analysis": {
+          "title": "Total-score estimation and pairwise direction require different observation contracts",
+          "body": "ProEval uses empirical covariance and BQ variance reduction, revealing target scores only when queried. Pairwise Ranking instead makes proposals and bets predictable from history, multiplying the entire betting factor by p/q. Informative sampling does not imply globally optimal ranking: preferences may cycle, and the reference is the same sorter with true pairwise winners. Its dual-budget allocation optimizes an estimated leading-log cost surrogate; gap weighting is not a global Q-regret bound. The real selector costs roughly22–280 dollars per ranking, which numerical-kernel correctness does not remove."
+        },
+        "question": {
+          "question": "Is ProEval's most uncertain item automatically the best pairwise-ranking prompt?",
+          "answer": "No. Total-score posterior variance differs from directional expected log evidence and its KL sampling cost. Objectives, priors, budgets and unqueried-label isolation must be checked separately.",
+          "example": "Teaching example: a prompt with preference probability near0.5 may be uncertain yet provide little directional evidence."
+        },
+        "update": "Add the Google November26 first release, announced November30: CPU sequential-ranking kernels, with cyclic-preference, surrogate-budget and costly-selector boundaries."
+      }
+    },
+    {
+      "paper": "foundation-models:seese3",
+      "target_card": "foundation-models/evaluation-and-evidence",
+      "source_revisions": {
+        "foundation-models:seese3": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+        "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "冻结特征上比较视觉/pose邻域，并实际训练共享非线性Poincaré投影，使局部相机运动由线性层读出。",
+        "tradeoff": "DetectorScope在外部SAE特征上训练可加稀疏检测头，归因精确到特征置零；SeeSE3检验局部几何可读出性。两者轻量head都不证明上游特征含义或因果能力。",
+        "sections": [
+          "核心公式",
+          "同主题比较与边界",
+          "数据协议与代码映射"
+        ]
+      },
+      "analysis": {
+        "title": "读出探针的正确性，不能替代被读出特征的来源证据",
+        "body": "实读DetectorScope的有效token max-pool、训练集RMS、proximal L1及原尺度logit贡献。SeeSE3不同在于共享phi后差分及无bias W，读出对象是SE3运动而非文本检测标签。Siamese反对称性和伪逆投影是机制合同，不证明自然图像encoder有真实世界导航能力。固定v1 Eq1与官方初始释码存在方向和完整log/原平移冲突；本地显式选论文Eq1并保留反例，不能用作者表格暗示同协议重复。合成pose特征上的梯度更新不代替250–300 A100小时视觉矩阵。",
+        "papers": [
+          "foundation-models:seese3",
+          "foundation-models:detector-scope"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-seese3",
+        "question": "Siamese探针能回归pose，是否像DetectorScope精确归因一样证明了因果含义？",
+        "answer": "不能。前者说明在给定特征和split上局部运动可读出，后者说明池化特征置零的logit差可加；都没有自动证明原图或原文的因果干预效果。",
+        "example": "教学例：人为把pose写进向量可被探针解码，与把某SAE列置零后logit改变一样，只验证该表示接口，不证明移动相机会产生相同latent变化。",
+        "papers": [
+          "foundation-models:seese3",
+          "foundation-models:detector-scope"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "foundation-models:seese3",
+          "foundation-models:detector-scope"
+        ],
+        "source_revisions": {
+          "foundation-models:seese3": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+          "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
+        },
+        "summary": "新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。"
+      },
+      "english": {
+        "comparison": {
+          "position": "On frozen supplied features, compare pose/feature neighborhoods and genuinely train a shared Poincare projection for linear local-motion readout.",
+          "tradeoff": "DetectorScope's sparse SAE head offers additive feature-zeroing attribution; SeeSE3 tests geometric decodability. Neither lightweight head establishes upstream feature semantics or causal capability."
+        },
+        "analysis": {
+          "title": "A correct probe cannot replace evidence about its input features",
+          "body": "DetectorScope max-pools valid SAE tokens, fits training RMS and a proximal-L1 head, then exposes raw-scale logit contributions. SeeSE3 uses shared phi differences and a bias-free W to read SE3 motion. Antisymmetry and pseudoinverse projection test mechanisms, not natural-image navigation. Fixed-v1 Eq1 conflicts with the official initial code on direction and full-log versus raw translation. The local kernel explicitly chooses Eq1 and keeps counterexamples; author tables are not matched reproductions. Training on synthetic pose-bearing vectors does not replace the250–300A100-hour visual campaign."
+        },
+        "question": {
+          "question": "Does pose regression establish causal semantics like exact sparse-head attribution?",
+          "answer": "No. It establishes decodability on supplied features/splits; sparse-head attribution establishes a pooled-feature-zeroing logit difference. Neither automatically establishes an original-image or text causal intervention.",
+          "example": "Teaching example: decoding pose deliberately encoded in a vector validates that interface, not a claim about camera-induced natural-image features."
+        },
+        "update": "Review the historical July15 Google paper's November30 source release: actual CPU M4 and geometry kernels, with explicit Eq1/code coordinate conflicts and missing visual features."
+      }
+    },
+    {
+      "paper": "agent-research:multiverse-scoring",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:multiverse-scoring": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+        "agent-research:agent-perturb": "48a9e1dc9ba05b73631fee28a656c334e3f3d207d76bb6e1b08f3dee0110b68b"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "从任务metadata确定适用verifier，对已有三票与Boolean结果完整计分，将infra和未评分保留为独立状态。",
+        "tradeoff": "AgentPerturb按同目标干净/扰动双侧匹配计算差并保留请求分母未知界；MultiVerse完整case率只描述已完整评分attempt，不能当全请求稳健性。",
+        "sections": [
+          "核心公式",
+          "同主题比较与边界",
+          "数据协议与代码映射"
+        ]
+      },
+      "analysis": {
+        "title": "完整评分分母，与全部请求覆盖，必须同时可见",
+        "body": "实读AgentPerturb的单目标目标保持验证、双侧已评分集合及未知上下界。MultiVerse四setting非同任务因子干预，跨harness表也不应作配对扰动结论。最新author summary要求所有适用维度有outcome才入分母，缺DB或instruction不能根据空输出当N/A。这里仅实现已有结果的三票/适用性/完整case账本，未调用服务、用户或LLM judge；计票正确不说明judge语义正确。论文71,280attempt矩阵高费终止，合成0.5成功率只测算术。",
+        "papers": [
+          "agent-research:multiverse-scoring",
+          "agent-research:agent-perturb"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-multiverse-scoring",
+        "question": "缺失judge时把它删出分母，是否就解决了评测可信度？",
+        "answer": "没有。分开unscored可避免错误打分，但完整case率仍可能选择偏差；还需公开请求总量、缺失原因与覆盖，必要时如AgentPerturb给未知边界。",
+        "example": "教学例：难任务更常judge超时，剩下任务的80%成功率不代表全部请求也80%；不能把超时算成功或凭空补失败。",
+        "papers": [
+          "agent-research:multiverse-scoring",
+          "agent-research:agent-perturb"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "agent-research:multiverse-scoring",
+          "agent-research:agent-perturb"
+        ],
+        "source_revisions": {
+          "agent-research:multiverse-scoring": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+          "agent-research:agent-perturb": "48a9e1dc9ba05b73631fee28a656c334e3f3d207d76bb6e1b08f3dee0110b68b"
+        },
+        "summary": "新增11月27日MultiVerse与12月1日作者评分修订审查；落CPU评分合同，保留gold隔离、缺失、infra和高费完整矩阵边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Derive verifier applicability from task metadata, aggregate recorded votes/Booleans and retain infrastructure and unscored states.",
+          "tradeoff": "AgentPerturb uses matched clean/perturbed pairs with requested-denominator bounds. MultiVerse's complete-case rate covers completely scored attempts, not all-request robustness."
+        },
+        "analysis": {
+          "title": "Expose both complete-case denominators and requested coverage",
+          "body": "AgentPerturb validates single-target goal preservation and reports matched scored pairs plus unknown bounds. MultiVerse settings are not paired single-factor interventions, and cross-harness tables do not establish perturbation effects. The latest author summary requires outcomes for every applicable dimension; absent DB/instruction output cannot imply N/A. The local ledger implements votes, applicability and complete-case accounting only, without services, users or semantic judges. Correct counting does not establish correct judging. The71,280attempt campaign is cost-deferred; a synthetic0.5rate checks arithmetic only."
+        },
+        "question": {
+          "question": "Does excluding missing judges solve evaluation reliability?",
+          "answer": "No. Separate unscored status prevents misclassification, but complete-case selection may remain biased. Publish request totals, reasons and coverage; unknown bounds may still be needed.",
+          "example": "Teaching example: if hard tasks cause judge timeouts,80%success on the remainder need not mean80%of all requests."
+        },
+        "update": "Add November27 MultiVerse and December1 author scoring changes: CPU scoring contract with gold isolation, missingness, infra and costly-campaign boundaries."
+      }
+    },
+    {
+      "paper": "agent-research:ids",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:ids": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+        "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "在固定接口规格下让代码与证明共同增量演化，以实际Rocq反馈、策略修复/重载和非空洞审计约束搜索。",
+        "tradeoff": "AlphaProof Code对固定代码与获批传递规格验收；IDS搜索实现及证明并允许中途partial holes。二者都不能只凭内核接受某个命题宣称满足原要求。",
+        "sections": [
+          "核心机制与验收",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "Partial proof可开发，但不可作为最终完成证据",
+        "body": "实读AlphaProof Code的获批只读规格、传递依赖comparator与新内核重放。IDS允许Admitted支撑partial开发，最终才要求闭合、无非法假设、接口保持和非空洞audit。源文件里没有某个词不等价于语义审计；为了让证明跑通而弱化性质同样无效。v2记录无audit时21runs仅7个真实证明，有audit20个闭合；这些是作者结果，不是本库验证。每spec6.9小时/106美元与5VMbenchmark已超过预算，保持review-only，不用状态机mock填充完成度。",
+        "papers": [
+          "agent-research:ids",
+          "agent-research:alphaproof-code"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-ids",
+        "question": "Rocq或Lean接受一个文件，为什么仍可能没完成用户要求？",
+        "answer": "可能存在未证洞、未经批准假设、弱化规格或命题与原需求不符。形式工具检查给定对象，最终系统还须固定并审计规格、依赖、闭合性和非空洞性。",
+        "example": "教学例：把一致性性质改成True后证明通过，与在partial state留下Admitted都不是完成原一致性规格。",
+        "papers": [
+          "agent-research:ids",
+          "agent-research:alphaproof-code"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "agent-research:ids",
+          "agent-research:alphaproof-code"
+        ],
+        "source_revisions": {
+          "agent-research:ids": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+          "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
+        },
+        "summary": "审查5月22日Google协作历史论文的11月29日v2；完成高成本终态与形式合同对照，无本地证明/Agent或伪指标。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Incrementally co-evolve implementations and proofs under fixed interfaces, with actual Rocq feedback, tactical/strategic changes and nonvacuity audits.",
+          "tradeoff": "AlphaProof Code checks fixed code against approved transitive specifications; IDS searches code/proof and permits partial holes during development. Kernel acceptance alone establishes neither original requirement."
+        },
+        "analysis": {
+          "title": "Partial proofs support development, not final completion",
+          "body": "AlphaProof Code preserves approved read-only specifications, compares transitive dependencies and replays exported proofs in a fresh kernel. IDS permits Admitted in partial states, but final acceptance needs closure, assumption safety, interface preservation and nonvacuity. Word searches are not semantic audits, and weakening a property is not repair. V2 reports7genuine results without audit versus20closures with it over21runs; these are author findings, not local verification. At6.9hours/106dollars per specification plus five-VM benchmarking, the campaign remains review-only rather than a state-machine mock."
+        },
+        "question": {
+          "question": "Why may a Rocq/Lean-accepted file still fail the user's request?",
+          "answer": "It may contain holes, unauthorized assumptions, weakened specifications or a proposition mismatched to intent. Completion also needs approved specifications/dependencies, closure and nonvacuity audits.",
+          "example": "Teaching example: proving a consistency property redefined as True, or leaving Admitted in a partial file, does not prove the original property."
+        },
+        "update": "Review the historical May22 Google collaboration's November29v2: high-cost terminal disposition and formal-contract comparison, without local prover, actor or fake metrics."
+      }
+    },
+    {
+      "paper": "agent-research:fuse-evaluator",
+      "change_kind": "documentation_correction",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:fuse-evaluator": "e818b3c910769b40ec4518534b20907f2159baeeeafdcaa331e574ac90904e57",
+        "agent-research:execjudges": "c5aacad03190f07aa14abc86eff5e3808aa8f4f1689f8e358419c706904e117e"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "在隐藏真实动机的多Agent模拟中，让助手只通过用户转述推断动机；2026-11-30官方释码补全了可审查来源，不改变本地执行边界。",
+        "tradeoff": "ExecJudges将显式相关性证据映射并floor聚合；FUSE以隐藏动机提供评分依据。源码公开不等于任一生成或裁判阶段已经执行，也不把L1状态机变成12模型仿真结果。",
+        "sections": [
+          "论文信息",
+          "背景与主要改动",
+          "本地复现",
+          "复现边界"
+        ]
+      },
+      "analysis": {
+        "title": "释码是新的来源证据，不是新的能力或运行证据",
+        "body": "实读FUSE既有basics/mechanism/comparison/implementation四题及EN overlay，原题明确public observation与私有动机隔离、仅执行本地observation-safe状态机，未声称没有源码，也未声称运行了外部矩阵，因此保留ID、日期及问答。固定官方README确认12LLM评测、21k静态样本、24k人工标注和30scenario模板；默认单scenario几分钟不能外推完整矩阵低成本。当前只修正官方source release事实，不下载数据、不调用Gemini、不运行Concordia仿真或judge。与ExecJudges一样，可检查聚合或观察接口并不产生正确语义判断；完整campaign仍成本高终态不复现。",
+        "papers": [
+          "agent-research:fuse-evaluator",
+          "agent-research:execjudges"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-fuse-source-release",
+        "question": "原作者代码现在公开，是否自动推翻本地“只执行状态机、未运行12LLM”的边界？",
+        "answer": "不会。代码可获取是来源状态，实际执行是另一个事实。可以据固定commit纠正原来“截至9月未找到”的历史说明，但不能修改旧运行证据、把作者样本当本地结果或将来源修订当能力升级。",
+        "example": "教学例：拿到完整仿真仓库却没有配置API或执行pipeline，仍只有已有状态机记录；开源链接不能替代rollout与judge日志。",
+        "papers": [
+          "agent-research:fuse-evaluator",
+          "agent-research:execjudges"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "agent-research:fuse-evaluator",
+          "agent-research:execjudges"
+        ],
+        "source_revisions": {
+          "agent-research:fuse-evaluator": "e818b3c910769b40ec4518534b20907f2159baeeeafdcaa331e574ac90904e57",
+          "agent-research:execjudges": "c5aacad03190f07aa14abc86eff5e3808aa8f4f1689f8e358419c706904e117e"
+        },
+        "summary": "核验11月30日Google官方FUSE释码，纠正CNEN作者代码事实；既有四层QA没有陈旧开源断言，保持ID与原added不变。仅source-only审查，不重跑旧算法、不改旧冻结指标，完整12模型仿真campaign仍高成本不复现。"
+      },
+      "english": {
+        "comparison": {
+          "position": "A hidden-motive multi-agent simulation evaluates assistants using user retellings only. The November30 official release adds inspectable source, not new local execution.",
+          "tradeoff": "ExecJudges maps explicit relevance evidence and floors aggregate grades; FUSE grades against hidden motives. Released source does not mean generation or judging was run, nor upgrade the L1 state machine to the12-model campaign."
+        },
+        "analysis": {
+          "title": "Source availability is not capability or execution evidence",
+          "body": "Read all four existing FUSE question levels and English overlays: they preserve public/private-state isolation and explicitly limit local execution to the observation-safe state machine. None claims absent source or a completed external campaign, so IDs, dates and questions remain unchanged. The fixed official README identifies12evaluated LLMs,21kstatic examples,24khuman annotations and30scenario templates; a few-minute default scenario does not establish full-campaign affordability. This correction only verifies source release, without data, Gemini, Concordia or judge execution. As with ExecJudges, correct aggregation or interfaces do not supply semantic judgment. The full campaign remains terminally cost-deferred."
+        },
+        "question": {
+          "question": "Does released author code overturn the local state-machine-only, no12-LLM boundary?",
+          "answer": "No. Availability and execution are different facts. Correct the historical no-repository observation using the fixed commit, without modifying past runs, treating author data as local measurements or promoting capability.",
+          "example": "Teaching example: obtaining a complete simulator without configuring APIs or running its pipeline leaves only the previous state-machine records."
+        },
+        "update": "Verify the November30 official FUSE release and correct bilingual author-code facts. Existing four-level QAs contain no stale release claim, so retain IDs and added dates. Source-only review; no old rerun or frozen-metric rewrite, and no full12-model campaign."
+      }
+    }
+  ]
+}

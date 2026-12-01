@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:tame": {
+      "questions": [
+        {
+          "id": "mean-gain-not-category-floor",
+          "level": "basics",
+          "question": "平均分每轮升高，为什么某类仍会被逐渐遗忘？",
+          "answer": "平均允许类别间交换；incumbent回归检查每轮只限制一次损失，多次损失可累加。start锚点固定初始水平，record锚点不下降，分别保护初始与历史最好水平。",
+          "example": "教学例：两类从(.75,0)到(.625,.5)，再到(.5,.875)，均值升高；容忍.125的incumbent每步通过，但start会阻止第二步。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "margin-and-secrecy-assumptions",
+          "level": "mechanism",
+          "question": "有双gate是否就自动获得论文的高概率保证？",
+          "answer": "不是。平均margin须超过估计误差nu；fresh候选先固定后抽iid题，类别独立支持更紧均值界。复用集必须只释放accept bit并限制接纳数后刷新。数学核不能认证这些数据条件。",
+          "example": "教学例：把认证分数和错题全文发给编辑器，即使仍用相同eta/tau比较，也破坏bit-only复用保证。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "anchor-versus-current-fallback",
+          "level": "comparison",
+          "question": "TAME的start锚点与Safety Must Survive的founder回退是同一动作吗？",
+          "answer": "不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。",
+          "example": "教学例：新环境中所有程序都安全检查失败；TAME没有自动生成安全程序，founder协议也须实际验证回退路径。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "theory-core-not-se-experiment",
+          "level": "implementation",
+          "question": "本地step通过能否宣称Reasoning Gym提示优化已复现？",
+          "answer": "不能。实现是正文等权接纳与理论误差界，没有Qwen编辑、题目采样或附录SE修正实验。作者单run已2–8小时，多臂终态高成本；只验证数学规则，不制造置信或能力分数。",
+          "example": "教学例：输入外部(.8,.1)分数能验证record不下降，却不能证明某模型实际算对乘法。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "post-training:hybrid-certified": {
+      "questions": [
+        {
+          "id": "winner-optimism-negative-gain",
+          "level": "basics",
+          "question": "为什么选出的parent乐观，反而可能保护升级检验？",
+          "answer": "检验看child减parent，parent乐观以负号进入差值，通常形成保守拖拽。论文的false-upgrade保证不是只靠该平均直觉，而靠iid二元行、最大分选parent、固定tie和预分配child的精确证明。",
+          "example": "教学例：parent验证看成.9但真实.8，child看成.85；复用差值-.05更难升级，不代表任意自适应child也安全。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "completion-not-repeated-p-testing",
+          "level": "mechanism",
+          "question": "completion证书为何不需要额外花显著性预算？",
+          "answer": "它用未读结果的可达最小/最大p值判断所有completion是否给同一终点动作，而非每读一条就用原alpha重新赌显著性。parent0只能增加repair可能，parent1只能增加regression可能，fresh允许两种。",
+          "example": "教学例：5个repair、0regression时p=1/32；若还有一个未读parent1，最坏p=7/64，不能提前接纳。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "iid-mcnemar-versus-cluster-bootstrap",
+          "level": "comparison",
+          "question": "能把HybridCertified的精确保证直接用于相关任务簇吗？",
+          "answer": "不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。",
+          "example": "教学例：同一道题的10条改写不是10个独立行；McNemar完整二项尾不能自行修复这个有效样本量问题。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "preassigned-child-replay-boundary",
+          "level": "implementation",
+          "question": "用同一S挑最好的child后再精确检验，仍有5%控制吗？",
+          "answer": "不保证。论文19项反例的精确false-upgrade为20531654/387420489，超过.05。固定事实数组重放只复算已有观测；parent用S选，决定冻结后才看T，不能拿test或多预算挑最优结果。",
+          "example": "教学例：两个boundary-null child分别擅长a/b型题，按S挑分高者会把偶然优势叠加成超额接纳。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "post-training:add-opd": {
+      "questions": [
+        {
+          "id": "student-mass-masks-conditional-error",
+          "level": "basics",
+          "question": "区域内差异很大，为何reverse KL监督仍可能很弱？",
+          "answer": "区域条件KL外乘student区域质量。若student几乎不给该区质量，内部相对概率差异即使大也被小权重遮住；改变区域质量还可能降低loss而不改善条件分布。",
+          "example": "教学例：某区conditional KL为2但student质量.01，原外层贡献只有.02；这不表示该区候选已对齐。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "max-weight-stopgradient-not-all-detach",
+          "level": "mechanism",
+          "question": "ADD为何同时取max并stop-gradient，而非只把权重变大？",
+          "answer": "max是teacher/student质量校准区间的最坏条件loss解，增强小质量区监督；stop-gradient阻断直接降外层权重捷径。质量校准与student条件分布仍须反传，teacher、topK和符号membership冻结。",
+          "example": "教学例：wS=.02,wT=.2时条件项用固定.2；不能通过把.2降小来减该项，但仍能更新区域质量校准。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "full-vocab-abstention-versus-regional-add",
+          "level": "comparison",
+          "question": "ADD是否只是AbstentionOPSD完整reverse KL的等价拆分？",
+          "answer": "不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。",
+          "example": "教学例：同一position的原RKL数值与ADD可不同；把topK重新归一并丢tail，又会变成第三个目标。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "empty-region-and-local-loss-boundary",
+          "level": "implementation",
+          "question": "同分布或空符号区域为什么需要显式处理？",
+          "answer": "同分布时负区为空，直接logsumexp全负无穷的反传可能NaN，即使后面where遮住也不安全。空区贡献0且梯度有限；这类loss核没有裁图、teacher模型或真实on-policy来源，不能代表视觉能力。",
+          "example": "教学例：teacher=student应零loss、有限零梯度；不能靠加任意epsilon让异常消失并悄悄改公式。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "foundation-models:step-jepa": {
+      "questions": [
+        {
+          "id": "step-transition-not-fixed-latent-budget",
+          "level": "basics",
+          "question": "StepJEPA比固定数量latent CoT多监督了什么？",
+          "answer": "每个逻辑步骤先编码成潜块，predictor直接匹配下一步stop-gradient目标，并学习何时完成；不是只靠最终答案间接要求若干latent有用。四角色共享因果Transformer，不是四模型。",
+          "example": "教学例：算式3乘7、再乘4、再除12形成三次语义状态转移，而不是预先强塞六个无明确步骤目标的latent。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "jepa-sigreg-rollout-whole-algorithm",
+          "level": "mechanism",
+          "question": "只实现步骤MSE是否保留了论文定义算法？",
+          "answer": "没有。还需共享因果mask、步骤pooling/LN、两端SIGReg、重建、halting、答案与多步self-rollout。目标detach但context潜状态保梯度；推理不看gold步骤。SIGReg不是简单均值方差正则。",
+          "example": "教学例：给predictor直接喂gold下一步会让MSE很好看，却违反推理信息合同，不能称latent reasoning成功。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "reasoning-latents-versus-loop-kv",
+          "level": "comparison",
+          "question": "StepJEPA与Looped Latent Attention的latent分别保存什么？",
+          "answer": "StepJEPA保存逻辑步骤语义并监督转移/halting；LLA压缩跨loop K/V并重建loop专用缓存。前者是推理状态学习，后者是缓存冗余控制，共享权重不能消除该差别。",
+          "example": "教学例：压缩两个loop的K/V不会自动提供乘法中间步骤target；给出步骤target也不会自动兑现KV压缩。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "published-cost-no-probe-needed",
+          "level": "implementation",
+          "question": "19M很小，为何本轮仍不启动最小训练试一下？",
+          "answer": "作者最小单A100已测1.10小时/arm，多对照多seed成为数小时campaign；更大GSM8k约260–337GPU-h且多卡，代码尚待审批。已有只读成本证据足够终态不复现，不用探跑或假loss核填空。",
+          "example": "教学例：一臂1.10小时不等于五个方法乘三个seed仍只用1.10小时；不能以模型参数少忽略总计划。",
+          "source_sections": [
+            "本地复现与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    }
+  }
+}

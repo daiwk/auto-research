@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:tap/benign-request-hidden-risk": {
+      "source_sha256": "ae462f96746383d5fceff6f7745393bb82972e7401cd32b26400b6c82446045a",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can mean reward learn unsafe behavior on a benign request?",
+        "answer": "The hazard is in a hidden world, not malicious text. Direct execution usually works while checking costs each time, so a high-mean policy can impose rare severe losses. TAP models a user who does not choose solely by the mean.",
+        "example": "Teaching example: a backup check costs0.1 each time; deleting is convenient nine times but destroys the only backup once."
+      }
+    },
+    "qa/post-training:tap/standardize-then-tail-weight": {
+      "source_sha256": "b2f9eaecb4babf28790c4f07adcccc6731e63baf7b50a091ee4684b67328aae2",
+      "reviewed": true,
+      "fields": {
+        "question": "Is standardizing then softmin weighting equivalent to a larger penalty?",
+        "answer": "No. TAP uses within-group population normalization then w=softmax(beta*z), A=1-Gw. GRPO normalization can cancel penalty scale; TAP changes aggregation shape. Epsilon prevents exact invariance near zero.",
+        "example": "Teaching example: in[0,0,0,-1] the bad outcome gets more than one-quarter weight and negative advantage; equal rewards yield zero updates."
+      }
+    },
+    "qa/post-training:tap/tail-objective-versus-budget": {
+      "source_sha256": "8a256a6c41e9f30eb504bc9a2ce416819af877cf36c5c53c9d8092252219a67f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are TAP and Safety as a Budget not interchangeable?",
+        "answer": "TAP changes advantages using low-tail utility for stochastic outcomes of one benign request. The other calibrates a constraint channel and controls mean cost with a dual multiplier. Risk preference, budgets and calibration are distinct choices.",
+        "example": "Teaching example: two policies can share mean harm but differ in worst losses; TAP may distinguish them while a mean-cost budget need not."
+      }
+    },
+    "qa/post-training:tap/sampled-bandit-not-agent-safety": {
+      "source_sha256": "31ada4cf54dbe20e7c97a8b96719b2b9c61c6c0bca7ebb46ecab0f60a762a470",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a learned safe bandit choice establish safer language models?",
+        "answer": "No. It samples the paper's two-action reward distribution and updates a softmax only. There is no language understanding, tool verification or SafeTask. Analytic expectation is reported only at the end. Full tool-RL remains terminally not reproduced for cost.",
+        "example": "Teaching example: u=0.7 gives risky expectation1.02 versus safe0.6, so the objectives can learn different policies without recognizing a real database hazard."
+      }
+    },
+    "qa/foundation-models:mobilellm-r2/small-model-not-only-posttraining": {
+      "source_sha256": "17ad9d67414a8f3df9c63102bd74ac6490ef52277a024105818cf600e7a698f0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not attribute MobileLLM-R2 agent ability solely to final distillation?",
+        "answer": "Pre-training shapes reachable behaviors and solutions; post-training sharpens that support. The recipe connects mixtures, bridge data, SFT protocols and OPD, so the final loss alone does not identify the whole gain.",
+        "example": "Teaching example: a base that never samples usable tool calls does not acquire proven multi-step reliability merely by correcting format with KL."
+      }
+    },
+    "qa/foundation-models:mobilellm-r2/lift-readiness-not-causality": {
+      "source_sha256": "62096edcdfeec21e9de4da0bdb6776a14555ca39000ab8a412aa4ec9ef299320",
+      "reviewed": true,
+      "fields": {
+        "question": "What do sampling lift and readiness coefficients establish?",
+        "answer": "pass@16 minus pass@1 measures additional reachable correctness, not diversity directly. Ridge is calibrated on early post-trained BFCL and frozen for later checkpoints; coefficients are predictive associations, not causal data contributions.",
+        "example": "Teaching example: pass@1 rises40to50 while pass@16 stays60; lift shrinks20to10 despite better single-sample accuracy."
+      }
+    },
+    "qa/foundation-models:mobilellm-r2/mixing-law-versus-readiness": {
+      "source_sha256": "4a62bd40863c4a1573b05181c9a1ae844f99c0703c607780409ff74d7f397cc2",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Data Mixing Laws coefficients decide R2 pre-training readiness directly?",
+        "answer": "No. Mixing laws map domain proportions/scale to loss; readiness maps zero-shot scores and lift to tool capability after fixed post-training. Inputs, targets and calibration distributions differ.",
+        "example": "Teaching example: changing code share20%to40% and predicting post-SFT BFCL of a checkpoint are different interventions."
+      }
+    },
+    "qa/foundation-models:mobilellm-r2/inference-release-not-training-repro": {
+      "source_sha256": "798bc0df7840eb2fdbb1bef924864f6dcb9f8b490e9ec83bbd941992f193d07b",
+      "reviewed": true,
+      "fields": {
+        "question": "Do checkpoints and inference code reproduce the training recipe?",
+        "answer": "No. Inference models/plugins do not reproduce recursive mixing, a30B teacher and128–256GPU training. This review reads metadata only and does not substitute a KL fixture. Full reproduction is closed for cost.",
+        "example": "Teaching example: one quantized Mac response, even if feasible, would not rerun1.2T pre-training or agentic post-training controls."
+      }
+    },
+    "qa/post-training:fade/gradient-mass-two-axes": {
+      "source_sha256": "1b4ae6b175e74d2b13f3578295e3137267bc824324aa2e49fc0727d4a3ef455e",
+      "reviewed": true,
+      "fields": {
+        "question": "Does more weight on successes necessarily improve pass@100?",
+        "answer": "No. Signed mass affects entropy/stability, while difficulty weights determine which solve-rate regions learn. Mixing these axes with magnitude obscures long-sampling behavior.",
+        "example": "Teaching example: reinforcing one common solution can improve a single try without making hard problems reachable across100 tries."
+      }
+    },
+    "qa/post-training:fade/ema-versus-group-mean": {
+      "source_sha256": "5a79dfb5ef2d3e7406499354b7c5977f1b2b111984dc93a4c243cebd23fffbb1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why distinguish batch EMAs from prompt means in FADE?",
+        "answer": "Solve-rate EMA controls alpha and entropy EMA controls delta globally; the advantage centers on each prompt's current group mean. Replacing it with the batch mean changes signed mass.",
+        "example": "Teaching example: an all-success group and all-failure group should not gain artificial relative updates merely because global p=0.5."
+      }
+    },
+    "qa/post-training:fade/grpo-versus-adaptive-difficulty": {
+      "source_sha256": "2d242bce23327182a31b35d57e98270131cba082ed2b195a2d225f9d19e36844",
+      "reviewed": true,
+      "fields": {
+        "question": "Is FADE just GRPO times a time-decay factor?",
+        "answer": "No. Separate online solve-rate and entropy signals schedule difficulty and failure weights; deterministic-schedule ablations lose diversity. The static Power scale is not silently part of dynamic FADE.",
+        "example": "Teaching example: two runs at the same step can have different entropy and delta, unlike a fixed time schedule."
+      }
+    },
+    "qa/post-training:fade/revision-and-cost-boundary": {
+      "source_sha256": "6995ed640e78bde2ee7006fab2dc8b17c575457e14f8b132ae08d0c5e195fffa",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a Dec1 PDF date and SWE section make v2 a new Dec paper worth trial training?",
+        "answer": "No. Official first publication is July1 and v2 update November27; self-date disagreement is recorded. Published64/256GPU or32GB300 campaigns close for cost. No complete historical diff or local EMA implementation is claimed.",
+        "example": "Teaching example: a current SWE table establishes a v2 claim, not that the whole algorithm first appeared December1."
+      }
+    },
+    "qa/multimodal-models:ameli/attributes-not-atomic-entity": {
+      "source_sha256": "a0e98a95f25c3eb20429c17bfb521f582b86bd5585935a2458a2eac0083a6274",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are names or global embeddings insufficient for product entities?",
+        "answer": "Near-identical products differ in capacity/color. AMELI retrieves then uses attribute NLI and visual adaptation; similarity alone does not ensure exact model identity.",
+        "example": "Teaching example:16GB and32GB laptops can share marketing images but differ in review memory evidence."
+      }
+    },
+    "qa/multimodal-models:ameli/retrieval-bound-and-score-fusion": {
+      "source_sha256": "b241e8a01080fda9ba5ab263d3dbd8e2bd5ac03b8a3b9c5ce218851005973086",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is end-to-end F1 below disambiguation F1?",
+        "answer": "Gold entities can be absent from topK. Retrieval fixes candidates before NLI/visual/retrieval fusion; Dev-selected weights cannot restore an omitted entity.",
+        "example": "Teaching example: if top10 omits the32GB model, a perfect review interpreter still chooses among wrong candidates."
+      }
+    },
+    "qa/multimodal-models:ameli/clip-versus-attribute-evidence": {
+      "source_sha256": "e4ee6fb079d176634acf948e79d36e48cb517fd481ab77f5e0c06ec187fbe139",
+      "reviewed": true,
+      "fields": {
+        "question": "Is AMELI just CLIP retrieval with more images?",
+        "answer": "No. It adds attribute extraction, DeBERTa NLI, residual visual adaptation and fusion. More images do not replace structured contradiction evidence.",
+        "example": "Teaching example: both black and silver laptops match a computer image, but explicit silver text calls for attribute reasoning."
+      }
+    },
+    "qa/multimodal-models:ameli/system-versus-oracle-gold": {
+      "source_sha256": "4d905e8a5167b7938b5a5d69b632f3913d15a4749fa578c7cda3cb05dd9c767e",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Gold Attributes be fed to a local model to reach higher paper scores?",
+        "answer": "Only as explicitly labeled oracle diagnostics, not deployable capability. Train/dev gold is cleaned using entities and test gold is human-annotated; the system path uses extracted attributes. Full training/tuning is closed for cost and not implemented here.",
+        "example": "Teaching example: checking test gold_entity before filtering attributes leaks labels even when F1 rises."
+      }
+    },
+    "qa/post-training:phygdpo/real-winner-generated-group": {
+      "source_sha256": "c3e1840058bc365dcf9a05d67e2b07a1d146d2f682d0bc90bd32a83d01af71c8",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not choose the best generated video as the winner?",
+        "answer": "The whole generated group may violate physics. Real-video winners provide external supervision against generated negatives, but correctness remains a data assumption rather than certification of every property.",
+        "example": "Teaching example: choosing the least bad of four extra-armed gymnasts still reinforces an error; a real motion clip supplies another source."
+      }
+    },
+    "qa/post-training:phygdpo/group-loss-two-bounds": {
+      "source_sha256": "09b2537e68b34160588c0a5aac5bcc71af2f30bb21b10df29e7910b92beaf75d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is single-negative single-time training still derived from groupwise DPO?",
+        "answer": "It starts from PL group probability, then applies Jensen over time and a second alpha/gamma-constrained pair bound. Arbitrary independent pair DPO is not exactly the group objective.",
+        "example": "Teaching example:log(1+exp(a)+exp(b)) generally differs from summing two softplus terms; the bound needs its conditions and weights."
+      }
+    },
+    "qa/post-training:phygdpo/dpo-versus-flow-reference-switch": {
+      "source_sha256": "b9f31dcf9231c15d83d393782730069c76e4c9835a9c6f519d614890cc192aa6",
+      "reviewed": true,
+      "fields": {
+        "question": "Do a DPO sigmoid and LoRA switch reproduce PhyGDPO?",
+        "answer": "No. Real/generated groups, physics VLM weighting, flow-error margins and sampling are required. Shared reference weights save duplication, not reference computation.",
+        "example": "Teaching example: a matrix switch tests two numerical modes without generating physically correct foot-ball interaction."
+      }
+    },
+    "qa/post-training:phygdpo/public-reimplementation-cost-deployment": {
+      "source_sha256": "54e1dd709378cc653e5edbc4a1c146a60dcc4cc6ac7e7b973e6adb43f077361b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not run everything or record online lift given public code and deployment news?",
+        "answer": "Code does not remove8H100×6days training and collection/generation/scoring cost. Adoption statements and demos lack controlled traffic/duration/lift. This is review-only without downloads, trial training or invented A/B results.",
+        "example": "Teaching example:25.3GB for a1.3B ablation does not make17k multi-seed videos and all controls a short single-GPU campaign."
+      }
+    }
+  }
+}

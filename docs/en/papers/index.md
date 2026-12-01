@@ -4,22 +4,34 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1327 entries from the shared research manifest. English write-ups available: 1327.
+The catalog lists 1344 entries from the shared research manifest. English write-ups available: 1344.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 352 catalog entries, 352 English write-ups
-- [Foundation models](foundation-models.md): 283 catalog entries, 283 English write-ups
-- [Structured decisions / System One](system-one.md): 10 catalog entries, 10 English write-ups
-- [Multimodal models](multimodal-models.md): 35 catalog entries, 35 English write-ups
-- [LLM post-training](post-training.md): 304 catalog entries, 304 English write-ups
-- [Agents](agent-research.md): 343 catalog entries, 343 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 355 catalog entries, 355 English write-ups
+- [Foundation models](foundation-models.md): 287 catalog entries, 287 English write-ups
+- [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
+- [Multimodal models](multimodal-models.md): 36 catalog entries, 36 English write-ups
+- [LLM post-training](post-training.md): 309 catalog entries, 309 English write-ups
+- [Agents](agent-research.md): 346 catalog entries, 346 English write-ups
 
 ## Read in English
 
+- [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](../../post-training/2611.41071-hybrid-certified/README-en.md)
+- [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../agent-research/2611.40416-tame/README-en.md)
+- [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](../../foundation-models/2611.40377-step-jepa/README-en.md)
+- [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../recommendation-components/2611.40289-omniprerank/README-en.md)
+- [Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation](../../system-one/2611.41084-jev-gr/README-en.md)
+- [Decoupled Visual On-Policy Self-Distillation](../../post-training/2611.40583-add-opd/README-en.md)
+- [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README-en.md)
+- [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../foundation-models/2611.39870-mobilellm-r2/README-en.md)
+- [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../post-training/2611.39004-tap/README-en.md)
+- [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../../agent-research/2611.37957-multiverse-scoring/README-en.md)
+- [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services](../../recommendation-components/2611.36946-mt-star/README-en.md)
 - [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../../agent-research/2611.35443-memory-descendant/README-en.md)
 - [Universal scaling law](../../foundation-models/2611.35517-universal-scaling/README-en.md)
 - [Simple Endpoint Reward Finetuning](../../foundation-models/2611.36026-serf/README-en.md)
+- [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](../../foundation-models/2611.36603-pairwise-eprocess-ranking/README-en.md)
 - [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../multimodal-models/2611.36074-sears/README-en.md)
 - [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](../../foundation-models/2611.35456-memryoshka/README-en.md)
 - [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README-en.md)
@@ -925,6 +937,7 @@ The catalog lists 1327 entries from the shared research manifest. English write-
 - [Looped Latent Attention: Cross-Loop KV Compression for Looped Transformers](../../reproductions/2607.15456-looped-latent-attention/README-en.md)
 - [LLM-Based Re-Ranking for Real Estate Search](../../reproductions/2607.14835-real-estate-rerank/README-en.md)
 - [TMallGS: Scaling Unified Feature and Sequence Modeling for Generative E-commerce Search](../../reproductions/2607.13398-tmallgs/README-en.md)
+- [SeeSE3: Emergence of 3D Space in Vision Features](../../foundation-models/2607.14228-seese3/README-en.md)
 - [Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents](../../agent-research/2607.13591-memcon/README-en.md)
 - [Long-term User Engagement Optimization through Model-agnostic Downstream Rewards Learning](../../reproductions/2607.14192-downstream-rewards/README-en.md)
 - [Long-History User Transformers for Real-Time Ad Ranking](../../reproductions/2607.14331-long-history-transformer/README-en.md)
@@ -944,6 +957,7 @@ The catalog lists 1327 entries from the shared research manifest. English write-
 - [TACO](../../post-training/2607.07976-taco/README-en.md)
 - [TurnOPD](../../agent-research/2607.05804-turn-opd/README-en.md)
 - [Turning Off-Policy Tokens On-Policy: A Plug-in Approach for Improving LLM Alignment](../../reproductions/2607.04728-sis/README-en.md)
+- [Don't Let Gains FADE: Breaking Down Policy Gradient Weights in RL](../../post-training/2607.01490-fade/README-en.md)
 - [Prompt Generation Technical Report](../../reproductions/2607.11326-prompt-generation/README-en.md)
 - [Reinforcement Learning with Metacognitive Feedback Elicits Faithful Uncertainty Expression in LLMs](../../post-training/2606.32032-rlmf/README-en.md)
 - [GenPage: Towards End-to-End Generative Homepage Construction at Netflix](../../reproductions/2606.31031-genpage/README-en.md)
@@ -988,6 +1002,7 @@ The catalog lists 1327 entries from the shared research manifest. English write-
 - [From Item-Only to Query-Item: Query-Conditioned Generative Search with QGS in Quark](../../reproductions/2605.25514-qgs/README-en.md)
 - [DeGRe: Listwise Generative Reranking with Offline Lookahead Distillation](../../reproductions/2605.25749-degre/README-en.md)
 - [TubiFM: Unified Item, Carousel, and Search Ranking for Streaming Discovery](../../reproductions/2605.23702-tubifm/README-en.md)
+- [Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation](../../agent-research/2605.23109-ids/README-en.md)
 - [HARNESS-LM: A Three-Phase Training Recipe for Harnessing SLMs in Sponsored Search Retrieval](../../reproductions/2605.23572-harness-lm/README-en.md)
 - [From Head to Tail: Asymmetric Knowledge Transfer in Long-tail Recommendation with Generative Semantic IDs](../../reproductions/2605.23310-akt-rec/README-en.md)
 - [PEARL: Unbiased Percentile Estimation via Contrastive Learning for Industrial-Scale Livestream Recommendation](../../reproductions/2605.21752-pearl-percentile/README-en.md)
@@ -1154,6 +1169,7 @@ The catalog lists 1327 entries from the shared research manifest. English write-
 - [Rethinking Multi-objective Ranking Ensemble in Recommender System: From Score Fusion to Rank Consistency](../../reproductions/2601.02955-harmonrank/README-en.md)
 - [Cold-Starting Podcast Ads and Promotions with Multi-Task Learning on Spotify](../../reproductions/2601.02306-podcast-mtl/README-en.md)
 - [mHC: Manifold-Constrained Hyper-Connections](../../reproductions/2512.24880-mhc/README-en.md)
+- [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../../post-training/2512.24551-phygdpo/README-en.md)
 - [HiGR: Industrial-Scale Hierarchical Generative Slate Recommendation Framework in Tencent](../../reproductions/2512.24787-higr/README-en.md)
 - [SAGE](../../agent-research/2512.17102-sage/README-en.md)
 - [RecGPT-V2 Technical Report](../../reproductions/2512.14503-recgpt-v2/README-en.md)
@@ -1283,6 +1299,7 @@ The catalog lists 1327 entries from the shared research manifest. English write-
 - [DPO](../../post-training/2305.18290-dpo/README-en.md)
 - [Voyager](../../agent-research/2305.16291-voyager/README-en.md)
 - [ToolBench](../../agent-research/2305.16504-toolbench/README-en.md)
+- [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../multimodal-models/2305.14725-ameli/README-en.md)
 - [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](../../reproductions/2305.13245-gqa/README-en.md)
 - [CRITIC](../../agent-research/2305.11738-critic/README-en.md)
 - [Tree of Thoughts](../../agent-research/2305.10601-tree-of-thoughts/README-en.md)

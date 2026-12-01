@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "initial_source_commit": "0262c1d2e57d34068499db28500ef049ebf83dd1",
+  "final_source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+  "initial_attempt": "Executed diagnostics passed their then-existing cases but independent review found skipped-coverage and extreme-logit guards needing correction. Preserved as review-superseded, not erased or relabeled final.",
+  "preserved_initial_artifacts": [
+    {
+      "artifact": "docs/research-audits/dec01-latest/attempt1/frozen-sources.json",
+      "sha256": "d557d0a1848bf2cc6c4efaef387593ad62a4f389608c8bb33efcb92fa8b90906"
+    },
+    {
+      "artifact": "docs/research-audits/dec01-latest/attempt1/raw-cpu.json",
+      "sha256": "ff5cbd34f06500e4c05c3246c75554b4e0c98af3e3f039a4c8cb4fcdd1e02cfb"
+    },
+    {
+      "artifact": "docs/research-audits/dec01-latest/attempt1/hybrid-public-outcomes.json",
+      "sha256": "681b4ca8ca5f40935e6674750b55348a750d7f4dacfe2b9b55c7638aaffe1f72"
+    }
+  ],
+  "preserved_initial_derived_metrics": ".cache/dec01-latest/attempt1-derived/ (all11original wrappers retained locally)",
+  "final_raw_sha256": "0e6e4e0edbba64957751fb70febc683c8dea8bc4d65d26b3e4f9fc6cdf7be015",
+  "final_replay_sha256": "9b23ce73fcb6deecc56b588153735045d8d28b197746dd43ad19456062fe7b86",
+  "actual_final_cpu_seconds": 3.688920916058123,
+  "actual_final_replay_seconds": 4.98414708301425,
+  "nominal_seed_checks_unchanged": true,
+  "full_model_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "cuda_runs": 0,
+  "unified_diagnostic_resource_downloads": 0,
+  "model_download_bytes": 0,
+  "paid_api_calls": 0,
+  "separate_fixed_outcome_resource_bytes": 103106,
+  "independent_model_seeds_for_replay": 0,
+  "interpretation": "Unlicensed public arrays cached only. Full high-cost campaigns not reproduced. Neither synthetic diagnostics nor fixed-outcome reanalysis establish model/agent capability or Evolve integration."
+}

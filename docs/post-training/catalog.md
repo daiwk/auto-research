@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 视觉on-policy自蒸馏 | [Decoupled Visual On-Policy Self-Distillation](2611.40583-add-opd/README.md) | Tianjin University，2026-11-30 | 未发现官方代码 | `add-opd`：仅低成本组件，完整实验不复现 |
+| 升级审计 | [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](2611.41071-hybrid-certified/README.md) | School of Economics and Management, Tsinghua University，2026-11-30 | [原作者入口](https://github.com/Cqyiiii/when-winner-curse-protects)；作者公开统计重放仓库；README明确尚未选择research-code license。未复制上游源码；103106B事实数组仅cache、不提交，固定commit与SHA已记录。 | `hybrid-certified`：仅低成本组件，完整实验不复现 |
+| policy-optimization | [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](2611.39004-tap/README.md) | Rutgers University，2026-11-28 | 未发现官方代码 | `tap`：仅低成本组件，完整实验不复现 |
 | 学生轨迹蒸馏 | [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](2611.36016-abstention-opsd/README.md) | Tsinghua University，2026-11-26 | 未发现官方代码 | `abstention-opsd`：仅低成本组件，完整实验不复现 |
 | reward-and-credit | [BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees](2611.34746-briar/README.md) | Jilin University，2026-11-25 | 未发现官方代码 | `briar`：仅低成本组件，完整实验不复现 |
 | teacher-and-context | [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](2611.34756-care-opd/README.md) | Shanghai Jiao Tong University，2026-11-25 | 未发现官方代码 | 计划键 `care-opd`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
@@ -249,6 +252,7 @@
 | 几何信任域 | [RIPO](2607.10169-ripo/README.md) | Tsinghua University，2026-07-11 | 未发现官方代码 | `ripo` |
 | Token 信用校准 | [TACO](2607.07976-taco/README.md) | Johns Hopkins University，2026-07-08 | [已开源](https://github.com/xiuyilou/TACO) | `taco` |
 | post-training | [Turning Off-Policy Tokens On-Policy: A Plug-in Approach for Improving LLM Alignment](../reproductions/2607.04728-sis/README.md) | Renmin University of China，2026-07-06 | 未发现官方代码 | `sis` |
+| policy-optimization | [Don't Let Gains FADE: Breaking Down Policy Gradient Weights in RL](2607.01490-fade/README.md) | FAIR at Meta / Inria, ENS，2026-07-01 | 未发现官方代码 | 资料键 `fade`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 奖励与信用分配 | [Reinforcement Learning with Metacognitive Feedback Elicits Faithful Uncertainty Expression in LLMs](2606.32032-rlmf/README.md) | Yale University，2026-06-30 | [原作者入口](https://github.com/yale-nlp/RLMF)；作者公开MIT仓库与README已核；本地仅固定v1 Eq2–4/选样核心，不声称复制上游完整trainer。 | `rlmf`：仅低成本组件，完整实验不复现 |
 | 多教师能力整合 | [MOPD](2606.30406-mopd/README.md) | Xiaomi，2026-06-29 | 未发现官方代码 | `mopd` |
 | 能力边界课程 | [CoBA-RL](2606.22317-coba-rl/README.md) | Zhejiang University，2026-06-21 | 未发现官方代码 | `coba-rl` |
@@ -272,6 +276,7 @@
 | 长度无偏 RL | [LUSPO](2602.05261-luspo/README.md) | Meituan，2026-02-05 | 未发现官方代码 | `luspo` |
 | On-policy self-distillation | [OPSD](2601.18734-opsd/README.md) | University of California, Los Angeles，2026-01-26 | [已开源](https://github.com/siyan-zhao/OPSD) | `opsd` |
 | 校准强化学习 | [Balancing Classification and Calibration Performance in Decision-Making LLMs via Calibration Aware Reinforcement Learning](2601.13284-calibration-aware-rl/README.md) | University of Southern California，2026-01-19 | 未发现官方代码 | `calibration-aware-rl` |
+| preference-and-alignment | [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](2512.24551-phygdpo/README.md) | Meta Superintelligence Labs / Johns Hopkins University，2025-12-31 | [原作者入口](https://github.com/caiyuanhao1998/Open-PhyGDPO)；Author public reimplementation verified on default master branch; main404 resolved, not unavailable code. PhyAugPipe+DiffSynth source; explicitly public-data/code retraining, not the full internal Meta pipeline. | 资料键 `phygdpo`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 纯在线训推校正 | [Online IcePop](web-2025-online-icepop/README.md) | Ant Group，2025-12-16 | 未发现官方代码 | `online-icepop` |
 | 稳定 MoE RL | [Stabilizing RL with LLMs](2512.01374-minirl/README.md) | Alibaba Qwen Team，2025-12-01 | 未发现官方代码 | `minirl` |
 | MoE 训推失配 | [IcePop](2510.18855-icepop/README.md) | Ant Group，2025-10-21 | 未发现官方代码 | `icepop` |

@@ -1,12 +1,14 @@
 # Paper implementation and evaluation library
 
-<!-- source-sha256: 7d6e63ce0ed8d945fd621d38d047296dec5c79d9f4e6abd10bfb84458451d664 -->
+<!-- source-sha256: bc60ae81629966f939956aa05d3f126f2a093a1cc79f5019112e4692b9974d72 -->
 
 [简体中文](../research-library.md) · [English paper catalog](papers/index.md)
 
 Start with the [cross-domain paper lineage and coverage gaps](research-lineage.md) to see which foundational lines are covered. Routine discovery is incremental, with separate [historical institutional-source reconciliation](research-audits/nov13-history-repair/history-reconciliation.md). Earlier batches closed within their stated selection scope; they do not establish exhaustive Google/Meta or web-wide history. The [current ScientistTwo and related backfill](research-audits/nov13-history-repair/README.md) preserves both gaps and delivery limits. The [historical full-text audit closeout](paper-audits/2026-historical-fulltext-review.md), [fixed P0 roadmap](paper-audits/2026-historical-p0-implementation-roadmap.md), dated lists and completed TODOs remain scope-specific snapshots, outside the main navigation.
 
 The [public experiment dashboard](public-experiment-dashboard.md) shows committed results and lets readers search by domain, method, dataset, and metric. Temporary local experiments do not appear on the public site.
+
+The latest batch is the [December1 paper and source-release update](research-audits/dec01-latest/README.md). Affordable mechanisms and high-cost research-only records are separate, with bilingual write-ups, learning cards and explicit source limits; it does not advance the cross-domain review watermark.
 
 Paper implementation is a research workflow, not a single application domain. The repository uses common requirements for paper information, implementation, data, and metrics across search, advertising, recommendation, foundation models, structured decisions, multimodal models, LLM post-training, and agents. Mature implementations can join [Auto Research and evolution](auto-research.md) as mutations, training objectives, or evaluators.
 

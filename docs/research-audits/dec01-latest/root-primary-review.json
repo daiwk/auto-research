@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "papers": [
+    {
+      "key": "omniprerank",
+      "source": "https://arxiv.org/pdf/2611.40289v1",
+      "source_pdf_sha256": "1aec8ceee15fef945e55e96cef42f53150cb6736a517c2c75c099e489bb4614f",
+      "readme_sha256": "e4d9a0bc8b085875f8a6e57385bcae801d12a53c133c2a0286ff4ee0f0c222e4",
+      "review_scope": "selected_method_formula_evaluation_cost_primary_sections",
+      "production_evidence": [
+        {
+          "product": "Taobao advertising",
+          "metric": "RPM",
+          "lift_percent": 2.14,
+          "traffic": "7days,10%perarm, concurrent production control",
+          "source_url": "https://arxiv.org/pdf/2611.40289v1",
+          "source_location": "Section5.4 online experiments"
+        },
+        {
+          "product": "Taobao advertising",
+          "metric": "ROI",
+          "lift_percent": 1.09,
+          "traffic": "7days,10%perarm, concurrent production control",
+          "source_url": "https://arxiv.org/pdf/2611.40289v1",
+          "source_location": "Section5.4 online experiments"
+        },
+        {
+          "product": "Taobao advertising",
+          "metric": "CTR",
+          "lift_percent": 1.34,
+          "traffic": "7days,10%perarm, concurrent production control",
+          "source_url": "https://arxiv.org/pdf/2611.40289v1",
+          "source_location": "Section5.4 online experiments"
+        }
+      ],
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2611.40289v1",
+        "basis": "§5.1及Appendix A.1/Table4使用128张H20（96GB）、超过十亿条私有日志、每GPU batch20k训练一轮，另有生产服务和在线实验；单A100/A30或Mac完整矩阵成本过高，不复现（审查DONE）。",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "full_experiment_hours": null,
+        "local_seconds_per_seed_cap": 30
+      }
+    },
+    {
+      "key": "cc-rankmixer",
+      "source": "https://arxiv.org/pdf/2611.40710v1",
+      "source_pdf_sha256": "734f4beccd6963a2845fabb6470e973d6ec926bd109f3a87e502fceae05fdacc",
+      "readme_sha256": "bb2567e9182eab66fe9ea22a63ef58f2e1de3449d35ef8ccd2fd0992596cdcf0",
+      "review_scope": "selected_method_formula_evaluation_cost_primary_sections",
+      "production_evidence": [
+        {
+          "product": "Migu Music",
+          "metric": "duration/play",
+          "lift_percent": 3.83,
+          "p_value": 0.1169,
+          "traffic": "5day usercohort A/B, RankMixer control; author business threshold p<.20, not conventional p<.05",
+          "source_url": "https://arxiv.org/pdf/2611.40710v1",
+          "source_location": "Section4 online evaluation"
+        },
+        {
+          "product": "Migu Music",
+          "metric": "duration/user",
+          "lift_percent": 7.41,
+          "p_value": 0.1575,
+          "traffic": "5day usercohort A/B, RankMixer control; author business threshold p<.20, not conventional p<.05",
+          "source_url": "https://arxiv.org/pdf/2611.40710v1",
+          "source_location": "Section4 online evaluation"
+        }
+      ],
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2611.40710v1",
+        "basis": "§4完整模型1.19B参数（embedding约1.03B、dense约160M）、私有音乐日志、四数据集多baseline/消融与超参矩阵。全文未给总GPU小时或卡数，不推断无法单卡装载；完整研究链路仍成本过高，不复现（审查DONE）。",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "full_experiment_hours": null,
+        "local_seconds_per_seed_cap": 30
+      }
+    },
+    {
+      "key": "mt-star",
+      "source": "https://arxiv.org/pdf/2611.36946v1",
+      "source_pdf_sha256": "ed1c38f441eafc79a57b898c7d8bfd8f5ace9ce71d09976010facdc58efef22c",
+      "readme_sha256": "c87dcc22beb1b200061bc25bee05edbc1a1126f52ecbdca9cfc8c87c742e5efe",
+      "review_scope": "selected_method_formula_evaluation_cost_primary_sections",
+      "production_evidence": [
+        {
+          "product": "Meituan local-life services",
+          "metric": "OC",
+          "lift_percent": 1.74,
+          "traffic": "actualonlineAB;p<.05; fraction/duration/control details undisclosed",
+          "source_url": "https://arxiv.org/pdf/2611.36946v1",
+          "source_location": "Section5.2/Table7"
+        },
+        {
+          "product": "Meituan local-life services",
+          "metric": "UV_CTCVR",
+          "lift_percent": 0.26,
+          "traffic": "actualonlineAB;p<.05; fraction/duration/control details undisclosed",
+          "source_url": "https://arxiv.org/pdf/2611.36946v1",
+          "source_location": "Section5.2/Table7"
+        }
+      ],
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2611.36946v1",
+        "basis": "§4.1私有15M训练/200k测试、0.5B生成模型（8层、d1536、24 heads/12 KV heads），课程训练16 A100、BGPO32 A100及生产A/B；完整实验成本过高，不复现（审查DONE）。",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "full_experiment_hours": null,
+        "local_seconds_per_seed_cap": 30
+      }
+    },
+    {
+      "key": "jev-gr",
+      "source": "https://arxiv.org/pdf/2611.41084v1",
+      "source_pdf_sha256": "e5d70a2d730662b76117f0ad61c69ecefcc771f02f251dec10de2765c8d7fc02",
+      "readme_sha256": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+      "review_scope": "selected_method_formula_evaluation_cost_primary_sections",
+      "production_evidence": [],
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2611.41084v1",
+        "basis": "§5.1/§5.5使用Qwen3.5-2B文本编码器与OpenJev2B、LoRA r8/alpha16；单RTX4090训练64.1/106.5分钟，测试约2小时32分/4小时29分，还需多臂消融与预处理。完整实验成本过高，不复现（审查DONE），不先下载或探跑。",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "full_experiment_hours": null,
+        "local_seconds_per_seed_cap": 30
+      }
+    }
+  ],
+  "source_exception": {
+    "mt_star_standard_pdf": "First standard PDF request timed out; preserved receipt. One export.arxiv.org fixed-v1 alternative succeeded and supplied the reviewed figure. Not repeated automatic retry."
+  }
+}

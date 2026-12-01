@@ -5,7 +5,7 @@
     "typed-readout": {
       "title": "同样输出候选分布，读出位置与缓存边界为何不同？",
       "thesis": "类型化决策先把输出空间限定下来，但“无需生成长句”并不指定唯一架构。LLM2Jev读选项标签的语言概率，System One重排读首答案位置的候选字母，MJev-Spatial复用原生注意力Q/K，MetaEncoder则把请求和候选独立编码。先看打分依赖谁，再判断是否可缓存、能否开放检索，以及连续输出怎样离散化。",
-      "updated": "2026-11-19",
+      "updated": "2026-12-01",
       "axes": [
         "评分来自语言词表、原生注意力还是向量相似度",
         "候选是否联合上下文化及哪些表示可以缓存",
@@ -72,6 +72,17 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "system-one:jev-gr",
+          "position": "将决策模型用于catalog语义ID自回归预测：只在catalog分叉位置平均loss，先按全部合法子节点归一化再过滤已见商品；本地不加载Qwen/OpenJev，只实现fork loss和合法beam核。",
+          "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ]
         }
       ],
       "analysis": [
@@ -106,6 +117,14 @@
           "papers": [
             "system-one:egojev",
             "multimodal-models:system-one-rerank"
+          ]
+        },
+        {
+          "title": "限定输出类型不等于开放生成能力",
+          "body": "LLM2Jev讨论决策模型的转换与读出；Jev-GR把读出限定在catalog semantic ID，分叉loss与合法trie共同确定任务概率。singleton不产生选择信息，故逐样本按分叉计平均；seen过滤不能重新分配概率，否则未见叶跨prefix排序改变。碰撞suffix又必须统一路径深度，不能只修碰撞组。这些是typed-readout接口约束，不是加载OpenJev后自然得到的能力。本地外部logits只检验接口，原文离线提升与工业上线证据、其他LLM2Jev代理结果都不可直接排序。",
+          "papers": [
+            "system-one:jev-gr",
+            "foundation-models:llm2jev"
           ]
         }
       ],
@@ -159,6 +178,16 @@
             "system-one:egojev",
             "multimodal-models:system-one-rerank"
           ]
+        },
+        {
+          "id": "cross-dec01-jev-gr",
+          "question": "Jev-GR与LLM2Jev都改读出，优化对象一样吗？",
+          "answer": "不一样。LLM2Jev围绕决策模型的目标读出与转换；Jev-GR把输出类型收窄为catalog合法semantic ID，并按分叉位置计loss。可共享决策模型背景，但catalog trie约束、碰撞suffix和seen过滤是任务接口，不是通用文本生成能力。",
+          "example": "教学例：给定三个catalog商品，合法路径只覆盖这三个ID；能稳定解码不意味着能回答任意开放问题。",
+          "papers": [
+            "system-one:jev-gr",
+            "foundation-models:llm2jev"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -172,7 +201,8 @@
         "foundation-models:pathjev",
         "multimodal-models:system-one-rerank",
         "system-one:jeveration",
-        "system-one:egojev"
+        "system-one:egojev",
+        "system-one:jev-gr"
       ],
       "updates": [
         {
@@ -223,6 +253,18 @@
           "source_revisions": {
             "system-one:egojev": "37657219b8d52e742e72ac97cc3b9eb9a1e03ef03d2f9c795be8bbd165d67673",
             "multimodal-models:system-one-rerank": "2540a111fd8bb9ed5a79346d60470b71f76b81759e3a6012e6e5e1f2a7c22efc"
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "system-one:jev-gr",
+            "foundation-models:llm2jev"
+          ],
+          "summary": "补入jev-gr原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。",
+          "source_revisions": {
+            "system-one:jev-gr": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+            "foundation-models:llm2jev": "5fb8241b7b4af53bfcef2035c9ab72427d02fafaf7ef86cc180484a92f681019"
           }
         }
       ]

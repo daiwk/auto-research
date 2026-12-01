@@ -7,7 +7,7 @@ hide:
 
 # DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？
 
-[搜广推](../index.md) · 更新 2026-11-30 · 78 篇主题资料 / 10 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-01 · 80 篇主题资料 / 12 篇重点对照
 
 比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。
 
@@ -35,6 +35,8 @@ hide:
 | [LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation](../../../recommendation-components/2611.32590-lazunirec/README.md) · [原始来源](https://arxiv.org/abs/2611.32590v1)<br>章节：与已有方法的关系、结果、负控与边界 | 执行Eq7低秩任务投影、Eq10/11 sparse shared/private输出组合、Eq12–14 EMA evidence/相对权重/停止梯度及Eq15–17请求内MaxSim/KL，并用真实autograd验证参数路径。输入router scores/expert outputs/已探测gradient与interest probabilities是显式张量，不虚构未给细节的条件router或概率头。未实现完整Transformer/RMSNorm/attention mask、embedding、场景数据管线、expert网络、MoE z-loss、训练调度与部署；因此不是完整模型、正式benchmark或Evolve算子。 | OneTrans-V2用阶段隔离token共享因果用户上下文，精排向预排传递中心化logits/sigmoid信号；LazUnirec关注召回与排序的梯度冲突，用task-private LoRA/expert及方向可靠性区分更新，并向检索蒸馏请求内softmax分布。共享上下文不等于所有参数完全共用，独立任务参数也不自动保证梯度正交。旧OneTrans-V2公开MovieLens链路是concept demo，本批则只验局部算子，不能比较二者的代理能力分数。 |
 | [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../../recommendation-components/2611.33628-camar/README.md) · [原始来源](https://arxiv.org/abs/2611.33628v1)<br>章节：与已有方法的关系、结果、负控与边界 | 只实现给定per-domain state/candidate张量上的Eq5–7、9–15：真实两层PCN、双线性factor、单层active-only MHA、域gate/classifier、GRL、正交和sampled-softmax。没有多模态encoder、RQ-VAE/语义码本、item/history backbone、Eq8 task-level冷启动Lcf、完整LTN或三阶段训练器；因此不宣称完整CAMAR。bias-free factor、MHA细节/MLP隐藏宽度等原文未唯一给出，显式采用本地参考配置。 | LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调权；CAMAR对song/playlist/podcast域显式拆invariant/specific，并只让invariant跨域。前者主要控制共享参数更新冲突，后者同时限制表示流动和域可辨识性。梯度稳定不等于域不变，内积正交也不等于统计独立；两者的私有数据与本地合成诊断都不能支持直接胜负比较。 |
 | [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../../recommendation-components/2511.21095-tesr/README.md) · [原始来源](https://arxiv.org/abs/2511.21095v3)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与资源决定 | 保留生产双塔，按action精确ID与候选到共享history的HSTU交互互补，以请求级复用/fusedkernel/AOT实现ESR服务；本地只读审查。 | SIM先搜索相关子历史减少精建模输入；TESR复用候选无关history编码并优化候选相关执行。共享K/V不消除NLd算术，模型核QPS下降与服务QPS上升可同时发生。 |
+| [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../../recommendation-components/2611.40289-omniprerank/README.md) · [原始来源](https://arxiv.org/abs/2611.40289v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
+| [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [原始来源](https://arxiv.org/abs/2611.40710v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 每个view的FFN权重分解为中心乘相对offset，训练时共享中心以耦合view更新，服务前精确折叠为独立FFN；本地实现GELU前向、有限SGD恒等式与Adagrad后折叠。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
 
 </div>
 
@@ -81,6 +83,18 @@ LazUnirec对召回/排序任务用private LoRA/expert及梯度方向可靠性调
 SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR大量候选下保留双塔，新增action级author-ID精确匹配与候选到固定history的HSTU-derived注意力。它共享history编码和K/V，候选仍各有query，算术仍NLd；融合tile避免NL中间矩阵落盘。不能把它改成softmax或廉价标量打分再声称生产co-design复现。v3Basic模型推理QPS下降36%但端到端replay请求QPS升3.1%，不同协议不能硬比；真实BasicA/B与AdvancedlaunchpackageA/B必须分开归因。完整链路私有logs/weights与服务资产不可得，计算卡数/小时未知；reviewDONE/privateassets并非硬标高成本，也没有本地scorer或GPU结果。
 
 对照来源：[tesr](../../../recommendation-components/2511.21095-tesr/README.md) · [sim](../../../reproductions/2006.05639-sim/README.md)
+
+### 结构统一不自动带来跨阶段续算
+
+OneTransV2统一输入和主干建模，OmniPreRank解决粗精排截断后的前缀重算。前者是模型结构，后者还包含完整状态交接与缓存协议：请求/版本错配、TTL和部分命中都会破坏跨阶段语义。只传浅分会丢掉后续token交互输入，局部命中混排又引入浅深分校准问题。因此本地整包回退和状态等价是机制负控，不是生产吞吐或CTR验证；两篇原文服务数字不能与CPU计费式直接比较。
+
+对照来源：[omniprerank](../../../recommendation-components/2611.40289-omniprerank/README.md) · [onetrans-v2](../../../reproductions/2609.28589-onetrans-v2/README.md)
+
+### 前向独立与训练耦合可以同时成立
+
+RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享center、通过offset保留差异，最后折叠回同一类独立FFN。因此前向等价不表示训练等价：view梯度会经center影响其他view，而且有限SGD展开有二阶交叉项。Adagrad的状态又不同，不能挪用SGD公式冒称准确更新。局部GELU与折叠测试只证明算子约束；作者线上p<.20业务门槛、非p<.05及Taobao-UB回退必须保留，不能从形式耦合推断能力必胜。
+
+对照来源：[cc-rankmixer](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -166,9 +180,37 @@ SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR�
 
     对照来源：[tesr](../../../recommendation-components/2511.21095-tesr/README.md) · [sim](../../../reproductions/2006.05639-sim/README.md)
 
+### OmniPreRank和OneTransV2都强调统一，区别在哪里？ {#cross-cross-dec01-omniprerank}
+
+??? note "展开答案与例子"
+
+    **答案：** OneTransV2统一推荐输入和主干交互；OmniPreRank在粗排截断与后续精排之间复用前缀计算和完整状态。两者可以在不同层次组合，但一个统一backbone不会自动提供请求版本、TTL及整包回退协议。
+
+    **教学例子：** 教学例：同一个Transformer被两个独立进程从头调用两次，结构统一但没有续算复用。
+
+    对照来源：[omniprerank](../../../recommendation-components/2611.40289-omniprerank/README.md) · [onetrans-v2](../../../reproductions/2609.28589-onetrans-v2/README.md)
+
+### 与RankMixer相比，新意在前向token mixing还是优化耦合？ {#cross-cross-dec01-cc-rankmixer}
+
+??? note "展开答案与例子"
+
+    **答案：** 主要在独立FFN的训练参数化及有效更新耦合，不是把无参数token mixing换成attention。折叠后的FFN与普通独立FFN可前向等价，但训练轨迹受跨view中心梯度影响。
+
+    **教学例子：** 教学例：view0的梯度通过center影响view1的有效权重；普通独立FFN不具有这条参数更新路径。
+
+    对照来源：[cc-rankmixer](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-01** · 补入cc-rankmixer原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。
+
+涉及：[cc-rankmixer](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
+
+**2026-12-01** · 补入omniprerank原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。
+
+涉及：[omniprerank](../../../recommendation-components/2611.40289-omniprerank/README.md) · [onetrans-v2](../../../reproductions/2609.28589-onetrans-v2/README.md)
 
 **2026-11-30** · 保护补录Meta2025原始首发的TESRv3修订，核真实两组生产A/B并限制Advanced包归因；区分SIM检索压缩与TESR执行复用、模型/服务QPS。私有资产不可得终态未复现，成本未知，无本地代码/指标。
 
@@ -198,7 +240,7 @@ SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR�
 
 覆盖 73 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 78 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 80 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -280,6 +322,8 @@ SIM先以候选检索终身历史子集，再做精确兴趣读取；TESR在ESR�
 - [LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation](../../../recommendation-components/2611.32590-lazunirec/README.md)
 - [Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation](../../../recommendation-components/2611.33628-camar/README.md)
 - [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../../recommendation-components/2511.21095-tesr/README.md)
+- [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../../recommendation-components/2611.40289-omniprerank/README.md)
+- [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../../recommendation-components/2611.40710-cc-rankmixer/README.md)
 
 </details>
 

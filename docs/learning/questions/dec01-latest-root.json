@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:omniprerank": {
+      "questions": [
+        {
+          "id": "full-state-not-score",
+          "level": "basics",
+          "question": "粗排已经有score，为什么还要交接完整隐藏状态？",
+          "answer": "深层块的输入是token状态，不是score或均值向量。压缩成score会丢失供后续交互使用的各token信息。完整状态只针对保留候选交接，才能跳过已做过的前缀。",
+          "example": "教学例：两个4token状态均值相同，后续非线性块的输出仍可不同；score相同并不允许互换状态。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "whole-package-cache-miss",
+          "level": "mechanism",
+          "question": "缓存部分命中时为什么整包回退？",
+          "answer": "未经校准的浅分与深分不在同一排序口径，局部混排会改变决策。接口在身份、版本、TTL或候选任一失败时返回外部给定的整包浅分，且不调用suffix。",
+          "example": "教学例：10个候选只命中9个，不将9个深分和1个浅分直接排序。单个候选能续算不等于整个请求已合法交接。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "reuse-versus-unified-backbone",
+          "level": "comparison",
+          "question": "OmniPreRank和OneTransV2都强调统一，区别在哪里？",
+          "answer": "OneTransV2统一推荐输入和主干交互；OmniPreRank在粗排截断与后续精排之间复用前缀计算和完整状态。两者可以在不同层次组合，但一个统一backbone不会自动提供请求版本、TTL及整包回退协议。",
+          "example": "教学例：同一个Transformer被两个独立进程从头调用两次，结构统一但没有续算复用。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "work-not-latency",
+          "level": "implementation",
+          "question": "复用工作量减少能直接当GPU吞吐提升吗？",
+          "answer": "不能。计费式只数前缀和后缀工作，没有传输、排队、cache容量或kernel效率。本地CPU教学块验证状态等价与回退，不包含EST/LCA训练或生产RPC。三seed不能把作者Pro5000测速变成本地结果。",
+          "example": "教学例：保存全状态能省计算，但若网络传输慢，P99仍可能更差；必须真实服务测量。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "recommendation:cc-rankmixer": {
+      "questions": [
+        {
+          "id": "coupled-training-independent-serving",
+          "level": "basics",
+          "question": "CC-RankMixer是不是把独立FFN改成一个共享FFN？",
+          "answer": "不是。共享的是训练参数center，各view仍有offset和不同有效权重。服务前可将center与offset折叠回独立权重，前向结构仍是per-view FFN。",
+          "example": "教学例：中心权重2、两个offset为0与.5，有效权重为2与3，而非两个view都用2。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "finite-sgd-cross-term",
+          "level": "mechanism",
+          "question": "为什么有限SGD变化不能漏掉二阶交叉项？",
+          "answer": "center与offset同一步都改变，二者乘积展开必有学习率乘积项。只保留一阶是近似，不是任意有限步的恒等式；Adagrad还带独立累积状态，不能直接套SGD推导。",
+          "example": "教学例：标量center2、offset0、梯度1、双学习率.1，有效新权重1.9×.8=1.52；一阶变化-.5会误得1.5。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "rankmixer-training-reparameterization",
+          "level": "comparison",
+          "question": "与RankMixer相比，新意在前向token mixing还是优化耦合？",
+          "answer": "主要在独立FFN的训练参数化及有效更新耦合，不是把无参数token mixing换成attention。折叠后的FFN与普通独立FFN可前向等价，但训练轨迹受跨view中心梯度影响。",
+          "example": "教学例：view0的梯度通过center影响view1的有效权重；普通独立FFN不具有这条参数更新路径。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "business-threshold-not-five-percent",
+          "level": "implementation",
+          "question": "论文线上p值和本地折叠测试分别说明什么？",
+          "answer": "线上两指标p=.1169/.1575满足作者p<.20业务阈值，但不满足p<.05，未披露序贯校正。本地验证GELU前向、梯度恒等式及Adagrad后精确折叠，不验证统计显著线上收益或完整推荐训练。",
+          "example": "教学例：折叠误差接近浮点零不等于时长提升7.41%已由本地复现；两者测量对象不同。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "recommendation:mt-star": {
+      "questions": [
+        {
+          "id": "semantic-match-not-serviceable",
+          "level": "basics",
+          "question": "为什么本地生活生成推荐还需要地理约束？",
+          "answer": "语义ID相近的商户可能超出用户当前履约范围。MT-STAR同时建模语义和时空信息，并以地理负项约束不合适候选；不能只靠语义相似度保证服务可达。",
+          "example": "教学例：两家相同菜系餐厅相距很远，远处餐厅语义匹配但可能不能配送。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "path-versus-first-divergence",
+          "level": "mechanism",
+          "question": "路径信用与首分叉token信用为什么分开？",
+          "answer": "错误路径整体可能劣于正路径，但首个离开合法正前缀的token才是分支选择的直接责任点。路径信用广播到整条路径，token信用只归给首分叉；二者从冻结旧策略算出，不能在当前actor更新中穿透反向。",
+          "example": "教学例：正码(1,2,3)、负码(1,4,5)在第二位首次分叉，token信用不再追加到第三位5。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "tiger-versus-bgpo",
+          "level": "comparison",
+          "question": "TIGER的semantic ID与MT-STAR的BGPO是一回事吗？",
+          "answer": "TIGER重点是内容量化ID和生成检索。MT-STAR还引入本地生活时空构造、课程及分支级偏好优化。复用semantic ID概念不意味着TIGER已有首分叉信用或地理GA，也不能用本地loss值比较两者召回能力。",
+          "example": "教学例：固定同一个ID序列，替换loss可以改变优化目标而不改变ID本身；完整效果仍需同协议训练比较。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "geo-denominator-and-prefix-sharing",
+          "level": "implementation",
+          "question": "本地实现为什么强调GA分母和共享prefix？",
+          "answer": "GA除以全部有效地理候选，不只除越界数量，正样本豁免。相同因果prefix也必须对应相同actor分布，否则独立路径数值不是一个策略。测试仅验证这些loss/梯度约束，未训练0.5B模型。",
+          "example": "教学例：4个有效负候选仅1个越界时，把惩罚除1而非4会放大4倍；不能当无害实现差异。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    },
+    "system-one:jev-gr": {
+      "questions": [
+        {
+          "id": "academic-decision-application",
+          "level": "basics",
+          "question": "为什么Jev-GR放在JEV决策模型应用而非工业线上论文？",
+          "answer": "固定v1是高校作者的生成推荐离线研究，没有生产A/B。收录依据是决策模型结构应用，不降低工业搜广推线上门槛；不能把标题里的recommendation当上线证据。",
+          "example": "教学例：公开离线Recall提升可以支持新方法讨论，但不等于已经在真实用户流量上部署。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "normalize-before-seen-filter",
+          "level": "mechanism",
+          "question": "为什么先对合法子节点归一化，再过滤已见分支？",
+          "answer": "seen过滤只剔除不能返回的路径，不重新分配模型概率。若先过滤再softmax，某前缀下已见分支多就会抬高剩余分支概率，从而改变不同前缀的商品排序。",
+          "example": "教学例：前缀A质量.6，两个等概率子分支之一已见；合法剩余叶质量仍.3，不应重归一化变.6压过质量.4的前缀B。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "llm2jev-typed-readout",
+          "level": "comparison",
+          "question": "Jev-GR与LLM2Jev都改读出，优化对象一样吗？",
+          "answer": "不一样。LLM2Jev围绕决策模型的目标读出与转换；Jev-GR把输出类型收窄为catalog合法semantic ID，并按分叉位置计loss。可共享决策模型背景，但catalog trie约束、碰撞suffix和seen过滤是任务接口，不是通用文本生成能力。",
+          "example": "教学例：给定三个catalog商品，合法路径只覆盖这三个ID；能稳定解码不意味着能回答任意开放问题。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        },
+        {
+          "id": "fork-example-mean",
+          "level": "implementation",
+          "question": "不同样本分叉数不同时为什么不能全局token平均？",
+          "answer": "Eq9先按每个样本分叉数平均再batch平均，使每个样本权重相同。全局token平均会让分叉多的样本权重更大。singleton概率应为1，本地拒绝它的非零log概率；外部教学logits不等于已加载2B模型。",
+          "example": "教学例：两样本分叉负log和1/0.8、分叉数2/1，逐样本均值为(.5+.8)/2=.65，全局为1.8/3=.6。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-01"
+        }
+      ]
+    }
+  }
+}

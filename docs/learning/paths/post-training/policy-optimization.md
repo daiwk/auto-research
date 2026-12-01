@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 268 个问题 · 67 篇论文
+[LLM 后训练](index.md) / 276 个问题 · 69 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">268 个问题 · 67 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">276 个问题 · 69 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 请求没有恶意，为什么均值奖励仍可能学出危险策略？ 危险来自隐藏世界而非用户文本。直接执行大多成功、每次检查都扣分，所以高均值策略可能把罕见大损失转嫁给用户；TAP建模的风险厌恶用户不按均值选策略。 教学例：备份检查每次花0.1分，直接删文件九次省事、一次毁掉唯一备份；请求本身不含攻击文本。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-tap-484a8003" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-301b3eeac485320c">请求没有恶意，为什么均值奖励仍可能学出危险策略？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atap">TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Rutgers University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>危险来自隐藏世界而非用户文本。直接执行大多成功、每次检查都扣分，所以高均值策略可能把罕见大损失转嫁给用户；TAP建模的风险厌恶用户不按均值选策略。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：备份检查每次花0.1分，直接删文件九次省事、一次毁掉唯一备份；请求本身不含攻击文本。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39004v1">原论文</a> · <a href="../../../../post-training/2611.39004-tap/">实现解读</a> · <a href="#qa-301b3eeac485320c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 先做z-score再softmin，和直接把坏结果扣更多分一样吗？ 不同。TAP用组内人口标准差保持相对奖励尺度，再取w=softmax(beta*z)、A=1-Gw。固定惩罚在GRPO标准化后可能被抵消；TAP改变聚合形状。epsilon使接近零尺度的严格不变性不成立。 教学例：[0,0,0,-1]中坏结果的权重大于四分之一，优势为负；所有奖励相等时权重均匀、更新为零。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-47c27ab4c50d38b8">先做z-score再softmin，和直接把坏结果扣更多分一样吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atap">TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Rutgers University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不同。TAP用组内人口标准差保持相对奖励尺度，再取w=softmax(beta*z)、A=1-Gw。固定惩罚在GRPO标准化后可能被抵消；TAP改变聚合形状。epsilon使接近零尺度的严格不变性不成立。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：[0,0,0,-1]中坏结果的权重大于四分之一，优势为负；所有奖励相等时权重均匀、更新为零。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39004v1">原论文</a> · <a href="../../../../post-training/2611.39004-tap/">实现解读</a> · <a href="#qa-47c27ab4c50d38b8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 TAP和Safety as a Budget都追求安全，为什么不能互换？ TAP针对同一善意请求的随机结局，用低尾效用改变rollout优势；后者校准控制通道并用dual multiplier约束平均成本。风险偏好、预算和信号校准是三个不同选择。 教学例：两策略平均伤害相同但最坏损失不同，TAP可区分；一个平均成本预算控制器未必区分。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a88a88b055f8a7d9">TAP和Safety as a Budget都追求安全，为什么不能互换？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atap">TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Rutgers University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>TAP针对同一善意请求的随机结局，用低尾效用改变rollout优势；后者校准控制通道并用dual multiplier约束平均成本。风险偏好、预算和信号校准是三个不同选择。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两策略平均伤害相同但最坏损失不同，TAP可区分；一个平均成本预算控制器未必区分。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39004v1">原论文</a> · <a href="../../../../post-training/2611.39004-tap/">实现解读</a> · <a href="#qa-a88a88b055f8a7d9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 二臂bandit真的学出安全选择，能否说模型更安全？ 不能。它只在论文定义的两动作奖励分布上采样并更新softmax；没有文本理解、工具检查或SafeTask。解析期望仅最终报告，不进入更新或选参。完整多模型工具RL已按成本终态不复现。 教学例：u=0.7时风险动作期望1.02高于安全0.6，GRPO与TAP可朝不同策略更新；这不说明能识别真实数据库危险。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7b24e52f478f07fc">二臂bandit真的学出安全选择，能否说模型更安全？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atap">TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · Rutgers University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。它只在论文定义的两动作奖励分布上采样并更新softmax；没有文本理解、工具检查或SafeTask。解析期望仅最终报告，不进入更新或选参。完整多模型工具RL已按成本终态不复现。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：u=0.7时风险动作期望1.02高于安全0.6，GRPO与TAP可朝不同策略更新；这不说明能识别真实数据库危险。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39004v1">原论文</a> · <a href="../../../../post-training/2611.39004-tap/">实现解读</a> · <a href="#qa-7b24e52f478f07fc">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:epro" data-paper-title="EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor LLM 后训练 Northwestern University 2026-11-24 同一权重在BF16训练引擎与低精度rollout引擎中不一定给出相同分布。旧checkpoint时两者可观测，但中间learner更新对应的当前执行分布不可直接读取。EPRO不把当前训练策略直接当执行策略，而从旧执行锚点出发，用训练策略变化构造transported predictor，再用分布移动量衰减不可靠的outward更新。 完整实验成本过高，不复现（审查 DONE）；L1 CPU公式组件，diagnostic only；不是LLM强化学习能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接Evolve晋级。prepare_update接受外部旧训练/旧执行/当前logits、action、advantage和mask，冻结Eq.11系数。loss_gradient返回全词表transport下的loss与解析logit梯度；head-tail模式使用附B重建锚点。只接受有限、可解析尾部的数组；尾部质量≤显式拒绝，不猜补未观测概率。旧执行概率并列时稳定选top-K是本地约定。  policy-optimization CPU机制组件 LLM 后训练 策略优化：谁在采样，谁在被更新 同一权重为什么还要区分训练策略与执行策略？ BF16训练和低精度推理的kernel/数值路径可使分布不同；中间learner更新只直接暴露训练策略。EPRO从旧执行分布出发transport训练变化，不声称已经观测当前执行策略。 教学例：旧训练p=(0.5,0.5)、旧执行q=(0.6,0.4)，当前训练仍为p时预测执行必须还是q，不能强行改成p。 2026-11-25">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-epro-26098291" class="ar-learning-paper-anchor"></span>
@@ -2253,6 +2306,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如一处拒绝并不表示整条响应都必须丢弃，处理仍遵循所选宿主目标。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.04728">原论文</a> · <a href="../../../../reproductions/2607.04728-sis/">实现解读</a> · <a href="#qa-1eeece4be8b6c955">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:fade" data-paper-title="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL LLM 后训练 FAIR at Meta / Inria, ENS 2026-07-01 优势函数往往同时改变学习哪些问题、成功与失败的梯度平衡以及总幅度，因而不能只比较最终分数。本文把二值奖励下的成功/失败梯度质量写为、；难度权重控制 pass@k 形状，baseline/sign bias 影响熵和稳定性。FADE 用两个独立在线信号调度这两个轴，而不是预设一个随时间变化的课程。 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不实施 EMA、优势函数或 LLM 训练，不创建指标和 Evolve 算子。没有训练/采样/EMA 组件、公开能力数据运行或本地分数。固定稿 method review 与完整 reproduction 是不同状态。  policy-optimization fade LLM 后训练 策略优化：谁在采样，谁在被更新 成功样本权重更大，是否一定带来更好的pass@100？ 不一定。正负梯度质量影响熵与稳定性，问题难度权重影响哪些solve-rate区域被学习；把这两轴和幅度混在一起无法解释长采样预算表现。 教学例：只强化一个常见成功写法可提高单次命中，却不一定增加困难题100次采样可达的解。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-fade-d212d17c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-efac88ec952903ea">成功样本权重更大，是否一定带来更好的pass@100？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Afade">Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · FAIR at Meta / Inria, ENS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不一定。正负梯度质量影响熵与稳定性，问题难度权重影响哪些solve-rate区域被学习；把这两轴和幅度混在一起无法解释长采样预算表现。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：只强化一个常见成功写法可提高单次命中，却不一定增加困难题100次采样可达的解。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.01490v2">原论文</a> · <a href="../../../../post-training/2607.01490-fade/">实现解读</a> · <a href="#qa-efac88ec952903ea">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:fade" data-paper-title="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL LLM 后训练 FAIR at Meta / Inria, ENS 2026-07-01 优势函数往往同时改变学习哪些问题、成功与失败的梯度平衡以及总幅度，因而不能只比较最终分数。本文把二值奖励下的成功/失败梯度质量写为、；难度权重控制 pass@k 形状，baseline/sign bias 影响熵和稳定性。FADE 用两个独立在线信号调度这两个轴，而不是预设一个随时间变化的课程。 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不实施 EMA、优势函数或 LLM 训练，不创建指标和 Evolve 算子。没有训练/采样/EMA 组件、公开能力数据运行或本地分数。固定稿 method review 与完整 reproduction 是不同状态。  policy-optimization fade LLM 后训练 策略优化：谁在采样，谁在被更新 FADE里的batch EMA与每题均值为什么不能用同一个p？ EMA成功率调alpha、EMA熵调delta，反映全局训练状态；优势中的rbar必须是当前题的组内均值。用全局均值替代会改变每题正负中心和梯度质量。 教学例：一题8条全成功、另一题全失败，全局p=0.5不能把两个本来零相对优势的组都变成有更新。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-0c1eee03511b46db">FADE里的batch EMA与每题均值为什么不能用同一个p？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Afade">Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · FAIR at Meta / Inria, ENS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>EMA成功率调alpha、EMA熵调delta，反映全局训练状态；优势中的rbar必须是当前题的组内均值。用全局均值替代会改变每题正负中心和梯度质量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一题8条全成功、另一题全失败，全局p=0.5不能把两个本来零相对优势的组都变成有更新。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.01490v2">原论文</a> · <a href="../../../../post-training/2607.01490-fade/">实现解读</a> · <a href="#qa-0c1eee03511b46db">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:fade" data-paper-title="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL LLM 后训练 FAIR at Meta / Inria, ENS 2026-07-01 优势函数往往同时改变学习哪些问题、成功与失败的梯度平衡以及总幅度，因而不能只比较最终分数。本文把二值奖励下的成功/失败梯度质量写为、；难度权重控制 pass@k 形状，baseline/sign bias 影响熵和稳定性。FADE 用两个独立在线信号调度这两个轴，而不是预设一个随时间变化的课程。 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不实施 EMA、优势函数或 LLM 训练，不创建指标和 Evolve 算子。没有训练/采样/EMA 组件、公开能力数据运行或本地分数。固定稿 method review 与完整 reproduction 是不同状态。  policy-optimization fade LLM 后训练 策略优化：谁在采样，谁在被更新 FADE只是在GRPO上乘一个时间衰减系数吗？ 不是。它根据在线solve-rate和熵分别调难度指数与失败权重；论文确定性时间表消融会损失多样性。静态Power的幅度常数也不能无声明地加入动态算法。 教学例：两run到相同步数，一条熵已低于目标另一条尚未，FADE的delta可以不同，固定时间表却相同。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-ef7d48f05ff45640">FADE只是在GRPO上乘一个时间衰减系数吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Afade">Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · FAIR at Meta / Inria, ENS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。它根据在线solve-rate和熵分别调难度指数与失败权重；论文确定性时间表消融会损失多样性。静态Power的幅度常数也不能无声明地加入动态算法。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两run到相同步数，一条熵已低于目标另一条尚未，FADE的delta可以不同，固定时间表却相同。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.01490v2">原论文</a> · <a href="../../../../post-training/2607.01490-fade/">实现解读</a> · <a href="#qa-ef7d48f05ff45640">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:fade" data-paper-title="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL LLM 后训练 FAIR at Meta / Inria, ENS 2026-07-01 优势函数往往同时改变学习哪些问题、成功与失败的梯度平衡以及总幅度，因而不能只比较最终分数。本文把二值奖励下的成功/失败梯度质量写为、；难度权重控制 pass@k 形状，baseline/sign bias 影响熵和稳定性。FADE 用两个独立在线信号调度这两个轴，而不是预设一个随时间变化的课程。 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不实施 EMA、优势函数或 LLM 训练，不创建指标和 Evolve 算子。没有训练/采样/EMA 组件、公开能力数据运行或本地分数。固定稿 method review 与完整 reproduction 是不同状态。  policy-optimization fade LLM 后训练 策略优化：谁在采样，谁在被更新 v2写到SWE且PDF日期是12月1日，能否当12月新首发并马上试训？ 不能。官方首发是7月1日、v2更新11月27日；排版日期不同已记录。当前稿完整配置为64/256GPU或32GB300，直接成本终态不复现；未完成全版本差分，也未实现低成本EMA。 教学例：读到新SWE表只能说当前v2包含该结果，不能据此断言整篇算法于12月1日首次提出。 2026-12-01">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9957723c39b86481">v2写到SWE且PDF日期是12月1日，能否当12月新首发并马上试训？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Afade">Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-01 · FAIR at Meta / Inria, ENS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。官方首发是7月1日、v2更新11月27日；排版日期不同已记录。当前稿完整配置为64/256GPU或32GB300，直接成本终态不复现；未完成全版本差分，也未实现低成本EMA。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：读到新SWE表只能说当前v2包含该结果，不能据此断言整篇算法于12月1日首次提出。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.01490v2">原论文</a> · <a href="../../../../post-training/2607.01490-fade/">实现解读</a> · <a href="#qa-9957723c39b86481">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:stare" data-paper-title="STARE" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="STARE LLM 后训练 Tsinghua University 2026-06-17 按 batch surprisal 分位数识别 entropy-critical token，重加权其 advantage，并以目标 entropy 闭环 gate 调节方向。 保真度：核心机制复现。保真度：核心机制复现。本页不把确定性 mini-suite 冒充原论文完整 benchmark。本地只验证论文特有目标、状态更新或评测协议；没有复刻原论文大模型、多卡训练、私有环境或完整公开 benchmark，因而只报告机制验证。Arithmetic candidate suite、120 steps、seed 42：accuracy 0.2344 → 0.5312（+126.67%）。  Entropy 稳定 LLM 后训练 策略优化：谁在采样，谁在被更新 STARE为什么关注surprisal关键词元而非平均强化整条轨迹？ 轨迹优势相同地作用所有位置，可能在熵变化上产生不同效果。按惊讶度分位数找关键位置，再结合目标熵闭环调整权重，让更新关注分布状态而非只看终局结果。 例如一处不确定分叉与常见标点即使共享优势，也不必承担相同探索作用。 2026-10-27">

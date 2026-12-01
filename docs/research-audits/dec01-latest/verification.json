@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "local_gates_passed_ci_pending_at_commit",
+  "reviewed_on": "2026-12-01",
+  "ci": "Pending at this commit. Final GitHub check results belong to the verified PR and handoff, not an unverified success claim or a commit loop.",
+  "source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+  "execution": {"cpu_components": 11, "seeds": [42, 43, 44], "elapsed_seconds": 3.688920916058123, "frozen_files": 16, "cuda_paths": 0, "cuda_runs": 0, "full_model_experiments": 0, "paid_api_calls": 0, "supplemental_public_outcome_bytes": 103106, "fixed_replay_seconds": 4.98414708301425},
+  "local_tests": [
+    {"artifact": ".cache/dec01-latest/final-components.xml", "passed": 155, "skipped": 0, "failed": 0, "seconds": 7.790},
+    {"artifact": ".cache/dec01-latest/delivery-tests.xml", "passed": 21, "skipped": 0, "failed": 0, "seconds": 21.354},
+    {"artifact": ".cache/dec01-latest/integration-tests.xml", "passed": 322, "skipped": 0, "failed": 0, "seconds": 69.021}
+  ],
+  "test_count_policy": "Suites overlap and must not be added into a unique-test total. Full repository suite is delegated to required GitHub CI, not claimed as locally run.",
+  "strict_docs": {"result": "passed", "seconds": 78.88, "log": ".cache/dec01-latest/docs-build-final.log", "baseline_info_links": "Existing unrecognized relative directory links are INFO, not new warnings or failures."},
+  "passed_gates": ["compileall", "ruff check src tests scripts", "paper spec check and validate", "project README sync", "fidelity source inventory check", "discovery implementation reconciliation", "GPU evidence validator", "metric schema migration:1306artifacts,0updates", "platform audit", "minimal-install metadata/help/init", "complete English coverage", "changed-page English base gate:e646b857", "reviewed QA and deep generation", "canonical component evidence check", "independent final cross-review", "git diff --check"],
+  "reviewed_inventory_delta": "Exactly3 PairwiseState.observe updates: directional log capitals and observed importance-weighted labels. No new gold-answer/plan reads, no existing inventory entries removed. Inventory refreshed after role/formula review, not treated as capability evidence.",
+  "retained_early_findings": ["Initial execution/source proof and fixed-outcome replay retained in attempt1; independent review required MultiVerse skipped coverage and ADD extreme-logit fixes before final refreeze.", "Interim document regression:1 failed,25 passed, because root display-math delimiters shared lines. XML retained; formatting corrected, same assertions pass in final322-suite.", "Expected new-state-counter inventory change was reviewed before regeneration; checks were not weakened."],
+  "claims": "L1 CPU mechanisms and fixed-outcome reanalysis only.17full high-cost campaigns not reproduced; no model/agent capability or Evolve promotion. Watermark remains2026-11-15."
+}

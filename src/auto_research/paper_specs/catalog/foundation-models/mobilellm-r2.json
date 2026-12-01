@@ -1,0 +1,72 @@
+{
+  "domain": "foundation-models",
+  "key": "mobilellm-r2",
+  "title": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents",
+  "paper_url": "https://arxiv.org/abs/2611.39870v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.39870v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2611.39870v1",
+  "detail_path": "foundation-models/2611.39870-mobilellm-r2/README.md",
+  "first_author": "Changsheng Zhao",
+  "first_author_affiliation": "Meta AI",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.39870v1#page=1",
+  "organizations": [
+    "Meta"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-11-29",
+  "published_at": "2026-11-29T16:55:26Z",
+  "updated_at": "2026-11-29T16:55:26Z",
+  "announced_on": null,
+  "discovered_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "code": "https://huggingface.co/facebook/MobileLLM-R2-2.5B",
+  "code_status": "Author model metadata revision de2f4b43fc62e409848016ee579d19072f93ed12 lists modeling/configuration and vLLM inference code with manual gating; full R2 training-chain code not verified. Old MobileLLM README is not R2 training release.",
+  "adapter": null,
+  "topic": [
+    "training-budget",
+    "mobilellm-r2"
+  ],
+  "priority": "P0",
+  "intake_class": "new_first_release",
+  "implementation_status": "review_only",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_command": null,
+  "evaluation_tier": "review_only",
+  "diagnostic_only": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "成本过高，不复现（审查 DONE）；仅文献审查，不造廉价代理。",
+  "summary": "递归数据混合与bridge数据建立Agent预训练支持，早期校准readiness预测后训练潜力，再以模板/轨迹对齐SFT及学生rollout上的教师KL蒸馏。",
+  "fidelity_note": "Review only: no model, KL fixture, readiness predictor, data mixing, checkpoint download, generation or capability metrics.",
+  "method_source_sha256": "2d17e6ef94dd0d449fa20166cd3832b7281a3d5494e07613046105814d76662c",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.39870v1",
+    "source_location": "See fixed-paper cost section in README and primary review",
+    "basis": "Sections2/5 Table11: >15T-token194-source pool,~2000 CPU-hours/mixing run,50B-token proxies;2.49B student+30B teacher,1.2T pretraining on256GPUs,then128GPU stages with2x105B midtraining and2.4M/8.8M/812K posttraining examples,32k sequence and30k rollouts. Clearly beyond oneA100/A30-or-Mac full campaign; not locally timed.",
+    "model_scale": "2.49B student;30B teacher",
+    "data_scale": ">15T-token pool;1.2T pretraining plus staged data",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，完整实验不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_component_seconds_per_seed_cap": 0
+    }
+  },
+  "readme_sha256": "de9c3a3af73ecb88b45716e750654cd555a061edd5428496f186cbe4baa72bb8"
+}

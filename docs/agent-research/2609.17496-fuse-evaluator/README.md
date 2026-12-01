@@ -9,7 +9,7 @@
 | 论文链接 | [Verifiable Social Reasoning for LLM Assistants](https://arxiv.org/abs/2609.17496) |
 | 公司/机构 | Google Research / Hebrew University of Jerusalem / University of Cambridge（按第一作者署名单位） |
 | 首次公开日期 | 2026-09-15（arXiv v1） |
-| 原文开源代码 | 否：截至 2026-09-16 未找到原作者公开仓库 |
+| 原文开源代码 | 是：[Google Research官方源码](https://github.com/google-research/google-research/tree/2d2ab0b38af27aebc06361ff095b50eacf268ec0/user_mediated_social_reasoning)，2026-11-30 10:51:45 UTC发布commit；2026-12-01核验。此前“截至9月16日未找到”是当时记录；本地未执行上游 |
 | Adapter / 方法 | `fuse-evaluator` |
 | 本地复现代码 | [`src/auto_research/agent_research/latest_20260916.py`](https://github.com/daiwk/auto-research/blob/main/src/auto_research/agent_research/latest_20260916.py) |
 

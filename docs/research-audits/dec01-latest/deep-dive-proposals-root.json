@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "proposals": [
+    {
+      "paper": "recommendation:omniprerank",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:omniprerank": "e4d9a0bc8b085875f8a6e57385bcae801d12a53c133c2a0286ff4ee0f0c222e4",
+        "recommendation:onetrans-v2": "92e6c9f6f31c4d398bc8b963728618f17f0887dab50b5c6d6752d455b382ac4c"
+      },
+      "comparison": {
+        "position": "以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。",
+        "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果与负控"
+        ]
+      },
+      "analysis": {
+        "title": "结构统一不自动带来跨阶段续算",
+        "body": "OneTransV2统一输入和主干建模，OmniPreRank解决粗精排截断后的前缀重算。前者是模型结构，后者还包含完整状态交接与缓存协议：请求/版本错配、TTL和部分命中都会破坏跨阶段语义。只传浅分会丢掉后续token交互输入，局部命中混排又引入浅深分校准问题。因此本地整包回退和状态等价是机制负控，不是生产吞吐或CTR验证；两篇原文服务数字不能与CPU计费式直接比较。",
+        "papers": [
+          "recommendation:omniprerank",
+          "recommendation:onetrans-v2"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-omniprerank",
+        "question": "OmniPreRank和OneTransV2都强调统一，区别在哪里？",
+        "answer": "OneTransV2统一推荐输入和主干交互；OmniPreRank在粗排截断与后续精排之间复用前缀计算和完整状态。两者可以在不同层次组合，但一个统一backbone不会自动提供请求版本、TTL及整包回退协议。",
+        "example": "教学例：同一个Transformer被两个独立进程从头调用两次，结构统一但没有续算复用。",
+        "papers": [
+          "recommendation:omniprerank",
+          "recommendation:onetrans-v2"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "recommendation:omniprerank",
+          "recommendation:onetrans-v2"
+        ],
+        "summary": "补入omniprerank原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Reuse early computation and transfer full hidden states from shallow pre-ranking to deep scoring after truncation. The local boundary is continuation, cache invalidation and whole-package fallback, not production ranking.",
+          "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+        },
+        "analysis": {
+          "title": "Architectural unification does not provide cross-stage continuation",
+          "body": "OneTransV2 unifies inputs and backbone modeling; OmniPreRank addresses prefix recomputation after pre-ranking truncation. Architecture is distinct from full-state transfer and cache contracts: request/revision mismatch, TTL and partial hits can invalidate semantics. Scores lose token inputs, while partial shallow/deep mixing requires calibration. Whole-package fallback and state equality are mechanism controls, not throughput or CTR evidence. Author serving results are not comparable to CPU work accounting."
+        },
+        "question": {
+          "question": "How does reuse differ from OneTransV2's unified backbone?",
+          "answer": "OneTransV2 unifies recommendation inputs and backbone interactions. OmniPreRank reuses prefix computation and full states across truncation and later scoring. These operate at different levels; a unified backbone does not automatically provide request/revision/TTL or fallback contracts.",
+          "example": "Teaching example: two processes can invoke the same Transformer from scratch. The architecture is unified, but computation is not continued."
+        },
+        "update": "Add omniprerank's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    {
+      "paper": "recommendation:cc-rankmixer",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:cc-rankmixer": "bb2567e9182eab66fe9ea22a63ef58f2e1de3449d35ef8ccd2fd0992596cdcf0",
+        "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
+      },
+      "comparison": {
+        "position": "每个view的FFN权重分解为中心乘相对offset，训练时共享中心以耦合view更新，服务前精确折叠为独立FFN；本地实现GELU前向、有限SGD恒等式与Adagrad后折叠。",
+        "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果与负控"
+        ]
+      },
+      "analysis": {
+        "title": "前向独立与训练耦合可以同时成立",
+        "body": "RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享center、通过offset保留差异，最后折叠回同一类独立FFN。因此前向等价不表示训练等价：view梯度会经center影响其他view，而且有限SGD展开有二阶交叉项。Adagrad的状态又不同，不能挪用SGD公式冒称准确更新。局部GELU与折叠测试只证明算子约束；作者线上p<.20业务门槛、非p<.05及Taobao-UB回退必须保留，不能从形式耦合推断能力必胜。",
+        "papers": [
+          "recommendation:cc-rankmixer",
+          "recommendation:rankmixer"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-cc-rankmixer",
+        "question": "与RankMixer相比，新意在前向token mixing还是优化耦合？",
+        "answer": "主要在独立FFN的训练参数化及有效更新耦合，不是把无参数token mixing换成attention。折叠后的FFN与普通独立FFN可前向等价，但训练轨迹受跨view中心梯度影响。",
+        "example": "教学例：view0的梯度通过center影响view1的有效权重；普通独立FFN不具有这条参数更新路径。",
+        "papers": [
+          "recommendation:cc-rankmixer",
+          "recommendation:rankmixer"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "recommendation:cc-rankmixer",
+          "recommendation:rankmixer"
+        ],
+        "summary": "补入cc-rankmixer原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Factor each view's FFN weights into a shared center and relative offsets, coupling training updates while folding exactly into independent FFNs for serving. Local scope covers GELU forward, the finite-SGD identity and post-Adagrad folding.",
+          "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+        },
+        "analysis": {
+          "title": "Independent forward paths can coexist with coupled training",
+          "body": "RankMixer's per-token FFNs preserve feature heterogeneity. CC-RankMixer shares a training center while retaining offsets, then folds back into independent FFNs. Forward equality is not training equality: center gradients couple views, and finite SGD has a second-order cross-term. Adagrad's state differs, so the SGD equation is not its exact update. Local GELU/folding controls establish operators only. Retain the author's p<.20 business threshold, failure to meet p<.05 and Taobao-UB regression; coupling does not guarantee capability gains."
+        },
+        "question": {
+          "question": "Is the change token mixing or optimization coupling relative to RankMixer?",
+          "answer": "It primarily reparameterizes independent FFNs and couples their effective updates; it does not replace parameter-free mixing with attention. Folded FFNs can have identical forward values while training trajectories depend on cross-view center gradients.",
+          "example": "Teaching example: view0's gradient changes the center and therefore view1's effective weight. Ordinary independent FFNs lack that update path."
+        },
+        "update": "Add cc-rankmixer's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    {
+      "paper": "recommendation:mt-star",
+      "target_card": "recommendation/generative-retrieval-reasoning",
+      "source_revisions": {
+        "recommendation:mt-star": "c87dcc22beb1b200061bc25bee05edbc1a1126f52ecbdca9cfc8c87c742e5efe",
+        "recommendation:tiger": "8baf748cca80fb5364e9dd7280b98de93249f38e0f8f6930149c1c64afee63d5"
+      },
+      "comparison": {
+        "position": "生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。",
+        "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果与负控"
+        ]
+      },
+      "analysis": {
+        "title": "语义标识、策略信用与履约约束分属不同层",
+        "body": "TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空构造与课程，再在生成树上区分路径级和首分叉token级偏好信用；GA处理履约范围，不取代语义模型。若负路径每个错误token都反复罚，会改变论文责任归因；若GA只除越界数，会改变候选数量变化下的权重。共享prefix的同一策略约束也必须保持。本地只实现旧策略信用和loss反向，没有RQ-VAE/生成模型训练，不能把loss下降或三seed检查与TIGER召回数字混排。",
+        "papers": [
+          "recommendation:mt-star",
+          "recommendation:tiger"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-mt-star",
+        "question": "TIGER的semantic ID与MT-STAR的BGPO是一回事吗？",
+        "answer": "TIGER重点是内容量化ID和生成检索。MT-STAR还引入本地生活时空构造、课程及分支级偏好优化。复用semantic ID概念不意味着TIGER已有首分叉信用或地理GA，也不能用本地loss值比较两者召回能力。",
+        "example": "教学例：固定同一个ID序列，替换loss可以改变优化目标而不改变ID本身；完整效果仍需同协议训练比较。",
+        "papers": [
+          "recommendation:mt-star",
+          "recommendation:tiger"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "recommendation:mt-star",
+          "recommendation:tiger"
+        ],
+        "summary": "补入mt-star原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Generative local-service retrieval uses path and first-divergence preference credit with clipped PPO, positive NLL and geographic validity. Local scope is fixed-old-policy BGPO credit and actual CPU loss backward.",
+          "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+        },
+        "analysis": {
+          "title": "Semantic identifiers, policy credit and fulfillment are separate layers",
+          "body": "TIGER builds content semantic IDs for generative retrieval. MT-STAR adds local-service spatiotemporal construction and curriculum, then separates path-level and first-divergence token preference credit. GA constrains fulfillment instead of replacing semantic modeling. Penalizing every later wrong token changes attribution; dividing GA only by outliers changes weighting across candidate sets. Identical prefixes must also share one policy. Local old-policy credits and loss backward omit RQ-VAE/generator training, so losses or seed checks are not comparable to TIGER recall."
+        },
+        "question": {
+          "question": "Are TIGER's semantic IDs the same thing as BGPO?",
+          "answer": "TIGER focuses on quantized content IDs and generative retrieval. MT-STAR adds local-service spatiotemporal construction, curriculum and branch-level preference optimization. Shared semantic IDs do not imply first-divergence credit or geographic GA, and local losses cannot rank their recall capability.",
+          "example": "Teaching example: changing a loss on the same ID sequence changes the objective without changing the IDs. Effects still require matched training protocols."
+        },
+        "update": "Add mt-star's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    },
+    {
+      "paper": "system-one:jev-gr",
+      "target_card": "system-one/typed-readout",
+      "source_revisions": {
+        "system-one:jev-gr": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+        "foundation-models:llm2jev": "5fb8241b7b4af53bfcef2035c9ab72427d02fafaf7ef86cc180484a92f681019"
+      },
+      "comparison": {
+        "position": "将决策模型用于catalog语义ID自回归预测：只在catalog分叉位置平均loss，先按全部合法子节点归一化再过滤已见商品；本地不加载Qwen/OpenJev，只实现fork loss和合法beam核。",
+        "tradeoff": "仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "数据协议与代码映射",
+          "结果与负控"
+        ]
+      },
+      "analysis": {
+        "title": "限定输出类型不等于开放生成能力",
+        "body": "LLM2Jev讨论决策模型的转换与读出；Jev-GR把读出限定在catalog semantic ID，分叉loss与合法trie共同确定任务概率。singleton不产生选择信息，故逐样本按分叉计平均；seen过滤不能重新分配概率，否则未见叶跨prefix排序改变。碰撞suffix又必须统一路径深度，不能只修碰撞组。这些是typed-readout接口约束，不是加载OpenJev后自然得到的能力。本地外部logits只检验接口，原文离线提升与工业上线证据、其他LLM2Jev代理结果都不可直接排序。",
+        "papers": [
+          "system-one:jev-gr",
+          "foundation-models:llm2jev"
+        ]
+      },
+      "question": {
+        "id": "cross-dec01-jev-gr",
+        "question": "Jev-GR与LLM2Jev都改读出，优化对象一样吗？",
+        "answer": "不一样。LLM2Jev围绕决策模型的目标读出与转换；Jev-GR把输出类型收窄为catalog合法semantic ID，并按分叉位置计loss。可共享决策模型背景，但catalog trie约束、碰撞suffix和seen过滤是任务接口，不是通用文本生成能力。",
+        "example": "教学例：给定三个catalog商品，合法路径只覆盖这三个ID；能稳定解码不意味着能回答任意开放问题。",
+        "papers": [
+          "system-one:jev-gr",
+          "foundation-models:llm2jev"
+        ]
+      },
+      "update": {
+        "date": "2026-12-01",
+        "papers": [
+          "system-one:jev-gr",
+          "foundation-models:llm2jev"
+        ],
+        "summary": "补入jev-gr原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Apply a decision model to autoregressive catalog IDs: average loss over branching positions, normalize over all legal children before filtering seen items. Local scope is fork loss and constrained beam kernels without Qwen/OpenJev.",
+          "tradeoff": "CPU mechanism boundary only. High-cost complete experiments are not reproduced; do not rank capabilities across protocols."
+        },
+        "analysis": {
+          "title": "A restricted output type is not open-ended generation capability",
+          "body": "LLM2Jev addresses decision-model conversion and readout. Jev-GR restricts readout to catalog IDs, with fork loss and a legal trie defining task probabilities. Singleton transitions carry no choice, motivating per-example fork normalization. Seen filtering must not redistribute probability or reorder unseen leaves across prefixes. Collision suffixes must preserve uniform depth. These typed-readout contracts are not capabilities obtained automatically by loading OpenJev. External local logits check an interface; author offline gains cannot be ranked alongside industrial deployment or other LLM2Jev proxy results."
+        },
+        "question": {
+          "question": "Do Jev-GR and LLM2Jev optimize the same readout?",
+          "answer": "No. LLM2Jev addresses decision-model readout/conversion. Jev-GR narrows output to legal catalog semantic IDs and normalizes loss by forks. The background is shared, but trie constraints, collision suffixes and seen filtering are task interfaces, not general text capability.",
+          "example": "Teaching example: a three-item catalog supports only those three IDs. Stable decoding does not establish open-question answering."
+        },
+        "update": "Add jev-gr's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
+      }
+    }
+  ]
+}

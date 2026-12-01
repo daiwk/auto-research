@@ -118,7 +118,8 @@
         "foundation-models:telescopic-lm",
         "foundation-models:wide",
         "foundation-models:smart-model-routing",
-        "foundation-models:deep-cross-attention"
+        "foundation-models:deep-cross-attention",
+        "foundation-models:step-jepa"
       ]
     },
     {
@@ -177,7 +178,8 @@
         "foundation-models:aimuon",
         "foundation-models:stablekl",
         "foundation-models:udvr",
-        "foundation-models:universal-scaling"
+        "foundation-models:universal-scaling",
+        "foundation-models:mobilellm-r2"
       ]
     },
     {
@@ -329,7 +331,9 @@
         "foundation-models:disco",
         "foundation-models:spot-bench",
         "foundation-models:hfe",
-        "foundation-models:conformal-unlearning"
+        "foundation-models:conformal-unlearning",
+        "foundation-models:pairwise-eprocess-ranking",
+        "foundation-models:seese3"
       ]
     }
   ]

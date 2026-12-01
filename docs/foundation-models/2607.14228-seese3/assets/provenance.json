@@ -1,0 +1,10 @@
+{
+  "source_url": "https://arxiv.org/html/2607.14228v1/figures/teaser_v2.png",
+  "source_sha256": "b7455ff7d3ffcc561707c66a755ee19055f811ce5814ad26ead714676419ee2c",
+  "figure": "Figure 1",
+  "output_file": "paper-figure-01.png",
+  "output_sha256": "b7455ff7d3ffcc561707c66a755ee19055f811ce5814ad26ead714676419ee2c",
+  "transformation": "Unmodified original fixed-HTML asset; PDF image stream failed to render",
+  "reviewed_on": "2026-12-01",
+  "copyright": "Original authors"
+}

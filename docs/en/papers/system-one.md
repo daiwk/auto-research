@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation](<https://arxiv.org/abs/2611.41084v1>) | 2026-11-30 | [English](../../system-one/2611.41084-jev-gr/README-en.md) · [Chinese](../../system-one/2611.41084-jev-gr/README.md) |
 | [Stop Going in Circles:Loop-Triggered Routing for System 1 Decision Agents](<https://arxiv.org/abs/2611.25363v1>) | 2026-11-19 | [English](../../system-one/2611.25363-looproute/README-en.md) · [Chinese](../../system-one/2611.25363-looproute/README.md) |
 | [Jeveration: System One Models Now Generate](<https://arxiv.org/abs/2611.24738v1>) | 2026-11-18 | [English](../../system-one/2611.24738-jeveration/README-en.md) · [Chinese](../../system-one/2611.24738-jeveration/README.md) |
 | [EgoJev: Finding Evidence in Egocentric Video by Reading VLM Decisions](<https://arxiv.org/abs/2611.24616v1>) | 2026-11-18 | [English](../../system-one/2611.24616-egojev/README-en.md) · [Chinese](../../system-one/2611.24616-egojev/README.md) |

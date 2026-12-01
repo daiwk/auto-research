@@ -1,0 +1,73 @@
+{
+  "domain": "post-training",
+  "key": "tap",
+  "title": "TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training",
+  "paper_url": "https://arxiv.org/abs/2611.39004v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.39004v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2611.39004v1",
+  "detail_path": "post-training/2611.39004-tap/README.md",
+  "first_author": "Bowen Dong",
+  "first_author_affiliation": "Rutgers University",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.39004v1#page=1",
+  "organizations": [
+    "Rutgers University",
+    "Meta"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-11-28",
+  "published_at": "2026-11-28T17:43:50Z",
+  "updated_at": "2026-11-28T17:43:50Z",
+  "announced_on": null,
+  "discovered_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "code": null,
+  "code_status": "Fixed v1 and bounded title searches found no independently verified author method repository; not asserted definitely unreleased.",
+  "adapter": null,
+  "topic": [
+    "policy-optimization",
+    "tap"
+  ],
+  "priority": "P0",
+  "intake_class": "new_first_release",
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.post_training.tap.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.post_training.tap import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "成本过高，完整实验不复现（审查 DONE）；独立有界CPU核不替代完整能力链。",
+  "summary": "组内人口标准化奖励后以负温度softmin构造1-Gw优势；本地仅等概率组公式与AppendixD合成二臂采样策略梯度。",
+  "fidelity_note": "CPU-only NumPy Eq9/10 and sampled synthetic two-choice bandit, not LLM/SafeTask capability. No importance-weighted CAPE extension, PPO, tools, classifier, gold plans or Evolve.",
+  "method_source_sha256": "4f9a579747ac65635193804a8f626d27688e53711868bef07c362b85ae39b90a",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.39004v1",
+    "source_location": "See fixed-paper cost section in README and primary review",
+    "basis": "AppendixB.3/Table4: 4B/7B/8B models;2 GPUs/run for SafeTask/CAPE and4 for tau-bench;16 requests x32 episodes,20–40steps,up to22–32turns and1024 generated tokens/turn plus warm starts,baselines,ablations and deployment-repeat evaluation. Accelerator type and total hours not stated; full campaign exceeds bounded single-device scope.",
+    "model_scale": "4B–8B models",
+    "data_scale": "SafeTask1295 tasks; CAPE template pairs; tau-bench retail",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，完整实验不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_component_seconds_per_seed_cap": 30
+    }
+  },
+  "readme_sha256": "92beab8c71514ebe66c92503e221cd1a1ad618a1e4e42de7889b3a749cd3ae8f"
+}

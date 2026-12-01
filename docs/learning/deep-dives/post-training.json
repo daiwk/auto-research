@@ -5,7 +5,7 @@
     "preference-and-alignment": {
       "title": "偏好不是一个分数：先确定反馈格式，再选对齐目标",
       "thesis": "DPO、KTO、SimPO、ORPO和IPO主要改变“怎样使用反馈”，CleanRM先处理“反馈是否可信”。参考模型、长度归一化、有限间隔和噪声校正是不同设计轴，不能因都在扩大好坏回答差异就当成同一方法。",
-      "updated": "2026-11-27",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "post-training:clean-rm",
         "post-training:gaw-po",
@@ -40,7 +40,8 @@
         "post-training:confidence-adaptive-granularity",
         "post-training:mpg-dpo",
         "post-training:shpo",
-        "post-training:cafa"
+        "post-training:cafa",
+        "post-training:phygdpo"
       ],
       "axes": [
         "监督单位：同题偏好对、单条满意标签、带噪标签",
@@ -201,6 +202,18 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "post-training:phygdpo",
+          "position": "以真实视频胜者和生成负例组推导PL目标双上界，以物理VLM调权和LoRA共享参考；本轮review-only。",
+          "tradeoff": "DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -292,6 +305,14 @@
           "papers": [
             "post-training:cafa",
             "post-training:probabilistic-autorater"
+          ]
+        },
+        {
+          "title": "分清组目标、采样上界和物理监督来源",
+          "body": "DPO的pairwise隐式奖励形式在PhyGDPO中扩展到真实胜者与生成负例组，再经时间Jensen和alpha/gamma约束的第二上界变成可采样训练。物理VLM影响权重而非制造真实视频的正确性证明，LoRA-SR只共享冻结backbone参数。一个sigmoid核既没有生成flow误差，也没有数据链；作者部署新闻不提供生产AB的量化流量证据。8H100六天主训练及多seed视频采集打分明确高成本终态不复现。",
+          "papers": [
+            "post-training:phygdpo",
+            "post-training:dpo"
           ]
         }
       ],
@@ -416,6 +437,16 @@
           "papers": [
             "post-training:cafa",
             "post-training:probabilistic-autorater"
+          ]
+        },
+        {
+          "id": "cross-dec01-phygdpo",
+          "question": "复用DPO sigmoid和LoRA开关是否就复现PhyGDPO？",
+          "answer": "没有。还需要真实/生成视频组、物理VLM调权、flow误差margin和相应采样；LoRA-SR共享参考backbone只省权重副本，不消除参考前向。",
+          "example": "教学例：小矩阵开关可验证动作/参考两种数值，却不能生成物理正确的足球落脚与球轨迹。",
+          "papers": [
+            "post-training:phygdpo",
+            "post-training:dpo"
           ]
         }
       ],
@@ -585,13 +616,25 @@
             "post-training:cafa": "02b0e8e4e25c58ce6ac51b2d8c883b962840cce23355ce15b84f2170a9a004eb",
             "post-training:probabilistic-autorater": "fe6f7067f554183ee185f524f706a4377ac0b1bd4191c607c03acc6c3acd8057"
           }
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "post-training:phygdpo",
+            "post-training:dpo"
+          ],
+          "source_revisions": {
+            "post-training:phygdpo": "f90bd5123391c22efab91bf46f40b101adf666df2eb2d8917ccea95be24ba173",
+            "post-training:dpo": "a54594bea7a424401714d5eebff0524039aed35495680075243dab7355be9acd"
+          },
+          "summary": "DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
         }
       ]
     },
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-11-25",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -659,7 +702,9 @@
         "post-training:led-edits",
         "post-training:dfrl",
         "post-training:retokenization-update",
-        "post-training:epro"
+        "post-training:epro",
+        "post-training:tap",
+        "post-training:fade"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -859,6 +904,30 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "post-training:tap",
+          "position": "标准化后用softmin重加权随机结局低尾；本地只执行组公式与真实采样的合成二臂bandit。",
+          "tradeoff": "Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "post-training:fade",
+          "position": "以batch成功率和熵的独立EMA调度难度指数与失败质量，逐prompt均值不变；本轮无实现。",
+          "tradeoff": "GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -975,6 +1044,22 @@
           "papers": [
             "post-training:epro",
             "post-training:regularized-score-centering"
+          ]
+        },
+        {
+          "title": "低尾效用与平均成本约束不要混成一个惩罚",
+          "body": "对同一请求随机结局的风险厌恶聚合，和用校准概率控制平均安全预算是不同合同。TAP每组先做人口标准化，再用负温度指数将负优势集中到最差rollout；固定更大penalty可能被GRPO标准差抵消。Safety as a Budget拆分原始排序与映射控制信号。一个bandit能实测两种目标学出不同策略，但不包含危险识别、工具核实或语言能力；双方完整LLM安全训练仍高成本终态不复现。",
+          "papers": [
+            "post-training:tap",
+            "post-training:safety-budget-cgrpo"
+          ]
+        },
+        {
+          "title": "先分正负梯度质量，再问难题是否学得更多",
+          "body": "GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。成功率EMA决定梯度集中在哪个solve-rate区域，熵EMA决定失败权重，不能把当前batch成功率替代逐题均值。更高entropy target也可能导致rank-1更新集中；pass@1与长预算多样性需分别检验。本轮仅固定v2方法审查，没有把新SWE表当算法新首发或声称完成全部版本差分；64/256GPU及32GB300完整实验终态不复现。",
+          "papers": [
+            "post-training:fade",
+            "post-training:grpo"
           ]
         }
       ],
@@ -1130,6 +1215,26 @@
           "papers": [
             "post-training:epro",
             "post-training:regularized-score-centering"
+          ]
+        },
+        {
+          "id": "cross-dec01-tap",
+          "question": "TAP和Safety as a Budget都追求安全，为什么不能互换？",
+          "answer": "TAP针对同一善意请求的随机结局，用低尾效用改变rollout优势；后者校准控制通道并用dual multiplier约束平均成本。风险偏好、预算和信号校准是三个不同选择。",
+          "example": "教学例：两策略平均伤害相同但最坏损失不同，TAP可区分；一个平均成本预算控制器未必区分。",
+          "papers": [
+            "post-training:tap",
+            "post-training:safety-budget-cgrpo"
+          ]
+        },
+        {
+          "id": "cross-dec01-fade",
+          "question": "FADE只是在GRPO上乘一个时间衰减系数吗？",
+          "answer": "不是。它根据在线solve-rate和熵分别调难度指数与失败权重；论文确定性时间表消融会损失多样性。静态Power的幅度常数也不能无声明地加入动态算法。",
+          "example": "教学例：两run到相同步数，一条熵已低于目标另一条尚未，FADE的delta可以不同，固定时间表却相同。",
+          "papers": [
+            "post-training:fade",
+            "post-training:grpo"
           ]
         }
       ],
@@ -1397,6 +1502,30 @@
             "post-training:epro": "66703ac045c4039cf8dc8eb5df856eb2ad7655bf23e2e5cbcf122bab606a4632",
             "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
           }
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "post-training:tap",
+            "post-training:safety-budget-cgrpo"
+          ],
+          "source_revisions": {
+            "post-training:tap": "92beab8c71514ebe66c92503e221cd1a1ad618a1e4e42de7889b3a749cd3ae8f",
+            "post-training:safety-budget-cgrpo": "8d5cbc553888cba6c873ba73acab1ceb14912631efae56688d780e4300fe9abe"
+          },
+          "summary": "Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。 本轮仅CPU L1数学与合成bandit，非模型能力。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "post-training:fade",
+            "post-training:grpo"
+          ],
+          "source_revisions": {
+            "post-training:fade": "b95f7f922702b426860c8f8e9252013bd1d679a0ae1b98d30badc9e3ca3fc9f2",
+            "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
+          },
+          "summary": "GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
         }
       ]
     },
@@ -2198,7 +2327,7 @@
     "student-trajectory-distillation": {
       "title": "轨迹蒸馏：采样者、提案与散度方向分开看",
       "thesis": "“on-policy”描述监督发生在哪些状态，FKL/RKL/JSD描述在这些状态怎样比较分布。GKD和MiniLLM建立这两个轴，DrOPD、AP-OPD再调整纠错位置或强度，Semi-OPD与学习信号诊断则提醒：离线复用和残余损失各有不同含义。 MPOPD再把采样者变成可学习proposal：几何混合是提案target，学生仍向教师做RKL，二者不能混成同一个蒸馏分布。",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "reviewed_papers": [
         "post-training:shuffled-opsd",
         "post-training:specopd",
@@ -2249,7 +2378,8 @@
         "post-training:mrpd-replay",
         "post-training:dwe",
         "post-training:vopd",
-        "post-training:abstention-opsd"
+        "post-training:abstention-opsd",
+        "post-training:add-opd"
       ],
       "axes": [
         "状态来源：教师示范、当前学生、初始学生固定轨迹",
@@ -2420,6 +2550,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "post-training:add-opd",
+          "position": "student topK与tail按teacher/student概率差分区，保留区域质量reverse KL，用stop-gradient最大区域质量加权conditional KL，阻断降权捷径。",
+          "tradeoff": "不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2521,6 +2662,14 @@
           "papers": [
             "post-training:abstention-opsd",
             "post-training:gkd"
+          ]
+        },
+        {
+          "title": "相同reverse KL名字不代表相同梯度",
+          "body": "AbstentionOPSD用完整词表reverse KL和completion等权，改变提示教师与commitment信号；ADD在外部同prefix的student topK+tail中按概率差分区，保留质量校准却以sg(max质量)改变条件项梯度。student小质量的监督屏蔽与直接降权捷径是不同机制，max与detach分别针对它们。丢tail、反转KL或把全部区域detach都会改变算法。CPU核只验证公式和梯度，完整视觉自蒸馏高成本终态不运行。",
+          "papers": [
+            "post-training:add-opd",
+            "post-training:abstention-opsd"
           ]
         }
       ],
@@ -2657,6 +2806,16 @@
           "papers": [
             "post-training:abstention-opsd",
             "post-training:gkd"
+          ]
+        },
+        {
+          "question": "ADD是否只是AbstentionOPSD完整reverse KL的等价拆分？",
+          "answer": "不是。原RKL可按student质量精确拆分，但ADD换成lambda乘sg(max质量)，改变梯度与目标；还用student topK+tail。AbstentionOPSD使用完整词表、提示教师和逐completion等权。",
+          "example": "教学例：同一position的原RKL数值与ADD可不同；把topK重新归一并丢tail，又会变成第三个目标。",
+          "id": "cross-dec01-add-opd",
+          "papers": [
+            "post-training:add-opd",
+            "post-training:abstention-opsd"
           ]
         }
       ],
@@ -2866,6 +3025,18 @@
             "post-training:gkd": "2ab62ef8abeb52d245df7464048bea93a0622c2239fa7baae80261321f6ecd3e"
           },
           "summary": "GKD解决访问状态与散度的独立选择，本篇再固定教师提示与单例集中；full-vocab核不能认证on-policy来源，也不等于弃答能力。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
+        },
+        {
+          "date": "2026-12-01",
+          "papers": [
+            "post-training:add-opd",
+            "post-training:abstention-opsd"
+          ],
+          "source_revisions": {
+            "post-training:add-opd": "617129a45e5ef8c8f8381baf172e19cfabf3ec1eeedc1ec1c1e63145cc61f952",
+            "post-training:abstention-opsd": "163cd98206d15a9c66ee3043274b8e8111511c2a1b263b85c32bb52f0a13c18e"
+          },
+          "summary": "相同reverse KL名字不代表相同梯度。 CPU机制/统计重放不作模型能力证据。"
         }
       ]
     },

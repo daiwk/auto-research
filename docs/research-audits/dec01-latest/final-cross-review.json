@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "reviewer": "independent_google_agent",
+  "status": "passed",
+  "review_kind": "bounded_final_binding_review",
+  "final_source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+  "findings": [],
+  "must_fix_count": 0,
+  "scope": {
+    "accepted_papers": 17,
+    "canonical_specs": 17,
+    "proposal_groups": ["root", "google", "meta", "post"],
+    "chinese_and_english_readmes": 34,
+    "new_bilingual_questions": 68,
+    "deep_updates_including_fuse_documentation_correction": 18,
+    "deep_english_units": 72,
+    "generated_english_browse_catalog_pages": 24,
+    "selected_paper_row_occurrences_in_english_browse_catalogs": 68,
+    "component_metric_wrappers": 11,
+    "frozen_source_paths": 16
+  },
+  "checks": {
+    "canonical_proposals": "PASS: all17 canonical catalog JSON records exactly equal their corresponding reviewed proposal records, with no differing fields.",
+    "manifest_proposals": "PASS: all proposal fields for all17 identities match the generated research manifest.",
+    "readme_bindings": "PASS: all17 Chinese README byte hashes match proposal readme_sha256; all17 adjacent English source-sha256 markers match the current Chinese files.",
+    "paper_information": "PASS: all34 files retain a labeled paper-information section, original publication date and adjacent English-to-Chinese backlink. Canonical identity, institution, code availability and local boundary remain bound through the reviewed proposal/manifest records.",
+    "original_figures": "PASS: all34 files retain the paper-figure marker; all17 referenced figure PNG hashes match their own provenance records. This binding check does not claim a new visual crop or full-PDF review.",
+    "relative_links": "PASS: local Markdown targets in the34 paper documents resolve, including the mechanically added metric links. External URLs were not refetched.",
+    "new_questions": "PASS: all68 integrated questions match the four authored bundles, cover basics/mechanism/comparison/implementation for each paper, and cite existing headings in their own current Chinese README.",
+    "english_question_fingerprints": "PASS: all68 integrated English units equal their authored counterparts, have reviewed=true and exactly match the canonical question_units fingerprint.",
+    "deep_update_bindings": "PASS: all18 proposals have exactly one matching dated integrated update; all involved current README source_revisions match in the proposal and update; all18 primary identities are in reviewed_papers and their selected topic, and all peers belong to the target topic.",
+    "deep_english_fingerprints": "PASS: all72 comparison/analysis/question/update English source units for this batch match current deep_dive_units fingerprints, including the existing FUSE comparison translation replaced in place.",
+    "english_catalog_rows": "PASS: all24 English browse views contain the corresponding selected-paper English sibling links:68 row occurrences, four per accepted paper. Titles/date/code fields follow each view's established schema; compact views need not repeat fields omitted by their Chinese source view.",
+    "final_source_bytes": "PASS: all16 source_sha256 entries match both current working files and bytes read directly from git commit1c2b8e99b9044a9357f6995f149529cd089e310f.",
+    "final_execution_binding": "PASS: current frozen-sources, raw-cpu and hybrid-public-outcomes share the final commit and exact16-path source map. All11 metric wrappers have that exact commit, exact executed_source_sha256 map and exact final raw_runner_artifact_sha256.",
+    "execution_packaging": "PASS: final raw/replay hashes match execution-packaging; each recorded attempt1 artifact still matches its preserved hash. The superseded initial source is not used as final evidence."
+  },
+  "english_catalog_row_distribution": {
+    "agent-research": {"pages": 4, "rows_per_page": 3, "total": 12},
+    "foundation-models": {"pages": 4, "rows_per_page": 4, "total": 16},
+    "multimodal-models": {"pages": 4, "rows_per_page": 1, "total": 4},
+    "post-training": {"pages": 4, "rows_per_page": 5, "total": 20},
+    "reproductions": {"pages": 4, "rows_per_page": 3, "total": 12},
+    "system-one": {"pages": 4, "rows_per_page": 1, "total": 4}
+  },
+  "final_execution_observations": {
+    "source_commit": "1c2b8e99b9044a9357f6995f149529cd089e310f",
+    "cpu_component_elapsed_seconds": 3.688920916058123,
+    "fixed_public_outcome_replay_elapsed_seconds": 4.98414708301425,
+    "interpretation": "Existing final recorded execution only; neither CPU diagnostics nor fixed-outcome replay establishes full-model capability, production A/B reproduction or Evolve eligibility.",
+    "initial_attempt_preserved": true,
+    "current_final_source_used": true
+  },
+  "review_notes": [
+    "The broader literal pattern dollar-sign followed by a number also matches valid math such as 0<alpha,20531654/387420489 and1+T*M. Inspected hits in TAP/PhyGDPO/Hybrid/Step-JEPA are actual delimited mathematics, not unescaped currency defects.",
+    "English browse paper titles intentionally link to adjacent English write-ups, not necessarily directly to original arXiv pages. A direct-paper-link requirement would be a false-positive schema assumption.",
+    "Short Jev-GR browse labels are intentional inherited presentation labels; they resolve to the correct final English document and do not change the canonical paper identity.",
+    "Earlier root-cross-review retains the initial changes_requested history and its resolved formula/locator findings. This final binding review uses the updated final documents rather than those initial fingerprints."
+  ],
+  "limits": {
+    "new_experiments": 0,
+    "diagnostic_reruns": 0,
+    "network_captures": 0,
+    "generators_run": 0,
+    "book_source_bank_or_translation_edits": 0,
+    "only_written_file": "docs/research-audits/dec01-latest/final-cross-review.json",
+    "semantic_review_limit": "This is a final consistency/binding audit, not a fresh full-text scientific review of all17 papers or all captured candidates. Existing primary reviews retain their original bounded scope.",
+    "ci_limit": "Root-owned integration tests were still running; this audit does not assert their completion or CI success."
+  },
+  "conclusion": "No remaining must-fix found in the requested final binding scope. Current final source1c2b8e99, paper/learning/catalog bindings and preserved-attempt packaging are consistent."
+}

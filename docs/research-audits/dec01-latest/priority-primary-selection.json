@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "review_sources": [
+    {
+      "group": "root",
+      "review": "root-primary-review.json",
+      "sha256": "7f8840bb83ddd2b1085f8363fe8525389e32af7b49cc80d879fe135d4be03842"
+    },
+    {
+      "group": "google",
+      "review": "google-primary-review.json",
+      "sha256": "c4081068219304417fb9b39e6df5b2b33da0c6e8fb7796a34d2c4442e75b2b74"
+    },
+    {
+      "group": "meta",
+      "review": "meta-primary-review.json",
+      "sha256": "882668ffea6f7f3f16f400c0e735a896eb89bacd4e3f8f65fe1f6a3b2119940a"
+    },
+    {
+      "group": "post",
+      "review": "post-primary-review.json",
+      "sha256": "1a823b314a9b648977080980df1bb5e53d4a9d8d82f0e9fb7f344cf7e6963a16"
+    }
+  ],
+  "selected_papers": [
+    {
+      "paper": "recommendation:omniprerank",
+      "published_at": "2026-11-30T02:32:44Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.40289v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "recommendation:cc-rankmixer",
+      "published_at": "2026-11-30T08:58:06Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.40710v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "recommendation:mt-star",
+      "published_at": "2026-11-27T06:00:17Z",
+      "announced_on": "2026-11-30",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.36946v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "system-one:jev-gr",
+      "published_at": "2026-11-30T12:48:11Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.41084v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:pairwise-eprocess-ranking",
+      "published_at": "2026-11-26T19:40:31Z",
+      "announced_on": "2026-11-30",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.36603v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:seese3",
+      "published_at": "2026-07-15T18:00:31Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2607.14228v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "agent-research:multiverse-scoring",
+      "published_at": "2026-11-27T18:59:57Z",
+      "announced_on": "2026-11-30",
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.37957v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "agent-research:ids",
+      "published_at": "2026-05-22T00:05:36Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/html/2605.23109v2",
+      "local_scope": null,
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "post-training:tap",
+      "published_at": "2026-11-28T17:43:50Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.39004v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:mobilellm-r2",
+      "published_at": "2026-11-29T16:55:26Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2611.39870v1",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "post-training:fade",
+      "published_at": "2026-07-01T21:39:19Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2607.01490v2",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "multimodal-models:ameli",
+      "published_at": "2023-05-24T05:01:48Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2305.14725v3",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "post-training:phygdpo",
+      "published_at": "2025-12-31T01:19:14Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/pdf/2512.24551v6",
+      "local_scope": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "agent-research:tame",
+      "published_at": "2026-11-30T04:32:21Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/html/2611.40416v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "post-training:hybrid-certified",
+      "published_at": "2026-11-30T12:42:24Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/html/2611.41071v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "post-training:add-opd",
+      "published_at": "2026-11-30T07:07:17Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/html/2611.40583v1",
+      "local_scope": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "paper": "foundation-models:step-jepa",
+      "published_at": "2026-11-30T03:59:21Z",
+      "announced_on": null,
+      "reviewed_version_url": "https://arxiv.org/html/2611.40377v1",
+      "local_scope": null,
+      "full_experiment_status": "not_reproduced_high_cost"
+    }
+  ],
+  "selection_priority": "Verified Google/Meta affiliations, primary method/cost evidence, then industrial production A/B and affordable defining operators.",
+  "industrial_checks": {
+    "omniprerank": "Section5.4 seven-day10%/arm production A/B; resource reduction versus combined LTR+GMV, not LTR alone.",
+    "cc-rankmixer": "Five-day music user-cohort A/B, p=.1169/.1575 and business p<.20 criterion; neither p<.05, no unreported broad-deployment claim.",
+    "mt-star": "Section5.2/Table7 OC+1.74%/UV_CTCVR+.26%,p<.05; undisclosed traffic fraction/duration/control details not invented.",
+    "jev-gr": "Academic SystemOne/JEV application, no production A/B; explicitly not admitted as an industrial exception."
+  },
+  "source_correction": {
+    "paper": "agent-research:fuse-evaluator",
+    "scope": "Author code public at pinned Google monorepo commit; original identity and local executable evidence unchanged."
+  },
+  "source_limits": [
+    "Finite17paper selection, not method review of2983newcaptures or source exhaustion.",
+    "SeeSE3 comes from official source release outside the3541APIpool; original timestamp independently verified.",
+    "Names alone do not establish Google/Meta affiliations. Repo pushes are not new paper counts.",
+    "Meta listing unavailable and one live API-continuity exception are retained, not no-paper evidence.",
+    "Fixed-v1 SeeSE3 full-log/body-frame convention conflicts with initial author implementation; local choice explicitly disclosed.",
+    "ADD fixed HTML/figure read despite PDF transport failure; no complete-PDF or embedded-caption claim."
+  ],
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false
+}
