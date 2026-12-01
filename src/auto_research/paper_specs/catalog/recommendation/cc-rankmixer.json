@@ -48,7 +48,7 @@
   "local_operator": "auto_research.reproductions.cc_rankmixer_components.diagnostic",
   "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.cc_rankmixer_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
   "method_source_sha256": "734f4beccd6963a2845fabb6470e973d6ec926bd109f3a87e502fceae05fdacc",
-  "readme_sha256": "bb2567e9182eab66fe9ea22a63ef58f2e1de3449d35ef8ccd2fd0992596cdcf0",
+  "readme_sha256": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971",
   "cost_assessment": {
     "source": "https://arxiv.org/pdf/2611.40710v1",
     "basis": "§4完整模型1.19B参数（embedding约1.03B、dense约160M）、私有音乐日志、四数据集多baseline/消融与超参矩阵。全文未给总GPU小时或卡数，不推断无法单卡装载；完整研究链路仍成本过高，不复现（审查DONE）。",

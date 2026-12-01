@@ -1,4 +1,4 @@
-<!-- source-sha256: f90bd5123391c22efab91bf46f40b101adf666df2eb2d8917ccea95be24ba173 -->
+<!-- source-sha256: d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d -->
 # PhyGDPO: groupwise physical preferences with real-video winners
 
 [简体中文](README.md)
@@ -39,6 +39,7 @@ flowchart LR
 [![PhyGDPO Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2512.24551v6#page=3)
 
 Fixed v6 page 3, original complete figure/caption, visually reviewed; author copyright, [provenance](assets/provenance.json). No local VLM/data pipeline execution.
+Image from the [original paper](https://arxiv.org/abs/2512.24551v6); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core equations

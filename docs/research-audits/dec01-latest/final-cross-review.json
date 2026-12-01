@@ -58,6 +58,54 @@
     "Short Jev-GR browse labels are intentional inherited presentation labels; they resolve to the correct final English document and do not change the canonical paper identity.",
     "Earlier root-cross-review retains the initial changes_requested history and its resolved formula/locator findings. This final binding review uses the updated final documents rather than those initial fingerprints."
   ],
+  "subsequent_format_recheck": {
+    "reviewed_on": "2026-12-01",
+    "status": "passed_with_nonblocking_language_note",
+    "scope": "Only the requested exact reproduction headings, original-figure credit literals and resulting metadata/learning fingerprints after CI format corrections. The earlier binding snapshot remains above; no new scientific full-text review is claimed.",
+    "format_regression_report": {
+      "path": ".cache/dec01-latest/ci-document-regressions.xml",
+      "sha256": "354bbb8b6416d997f011ddcb7521f123603aba7984d6396725e67ab07f6a13bc",
+      "tests": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_seconds": 25.834,
+      "interpretation": "Read the completed targeted regression XML; this is not a claim that the entire repository suite was rerun or that hosted CI passed."
+    },
+    "checks": {
+      "root_four_reproduction_headings": "PASS: exact Chinese ## 本地复现 and corresponding English ## Local reproduction are present for OmniPreRank, CC-RankMixer, MT-STAR and Jev-GR.",
+      "seventeen_chinese_standard_credits": "PASS: all17 Chinese write-ups contain the standard original-paper source and author-copyright literals, including PhyGDPO.",
+      "canonical_and_manifest_bindings": "PASS: all17 current canonical records exactly equal proposals; all proposal fields match the current manifest.",
+      "current_bilingual_fingerprints": "PASS: all17 current CN byte hashes match their proposals and adjacent English source markers.",
+      "question_fingerprints": "PASS: all68 integrated Chinese questions and English units match authored bundles and canonical question_units hashes.",
+      "deep_update_and_english_fingerprints": "PASS: all18 proposal/update source_revisions match the latest involved README bytes; all72 corresponding English comparison/analysis/question/update source hashes match current deep_dive_units.",
+      "algorithm_source_freeze": "PASS: all16 frozen source files still match current frozen-sources.json at final source commit1c2b8e99b9044a9357f6995f149529cd089e310f. No algorithm or execution record was modified by this review."
+    },
+    "current_document_snapshot_digests": {
+      "serialization": "SHA256 of UTF-8 json.dumps(identity_to_readme_sha256,sort_keys=True,separators=(',',':')) over the17 accepted identities",
+      "chinese_snapshot_map_sha256": "a5858a3793769d46eec28421adb788c0e8f3d2183d820ebd77df39ceb8f98830",
+      "english_snapshot_map_sha256": "407e488fa13f5103d92e10f4fa1c5beb2258ed089d4134c69aaf16650bef6bb4"
+    },
+    "nonblocking_observation": {
+      "kind": "existing_english_caption_language",
+      "papers": ["agent-research:tame", "post-training:hybrid-certified", "post-training:add-opd", "foundation-models:step-jepa"],
+      "note": "These four README-en files retain the Chinese standard source/copyright sentence before their English figure explanation. Attribution is present and the84-test format contract passes; this is a language-presentation note, not a scientific, algorithmic or fingerprint failure. No extra edit is required by this audit.",
+      "resolution": {
+        "status": "resolved",
+        "reviewed_on": "2026-12-01",
+        "scope": "Four figure-credit lines only; no full rebinding or scientific review repeated.",
+        "verified": "All four lines now begin Image from the [original paper], retain their original fixed source URL and English explanation, and state copyright remains with its authors. The Chinese credit prefixes are absent from these figure blocks.",
+        "english_readme_sha256": {
+          "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012",
+          "foundation-models:step-jepa": "d268e23429fb04f2ceb39e53f2e9f507d191a080aa2c4410c2042bb40582a575",
+          "post-training:add-opd": "e20a67c8340364a42148af169a2d375621e6c900cef75301728ae8b103da4ec3",
+          "post-training:hybrid-certified": "78a1231eff616d781501d4d526f266146a3968c72a377ff5d43aa4965e39f8fa"
+        },
+        "boundary": "Only English attribution wording was reviewed. No CN, mathematical, algorithmic, spec or deep-source change is claimed; earlier snapshots remain historical. Root-owned final English tests are not asserted complete here."
+      }
+    },
+    "conclusion": "Requested CI formatting regressions and current17/68/18/72 bindings pass. Earlier review history is retained. No remaining must-fix found within this narrow recheck."
+  },
   "limits": {
     "new_experiments": 0,
     "diagnostic_reruns": 0,

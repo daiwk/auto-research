@@ -48,7 +48,7 @@
   "local_operator": "auto_research.foundation_models.jev_gr.diagnostic",
   "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.jev_gr import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
   "method_source_sha256": "e5d70a2d730662b76117f0ad61c69ecefcc771f02f251dec10de2765c8d7fc02",
-  "readme_sha256": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+  "readme_sha256": "e39c51d7bb3501614747ca30500a91591b2979bb89ed2f68c6468251dd9b8362",
   "cost_assessment": {
     "source": "https://arxiv.org/pdf/2611.41084v1",
     "basis": "§5.1/§5.5使用Qwen3.5-2B文本编码器与OpenJev2B、LoRA r8/alpha16；单RTX4090训练64.1/106.5分钟，测试约2小时32分/4小时29分，还需多臂消融与预处理。完整实验成本过高，不复现（审查DONE），不先下载或探跑。",

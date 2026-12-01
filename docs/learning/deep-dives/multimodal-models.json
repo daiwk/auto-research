@@ -810,7 +810,7 @@
             "foundation-models:clip"
           ],
           "source_revisions": {
-            "multimodal-models:ameli": "efc683b3d9ce283efa152fa1eba859210e5048f4baea4609890ada2380db363a",
+            "multimodal-models:ameli": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988",
             "foundation-models:clip": "9a8c03405713d34f4c7af432f78e05830369fa6b5e331a67a6d540983a205fa1"
           },
           "summary": "CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"

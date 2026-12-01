@@ -5223,7 +5223,7 @@
             "agent-research:agent-perturb"
           ],
           "source_revisions": {
-            "agent-research:multiverse-scoring": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+            "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
             "agent-research:agent-perturb": "48a9e1dc9ba05b73631fee28a656c334e3f3d207d76bb6e1b08f3dee0110b68b"
           },
           "summary": "新增11月27日MultiVerse与12月1日作者评分修订审查；落CPU评分合同，保留gold隔离、缺失、infra和高费完整矩阵边界。"
@@ -5235,7 +5235,7 @@
             "agent-research:alphaproof-code"
           ],
           "source_revisions": {
-            "agent-research:ids": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+            "agent-research:ids": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c",
             "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
           },
           "summary": "审查5月22日Google协作历史论文的11月29日v2；完成高成本终态与形式合同对照，无本地证明/Agent或伪指标。"

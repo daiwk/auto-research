@@ -6,7 +6,7 @@
       "paper": "recommendation:omniprerank",
       "target_card": "recommendation/history-ranking-backbones",
       "source_revisions": {
-        "recommendation:omniprerank": "e4d9a0bc8b085875f8a6e57385bcae801d12a53c133c2a0286ff4ee0f0c222e4",
+        "recommendation:omniprerank": "9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7",
         "recommendation:onetrans-v2": "92e6c9f6f31c4d398bc8b963728618f17f0887dab50b5c6d6752d455b382ac4c"
       },
       "comparison": {
@@ -66,7 +66,7 @@
       "paper": "recommendation:cc-rankmixer",
       "target_card": "recommendation/history-ranking-backbones",
       "source_revisions": {
-        "recommendation:cc-rankmixer": "bb2567e9182eab66fe9ea22a63ef58f2e1de3449d35ef8ccd2fd0992596cdcf0",
+        "recommendation:cc-rankmixer": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971",
         "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
       },
       "comparison": {
@@ -126,7 +126,7 @@
       "paper": "recommendation:mt-star",
       "target_card": "recommendation/generative-retrieval-reasoning",
       "source_revisions": {
-        "recommendation:mt-star": "c87dcc22beb1b200061bc25bee05edbc1a1126f52ecbdca9cfc8c87c742e5efe",
+        "recommendation:mt-star": "53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347",
         "recommendation:tiger": "8baf748cca80fb5364e9dd7280b98de93249f38e0f8f6930149c1c64afee63d5"
       },
       "comparison": {
@@ -186,7 +186,7 @@
       "paper": "system-one:jev-gr",
       "target_card": "system-one/typed-readout",
       "source_revisions": {
-        "system-one:jev-gr": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+        "system-one:jev-gr": "e39c51d7bb3501614747ca30500a91591b2979bb89ed2f68c6468251dd9b8362",
         "foundation-models:llm2jev": "5fb8241b7b4af53bfcef2035c9ab72427d02fafaf7ef86cc180484a92f681019"
       },
       "comparison": {

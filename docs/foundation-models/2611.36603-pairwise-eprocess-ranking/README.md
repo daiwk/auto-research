@@ -39,6 +39,7 @@ flowchart LR
 [![固定v1 Figure 1：自适应两两评估和排序](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.36603v1#page=6)
 
 > 原文第6页Figure 1，显示排序器、prompt采样、人工判断和重要性修正，不是本地测量。[来源与裁切记录](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2611.36603v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

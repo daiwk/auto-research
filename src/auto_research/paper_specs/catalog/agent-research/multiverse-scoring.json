@@ -61,7 +61,7 @@
   "summary": "跨服务委托benchmark，分离行为约束、用户澄清与harness效果；完整case评分并保留infra与未评分。",
   "fidelity_note": "Recorded-verdict aggregation and applicability/complete-case denominator contract only; no actor, simulated services, user model, LLM verifier or gold replay.",
   "method_source_sha256": "6550081628b53ffa05c1b272e328f4f7e71b512c0be732045fa0cc3ee926655d",
-  "readme_sha256": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+  "readme_sha256": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
   "cost_assessment": {
     "source": "https://arxiv.org/pdf/2611.37957v1",
     "source_location": "Sections4.3–5.1 and AppendixE",

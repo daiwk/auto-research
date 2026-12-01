@@ -39,6 +39,8 @@ GA以所有有效地理候选为分母，而非只数越界项；正样本不受
 
 §5.2/Table7真实线上A/B报告OC +1.74%、UV_CTCVR +.26%，两项p<.05。流量比例、实验持续天数与对照系统细节未披露，本页不补造。离线OrderRecall@30从DSSM的64.96%到88.21%（相对+35.79%），FarRatio从6.43%降到2.57%。直接距离过滤可到2.55%但Recall88.13%，不能只挑最低越界率或混淆绝对百分点与相对增益。
 
+## 本地复现
+
 ### 数据协议与代码映射
 
 `positive_prefixes/first_divergences`建立合法前缀和首个错误选择；`preference_credits`只用旧策略得到detached信用；`bgpo_loss`执行clipped ratio、正NLL与GA。诊断用共享因果prefix-logit参数，使相同前缀有相同策略分布，再实际反向，不把每条路径的独立自由数值冒充同一个actor。输入距离与valid mask由外部给定，未从测试答案构造策略。
@@ -53,6 +55,7 @@ CPU检查信用符号、首分叉唯一归因、旧策略无梯度、共享prefi
 [![mt-star 原论文 Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.36946v1)
 
 原论文Figure 2，完整图例及图注已目视核对；[提取坐标、许可与SHA](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2611.36946v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ## 运行、成本与复现边界

@@ -1,6 +1,6 @@
 # IDS: co-evolving code and proof without mistaking partial type-checking for a proof
 
-<!-- source-sha256: 4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c -->
+<!-- source-sha256: 0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c -->
 
 [简体中文](README.md)
 
@@ -43,6 +43,7 @@ flowchart LR
 [![Fixed-v2 Figure 1: inductive/deductive synthesis](assets/paper-figure-01.png)](https://arxiv.org/pdf/2605.23109v2#page=2)
 
 Original Figure1 crop. Its checker is an actual formal tool, not a local mock. [Provenance](assets/provenance.json). Copyright the original authors.
+Image from the [original paper](https://arxiv.org/abs/2605.23109v2); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Acceptance mechanism

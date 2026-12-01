@@ -48,7 +48,7 @@
   "local_operator": "auto_research.reproductions.mt_star_bgpo.diagnostic",
   "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.mt_star_bgpo import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
   "method_source_sha256": "ed1c38f441eafc79a57b898c7d8bfd8f5ace9ce71d09976010facdc58efef22c",
-  "readme_sha256": "c87dcc22beb1b200061bc25bee05edbc1a1126f52ecbdca9cfc8c87c742e5efe",
+  "readme_sha256": "53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347",
   "cost_assessment": {
     "source": "https://arxiv.org/pdf/2611.36946v1",
     "basis": "§4.1私有15M训练/200k测试、0.5B生成模型（8层、d1536、24 heads/12 KV heads），课程训练16 A100、BGPO32 A100及生产A/B；完整实验成本过高，不复现（审查DONE）。",

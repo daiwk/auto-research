@@ -39,6 +39,7 @@ flowchart LR
 [![MultiVerse固定v1 Figure 1：隐藏用户信息、Agent与四种verifier](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.37957v1#page=2)
 
 > 作者的示意任务与改写轨迹，不是本地Agent运行。[来源与裁切](assets/provenance.json)。图中的gold/reference只允许评测侧使用。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2611.37957v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

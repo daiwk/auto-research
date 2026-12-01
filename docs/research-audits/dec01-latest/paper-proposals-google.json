@@ -61,7 +61,7 @@
       "summary": "用双向e-process主动选择prompt并分配两两比较错误预算，再供缓存排序器形成排序。",
       "fidelity_note": "CPU numerical PairEval, active proposal, capped two-budget allocation and cached sorter; no LLM/BLR predictor, real human preferences or model ranking campaign.",
       "method_source_sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
-      "readme_sha256": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+      "readme_sha256": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.36603v1",
         "source_location": "Section4 and AppendixE Table5",
@@ -136,7 +136,7 @@
       "summary": "冻结视觉特征，以邻域和共享Siamese投影检验SE3几何局部读出，再用伪逆在latent移动。",
       "fidelity_note": "Actual CPU Siamese M4 training on supplied features, M1, body-frame SE3 and pseudoinverse; no visual encoder, image data, M2, layer sweep or visual capability claim.",
       "method_source_sha256": "5be5090aeb18ad52b7b94b82072f7339c0be0d1d31bcb25c9c2fa1adb521db55",
-      "readme_sha256": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+      "readme_sha256": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2607.14228v1",
         "source_location": "Fixedv1 plus official repository docs/REPRODUCE.md",
@@ -217,7 +217,7 @@
       "summary": "跨服务委托benchmark，分离行为约束、用户澄清与harness效果；完整case评分并保留infra与未评分。",
       "fidelity_note": "Recorded-verdict aggregation and applicability/complete-case denominator contract only; no actor, simulated services, user model, LLM verifier or gold replay.",
       "method_source_sha256": "6550081628b53ffa05c1b272e328f4f7e71b512c0be732045fa0cc3ee926655d",
-      "readme_sha256": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+      "readme_sha256": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.37957v1",
         "source_location": "Sections4.3–5.1 and AppendixE",
@@ -294,7 +294,7 @@
       "summary": "在Rocq反馈下共同增量构造实现和证明，以inductive策略修复/重载和最终非空洞audit约束搜索。",
       "fidelity_note": "Review-only; no prover, actor, semantic-audit mock, experiment or executable operator.",
       "method_source_sha256": "92f5dff367f02406e9a7ef97fc22300844065978283c96091dce8e2f38e60206",
-      "readme_sha256": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+      "readme_sha256": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2605.23109v2",
         "source_location": "Fixedv2 Section5 and AppendixF",

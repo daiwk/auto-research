@@ -39,7 +39,7 @@ flowchart LR
 
 [![TAME Figure 1](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.40416v1#page=2)
 
-图片来自[原论文](https://arxiv.org/pdf/2611.40416v1#page=2)，版权归原作者所有。Complete Figure 1 and original caption, page 2, visually checked; [provenance](assets/provenance.json).
+Image from the [original paper](https://arxiv.org/pdf/2611.40416v1#page=2); copyright remains with its authors. Complete Figure 1 and original caption, page 2, visually checked; [provenance](assets/provenance.json).
 <!-- paper-figure:end -->
 
 ### Core equations

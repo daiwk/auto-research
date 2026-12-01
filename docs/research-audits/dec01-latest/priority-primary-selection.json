@@ -5,17 +5,17 @@
     {
       "group": "root",
       "review": "root-primary-review.json",
-      "sha256": "7f8840bb83ddd2b1085f8363fe8525389e32af7b49cc80d879fe135d4be03842"
+      "sha256": "e128e830e6dd3f19a942497be0add17d9196a6881623727fbdba5add37ce869e"
     },
     {
       "group": "google",
       "review": "google-primary-review.json",
-      "sha256": "c4081068219304417fb9b39e6df5b2b33da0c6e8fb7796a34d2c4442e75b2b74"
+      "sha256": "b94d32ce4ed1a3e7b2873ad25ce47080dc517c5269ad4c4bcf160632963b57bc"
     },
     {
       "group": "meta",
       "review": "meta-primary-review.json",
-      "sha256": "882668ffea6f7f3f16f400c0e735a896eb89bacd4e3f8f65fe1f6a3b2119940a"
+      "sha256": "ff5eb022b4794c0bfb547a72a75e6d4e1f06c45412a5953e6ea4ab38693e4b4a"
     },
     {
       "group": "post",

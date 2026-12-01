@@ -36,6 +36,7 @@ flowchart LR
 [![TAP Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.39004v1#page=3)
 
 图片来自固定 v1 第 3 页 Figure 2，版权归原作者。完整四面板及图注已目视核对；[来源与裁切指纹](assets/provenance.json)。图中助手、任务和分数均非本地实验。
+图片来自[原论文](https://arxiv.org/abs/2611.39004v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

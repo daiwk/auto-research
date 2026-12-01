@@ -27,7 +27,7 @@
       }
     },
     "dive/recommendation/history-ranking-backbones/update/2026-12-01/7": {
-      "source_sha256": "9df7c0d54ec978375f53955291a7f53318618c3225ed6665a369c60b37b09d39",
+      "source_sha256": "6f3525cbc11883e88b56d7e507179cb3f593cf332c8933ce94f44e0ab29525fe",
       "reviewed": true,
       "fields": {
         "summary": "Add omniprerank's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
@@ -59,7 +59,7 @@
       }
     },
     "dive/recommendation/history-ranking-backbones/update/2026-12-01/8": {
-      "source_sha256": "f0f1b2538ab9f9ce83b712d62678bf0458b8f6579774c7ad426af1e26bb19069",
+      "source_sha256": "1226e4b1b1708f4be536d40a983efe8d4d35e355b041693d1a915b5cd009a9dd",
       "reviewed": true,
       "fields": {
         "summary": "Add cc-rankmixer's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
@@ -91,7 +91,7 @@
       }
     },
     "dive/recommendation/generative-retrieval-reasoning/update/2026-12-01/7": {
-      "source_sha256": "81999b8d149715a6c50c5f2622127cd5f5abbab07769309f69209882d4d530ff",
+      "source_sha256": "d780af73ad7b01e105ff85daf7c4200de8c1ba71d1b28287234ba8f8fc252315",
       "reviewed": true,
       "fields": {
         "summary": "Add mt-star's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
@@ -123,7 +123,7 @@
       }
     },
     "dive/system-one/typed-readout/update/2026-12-01/3": {
-      "source_sha256": "b71c45ecb260cf941987eafadd5a6fe3225e113730bbb7b51d07a6262cfc19b5",
+      "source_sha256": "0791c59b935091bcb8b4d0ed40efb29e4fc6006929325d4fd4b8a13c692fd420",
       "reviewed": true,
       "fields": {
         "summary": "Add jev-gr's primary method, CPU limits and terminal cost decision. Distinguish same-topic operator levels and incompatible evaluation protocols."
@@ -155,7 +155,7 @@
       }
     },
     "dive/foundation-models/evaluation-and-evidence/update/2026-12-01/19": {
-      "source_sha256": "03f45784d67c421717ab5a05df0b1671403ffba9bbbe81e4b21e8ac08fba5c96",
+      "source_sha256": "c7819516878ed741c0720a47a85922739b76779df4f7f62ae09aa54738eff9ec",
       "reviewed": true,
       "fields": {
         "summary": "Add the Google November26 first release, announced November30: CPU sequential-ranking kernels, with cyclic-preference, surrogate-budget and costly-selector boundaries."
@@ -187,7 +187,7 @@
       }
     },
     "dive/foundation-models/evaluation-and-evidence/update/2026-12-01/20": {
-      "source_sha256": "0ff89fec2a5f24c7a44bb134b5ccc3e0b55c9eeb333bf7496f69ed1bd15a659f",
+      "source_sha256": "dba2b7109722ceb77b0bebf291fceed4912a87f5f495d81febc7ce688a1f6d78",
       "reviewed": true,
       "fields": {
         "summary": "Review the historical July15 Google paper's November30 source release: actual CPU M4 and geometry kernels, with explicit Eq1/code coordinate conflicts and missing visual features."
@@ -219,7 +219,7 @@
       }
     },
     "dive/agent-research/evaluation-and-reliability/update/2026-12-01/9": {
-      "source_sha256": "79a0d68af4453ff7179940c851db0fe7337793d3e997b6a92dc3445b63fe9b6b",
+      "source_sha256": "0b233f2a242b255e4f9d0bec81d99082dd6e25d8a1a2f1ab6e618d21591373fb",
       "reviewed": true,
       "fields": {
         "summary": "Add November27 MultiVerse and December1 author scoring changes: CPU scoring contract with gold isolation, missingness, infra and costly-campaign boundaries."
@@ -251,7 +251,7 @@
       }
     },
     "dive/agent-research/evaluation-and-reliability/update/2026-12-01/10": {
-      "source_sha256": "74351064b8b3a17325de428296325eae388c3351aee7d9a272492e69197cd96e",
+      "source_sha256": "fcd45a320b6c3e07fd734bc4af778e6f6adc1850e59fa4a241bef4b686c6febb",
       "reviewed": true,
       "fields": {
         "summary": "Review the historical May22 Google collaboration's November29v2: high-cost terminal disposition and formal-contract comparison, without local prover, actor or fake metrics."
@@ -315,7 +315,7 @@
       }
     },
     "dive/post-training/policy-optimization/update/2026-12-01/14": {
-      "source_sha256": "446ce8ca748402abe3ad656b5d1cc8283e7712489b519c536b5ff5c598eadf98",
+      "source_sha256": "f30ca800d304a49575ee476b979b24d10cd13d6a2fa159cb19022d10cc313b4c",
       "reviewed": true,
       "fields": {
         "summary": "Safety as a Budget calibrates a mean-constraint channel and dual scale; TAP has no budget controller. Risk preference and calibration differ. CPU L1 mathematics/synthetic bandit only, not model capability. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
@@ -347,7 +347,7 @@
       }
     },
     "dive/foundation-models/training-budget/update/2026-12-01/12": {
-      "source_sha256": "cfed32845988982b85a0eea7f5a0bdfb49efb99aa28b10fb553a8d9cbd3808ee",
+      "source_sha256": "3de2b33189bf5ac1e02f4c6dedb6e65a77c1f2409859f53771553dbdfb6ae78c",
       "reviewed": true,
       "fields": {
         "summary": "Mixing Laws predicts mixture-to-loss; readiness predicts fixed-posttraining BFCL. Inputs, targets and coefficients are neither interchangeable nor causal. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
@@ -379,7 +379,7 @@
       }
     },
     "dive/post-training/policy-optimization/update/2026-12-01/15": {
-      "source_sha256": "b9e008b32fe33fa180ce6e74e97a5a56ef4844fdb7ec4af9fb70aad40ef324d3",
+      "source_sha256": "20371f252e003d007cb230ab954f82f560f172e8641e4a88f63833a6cb863eaf",
       "reviewed": true,
       "fields": {
         "summary": "GRPO uses group-relative normalization. FADE is neither a fixed time decay nor a fixed safety penalty; its online signals have distinct roles. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
@@ -411,7 +411,7 @@
       }
     },
     "dive/multimodal-models/alignment-interfaces/update/2026-12-01/15": {
-      "source_sha256": "5fa01f68f2532869b07ea40296ee6388dd86ecbd762775c770fe22b89e5f6254",
+      "source_sha256": "32b830d7720ca021e267c62d6481bf8076dc39f11a34c7bbcac5c99a548d9a51",
       "reviewed": true,
       "fields": {
         "summary": "CLIP provides representations rather than attribute contradiction decisions. Retrieval bounds disambiguation, and Gold Attributes are oracle inputs. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."
@@ -443,7 +443,7 @@
       }
     },
     "dive/post-training/preference-and-alignment/update/2026-12-01/10": {
-      "source_sha256": "8f45308fba8c20e7506cde3ee46a5895e7066583a3bd159f58ff9056bc80e80f",
+      "source_sha256": "e0ce9cce3523d050ce8020a38dc2b38d80324c45a11face5fdf085d3c7a0290d",
       "reviewed": true,
       "fields": {
         "summary": "Pairwise DPO log-ratios are not arbitrarily equivalent to the group objective. Shared reference parameters neither eliminate reference execution nor prove physics. Fixed-version review only, no executable implementation. Full experiments terminally not reproduced for cost, review DONE, no automatic retry."

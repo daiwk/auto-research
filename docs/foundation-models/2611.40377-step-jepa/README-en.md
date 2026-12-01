@@ -41,7 +41,7 @@ flowchart LR
 
 [![StepJEPA Figure 1](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.40377v1#page=2)
 
-图片来自[原论文](https://arxiv.org/pdf/2611.40377v1#page=2)，版权归原作者所有。Complete three-part Figure 1 and caption, page 2, visually reviewed; [provenance](assets/provenance.json). Capability and latency claims belong to the authors.
+Image from the [original paper](https://arxiv.org/pdf/2611.40377v1#page=2); copyright remains with its authors. Complete three-part Figure 1 and caption, page 2, visually reviewed; [provenance](assets/provenance.json). Capability and latency claims belong to the authors.
 <!-- paper-figure:end -->
 
 ### Core equations

@@ -47,6 +47,8 @@ $$
 
 §4在线实验在音乐业务做5天用户cohort A/B，T=16、D=768，RankMixer对照。单次播放时长166.49→172.88（+3.83%，p=.1169），每用户时长1437.69→1544.17（+7.41%，p=.1575）。作者业务决策阈值是p<.20，均未达到传统p<.05；达到业务条件后停止，未披露序贯校正。不能写成统计显著的全流量部署收益。离线Taobao-UB存在回退，不是每项benchmark都提升。
 
+## 本地复现
+
 ### 数据协议与代码映射
 
 `ViewCenteredFFN`用torch float64在CPU运行两层GELU FFN；`sgd_effective_change`保留有限步交叉项；`fold`复制detached独立权重与偏置。教学诊断实际做一步Adagrad后比较折叠结果，并另用SGD负控检查公式。token mixing只是固定重排，不是attention。诊断损失是显式教学损失，不冒充未完整定义的生产ranking objective。
@@ -61,6 +63,7 @@ $$
 [![cc-rankmixer 原论文 Figure 1](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.40710v1)
 
 原论文Figure 1，完整图例及图注已目视核对；[提取坐标、许可与SHA](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2611.40710v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ## 运行、成本与复现边界

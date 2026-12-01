@@ -56,7 +56,7 @@
   "summary": "冻结视觉特征，以邻域和共享Siamese投影检验SE3几何局部读出，再用伪逆在latent移动。",
   "fidelity_note": "Actual CPU Siamese M4 training on supplied features, M1, body-frame SE3 and pseudoinverse; no visual encoder, image data, M2, layer sweep or visual capability claim.",
   "method_source_sha256": "5be5090aeb18ad52b7b94b82072f7339c0be0d1d31bcb25c9c2fa1adb521db55",
-  "readme_sha256": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+  "readme_sha256": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
   "cost_assessment": {
     "source": "https://arxiv.org/pdf/2607.14228v1",
     "source_location": "Fixedv1 plus official repository docs/REPRODUCE.md",

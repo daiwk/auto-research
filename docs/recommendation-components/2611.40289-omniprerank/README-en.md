@@ -1,5 +1,5 @@
 <!-- source: recommendation-components/2611.40289-omniprerank/README.md -->
-<!-- source-sha256: e4d9a0bc8b085875f8a6e57385bcae801d12a53c133c2a0286ff4ee0f0c222e4 -->
+<!-- source-sha256: 9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7 -->
 <!-- translation-status: reviewed -->
 
 # OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking
@@ -47,6 +47,8 @@ This fallback is within one local request package. The production system in Sect
 
 The seven-day Section5.4 online experiment assigns10% traffic per arm: RPM +2.14%, ROI +1.09% and CTR +1.34% over the concurrent production baseline. Full deep scoring gives RPM +2.35%; 2.14/2.35≈91.1% is the retained lift, not absolute accuracy. The36.7% prediction-fleet reduction is versus combined LTR and GMV services, not LTR alone. Table2 reports1950 packages/s/GPU and45ms P99 on Pro5000; full deep scoring is800/56ms and recomputation1200/63ms. These are author measurements, not local benchmarks.
 
+## Local reproduction
+
 ### Data protocol and code mapping
 
 `save_states` stores immutable full states. `resume_states` checks identity, revision, TTL and candidate order. `continue_or_fallback` invokes the external suffix only on whole-package hits. Explicit nonlinear teaching blocks compare continuation elementwise with full recomputation. They do not learn EST/LCA, embeddings or bidding, and provide neither RPC nor a GPU-resident cache.
@@ -61,6 +63,7 @@ Three CPU seeds check state equivalence, immutability, candidate reordering, exp
 [![Original omniprerank Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.40289v1)
 
 The complete figure, legend and caption were visually checked. [Extraction coordinates, license and SHA](assets/provenance.json). Copyright remains with the authors.
+Image from the [original paper](https://arxiv.org/abs/2611.40289v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ## Execution, cost and reproduction limits

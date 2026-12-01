@@ -624,7 +624,7 @@
             "post-training:dpo"
           ],
           "source_revisions": {
-            "post-training:phygdpo": "f90bd5123391c22efab91bf46f40b101adf666df2eb2d8917ccea95be24ba173",
+            "post-training:phygdpo": "d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d",
             "post-training:dpo": "a54594bea7a424401714d5eebff0524039aed35495680075243dab7355be9acd"
           },
           "summary": "DPO pairwise相对log-ratio不是任意等价的组式目标；共享参考参数不等于省掉参考执行或得到物理保证。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
@@ -1510,7 +1510,7 @@
             "post-training:safety-budget-cgrpo"
           ],
           "source_revisions": {
-            "post-training:tap": "92beab8c71514ebe66c92503e221cd1a1ad618a1e4e42de7889b3a749cd3ae8f",
+            "post-training:tap": "7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901",
             "post-training:safety-budget-cgrpo": "8d5cbc553888cba6c873ba73acab1ceb14912631efae56688d780e4300fe9abe"
           },
           "summary": "Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。 本轮仅CPU L1数学与合成bandit，非模型能力。完整实验高成本终态不复现（审查 DONE），不自动重试。"
@@ -1522,7 +1522,7 @@
             "post-training:grpo"
           ],
           "source_revisions": {
-            "post-training:fade": "b95f7f922702b426860c8f8e9252013bd1d679a0ae1b98d30badc9e3ca3fc9f2",
+            "post-training:fade": "c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c",
             "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
           },
           "summary": "GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"

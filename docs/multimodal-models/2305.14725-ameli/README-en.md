@@ -1,4 +1,4 @@
-<!-- source-sha256: efc683b3d9ce283efa152fa1eba859210e5048f4baea4609890ada2380db363a -->
+<!-- source-sha256: 4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988 -->
 # AMELI: retrieving candidates, then disambiguating with attributes
 
 [简体中文](README.md)
@@ -40,6 +40,7 @@ flowchart LR
 [![AMELI Figure 3](assets/paper-figure-01.png)](https://arxiv.org/pdf/2305.14725v3#page=6)
 
 Fixed v3 page 6, complete original figure/caption, visually checked; author copyright, [provenance](assets/provenance.json). Gold training supervision does not authorize test actors to read hidden labels.
+Image from the [original paper](https://arxiv.org/abs/2305.14725v3); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core equations

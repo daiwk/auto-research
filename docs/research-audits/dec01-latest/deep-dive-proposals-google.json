@@ -7,7 +7,7 @@
       "paper": "foundation-models:pairwise-eprocess-ranking",
       "target_card": "foundation-models/evaluation-and-evidence",
       "source_revisions": {
-        "foundation-models:pairwise-eprocess-ranking": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+        "foundation-models:pairwise-eprocess-ranking": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
         "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
       },
       "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
@@ -45,7 +45,7 @@
           "foundation-models:proeval"
         ],
         "source_revisions": {
-          "foundation-models:pairwise-eprocess-ranking": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+          "foundation-models:pairwise-eprocess-ranking": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
           "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
         },
         "summary": "新增Google11月26日首发、11月30日公告的两两序贯排名；实现CPU数值核，保留循环偏好、双预算代理和高费选择器边界。"
@@ -71,7 +71,7 @@
       "paper": "foundation-models:seese3",
       "target_card": "foundation-models/evaluation-and-evidence",
       "source_revisions": {
-        "foundation-models:seese3": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+        "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
         "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
       },
       "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
@@ -109,7 +109,7 @@
           "foundation-models:detector-scope"
         ],
         "source_revisions": {
-          "foundation-models:seese3": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+          "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
           "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
         },
         "summary": "新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。"
@@ -135,7 +135,7 @@
       "paper": "agent-research:multiverse-scoring",
       "target_card": "agent-research/evaluation-and-reliability",
       "source_revisions": {
-        "agent-research:multiverse-scoring": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+        "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
         "agent-research:agent-perturb": "48a9e1dc9ba05b73631fee28a656c334e3f3d207d76bb6e1b08f3dee0110b68b"
       },
       "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
@@ -173,7 +173,7 @@
           "agent-research:agent-perturb"
         ],
         "source_revisions": {
-          "agent-research:multiverse-scoring": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+          "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
           "agent-research:agent-perturb": "48a9e1dc9ba05b73631fee28a656c334e3f3d207d76bb6e1b08f3dee0110b68b"
         },
         "summary": "新增11月27日MultiVerse与12月1日作者评分修订审查；落CPU评分合同，保留gold隔离、缺失、infra和高费完整矩阵边界。"
@@ -199,7 +199,7 @@
       "paper": "agent-research:ids",
       "target_card": "agent-research/evaluation-and-reliability",
       "source_revisions": {
-        "agent-research:ids": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+        "agent-research:ids": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c",
         "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
       },
       "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
@@ -237,7 +237,7 @@
           "agent-research:alphaproof-code"
         ],
         "source_revisions": {
-          "agent-research:ids": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+          "agent-research:ids": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c",
           "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
         },
         "summary": "审查5月22日Google协作历史论文的11月29日v2；完成高成本终态与形式合同对照，无本地证明/Agent或伪指标。"

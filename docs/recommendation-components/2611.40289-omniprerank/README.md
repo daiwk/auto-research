@@ -43,6 +43,8 @@ $$
 
 §5.4在线实验持续7天、各组10%流量：相对同期生产基线，RPM +2.14%、ROI +1.09%、CTR +1.34%。全深计算RPM +2.35%，2.14/2.35约91.1%是保留的增益比例，不是绝对模型准确率。预测资源减少36.7%针对LTR与GMV两套服务的合计基线，不能写成相对LTR单服务减少36.7%。Table2在Pro5000上报告1950包/秒/GPU、P99 45ms；完整深算为800/56ms、重算为1200/63ms。这些都是作者结果，不是本地测速。
 
+## 本地复现
+
 ### 数据协议与代码映射
 
 `save_states`保存不可变的完整状态；`resume_states`核身份、版本、TTL和候选顺序；`continue_or_fallback`仅在整包命中后调用外部suffix。诊断使用显式教学非线性块，与不截断的完整计算比较逐元素结果。块是控制算子，未学习EST/LCA、embedding、价格逻辑，也没有RPC或GPU常驻缓存。
@@ -57,6 +59,7 @@ CPU三seed检查完整状态续算相等、不可变快照、乱序候选保持�
 [![omniprerank 原论文 Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.40289v1)
 
 原论文Figure 2，完整图例及图注已目视核对；[提取坐标、许可与SHA](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2611.40289v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ## 运行、成本与复现边界

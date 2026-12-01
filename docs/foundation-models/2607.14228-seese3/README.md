@@ -42,6 +42,7 @@ flowchart LR
 [![SeeSE3固定v1 Figure 1：特征空间与相机运动](assets/paper-figure-01.png)](https://arxiv.org/html/2607.14228v1/figures/teaser_v2.png)
 
 > 固定v1原始HTML图。PDF图像stream渲染失败，因此使用可核的原HTML资源，不用空白截图替代。[来源与SHA256](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2607.14228v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

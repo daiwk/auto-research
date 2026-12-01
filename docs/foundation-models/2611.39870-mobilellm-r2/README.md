@@ -36,6 +36,7 @@ flowchart LR
 [![MobileLLM-R2 Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.39870v1#page=3)
 
 固定 v1 第 3 页 Figure 2，保留原图及完整图注并目视核对；版权归作者，[来源指纹](assets/provenance.json)。这是作者训练链，不是本地已执行链。
+图片来自[原论文](https://arxiv.org/abs/2611.39870v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

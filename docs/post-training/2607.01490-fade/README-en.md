@@ -1,4 +1,4 @@
-<!-- source-sha256: b95f7f922702b426860c8f8e9252013bd1d679a0ae1b98d30badc9e3ca3fc9f2 -->
+<!-- source-sha256: c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c -->
 # FADE: scheduling difficulty and signed gradient mass separately
 
 [简体中文](README.md)
@@ -38,6 +38,7 @@ flowchart LR
 [![FADE Figure 1](assets/paper-figure-01.png)](https://arxiv.org/pdf/2607.01490v2#page=2)
 
 Fixed v2 page 2, original complete figure/caption, visually reviewed; author copyright, [provenance](assets/provenance.json). These curves are not local training.
+Image from the [original paper](https://arxiv.org/abs/2607.01490v2); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core equations

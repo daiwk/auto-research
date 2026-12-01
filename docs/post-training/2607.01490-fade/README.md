@@ -37,6 +37,7 @@ flowchart LR
 [![FADE Figure 1](assets/paper-figure-01.png)](https://arxiv.org/pdf/2607.01490v2#page=2)
 
 固定 v2 第 2 页 Figure 1 原图及完整图注，已目视核对；版权归作者，[来源](assets/provenance.json)。曲线是作者实测，不是本地训练。
+图片来自[原论文](https://arxiv.org/abs/2607.01490v2)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

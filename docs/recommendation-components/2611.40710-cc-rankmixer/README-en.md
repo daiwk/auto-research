@@ -1,5 +1,5 @@
 <!-- source: recommendation-components/2611.40710-cc-rankmixer/README.md -->
-<!-- source-sha256: bb2567e9182eab66fe9ea22a63ef58f2e1de3449d35ef8ccd2fd0992596cdcf0 -->
+<!-- source-sha256: 0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971 -->
 <!-- translation-status: reviewed -->
 
 # CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking
@@ -51,6 +51,8 @@ This SGD identity is not an Adagrad update equation. Folding is optimizer-indepe
 
 The five-day user-cohort music A/B uses T=16,D=768 and RankMixer control. Duration/play rises166.49→172.88 (+3.83%,p=.1169); duration/user1437.69→1544.17 (+7.41%,p=.1575). The business decision threshold is p<.20; neither meets conventional p<.05. Stopping follows that business condition, with no disclosed sequential correction. This is not statistically significant full-traffic deployment evidence. Taobao-UB also regresses offline, so not every benchmark improves.
 
+## Local reproduction
+
 ### Data protocol and code mapping
 
 `ViewCenteredFFN` executes a two-layer GELU FFN in torch float64 on CPU. `sgd_effective_change` retains the finite-step cross-term; `fold` copies independent detached weights and biases. A teaching diagnostic actually takes one Adagrad step and compares folded outputs; a separate SGD control checks the identity. Token mixing is fixed reshaping, not attention. The explicit teaching loss is not the incompletely specified production ranking objective.
@@ -65,6 +67,7 @@ Tests cover nonzero offsets, bias, GELU, independent buffers, actual backward an
 [![Original cc-rankmixer Figure 1](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.40710v1)
 
 The complete figure, legend and caption were visually checked. [Extraction coordinates, license and SHA](assets/provenance.json). Copyright remains with the authors.
+Image from the [original paper](https://arxiv.org/abs/2611.40710v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ## Execution, cost and reproduction limits

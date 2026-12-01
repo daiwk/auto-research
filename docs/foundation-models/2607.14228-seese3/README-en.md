@@ -1,6 +1,6 @@
 # SeeSE3: probing locally linear camera motion in frozen features
 
-<!-- source-sha256: acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d -->
+<!-- source-sha256: b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a -->
 
 [简体中文](README.md)
 
@@ -44,6 +44,7 @@ flowchart LR
 [![Fixed-v1 Figure 1: feature and camera-motion geometry](assets/paper-figure-01.png)](https://arxiv.org/html/2607.14228v1/figures/teaser_v2.png)
 
 Unmodified fixed-HTML asset: the PDF figure stream failed to render. [Provenance](assets/provenance.json). Copyright the original authors.
+Image from the [original paper](https://arxiv.org/abs/2607.14228v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core mechanism

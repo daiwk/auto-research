@@ -1,5 +1,5 @@
 <!-- source: recommendation-components/2611.36946-mt-star/README.md -->
-<!-- source-sha256: c87dcc22beb1b200061bc25bee05edbc1a1126f52ecbdca9cfc8c87c742e5efe -->
+<!-- source-sha256: 53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347 -->
 <!-- translation-status: reviewed -->
 
 # MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services
@@ -43,6 +43,8 @@ GA divides by all geographically valid candidates, not just outliers; positive e
 
 Section5.2/Table7 reports actual online A/B OC +1.74% and UV_CTCVR +.26%, both p<.05. Traffic fraction, duration and detailed control-system identity are undisclosed and are not invented here. Offline OrderRecall@30 rises from DSSM64.96% to88.21% (+35.79% relative); FarRatio drops6.43%→2.57%. Direct distance filtering reaches2.55% but recall88.13%. Do not cherry-pick distance or mix percentage points with relative lift.
 
+## Local reproduction
+
 ### Data protocol and code mapping
 
 `positive_prefixes/first_divergences` define legal prefixes and the first incorrect choice. `preference_credits` derives detached old-policy credit. `bgpo_loss` executes clipping, positive NLL and GA. Shared causal prefix-logit parameters ensure identical prefixes use the same distribution before actual backward; independent per-path numbers would not represent one actor. Distances and validity masks are explicit external inputs, not a policy generated from test truth.
@@ -57,6 +59,7 @@ CPU checks cover credit signs, first-divergence attribution, no old-policy gradi
 [![Original mt-star Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.36946v1)
 
 The complete figure, legend and caption were visually checked. [Extraction coordinates, license and SHA](assets/provenance.json). Copyright remains with the authors.
+Image from the [original paper](https://arxiv.org/abs/2611.36946v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ## Execution, cost and reproduction limits

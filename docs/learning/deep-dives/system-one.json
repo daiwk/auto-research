@@ -263,7 +263,7 @@
           ],
           "summary": "补入jev-gr原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。",
           "source_revisions": {
-            "system-one:jev-gr": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+            "system-one:jev-gr": "e39c51d7bb3501614747ca30500a91591b2979bb89ed2f68c6468251dd9b8362",
             "foundation-models:llm2jev": "5fb8241b7b4af53bfcef2035c9ab72427d02fafaf7ef86cc180484a92f681019"
           }
         }

@@ -1,4 +1,4 @@
-<!-- source-sha256: de9c3a3af73ecb88b45716e750654cd555a061edd5428496f186cbe4baa72bb8 -->
+<!-- source-sha256: 52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4 -->
 # MobileLLM-R2: connecting pre-training to agent post-training
 
 [简体中文](README.md)
@@ -37,6 +37,7 @@ flowchart LR
 [![MobileLLM-R2 Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.39870v1#page=3)
 
 Fixed v1 page 3, original figure and complete caption, visually checked; copyright belongs to the authors. [Provenance](assets/provenance.json). This is not an executed local pipeline.
+Image from the [original paper](https://arxiv.org/abs/2611.39870v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core equations

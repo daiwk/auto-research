@@ -37,6 +37,8 @@ $$
 
 §5.2/Table1在Industrial数据报告Recall@20 .0893（SASRec .0721），Tools .0453（TIGER .0349）。均为作者公开离线协议，不是本地测量、生产A/B或我们已经加载2B模型的证据。论文没有报告线上部署，本页不补造。
 
+## 本地复现
+
 ### 数据协议与代码映射
 
 `Catalog`校验等长整数semantic codes并显式处理碰撞；`Catalog.beam`接受调用方提供的prefix logits，先合法归一化再过滤seen；`fork_loss`执行Eq9且拒绝singleton非零log概率。CPU诊断只用三个商品和显式教学logits，并实际反向loss；语义码、文本表示与分数都不是预训练模型输出。
@@ -51,6 +53,7 @@ $$
 [![jev-gr 原论文 Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.41084v1)
 
 原论文Figure 2，完整图例及图注已目视核对；[提取坐标、许可与SHA](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2611.41084v1)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ## 运行、成本与复现边界

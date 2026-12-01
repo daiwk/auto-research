@@ -1,4 +1,4 @@
-<!-- source-sha256: 92beab8c71514ebe66c92503e221cd1a1ad618a1e4e42de7889b3a749cd3ae8f -->
+<!-- source-sha256: 7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901 -->
 # TAP: making rare losses matter on benign tasks
 
 [简体中文](README.md)
@@ -37,6 +37,7 @@ flowchart LR
 [![TAP Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.39004v1#page=3)
 
 Original Figure 2, fixed v1 page 3, with all panels and caption visually checked. Copyright belongs to the authors; [provenance](assets/provenance.json). The illustrated assistants and scores are not local experiments.
+Image from the [original paper](https://arxiv.org/abs/2611.39004v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core equations

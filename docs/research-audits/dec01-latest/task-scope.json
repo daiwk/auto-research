@@ -111,7 +111,7 @@
       "local_operator": "auto_research.reproductions.omniprerank_continuation.diagnostic",
       "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.omniprerank_continuation import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
       "method_source_sha256": "1aec8ceee15fef945e55e96cef42f53150cb6736a517c2c75c099e489bb4614f",
-      "readme_sha256": "e4d9a0bc8b085875f8a6e57385bcae801d12a53c133c2a0286ff4ee0f0c222e4",
+      "readme_sha256": "9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.40289v1",
         "basis": "§5.1及Appendix A.1/Table4使用128张H20（96GB）、超过十亿条私有日志、每GPU batch20k训练一轮，另有生产服务和在线实验；单A100/A30或Mac完整矩阵成本过高，不复现（审查DONE）。",
@@ -204,7 +204,7 @@
       "local_operator": "auto_research.reproductions.cc_rankmixer_components.diagnostic",
       "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.cc_rankmixer_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
       "method_source_sha256": "734f4beccd6963a2845fabb6470e973d6ec926bd109f3a87e502fceae05fdacc",
-      "readme_sha256": "bb2567e9182eab66fe9ea22a63ef58f2e1de3449d35ef8ccd2fd0992596cdcf0",
+      "readme_sha256": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.40710v1",
         "basis": "§4完整模型1.19B参数（embedding约1.03B、dense约160M）、私有音乐日志、四数据集多baseline/消融与超参矩阵。全文未给总GPU小时或卡数，不推断无法单卡装载；完整研究链路仍成本过高，不复现（审查DONE）。",
@@ -291,7 +291,7 @@
       "local_operator": "auto_research.reproductions.mt_star_bgpo.diagnostic",
       "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.mt_star_bgpo import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
       "method_source_sha256": "ed1c38f441eafc79a57b898c7d8bfd8f5ace9ce71d09976010facdc58efef22c",
-      "readme_sha256": "c87dcc22beb1b200061bc25bee05edbc1a1126f52ecbdca9cfc8c87c742e5efe",
+      "readme_sha256": "53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.36946v1",
         "basis": "§4.1私有15M训练/200k测试、0.5B生成模型（8层、d1536、24 heads/12 KV heads），课程训练16 A100、BGPO32 A100及生产A/B；完整实验成本过高，不复现（审查DONE）。",
@@ -376,7 +376,7 @@
       "local_operator": "auto_research.foundation_models.jev_gr.diagnostic",
       "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.jev_gr import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
       "method_source_sha256": "e5d70a2d730662b76117f0ad61c69ecefcc771f02f251dec10de2765c8d7fc02",
-      "readme_sha256": "9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae",
+      "readme_sha256": "e39c51d7bb3501614747ca30500a91591b2979bb89ed2f68c6468251dd9b8362",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.41084v1",
         "basis": "§5.1/§5.5使用Qwen3.5-2B文本编码器与OpenJev2B、LoRA r8/alpha16；单RTX4090训练64.1/106.5分钟，测试约2小时32分/4小时29分，还需多臂消融与预处理。完整实验成本过高，不复现（审查DONE），不先下载或探跑。",
@@ -453,7 +453,7 @@
       "summary": "用双向e-process主动选择prompt并分配两两比较错误预算，再供缓存排序器形成排序。",
       "fidelity_note": "CPU numerical PairEval, active proposal, capped two-budget allocation and cached sorter; no LLM/BLR predictor, real human preferences or model ranking campaign.",
       "method_source_sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
-      "readme_sha256": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+      "readme_sha256": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.36603v1",
         "source_location": "Section4 and AppendixE Table5",
@@ -535,7 +535,7 @@
       "summary": "冻结视觉特征，以邻域和共享Siamese投影检验SE3几何局部读出，再用伪逆在latent移动。",
       "fidelity_note": "Actual CPU Siamese M4 training on supplied features, M1, body-frame SE3 and pseudoinverse; no visual encoder, image data, M2, layer sweep or visual capability claim.",
       "method_source_sha256": "5be5090aeb18ad52b7b94b82072f7339c0be0d1d31bcb25c9c2fa1adb521db55",
-      "readme_sha256": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+      "readme_sha256": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2607.14228v1",
         "source_location": "Fixedv1 plus official repository docs/REPRODUCE.md",
@@ -623,7 +623,7 @@
       "summary": "跨服务委托benchmark，分离行为约束、用户澄清与harness效果；完整case评分并保留infra与未评分。",
       "fidelity_note": "Recorded-verdict aggregation and applicability/complete-case denominator contract only; no actor, simulated services, user model, LLM verifier or gold replay.",
       "method_source_sha256": "6550081628b53ffa05c1b272e328f4f7e71b512c0be732045fa0cc3ee926655d",
-      "readme_sha256": "dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d",
+      "readme_sha256": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4",
       "cost_assessment": {
         "source": "https://arxiv.org/pdf/2611.37957v1",
         "source_location": "Sections4.3–5.1 and AppendixE",
@@ -707,7 +707,7 @@
       "summary": "在Rocq反馈下共同增量构造实现和证明，以inductive策略修复/重载和最终非空洞audit约束搜索。",
       "fidelity_note": "Review-only; no prover, actor, semantic-audit mock, experiment or executable operator.",
       "method_source_sha256": "92f5dff367f02406e9a7ef97fc22300844065978283c96091dce8e2f38e60206",
-      "readme_sha256": "4d7c9f51895b8ade6f441f7b1394e4bfe747f41d31205f6857ea5223d7fc968c",
+      "readme_sha256": "0edf42852725db76fa867bc9d67d2b63241f982e524046081367d81d399bcf1c",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2605.23109v2",
         "source_location": "Fixedv2 Section5 and AppendixF",
@@ -801,7 +801,7 @@
           "local_component_seconds_per_seed_cap": 30
         }
       },
-      "readme_sha256": "92beab8c71514ebe66c92503e221cd1a1ad618a1e4e42de7889b3a749cd3ae8f",
+      "readme_sha256": "7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901",
       "id": "2611.39004",
       "doc": "post-training/2611.39004-tap/README.md",
       "status": "implemented",
@@ -880,7 +880,7 @@
           "local_component_seconds_per_seed_cap": 0
         }
       },
-      "readme_sha256": "de9c3a3af73ecb88b45716e750654cd555a061edd5428496f186cbe4baa72bb8",
+      "readme_sha256": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
       "id": "2611.39870",
       "doc": "foundation-models/2611.39870-mobilellm-r2/README.md",
       "status": "deferred",
@@ -962,7 +962,7 @@
           "local_component_seconds_per_seed_cap": 0
         }
       },
-      "readme_sha256": "b95f7f922702b426860c8f8e9252013bd1d679a0ae1b98d30badc9e3ca3fc9f2",
+      "readme_sha256": "c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c",
       "id": "2607.01490",
       "doc": "post-training/2607.01490-fade/README.md",
       "status": "deferred",
@@ -1042,7 +1042,7 @@
           "local_component_seconds_per_seed_cap": 0
         }
       },
-      "readme_sha256": "efc683b3d9ce283efa152fa1eba859210e5048f4baea4609890ada2380db363a",
+      "readme_sha256": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988",
       "id": "2305.14725",
       "doc": "multimodal-models/2305.14725-ameli/README.md",
       "status": "deferred",
@@ -1124,7 +1124,7 @@
           "local_component_seconds_per_seed_cap": 0
         }
       },
-      "readme_sha256": "f90bd5123391c22efab91bf46f40b101adf666df2eb2d8917ccea95be24ba173",
+      "readme_sha256": "d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d",
       "id": "2512.24551",
       "doc": "post-training/2512.24551-phygdpo/README.md",
       "status": "deferred",

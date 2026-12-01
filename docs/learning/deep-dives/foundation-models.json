@@ -2090,7 +2090,7 @@
             "foundation-models:data-mixing-laws"
           ],
           "source_revisions": {
-            "foundation-models:mobilellm-r2": "de9c3a3af73ecb88b45716e750654cd555a061edd5428496f186cbe4baa72bb8",
+            "foundation-models:mobilellm-r2": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
             "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
           },
           "summary": "Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
@@ -4250,7 +4250,7 @@
             "foundation-models:proeval"
           ],
           "source_revisions": {
-            "foundation-models:pairwise-eprocess-ranking": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+            "foundation-models:pairwise-eprocess-ranking": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
             "foundation-models:proeval": "cc148ceb5167cf0b909f04441d1ab4d47b382022debe81d65496c74d579492c9"
           },
           "summary": "新增Google11月26日首发、11月30日公告的两两序贯排名；实现CPU数值核，保留循环偏好、双预算代理和高费选择器边界。"
@@ -4262,7 +4262,7 @@
             "foundation-models:detector-scope"
           ],
           "source_revisions": {
-            "foundation-models:seese3": "acdeaebe87c256734c4a0581f9592bbd918bf30aa801b1366e70c9c3a3c8806d",
+            "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a",
             "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
           },
           "summary": "新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。"

@@ -41,6 +41,7 @@ flowchart LR
 [![IDS固定v2 Figure 1：inductive与deductive共同演化](assets/paper-figure-01.png)](https://arxiv.org/pdf/2605.23109v2#page=2)
 
 > 固定v2第2页原Figure 1裁切；图中checker是实际形式工具，不是本库mock。[来源与SHA256](assets/provenance.json)。版权归原作者。
+图片来自[原论文](https://arxiv.org/abs/2605.23109v2)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心机制与验收

@@ -57,7 +57,7 @@
   "summary": "用双向e-process主动选择prompt并分配两两比较错误预算，再供缓存排序器形成排序。",
   "fidelity_note": "CPU numerical PairEval, active proposal, capped two-budget allocation and cached sorter; no LLM/BLR predictor, real human preferences or model ranking campaign.",
   "method_source_sha256": "16122f4c871d9fb4a6d69fc45159f1f9d5048a51047a163dd29027259b14ba7d",
-  "readme_sha256": "a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7",
+  "readme_sha256": "7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f",
   "cost_assessment": {
     "source": "https://arxiv.org/pdf/2611.36603v1",
     "source_location": "Section4 and AppendixE Table5",

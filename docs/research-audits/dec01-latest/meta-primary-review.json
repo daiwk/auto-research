@@ -30,7 +30,7 @@
       "full_experiment_review_done": true,
       "automatic_retry": false,
       "cost_basis": "AppendixB.3/Table4: 4B/7B/8B models;2 GPUs/run for SafeTask/CAPE and4 for tau-bench;16 requests x32 episodes,20–40steps,up to22–32turns and1024 generated tokens/turn plus warm starts,baselines,ablations and deployment-repeat evaluation. Accelerator type and total hours not stated; full campaign exceeds bounded single-device scope.",
-      "readme_sha256": "92beab8c71514ebe66c92503e221cd1a1ad618a1e4e42de7889b3a749cd3ae8f",
+      "readme_sha256": "7d5b3fc56dd440485ec96f896c8b60bdc62771c2e634ade01fa7dea79b2af901",
       "online_ab": [],
       "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
       "figure_review": {
@@ -77,7 +77,7 @@
       "full_experiment_review_done": true,
       "automatic_retry": false,
       "cost_basis": "Sections2/5 Table11: >15T-token194-source pool,~2000 CPU-hours/mixing run,50B-token proxies;2.49B student+30B teacher,1.2T pretraining on256GPUs,then128GPU stages with2x105B midtraining and2.4M/8.8M/812K posttraining examples,32k sequence and30k rollouts. Clearly beyond oneA100/A30-or-Mac full campaign; not locally timed.",
-      "readme_sha256": "de9c3a3af73ecb88b45716e750654cd555a061edd5428496f186cbe4baa72bb8",
+      "readme_sha256": "52db96c78b0d894a0a8c27c06d3988419c40065b063c49d22646ac55af8036a4",
       "online_ab": [],
       "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
       "figure_review": {
@@ -127,7 +127,7 @@
       "full_experiment_review_done": true,
       "automatic_retry": false,
       "cost_basis": "AppendixB/Table2: Qwen2.5-7B64GPUs,CWM32B256GPUs,Qwen3.5-35B-A3B32GB300;CPU execution cluster,25k code problems,4522SWE tasks,up to131k context/128turns and multiple advantage ablations. Full campaign beyond oneA100/A30-or-Mac; no GPU-hours invented.",
-      "readme_sha256": "b95f7f922702b426860c8f8e9252013bd1d679a0ae1b98d30badc9e3ca3fc9f2",
+      "readme_sha256": "c3856514e94bebd946150c2d544cd70d4e9672c0a9ac9702045daf97fd45255c",
       "online_ab": [],
       "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
       "figure_review": {
@@ -175,7 +175,7 @@
       "full_experiment_review_done": true,
       "automatic_retry": false,
       "cost_basis": "AppendixJ: retrieval1A40x10h and disambiguation4A40x7h per run;6 learning rates x5 batch sizes,extraction/baselines.16735mentions,30472review images,34690entities,177873product images,798216attributes. Full campaign clearly exceeds bounded oneA100/A30-or-Mac; not claiming every small inference subset infeasible.",
-      "readme_sha256": "efc683b3d9ce283efa152fa1eba859210e5048f4baea4609890ada2380db363a",
+      "readme_sha256": "4d0dcf826b9e8c04c0715f4e7b40c20d18c07159a976280a09c49b3446253988",
       "online_ab": [],
       "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
       "figure_review": {
@@ -225,7 +225,7 @@
       "full_experiment_review_done": true,
       "automatic_retry": false,
       "cost_basis": "Section3: Wan2.1-14B,8H100x6days,10ksteps,batch8,480x832,LoRA rank/scale48.1M pairs->135k filtered->17k prompts with multi-seed generation/VideoCon-Physics scoring plus controls/ablations/I2V. Main run configuration arithmetic1152GPU-hours,not local timing. Full campaign beyond oneA100/A30-or-Mac;1.3B25.3GB ablation does not make campaign cheap.",
-      "readme_sha256": "f90bd5123391c22efab91bf46f40b101adf666df2eb2d8917ccea95be24ba173",
+      "readme_sha256": "d1b2a2cbf0bcdc5a70c57895a5d92a678426629c36f001f54d9d9a857052594d",
       "online_ab": [],
       "production_evidence": "No controlled production A/B identified in inspected full text; author adoption claims remain distinct from quantitative production experiments.",
       "figure_review": {

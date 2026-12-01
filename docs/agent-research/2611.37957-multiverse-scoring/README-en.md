@@ -1,6 +1,6 @@
 # MultiVerse: separating complete verdicts, behavioral constraints and infrastructure errors
 
-<!-- source-sha256: dbbf8775c2b6d83f55af8b12d7fdba3f39c641a69a56b2234d9245b49db8923d -->
+<!-- source-sha256: b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4 -->
 
 [简体中文](README.md)
 
@@ -41,6 +41,7 @@ flowchart LR
 [![Fixed-v1 Figure 1: user secrets, actor and verifiers](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.37957v1#page=2)
 
 An author's illustrative task and edited trajectories, not a local actor run. Gold/reference material is evaluator-only. [Provenance](assets/provenance.json). Copyright the original authors.
+Image from the [original paper](https://arxiv.org/abs/2611.37957v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Scoring mechanism

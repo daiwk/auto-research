@@ -41,7 +41,7 @@ flowchart LR
 
 [![ADD Figure 2](assets/paper-figure-01.png)](https://arxiv.org/html/2611.40583v1#S3.F2)
 
-图片来自[原论文](https://arxiv.org/html/2611.40583v1#S3.F2)，版权归原作者所有。The official Figure 2 image is unchanged and visually reviewed; [provenance](assets/provenance.json). Caption summary: a crop teacher supervises student-generated trajectories; mass coupling can mask supervision and create a weight-reduction shortcut. Regional min–max and fixed outer weights address these effects while retaining mass calibration. PDF retrieval failed; no embedded PDF-caption preservation is claimed.
+Image from the [original paper](https://arxiv.org/html/2611.40583v1#S3.F2); copyright remains with its authors. The official Figure 2 image is unchanged and visually reviewed; [provenance](assets/provenance.json). Caption summary: a crop teacher supervises student-generated trajectories; mass coupling can mask supervision and create a weight-reduction shortcut. Regional min–max and fixed outer weights address these effects while retaining mass calibration. PDF retrieval failed; no embedded PDF-caption preservation is claimed.
 <!-- paper-figure:end -->
 
 ### Core equations

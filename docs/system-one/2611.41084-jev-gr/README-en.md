@@ -1,5 +1,5 @@
 <!-- source: system-one/2611.41084-jev-gr/README.md -->
-<!-- source-sha256: 9c83e165c19dac62b6a4a05eb487340eb9d498be1fa5447839d9ab66e509e0ae -->
+<!-- source-sha256: e39c51d7bb3501614747ca30500a91591b2979bb89ed2f68c6468251dd9b8362 -->
 <!-- translation-status: reviewed -->
 
 # Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation
@@ -41,6 +41,8 @@ If any semantic code collides, append a suffix to every item path, including det
 
 Section5.2/Table1 reports Industrial Recall@20 .0893 (SASRec .0721) and Tools .0453 (TIGER .0349). These are author offline results, not local measurements, production A/B or evidence that we loaded the2B model. No online deployment is reported or invented.
 
+## Local reproduction
+
 ### Data protocol and code mapping
 
 `Catalog` validates equal-depth integer semantic codes and handles collisions explicitly. `Catalog.beam` takes caller-supplied prefix logits and normalizes legally before seen filtering. `fork_loss` executes Eq9 and rejects nonzero singleton log probabilities. The CPU diagnostic uses three items and explicit teaching logits with actual loss backward. Codes, representations and scores are not pretrained-model outputs.
@@ -55,6 +57,7 @@ Independent controls compare full leaf probabilities against constrained beam ac
 [![Original jev-gr Figure 2](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.41084v1)
 
 The complete figure, legend and caption were visually checked. [Extraction coordinates, license and SHA](assets/provenance.json). Copyright remains with the authors.
+Image from the [original paper](https://arxiv.org/abs/2611.41084v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ## Execution, cost and reproduction limits

@@ -39,6 +39,7 @@ flowchart LR
 [![AMELI Figure 3](assets/paper-figure-01.png)](https://arxiv.org/pdf/2305.14725v3#page=6)
 
 固定 v3 第 6 页 Figure 3，原图及完整图注已目视核对；版权归作者，[指纹](assets/provenance.json)。图中 gold 指训练监督目标，不授权评测 actor 读取测试真值。
+图片来自[原论文](https://arxiv.org/abs/2305.14725v3)，版权归原作者所有；提取方式及限制见上方说明与来源指纹。
 <!-- paper-figure:end -->
 
 ### 核心公式

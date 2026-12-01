@@ -1,6 +1,6 @@
 # Pairwise e-process ranking: allocating observations to informative comparisons
 
-<!-- source-sha256: a822e311c0733c6f0db0508e82c05084cd65940149d6485656ef20f4d6c7dfd7 -->
+<!-- source-sha256: 7f278c365b0dec90ab3651237529665a865ec81b51e59856b93a582a4a5d0f4f -->
 
 [简体中文](README.md)
 
@@ -41,6 +41,7 @@ flowchart LR
 [![Fixed-v1 Figure 1: adaptive evaluation and sorting](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.36603v1#page=6)
 
 Original Figure1 crop, not a local result. [Provenance](assets/provenance.json). Copyright the original authors.
+Image from the [original paper](https://arxiv.org/abs/2611.36603v1); copyright remains with its authors. Extraction methods and limits are stated above and in provenance.
 <!-- paper-figure:end -->
 
 ### Core equations
