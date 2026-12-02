@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "units": {
+    "theme/multimodal-models/generative-visual-task-solving": {
+      "source_sha256": "fb8051c5b9fef8cc60358d1ce3e3d87a4cdd4beb100f03eb81bec28b622d18e8",
+      "reviewed": true,
+      "fields": {
+        "title": "Generative visual task solving: zero-shot, prompting, and in-context learning",
+        "question": "How do video generators become perception and reasoning systems, and how do inference-time examples differ from training?",
+        "takeaway": "First identify the intervention. Video Zero-Shot uses frozen models and task prompts; VIPE changes the visual representation of task images; Video ICL adds input-output examples without weight updates; GenCeption supervises a generative backbone into a shared-weight multitask perceiver. These form a research direction, not one budget-matched capability leaderboard.",
+        "example": "For a prescribed video color mapping, a text instruction is a zero-shot condition, input-output examples can resolve mapping ambiguity, and parameter updates constitute adaptation. Measure these separately on the same queries with explicit budgets and an independent evaluator. Ground-truth oracle selection is not a deployable selection policy.",
+        "pitfall": "Visual realism is not task correctness, and additional examples can interfere. The local implementation only provides CPU transforms and evaluation arithmetic for Video ICL; it generates no videos. All four complete campaigns are not reproduced because of cost. Teaching arrays, paper examples, and oracle bounds do not establish reproduced visual reasoning ability.",
+        "reading_order": "Start with zero-shot video task solving, use VIPE to distinguish visual prompt design, then read Video ICL for examples, interference, and statistical protocols. Finish with GenCeption to examine the training boundary of task adaptation."
+      }
+    },
+    "theme/multimodal-models/generative-visual-task-solving/self-test": {
+      "source_sha256": "e5478a3816f9f05c0689bc7d90f3b4bb787c24374ade6626ea1899f85568e1b6",
+      "reviewed": true,
+      "fields": {
+        "question": "Are adding examples to a frozen video model and fine-tuning a generative backbone both weight-update-free ICL?",
+        "answer": "No. Track the information supplied in context, parameter updates, inference interface, and evaluation budget separately. Fine-tuning is not weight-update-free ICL, and selecting with target access is not the model inferring the task."
+      }
+    }
+  }
+}

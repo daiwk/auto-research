@@ -2154,6 +2154,209 @@
           "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
         }
       ]
+    },
+    "generative-visual-task-solving": {
+      "title": "视频生成器怎样成为视觉任务求解器",
+      "thesis": "零样本、视觉提示、上下文示例和任务训练改变不同变量；先核对参数更新与信息边界，再比较能力与成本。本地评价算术不能代替生成模型的成功。",
+      "axes": [
+        "干预：任务文字、视觉表示、输入输出示例或参数更新",
+        "信息：query、示例和仅评价器可见的目标",
+        "证据：视频输出、任务误差、oracle上界或教学数组",
+        "成本：推理次数、提示搜索与骨干适配训练"
+      ],
+      "updated": "2026-12-02",
+      "reviewed_papers": [
+        "multimodal-models:video-icl",
+        "multimodal-models:video-zero-shot",
+        "multimodal-models:genception",
+        "multimodal-models:visual-prompt-engineering"
+      ],
+      "comparisons": [
+        {
+          "paper": "multimodal-models:video-icl",
+          "position": "不更新视频模型权重，以输入输出示例检验上下文适配；本地CPU L1仅定义变换、query区域和评分统计，无生成模型或selector。",
+          "tradeoff": "比零样本多出context示例但增加分辨率/跨例干扰；oracle上界不含部署选择能力，完整商业矩阵高成本不复现。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与统计合同",
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "multimodal-models:video-zero-shot",
+          "position": "不更新Veo权重，经任务图首帧与文字prompt生成视频，再做任务特定评分；七类定量任务与62类定性任务分开，oracle pass@10非已部署selector。",
+          "tradeoff": "不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。",
+          "sections": [
+            "背景与主要改动",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "multimodal-models:genception",
+          "position": "监督多任务后训练WAN2.1，以cleanlatent、t=0、负velocity单步感知；dense任务共享RGB/latentL2，sparse learnabletokens+MLP/outputL2；不是纯context ICL。",
+          "tradeoff": "不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。",
+          "sections": [
+            "背景与主要改动",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "multimodal-models:visual-prompt-engineering",
+          "position": "保持逻辑的视觉输入编辑工具链；freeform开环或ACE反馈探索，视频模型权重可保持不变。",
+          "tradeoff": "零样本视频解题直接使用任务图/文本，VIPE额外依赖编辑器与保真filter；两者都无权重更新不等于纯示例ICL，oracle最好样本也不是部署选择器。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与搜索协议",
+            "论文离线与线上效果",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        }
+      ],
+      "analysis": [
+        {
+          "title": "适配轴与oracle统计单位要分开",
+          "body": "Video zero-shot把任务图作首帧、配文字要求，不给输入输出示例；Video ICL在固定权重下新增上下文示例，不能把示例推断与任务后训练混同。前者pass@10是至少一次成功覆盖，后者Appendix F是先按query自身no-op归一、对所有大小n子集取最小MSE期望，再跨query取均值，不是全篇IQM的自动延用。两者都要用GT识别成功/最好样本，因此上界不能冒充不看GT的部署selector。共同的像素输出也不让迷宫pass率与色彩MSE成为可排名单位。本地仅CPU定义核，oracle隔离为统计函数，不向被评估模型提供GT。",
+          "papers": [
+            "multimodal-models:video-icl",
+            "multimodal-models:video-zero-shot"
+          ]
+        },
+        {
+          "title": "固定生成器prompt与后训练感知分别改变什么",
+          "body": "零样本Veo研究通过prompt与生成过程求解视觉任务，API与任务后处理属于系统边界，oracle多采样不等于已部署selector。GenCeption则把监督信号写进共享DiT权重，dense表示与sparsetoken决定训练合同，单次前向不等于无训练。后续纯context ICL把示例放入输入而非梯度；VIPE编辑工具循环又改变任务表述。四者可比较信息与计算位置，不用不匹配结果排名。两篇本地均review-only，高成本终态，不造小核。",
+          "papers": [
+            "multimodal-models:video-zero-shot",
+            "multimodal-models:genception"
+          ]
+        },
+        {
+          "title": "单步推理不能抹掉监督适配与表示合同",
+          "body": "零样本Veo研究通过prompt与生成过程求解视觉任务，API与任务后处理属于系统边界，oracle多采样不等于已部署selector。GenCeption则把监督信号写进共享DiT权重，dense表示与sparsetoken决定训练合同，单次前向不等于无训练。后续纯context ICL把示例放入输入而非梯度；VIPE编辑工具循环又改变任务表述。四者可比较信息与计算位置，不用不匹配结果排名。两篇本地均review-only，高成本终态，不造小核。",
+          "papers": [
+            "multimodal-models:video-zero-shot",
+            "multimodal-models:genception"
+          ]
+        },
+        {
+          "title": "固定权重不代表相同的输入干预或证据口径",
+          "body": "Video zero-shot把原任务图与文字直接交给闭源视频系统，以任务专用取帧/判据评分；VIPE先由独立ideator/editor/filter改写输入外观，ACE还用autorater反馈。保留任务逻辑的图像编辑与增加输入输出示例的ICL是不同轴，filter保真也不同于读取测试正确答案的oracle选择。VIPE Figure3应区分整体最佳变体和逐样本oracle上界，VPCT桶投票不能直接推广到Maze/RushHour轨迹。双方均review-only；后者既有高成本终态不重开，历史API价不当现价，不用规则夹具代替生成器。",
+          "papers": [
+            "multimodal-models:visual-prompt-engineering",
+            "multimodal-models:video-zero-shot"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "cross-video-icl-backfill-context-vs-oracle",
+          "question": "上下文示例带来的ICL收益与oracle多次采样收益为何不能都记作可部署能力？",
+          "answer": "ICL比较相同任务在不同context下的模型误差；oracle还额外使用GT在候选中识别最好输出，描述可得上界而非部署选择。zero-shot的pass@10与ICL的归一MSE也不同单位，必须分开协议、selector权限和真实调用成本。",
+          "example": "教学例：增加示例让好视频更常出现，与十次生成后由GT挑中其中一段，是两种改善来源；一个无GT用户未必能实现第二种。",
+          "papers": [
+            "multimodal-models:video-icl",
+            "multimodal-models:video-zero-shot"
+          ]
+        },
+        {
+          "id": "cross-video-icl-video-zero-shot",
+          "question": "本篇与GenCeption都输出视觉结果，区别只是调用次数吗？",
+          "answer": "不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。",
+          "example": "教学例：GenCeption用带深度标注数据更新DiT，即使推理只一次，也不是Veo的零样本prompt实验。",
+          "papers": [
+            "multimodal-models:video-zero-shot",
+            "multimodal-models:genception"
+          ]
+        },
+        {
+          "id": "cross-video-icl-genception",
+          "question": "单步感知是否证明比固定视频生成器的零样本方式更通用？",
+          "answer": "不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。",
+          "example": "教学例：有深度监督的单步模型误差更低，不证明它在从未训练过的新输出约定上比context示例更强。",
+          "papers": [
+            "multimodal-models:video-zero-shot",
+            "multimodal-models:genception"
+          ]
+        },
+        {
+          "id": "cross-video-icl-backfill-vipe",
+          "question": "零样本视频解题与VIPE都不更新视频模型权重，为什么仍不是同一种方法？",
+          "answer": "零样本直接从任务图和文字生成答案视频；VIPE先调用图像编辑工具改变输入表示并检查保真，ACE还使用任务反馈探索。固定权重只描述参数轴，不能抹掉外部工具、输入干预和选择信号的差别。",
+          "example": "教学例：原线稿直接生成20次视频属于重复采样；先把同位置斜坡改成木板再生成，额外引入保真编辑；给定多个输入输出示例学习新映射又是另一轴。",
+          "papers": [
+            "multimodal-models:visual-prompt-engineering",
+            "multimodal-models:video-zero-shot"
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "multimodal-models:video-icl",
+            "multimodal-models:video-zero-shot"
+          ],
+          "source_revisions": {
+            "multimodal-models:video-icl": "899b7ebccfb6a2edd4af850d79b1261f73649eb9f7166bccc032e352272579b1",
+            "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f"
+          },
+          "english_source_revisions": {
+            "multimodal-models:video-icl": "d883d72f9d7a84f2344ecb8d8fddec0c62011fc9a14249bb5f0279918a8e92f2",
+            "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+          },
+          "summary": "补录生成式视觉任务求解的历史正式资料，区分零样本、上下文适配与GT oracle上界；CPU定义核不升级为视频模型能力，完整campaign高成本审查结案。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "multimodal-models:video-zero-shot",
+            "multimodal-models:genception"
+          ],
+          "source_revisions": {
+            "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+            "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+          },
+          "english_source_revisions": {
+            "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+            "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+          },
+          "summary": "固定生成器prompt与后训练感知分别改变什么。历史补录与高成本审查完成，不作新能力证据。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "multimodal-models:video-zero-shot",
+            "multimodal-models:genception"
+          ],
+          "source_revisions": {
+            "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+            "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+          },
+          "english_source_revisions": {
+            "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+            "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+          },
+          "summary": "单步推理不能抹掉监督适配与表示合同。历史补录与高成本审查完成，不作新能力证据。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "multimodal-models:visual-prompt-engineering",
+            "multimodal-models:video-zero-shot"
+          ],
+          "source_revisions": {
+            "multimodal-models:visual-prompt-engineering": "433452800e83c11dd4e095bb7f212c60d29467702b0f68a8f78fece842e89d39",
+            "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f"
+          },
+          "english_source_revisions": {
+            "multimodal-models:visual-prompt-engineering": "81febed75f5a6d2f680c31f17b1e7678e4ae7bf6822d79cebf670876c1c601cd",
+            "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+          },
+          "summary": "历史正式资料补录：区分直接零样本生成、任务保真输入编辑与纯context示例学习；显式保留oracle/多数投票边界。两篇均review-only，无本地能力结果；VIPE继承既有高成本DONE不复现，不重开实验。"
+        }
+      ]
     }
   }
 }

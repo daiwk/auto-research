@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "base_commit": "211aeb247e800bfe125db7926161a7c518f70862",
+  "branch": "codex/video-icl-history-backfill",
+  "scope": {
+    "kind": "bounded_read_only_historical_exclusion_audit",
+    "concrete_lead_limit": 10,
+    "concrete_leads_checked": 9,
+    "selection": "Explicit old-v1/already-captured/no-new-event exclusions and their stated inherited dispositions; Google/Meta priority. Not a recall-pool-to-backlog conversion.",
+    "not_done": ["No broad rescreen of thousands of uncatalogued candidates", "No session-log access", "No new paper full-text or cost review claimed", "No production source/spec/manifest/ledger/old-audit changes", "No model/data downloads,experiments,network retry or commit"],
+    "baseline_semantics": "Formal membership and dispositions were checked against the stated base commit. Parent is concurrently repairing discovery code; those worktree edits are not silently treated as the historical base implementation.",
+    "all_history_exhaustive": false,
+    "watermark_advanced": false,
+    "automatic_implementation_queue": false
+  },
+  "summary": {
+    "confirmed_capture_as_catalog_error": 1,
+    "historical_priority_review_gaps_not_automatic_intake": 2,
+    "scope_or_method_eligibility_unresolved": 1,
+    "legitimate_exception_scope_or_source_only_controls": 4,
+    "previously_repaired_control": 1,
+    "main_conclusion": "A successful capture, unchanged v1,or absence of a new window event can deduplicate a source observation or recent-publication count,but cannot by itself close an uncatalogued priority paper's method/cost review. Conversely,not every uncatalogued recalled identity is an omission."
+  },
+  "baseline_fingerprints": {
+    "docs/research-manifest.json": "5a66d62f1d549bfe3501dc3ab45b2509cf451c7c9119a3b3682d6c38effbd6df",
+    "docs/paper-discovery-ledger.json": "f10df7bba74a2831dab1eaa32ae26ead0c4c23cfcc21c54ea06b22c1b7f44bde",
+    "docs/research-audits/dec02-latest/google-primary-selection.json": "7f7427fff150813d37f40ccb3c1aa108e6a164d0df22653e0c3f17424da6fb95",
+    "docs/research-audits/dec02-latest/google-primary-review.json": "7f7427fff150813d37f40ccb3c1aa108e6a164d0df22653e0c3f17424da6fb95",
+    "docs/research-audits/dec01-latest/google-primary-review.json": "b94d32ce4ed1a3e7b2873ad25ce47080dc517c5269ad4c4bcf160632963b57bc",
+    "docs/research-audits/oct15-review-closure/google-source-review.json": "b76c355f12c861b513190c3f8ad9e1c64f4b5e63e39431562465ec262f47dde3",
+    "docs/research-audits/oct07-source-closure/google-source-review.json": "ec14d8a53164f956a64a25966a59b56537be979beedb764e1dd0aa36e45bdc14",
+    "docs/research-audits/nov29-latest/apex-primary-review.json": "238f44fc97a4217950e02246e8f4071e9e1f43eebf926537c236c8fdda34f4c7",
+    "docs/research-audits/dec02-latest/meta-primary-selection.json": "4d20b3047d1b117620dd8d9891e22d162a3684b4d9bca828bcd76efc22d7df43",
+    "src/auto_research/discovery.py": "27378da2efe57077fedf55d17927a83d84573d118fb73b2a303c2bfaa0389352",
+    "src/auto_research/discovery_review.py": "6445272bec49a5ddd480354499e9da244d4c931d1726fa4ba1abb30518552b5e",
+    "src/auto_research/discovery_history.py": "d4a2a9dd5f1df67a2827a1a9578dbb7528cd0cacd8468f4706473d1f86453d26",
+    "scripts/discover_papers.py": "b4d70b23b500fcf801ffab15d68cd8ec2e13cdcd1527a29d18e2e92616f43c2d",
+    "scripts/close_dec02_latest_intake.py": "4c8edc14ce81d99155f308bbefa941b742c829a57469fa829b7a732314b4d2be",
+    "tests/test_discovery_history.py": "a35846e91c27c25de3fe881cd48c8230a5ce15e5bf3fab09edafbe8348d6fbf1"
+  },
+  "cases": [
+    {
+      "id": "2611.40122",
+      "title": "Video models are in-context learners",
+      "priority": "Fixed-v1 Google DeepMind affiliation retained in Dec2 primary review;official DeepMind source https://deepmind.google/research/publications/285811/.",
+      "first_arxiv_at": "2026-11-29T22:34:50Z",
+      "reviewed_version": "v1",
+      "exclusion_record": "docs/research-audits/dec02-latest/google-primary-selection.json#/exclusions/1 (same bytes in google-primary-review.json)",
+      "exclusion_reason": "not_selected_already_captured_old_v1_no_new_release",
+      "capture_and_window": {"dec01_metadata_seen": true, "dec01_metadata_repository_status": "new", "dec01_overlap_floor": "2026-11-26T00:00:00", "dec02_bulletin_repository_status": "new", "announcement": "2026-12-01 cs.CV new;cs.AI/cs.LG/cs.RO cross-list", "interpretation": "OriginalNov29 publication lies in the recent overlapping inventory;Dec1announcement and Dec1capture do not equal method/catalog closure."},
+      "formal_status_at_base": {"manifest_entries": 0, "ledger_candidate_entries": 0, "repository_record": null},
+      "primary_evidence": [
+        {"capture": ".cache/dec02-latest/google/arxiv-video-icl-abs.html", "sha256": "b6e56c7abc6587036da58e5042cb85d56d4725ec45f9a670a50e5a1b9b13ce80", "checked": "Official submissionhistory has onlyv1Nov29T22:34:50Z"},
+        {"capture": ".cache/dec01-latest/metadata-pool.json", "sha256": "d30743e2cb3c18709944f7aa4d4e39e5703a395c634a6fb9bfb8179193363f64", "checked": "Exactidentity row,newstatus,published/updatedsamev1"},
+        {"capture": ".cache/dec02-latest/bulletin-candidates.json", "sha256": "f0c62c5dadeb4a52d9d1ff69e9156d858c075f2c63426b5da8d1e39b5ba97e53", "checked": "Exactidentity announcementevent and newstatus"}
+      ],
+      "classification": "confirmed_capture_as_catalog_error",
+      "judgment": "Legitimate to avoid counting the samev1 twice as newcapture;not legitimate to treat that as formal collected/review-closed status. This is the user-authorized backfill target,not an inferred new implementation permission.",
+      "recommended_action": "Backfill under current explicit authority;preserveNov29first date,Dec1announcement and prior exclusion as separate facts. Full model/campaign cost disposition must remain independent of any affordable component."
+    },
+    {
+      "id": "2602.16301",
+      "title": "Multi-agent cooperation through in-context co-player inference",
+      "priority": "Dec2fixed-paper review records Marissa A.Weis,Google Paradigms of Intelligence Team;officialGoogle detailsource.",
+      "first_arxiv_at": "2026-02-18T09:31:43Z",
+      "reviewed_version": "v1",
+      "exclusion_record": "docs/research-audits/dec02-latest/google-primary-selection.json#/exclusions/0",
+      "exclusion_reason": "not_selected_no_new_in_window_event",
+      "capture_and_window": "Februaryoriginal is not aDec1–2first publication;theDec2officialsourcecapture does not establish a freshpaper/codeevent. It does establish a concrete historicalpriorityidentity,not a generic recall-pool item.",
+      "formal_status_at_base": {"manifest_entries": 0, "ledger_candidate_entries": 0, "repository_record": null},
+      "existing_review_evidence": {"paper_capture": ".cache/dec02-latest/google/2602.16301v1.pdf", "sha256": "dbe47a42a25f45c8ab1f30b2402f247ed666e4418320f935eab21aaa6167ef77", "prior_method_locations": "Section2,Algorithm1,AppendixA", "method_review_summary_retained": "Learned/tabular co-player pool,PPI prior times exp(betaQ),learned-model15stepMC and iterative accumulated-data retraining. This audit does not independently re-review thePDF or validate an implementation."},
+      "primary_date_evidence": {"capture": ".cache/dec02-latest/google/arxiv-multi-agent-abs.html", "sha256": "1c3b482816bd437547d17a326cd6f6c0460a753fe9ce9f1ebafcac88ab37c79a", "checked": "Officialsubmissionhistoryv1onlyFeb18T09:31:43Z"},
+      "classification": "historical_priority_review_gap_not_automatic_intake",
+      "judgment": "No-new-window-event is a valid recent-publication exclusion,but does not establish historicalmethod/cost closure. The primary audit already has substantive method locations,yet no accepted/excluded/cost-terminal formal disposition is present.",
+      "recommended_action": "Route a bounded historicalmethod/scope/cost decision,or promote an already sufficient sourceful decision through the proper formal path after review. Do not automatically implement thePPI arithmetic as learnedco-player inference."
+    },
+    {
+      "id": "2604.14615",
+      "title": "CoDaS: AI Co-Data-Scientist for Biomarker Discovery via Wearable Sensors",
+      "priority": "ExactGoogleofficialsourceidentity;fixed-paper authorship/eligibility not freshly verified in this audit.",
+      "first_arxiv_at": null,
+      "exclusion_record": "docs/research-audits/dec01-latest/google-primary-review.json#/inherited_or_source_only_dispositions/2",
+      "exclusion_reason": "Historical official title/arXiv identity already capturedOct12/15;returnedlisting is notnewidentity;noautomatic historicalimplementation",
+      "inheritance_chain": [
+        "docs/research-audits/oct07-source-closure/google-source-review.json#/records/97",
+        "docs/research-audits/oct12-review-closure/google-new-entry-decisions.json#/records/5",
+        "docs/research-audits/oct15-review-closure/google-source-review.json#/records/97",
+        "docs/research-audits/dec01-latest/google-primary-review.json#/inherited_or_source_only_dispositions/2"
+      ],
+      "prior_closure_limits": "Oct07/15record saysreview_status=historical,scope_triage_completed=true,potential_in_scope=null. Reason is only that thedirectarXivIDmonth predatesOctober;Oct12record fulltext_review_completed=false andcounts_as_new_window_accepted=false. Thus inherited validdate triage is not an originalmethod/cost review.",
+      "formal_status_at_base": {"manifest_entries": 0, "ledger_candidate_entries": 0, "repository_record": null},
+      "classification": "historical_priority_review_gap_not_automatic_intake",
+      "judgment": "URL/capture deduplication is valid;inheriting it as substantiveclosure is unsupported. No assertion that thepaper must beaccepted orimplemented follows from an officiallisting.",
+      "recommended_action": "Preserve olddate-only audits unchanged;reconcile theexactidentity into a finite historicalreview. Verify fixedbyline,actualmethod,scope,cost andpreciseoriginaldate before anyintake."
+    },
+    {
+      "id": "2607.06211",
+      "title": "Load Balancing under Adaptive Bin Deletions",
+      "priority": "Googleofficialpublicationpage is a prioritysource signal,not independently verifiedfixed-paper affiliation here.",
+      "first_arxiv_at": "2026-07-07T12:34:50Z",
+      "reviewed_version": "v1",
+      "exclusion_record": "docs/research-audits/dec02-latest/google-primary-selection.json#/exclusions/2",
+      "exclusion_reason": "not_selected_old_v1_no_new_method_or_release_event",
+      "formal_status_at_base": {"manifest_entries": 0, "ledger_candidate_entries": 0, "repository_record": null},
+      "primary_date_evidence": {"capture": ".cache/dec02-latest/google/arxiv-load-balancing-abs.html", "sha256": "a8cfa9bd3d5cc871e938643f9b5a9bfc77229f38b769f644309fd85948c51c23", "checked": "Officialsubmissionhistoryv1onlyJuly7T12:34:50Z"},
+      "classification": "scope_or_method_eligibility_unresolved",
+      "judgment": "Correctnot tocall thisaDecnewpaper. Oldv1alone is not a methodscope exclusion,however the algorithm's fit to the requestedLLM/agent/training tracks was not established;do not label a confirmedcatalogomission.",
+      "recommended_action": "At most a boundedhistoricalscope decision with originalsource evidence;no newpaper,component orfull-reviewDONE claim on currentevidence."
+    },
+    {
+      "id": null,
+      "title": "FabScore: Fine-Grained Evaluation of Fabrications in Automated AI Research",
+      "exclusion_record": "docs/research-audits/dec01-latest/google-primary-review.json#/inherited_or_source_only_dispositions/1",
+      "formal_status_at_base": {"manifest_entries": 0, "exact_arxiv_identity": null, "ledger_location": "batch2026-11-04-priority-components#/additional_dispositions/0", "ledger_decision": "historical_duplicate_title_with_new_readable_source", "review_done": false, "automatic_retry": false},
+      "independent_exception_evidence": "Oct15record187 says exactdate/identityunresolved afterOpenReviewchallenge;Nov4ledger records readable35pageauthorPDF andMITrepository but originalfirst-publicationdate remains unconfirmed,with explicitreopen_condition andnotfakeacceptance.",
+      "classification": "legitimate_source_exception_control",
+      "judgment": "Notmerelycapture-only suppression. A real unresolvedprimarydate/identityexception isretained,andnot catalogued orclaimedfullreviewDONE. Do not automaticallyretry it or inventan arXividentity fromtitle.",
+      "recommended_action": "Keep theexception visible;reopen only on newprimaryidentity/date evidence or explicituserinstruction."
+    },
+    {
+      "id": null,
+      "title": "Regional climate risk assessment from climate models using probabilistic machine learning / GenFocal",
+      "exclusion_record": "docs/research-audits/dec01-latest/google-primary-review.json#/inherited_or_source_only_dispositions/0",
+      "inherited_evidence": "docs/research-audits/oct15-review-closure/google-source-review.json#/records/369:out_of_scope,potential_in_scope=false,reason=climate-downscaling-specific model outside assignedLLM/multimodal scope.",
+      "formal_status_at_base": {"manifest_entries_by_exact_title": 0, "ledger_candidate_entries_by_exact_title": 0},
+      "classification": "legitimate_scope_control",
+      "judgment": "Independentdomain-scope reason exists;not finding no catalogentry alone makes this an omission. Nov30blogpost does not establish a newpaperfirstdate.",
+      "recommended_action": "No automaticreopen. A broaderclimate-model collection request would be newscope,not a capture-dedup fix."
+    },
+    {
+      "id": "2606.11459",
+      "title": "APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection",
+      "first_arxiv_at": "2026-06-09T21:22:06Z",
+      "historical_record": "docs/research-audits/nov29-latest/apex-primary-review.json#/reviews/0/historical_provenance",
+      "prior_gap": "Alreadycapturedofficialalias,priorhistoricaldate-onlydisposition,fulltext_review_completed=false;new_official_source_delta=false andfirst_identity_discovery=false.",
+      "formal_status_at_base": {"manifest_identity": "agent-research:apex-prompt", "implementation_status": "component_only", "ledger_batch": "2026-11-29-google-source-followups", "resolution": "bounded_component_accepted", "full_experiment_resolution": "not_reproduced_high_cost"},
+      "classification": "previously_repaired_control",
+      "judgment": "A concreteprecedent that unchangedoldcapture can still requirecatalog/methodbackfill. Alreadyrepaired,not a remainingomission or reason to rerunfullcampaign.",
+      "recommended_action": "Use as aregressioncontrol:oldcapture must notreject newauthorizedhistoricalreview,but a completedcanonical/costclosure must notbe reopened merely by anothercapture."
+    },
+    {
+      "id": "2607.07386",
+      "title": "Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity",
+      "first_arxiv_at": "2026-07-08T13:17:19Z",
+      "fixed_revision_at": "2026-11-16T16:40:29Z",
+      "exclusion_record": "docs/research-audits/dec02-latest/meta-primary-selection.json#/source_only_observations/2",
+      "recorded_disposition": "engineering_revision_observation_only;noautomaticimplementationqueue",
+      "event": "Dec1packed-document-resetcodepatch7c9762ad5fc9701f2f1d2d9ffdc0adbf03d40b4f,notanewpaperrevision",
+      "formal_status_at_base": {"manifest_entries": 0, "ledger_candidate_entries": 0, "repository_record": null},
+      "independent_basis": "Recordedoldpaper/configuration~300K totalGPUhours,1.4B/8Bmodels>1Ttokens,H100/GB300kernels;parentfixedscopekeptthissource-onlyratherthanintake. Thisauditdoesnotre-reviewthesecosts.",
+      "classification": "legitimate_source_only_control",
+      "judgment": "Notthesamecapture-onlyexclusion:newengineeringeventwasrecognizedandseparatedfromoldpaperidentity. AbsencefromcatalogdoesnotforceaDecpaperintakeorGPUretry. A futurehistoricalinventorymaynormalizetheknowncostrecordseparately.",
+      "recommended_action": "Preservesourceobservationandcostboundary;donotmanufactureaDecpaperorautomaticbacklog."
+    },
+    {
+      "id": "2607.21746",
+      "title": "Deployed-System Paper: PRISM: Evaluating POSIX Storage Systems for AI Research Workflows",
+      "first_arxiv_at": "2026-07-23T18:56:27Z",
+      "fixed_revision_at": "2026-10-02T22:48:49Z",
+      "exclusion_record": "docs/research-audits/dec02-latest/meta-primary-selection.json#/source_only_observations/1",
+      "recorded_disposition": "explicit_new_source_release_observation_only;noautomaticimplementationqueue",
+      "event": "Dec1initialbenchmarksource373ac8eaf4b04c1697a93eeb1fd3f87dd6ead4fb;oldpaper,notnewfirstpublication",
+      "formal_status_at_base": {"manifest_entries": 0, "ledger_candidate_entries": 0, "repository_record": null},
+      "independent_basis": "RecordedprivatepetabytePOSIX/8–256GPUvalidationcampaignandfixedscope;source-releaseobservationwasexplicitlykeptseparatefrompaperintake.",
+      "classification": "legitimate_source_only_control",
+      "judgment": "A verifiednewcodereleasewasnotignored,butwasnotautomaticallypromotedtoanewpaper. Thisisnotproofthatalreadycapturedmeanscatalogued,andnotaconfirmedcapture-onlyomission.",
+      "recommended_action": "Keepoldpaperdatesandnewreleaseeventseparate;nofullclusterprobeorautomaticoldpaperintake."
+    }
+  ],
+  "code_findings": [
+    {
+      "location": "src/auto_research/discovery.py:repository_paper_records / triage_candidates",
+      "base_behavior": "Canonicalmembershipderivesfrommanifestandrankedledgerdispositions,notrawmetadata captures. Atbase,VideoICL/Co-player/CoDaShavenorepositoryrecordanddefaulttonew;Dec2VideoICLbulletinalsostillnew.",
+      "implication": "Mainobservedfailureismanualselection/exclusion,notproofthatthestandardcanonicaldeduppercurrentlylabelsallcapturescatalogued."
+    },
+    {
+      "location": "src/auto_research/discovery_history.py:_review_state / reconcile_priority_history",
+      "base_behavior": "Date-onlymetadata,windowP2selectionandgenericknownlabelsarealreadyinsufficienttocloseprioritymethodreview. Realcatalog,cost/sourceexceptionsandsubstantiverejectionsareseparate. Capturedexactidentityneedsacapturewitness,notjustaqueryhit.",
+      "implication": "Reuseexistinghistoricalreconciliationsemanticsforboundedofficialsourceidentitiesratherthanbuildasecondstatussystemorsweepalluncataloguedmetadata."
+    },
+    {
+      "location": "scripts/discover_papers.py:external_paper_in_window and historical_review_ids integration",
+      "base_behavior": "AnunclosedGoogle/Metaidentityfromofficialsourcescanberetainedashistoricalreviewevenwhenoriginalpublicationpredatestherecentwindow;notcountedasnewtodayandnotautoimplementation.",
+      "implication": "No-neweventmaystoprecentnewpaperaccounting,butmustnotbypassthehistoricalreviewdimension."
+    },
+    {
+      "location": "src/auto_research/discovery_review.py:metadata_only_disposition / disposition_rank / classify_candidate",
+      "base_behavior": "Baseknownmetadata-onlyresolutionsdonotexplicitlylisttheDec2capture-onlydecisionstrings. Ifsuchstringsarelaterimportedasterminalresolutionorcapturedrepository_status,theycanbeconfusedwithsubstantiveclosure.",
+      "recommended_change": "Explicitlyrecognizecapture-onlydecision/statussemanticsbeforegenericclosedstatushandling,whilepreservingrealhigh-cost/source/scopeclosures. Parenthasconcurrentworktreeeditsatthisentry;notimplementedbythisaudit."
+    },
+    {
+      "location": "scripts/close_dec02_latest_intake.py:proposals / main; futurebatchselectionclosevalidator",
+      "base_behavior": "Closesonlythefixed8acceptedpapersandvalidatestheircost/source/docs;doesnotconsumeorreconcileGoogleexclusionsagainstformalstatus. Thuscorrectcoretriagedidnotpreventamanualcapture-onlyexclusion.",
+      "recommended_change": "Atfuturebatchclose,reporteachconcretepriorityexclusionwithindependentaxes:capturestatus,catalogmembership,method/scope/cost/sourceclosure,andrecent-eventstatus. A capture-onlydecisiononuncatalogued/unclosedpriorityidentitymustremainhistoricalreview-unresolved,notbeacceptedautomaticallyoradvertisedreviewcomplete. Preserveoldauditsandaddanewrepairrecord."
+    }
+  ],
+  "test_recommendations": [
+    "Anuncataloguedpriorityidentityunchangedv1andalreadyincapturemustremainreview_required=true;recent_new_publication_countmustnotincreaseandautomatic_implementation_queue=false.",
+    "Decisionnot_selected_already_captured_old_v1_no_new_releaseandnot_selected_no_new_in_window_eventmustnotbecomeasubstantiveterminalresolutionmerelybecausemethodlocationsorreview_done=truearepresent.",
+    "Dec1capture/Dec1announcement/Nov29firstpublicationfixturemustremainthreeindependentfacts;includeVideoICL-shapedmetadata/bulletinrowsratherthanassumeannouncementdateequalsfirstdate.",
+    "Sameexactcanonicalcatalogentryandterminalnot_reproduced_high_cost/source_exception_archivedmuststayclosedwithoutrepeatedimplementationorfetch;APEX/FabScore-shapednegativecontrols.",
+    "Arealout_of_scopeoriginalsourcereasonmustnotbereopenedbythecapture-onlyrepair;GenFocal-shapedcontrol.",
+    "Anewcodepush/releasemustnotautomaticallycountasanewpaperortriggerafullcampaign;SDM/PRISM-shapedcontrols.",
+    "Batchclosevalidationmustnotclaimfullprioritycoveragewhenanexplicitcapture-onlyexclusionhasneithercanonicalmembershipnorsubstantiveterminaldisposition;reportfiniteunresolvedidentitiesratherthanallrecallpoolitems."
+  ],
+  "existing_test_contracts_read": [
+    "tests/test_discovery_history.py:test_old_date_selection_or_generic_known_does_not_close_priority_method_review",
+    "tests/test_discovery_history.py:test_explicit_high_cost_done_is_terminal_without_implementation_or_new_review",
+    "tests/test_discovery_history.py:test_source_archive_remains_nonblocking_not_fake_fulltext",
+    "tests/test_discovery_history.py:external_paper_in_window priority-source preservation checks"
+  ],
+  "verification": {"method": "Read-onlystructuredJSONexactidentity/titlelookup,basegitshowfingerprints,officialcachedarXivsubmissionhistoryanddiscoveryfunctions/testsread", "new_tests_run": false, "reason": "Findings-onlyscope;parentconcurrentlyownsproductionfixanditsregressions. No unruncheckisclaimedpassed.", "new_network_calls": 0, "old_audits_modified": false, "runtime_source_modified_by_reviewer": false},
+  "limitations": ["No claimthatallhistoricalGoogle/Metapaperswerereconciled", "Institutionclaimsforoldcasesareretainedwiththeirprimary-reviewprovenance,notfreshfulltextverification", "CoDaSexactfirstdateandoriginalmethod/costremainunverifiedhere", "LoadBalancingscopefitnotestablished", "Review/costclosureandformalcollectionareindependent;source-onlyorarchivedexceptiondoesnotrequireautomaticcatalogintake"],
+  "cleanup": {"new_downloads": 0, "disposable_artifacts_created": 0, "bytes_reclaimed": 0, "preserved": "Existingprimarycapturesandhistoricalauditrecords;onlythisnewfindingsJSONiswritten"},
+  "status": "bounded_nine_lead_audit_complete_findings_reported_no_automatic_intake"
+}

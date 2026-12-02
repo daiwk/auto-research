@@ -1,0 +1,19 @@
+{
+  "source_url": "https://arxiv.org/pdf/2509.20328v1",
+  "source_sha256": "a31cd3bf770a7bc3d7c84afd777d7078f194c06b7b939ee8ca3fe23453ce674b",
+  "reviewed_version": "v1",
+  "figure": "Figure 1",
+  "pdf_page": 2,
+  "crop_pdf_points": [
+    60,
+    57,
+    538,
+    278
+  ],
+  "render_scale": 2,
+  "file": "paper-figure-01.png",
+  "sha256": "201b26c7d1cabe78d5583752a52e7aebc11091edec5d1e9d5e0defb7bdc8815c",
+  "complete_caption_preserved": true,
+  "copyright": "Copyright remains with the original authors.",
+  "method": "Direct original PDF rendering; no scientific edits or redrawing."
+}

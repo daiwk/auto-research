@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "multimodal-models:visual-prompt-engineering",
+      "target_card": "multimodal-models/generative-visual-task-solving",
+      "topic_status": "Root-approved new topic; membership integration belongs to root, not claimed already generated.",
+      "source_revisions": {
+        "multimodal-models:visual-prompt-engineering": "433452800e83c11dd4e095bb7f212c60d29467702b0f68a8f78fece842e89d39",
+        "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f"
+      },
+      "english_source_revisions": {
+        "multimodal-models:visual-prompt-engineering": "81febed75f5a6d2f680c31f17b1e7678e4ae7bf6822d79cebf670876c1c601cd",
+        "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+      },
+      "peer_review": "Both stable CN/EN video-zero-shot pages read. Compare input intervention versus direct zero-shot generation, not incompatible benchmark ranks or local model capability.",
+      "comparison": {
+        "position": "保持逻辑的视觉输入编辑工具链；freeform开环或ACE反馈探索，视频模型权重可保持不变。",
+        "tradeoff": "零样本视频解题直接使用任务图/文本，VIPE额外依赖编辑器与保真filter；两者都无权重更新不等于纯示例ICL，oracle最好样本也不是部署选择器。",
+        "sections": ["背景与主要改动", "核心公式与搜索协议", "论文离线与线上效果", "同主题比较与边界", "完整实验与成本决定"]
+      },
+      "analysis": {
+        "title": "固定权重不代表相同的输入干预或证据口径",
+        "body": "Video zero-shot把原任务图与文字直接交给闭源视频系统，以任务专用取帧/判据评分；VIPE先由独立ideator/editor/filter改写输入外观，ACE还用autorater反馈。保留任务逻辑的图像编辑与增加输入输出示例的ICL是不同轴，filter保真也不同于读取测试正确答案的oracle选择。VIPE Figure3应区分整体最佳变体和逐样本oracle上界，VPCT桶投票不能直接推广到Maze/RushHour轨迹。双方均review-only；后者既有高成本终态不重开，历史API价不当现价，不用规则夹具代替生成器。",
+        "papers": ["multimodal-models:visual-prompt-engineering", "multimodal-models:video-zero-shot"]
+      },
+      "question": {
+        "id": "cross-video-icl-backfill-vipe",
+        "question": "零样本视频解题与VIPE都不更新视频模型权重，为什么仍不是同一种方法？",
+        "answer": "零样本直接从任务图和文字生成答案视频；VIPE先调用图像编辑工具改变输入表示并检查保真，ACE还使用任务反馈探索。固定权重只描述参数轴，不能抹掉外部工具、输入干预和选择信号的差别。",
+        "example": "教学例：原线稿直接生成20次视频属于重复采样；先把同位置斜坡改成木板再生成，额外引入保真编辑；给定多个输入输出示例学习新映射又是另一轴。",
+        "papers": ["multimodal-models:visual-prompt-engineering", "multimodal-models:video-zero-shot"]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": ["multimodal-models:visual-prompt-engineering", "multimodal-models:video-zero-shot"],
+        "source_revisions": {
+          "multimodal-models:visual-prompt-engineering": "433452800e83c11dd4e095bb7f212c60d29467702b0f68a8f78fece842e89d39",
+          "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f"
+        },
+        "english_source_revisions": {
+          "multimodal-models:visual-prompt-engineering": "81febed75f5a6d2f680c31f17b1e7678e4ae7bf6822d79cebf670876c1c601cd",
+          "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+        },
+        "summary": "历史正式资料补录：区分直接零样本生成、任务保真输入编辑与纯context示例学习；显式保留oracle/多数投票边界。两篇均review-only，无本地能力结果；VIPE继承既有高成本DONE不复现，不重开实验。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Task-preserving visual input editing through a tool pipeline; open-loop freeform or feedback-driven ACE, potentially fixed video-model weights.",
+          "tradeoff": "Zero-shot solving uses task image/text directly; VIPE adds editors and fidelity filters. Fixed weights do not make either pure demonstration ICL, and oracle best samples are not deployable selection."
+        },
+        "analysis": {
+          "title": "Fixed weights do not imply identical interventions or evidence",
+          "body": "Video zero-shot directly conditions a closed video system on task image/text and scores task-specific outputs. VIPE first edits appearance through an ideator/editor/filter; ACE adds autorater feedback. Preserving task logic while editing differs from contextual input-output demonstrations, and fidelity filtering differs from test-answer oracle selection. Figure3 separates best overall variants from per-sample oracle bounds; VPCT bucket voting does not directly aggregate Maze/RushHour trajectories. Both remain review-only. VIPE's prior high-cost terminal is retained without experiments, historical prices are not current quotes, and rule fixtures do not replace generators."
+        },
+        "question": {
+          "question": "Why are direct zero-shot video solving and VIPE different despite leaving video-model weights fixed?",
+          "answer": "Zero-shot solving directly generates an answer video from task image/text. VIPE first changes input representation through editing and fidelity checks; ACE additionally explores with task feedback. Fixed weights describe one axis, not external tools, input interventions or selection signals.",
+          "example": "Teaching example: generating twenty videos from an original sketch is repeated sampling. Replacing unchanged ramps with wooden shelves adds fidelity-constrained editing. Learning a new mapping from input-output examples is another axis."
+        },
+        "update": "Historical catalog backfill distinguishes direct zero-shot generation, task-preserving input editing and pure contextual demonstrations, with explicit oracle/voting boundaries. Both papers are review-only without local capability results; VIPE retains its existing high-cost DONE decision without reopening experiments."
+      }
+    }
+  ]
+}

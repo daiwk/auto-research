@@ -22,6 +22,11 @@
 <p>模型只描述观察，还是能判断动作怎样改变后续状态？</p>
 <p class="ar-learning-topic-meta">165 个问题 · 41 篇论文</p>
 </article>
+<article class="ar-learning-topic-tile">
+<h2><a href="generative-visual-task-solving/">生成式视觉任务求解：零样本、提示与上下文学习</a></h2>
+<p>生成视频模型怎样从内容生成转向感知与推理，推理时给示例和重新训练有什么区别？</p>
+<p class="ar-learning-topic-meta">16 个问题 · 4 篇论文</p>
+</article>
 </div>
 
 [返回全部主题](../../index.md)

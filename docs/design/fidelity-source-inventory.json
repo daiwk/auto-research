@@ -10997,7 +10997,7 @@
       {
         "kind": "label_access_requires_role_review",
         "function": "_validated_window_selection_records",
-        "line": 227,
+        "line": 230,
         "qualified_name": "_validated_window_selection_records",
         "expression": "policy.get('authorization', {}).get('answer')",
         "fingerprint": "b426d20e11dcd7345085728d538e763b14855254476a2abb25216c051acc84ff"

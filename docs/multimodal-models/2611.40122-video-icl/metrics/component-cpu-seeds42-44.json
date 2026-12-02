@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "method": "video-icl",
+  "manifest_ref": "multimodal-models:video-icl",
+  "dataset": {
+    "id": "synthetic:video-icl-evaluator-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:96b64181eed6b69df3ce44a9e0cf34a7c53e96693ea804e1e486a014f712295d",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "checks": {
+        "noop_is100_not_model_score": true,
+        "exact_target_is_zero": true,
+        "explicit_region_only": true,
+        "clustered_three_conditions": true,
+        "bounded_mean_not_iqm": true,
+        "oracle_upper_bound_only": true
+      },
+      "metrics": {
+        "fixture_noop_error_percent": 100.0,
+        "fixture_exact_error_percent": 0.0,
+        "fixture_oracle_n4_error_percent": 30.0,
+        "fixture_bootstrap_resamples": 199.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "checks": {
+        "noop_is100_not_model_score": true,
+        "exact_target_is_zero": true,
+        "explicit_region_only": true,
+        "clustered_three_conditions": true,
+        "bounded_mean_not_iqm": true,
+        "oracle_upper_bound_only": true
+      },
+      "metrics": {
+        "fixture_noop_error_percent": 100.0,
+        "fixture_exact_error_percent": 0.0,
+        "fixture_oracle_n4_error_percent": 30.0,
+        "fixture_bootstrap_resamples": 199.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "checks": {
+        "noop_is100_not_model_score": true,
+        "exact_target_is_zero": true,
+        "explicit_region_only": true,
+        "clustered_three_conditions": true,
+        "bounded_mean_not_iqm": true,
+        "oracle_upper_bound_only": true
+      },
+      "metrics": {
+        "fixture_noop_error_percent": 100.0,
+        "fixture_exact_error_percent": 0.0,
+        "fixture_oracle_n4_error_percent": 30.0,
+        "fixture_bootstrap_resamples": 199.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "fixture_bootstrap_resamples": 199.0,
+    "fixture_exact_error_percent": 0.0,
+    "fixture_noop_error_percent": 100.0,
+    "fixture_oracle_n4_error_percent": 30.0
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "f910f6a8f3bcf2e4cd55d8a8bf8ee92f776d6695",
+    "accelerator": "CPU",
+    "artifact_path": "docs/multimodal-models/2611.40122-video-icl/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_video_icl_backfill.py": "3d15b9ddcb02be0a41b25f8d969e984e103bfe410d0d9477497cee6b27a450c4",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/video-icl-backfill/preflight.json": "aebb6b121b926778351bc601e90b4fcfb23c51cbcdb03d3fa4f34c03f7eeb50d",
+      "src/auto_research/multimodal_models/video_icl.py": "96b64181eed6b69df3ce44a9e0cf34a7c53e96693ea804e1e486a014f712295d"
+    },
+    "dataset_fingerprint": "sha256:2db0652c786020d745582f0a55ba11d7dc0fd987911e73e3c61606063b5d22bc",
+    "raw_runner_artifact_sha256": "a4aae6d961c70932370fa5256b0904e1918828e51642dd6133c97c570cf18ce8"
+  }
+}

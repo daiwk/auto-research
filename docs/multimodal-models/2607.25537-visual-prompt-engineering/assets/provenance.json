@@ -1,0 +1,14 @@
+{
+  "source_url": "https://arxiv.org/html/2607.25537v1#S1.F1",
+  "source_sha256": "7941d2f1bb74be8efa0cc00a9c597a036e7274b306c7aab981bb04b48b8e0316",
+  "asset_source_url": "https://arxiv.org/html/2607.25537v1/teaser_figure.png",
+  "asset_sha256": "67f671cf03309f7ac2839f1587e048b3e5056e5755a8e4594929b169e684990a",
+  "figure": "Figure 1 original example bitmap panels",
+  "reviewed_version": "v1",
+  "retrieved_on": "2026-12-02",
+  "visually_reviewed": true,
+  "caption_preserved_in_bitmap": false,
+  "completeness_note": "The bitmap contains original example storyboards. Other workflow elements and caption are typeset separately in the official HTML;this is not claimed to be the complete composed figure/page. Both write-ups explain the workflow and caption meaning.",
+  "transformation": "Byte-for-byte original official HTML bitmap;no crop,redraw or generative edits.",
+  "copyright": "Copyright belongs to the original authors;no separate image license inferred."
+}

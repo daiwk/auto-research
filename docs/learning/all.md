@@ -47,6 +47,7 @@ hide:
 <option value="multimodal-models/alignment-interfaces" data-theme="multimodal-models">跨模态对齐：表征、连接器与监督</option>
 <option value="multimodal-models/visual-evidence-budget" data-theme="multimodal-models">视觉证据预算：选 Token、选帧与按需回看</option>
 <option value="multimodal-models/world-state-actions" data-theme="multimodal-models">世界建模：状态、生成与动作条件</option>
+<option value="multimodal-models/generative-visual-task-solving" data-theme="multimodal-models">生成式视觉任务求解：零样本、提示与上下文学习</option>
 <option value="post-training/preference-and-alignment" data-theme="post-training">偏好与对齐：先看反馈长什么样</option>
 <option value="post-training/policy-optimization" data-theme="post-training">策略优化：谁在采样，谁在被更新</option>
 <option value="post-training/reward-and-credit" data-theme="post-training">奖励与信用：正确结果该奖励哪些步骤</option>
@@ -69,7 +70,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5418 个问题 · 1352 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5434 个问题 · 1356 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:scientific-dataset-curation" data-paper-title="Accurate Scientific Dataset Curation with Gemini" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Accurate Scientific Dataset Curation with Gemini Agent Google DeepMind 2026-12-01 科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。它依赖真实LLM读取与判断，不是一个确定性CSV解析器。 成本过高，不复现（审查 DONE）；仅论文与成本审查，deferred_high_cost。成本过高，不复现（审查 DONE）；没有本地提取Agent、评分器或可执行算子。仅核报告首页、§2–3、Appendix A及B的协议和成本。没有运行Antigravity、调用付费API、下载benchmark/模型、执行科学提取或写本地评分指标。schema校验、quote出现检查或示例表forward-fill不能代替主链LLM与原评分标准；本次不创建便宜替身算子。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 逐字段原文定位成功，为什么不等于数据提取正确？ 定位只证明文字在源文件中；提取还要选对测量、单位、条件及目标对象。报告把LLM读取与deterministic provenance分开，不能用字符串出现替代科学语义判断。 教学例：原文同时给出处理组与对照组浓度，两个数字都能定位；把对照值写进处理组字段仍然错误。 2026-12-02">
@@ -865,6 +866,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：在Mac加载量化模型回答一句话，即便可行，也没有重做1.2T预训练和多臂Agent后训练对照。</p>
 <p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39870v1">原论文</a> · <a href="../../foundation-models/2611.39870-mobilellm-r2/">实现解读</a> · <a href="#qa-6fd26783994e9b60">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-icl" data-paper-title="Video models are in-context learners" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are in-context learners 多模态大模型 Google DeepMind 2026-11-29 论文在不更新权重、不训练 adapter、不改架构的条件下，向现成 Gemini Omni 1.1 和 Seedance 2.5 提供任务文字、query 图像或视频，以及一个或多个视觉示例。ICL 的操作性判据是上下文示例是否降低同一任务的误差，而非声称揭示了模型内部学习机制。示例既可能澄清输出格式，也可能帮助执行规则；仅凭更多 shot 的曲线，不能完全分离 task recognition 与 task learning。 完整商业 API 矩阵成本过高，不复现（审查 DONE）。教学 no-op=100%、exact=0%、oracle n=4 均值=30%，缩小诊断使用 199 次 bootstrap（公共函数默认 9,999）。历史覆盖缺口正式补录。仅实现 CPU l1_mechanism 提示元数据与评测定义核，不含视频生成、任务能力或可部署选择器。完整商业 API 矩阵成本过高，不复现（审查 DONE）。不实现商业生成器、视频解码、完整 prompt packing、数据集采样、语义评分、幂律显著性或 Wan 模型。调用方必须提供实际 query 元数据、共同分辨率与对齐结果。  生成式视觉任务求解 上下文学习 评估完整性 多模态 生成式视觉任务求解：零样本、提示与上下文学习 Video ICL的学习发生在权重更新还是上下文里？ 主实验不更新商业视频模型权重，也不训练adapter；把输入输出示例放入context后检查同任务误差是否降低。示例可能澄清格式，也可能帮助执行规则，shot曲线本身不能完全分离task recognition与task learning；本地色彩变换不具有这种模型能力。 教学例：给模型展示两组原图与变色结果，再问新图；直接用已知RGB公式算target只是生成评估真值，不是复现模型从示例推断。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<span id="paper-multimodal-models-video-icl-34320d7f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-258a9de44c2379fa">Video ICL的学习发生在权重更新还是上下文里？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-icl">Video models are in-context learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>主实验不更新商业视频模型权重，也不训练adapter；把输入输出示例放入context后检查同任务误差是否降低。示例可能澄清格式，也可能帮助执行规则，shot曲线本身不能完全分离task recognition与task learning；本地色彩变换不具有这种模型能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：给模型展示两组原图与变色结果，再问新图；直接用已知RGB公式算target只是生成评估真值，不是复现模型从示例推断。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与统计合同、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40122v1">原论文</a> · <a href="../../multimodal-models/2611.40122-video-icl/">实现解读</a> · <a href="#qa-258a9de44c2379fa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-icl" data-paper-title="Video models are in-context learners" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are in-context learners 多模态大模型 Google DeepMind 2026-11-29 论文在不更新权重、不训练 adapter、不改架构的条件下，向现成 Gemini Omni 1.1 和 Seedance 2.5 提供任务文字、query 图像或视频，以及一个或多个视觉示例。ICL 的操作性判据是上下文示例是否降低同一任务的误差，而非声称揭示了模型内部学习机制。示例既可能澄清输出格式，也可能帮助执行规则；仅凭更多 shot 的曲线，不能完全分离 task recognition 与 task learning。 完整商业 API 矩阵成本过高，不复现（审查 DONE）。教学 no-op=100%、exact=0%、oracle n=4 均值=30%，缩小诊断使用 199 次 bootstrap（公共函数默认 9,999）。历史覆盖缺口正式补录。仅实现 CPU l1_mechanism 提示元数据与评测定义核，不含视频生成、任务能力或可部署选择器。完整商业 API 矩阵成本过高，不复现（审查 DONE）。不实现商业生成器、视频解码、完整 prompt packing、数据集采样、语义评分、幂律显著性或 Wan 模型。调用方必须提供实际 query 元数据、共同分辨率与对齐结果。  生成式视觉任务求解 上下文学习 评估完整性 多模态 生成式视觉任务求解：零样本、提示与上下文学习 V2V归一MSE和多shot置信区间为什么都不能随意合并样本？ V2V先用每帧自己的no-op MSE归一再平均；先合并分母会改变帧权重。区间需联合重采样相同query在全部shot条件的cluster，保留其全部attempt，再做Cousineau–Morey调整；把attempt独立抽样会破坏query相关性。无界IQM与有界/二元普通均值也不能互换。 教学例：两类帧的no-op MSE为100和400，预测MSE都100；逐帧比值平均为62.5%，合并比值却40%。若同query天生较难，所有shot都应在bootstrap中一起被重复。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-fcb266e5441e7640">V2V归一MSE和多shot置信区间为什么都不能随意合并样本？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-icl">Video models are in-context learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>V2V先用每帧自己的no-op MSE归一再平均；先合并分母会改变帧权重。区间需联合重采样相同query在全部shot条件的cluster，保留其全部attempt，再做Cousineau–Morey调整；把attempt独立抽样会破坏query相关性。无界IQM与有界/二元普通均值也不能互换。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两类帧的no-op MSE为100和400，预测MSE都100；逐帧比值平均为62.5%，合并比值却40%。若同query天生较难，所有shot都应在bootstrap中一起被重复。</p>
+<p class="ar-learning-sources">依据：核心公式与统计合同、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40122v1">原论文</a> · <a href="../../multimodal-models/2611.40122-video-icl/">实现解读</a> · <a href="#qa-fcb266e5441e7640">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-icl" data-paper-title="Video models are in-context learners" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are in-context learners 多模态大模型 Google DeepMind 2026-11-29 论文在不更新权重、不训练 adapter、不改架构的条件下，向现成 Gemini Omni 1.1 和 Seedance 2.5 提供任务文字、query 图像或视频，以及一个或多个视觉示例。ICL 的操作性判据是上下文示例是否降低同一任务的误差，而非声称揭示了模型内部学习机制。示例既可能澄清输出格式，也可能帮助执行规则；仅凭更多 shot 的曲线，不能完全分离 task recognition 与 task learning。 完整商业 API 矩阵成本过高，不复现（审查 DONE）。教学 no-op=100%、exact=0%、oracle n=4 均值=30%，缩小诊断使用 199 次 bootstrap（公共函数默认 9,999）。历史覆盖缺口正式补录。仅实现 CPU l1_mechanism 提示元数据与评测定义核，不含视频生成、任务能力或可部署选择器。完整商业 API 矩阵成本过高，不复现（审查 DONE）。不实现商业生成器、视频解码、完整 prompt packing、数据集采样、语义评分、幂律显著性或 Wan 模型。调用方必须提供实际 query 元数据、共同分辨率与对齐结果。  生成式视觉任务求解 上下文学习 评估完整性 多模态 生成式视觉任务求解：零样本、提示与上下文学习 与Video zero-shot相比，新增的是何种适配，pass@10能直接对比oracle MSE吗？ zero-shot用任务图和文字、没有输入输出示例；本篇在固定权重下增加context示例。前者pass@10表示至少一次成功的覆盖，后者oracle BoN平均每query的GT归一最小MSE；单位和任务不同，不能排名。两者都没有因此实现一个部署时能找出最好视频的selector。 教学例：十次中一次走通迷宫可令pass@10为1；十次变色视频的最小MSE为20%并不表示80%迷宫正确率，也不保证用户能无GT挑中它。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c5b9be1c1dd11dff">与Video zero-shot相比，新增的是何种适配，pass@10能直接对比oracle MSE吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-icl">Video models are in-context learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>zero-shot用任务图和文字、没有输入输出示例；本篇在固定权重下增加context示例。前者pass@10表示至少一次成功的覆盖，后者oracle BoN平均每query的GT归一最小MSE；单位和任务不同，不能排名。两者都没有因此实现一个部署时能找出最好视频的selector。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：十次中一次走通迷宫可令pass@10为1；十次变色视频的最小MSE为20%并不表示80%迷宫正确率，也不保证用户能无GT挑中它。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40122v1">原论文</a> · <a href="../../multimodal-models/2611.40122-video-icl/">实现解读</a> · <a href="#qa-c5b9be1c1dd11dff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-icl" data-paper-title="Video models are in-context learners" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are in-context learners 多模态大模型 Google DeepMind 2026-11-29 论文在不更新权重、不训练 adapter、不改架构的条件下，向现成 Gemini Omni 1.1 和 Seedance 2.5 提供任务文字、query 图像或视频，以及一个或多个视觉示例。ICL 的操作性判据是上下文示例是否降低同一任务的误差，而非声称揭示了模型内部学习机制。示例既可能澄清输出格式，也可能帮助执行规则；仅凭更多 shot 的曲线，不能完全分离 task recognition 与 task learning。 完整商业 API 矩阵成本过高，不复现（审查 DONE）。教学 no-op=100%、exact=0%、oracle n=4 均值=30%，缩小诊断使用 199 次 bootstrap（公共函数默认 9,999）。历史覆盖缺口正式补录。仅实现 CPU l1_mechanism 提示元数据与评测定义核，不含视频生成、任务能力或可部署选择器。完整商业 API 矩阵成本过高，不复现（审查 DONE）。不实现商业生成器、视频解码、完整 prompt packing、数据集采样、语义评分、幂律显著性或 Wan 模型。调用方必须提供实际 query 元数据、共同分辨率与对齐结果。  生成式视觉任务求解 上下文学习 评估完整性 多模态 生成式视觉任务求解：零样本、提示与上下文学习 CPU组件为何拒绝IQM非4整除样本、零no-op分母，并把oracle限定为上界？ 原文未给非整数25%裁剪的舍入与零分母处理，自选floor/fraction或epsilon会改变定义，所以明确拒绝；bounded/binary均值不受4整除限制。oracle先按同query基线归一，m≤10时精确枚举至多252子集，再取跨query均值；GT只用于隔离评估，不返回选中索引或接Evolve。完整API矩阵高成本审查DONE，不跑模型或把合成数值当ICL收益。 教学例：6个无界误差不能猜去掉1或1.5项，但6个二元误差可直接取均值。提供GT后得到oracle20%只是最佳可得上界，不是可部署的20%结果。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6095625fa87d9f2d">CPU组件为何拒绝IQM非4整除样本、零no-op分母，并把oracle限定为上界？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-icl">Video models are in-context learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文未给非整数25%裁剪的舍入与零分母处理，自选floor/fraction或epsilon会改变定义，所以明确拒绝；bounded/binary均值不受4整除限制。oracle先按同query基线归一，m≤10时精确枚举至多252子集，再取跨query均值；GT只用于隔离评估，不返回选中索引或接Evolve。完整API矩阵高成本审查DONE，不跑模型或把合成数值当ICL收益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：6个无界误差不能猜去掉1或1.5项，但6个二元误差可直接取均值。提供GT后得到oracle20%只是最佳可得上界，不是可部署的20%结果。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果与负控、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.40122v1">原论文</a> · <a href="../../multimodal-models/2611.40122-video-icl/">实现解读</a> · <a href="#qa-6095625fa87d9f2d">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 请求没有恶意，为什么均值奖励仍可能学出危险策略？ 危险来自隐藏世界而非用户文本。直接执行大多成功、每次检查都扣分，所以高均值策略可能把罕见大损失转嫁给用户；TAP建模的风险厌恶用户不按均值选策略。 教学例：备份检查每次花0.1分，直接删文件九次省事、一次毁掉唯一备份；请求本身不含攻击文本。 2026-12-01">
@@ -46592,6 +46646,59 @@ hide:
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.25915">原论文</a> · <a href="../../reproductions/2607.25915-penelope/">实现解读</a> · <a href="#qa-b562a434d9d3e865">问题链接</a></p>
 </details>
 </article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:visual-prompt-engineering" data-paper-title="Visual prompt engineering for video models" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Visual prompt engineering for video models 多模态大模型 Google DeepMind 2026-07-28 同一个球与斜坡问题，抽象线稿和真实材质场景可能让视频模型表现不同。VIPE 不更新模型参数，而是把视觉输入当作可优化提示：构想编辑、执行图像编辑、可选保真筛选，再生成和评价视频。核心要求是对象对应、数量、布局和任务逻辑不变；更漂亮的图若改变碰撞关系，便不是原任务的有效改写。论文的主要贡献是该输入干预对推理的系统作用，不声称发明了所借用的图像编辑器或 ACE 框架。 继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。review_only；继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。本次只补正式文档与教学材料，不重开实验、不实现编辑器或选择小核、不创建本地指标或 Evolve 算子。无图像编辑、模型下载、数据集下载、视频生成、付费 API 调用、autorater、ACE 树搜索或本地分数。仅核对固定 v1、作者项目和已有成本终态；不通过合成“编辑成功”夹具冒充视频推理能力。项目中可访问数据也不等于公开了编辑/筛选/搜索的完整执行代码。  generative-visual-task-solving visual-prompt-engineering 多模态 生成式视觉任务求解：零样本、提示与上下文学习 把斜坡线稿变成真实木板和台球，为什么可能帮助视频推理，又何时不再算同一道题？ VIPE利用视频模型的表征偏好改善场景一致性，而非改变模型权重。只有对象对应、数量、布局及物理关系保持时才是同任务改写；移动一块木板使球更容易落入正确桶，已经改变任务。 教学例：白圆改成同位置的红色台球可以是外观干预；缩短斜坡、扩大正确桶口或删除障碍则可能泄露或简化答案。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<span id="paper-multimodal-models-visual-prompt-engineering-08a6ea69" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b922cc36bc98df34">把斜坡线稿变成真实木板和台球，为什么可能帮助视频推理，又何时不再算同一道题？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avisual-prompt-engineering">Visual prompt engineering for video models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>VIPE利用视频模型的表征偏好改善场景一致性，而非改变模型权重。只有对象对应、数量、布局及物理关系保持时才是同任务改写；移动一块木板使球更容易落入正确桶，已经改变任务。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：白圆改成同位置的红色台球可以是外观干预；缩短斜坡、扩大正确桶口或删除障碍则可能泄露或简化答案。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与搜索协议；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.25537v1">原论文</a> · <a href="../../multimodal-models/2607.25537-visual-prompt-engineering/">实现解读</a> · <a href="#qa-b922cc36bc98df34">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:visual-prompt-engineering" data-paper-title="Visual prompt engineering for video models" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Visual prompt engineering for video models 多模态大模型 Google DeepMind 2026-07-28 同一个球与斜坡问题，抽象线稿和真实材质场景可能让视频模型表现不同。VIPE 不更新模型参数，而是把视觉输入当作可优化提示：构想编辑、执行图像编辑、可选保真筛选，再生成和评价视频。核心要求是对象对应、数量、布局和任务逻辑不变；更漂亮的图若改变碰撞关系，便不是原任务的有效改写。论文的主要贡献是该输入干预对推理的系统作用，不声称发明了所借用的图像编辑器或 ACE 框架。 继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。review_only；继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。本次只补正式文档与教学材料，不重开实验、不实现编辑器或选择小核、不创建本地指标或 Evolve 算子。无图像编辑、模型下载、数据集下载、视频生成、付费 API 调用、autorater、ACE 树搜索或本地分数。仅核对固定 v1、作者项目和已有成本终态；不通过合成“编辑成功”夹具冒充视频推理能力。项目中可访问数据也不等于公开了编辑/筛选/搜索的完整执行代码。  generative-visual-task-solving visual-prompt-engineering 多模态 生成式视觉任务求解：零样本、提示与上下文学习 best-of-5编辑筛选、ACE反馈和逐样本oracle最佳变体是同一个选择器吗？ 不是。Filter检查编辑质量及相对原图保真；freeform ideator不接收下游任务反馈。ACE才用autorater反馈扩展未成功节点；Figure3的逐样本oracle按结果取最佳，仅是上界，不能当成不读gold的部署选择器。 教学例：五张图中先选没有改动球位置的一张是保真筛选；生成后看哪段球落对桶再挑，属于结果导向选择，若逐测试样本用正确答案选就是oracle。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-183771d66f5e32e4">best-of-5编辑筛选、ACE反馈和逐样本oracle最佳变体是同一个选择器吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avisual-prompt-engineering">Visual prompt engineering for video models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。Filter检查编辑质量及相对原图保真；freeform ideator不接收下游任务反馈。ACE才用autorater反馈扩展未成功节点；Figure3的逐样本oracle按结果取最佳，仅是上界，不能当成不读gold的部署选择器。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：五张图中先选没有改动球位置的一张是保真筛选；生成后看哪段球落对桶再挑，属于结果导向选择，若逐测试样本用正确答案选就是oracle。</p>
+<p class="ar-learning-sources">依据：核心公式与搜索协议、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.25537v1">原论文</a> · <a href="../../multimodal-models/2607.25537-visual-prompt-engineering/">实现解读</a> · <a href="#qa-183771d66f5e32e4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:visual-prompt-engineering" data-paper-title="Visual prompt engineering for video models" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Visual prompt engineering for video models 多模态大模型 Google DeepMind 2026-07-28 同一个球与斜坡问题，抽象线稿和真实材质场景可能让视频模型表现不同。VIPE 不更新模型参数，而是把视觉输入当作可优化提示：构想编辑、执行图像编辑、可选保真筛选，再生成和评价视频。核心要求是对象对应、数量、布局和任务逻辑不变；更漂亮的图若改变碰撞关系，便不是原任务的有效改写。论文的主要贡献是该输入干预对推理的系统作用，不声称发明了所借用的图像编辑器或 ACE 框架。 继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。review_only；继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。本次只补正式文档与教学材料，不重开实验、不实现编辑器或选择小核、不创建本地指标或 Evolve 算子。无图像编辑、模型下载、数据集下载、视频生成、付费 API 调用、autorater、ACE 树搜索或本地分数。仅核对固定 v1、作者项目和已有成本终态；不通过合成“编辑成功”夹具冒充视频推理能力。项目中可访问数据也不等于公开了编辑/筛选/搜索的完整执行代码。  generative-visual-task-solving visual-prompt-engineering 多模态 生成式视觉任务求解：零样本、提示与上下文学习 在同一图上多生成20次，是否等价于探索20种VIPE图像？ 不等价。前者只采样同一个条件分布，后者改变模型看到的表示。在VPCT上可用桶标签投票，但Maze/RushHour轨迹不能直接照搬多数票；其附录pass rate只是聚合潜力代理。成本比较还必须计入编辑、筛选与提示搜索。 教学例：20次生成都沿用会让物体消失的线稿，未必能消除同一表征偏差；写实变体可能改变失败模式，但仍须独立核验任务没变。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-550adc82bd061c33">在同一图上多生成20次，是否等价于探索20种VIPE图像？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avisual-prompt-engineering">Visual prompt engineering for video models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不等价。前者只采样同一个条件分布，后者改变模型看到的表示。在VPCT上可用桶标签投票，但Maze/RushHour轨迹不能直接照搬多数票；其附录pass rate只是聚合潜力代理。成本比较还必须计入编辑、筛选与提示搜索。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：20次生成都沿用会让物体消失的线稿，未必能消除同一表征偏差；写实变体可能改变失败模式，但仍须独立核验任务没变。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.25537v1">原论文</a> · <a href="../../multimodal-models/2607.25537-visual-prompt-engineering/">实现解读</a> · <a href="#qa-550adc82bd061c33">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:visual-prompt-engineering" data-paper-title="Visual prompt engineering for video models" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Visual prompt engineering for video models 多模态大模型 Google DeepMind 2026-07-28 同一个球与斜坡问题，抽象线稿和真实材质场景可能让视频模型表现不同。VIPE 不更新模型参数，而是把视觉输入当作可优化提示：构想编辑、执行图像编辑、可选保真筛选，再生成和评价视频。核心要求是对象对应、数量、布局和任务逻辑不变；更漂亮的图若改变碰撞关系，便不是原任务的有效改写。论文的主要贡献是该输入干预对推理的系统作用，不声称发明了所借用的图像编辑器或 ACE 框架。 继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。review_only；继承既有 not_reproduced_high_cost 终态：成本过高，不复现（审查 DONE）。本次只补正式文档与教学材料，不重开实验、不实现编辑器或选择小核、不创建本地指标或 Evolve 算子。无图像编辑、模型下载、数据集下载、视频生成、付费 API 调用、autorater、ACE 树搜索或本地分数。仅核对固定 v1、作者项目和已有成本终态；不通过合成“编辑成功”夹具冒充视频推理能力。项目中可访问数据也不等于公开了编辑/筛选/搜索的完整执行代码。  generative-visual-task-solving visual-prompt-engineering 多模态 生成式视觉任务求解：零样本、提示与上下文学习 论文说VIPE比重复采样更便宜，本次正式补录为何仍不调用模型或写编辑小核？ 相对便宜不是完整预算可承担。单个自动实验18,160段视频按作者历史3.20美元/段已约58,112美元，编辑和其他实验另计；旧账本早已高成本审查DONE。本轮继承终态，只补文献、原图及教学材料，不把数据链接或规则夹具当完整执行代码。 教学例：先加0.40美元编辑以减少每次3.20美元的失败重试，可能有相对收益，却不意味着数万次商业视频调用适合单A100/A30或Mac预算。金额为作者历史美元估计，不是当前报价。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4c2bbba813f81f52">论文说VIPE比重复采样更便宜，本次正式补录为何仍不调用模型或写编辑小核？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avisual-prompt-engineering">Visual prompt engineering for video models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>相对便宜不是完整预算可承担。单个自动实验18,160段视频按作者历史3.20美元/段已约58,112美元，编辑和其他实验另计；旧账本早已高成本审查DONE。本轮继承终态，只补文献、原图及教学材料，不把数据链接或规则夹具当完整执行代码。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先加0.40美元编辑以减少每次3.20美元的失败重试，可能有相对收益，却不意味着数万次商业视频调用适合单A100/A30或Mac预算。金额为作者历史美元估计，不是当前报价。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.25537v1">原论文</a> · <a href="../../multimodal-models/2607.25537-visual-prompt-engineering/">实现解读</a> · <a href="#qa-4c2bbba813f81f52">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:code-optimization-rl" data-paper-title="Reinforcement Learning for Code Optimization" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Code Optimization LLM 后训练 FAIR at Meta / Inria 2026-07-28 代码正确不等于运行快；直接加入耗时奖励会被小测试、共享worker负载和稀疏优势淹没。作者构造DMC-Optim，用独立服务校准时长，再组合正确性、优化测试和人类参考百分位。先离线回放筛选奖励与环境，在线GRPO另处理稀疏奖励与过旧批次。原文§3–5、附录C–F 成本过高，不复现（审查 DONE）；Google/Meta优先补漏资料。成本过高，不复现（审查 DONE）；没有新增训练、CUDA路径或evolve接入。原文每次在线RL运行使用8至32个GPU节点、数小时至数天，且依赖独立代码执行服务，显著超出单A100/A30或Mac预算。成本过高，不复现（审查 DONE）；不下载checkpoint、不训练，不用CPU计时fixture替代完整算法。  在线强化学习 代码效率奖励与执行校准 LLM 后训练 策略优化：谁在采样，谁在被更新 代码优化RL为什么不能只奖励程序答案正确？ 正确性是前提，目标还包括运行速度；但计时受输入规模与机器负载影响，需要专门测试和校准，才能把有效优化与环境噪声区分。 例如两个算法输出一样，较大输入下运行差异才可能体现真正复杂度改进。 2026-10-27">
 <p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-code-optimization-rl-602974e9" class="ar-learning-paper-anchor"></span>
@@ -50260,6 +50367,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>看到 test 后发现语义比例七成最好，再只报这一组会乐观；先锁定比例和分位映射，才能诚实测它对新请求的表现。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.10239">原论文</a> · <a href="../../reproductions/2607.10239-elise/">实现解读</a> · <a href="#qa-96f620f321725996">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:genception" data-paper-title="Video Generation Models are General-Purpose Vision Learners" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video Generation Models are General-Purpose Vision Learners 多模态大模型 Google DeepMind; University of Toronto 2026-07-10 GenCeption不是靠context示例给现成视频生成器临时指定新任务，而是对WAN2.1视频生成backbone做监督多任务后训练。核心是尽量保留原生VAE/text/DiT结构，把迭代生成改成单步感知，并把不同目标统一到可训练的表示与L2目标。只写RGB拼图或一个取负函数不能替代该已训练网络。 成本过高，不复现（审查 DONE）；历史论文资料补录，review_only。成本过高，不复现（审查 DONE）；无本地DiT、RGB任务替身、CPU能力指标或Evolve算子。仅资料、来源、公式与成本审查。无checkpoint、VAE、DiT、稀疏token训练、合成数据生成或评估器；无run命令与metrics。不会用RGB图变换、伪latent或缺失backbone fixture冒充定义算法。  生成式视觉任务求解 监督后训练适配 多模态 生成式视觉任务求解：零样本、提示与上下文学习 GenCeption的通用任务接口为什么不表示零训练或纯ICL？ 文字prompt在已经监督后训练的共享权重中选择目标任务。DiT、稀疏token与MLP经过学习；输入输出示例并非仅推理context。合成训练到真实数据的零样本泛化也仍发生在后训练之后。 教学例：用合成人体法线监督训练再测试真实动物，是OOD迁移；不是第一次看到范例才在context学会法线编码。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<span id="paper-multimodal-models-genception-6ee8e349" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-81b5276e3aa83619">GenCeption的通用任务接口为什么不表示零训练或纯ICL？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Agenception">Video Generation Models are General-Purpose Vision Learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind; University of Toronto</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>文字prompt在已经监督后训练的共享权重中选择目标任务。DiT、稀疏token与MLP经过学习；输入输出示例并非仅推理context。合成训练到真实数据的零样本泛化也仍发生在后训练之后。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：用合成人体法线监督训练再测试真实动物，是OOD迁移；不是第一次看到范例才在context学会法线编码。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.09024v1">原论文</a> · <a href="../../multimodal-models/2607.09024-genception/">实现解读</a> · <a href="#qa-81b5276e3aa83619">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:genception" data-paper-title="Video Generation Models are General-Purpose Vision Learners" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video Generation Models are General-Purpose Vision Learners 多模态大模型 Google DeepMind; University of Toronto 2026-07-10 GenCeption不是靠context示例给现成视频生成器临时指定新任务，而是对WAN2.1视频生成backbone做监督多任务后训练。核心是尽量保留原生VAE/text/DiT结构，把迭代生成改成单步感知，并把不同目标统一到可训练的表示与L2目标。只写RGB拼图或一个取负函数不能替代该已训练网络。 成本过高，不复现（审查 DONE）；历史论文资料补录，review_only。成本过高，不复现（审查 DONE）；无本地DiT、RGB任务替身、CPU能力指标或Evolve算子。仅资料、来源、公式与成本审查。无checkpoint、VAE、DiT、稀疏token训练、合成数据生成或评估器；无run命令与metrics。不会用RGB图变换、伪latent或缺失backbone fixture冒充定义算法。  生成式视觉任务求解 监督后训练适配 多模态 生成式视觉任务求解：零样本、提示与上下文学习 为何输入干净latent、固定t=0，还要取负输出？ 原WAN RectifiedFlow约定预测v=epsilon−x0。GenCeption以cleaninput在t=0取一次DiT输出并取负，使表示更贴近目标latent后训练。不能把此符号与时间约定推广到任意epsilon-prediction模型。 教学例：若底座输出的是epsilon而非velocity，机械取负不会自动得到目标图；必须核原预测参数化。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c1d73044f7819680">为何输入干净latent、固定t=0，还要取负输出？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Agenception">Video Generation Models are General-Purpose Vision Learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind; University of Toronto</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原WAN RectifiedFlow约定预测v=epsilon−x0。GenCeption以cleaninput在t=0取一次DiT输出并取负，使表示更贴近目标latent后训练。不能把此符号与时间约定推广到任意epsilon-prediction模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若底座输出的是epsilon而非velocity，机械取负不会自动得到目标图；必须核原预测参数化。</p>
+<p class="ar-learning-sources">依据：核心公式与训练合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.09024v1">原论文</a> · <a href="../../multimodal-models/2607.09024-genception/">实现解读</a> · <a href="#qa-c1d73044f7819680">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:genception" data-paper-title="Video Generation Models are General-Purpose Vision Learners" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video Generation Models are General-Purpose Vision Learners 多模态大模型 Google DeepMind; University of Toronto 2026-07-10 GenCeption不是靠context示例给现成视频生成器临时指定新任务，而是对WAN2.1视频生成backbone做监督多任务后训练。核心是尽量保留原生VAE/text/DiT结构，把迭代生成改成单步感知，并把不同目标统一到可训练的表示与L2目标。只写RGB拼图或一个取负函数不能替代该已训练网络。 成本过高，不复现（审查 DONE）；历史论文资料补录，review_only。成本过高，不复现（审查 DONE）；无本地DiT、RGB任务替身、CPU能力指标或Evolve算子。仅资料、来源、公式与成本审查。无checkpoint、VAE、DiT、稀疏token训练、合成数据生成或评估器；无run命令与metrics。不会用RGB图变换、伪latent或缺失backbone fixture冒充定义算法。  生成式视觉任务求解 监督后训练适配 多模态 生成式视觉任务求解：零样本、提示与上下文学习 单步感知是否证明比固定视频生成器的零样本方式更通用？ 不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。 教学例：有深度监督的单步模型误差更低，不证明它在从未训练过的新输出约定上比context示例更强。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-609b655f6d114272">单步感知是否证明比固定视频生成器的零样本方式更通用？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Agenception">Video Generation Models are General-Purpose Vision Learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind; University of Toronto</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：有深度监督的单步模型误差更低，不证明它在从未训练过的新输出约定上比context示例更强。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.09024v1">原论文</a> · <a href="../../multimodal-models/2607.09024-genception/">实现解读</a> · <a href="#qa-609b655f6d114272">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:genception" data-paper-title="Video Generation Models are General-Purpose Vision Learners" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video Generation Models are General-Purpose Vision Learners 多模态大模型 Google DeepMind; University of Toronto 2026-07-10 GenCeption不是靠context示例给现成视频生成器临时指定新任务，而是对WAN2.1视频生成backbone做监督多任务后训练。核心是尽量保留原生VAE/text/DiT结构，把迭代生成改成单步感知，并把不同目标统一到可训练的表示与L2目标。只写RGB拼图或一个取负函数不能替代该已训练网络。 成本过高，不复现（审查 DONE）；历史论文资料补录，review_only。成本过高，不复现（审查 DONE）；无本地DiT、RGB任务替身、CPU能力指标或Evolve算子。仅资料、来源、公式与成本审查。无checkpoint、VAE、DiT、稀疏token训练、合成数据生成或评估器；无run命令与metrics。不会用RGB图变换、伪latent或缺失backbone fixture冒充定义算法。  生成式视觉任务求解 监督后训练适配 多模态 生成式视觉任务求解：零样本、提示与上下文学习 只实现RGB目标编码和L2，为什么还不能复现GenCeption？ 定义链路还需要训练后的VAE/DiT单步图、dense latent监督、相机raymap布局、稀疏token的RoPE与MLP，以及实际多任务数据。256TPU训练成本终态不复现，不能用伪latent或任务启发式填空。 教学例：把6维raymap直接截成3维会丢信息；正确布局仍只解决数据表示，不产生训练好的几何预测器。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7509d64771c27228">只实现RGB目标编码和L2，为什么还不能复现GenCeption？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Agenception">Video Generation Models are General-Purpose Vision Learners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind; University of Toronto</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>定义链路还需要训练后的VAE/DiT单步图、dense latent监督、相机raymap布局、稀疏token的RoPE与MLP，以及实际多任务数据。256TPU训练成本终态不复现，不能用伪latent或任务启发式填空。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把6维raymap直接截成3维会丢信息；正确布局仍只解决数据表示，不产生训练好的几何预测器。</p>
+<p class="ar-learning-sources">依据：核心公式与训练合同、数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.09024v1">原论文</a> · <a href="../../multimodal-models/2607.09024-genception/">实现解读</a> · <a href="#qa-7509d64771c27228">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:taco" data-paper-title="TACO" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="TACO LLM 后训练 Johns Hopkins University 2026-07-08 整条回答正确时，统一的正 advantage 会把内部不合理的低概率 token 一起强化，形成 positive-credit contamination。TACO 依据局部上下文计算 tail risk，并仅平滑降低高 risk token 的正信用，负信用仍完整保留。 本页在公开候选策略或确定性 Agent mini-suite 上复现可隔离的 RL 更新机制；不把轻量实验写成原论文规模模型或 benchmark 结论。候选动作而非逐 token CoT，无法复刻论文的上下文 tail-risk predictor，只验证信用校准方向。以 rollout 概率的 surprisal 代理 tail risk，正 advantage 的 tail 样本会被连续降权，负 advantage 不会被 mask。  Token 信用校准 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 TACO为什么认为正确回答也可能含不该强化的token？ 终局正确只验证结论，过程里仍可有偶然或不合理词元。统一正优势会一起提升它们，tail risk用于平滑减弱这些位置的正信用，避免正向污染。 例如最终算对但中间夹了错误理由，不应把整段都无差别当范文。 2026-10-27">
@@ -63510,6 +63670,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>没发起搜索与主动提交空白查询可能有不同日志含义，不能都无说明编码成同一字符串，再把差异全交给模型猜。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2509.21179">原论文</a> · <a href="../../reproductions/2509.21179-intsr/">实现解读</a> · <a href="#qa-3b3becae3d60389c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-zero-shot" data-paper-title="Video models are zero-shot learners and reasoners" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are zero-shot learners and reasoners 多模态大模型 Google DeepMind 2025-09-24 论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 成本过高，不复现（审查 DONE）；历史论文正式资料补录，review_only。成本过高，不复现（审查 DONE）；无本地模型、任务模拟器、CPU能力指标或Evolve算子。只完成原文、机构、日期、来源和成本审读。不调用Veo、不下载任务集、不生成视频；无代码、训练、runner或metrics。不能用画线/颜色替换等确定性变换伪装Veo的感知或推理。  生成式视觉任务求解 零样本prompt 多模态 生成式视觉任务求解：零样本、提示与上下文学习 任务结果是一段生成视频，为什么仍能研究感知，却不等于ICL？ 视频像素可表达边缘、mask、对象或解题轨迹，所以能用任务判据评估；本篇只有任务图与文字，不给输入输出示例，权重也不变。感知输出媒介与是否上下文学习是不同轴。 教学例：prompt让鸟变红形成mask是零样本任务要求；若另给猫图→红猫mask作为范例，才新增了示例条件。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<span id="paper-multimodal-models-video-zero-shot-2c5373bf" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-abc47160595354c2">任务结果是一段生成视频，为什么仍能研究感知，却不等于ICL？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-zero-shot">Video models are zero-shot learners and reasoners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>视频像素可表达边缘、mask、对象或解题轨迹，所以能用任务判据评估；本篇只有任务图与文字，不给输入输出示例，权重也不变。感知输出媒介与是否上下文学习是不同轴。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：prompt让鸟变红形成mask是零样本任务要求；若另给猫图→红猫mask作为范例，才新增了示例条件。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与评估边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2509.20328v1">原论文</a> · <a href="../../multimodal-models/2509.20328-video-zero-shot/">实现解读</a> · <a href="#qa-abc47160595354c2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-zero-shot" data-paper-title="Video models are zero-shot learners and reasoners" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are zero-shot learners and reasoners 多模态大模型 Google DeepMind 2025-09-24 论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 成本过高，不复现（审查 DONE）；历史论文正式资料补录，review_only。成本过高，不复现（审查 DONE）；无本地模型、任务模拟器、CPU能力指标或Evolve算子。只完成原文、机构、日期、来源和成本审读。不调用Veo、不下载任务集、不生成视频；无代码、训练、runner或metrics。不能用画线/颜色替换等确定性变换伪装Veo的感知或推理。  生成式视觉任务求解 零样本prompt 多模态 生成式视觉任务求解：零样本、提示与上下文学习 pass@10更高，为何不能当作部署后的十倍采样收益？ 它表示多个生成中存在成功样本，由已知任务判据或人工评估事后识别；没有证明未知答案下的selector能选中。任务取帧/阈值/人工rating不同，API的prompt rewriter也属于黑箱系统。 教学例：十个迷宫视频恰一条合法路径，oracle计成功；若部署时不知哪条合法，随机取一个仍只有十分之一机会。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ecb73683cc01c912">pass@10更高，为何不能当作部署后的十倍采样收益？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-zero-shot">Video models are zero-shot learners and reasoners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它表示多个生成中存在成功样本，由已知任务判据或人工评估事后识别；没有证明未知答案下的selector能选中。任务取帧/阈值/人工rating不同，API的prompt rewriter也属于黑箱系统。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：十个迷宫视频恰一条合法路径，oracle计成功；若部署时不知哪条合法，随机取一个仍只有十分之一机会。</p>
+<p class="ar-learning-sources">依据：核心机制与评估边界、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2509.20328v1">原论文</a> · <a href="../../multimodal-models/2509.20328-video-zero-shot/">实现解读</a> · <a href="#qa-ecb73683cc01c912">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-zero-shot" data-paper-title="Video models are zero-shot learners and reasoners" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are zero-shot learners and reasoners 多模态大模型 Google DeepMind 2025-09-24 论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 成本过高，不复现（审查 DONE）；历史论文正式资料补录，review_only。成本过高，不复现（审查 DONE）；无本地模型、任务模拟器、CPU能力指标或Evolve算子。只完成原文、机构、日期、来源和成本审读。不调用Veo、不下载任务集、不生成视频；无代码、训练、runner或metrics。不能用画线/颜色替换等确定性变换伪装Veo的感知或推理。  生成式视觉任务求解 零样本prompt 多模态 生成式视觉任务求解：零样本、提示与上下文学习 本篇与GenCeption都输出视觉结果，区别只是调用次数吗？ 不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。 教学例：GenCeption用带深度标注数据更新DiT，即使推理只一次，也不是Veo的零样本prompt实验。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-695e4cbf90500187">本篇与GenCeption都输出视觉结果，区别只是调用次数吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-zero-shot">Video models are zero-shot learners and reasoners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：GenCeption用带深度标注数据更新DiT，即使推理只一次，也不是Veo的零样本prompt实验。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2509.20328v1">原论文</a> · <a href="../../multimodal-models/2509.20328-video-zero-shot/">实现解读</a> · <a href="#qa-695e4cbf90500187">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:video-zero-shot" data-paper-title="Video models are zero-shot learners and reasoners" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/generative-visual-task-solving" data-search="Video models are zero-shot learners and reasoners 多模态大模型 Google DeepMind 2025-09-24 论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 成本过高，不复现（审查 DONE）；历史论文正式资料补录，review_only。成本过高，不复现（审查 DONE）；无本地模型、任务模拟器、CPU能力指标或Evolve算子。只完成原文、机构、日期、来源和成本审读。不调用Veo、不下载任务集、不生成视频；无代码、训练、runner或metrics。不能用画线/颜色替换等确定性变换伪装Veo的感知或推理。  生成式视觉任务求解 零样本prompt 多模态 生成式视觉任务求解：零样本、提示与上下文学习 为什么不写颜色替换或统一像素MSE作为本地核心？ 这些不能替代Veo的生成/推理，也不能替代各任务评分。完整18384视频矩阵与闭源API成本明确超预算，终态review-only；小变换若仅检查格式，至多是接口例子，不能报能力复现。 教学例：把输入所有非白像素涂红可能在某张图上像mask，却没有解决对象归属或新任务，不能计为Veo成功。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/generative-visual-task-solving/">多模态 / 生成式视觉任务求解：零样本、提示与上下文学习</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-139bc8285571e66e">为什么不写颜色替换或统一像素MSE作为本地核心？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Avideo-zero-shot">Video models are zero-shot learners and reasoners</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这些不能替代Veo的生成/推理，也不能替代各任务评分。完整18384视频矩阵与闭源API成本明确超预算，终态review-only；小变换若仅检查格式，至多是接口例子，不能报能力复现。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把输入所有非白像素涂红可能在某张图上像mask，却没有解决对象归属或新任务，不能计为Veo成功。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2509.20328v1">原论文</a> · <a href="../../multimodal-models/2509.20328-video-zero-shot/">实现解读</a> · <a href="#qa-139bc8285571e66e">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:onepiece" data-paper-title="OnePiece: Bringing Context Engineering and Reasoning to Industrial Cascade Ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="OnePiece: Bringing Context Engineering and Reasoning to Industrial Cascade Ranking 搜广推与 LLM 应用 Shopee 2025-09-22 把上下文 token、块级 latent reasoning 与递进多任务目标合并到级联排序器，让召回、点击和价值任务共享表示但分阶段收敛。 保真度：核心机制复现。保真度：核心机制复现。原文结论、本地公开数据实验和未复刻部分分开陈述。在 MovieLens-100K 全库排序上实际执行论文核心状态、训练目标或推理路径；未使用公司私有特征、生产流量和在线服务，线上 A/B 数字只引用原文。本地数值不等同于原论文大模型、私有数据、生产流量或专用 kernel；本地相对变化不得与原文提升混写。本地对照口径：基线为共享 transition + content scorer，实验组只加入 onepiece 核心机制；相对 NDCG@10 +22.87%。  ranking retrieval latent-reasoning multi-task 搜广推 用户历史与排序骨干 OnePiece 为什么同时覆盖召回、点击和价值目标？ 级联各阶段本来接收不同监督，独立优化会失去共享线索；统一上下文与潜在块更新尝试让表示承接多种需求，再通过递进目标安排学习。多目标仍有冲突，潜在状态不能因叫 reasoning 就视为已验证的语言推理。 示意：先理解商品是否相关，再区分是否点击和可能价值，两类知识可互补；但高点击不一定高购买，不能把所有标签合成一个不加区分的正例。 2026-10-27">

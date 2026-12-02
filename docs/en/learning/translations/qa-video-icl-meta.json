@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/multimodal-models:visual-prompt-engineering/visual-appearance-not-task-logic": {
+      "source_sha256": "a533d79dc977b538f7f2ac490b5cf1a38ae7d803288b7a5f0a3bd2795bda3b54",
+      "reviewed": true,
+      "fields": {
+        "question": "Why might realistic shelves and a billiard ball help video reasoning, and when would they change the task?",
+        "answer": "VIPE exploits representation preferences to improve scene consistency, not model weights. Object correspondence, count, layout and physical relations must remain intact. Moving a shelf to make the correct bucket easier changes the task.",
+        "example": "Teaching example: replacing a white circle with a red ball at the same location may be an appearance intervention. Shortening a ramp, enlarging the correct bucket or deleting an obstacle may simplify or leak the answer."
+      }
+    },
+    "qa/multimodal-models:visual-prompt-engineering/fidelity-filter-versus-feedback-oracle": {
+      "source_sha256": "40582751171374ee7a4df98b3f54c9faf8772d5752801aa223589c0cc9db9305",
+      "reviewed": true,
+      "fields": {
+        "question": "Are best-of-five edit filtering, ACE feedback and per-sample oracle variant selection the same selector?",
+        "answer": "No. Filtering checks quality and fidelity to the original image; freeform ideation receives no downstream feedback. ACE uses autorater feedback to expand unsuccessful nodes. Figure 3's per-sample oracle selects by outcomes as an upper bound, not a deployable gold-free selector.",
+        "example": "Teaching example: choosing the edit that preserves the ball location is fidelity filtering. Selecting the video that lands in the correct bucket uses outcomes; using each test answer to choose is an oracle."
+      }
+    },
+    "qa/multimodal-models:visual-prompt-engineering/prompt-diversity-versus-more-videos": {
+      "source_sha256": "f59b942beb9b01bffe0a65508ed7287369bbc21b8643b2344e92859029373c8b",
+      "reviewed": true,
+      "fields": {
+        "question": "Are twenty videos from one image equivalent to exploring twenty VIPE images?",
+        "answer": "No. The former samples one conditional distribution; the latter changes its input representation. VPCT bucket labels permit voting, but Maze/RushHour trajectories do not directly support the same majority rule; appendix pass rates are aggregation-potential proxies. Cost comparisons must include editing, filtering and prompt search.",
+        "example": "Teaching example: twenty samples of a sketch that induces disappearing objects may retain the same representation bias. A realistic variant may change failure modes but still needs independent task-preservation checks."
+      }
+    },
+    "qa/multimodal-models:visual-prompt-engineering/historical-terminal-not-cheap-reproduction": {
+      "source_sha256": "85a7a00dcbb94f2e4e6d2d78ab4023d5763384835f7e6c5832c07cd7b44159b5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does a supposedly cheaper method still receive no model calls or editing kernel in this catalog backfill?",
+        "answer": "Relative savings do not make the full campaign affordable. One automated experiment's 18,160 videos at the author's historical USD 3.20 each already imply about USD 58,112 before editing and other experiments. The prior ledger is terminally high-cost, review DONE. This batch adds literature, original imagery and teaching materials, not a data link or rule fixture advertised as execution code.",
+        "example": "Teaching example: paying USD 0.40 for edits to reduce repeated USD 3.20 failures may help relatively, without making tens of thousands of commercial videos fit one A100/A30 or Mac. These are author-era estimates, not current quotes."
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/multimodal-models/generative-visual-task-solving/comparison/multimodal-models:video-icl": {
+      "source_sha256": "3ecac2eaf39988bd2959ea22b40e27590495d56d5d370359eaece65a41ea17fd",
+      "reviewed": true,
+      "fields": {
+        "position": "Fixed-weight video-model contextual adaptation from demonstrations; the CPU L1 kernel supplies transforms, explicit query regions and statistics, not generation or selection.",
+        "tradeoff": "Context adds resolution/interference costs beyond zero-shot. Oracle bounds omit deployment selection; the full commercial campaign remains high-cost and unreproduced."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/analysis/0": {
+      "source_sha256": "a571e9a75fe3c9660e8150c00c7fcd62a2339f35ed588d882bdd393780c397aa",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate adaptation axes and oracle statistical units",
+        "body": "Video zero-shot uses a task image and text without input-output demonstrations. Video ICL adds demonstrations while keeping weights fixed; contextual adaptation is not task post-training. Pass@10 is at-least-one-success coverage, while Appendix F normalizes each query by its own no-op, averages minima over size-n subsets, then averages queries, not the main-text IQM. GT identifies successes/best outputs, so these bounds are not deployment selectors. Pixel outputs do not make maze pass rates and color MSE comparable. The local CPU kernel isolates GT in evaluator-only statistics, never the evaluated model."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/question/cross-video-icl-backfill-context-vs-oracle": {
+      "source_sha256": "d77af4b15325bec23dea78a9854674b46c6d1914053d76462c45699d1add429f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not count both contextual ICL and oracle sampling gains as deployed capability?",
+        "answer": "ICL compares model error across contexts on a task. Oracle selection additionally uses GT to identify the best candidate, describing a bound rather than a deployed selector. Zero-shot pass@10 and ICL normalized MSE also differ in units. Protocol, selector permissions and real generation cost must remain explicit.",
+        "example": "Teaching example: demonstrations can make good videos more frequent; GT can then identify one among ten. These are different gains, and a user without GT may not achieve the latter."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/update/2026-12-02/0": {
+      "source_sha256": "d8a25c3221d4872815f0765c33a52e0140b6f933528a4786134f10bfb159de76",
+      "reviewed": true,
+      "fields": {
+        "summary": "Backfill historical generative visual task-solving papers, separating zero-shot, contextual adaptation and GT oracle bounds. CPU definitions are not video-model capability; full campaigns remain terminal high-cost reviews."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/comparison/multimodal-models:video-zero-shot": {
+      "source_sha256": "aa66960566d67050023102ea6845e8cec095a2f4b4a645c565aaf877bc425251",
+      "reviewed": true,
+      "fields": {
+        "position": "review_only; noVeoAPI,taskdownload,generation,scorerorCPUproxy. Historical2025paper,not2026newrelease.",
+        "tradeoff": "No. This study prompts fixed Veo weights through generation. GenCeption supervised-post-trains WAN2.1 and uses a clean-latent,t=0,negative-velocity perception pass. Training,model access and evaluation differ,so unmatched results are not ranked."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/analysis/1": {
+      "source_sha256": "4566f307501c1963c1c97497d0aaed778f0bf3852dbd28b894f61e473aa87c1a",
+      "reviewed": true,
+      "fields": {
+        "title": "Fixed-generator prompting and post-trained perception change different things",
+        "body": "Zero-shot Veo uses prompts and generation;API/postprocessing remain system boundaries,and oracle multisampling is not deployed selection.GenCeption writes supervision into shared DiT weights,with dense representations and sparse tokens specifying its contract.One-pass inference is not training-free.Later pure-context ICL places examples in inputs rather than gradients;VIPE changes task presentation through tools.Compare where information and compute enter,not unmatched outcome tables.Both local entries are cost-terminal review-only,without proxy kernels."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/question/cross-video-icl-video-zero-shot": {
+      "source_sha256": "2411ef04f0db0937098c939563716ef3945fe6b367eb2068fccd50385e227842",
+      "reviewed": true,
+      "fields": {
+        "question": "Is GenCeption different only in the number of calls?",
+        "answer": "No. This study prompts fixed Veo weights through generation. GenCeption supervised-post-trains WAN2.1 and uses a clean-latent,t=0,negative-velocity perception pass. Training,model access and evaluation differ,so unmatched results are not ranked.",
+        "example": "Teaching example: updating DiT with labeled depth is not zero-shot Veo prompting even if inference uses one pass."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/update/2026-12-02/1": {
+      "source_sha256": "acce13ae4873adab4fefba1590ccf31addb165f44cd5a1979874f4a0528c57bb",
+      "reviewed": true,
+      "fields": {
+        "summary": "Fixed-generator prompting and post-trained perception change different things. Historical backfill and cost review do not create new capability evidence."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/comparison/multimodal-models:genception": {
+      "source_sha256": "b6aa234b57a2a3383699f454410f9f5a0884261dccddc7709a05b2001b07318a",
+      "reviewed": true,
+      "fields": {
+        "position": "review_only; noDiT,VAE,tokenMLP,syntheticgenerator,lossproxy,checkpointorcapabilitymetric.",
+        "tradeoff": "No. GenCeption uses supervised adaptation,target encodings and sparse extensions for efficiency. Zero-shot Veo avoids that training but requires generation and task scoring. Unmatched models,data and protocols cannot rank generality."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/analysis/2": {
+      "source_sha256": "cf2b0b4dfc927965ddf8e78df5cd60c0c9aa7b5e53134eb433d6f460c8e38a5f",
+      "reviewed": true,
+      "fields": {
+        "title": "Single-pass inference does not erase supervision and representation contracts",
+        "body": "Zero-shot Veo uses prompts and generation;API/postprocessing remain system boundaries,and oracle multisampling is not deployed selection.GenCeption writes supervision into shared DiT weights,with dense representations and sparse tokens specifying its contract.One-pass inference is not training-free.Later pure-context ICL places examples in inputs rather than gradients;VIPE changes task presentation through tools.Compare where information and compute enter,not unmatched outcome tables.Both local entries are cost-terminal review-only,without proxy kernels."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/question/cross-video-icl-genception": {
+      "source_sha256": "6d34bba3e576618b3e97c49f365a3dbf380b784019abcd5e9a42bf8cfdec6d42",
+      "reviewed": true,
+      "fields": {
+        "question": "Does single-pass perception prove greater generality than a fixed video generator?",
+        "answer": "No. GenCeption uses supervised adaptation,target encodings and sparse extensions for efficiency. Zero-shot Veo avoids that training but requires generation and task scoring. Unmatched models,data and protocols cannot rank generality.",
+        "example": "Teaching example: lower depth error after depth supervision does not establish better adaptation to an unseen output convention."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/update/2026-12-02/2": {
+      "source_sha256": "23c1472642225fdc57188f8b15822b43109ed405973c4d773f2e6309afdc341f",
+      "reviewed": true,
+      "fields": {
+        "summary": "Single-pass inference does not erase supervision and representation contracts. Historical backfill and cost review do not create new capability evidence."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/comparison/multimodal-models:visual-prompt-engineering": {
+      "source_sha256": "f34b242ce0ba069068f4241fadf47de5b79b540ffbb8f7c2711dda0dfd15b158",
+      "reviewed": true,
+      "fields": {
+        "position": "Task-preserving visual input editing through a tool pipeline; open-loop freeform or feedback-driven ACE, potentially fixed video-model weights.",
+        "tradeoff": "Zero-shot solving uses task image/text directly; VIPE adds editors and fidelity filters. Fixed weights do not make either pure demonstration ICL, and oracle best samples are not deployable selection."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/analysis/3": {
+      "source_sha256": "dfbfbfe9359e05967b40a6e3d5c190bc141a054634d6ef374d5b579e01b9a2fb",
+      "reviewed": true,
+      "fields": {
+        "title": "Fixed weights do not imply identical interventions or evidence",
+        "body": "Video zero-shot directly conditions a closed video system on task image/text and scores task-specific outputs. VIPE first edits appearance through an ideator/editor/filter; ACE adds autorater feedback. Preserving task logic while editing differs from contextual input-output demonstrations, and fidelity filtering differs from test-answer oracle selection. Figure3 separates best overall variants from per-sample oracle bounds; VPCT bucket voting does not directly aggregate Maze/RushHour trajectories. Both remain review-only. VIPE's prior high-cost terminal is retained without experiments, historical prices are not current quotes, and rule fixtures do not replace generators."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/question/cross-video-icl-backfill-vipe": {
+      "source_sha256": "6f912f54af833558c4ff8efb41e9b4d5205986f8f3ebf2faf887f76856236a67",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are direct zero-shot video solving and VIPE different despite leaving video-model weights fixed?",
+        "answer": "Zero-shot solving directly generates an answer video from task image/text. VIPE first changes input representation through editing and fidelity checks; ACE additionally explores with task feedback. Fixed weights describe one axis, not external tools, input interventions or selection signals.",
+        "example": "Teaching example: generating twenty videos from an original sketch is repeated sampling. Replacing unchanged ramps with wooden shelves adds fidelity-constrained editing. Learning a new mapping from input-output examples is another axis."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving/update/2026-12-02/3": {
+      "source_sha256": "803b0abf2458d9ed18118320c6ba19d3584a5cc962c355393e253b8548b5adb0",
+      "reviewed": true,
+      "fields": {
+        "summary": "Historical catalog backfill distinguishes direct zero-shot generation, task-preserving input editing and pure contextual demonstrations, with explicit oracle/voting boundaries. Both papers are review-only without local capability results; VIPE retains its existing high-cost DONE decision without reopening experiments."
+      }
+    },
+    "dive/multimodal-models/generative-visual-task-solving": {
+      "source_sha256": "f891cd7a07b4835b9cdc9bb2693e851f718e885cb3b37921c0a4729bdc9e185f",
+      "reviewed": true,
+      "fields": {
+        "title": "How video generators become visual task solvers",
+        "thesis": "Zero-shot instructions, visual prompts, contextual examples, and task training change different variables. Establish parameter-update and information boundaries before comparing capability or cost. Local evaluation arithmetic cannot substitute for a successful video model.",
+        "axis_0": "Intervention: task text, visual representation, input-output examples, or parameter updates",
+        "axis_1": "Information: queries, demonstrations, and evaluator-only targets",
+        "axis_2": "Evidence: generated outputs, task errors, oracle bounds, or teaching arrays",
+        "axis_3": "Cost: inference calls, prompt search, and backbone adaptation"
+      }
+    }
+  }
+}

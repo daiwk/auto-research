@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "proposals": [
+    {
+      "paper": "multimodal-models:video-icl",
+      "target_card": "multimodal-models/generative-visual-task-solving",
+      "source_revisions": {
+        "multimodal-models:video-icl": "899b7ebccfb6a2edd4af850d79b1261f73649eb9f7166bccc032e352272579b1",
+        "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f"
+      },
+      "english_source_revisions": {
+        "multimodal-models:video-icl": "d883d72f9d7a84f2344ecb8d8fddec0c62011fc9a14249bb5f0279918a8e92f2",
+        "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+      },
+      "peer_membership_verified_in": "Root-approved new batch topic generative-visual-task-solving; both staged CN/EN README pairs actually read. Shared membership integration is root-owned.",
+      "comparison": {
+        "position": "不更新视频模型权重，以输入输出示例检验上下文适配；本地CPU L1仅定义变换、query区域和评分统计，无生成模型或selector。",
+        "tradeoff": "比零样本多出context示例但增加分辨率/跨例干扰；oracle上界不含部署选择能力，完整商业矩阵高成本不复现。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式与统计合同",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "适配轴与oracle统计单位要分开",
+        "body": "Video zero-shot把任务图作首帧、配文字要求，不给输入输出示例；Video ICL在固定权重下新增上下文示例，不能把示例推断与任务后训练混同。前者pass@10是至少一次成功覆盖，后者Appendix F是先按query自身no-op归一、对所有大小n子集取最小MSE期望，再跨query取均值，不是全篇IQM的自动延用。两者都要用GT识别成功/最好样本，因此上界不能冒充不看GT的部署selector。共同的像素输出也不让迷宫pass率与色彩MSE成为可排名单位。本地仅CPU定义核，oracle隔离为统计函数，不向被评估模型提供GT。",
+        "papers": [
+          "multimodal-models:video-icl",
+          "multimodal-models:video-zero-shot"
+        ]
+      },
+      "question": {
+        "id": "cross-video-icl-backfill-context-vs-oracle",
+        "question": "上下文示例带来的ICL收益与oracle多次采样收益为何不能都记作可部署能力？",
+        "answer": "ICL比较相同任务在不同context下的模型误差；oracle还额外使用GT在候选中识别最好输出，描述可得上界而非部署选择。zero-shot的pass@10与ICL的归一MSE也不同单位，必须分开协议、selector权限和真实调用成本。",
+        "example": "教学例：增加示例让好视频更常出现，与十次生成后由GT挑中其中一段，是两种改善来源；一个无GT用户未必能实现第二种。",
+        "papers": [
+          "multimodal-models:video-icl",
+          "multimodal-models:video-zero-shot"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "multimodal-models:video-icl",
+          "multimodal-models:video-zero-shot"
+        ],
+        "source_revisions": {
+          "multimodal-models:video-icl": "899b7ebccfb6a2edd4af850d79b1261f73649eb9f7166bccc032e352272579b1",
+          "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f"
+        },
+        "english_source_revisions": {
+          "multimodal-models:video-icl": "d883d72f9d7a84f2344ecb8d8fddec0c62011fc9a14249bb5f0279918a8e92f2",
+          "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+        },
+        "summary": "补录生成式视觉任务求解的历史正式资料，区分零样本、上下文适配与GT oracle上界；CPU定义核不升级为视频模型能力，完整campaign高成本审查结案。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Fixed-weight video-model contextual adaptation from demonstrations; the CPU L1 kernel supplies transforms, explicit query regions and statistics, not generation or selection.",
+          "tradeoff": "Context adds resolution/interference costs beyond zero-shot. Oracle bounds omit deployment selection; the full commercial campaign remains high-cost and unreproduced."
+        },
+        "analysis": {
+          "title": "Separate adaptation axes and oracle statistical units",
+          "body": "Video zero-shot uses a task image and text without input-output demonstrations. Video ICL adds demonstrations while keeping weights fixed; contextual adaptation is not task post-training. Pass@10 is at-least-one-success coverage, while Appendix F normalizes each query by its own no-op, averages minima over size-n subsets, then averages queries, not the main-text IQM. GT identifies successes/best outputs, so these bounds are not deployment selectors. Pixel outputs do not make maze pass rates and color MSE comparable. The local CPU kernel isolates GT in evaluator-only statistics, never the evaluated model."
+        },
+        "question": {
+          "question": "Why not count both contextual ICL and oracle sampling gains as deployed capability?",
+          "answer": "ICL compares model error across contexts on a task. Oracle selection additionally uses GT to identify the best candidate, describing a bound rather than a deployed selector. Zero-shot pass@10 and ICL normalized MSE also differ in units. Protocol, selector permissions and real generation cost must remain explicit.",
+          "example": "Teaching example: demonstrations can make good videos more frequent; GT can then identify one among ten. These are different gains, and a user without GT may not achieve the latter."
+        },
+        "update": "Backfill historical generative visual task-solving papers, separating zero-shot, contextual adaptation and GT oracle bounds. CPU definitions are not video-model capability; full campaigns remain terminal high-cost reviews."
+      }
+    }
+  ]
+}

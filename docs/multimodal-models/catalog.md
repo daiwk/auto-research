@@ -9,6 +9,7 @@
 
 | 方法族 | 论文 / 官方模型 | 机构与日期 | Adapter / 独立组件 |
 |---|---|---|---|
+| 无权重更新的视频上下文学习 | [Video models are in-context learners](../multimodal-models/2611.40122-video-icl/README.md) | Google DeepMind，2026-11-29 | `video-icl` |
 | 持续指令适配与LoRA合成 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../multimodal-models/2611.36074-sears/README.md) | Xidian University，2026-11-26 | `sears` |
 | 长视频生成与Agent记忆 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../multimodal-models/2611.34907-agentic-longlive/README.md) | The Chinese University of Hong Kong (CUHK)，2026-11-25 | 未复现（高成本资料） |
 | 语音事件与人类误报评测 | [FEND: Far-End Detection in Outbound Voice AI Calls](../multimodal-models/2611.18050-fend-protocol/README.md) | Observe.AI, India，2026-11-13 | `fend-protocol` |
@@ -30,12 +31,15 @@
 | 视频理解与 token 压缩 | [VideoMM: Adaptive Macro-Micro Inference for Efficient Video MLLMs](../multimodal-models/2609.16722-videomm/README.md) | University of Science and Technology of China，2026-09-15 | `videomm` |
 | 音频描述与对比排序 | [From Visual Cues to Spoken Narration: Rethinking Audio Description](../multimodal-models/2609.01725-cue2narrate-drl/README.md) | TU Darmstadt & hessian.AI，2026-09-01 | `cue2narrate-drl` |
 | 生成辅助监督与理解增强 | [Generation as Auxiliary Supervision: Enhancing Visual Understanding at Zero Inference Overhead via Decoupled Embedding Prediction](../reproductions/2608.12209-gas/README.md) | ByteDance，2026-08-12 | `gas` |
+| 视觉提示工程 | [Visual prompt engineering for video models](../multimodal-models/2607.25537-visual-prompt-engineering/README.md) | Google DeepMind，2026-07-28 | 未复现（仅研究资料） |
+| 生成骨干的任务适配 | [Video Generation Models are General-Purpose Vision Learners](../multimodal-models/2607.09024-genception/README.md) | Google DeepMind; University of Toronto，2026-07-10 | 未复现（仅研究资料） |
 | 多实例编辑与注意力隔离 | [Editing Everything Everywhere All at Once](../multimodal-models/2606.31278-mice/README.md) | University of Modena and Reggio Emilia，2026-06-30 | `mice` |
 | 视频嵌入统一评测 | [MVEB: Massive Video Embedding Benchmark](../multimodal-models/2606.14958-mveb/README.md) | Harvard University，2026-06-12 | 未复现（高成本资料） |
 | 全模态嵌入与模态遵循 | [MMEB-V3: Measuring the Performance Gaps of Omni-Modality Embedding Models](../multimodal-models/2604.23321-mmeb-v3/README.md) | Eastern Institute of Technology, Ningbo，2026-04-25 | `mmeb-v3` |
 | 低资源语音翻译评测 | [NaijaS2ST: A Multi-Accent Benchmark for Speech-to-Speech Translation in Low-Resource Nigerian Languages](../multimodal-models/2604.16287-naijas2st/README.md) | Mila - Quebec AI Institute，2026-04-17 | 未复现（高成本资料） |
 | 音视频文化理解评测 | [AVMeme Exam: A Multimodal Multilingual Multicultural Benchmark for LLMs' Contextual and Cultural Knowledge and Thinking](../multimodal-models/2601.17645-avmeme-exam/README.md) | Columbia University，2026-01-25 | `avmeme-exam` |
 | 图文联合生成与奖励后训练 | [Unified Text-Image Generation with Weakness-Targeted Post-Training](../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) | FAIR at Meta SuperIntelligence Labs，2026-01-07 | 未复现（仅研究资料） |
+| 零样本感知与推理 | [Video models are zero-shot learners and reasoners](../multimodal-models/2509.20328-video-zero-shot/README.md) | Google DeepMind，2025-09-24 | 未复现（仅研究资料） |
 | 未来轨迹与分布评测 | [Frozen Forecasting: A Unified Evaluation](../multimodal-models/2507.13942-frozen-forecasting/README.md) | Google DeepMind，2025-07-18 | `frozen-forecasting` |
 | 高效视觉 token 压缩 | [SmolVLM: Redefining small and efficient multimodal models](../reproductions/2504.05299-smolvlm/README.md) | Hugging Face，2025-04-07 | `smolvlm` |
 | 对比预训练与自蒸馏 | [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](../reproductions/2502.14786-siglip2/README.md) | Google DeepMind，2025-02-20 | `siglip2` |

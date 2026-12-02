@@ -49,6 +49,7 @@ nav:
           - 统一评测协议: system-one/benchmark.md
       - 多模态大模型:
           - 研究总览: multimodal-models/README.md
+          - 生成式视觉任务求解: multimodal-models/visual-task-solving.md
           - 方法索引: multimodal-models/catalog.md
           - 按机构/公司/学校: multimodal-models/catalog/by-organization.md
           - 按主题: multimodal-models/catalog/by-topic.md
@@ -122,6 +123,7 @@ nav:
               - By year: en/system-one/catalog/by-year.md
           - Multimodal models:
               - Overview: en/multimodal-models/README.md
+              - Generative visual task solving: en/multimodal-models/visual-task-solving.md
               - Method index: en/multimodal-models/catalog.md
               - By institution: en/multimodal-models/catalog/by-organization.md
               - By topic: en/multimodal-models/catalog/by-topic.md

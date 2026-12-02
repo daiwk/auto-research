@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "multimodal-models:visual-prompt-engineering": {
+      "questions": [
+        {
+          "id": "visual-appearance-not-task-logic",
+          "level": "basics",
+          "question": "把斜坡线稿变成真实木板和台球，为什么可能帮助视频推理，又何时不再算同一道题？",
+          "answer": "VIPE利用视频模型的表征偏好改善场景一致性，而非改变模型权重。只有对象对应、数量、布局及物理关系保持时才是同任务改写；移动一块木板使球更容易落入正确桶，已经改变任务。",
+          "example": "教学例：白圆改成同位置的红色台球可以是外观干预；缩短斜坡、扩大正确桶口或删除障碍则可能泄露或简化答案。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与搜索协议"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "fidelity-filter-versus-feedback-oracle",
+          "level": "mechanism",
+          "question": "best-of-5编辑筛选、ACE反馈和逐样本oracle最佳变体是同一个选择器吗？",
+          "answer": "不是。Filter检查编辑质量及相对原图保真；freeform ideator不接收下游任务反馈。ACE才用autorater反馈扩展未成功节点；Figure3的逐样本oracle按结果取最佳，仅是上界，不能当成不读gold的部署选择器。",
+          "example": "教学例：五张图中先选没有改动球位置的一张是保真筛选；生成后看哪段球落对桶再挑，属于结果导向选择，若逐测试样本用正确答案选就是oracle。",
+          "source_sections": [
+            "核心公式与搜索协议",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "prompt-diversity-versus-more-videos",
+          "level": "comparison",
+          "question": "在同一图上多生成20次，是否等价于探索20种VIPE图像？",
+          "answer": "不等价。前者只采样同一个条件分布，后者改变模型看到的表示。在VPCT上可用桶标签投票，但Maze/RushHour轨迹不能直接照搬多数票；其附录pass rate只是聚合潜力代理。成本比较还必须计入编辑、筛选与提示搜索。",
+          "example": "教学例：20次生成都沿用会让物体消失的线稿，未必能消除同一表征偏差；写实变体可能改变失败模式，但仍须独立核验任务没变。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "historical-terminal-not-cheap-reproduction",
+          "level": "implementation",
+          "question": "论文说VIPE比重复采样更便宜，本次正式补录为何仍不调用模型或写编辑小核？",
+          "answer": "相对便宜不是完整预算可承担。单个自动实验18,160段视频按作者历史3.20美元/段已约58,112美元，编辑和其他实验另计；旧账本早已高成本审查DONE。本轮继承终态，只补文献、原图及教学材料，不把数据链接或规则夹具当完整执行代码。",
+          "example": "教学例：先加0.40美元编辑以减少每次3.20美元的失败重试，可能有相对收益，却不意味着数万次商业视频调用适合单A100/A30或Mac预算。金额为作者历史美元估计，不是当前报价。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

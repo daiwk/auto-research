@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "reviews": [
+    {
+      "identity": "multimodal-models:video-zero-shot",
+      "reviewed_on": "2026-12-02",
+      "original_publication_utc": "2025-09-24T17:17:27Z",
+      "source_url": "https://arxiv.org/html/2509.20328v1",
+      "source_sha256": "c039f478a7bdbdf712d83ca892e7cf0db8c17a00d6cce330102baa89991f23f2",
+      "pdf_source": "https://arxiv.org/pdf/2509.20328v1",
+      "pdf_sha256": "a31cd3bf770a7bc3d7c84afd777d7078f194c06b7b939ee8ca3fe23453ce674b",
+      "read_scope": "Fixedv1 §2–5,AppendixB/Table1 andtask-specificsampling/scoring;PDFpage1andcompleteFigure1p2. Not every45pagequalitativeexample independentlyrated.",
+      "scope": "review_only; noVeoAPI,taskdownload,generation,scorerorCPUproxy. Historical2025paper,not2026newrelease.",
+      "cost_basis": "Fixed-v1AppendixB/Table1:17640quantitativevideos acrossVeo2/3/taskarms plus744qualitativevideos(62×12),total18384.720p24FPS8s.API includespromptrewriter;fullUSD/runtimeunreported. NoVeo3.1price substituted.",
+      "code_status": "固定v1和作者项目有示例，未找到执行代码仓库；不声称确定未发布。Veo2/3闭源。",
+      "readme_sha256": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+      "english_readme_sha256": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+      "source_revisions": {
+        "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+        "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+      },
+      "english_source_revisions": {
+        "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+        "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+      },
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "executed_source_commit": null,
+      "raw_run": null,
+      "tests": "Source/documentation checks only;no code/model experiment or metric generated."
+    },
+    {
+      "identity": "multimodal-models:genception",
+      "reviewed_on": "2026-12-02",
+      "original_publication_utc": "2026-07-10T01:09:06Z",
+      "source_url": "https://arxiv.org/html/2607.09024v1",
+      "source_sha256": "1189f88c03c9a228f8f6ecb3c34d8227df39da6eaf0c5356796abb4496d8d8cd",
+      "pdf_source": "https://arxiv.org/pdf/2607.09024v1",
+      "pdf_sha256": "26bd3358e5d33da3f221c3dce11878af6635d478bc9d5986d5f7535542218dac",
+      "read_scope": "Fixedv1 §3.1–3.5,implementation,data/scalingdiscussion;PDFpage1superscriptsandcompleteFigure4p6.Not everytablein19pagesreproduced.",
+      "scope": "review_only; noDiT,VAE,tokenMLP,syntheticgenerator,lossproxy,checkpointorcapabilitymetric.",
+      "cost_basis": "Fixedv1implementation:256v6eTPUs,batch64,15000steps,81frames480×83224FPS.WAN2.1 plus7500syntheticvideos from800RenderPeopleassets/200CMUmotions;additionaldatasets/preprocessing.TotalGPUhours/USDnotinvented.",
+      "code_status": "作者项目链接仓库；capturedREADME列GenCeption/demo与1.3B/14Bcheckpoint。只核发布来源，未安装/运行，不复制源码。",
+      "readme_sha256": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d",
+      "english_readme_sha256": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d",
+      "source_revisions": {
+        "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+        "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+      },
+      "english_source_revisions": {
+        "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+        "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+      },
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 4",
+        "page": 6,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true
+      },
+      "executed_source_commit": null,
+      "raw_run": null,
+      "tests": "Source/documentation checks only;no code/model experiment or metric generated."
+    }
+  ],
+  "new_operator_count": 0,
+  "new_metrics_count": 0,
+  "watermark_advanced": false
+}

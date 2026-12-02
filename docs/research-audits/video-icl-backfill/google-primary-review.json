@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "base_commit": "211aeb247e800bfe125db7926161a7c518f70862",
+  "scope": "Only root-authorized historical main-paper2611.40122v1 backfill, fixed source/method/cost and bounded CPU definition kernels. Not a new broad Google scan, new paper date, revision or code-release event.",
+  "paper": "multimodal-models:video-icl",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2611.40122v1",
+      "capture": ".cache/dec02-latest/google/2611.40122v1.html",
+      "sha256": "c00c701efabbdf8d799cf14e794b95511b335926950ff91f813728162a07d04f",
+      "status": "reused_existing_fixed_primary",
+      "bytes": 1307108
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.40122",
+      "capture": ".cache/dec02-latest/google/arxiv-video-icl-abs.html",
+      "sha256": "b6e56c7abc6587036da58e5042cb85d56d4725ec45f9a670a50e5a1b9b13ce80",
+      "status": "reused_existing_official_submission_history"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.40122v1",
+      "capture": ".cache/video-icl-backfill/google/2611.40122v1.pdf",
+      "sha256": "9449ec8956e560a15939c73659e632b3627570333e97aa0f87514c0a85edef3f",
+      "status": "captured_http200_once",
+      "attempts": 1,
+      "bytes": 22100694,
+      "receipt_file": ".cache/video-icl-backfill/google/primary-captures.json"
+    },
+    {
+      "url": "https://video-in-context-learning.github.io/",
+      "capture": ".cache/video-icl-backfill/google/project.html",
+      "sha256": "8f6b7e86c29888f333c6366ee4911f1948b9eaf5be9aee96f67fb2d9b31616cf",
+      "status": "captured_http200_once",
+      "attempts": 1,
+      "bytes": 222079,
+      "receipt_file": ".cache/video-icl-backfill/google/primary-captures.json",
+      "code_links": [
+        "https://github.com/libeanim"
+      ],
+      "code_disposition": "Only author personal GitHub link; no method execution repository found in current page. No global negative claim."
+    }
+  ],
+  "identity": {
+    "title": "Video models are in-context learners",
+    "original_published_at": "2026-11-29T22:34:50Z",
+    "reviewed_version": "v1",
+    "pdf_header_date": "2026-12-01",
+    "category_announcement_on": "2026-12-01",
+    "affiliation": "All six fixed-v1 authors Google DeepMind, first two joint leads; PDF page1 visually read.",
+    "prior_capture_not_formal_intake": true,
+    "historical_exclusion_reason": "not_selected_already_captured_old_v1_no_new_release",
+    "correction": "Root verified manifest/ledger absent before authorization. Earlier source capture did not discharge P0 formal intake; authorized backfill, not an invented fresh source event."
+  },
+  "read_scope": {
+    "primary_sections": [
+      "PDF page1 and Figure1",
+      "Sections2–6",
+      "AppendixA–C",
+      "AppendixD result and scoring definition",
+      "AppendixE.1",
+      "AppendixF"
+    ],
+    "not_claimed": [
+      "All task videos re-scored",
+      "Every appendix experiment reproduced",
+      "Global source-code absence",
+      "Exhaustive discovery pool review",
+      "Production online A/B",
+      "Local video ICL capability"
+    ],
+    "peer_cn_en_read": [
+      "docs/multimodal-models/2509.20328-video-zero-shot/README.md",
+      "docs/multimodal-models/2509.20328-video-zero-shot/README-en.md"
+    ],
+    "topic": "multimodal-models/generative-visual-task-solving"
+  },
+  "cost_preflight": {
+    "complete_campaign": "not_reproduced_high_cost",
+    "review_done": true,
+    "basis": "AppendixF Fig4=5000Omni videos; extendedFig11 per dataset5500Omni≈USD3000 and2000Seedance≈USD8000; additional models/tasks/formats not included. AppendixA historical API rates not current quotes.",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "automatic_retry": false,
+    "automatic_implementation_queue": false,
+    "paid_api_calls": 0,
+    "model_or_checkpoint_downloads": 0,
+    "dataset_downloads": 0,
+    "gpu_or_model_probes": 0,
+    "full_model_experiments": 0,
+    "component_preflight_seconds_per_seed_cap": 30,
+    "requires_gpu_validation": false
+  },
+  "implementation_contract": {
+    "module": "src/auto_research/multimodal_models/video_icl.py",
+    "test": "tests/test_video_icl.py",
+    "module_sha256_ready_for_root_review": "96b64181eed6b69df3ce44a9e0cf34a7c53e96693ea804e1e486a014f712295d",
+    "test_sha256_ready_for_root_review": "4bddd2c008e812362dd468b39021187b4533f66a3d0263bf95d303cbff7d5bce",
+    "evaluation_tier": "l1_mechanism",
+    "diagnostic_only": true,
+    "formal_comparison": false,
+    "promotion_eligible": false,
+    "evolve_integrated": false,
+    "scope": [
+      "exact3chromatic targets",
+      "explicit query-region metadata/crop",
+      "explicit Lanczos common downscale",
+      "I2I final-frame and V2V24frame normalized MSE",
+      "IQM count divisible4; bounded/binary mean arbitrary count",
+      "joint query-cluster bootstrap with Morey centering and ragged replicate count validation",
+      "m<=10 exact evaluator-only oracle subset mean, no selected indices"
+    ],
+    "exclusions": [
+      "commercial models/APIs",
+      "video decoding",
+      "guessed prompt packing/prefix/padding",
+      "dataset loader or sampler",
+      "semantic verifiers",
+      "power-law significance",
+      "Wan model scoring",
+      "deployable GT selector",
+      "Evolve capability evidence"
+    ],
+    "unit_test_result": "54 passed via repository venv and python -m pytest tests/test_video_icl.py -q; no valid diagnostic formally executed by this agent before root freeze",
+    "formal_diagnostic_status": "root_frozen_and_executed_cpu_seeds42_43_44",
+    "code_commit": "f910f6a8f3bcf2e4cd55d8a8bf8ee92f776d6695",
+    "formal_evidence": "docs/research-audits/video-icl-backfill/raw-cpu.json",
+    "formal_evidence_review": "Read all3 per-seed CPU records: each6 checks true, fixture no-op100/exact0/oracle_n4_mean30,199 bootstrap draws; no model or API calls, formal_comparison/promotion/evolve false. Batch elapsed0.07661158312112093 seconds is shared-runner timing, not standalone component profiling."
+  },
+  "original_figure": {
+    "path": "docs/multimodal-models/2611.40122-video-icl/assets/paper-figure-01.png",
+    "sha256": "baebac9c32961df34df0673b59285348a064889115631a0d1bb60d1fb88aa7c0",
+    "provenance": "docs/multimodal-models/2611.40122-video-icl/assets/provenance.json",
+    "complete_caption_visually_checked": true,
+    "source": "fixed PDF page2 Figure1; original authors' outcomes, not local evidence"
+  },
+  "ownership": "Only Google-owned one-paper module/test/docs/assets/audit proposals; no shared catalog/manifest/ledger/learning banks or commit. Root integrates and owns formal evidence.",
+  "final_document_revisions": {
+    "chinese": "899b7ebccfb6a2edd4af850d79b1261f73649eb9f7166bccc032e352272579b1",
+    "english": "d883d72f9d7a84f2344ecb8d8fddec0c62011fc9a14249bb5f0279918a8e92f2"
+  },
+  "peer_document_revisions": {
+    "chinese": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+    "english": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0"
+  },
+  "authored_bundle": {
+    "path": "docs/research-audits/video-icl-backfill/google-authored-bundle.json",
+    "sha256": "1f6b2dffcf705099127e97c654b84f519f93671202839509297e8b16beb68bbd",
+    "levels": [
+      "basics",
+      "mechanism",
+      "comparison",
+      "implementation"
+    ],
+    "questions": 4,
+    "english_question_units": 4
+  }
+}

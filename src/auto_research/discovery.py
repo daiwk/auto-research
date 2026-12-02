@@ -80,6 +80,9 @@ FOUNDATION_MODEL_QUERIES: tuple[DiscoveryQuery, ...] = (
     DiscoveryQuery("pretraining-data", "language model pretraining data", ("cs.CL", "cs.LG")),
     DiscoveryQuery("multimodal-llm", "multimodal language model", ("cs.CV", "cs.CL")),
     DiscoveryQuery("vision-language", "vision language model", ("cs.CV", "cs.CL")),
+    DiscoveryQuery("visual-in-context", "visual in-context learning", ("cs.CV", "cs.AI", "cs.LG")),
+    DiscoveryQuery("video-in-context", "video in-context learning", ("cs.CV", "cs.AI", "cs.LG")),
+    DiscoveryQuery("video-model-reasoning", "video model reasoning", ("cs.CV", "cs.AI", "cs.LG")),
     DiscoveryQuery("model-compression", "language model compression", ("cs.CL", "cs.LG")),
     DiscoveryQuery("llm-abbreviation", "LLM", ("cs.CL", "cs.LG")),
     DiscoveryQuery("ssm-inference", "SSM speculative", ("cs.CL", "cs.LG")),
@@ -352,6 +355,7 @@ def repository_paper_records(
                     "repository_status": disposition_status(candidate),
                     "catalogued": False,
                     "implementation_status": candidate.get("implementation_status", "not_established"),
+                    "review_disposition_rank": rank,
                     # Review acceptance is not a user request to implement it.
                     "automatic_implementation_queue": candidate.get("automatic_implementation_queue") is True,
                 })

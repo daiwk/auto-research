@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "papers": {
+    "multimodal-models:video-zero-shot": {
+      "questions": [
+        {
+          "id": "video-output-not-demonstration",
+          "level": "basics",
+          "question": "任务结果是一段生成视频，为什么仍能研究感知，却不等于ICL？",
+          "answer": "视频像素可表达边缘、mask、对象或解题轨迹，所以能用任务判据评估；本篇只有任务图与文字，不给输入输出示例，权重也不变。感知输出媒介与是否上下文学习是不同轴。",
+          "example": "教学例：prompt让鸟变红形成mask是零样本任务要求；若另给猫图→红猫mask作为范例，才新增了示例条件。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心机制与评估边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "oracle-pass-ten-not-selector",
+          "level": "mechanism",
+          "question": "pass@10更高，为何不能当作部署后的十倍采样收益？",
+          "answer": "它表示多个生成中存在成功样本，由已知任务判据或人工评估事后识别；没有证明未知答案下的selector能选中。任务取帧/阈值/人工rating不同，API的prompt rewriter也属于黑箱系统。",
+          "example": "教学例：十个迷宫视频恰一条合法路径，oracle计成功；若部署时不知哪条合法，随机取一个仍只有十分之一机会。",
+          "source_sections": [
+            "核心机制与评估边界",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "prompt-vs-trained-perceiver",
+          "level": "comparison",
+          "question": "本篇与GenCeption都输出视觉结果，区别只是调用次数吗？",
+          "answer": "不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。",
+          "example": "教学例：GenCeption用带深度标注数据更新DiT，即使推理只一次，也不是Veo的零样本prompt实验。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "no-fake-pixel-core",
+          "level": "implementation",
+          "question": "为什么不写颜色替换或统一像素MSE作为本地核心？",
+          "answer": "这些不能替代Veo的生成/推理，也不能替代各任务评分。完整18384视频矩阵与闭源API成本明确超预算，终态review-only；小变换若仅检查格式，至多是接口例子，不能报能力复现。",
+          "example": "教学例：把输入所有非白像素涂红可能在某张图上像mask，却没有解决对象归属或新任务，不能计为Veo成功。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "multimodal-models:genception": {
+      "questions": [
+        {
+          "id": "post-training-not-pure-context",
+          "level": "basics",
+          "question": "GenCeption的通用任务接口为什么不表示零训练或纯ICL？",
+          "answer": "文字prompt在已经监督后训练的共享权重中选择目标任务。DiT、稀疏token与MLP经过学习；输入输出示例并非仅推理context。合成训练到真实数据的零样本泛化也仍发生在后训练之后。",
+          "example": "教学例：用合成人体法线监督训练再测试真实动物，是OOD迁移；不是第一次看到范例才在context学会法线编码。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "clean-zero-negated-velocity",
+          "level": "mechanism",
+          "question": "为何输入干净latent、固定t=0，还要取负输出？",
+          "answer": "原WAN RectifiedFlow约定预测v=epsilon−x0。GenCeption以cleaninput在t=0取一次DiT输出并取负，使表示更贴近目标latent后训练。不能把此符号与时间约定推广到任意epsilon-prediction模型。",
+          "example": "教学例：若底座输出的是epsilon而非velocity，机械取负不会自动得到目标图；必须核原预测参数化。",
+          "source_sections": [
+            "核心公式与训练合同"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "supervision-vs-fixed-generator",
+          "level": "comparison",
+          "question": "单步感知是否证明比固定视频生成器的零样本方式更通用？",
+          "answer": "不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。",
+          "example": "教学例：有深度监督的单步模型误差更低，不证明它在从未训练过的新输出约定上比context示例更强。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "rgb-wrapper-missing-network",
+          "level": "implementation",
+          "question": "只实现RGB目标编码和L2，为什么还不能复现GenCeption？",
+          "answer": "定义链路还需要训练后的VAE/DiT单步图、dense latent监督、相机raymap布局、稀疏token的RoPE与MLP，以及实际多任务数据。256TPU训练成本终态不复现，不能用伪latent或任务启发式填空。",
+          "example": "教学例：把6维raymap直接截成3维会丢信息；正确布局仍只解决数据表示，不产生训练好的几何预测器。",
+          "source_sections": [
+            "核心公式与训练合同",
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/multimodal-models:video-zero-shot/video-output-not-demonstration": {
+      "source_sha256": "8766dd67529a3dcff75cc19b5336dd8ab2f9cbdd38a63988bdf2d896412fcb4f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a generated video express perception without establishing ICL?",
+        "answer": "Pixels can encode edges,masks,objects or solution paths for task scoring. This paper supplies a task image and text,not input-output demonstrations,and keeps weights fixed. Output medium and contextual learning are different axes.",
+        "example": "Teaching example: asking for a red bird mask is zero-shot instruction; adding cat-image→red-cat-mask supplies a demonstration."
+      }
+    },
+    "qa/multimodal-models:video-zero-shot/oracle-pass-ten-not-selector": {
+      "source_sha256": "375d245aeb287cb5bf24fcff57ced45b291cd70200f874c06d86e68eb22f5675",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is higher pass@10 not a deployed ten-sample gain?",
+        "answer": "It measures whether a successful generation exists,identified with task criteria or human evaluation. It does not establish an answer-blind selector. Frame selection,thresholds and ratings differ by task,and API prompt rewriting remains a system confound.",
+        "example": "Teaching example: exactly one of ten maze videos has a valid path. Oracle coverage succeeds,but random deployment selection still has one-in-ten chance."
+      }
+    },
+    "qa/multimodal-models:video-zero-shot/prompt-vs-trained-perceiver": {
+      "source_sha256": "bb7fba33168687263b12fe79310e2b5c79396581368327381fed8aac8d0d8c07",
+      "reviewed": true,
+      "fields": {
+        "question": "Is GenCeption different only in the number of calls?",
+        "answer": "No. This study prompts fixed Veo weights through generation. GenCeption supervised-post-trains WAN2.1 and uses a clean-latent,t=0,negative-velocity perception pass. Training,model access and evaluation differ,so unmatched results are not ranked.",
+        "example": "Teaching example: updating DiT with labeled depth is not zero-shot Veo prompting even if inference uses one pass."
+      }
+    },
+    "qa/multimodal-models:video-zero-shot/no-fake-pixel-core": {
+      "source_sha256": "43be8526a1edd67b74c86efdb584f232d4227aa2b7bbf5dbfca803d528b66f5b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not implement color replacement or one pixel-MSE evaluator as the core?",
+        "answer": "Neither replaces Veo generation/reasoning or heterogeneous task scoring. The18384-video closed-API campaign is cost-terminal review-only. Tiny formatting examples would be interfaces,not capability reproduction.",
+        "example": "Teaching example: coloring every nonwhite pixel red may resemble one mask but does not identify objects or solve a new task."
+      }
+    },
+    "qa/multimodal-models:genception/post-training-not-pure-context": {
+      "source_sha256": "76955290459cebbcd9b2c3b4e04c4944456816b04f7cd54ec8562df1324cd881",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does a general task interface not imply training-free ICL?",
+        "answer": "Text selects tasks within supervised-post-trained shared weights. DiT,sparse tokens and MLPs are learned; demonstrations are not merely inference context. Zero-shot synthetic-to-real transfer still follows perception post-training.",
+        "example": "Teaching example: training on synthetic-human normals then testing animals is OOD transfer,not learning the normal convention from the first contextual example."
+      }
+    },
+    "qa/multimodal-models:genception/clean-zero-negated-velocity": {
+      "source_sha256": "b8f9e486aafc992ab85140c351386eb987af9898fa889f95ea762488504f3bb3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use clean latents,t=0 and negated output?",
+        "answer": "The original WAN RectifiedFlow convention predicts v=epsilon−x0. GenCeption takes one clean-input,t=0 pass and negates its output for perception post-training. This sign/time contract is not universal for epsilon-prediction models.",
+        "example": "Teaching example: if a backbone predicts epsilon instead of velocity,negating it does not automatically yield the target image."
+      }
+    },
+    "qa/multimodal-models:genception/supervision-vs-fixed-generator": {
+      "source_sha256": "480bb32bfc21ffb051dc2f67d9601f4bc13fa55d4c50db20f85f24dd069ab4b1",
+      "reviewed": true,
+      "fields": {
+        "question": "Does single-pass perception prove greater generality than a fixed video generator?",
+        "answer": "No. GenCeption uses supervised adaptation,target encodings and sparse extensions for efficiency. Zero-shot Veo avoids that training but requires generation and task scoring. Unmatched models,data and protocols cannot rank generality.",
+        "example": "Teaching example: lower depth error after depth supervision does not establish better adaptation to an unseen output convention."
+      }
+    },
+    "qa/multimodal-models:genception/rgb-wrapper-missing-network": {
+      "source_sha256": "0a92e6be31a8ac65b31fe9f186c49c9bae18074869676fb7b1e385122853f533",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are RGB encodings and L2 insufficient to reproduce GenCeption?",
+        "answer": "The chain also requires the trained VAE/DiT single-pass graph,dense latent supervision,raymap layout,sparse-token RoPE/MLP and real multitask data. The256-TPU campaign is terminally not reproduced; fake latents or heuristics cannot fill missing models.",
+        "example": "Teaching example: truncating a6D raymap to3D loses information; even correct packing supplies representation,not a trained geometry predictor."
+      }
+    }
+  }
+}

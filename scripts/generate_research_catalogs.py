@@ -1238,6 +1238,10 @@ def multimodal_rows() -> list[dict[str, str]]:
     for row in rows:
         row["index_href"] = f"../reproductions/{row['link']}"
     rows.extend(manifest_domain_rows("multimodal-models", {
+        "video-zero-shot": ("生成式视觉任务求解", "零样本感知与推理"),
+        "visual-prompt-engineering": ("生成式视觉任务求解", "视觉提示工程"),
+        "video-icl": ("生成式视觉任务求解", "无权重更新的视频上下文学习"),
+        "genception": ("生成式视觉任务求解", "生成骨干的任务适配"),
         "frozen-forecasting": ("视觉世界模型与时序推理", "未来轨迹与分布评测"),
         "ameli": ("多模态检索", "跨模态对齐与检索"),
         "sears": ("多模态奖励与后训练", "持续指令适配与LoRA合成"),

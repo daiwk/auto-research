@@ -1,0 +1,19 @@
+{
+  "source_url": "https://arxiv.org/pdf/2607.09024v1",
+  "source_sha256": "26bd3358e5d33da3f221c3dce11878af6635d478bc9d5986d5f7535542218dac",
+  "reviewed_version": "v1",
+  "figure": "Figure 4",
+  "pdf_page": 6,
+  "crop_pdf_points": [
+    60,
+    48,
+    538,
+    334
+  ],
+  "render_scale": 2,
+  "file": "paper-figure-01.png",
+  "sha256": "7c71157ac2380d9872cde49aaf09bf7b85a0b462620fe915ef7453e618332625",
+  "complete_caption_preserved": true,
+  "copyright": "Copyright remains with the original authors.",
+  "method": "Direct original PDF rendering; no scientific edits or redrawing."
+}

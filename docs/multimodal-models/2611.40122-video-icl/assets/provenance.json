@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "paper": "multimodal-models:video-icl",
+  "paper_url": "https://arxiv.org/abs/2611.40122v1",
+  "source_url": "https://arxiv.org/pdf/2611.40122v1",
+  "source_sha256": "9449ec8956e560a15939c73659e632b3627570333e97aa0f87514c0a85edef3f",
+  "source_pdf_page_1based": 2,
+  "figure": "Figure 1 with complete original caption",
+  "asset": "paper-figure-01.png",
+  "asset_sha256": "baebac9c32961df34df0673b59285348a064889115631a0d1bb60d1fb88aa7c0",
+  "method": "PyMuPDF direct PDF rendering at 200dpi, rectangular crop only; no generated or redrawn elements",
+  "crop_pdf_points": [56, 54, 540, 417],
+  "visual_reviewed": true,
+  "visual_review": "Complete two-panel Figure 1, axes, examples and all caption lines checked against rendered page 2; unrelated following prose excluded.",
+  "copyright": "Original figure and underlying examples remain the property of the original authors/rightsholders; used for attributed research commentary.",
+  "local_result": false
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "multimodal-models:video-icl": {
+      "questions": [
+        {
+          "id": "fixed-weights-not-finetuning",
+          "level": "basics",
+          "question": "Video ICL的学习发生在权重更新还是上下文里？",
+          "answer": "主实验不更新商业视频模型权重，也不训练adapter；把输入输出示例放入context后检查同任务误差是否降低。示例可能澄清格式，也可能帮助执行规则，shot曲线本身不能完全分离task recognition与task learning；本地色彩变换不具有这种模型能力。",
+          "example": "教学例：给模型展示两组原图与变色结果，再问新图；直接用已知RGB公式算target只是生成评估真值，不是复现模型从示例推断。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与统计合同",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "framewise-ratios-and-query-clusters",
+          "level": "mechanism",
+          "question": "V2V归一MSE和多shot置信区间为什么都不能随意合并样本？",
+          "answer": "V2V先用每帧自己的no-op MSE归一再平均；先合并分母会改变帧权重。区间需联合重采样相同query在全部shot条件的cluster，保留其全部attempt，再做Cousineau–Morey调整；把attempt独立抽样会破坏query相关性。无界IQM与有界/二元普通均值也不能互换。",
+          "example": "教学例：两类帧的no-op MSE为100和400，预测MSE都100；逐帧比值平均为62.5%，合并比值却40%。若同query天生较难，所有shot都应在bootstrap中一起被重复。",
+          "source_sections": [
+            "核心公式与统计合同",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "zero-shot-context-and-oracle-units",
+          "level": "comparison",
+          "question": "与Video zero-shot相比，新增的是何种适配，pass@10能直接对比oracle MSE吗？",
+          "answer": "zero-shot用任务图和文字、没有输入输出示例；本篇在固定权重下增加context示例。前者pass@10表示至少一次成功的覆盖，后者oracle BoN平均每query的GT归一最小MSE；单位和任务不同，不能排名。两者都没有因此实现一个部署时能找出最好视频的selector。",
+          "example": "教学例：十次中一次走通迷宫可令pass@10为1；十次变色视频的最小MSE为20%并不表示80%迷宫正确率，也不保证用户能无GT挑中它。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "oracle-bound-and-unsupported-rounding",
+          "level": "implementation",
+          "question": "CPU组件为何拒绝IQM非4整除样本、零no-op分母，并把oracle限定为上界？",
+          "answer": "原文未给非整数25%裁剪的舍入与零分母处理，自选floor/fraction或epsilon会改变定义，所以明确拒绝；bounded/binary均值不受4整除限制。oracle先按同query基线归一，m≤10时精确枚举至多252子集，再取跨query均值；GT只用于隔离评估，不返回选中索引或接Evolve。完整API矩阵高成本审查DONE，不跑模型或把合成数值当ICL收益。",
+          "example": "教学例：6个无界误差不能猜去掉1或1.5项，但6个二元误差可直接取均值。提供GT后得到oracle20%只是最佳可得上界，不是可部署的20%结果。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果与负控",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

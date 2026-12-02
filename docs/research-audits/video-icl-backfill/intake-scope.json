@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-02-video-icl-history-backfill",
+  "date": "2026-12-02",
+  "accepted_papers": ["multimodal-models:video-icl", "multimodal-models:video-zero-shot", "multimodal-models:genception", "multimodal-models:visual-prompt-engineering"],
+  "review_only_papers": ["multimodal-models:video-zero-shot", "multimodal-models:genception", "multimodal-models:visual-prompt-engineering"],
+  "documentation_corrections": [],
+  "scope": "One CPU-only VideoICL evaluator plus three related historical primary-paper reviews. Four full proprietary/large-training campaigns are not reproduced because of cost (review DONE). No CUDA path, model/API invocation, capability comparison or Evolve promotion.",
+  "watermark_advanced": false,
+  "review_watermark_through": "2026-11-15",
+  "all_history_exhaustive": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "history_rule": "Metadata capture, unchanged v1 and no new window event are observations, not canonical catalog membership or substantive method/cost closure. Named open follow-ups remain unreviewed, not accepted delivery work."
+}
