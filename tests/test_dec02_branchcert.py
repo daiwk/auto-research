@@ -70,3 +70,16 @@ def test_diagnostic(seed):
 @pytest.mark.parametrize('seed,device',[(True,'cpu'),(-1,'cpu'),(2**32,'cpu'),(42,'cuda')])
 def test_invalid_execution(seed,device):
     with pytest.raises(ValueError):diagnostic(seed,device)
+
+
+def test_last_budget_parent_read_rechecks_exact_acceptance():
+    result=certify([1],[0.],1,lambda p,q,i:0,budget=1)
+    assert result['verdict']=='accept' and result['accepted']==1
+    assert result['charged_cells']==1 and result['reads']==((0,0,0),)
+
+
+def test_parent_read_can_decide_positive_threshold_with_paid_history():
+    paid={(0,0,1):0,(1,0,1):1}
+    result=certify([2],[1.],1,lambda p,q,i:0,seed=3,paid=paid,budget=1)
+    assert result['verdict']=='accept' and result['accepted']==1
+    assert result['charged_cells']==1

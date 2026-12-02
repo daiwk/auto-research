@@ -51,3 +51,17 @@ def test_diagnostic(seed):assert all(diagnostic(seed)['checks'].values())
 @pytest.mark.parametrize('seed,device',[(True,'cpu'),(-1,'cpu'),(2**32,'cpu'),(42,'cuda')])
 def test_invalid_execution(seed,device):
     with pytest.raises(ValueError):diagnostic(seed,device)
+
+
+def test_models_of_different_width_share_exact_token_projection_coordinates():
+    rng=np.random.default_rng(123)
+    models=[]
+    for width in (3,5):
+        e,u=shared_token_coordinates(rng.normal(size=(6,width)),rng.normal(size=(6,width)))
+        q,k,v=[rng.normal(size=(1,width,2)) for _ in range(3)]
+        o=rng.normal(size=(1,2,width))
+        models.append({'attention':attention_fingerprint(e,u,q,k,v,o)[:,None],
+                       'mlp':mlp_fingerprint(e,u,rng.normal(size=(width,4)),rng.normal(size=(4,width)))[:,None]})
+    assert models[0]['attention'].shape==models[1]['attention'].shape
+    value=distance(*models)
+    assert np.isfinite(value) and 0<=value<=np.pi/2

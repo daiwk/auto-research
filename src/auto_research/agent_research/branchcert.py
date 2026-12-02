@@ -180,7 +180,13 @@ def certify(sizes, requirements, candidates, reveal, *, seed=42, alpha=.05,
         if pos>=n:
             raise ValueError("full row did not produce exact decision")
         index=orders[target][pos]
-        if not read((0,target,index)) or not read((candidate,target,index)):
+        if (0,target,index) not in cache:
+            if not read((0,target,index)):
+                return finish("undecided")
+            # A single newly paid parent cell can already decide the exact
+            # interval. Recheck before charging a child or exhausting budget.
+            continue
+        if not read((candidate,target,index)):
             return finish("undecided")
         states[candidate,target].observe(index,cache[candidate,target,index]-cache[0,target,index])
         positions[candidate-1,target]+=1

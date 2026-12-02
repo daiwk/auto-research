@@ -39,10 +39,14 @@ def trust_weights(live_states,recorded_states,threshold=.3):
             or live_states.dtype!=recorded_states.dtype or not math.isfinite(threshold) or threshold<=0):
         raise ValueError("[layers,...tokens,width] states and positive threshold required")
     a,b=live_states.detach(),recorded_states.detach()
-    na,nb=a.norm(dim=-1),b.norm(dim=-1)
-    if (na==0).any() or (nb==0).any():
+    # Finite states may overflow squared norms/products. Per-vector rescaling
+    # preserves cosine while keeping both normalizations representable.
+    sa,sb=a.abs().amax(-1,keepdim=True),b.abs().amax(-1,keepdim=True)
+    if (sa==0).any() or (sb==0).any():
         raise ValueError("cosine distance undefined for zero states")
-    distances=1-((a*b).sum(-1)/(na*nb)).clamp(-1,1)
+    a,b=a/sa,b/sb
+    a,b=a/a.norm(dim=-1,keepdim=True),b/b.norm(dim=-1,keepdim=True)
+    distances=1-(a*b).sum(-1).clamp(-1,1)
     return (1-distances.max(0).values/threshold).clamp_min(0).detach()
 
 
@@ -65,11 +69,18 @@ def policy_loss(trainer_logits,sampler_logits,tokens,advantages,*,weights=None,c
         a=a*weights.detach()
     if centered:
         logs=trainer_logits.log_softmax(-1)
+        if not torch.isfinite(logs).all():
+            raise ValueError("log probabilities are not representable in the supplied dtype")
         score=logs.gather(-1,tokens[...,None]).squeeze(-1)-(sampler_logits.detach().softmax(-1)*logs).sum(-1)
     else:
         logs=replay(trainer_logits,sampler_logits).log_softmax(-1)
+        if not torch.isfinite(logs).all():
+            raise ValueError("log probabilities are not representable in the supplied dtype")
         score=logs.gather(-1,tokens[...,None]).squeeze(-1)
-    return -(a*score).mean()
+    loss=-(a*score).mean()
+    if not torch.isfinite(loss):
+        raise ValueError("policy loss is not finite in the supplied dtype")
+    return loss
 
 
 def routed_experts(inputs,experts,recorded_routes,gate_weights):
