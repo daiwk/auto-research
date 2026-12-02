@@ -279,6 +279,8 @@
 
 ## Google DeepMind
 
+- 2026-12-01 · 一作：Lindsay Willmore · [Accurate Scientific Dataset Curation with Gemini](../google-deepmind-20261201-scientific-dataset-curation/README.md)（`scientific-dataset-curation`）：科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- 2026-11-30 · 一作：Johannes Welbl · [Checking Scientific Citations with Antigravity](../google-deepmind-20261130-citation-antigravity/README.md)（`citation-antigravity`）：书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。
 - 2026-11-23 · 一作：Nicolas Bolouri · [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../2611.31160-habitats/README.md)（`habitats`）：固定任务通常先由人定义奖励，再训练策略。Habitats同时维护奖励程序与其训练策略，让奖励目标本身成为进化对象。
 - 2026-11-10 · 一作：Swarat Chaudhuri · [AlphaProof Code: Verifying Signal's Security at the Machine-Code Level](../alphaproof-code/README.md)（`alphaproof-code`）：人类与规格编写/审阅 Agent 先定义并批准要证明的安全性质，证明团队再处理实际 Rust 代码经标准编译器生成的 AArch64 程序。Lean 内核检查证明，gatekeeper 还要防止团队偷偷弱化规格或其依赖。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11-06 · 一作：Sergey Shirobokov · [Discovering formally verified quantum programs with AI](../2611.09822-verified-quantum-wiki/README.md)（`verified-quantum-wiki`）：量子程序的复杂度可能远超经典模拟能力，靠若干数值样例无法证明一般正确性。研究者先在量子 Hoare 逻辑（QHL）库中冻结正确性与资源规范，异构 LLM 团队搜索程序和 Lean 证明。
@@ -732,6 +734,10 @@
 ## The Hong Kong Polytechnic University
 
 - 2026-09-29 · 一作：Haohao Qu · [ReMem: Rethinking Perception and Memory in Long-Context Recommendation Agents](../2609.37311-remem/README.md)（`remem`）：推荐 Agent 一方面要从异构商品页稳定提取信息，另一方面不能把完整用户历史无限塞进上下文。ReMem 用 OCR 驱动的多模态 item perception 生成紧凑语义表示，再以固定预算、随时间更新的 dynamic memory 保存偏好；Multi-Memory GRPO 让多个记忆视图共享策略更新。
+
+## The Hong Kong University of Science and Technology
+
+- 2026-11-30 · 一作：Ziming Wang · [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../2611.41181-branchcert/README.md)（`branchcert`）：每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。
 
 ## The Hong Kong University of Science and Technology (Guangzhou)
 

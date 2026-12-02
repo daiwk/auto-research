@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: de277061d60ed444b311192a2b2bf5b1e5a1f980587259c00f2ebc2cf325c665 -->
+<!-- source-sha256: a7f5ab94b69b980158e93d1860d983ee97f227df7702decf112b33fa23c6e3e4 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,12 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### December 2: reuse evaluation cost, not unverified conclusions
+
+[BranchCert](../../agent-research/2611.41181-branchcert/README-en.md) compares programs with a parent using paid-cell caching, shared random without-replacement prefixes and bidirectional mixture confidence sequences over integer total differences. Predictions and ranges must be frozen before the round's random reads. Cache reuse does not permit changing statistical assumptions after inspecting results. The local scope is binary-cell callbacks and certificate arithmetic, without program proposals, LLM evaluation or executable Evolve promotion.
+
+[No Reset](../../post-training/2611.41417-no-reset/README-en.md) provides a separate boundary: carrying conversation or state across tasks is not inherited, verified research improvement. Its complete30B multi-scenario Seq-RL campaign is too costly and not reproduced; this batch only reviews its method and cost. An executable reward formula would not establish persistent-agent capability. The [batch delivery](../research-audits/dec02-latest/README.md) distinguishes CPU mechanisms, an evidence interface and literature-only records.
 
 ### December1: acceptance, statistical assumptions and proof audit have distinct limits
 

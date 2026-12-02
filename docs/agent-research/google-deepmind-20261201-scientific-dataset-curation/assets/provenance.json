@@ -1,0 +1,18 @@
+{
+  "source_url": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf",
+  "source_pdf_sha256": "6c0b3a10644bdb2a6166bb8e49c0f5f21e2c10c60cfd6f4b619e7c7ac084e1ee",
+  "page": 2,
+  "figure": "Figure 1",
+  "clip_pdf_points": [
+    55,
+    80,
+    540,
+    398
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "490c089a3036317495e7fd957fc419aeaeb3b9e98627b14ba0c0c39948277e1c",
+  "extraction": "Original fixed-source PDF figure and complete caption; no redraw or scientific edits",
+  "visual_review": "Full source figure pages and resulting crop checked for intact diagram and caption",
+  "copyright": "Original authors; attribution retained",
+  "reviewed_on": "2026-12-02"
+}

@@ -7,7 +7,7 @@ hide:
 
 # 会预测下一幕，还不等于会行动或保持同一个世界
 
-[多模态](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 24 篇重点对照
+[多模态](../index.md) · 更新 2026-12-02 · 41 篇主题资料 / 25 篇重点对照
 
 世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。
 
@@ -49,6 +49,7 @@ hide:
 | [Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models](../../../foundation-models/2611.34830-jepa-eu/README.md) · [原始来源](https://arxiv.org/abs/2611.34830v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | JEPA EU沿模拟器状态到像素、encoder、预测特征及post-hoc uncertainty逐层追踪扰动，区分RSSM的GRU时间平均与重建目标实体像素权重。 | 预测—规划评测拆表示误差、预测误差和环境成功；JEPA EU分析不确定性在何层丢失。低一步误差、敏感uncertainty及更好规划是不同证据。观测posterior head可恢复当前帧异常信号，但不能用于没有未来观察的imagined rollout。 |
 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../../../multimodal-models/2611.34907-agentic-longlive/README.md) · [原始来源](https://arxiv.org/abs/2611.34907v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | Agentic LongLive冻结视频生成器，以开放环实体记忆、后台图像绘制/预填充和边界交换保持在线一致性；planner不能看未来脚本或生成视频。 | PixVid经线性对齐、噪声校准与detailer改变latent到pixel表示；它不提供LongLive的在线记忆，而LongLive的sink注入也未取消VAE。两者未跑完整矩阵，无可比本地视频指标。 |
 | [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md) · [原始来源](https://arxiv.org/abs/2611.35119v1)<br>章节：背景与主要改动、同主题比较与边界、完整实验与成本决定 | 可选标定相机的显式米制4D感知，MCPE保留尺度、双帧ray联合归一，camera-on教师向camera-off学生传递几何监督；无本地模型。 | MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 |
+| [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [原始来源](https://arxiv.org/abs/2507.13942v2)<br>章节：论文离线与线上效果、同主题比较与边界 | CPU统计核执行原任务输出空间unbiased Gaussian FD²、每例恰10sample统计、temporal variance及完整12帧轨迹过滤；无视觉模型或diffusion采样。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
 
 </div>
 
@@ -173,6 +174,12 @@ Time-JEPA用物理时序作额外训练目标，在同一online encoder上执行
 MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见context，联合predictor预测masked/context与完全held-out视图，held-out视觉只供teacher。SCALE4D则把相机标定的物理跨度带入MCPE并直接预测米制轨迹；camera-asymmetric阶段共享RGB，教师多看calibration，学生保持camera-off。两者都需把teacher额外信息与student可见输入分开，却不能交换latent目标和米制坐标。GT scale alignment会消去本篇关心的原生尺度误差，不能与未对齐AJ混表。旧官方报告已高成本结案；本轮只补正式身份与目录，不以相机算术fixture替代多节点模型。
 
 对照来源：[scale4d](../../../foundation-models/2611.35119-scale4d/README.md) · [mv-jepa](../../../foundation-models/2611.25172-mv-jepa/README.md)
+
+### 感知几何与未来分布需要不同验收
+
+SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Forecasting在冻结backbone上另训readout和diffusion，以多未来task metric与原输出空间FD²验收。米制AJ、最好样本和分布距离不能相互代用。FD必须用n−1/m−1无偏协方差，temporal variance必须沿时间而不是空间计算；完整12帧与每例10sample保持协议。CPU核只实现这些统计与过滤，不承担144TPUchip-days的训练，也不从合成轨迹声称视觉预测能力。
+
+对照来源：[frozen-forecasting](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -388,9 +395,23 @@ MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见cont
 
     对照来源：[scale4d](../../../foundation-models/2611.35119-scale4d/README.md) · [mv-jepa](../../../foundation-models/2611.25172-mv-jepa/README.md)
 
+### Frozen Forecasting与SCALE4D都处理轨迹，能用相同分数比较吗？ {#cross-cross-dec02-frozen-forecasting}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。前者比较多个未来样本的task metrics与分布FD，后者强调带物理尺度的多视角位置/轨迹及AJ。当前感知、米制尺度和多未来分布正确是不同命题，协议和数据不匹配时不能排名。
+
+    **教学例子：** 教学例：平均轨迹贴近真值不说明多个可能未来的方差正确；原生米制距离准确也不意味着能预测未来。
+
+    对照来源：[frozen-forecasting](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-02** · 补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。
+
+涉及：[frozen-forecasting](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
 **2026-11-30** · MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。
 
@@ -468,7 +489,7 @@ MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见cont
 
 覆盖 22 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 41 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -512,6 +533,7 @@ MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见cont
 - [Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models](../../../foundation-models/2611.34830-jepa-eu/README.md)
 - [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../../../multimodal-models/2611.34907-agentic-longlive/README.md)
 - [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md)
+- [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md)
 
 </details>
 

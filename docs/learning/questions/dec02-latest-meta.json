@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:no-reset": {
+      "questions": [
+        {
+          "id": "persistence-is-benchmark-specific",
+          "level": "basics",
+          "question": "No Reset 是否意味着下一道 SWE 任务直接接着上题改过的仓库运行？",
+          "answer": "不是。SWE-Bench Pro 每题清理并切到自己的起始 commit，只保留会话、compaction history 和 Agent home；GAIA2 则连应用状态和错误修改也保留。不区分状态边界，就改了论文的比较对象。",
+          "example": "教学例：上一题在 home 写的检索脚本能复用，但上一题对仓库函数的补丁不会自动成为下一题代码；GAIA2 中误删日历项却可能影响下一任务。",
+          "source_sections": [
+            "背景与主要改动",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "pooled-token-baseline-not-zscore",
+          "level": "mechanism",
+          "question": "Seq-RL 的 GRPO-style 是否允许逐位置算均值再除标准差？",
+          "answer": "不允许按标准 GRPO 想当然替换。它在同一 prefill 下跨全部续段和位置，用生成 token 数加权一个 baseline，优势为 R-b，不除标准差；R 还含后续场景平均奖励。prefill 和环境观察不反传，在线 compaction token 才参与更新。",
+          "example": "教学例：两个场景奖励分别1和0、token数分别9和1，则共享baseline为0.9，不是0.5；优势为0.1和-0.9。这只是公式教学，不是本地能力实验。",
+          "source_sections": [
+            "核心公式",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "prefill-control-limits-attribution",
+          "level": "comparison",
+          "question": "SWE 序列准确率从25.6到42.0，能否全归因于下游奖励？",
+          "answer": "不能。prefill-only 已到41.3，恢复了大部分准确率；完整 Seq-RL 在三个设置比 prefill-only 多0.4–1.2pp，但少21–41%输出token。下游信用β=0.85与β=1的区间还重叠，原文仅称有限证据。",
+          "example": "教学例：移除下游信用仍可训练在持久历史里；只有控制 prefill、续段形式和训练数据不变，才接近隔离信用设计的效果。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "review-only-not-gold-patch-capability",
+          "level": "implementation",
+          "question": "有开源 benchmark 和一次100%成功记录，为什么本轮仍不跑小规模复现？",
+          "answer": "论文的100%来自被排除的隐藏Git历史泄漏pilot，不是能力。正式评测清理gold补丁与历史且禁网；完整训练每个Seq-RL配置约25k H200 GPU小时，超出单A100/A30或Mac预算。本轮仅review-only终态，不下载镜像、调模型API或把公式核当Agent。",
+          "example": "教学例：两题连接性smoke即使完成状态搬运，也不能证明420题长序列能力，更不能代替30B训练；基准作者也将该smoke与solve quality分开。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

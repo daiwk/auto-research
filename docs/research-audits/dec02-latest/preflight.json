@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-02-latest-and-source-release-papers",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "branchcert": {"domain": "agent-research", "module": "agent_research/branchcert.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "spanner": {"domain": "foundation-models", "module": "foundation_models/spanner.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "sampler-replay": {"domain": "post-training", "module": "post_training/sampler_replay.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "citation-antigravity": {"domain": "agent-research", "module": "agent_research/citation_antigravity.py", "evaluation_tier": "l0_interface", "cuda": false},
+    "frozen-forecasting": {"domain": "multimodal-models", "module": "multimodal_models/frozen_forecasting.py", "evaluation_tier": "l1_mechanism", "cuda": false}
+  },
+  "scope": "Five CPU interface/mathematical/autograd kernels only. No pretrained models, public capability benchmarks, CUDA paths, provider calls or Evolve promotion. Eight complete high-cost campaigns are terminal not reproduced; no automatic queue or retry."
+}

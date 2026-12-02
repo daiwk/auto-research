@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-12-01 · 55 篇主题资料 / 19 篇重点对照
+[Agent](../index.md) · 更新 2026-12-02 · 58 篇主题资料 / 22 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -44,6 +44,9 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [Verifiable Social Reasoning for LLM Assistants](../../../agent-research/2609.17496-fuse-evaluator/README.md) · [原始来源](https://arxiv.org/abs/2609.17496)<br>章节：论文信息、背景与主要改动、本地复现、复现边界 | 在隐藏真实动机的多Agent模拟中，让助手只通过用户转述推断动机；2026-11-30官方释码补全了可审查来源，不改变本地执行边界。 | ExecJudges将显式相关性证据映射并floor聚合；FUSE以隐藏动机提供评分依据。源码公开不等于任一生成或裁判阶段已经执行，也不把L1状态机变成12模型仿真结果。 |
 | [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../../agent-research/2611.40416-tame/README.md) · [原始来源](https://arxiv.org/abs/2611.40416v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 平均增益margin与分类start/record锚点联合接纳；fresh与仅释放bit的复用认证支持不同统计误差界。 | 不同。TAME按外部分数判断候选是否越过初始/record底线；安全回退协议重新验证当前条件并在没有可用候选时执行founder。分数锚点不执行验证或提供fallback。 |
 | [When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection](../../../post-training/2611.41071-hybrid-certified/README.md) · [原始来源](https://arxiv.org/abs/2611.41071v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 在预分配child与iid二元最大分parent选择条件下复用面板，完整二项尾控制false upgrade；可达completion极值允许不改终点判决的提前停止。 | 不能。Certified Selective Automation以任务簇bootstrap评估自动判断区域风险；本篇在跨行iid二元parent/child上检验升级null。行内候选可相关，不代表跨任务簇相关也被允许。 |
+| [Accurate Scientific Dataset Curation with Gemini](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md) · [原始来源](https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf)<br>章节：论文离线与线上效果、同主题比较与边界 | 真实LLM科学数据整理结合schema确认、全文/补充材料解析和逐字段provenance；本地仅资料与完整成本结案，不自创评分器或便宜提取Agent。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
+| [Checking Scientific Citations with Antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md) · [原始来源](https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf)<br>章节：同主题比较与边界 | 只实现已核引用的全文资格筛选、1-based层级证据索引与原文quote精确解析；L0接口，不执行检索、metadata真假判断、归因或NLI。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
+| [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../../agent-research/2611.41181-branchcert/README.md) · [原始来源](https://arxiv.org/abs/2611.41181v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 共享均匀无放回任务序与parent首次付费缓存，以七财富混合CS和冻结历史残差支持任意停时的具名接纳/全部排除。 | 不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。 |
 
 </div>
 
@@ -138,6 +141,24 @@ GAIA的问题本身规定了要找的答案，SWE-sweep只规定仓库维护目�
 HybridCertified的selection后保证依赖预分配child、iid二元行及固定parent最大分选择；full-tail精确计算并不补救自适应挑child。completion certificate则是分布无关的终点动作等价性，不能和统计保证混为一谈。Certified Selective Automation按任务簇bootstrap处理自动判断风险，其簇单位与升级null不同。固定作者outcome重放真实核对统计，但不产生新模型结果、多seed独立证据或GPU节省。
 
 对照来源：[hybrid-certified](../../../post-training/2611.41071-hybrid-certified/README.md) · [certified-selective-eval](../../../agent-research/2609.34320-certified-selective-eval/README.md)
+
+### 字段F1与请求级success不能偷换分母
+
+MultiVerse的完整case判定要求所有适用verifier可评分且通过，Curator则按字段/记录与人工GT匹配。两者都需要覆盖与缺失说明，但衡量单位不同。Curator无skill的Neon/Astra因refusal只平均11项，而with-skill平均12项，因此不能把条形差当纯skill因果收益。provenance准确也只证明源文本定位，不自动修复规范值的条件选择或GT本身错误。本地保留review-only，避免把未完整公开的匹配容差与LLM读取替换成自创fuzzy规则。
+
+对照来源：[scientific-dataset-curation](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md) · [multiverse-scoring](../../../agent-research/2611.37957-multiverse-scoring/README.md)
+
+### 证据出处合同不是逻辑支持性合同
+
+AlphaProof Code把获批规格、所有传递依赖和新内核重放纳入验收。Citation Checker的gate只是决定哪些外部已核paper值得获取全文，层级坐标则让模型不能自由编写原文quote。两者都限制不可信生成，但保证对象不同：quote精确不等于claim被蕴含，更不等于形式安全性质。L0仅核同一claim的两个flag、1-based坐标与原段空白；不制造bibliography匹配、NLI或新引用真假结论。
+
+对照来源：[citation-antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md) · [alphaproof-code](../../../agent-research/alphaproof-code/README.md)
+
+### 固定表任意停时证书不同于历史类别底线
+
+BranchCert把有限任务表的总差判决与读取成本分开：共享随机顺序和parent缓存减少重复付费，混合CS在任意停时控制错误，+H只在先冻结的合法残差范围内改善效率。TAME用start/record守住类别底线，且另有fresh/iid或bit-only信息条件。即使两者都接纳改进，一个不自动满足另一个的数据或保护合同。CPU表回调没有模型编辑，也不制造独立能力证据。
+
+对照来源：[branchcert](../../../agent-research/2611.41181-branchcert/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -303,9 +324,51 @@ HybridCertified的selection后保证依赖预分配child、iid二元行及固定
 
     对照来源：[hybrid-certified](../../../post-training/2611.41071-hybrid-certified/README.md) · [certified-selective-eval](../../../agent-research/2609.34320-certified-selective-eval/README.md)
 
+### Dataset Curator的F1能与MultiVerse完整case成功率直接比较吗？ {#cross-cross-dec02-scientific-dataset-curation}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。前者按领域字段/记录匹配，后者按所有适用verifier的请求级合取，且缺失分母不同。报告无skill的Neon和Astra还有11而非12个benchmark均值，不能把分母变化当纯skill收益。
+
+    **教学例子：** 教学例：少抽一条记录损伤recall，而少一次DB评分在MultiVerse可能变unscored；不是同一种失败。
+
+    对照来源：[scientific-dataset-curation](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md) · [multiverse-scoring](../../../agent-research/2611.37957-multiverse-scoring/README.md)
+
+### 坐标quote通过与AlphaProof Code的获批规格证明通过有什么不同？ {#cross-cross-dec02-citation-antigravity}
+
+??? note "展开答案与例子"
+
+    **答案：** quote接口只保证返回给定源句/段而未改写；AlphaProof Code还需内核、获批规格与传递依赖一致性。文字出现不能证明它蕴含claim，更不等于安全性质获证。
+
+    **教学例子：** 教学例：证据句写着未观察到效应，索引能正确返回该句，但这不支持有效的claim。
+
+    对照来源：[citation-antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md) · [alphaproof-code](../../../agent-research/alphaproof-code/README.md)
+
+### BranchCert 和 TAME 都接纳改进，能直接互换保证吗？ {#cross-cross-dec02-branchcert}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。
+
+    **教学例子：** 教学例：某候选平均改善却损害一个类别，BranchCert若未把类别列为目标可接纳；TAME类别底线仍可拒绝。
+
+    对照来源：[branchcert](../../../agent-research/2611.41181-branchcert/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-02** · 固定表任意停时证书不同于历史类别底线。CPU局部机制与review-only不作模型能力证据。
+
+涉及：[branchcert](../../../agent-research/2611.41181-branchcert/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
+
+**2026-12-02** · 补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。
+
+涉及：[citation-antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md) · [alphaproof-code](../../../agent-research/alphaproof-code/README.md)
+
+**2026-12-02** · 补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。
+
+涉及：[scientific-dataset-curation](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md) · [multiverse-scoring](../../../agent-research/2611.37957-multiverse-scoring/README.md)
 
 **2026-12-01** · 精确尾概率、样本独立性与保判决停时分别成立。 CPU机制/统计重放不作模型能力证据。
 
@@ -363,7 +426,7 @@ HybridCertified的selection后保证依赖预分配child、iid二元行及固定
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 55 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 58 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -422,6 +485,9 @@ HybridCertified的selection后保证依赖预分配child、iid二元行及固定
 - [Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation](../../../agent-research/2605.23109-ids/README.md)
 - [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../../agent-research/2611.40416-tame/README.md)
 - [When the Winner&#x27;s Curse Protects: Exact Update Audits After LLM Model Selection](../../../post-training/2611.41071-hybrid-certified/README.md)
+- [Accurate Scientific Dataset Curation with Gemini](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md)
+- [Checking Scientific Citations with Antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md)
+- [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../../agent-research/2611.41181-branchcert/README.md)
 
 </details>
 

@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -704,7 +704,9 @@
         "post-training:retokenization-update",
         "post-training:epro",
         "post-training:tap",
-        "post-training:fade"
+        "post-training:fade",
+        "post-training:no-reset",
+        "post-training:sampler-replay"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -928,6 +930,29 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "post-training:no-reset",
+          "position": "持久历史状态分布、六场景续段与下游平均奖励；同prefill跨位置token加权中心，无标准差归一化；本轮review-only。",
+          "tradeoff": "GRPO同题组内z-score不能直接替代该baseline；prefill-only已恢复大部分准确率，下游信用单独效果只有有限证据。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "论文离线与线上效果",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "post-training:sampler-replay",
+          "position": "前向重放sampler记录而反向沿trainer图，保留bit与恒等Jacobian，提供真实expert选择重放、全词表SC梯度等价及detach的最大层余弦ATW。",
+          "tradeoff": "只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1060,6 +1085,22 @@
           "papers": [
             "post-training:fade",
             "post-training:grpo"
+          ]
+        },
+        {
+          "title": "先固定状态分布与对照，再解释跨任务信用",
+          "body": "GRPO按同题回答的组内均值和标准差构造相对优势；No Reset把优化单位放到固定prefill后的多场景续段，跨位置共享token加权baseline并把未来平均局部奖励加入当前场景。SWE仓库每题仍重置，GAIA2应用状态才完全传递，状态定义不能由方法名称代替。作者prefill-only对照恢复大部分准确率，因此总收益不等于下游信用的因果效果；β=.85对1区间重叠。当前完整25K H200 GPU-hour配置成本终态不复现，也不做公式核；既有GRPO候选动作诊断与本篇持久Agent能力没有可比的本地分数。",
+          "papers": [
+            "post-training:no-reset",
+            "post-training:grpo"
+          ]
+        },
+        {
+          "title": "前向代理、score中心化与信赖约束不可混写",
+          "body": "Sampler Replay让前向跟随sampler记录、反向沿trainer图；logits-only在全词表q冻结时等价SC梯度而非loss数值。RSC还包含TIS加权、辅助估计与独立KL约束；状态重放和ATW既不替代KL，也不获得无偏保证。应分别审前向位置、Jacobian、估计器系数与信赖偏置。CPU负控证明这些局部数学性质，不证明量化RLVR返回或跨机器传输可行。",
+          "papers": [
+            "post-training:sampler-replay",
+            "post-training:regularized-score-centering"
           ]
         }
       ],
@@ -1235,6 +1276,26 @@
           "papers": [
             "post-training:fade",
             "post-training:grpo"
+          ]
+        },
+        {
+          "id": "cross-dec02-no-reset",
+          "question": "同样称critic-free，为什么不能把GRPO的逐题标准化直接搬进Seq-RL？",
+          "answer": "Seq-RL在同prefill的多个续段和位置上按生成token数加权一个baseline，优势不除标准差，且奖励包含后续场景平均值。逐题标准化会改变中心和信用尺度；critic-free只说明没有独立critic，不说明两个更新相同。",
+          "example": "教学例：长场景9个token、奖励1和短场景1个token、奖励0，Seq-RL中心为0.9而非等权0.5；此计算不等于运行持久会话。",
+          "papers": [
+            "post-training:no-reset",
+            "post-training:grpo"
+          ]
+        },
+        {
+          "id": "cross-dec02-sampler-replay",
+          "question": "logits replay 等价 Score Centering，是否就等价完整 RSC？",
+          "answer": "只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。",
+          "example": "教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。",
+          "papers": [
+            "post-training:sampler-replay",
+            "post-training:regularized-score-centering"
           ]
         }
       ],
@@ -1526,6 +1587,34 @@
             "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
           },
           "summary": "GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "post-training:no-reset",
+            "post-training:grpo"
+          ],
+          "source_revisions": {
+            "post-training:no-reset": "17fb1b97a8a79090e4f0bde18b43a250bd672ca86e110a5968bf00b02e9c876a",
+            "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
+          },
+          "english_source_revisions": {
+            "post-training:no-reset": "ff2a41e996f6b48a9eeba4e5d08cf4fc93b26574dc87f649f9bde2aa6f70aee8",
+            "post-training:grpo": "6fb022f37bf7a91e7bd00bc7f0b4037077d1e8f216ed584247ff9ce3a4c569a8"
+          },
+          "summary": "新增持久状态与多场景信用的区别，并以prefill-only控制限制因果归因。固定v1只读审查；完整训练成本过高，不复现（审查DONE），无小核、模型或能力测量。旧workshop精确日期与全文差分另记检索例外。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "post-training:sampler-replay",
+            "post-training:regularized-score-centering"
+          ],
+          "source_revisions": {
+            "post-training:sampler-replay": "2a16140f3d0e4e3964c7449c9d960fffae44f5bdb029a9d230cbda6d5deffced",
+            "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+          },
+          "summary": "前向代理、score中心化与信赖约束不可混写。CPU局部机制与review-only不作模型能力证据。"
         }
       ]
     },

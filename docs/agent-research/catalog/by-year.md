@@ -4,6 +4,9 @@
 
 ## 2026
 
+- 2026-12 · [Accurate Scientific Dataset Curation with Gemini](../google-deepmind-20261201-scientific-dataset-curation/README.md)（`scientific-dataset-curation`）：科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- 2026-11 · [Checking Scientific Citations with Antigravity](../google-deepmind-20261130-citation-antigravity/README.md)（`citation-antigravity`）：书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。
+- 2026-11 · [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../2611.41181-branchcert/README.md)（`branchcert`）：每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。
 - 2026-11 · [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../2611.40416-tame/README.md)（`tame`）：平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。
 - 2026-11 · [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../2611.37957-multiverse-scoring/README.md)（`multiverse-scoring`）：MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。
 - 2026-11 · [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../2611.35443-memory-descendant/README.md)（`memory-descendant`）：源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。

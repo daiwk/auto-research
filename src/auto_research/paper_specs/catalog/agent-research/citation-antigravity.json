@@ -1,0 +1,82 @@
+{
+  "domain": "agent-research",
+  "key": "citation-antigravity",
+  "title": "Checking Scientific Citations with Antigravity",
+  "paper_url": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf",
+  "reviewed_version_url": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf",
+  "reviewed_version": "official2026-11-30report snapshot pinned by SHA256; no numbered revision",
+  "detail_path": "agent-research/google-deepmind-20261130-citation-antigravity/README.md",
+  "first_author": "Johannes Welbl",
+  "first_author_affiliation": "Google DeepMind",
+  "first_author_affiliation_source": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf#page=1",
+  "organizations": [
+    "Google DeepMind"
+  ],
+  "verified_priority_organizations": [
+    "Google DeepMind"
+  ],
+  "affiliation_evidence": "Fixed-source first-page numbered byline checked, not inferred from author names or funding.",
+  "published": "2026-11-30",
+  "published_at": null,
+  "updated_at": null,
+  "publication_date_precision": "day",
+  "date_precision": "day",
+  "announced_on": "2026-12-01",
+  "discovered_on": "2026-12-02",
+  "reviewed_on": "2026-12-02",
+  "code": null,
+  "code_status": "GeneralScienceSkills repository public at pinnedNov10commit; checked method-specific skills path404. Complete report-specific runnable source not verified; platform release is not proof of method code release.",
+  "adapter": null,
+  "topic": [
+    "Agent评测",
+    "评分完整性"
+  ],
+  "priority": "P0",
+  "implementation_status": "component_only",
+  "deferral_reason": "完整campaign成本过高，不复现（审查 DONE）；仅CPU L0已核状态与原文定位接口，不跑级联检索、闭源LLM/NLI及人工标注矩阵。",
+  "component_implemented": true,
+  "local_operator": "auto_research.agent_research.citation_antigravity.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.agent_research.citation_antigravity import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l0_interface",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "summary": "只实现已核引用的全文资格筛选、1-based层级证据索引与原文quote精确解析；L0接口，不执行检索、metadata真假判断、归因或NLI。",
+  "method_source_sha256": "77fdcffc318b6acb56bc3ab3dc7f3f31948a4150660ac3aa34c1b37daadc7ef2",
+  "readme_sha256": "11c63552363630c194be61c2d9db29dc2fe613b43bbbfc18252e80aaa05c5118",
+  "cost_assessment": {
+    "source": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf",
+    "basis": "pp7–10:17manuscripts/969references×5runs, plus200ACI contexts/402points and200ACV examples, closed Gemini models, cascading retrieval and LLM reconsideration. No full dollar/runtime total disclosed; unavailable semantic models/harness and the full multi-stage evaluation are not executed on oneA100/A30-or-Mac.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_full_experiments": 0,
+      "local_component_seconds_per_seed_cap": 30
+    }
+  },
+  "original_document_date": "2026-11-30",
+  "first_known_official_release_on": "2026-12-01",
+  "publication_date_basis": "Official report cover date, day precision; Dec1official announcement linked this report. Exact first-publication UTC and any earlier public availability unverified; PDF creation metadata not used.",
+  "intake_class": "nov30_report_newly_officially_announced_dec1",
+  "identity_note": {
+    "arxiv_identity": null,
+    "official_announcement_url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "original_report_date_not_a_proven_first_online_timestamp": true,
+    "general_repository_not_verified_method_implementation": "https://github.com/google-deepmind/science-skills/tree/370f8f33e5bb27dffe8289ea9bdec436686613ce"
+  },
+  "english_readme_sha256": "fc8b8808fb286c5ac54ce6a2065634e28784f4a6b08f6fe760ca56f53e63754b"
+}

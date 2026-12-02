@@ -93,6 +93,24 @@
         "fingerprint": "2efd2add81410f67645c1123cc6fa733e1776ca073a345daab856d3ee46fe2a1"
       }
     ],
+    "src/auto_research/agent_research/branchcert.py": [
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "observe",
+        "line": 71,
+        "qualified_name": "ResidualCS.observe",
+        "expression": "self.sum_d += difference",
+        "fingerprint": "a281715cf942ae65dad178dee72924099627e8ac0d31cfb9687c43bfc6f0d4bf"
+      },
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "observe",
+        "line": 72,
+        "qualified_name": "ResidualCS.observe",
+        "expression": "self.sum_p += self.p[index]",
+        "fingerprint": "b2896f4c1173e74b7f7f3e3264b8d3b6051777f6c6f98040ea98a6a1e574e5b5"
+      }
+    ],
     "src/auto_research/agent_research/capability_benchmark.py": [
       {
         "kind": "state_update_not_execution_evidence",

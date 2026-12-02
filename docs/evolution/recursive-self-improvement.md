@@ -28,6 +28,12 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-02：共用评测成本，不共用未经验证的结论
+
+[BranchCert](../agent-research/2611.41181-branchcert/README.md)在每轮比较多个程序与父代时，缓存已付费单元、共享无放回随机前缀，以整数总差假设上的双向 mixture confidence sequence 进行接纳与排除。预测和范围须在本轮随机读取前冻结；缓存复用不意味着可根据已看的结果重写统计假设。本地只有显式二元单元回调与证书核，没有程序提案器、LLM评估或可执行Evolve晋级。
+
+[No Reset](../post-training/2611.41417-no-reset/README.md)提供另一个边界：跨任务保留会话/状态，不等于系统继承了可验证的研究改进。其完整30B多场景Seq-RL训练成本过高、不复现；只做原文与成本审查，也不能用一个可算奖励公式来代替持久Agent能力。[本批交付](../research-audits/dec02-latest/README.md)区分CPU机制、证据接口和仅资料收录。
+
 ### 2026-12-01：接纳、统计假设与证明审计各有边界
 
 [TAME](../agent-research/2611.40416-tame/README.md)用平均margin和逐类start/record锚点控制每轮接纳；本地只计算外部分数的门槛与统计界，不认证iid或保密条件。[HybridCertified](../post-training/2611.41071-hybrid-certified/README.md)在预分配child和iid二元parent选择条件下复用面板，以精确McNemar和保终点停时减少读取。固定作者outcome的CPU统计重放不是新模型学习，也不把有限sample的结果自动移植到相关任务簇。

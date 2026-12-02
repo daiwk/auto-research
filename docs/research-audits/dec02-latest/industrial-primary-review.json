@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "scope": "Selected industrial online-evidence checks, not all52 cs.IR papers or all2385 identities.",
+  "candidates": [
+    {
+      "id": "2611.41307",
+      "version": "v1",
+      "organization": "Huawei Ireland Research Centre / Huawei Nanjing R&D Center",
+      "decision": "excluded_no_production_online_evidence",
+      "reviewed_sections": [
+        "title/byline",
+        "§6",
+        "§6.1–6.2"
+      ],
+      "reason": "正文§6明确全部以MSLR-WEB30K相关性判断模拟用户点击，A/B比较亦为模拟；不是生产A/B。正文含多处A/B与live deployment讨论，不凭关键词数量或摘要做收录。",
+      "receipts": [
+        {
+          "identity": "2611.41307v1",
+          "url": "https://arxiv.org/abs/2611.41307v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.41307v1.abs",
+          "sha256": "56914383489b99c5fdbc4faed2ae7b400234cdb78829791a276c8c55645cf808"
+        },
+        {
+          "identity": "2611.41307v1",
+          "url": "https://arxiv.org/pdf/2611.41307v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.41307v1.pdf",
+          "sha256": "338eeae349b309524a3c4259ede7a07354d383451690ccec32040bd0ff2ed641",
+          "pages": 13
+        }
+      ],
+      "full_capability_reproduced": false,
+      "automatic_retry": false
+    },
+    {
+      "id": "2611.41409",
+      "version": "v1",
+      "organization": "HKUST / Trip.com Group",
+      "decision": "excluded_no_production_online_evidence",
+      "reviewed_sections": [
+        "title/byline",
+        "§4.1–4.5",
+        "§5"
+      ],
+      "reason": "三项Amazon Reviews2014领域、leave-one-out与全库排序及合成百万catalog延迟；未核到Trip.com生产流量A/B。机构合作与离线/推理吞吐收益不能替代线上证据。",
+      "receipts": [
+        {
+          "identity": "2611.41409v1",
+          "url": "https://arxiv.org/abs/2611.41409v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.41409v1.abs",
+          "sha256": "80310347a4a547ac22489b31fa929173b0ea49c0d79882f11b27907f128c459f"
+        },
+        {
+          "identity": "2611.41409v1",
+          "url": "https://arxiv.org/pdf/2611.41409v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.41409v1.pdf",
+          "sha256": "49908433185c34c618ce7417b0477eb3a505dd28b1309c33f76f438f680bd6af",
+          "pages": 11
+        }
+      ],
+      "full_capability_reproduced": false,
+      "automatic_retry": false
+    },
+    {
+      "id": "2611.31940",
+      "version": "v2",
+      "organization": "Amazon International Machine Learning",
+      "decision": "excluded_no_production_online_evidence",
+      "reviewed_sections": [
+        "title/byline",
+        "§5",
+        "§6",
+        "AppendixB/D/G"
+      ],
+      "reason": "两个industrial日志数据集和commodity processor延迟不等于上线；结论明确评测offline、无onlineA/B。保留该明确限制，不把工业数据AUPRC/NDCG提升写成线上收益。",
+      "receipts": [
+        {
+          "identity": "2611.31940v2",
+          "url": "https://arxiv.org/abs/2611.31940v2",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.31940v2.abs",
+          "sha256": "343ed28571fda302cdc75cbe95677b376dc3e2a6c713cb83aa10c40a98070ca8"
+        },
+        {
+          "identity": "2611.31940v2",
+          "url": "https://arxiv.org/pdf/2611.31940v2",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.31940v2.pdf",
+          "sha256": "c78c5842f2ed13624c4cb93bb3cde6ba455ca603885f61d937645bd94d7d3085",
+          "pages": 18
+        }
+      ],
+      "full_capability_reproduced": false,
+      "automatic_retry": false
+    },
+    {
+      "id": "2611.40349",
+      "version": "v1",
+      "organization": "University of Illinois Chicago / Amazon",
+      "decision": "excluded_no_production_online_evidence",
+      "reviewed_sections": [
+        "title/byline",
+        "§4",
+        "§5 Limitations",
+        "AppendixB"
+      ],
+      "reason": "四个公开Amazon Reviews2023数据集、两类backbone/tokenizer；作者将industrial-scale evaluation列为未来工作，不满足本库工业收录门槛。",
+      "receipts": [
+        {
+          "identity": "2611.40349v1",
+          "url": "https://arxiv.org/abs/2611.40349v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.40349v1.abs",
+          "sha256": "c04a8b7cb0497cbe8059bb9e72f0810c717f7f70f30eac8b7d11ded36ee9edf0"
+        },
+        {
+          "identity": "2611.40349v1",
+          "url": "https://arxiv.org/pdf/2611.40349v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.40349v1.pdf",
+          "sha256": "b898a8fc495a404f3cc306adcaef5bad893690adb5cf6918925ac56dbac34b1e",
+          "pages": 13
+        }
+      ],
+      "full_capability_reproduced": false,
+      "automatic_retry": false
+    },
+    {
+      "id": "2607.08107",
+      "version": "v2",
+      "organization": "Amazon International Machine Learning",
+      "decision": "excluded_no_production_online_evidence",
+      "reviewed_sections": [
+        "submission history",
+        "title/byline",
+        "§5.1–5.3",
+        "SupplementA"
+      ],
+      "reason": "7月原稿11月30日v2：MovieLens20M/Taobao/Netflix离线full-catalog、5seed及索引serving讨论，不是生产A/B。捕获URL未带版本但摘要submission history确认为v2，PDF字节SHA固定。",
+      "receipts": [
+        {
+          "identity": "2607.08107",
+          "url": "https://arxiv.org/abs/2607.08107",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2607.08107.abs",
+          "sha256": "3a60d9a15651a7569a4d64e5304b009d41fe884212708a39c8d348dd9d22ecb6"
+        },
+        {
+          "identity": "2607.08107",
+          "url": "https://arxiv.org/pdf/2607.08107",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2607.08107.pdf",
+          "sha256": "c8f5e55eb571352ff9da9690407c613393539a73742a73a3b0fa8f956df4cdd0",
+          "pages": 16
+        }
+      ],
+      "full_capability_reproduced": false,
+      "automatic_retry": false
+    },
+    {
+      "id": "2611.40294",
+      "version": "v1",
+      "decision": "source_exception_not_selected_this_batch",
+      "reviewed_sections": [
+        "abstract only"
+      ],
+      "reason": "ANTIDOTE摘要可读，PDF30秒超时；未核正文，不写成全文审完/高成本DONE。保留来源例外，无自动重试，也不为凑批次将推荐应用改标通用Agent。",
+      "receipts": [
+        {
+          "identity": "2611.40294v1",
+          "url": "https://arxiv.org/abs/2611.40294v1",
+          "returncode": 0,
+          "automatic_retry": false,
+          "status": "captured",
+          "path": ".cache/dec02-latest/root-primary/2611.40294v1.abs",
+          "sha256": "cec64ef4170a719c57d6a1b35e27eeb4929e3c591b41b40a012f2ad4ee3d03c0"
+        },
+        {
+          "identity": "2611.40294v1",
+          "url": "https://arxiv.org/pdf/2611.40294v1",
+          "returncode": 28,
+          "automatic_retry": false,
+          "status": "source_exception",
+          "error": "curl: (28) Operation timed out after 30001 milliseconds with 2642965 out of 4850104 bytes received\n"
+        }
+      ],
+      "full_capability_reproduced": false,
+      "automatic_retry": false
+    }
+  ]
+}

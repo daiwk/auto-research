@@ -1172,7 +1172,7 @@
     "world-state-actions": {
       "title": "会预测下一幕，还不等于会行动或保持同一个世界",
       "thesis": "世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。",
-      "updated": "2026-11-30",
+      "updated": "2026-12-02",
       "reviewed_papers": [
         "foundation-models:alps",
         "multimodal-models:aw0",
@@ -1213,7 +1213,8 @@
         "foundation-models:criticjepa",
         "foundation-models:jepa-eu",
         "multimodal-models:agentic-longlive",
-        "foundation-models:scale4d"
+        "foundation-models:scale4d",
+        "multimodal-models:frozen-forecasting"
       ],
       "axes": [
         "学习对象：未来latent、动作分布、视觉转移、持久几何",
@@ -1465,6 +1466,15 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "multimodal-models:frozen-forecasting",
+          "position": "CPU统计核执行原任务输出空间unbiased Gaussian FD²、每例恰10sample统计、temporal variance及完整12帧轨迹过滤；无视觉模型或diffusion采样。",
+          "tradeoff": "完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。",
+          "sections": [
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1628,6 +1638,14 @@
           "papers": [
             "foundation-models:scale4d",
             "foundation-models:mv-jepa"
+          ]
+        },
+        {
+          "title": "感知几何与未来分布需要不同验收",
+          "body": "SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Forecasting在冻结backbone上另训readout和diffusion，以多未来task metric与原输出空间FD²验收。米制AJ、最好样本和分布距离不能相互代用。FD必须用n−1/m−1无偏协方差，temporal variance必须沿时间而不是空间计算；完整12帧与每例10sample保持协议。CPU核只实现这些统计与过滤，不承担144TPUchip-days的训练，也不从合成轨迹声称视觉预测能力。",
+          "papers": [
+            "multimodal-models:frozen-forecasting",
+            "foundation-models:scale4d"
           ]
         }
       ],
@@ -1841,6 +1859,16 @@
           "papers": [
             "foundation-models:scale4d",
             "foundation-models:mv-jepa"
+          ]
+        },
+        {
+          "id": "cross-dec02-frozen-forecasting",
+          "question": "Frozen Forecasting与SCALE4D都处理轨迹，能用相同分数比较吗？",
+          "answer": "不能。前者比较多个未来样本的task metrics与分布FD，后者强调带物理尺度的多视角位置/轨迹及AJ。当前感知、米制尺度和多未来分布正确是不同命题，协议和数据不匹配时不能排名。",
+          "example": "教学例：平均轨迹贴近真值不说明多个可能未来的方差正确；原生米制距离准确也不意味着能预测未来。",
+          "papers": [
+            "multimodal-models:frozen-forecasting",
+            "foundation-models:scale4d"
           ]
         }
       ],
@@ -2108,6 +2136,22 @@
             "foundation-models:mv-jepa": "6b68e252224045e8d7e1a5ecaa0c06ae2c256dafc9fb954bfe3c1f9085ab981a"
           },
           "summary": "MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 优先机构历史来源补正式arXiv身份；保持旧高成本终态，仅资料审查，不实施、不产metrics。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "multimodal-models:frozen-forecasting",
+            "foundation-models:scale4d"
+          ],
+          "source_revisions": {
+            "multimodal-models:frozen-forecasting": "521fa53cdf796c5eab1cbf4a747c1af78a1cf6405d6c6df8b31aa0daa084fcba",
+            "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+          },
+          "english_source_revisions": {
+            "multimodal-models:frozen-forecasting": "d08f2e5de86fc6ba8f9cf892054be1811fe56523857c318149d253e676c1415b",
+            "foundation-models:scale4d": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
+          },
+          "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
         }
       ]
     }

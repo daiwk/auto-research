@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 276 个问题 · 69 篇论文
+[LLM 后训练](index.md) / 284 个问题 · 71 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">276 个问题 · 69 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">284 个问题 · 71 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:no-reset" data-paper-title="No Reset: Evaluating and Training Persistent Agents on Task Sequences" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="No Reset: Evaluating and Training Persistent Agents on Task Sequences LLM 后训练 Meta Superintelligence Labs / Inria Paris / Sorbonne Université 2026-11-30 逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。No Reset 在保持任务与 grader 不变的前提下，对比独立任务和持久任务序列，并提出 Seq-RL：固定长上下文 prefill 后，在线采样多任务续段，让模型同时面对当前任务和它留给后续任务的状态。“不重置”须按基准解释，而不是所有目录和环境一概保留： 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不做奖励小核、Agent 训练或 API 评测，不创建指标、Adapter 或 Evolve 算子。本轮只有固定全文、项目页及小量仓库 metadata/README 审查；没有下载 checkpoint、训练场景或公开评测数据，没有 rollout、模型 API 调用、CPU 奖励核或 CUDA 路径。作者的 benchmark 代码与内部 Seq-RL harness/训练代码分别记录，不因基准可见就声称完整方法已开源。  policy-optimization no-reset LLM 后训练 策略优化：谁在采样，谁在被更新 No Reset 是否意味着下一道 SWE 任务直接接着上题改过的仓库运行？ 不是。SWE-Bench Pro 每题清理并切到自己的起始 commit，只保留会话、compaction history 和 Agent home；GAIA2 则连应用状态和错误修改也保留。不区分状态边界，就改了论文的比较对象。 教学例：上一题在 home 写的检索脚本能复用，但上一题对仓库函数的补丁不会自动成为下一题代码；GAIA2 中误删日历项却可能影响下一任务。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-no-reset-19db0c01" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-6cfda3233294a88c">No Reset 是否意味着下一道 SWE 任务直接接着上题改过的仓库运行？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ano-reset">No Reset: Evaluating and Training Persistent Agents on Task Sequences</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Meta Superintelligence Labs / Inria Paris / Sorbonne Université</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。SWE-Bench Pro 每题清理并切到自己的起始 commit，只保留会话、compaction history 和 Agent home；GAIA2 则连应用状态和错误修改也保留。不区分状态边界，就改了论文的比较对象。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：上一题在 home 写的检索脚本能复用，但上一题对仓库函数的补丁不会自动成为下一题代码；GAIA2 中误删日历项却可能影响下一任务。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41417v1">原论文</a> · <a href="../../../../post-training/2611.41417-no-reset/">实现解读</a> · <a href="#qa-6cfda3233294a88c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:no-reset" data-paper-title="No Reset: Evaluating and Training Persistent Agents on Task Sequences" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="No Reset: Evaluating and Training Persistent Agents on Task Sequences LLM 后训练 Meta Superintelligence Labs / Inria Paris / Sorbonne Université 2026-11-30 逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。No Reset 在保持任务与 grader 不变的前提下，对比独立任务和持久任务序列，并提出 Seq-RL：固定长上下文 prefill 后，在线采样多任务续段，让模型同时面对当前任务和它留给后续任务的状态。“不重置”须按基准解释，而不是所有目录和环境一概保留： 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不做奖励小核、Agent 训练或 API 评测，不创建指标、Adapter 或 Evolve 算子。本轮只有固定全文、项目页及小量仓库 metadata/README 审查；没有下载 checkpoint、训练场景或公开评测数据，没有 rollout、模型 API 调用、CPU 奖励核或 CUDA 路径。作者的 benchmark 代码与内部 Seq-RL harness/训练代码分别记录，不因基准可见就声称完整方法已开源。  policy-optimization no-reset LLM 后训练 策略优化：谁在采样，谁在被更新 Seq-RL 的 GRPO-style 是否允许逐位置算均值再除标准差？ 不允许按标准 GRPO 想当然替换。它在同一 prefill 下跨全部续段和位置，用生成 token 数加权一个 baseline，优势为 R-b，不除标准差；R 还含后续场景平均奖励。prefill 和环境观察不反传，在线 compaction token 才参与更新。 教学例：两个场景奖励分别1和0、token数分别9和1，则共享baseline为0.9，不是0.5；优势为0.1和-0.9。这只是公式教学，不是本地能力实验。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-242df63ec47eaa0d">Seq-RL 的 GRPO-style 是否允许逐位置算均值再除标准差？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ano-reset">No Reset: Evaluating and Training Persistent Agents on Task Sequences</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Meta Superintelligence Labs / Inria Paris / Sorbonne Université</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不允许按标准 GRPO 想当然替换。它在同一 prefill 下跨全部续段和位置，用生成 token 数加权一个 baseline，优势为 R-b，不除标准差；R 还含后续场景平均奖励。prefill 和环境观察不反传，在线 compaction token 才参与更新。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个场景奖励分别1和0、token数分别9和1，则共享baseline为0.9，不是0.5；优势为0.1和-0.9。这只是公式教学，不是本地能力实验。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41417v1">原论文</a> · <a href="../../../../post-training/2611.41417-no-reset/">实现解读</a> · <a href="#qa-242df63ec47eaa0d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:no-reset" data-paper-title="No Reset: Evaluating and Training Persistent Agents on Task Sequences" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="No Reset: Evaluating and Training Persistent Agents on Task Sequences LLM 后训练 Meta Superintelligence Labs / Inria Paris / Sorbonne Université 2026-11-30 逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。No Reset 在保持任务与 grader 不变的前提下，对比独立任务和持久任务序列，并提出 Seq-RL：固定长上下文 prefill 后，在线采样多任务续段，让模型同时面对当前任务和它留给后续任务的状态。“不重置”须按基准解释，而不是所有目录和环境一概保留： 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不做奖励小核、Agent 训练或 API 评测，不创建指标、Adapter 或 Evolve 算子。本轮只有固定全文、项目页及小量仓库 metadata/README 审查；没有下载 checkpoint、训练场景或公开评测数据，没有 rollout、模型 API 调用、CPU 奖励核或 CUDA 路径。作者的 benchmark 代码与内部 Seq-RL harness/训练代码分别记录，不因基准可见就声称完整方法已开源。  policy-optimization no-reset LLM 后训练 策略优化：谁在采样，谁在被更新 SWE 序列准确率从25.6到42.0，能否全归因于下游奖励？ 不能。prefill-only 已到41.3，恢复了大部分准确率；完整 Seq-RL 在三个设置比 prefill-only 多0.4–1.2pp，但少21–41%输出token。下游信用β=0.85与β=1的区间还重叠，原文仅称有限证据。 教学例：移除下游信用仍可训练在持久历史里；只有控制 prefill、续段形式和训练数据不变，才接近隔离信用设计的效果。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b14c9949b7b358fc">SWE 序列准确率从25.6到42.0，能否全归因于下游奖励？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ano-reset">No Reset: Evaluating and Training Persistent Agents on Task Sequences</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Meta Superintelligence Labs / Inria Paris / Sorbonne Université</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。prefill-only 已到41.3，恢复了大部分准确率；完整 Seq-RL 在三个设置比 prefill-only 多0.4–1.2pp，但少21–41%输出token。下游信用β=0.85与β=1的区间还重叠，原文仅称有限证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：移除下游信用仍可训练在持久历史里；只有控制 prefill、续段形式和训练数据不变，才接近隔离信用设计的效果。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41417v1">原论文</a> · <a href="../../../../post-training/2611.41417-no-reset/">实现解读</a> · <a href="#qa-b14c9949b7b358fc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:no-reset" data-paper-title="No Reset: Evaluating and Training Persistent Agents on Task Sequences" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="No Reset: Evaluating and Training Persistent Agents on Task Sequences LLM 后训练 Meta Superintelligence Labs / Inria Paris / Sorbonne Université 2026-11-30 逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。No Reset 在保持任务与 grader 不变的前提下，对比独立任务和持久任务序列，并提出 Seq-RL：固定长上下文 prefill 后，在线采样多任务续段，让模型同时面对当前任务和它留给后续任务的状态。“不重置”须按基准解释，而不是所有目录和环境一概保留： 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不做奖励小核、Agent 训练或 API 评测，不创建指标、Adapter 或 Evolve 算子。本轮只有固定全文、项目页及小量仓库 metadata/README 审查；没有下载 checkpoint、训练场景或公开评测数据，没有 rollout、模型 API 调用、CPU 奖励核或 CUDA 路径。作者的 benchmark 代码与内部 Seq-RL harness/训练代码分别记录，不因基准可见就声称完整方法已开源。  policy-optimization no-reset LLM 后训练 策略优化：谁在采样，谁在被更新 有开源 benchmark 和一次100%成功记录，为什么本轮仍不跑小规模复现？ 论文的100%来自被排除的隐藏Git历史泄漏pilot，不是能力。正式评测清理gold补丁与历史且禁网；完整训练每个Seq-RL配置约25k H200 GPU小时，超出单A100/A30或Mac预算。本轮仅review-only终态，不下载镜像、调模型API或把公式核当Agent。 教学例：两题连接性smoke即使完成状态搬运，也不能证明420题长序列能力，更不能代替30B训练；基准作者也将该smoke与solve quality分开。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b0194e544eb3c203">有开源 benchmark 和一次100%成功记录，为什么本轮仍不跑小规模复现？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ano-reset">No Reset: Evaluating and Training Persistent Agents on Task Sequences</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Meta Superintelligence Labs / Inria Paris / Sorbonne Université</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>论文的100%来自被排除的隐藏Git历史泄漏pilot，不是能力。正式评测清理gold补丁与历史且禁网；完整训练每个Seq-RL配置约25k H200 GPU小时，超出单A100/A30或Mac预算。本轮仅review-only终态，不下载镜像、调模型API或把公式核当Agent。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两题连接性smoke即使完成状态搬运，也不能证明420题长序列能力，更不能代替30B训练；基准作者也将该smoke与solve quality分开。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、同主题比较与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41417v1">原论文</a> · <a href="../../../../post-training/2611.41417-no-reset/">实现解读</a> · <a href="#qa-b0194e544eb3c203">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:sampler-replay" data-paper-title="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards LLM 后训练 Mila; Université de Montréal 2026-11-30 RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。只做 logits replay 是 Score Centering 的梯度特例，不是所有 replay 或 RSC 正则项的等价实现。 完整 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1 autograd 核：真实 STE、外部记录 expert 路由、全词表梯度等价与 ATW。没有量化大模型或 RLVR 能力实验；完整 campaign 成本过高，不复现（审查 DONE）。replay 做 bit-preserving 前向和 trainer-only Jacobian；policy_loss 对齐 token/advantages，可选全词表 SC；trust_weights 对齐层状态并 detach 最大层距离；  RLVR训练推理差异 前向状态重放 ActivationTrustWeighting LLM 后训练 策略优化：谁在采样，谁在被更新 为什么论文要训练 sampler，而不是只要求 sampler 追上 trainer？ 部署和采样真正执行的是带量化/陈旧状态的sampler；trainer提供可微代理。重放把前向点移到sampler记录，反向仍沿trainer Jacobian，目标不是假装二者原本相同。 教学例：量化sampler给token概率.7，trainer给.9；重放用前者的前向分布，而不是把.9当实际采样概率。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-sampler-replay-9dcb9800" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-50c593a6f425c8b7">为什么论文要训练 sampler，而不是只要求 sampler 追上 trainer？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asampler-replay">Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Mila; Université de Montréal</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>部署和采样真正执行的是带量化/陈旧状态的sampler；trainer提供可微代理。重放把前向点移到sampler记录，反向仍沿trainer Jacobian，目标不是假装二者原本相同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：量化sampler给token概率.7，trainer给.9；重放用前者的前向分布，而不是把.9当实际采样概率。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41862v1">原论文</a> · <a href="../../../../post-training/2611.41862-sampler-replay/">实现解读</a> · <a href="#qa-50c593a6f425c8b7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:sampler-replay" data-paper-title="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards LLM 后训练 Mila; Université de Montréal 2026-11-30 RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。只做 logits replay 是 Score Centering 的梯度特例，不是所有 replay 或 RSC 正则项的等价实现。 完整 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1 autograd 核：真实 STE、外部记录 expert 路由、全词表梯度等价与 ATW。没有量化大模型或 RLVR 能力实验；完整 campaign 成本过高，不复现（审查 DONE）。replay 做 bit-preserving 前向和 trainer-only Jacobian；policy_loss 对齐 token/advantages，可选全词表 SC；trust_weights 对齐层状态并 detach 最大层距离；  RLVR训练推理差异 前向状态重放 ActivationTrustWeighting LLM 后训练 策略优化：谁在采样，谁在被更新 前向等于记录值，为何仍有 trainer 梯度，ATW 又必须 detach？ STE/clone-copy保留live图的恒等Jacobian，记录不求导。ATW是记录与live状态最大层余弦差的权重，作为估计器系数detach；若对权重或优势反传就多出论文未定义的路径。 教学例：live=1000、recorded=1时clone-copy前向仍精确1，输出求和对live导数为1；不是把记录作为可训练参数。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-2a8498e9c69bbe00">前向等于记录值，为何仍有 trainer 梯度，ATW 又必须 detach？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asampler-replay">Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Mila; Université de Montréal</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>STE/clone-copy保留live图的恒等Jacobian，记录不求导。ATW是记录与live状态最大层余弦差的权重，作为估计器系数detach；若对权重或优势反传就多出论文未定义的路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：live=1000、recorded=1时clone-copy前向仍精确1，输出求和对live导数为1；不是把记录作为可训练参数。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41862v1">原论文</a> · <a href="../../../../post-training/2611.41862-sampler-replay/">实现解读</a> · <a href="#qa-2a8498e9c69bbe00">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:sampler-replay" data-paper-title="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards LLM 后训练 Mila; Université de Montréal 2026-11-30 RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。只做 logits replay 是 Score Centering 的梯度特例，不是所有 replay 或 RSC 正则项的等价实现。 完整 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1 autograd 核：真实 STE、外部记录 expert 路由、全词表梯度等价与 ATW。没有量化大模型或 RLVR 能力实验；完整 campaign 成本过高，不复现（审查 DONE）。replay 做 bit-preserving 前向和 trainer-only Jacobian；policy_loss 对齐 token/advantages，可选全词表 SC；trust_weights 对齐层状态并 detach 最大层距离；  RLVR训练推理差异 前向状态重放 ActivationTrustWeighting LLM 后训练 策略优化：谁在采样，谁在被更新 logits replay 等价 Score Centering，是否就等价完整 RSC？ 只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。 教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-4bbe7db23fee3008">logits replay 等价 Score Centering，是否就等价完整 RSC？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asampler-replay">Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Mila; Université de Montréal</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41862v1">原论文</a> · <a href="../../../../post-training/2611.41862-sampler-replay/">实现解读</a> · <a href="#qa-4bbe7db23fee3008">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:sampler-replay" data-paper-title="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards LLM 后训练 Mila; Université de Montréal 2026-11-30 RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。只做 logits replay 是 Score Centering 的梯度特例，不是所有 replay 或 RSC 正则项的等价实现。 完整 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1 autograd 核：真实 STE、外部记录 expert 路由、全词表梯度等价与 ATW。没有量化大模型或 RLVR 能力实验；完整 campaign 成本过高，不复现（审查 DONE）。replay 做 bit-preserving 前向和 trainer-only Jacobian；policy_loss 对齐 token/advantages，可选全词表 SC；trust_weights 对齐层状态并 detach 最大层距离；  RLVR训练推理差异 前向状态重放 ActivationTrustWeighting LLM 后训练 策略优化：谁在采样，谁在被更新 本地真正重放 expert 选择，为什么仍不是 RLVR 能力实现？ 核执行外部提供的记录expert ID及真实expert函数，保留trainer gate梯度；但没有推理引擎采集、同prefix模型状态、量化、rollout或奖励。合成张量只检查Jacobian/路由，不能当真实模型成功。 教学例：记录选expert2而当前gate最高是expert1，核确实执行2；这验证选择规则，不证明Sokoban胜率。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a4bb1c7a876dcef6">本地真正重放 expert 选择，为什么仍不是 RLVR 能力实现？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asampler-replay">Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Mila; Université de Montréal</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>核执行外部提供的记录expert ID及真实expert函数，保留trainer gate梯度；但没有推理引擎采集、同prefix模型状态、量化、rollout或奖励。合成张量只检查Jacobian/路由，不能当真实模型成功。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：记录选expert2而当前gate最高是expert1，核确实执行2；这验证选择规则，不证明Sokoban胜率。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41862v1">原论文</a> · <a href="../../../../post-training/2611.41862-sampler-replay/">实现解读</a> · <a href="#qa-a4bb1c7a876dcef6">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 请求没有恶意，为什么均值奖励仍可能学出危险策略？ 危险来自隐藏世界而非用户文本。直接执行大多成功、每次检查都扣分，所以高均值策略可能把罕见大损失转嫁给用户；TAP建模的风险厌恶用户不按均值选策略。 教学例：备份检查每次花0.1分，直接删文件九次省事、一次毁掉唯一备份；请求本身不含攻击文本。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-tap-484a8003" class="ar-learning-paper-anchor"></span>

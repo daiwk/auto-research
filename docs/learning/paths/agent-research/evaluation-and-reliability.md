@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 220 个问题 · 55 篇论文
+[Agent](index.md) / 232 个问题 · 58 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,168 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">220 个问题 · 55 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">232 个问题 · 58 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:scientific-dataset-curation" data-paper-title="Accurate Scientific Dataset Curation with Gemini" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Accurate Scientific Dataset Curation with Gemini Agent Google DeepMind 2026-12-01 科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。它依赖真实LLM读取与判断，不是一个确定性CSV解析器。 成本过高，不复现（审查 DONE）；仅论文与成本审查，deferred_high_cost。成本过高，不复现（审查 DONE）；没有本地提取Agent、评分器或可执行算子。仅核报告首页、§2–3、Appendix A及B的协议和成本。没有运行Antigravity、调用付费API、下载benchmark/模型、执行科学提取或写本地评分指标。schema校验、quote出现检查或示例表forward-fill不能代替主链LLM与原评分标准；本次不创建便宜替身算子。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 逐字段原文定位成功，为什么不等于数据提取正确？ 定位只证明文字在源文件中；提取还要选对测量、单位、条件及目标对象。报告把LLM读取与deterministic provenance分开，不能用字符串出现替代科学语义判断。 教学例：原文同时给出处理组与对照组浓度，两个数字都能定位；把对照值写进处理组字段仍然错误。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-scientific-dataset-curation-07cb950d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e470ba2afc2e9552">逐字段原文定位成功，为什么不等于数据提取正确？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ascientific-dataset-curation">Accurate Scientific Dataset Curation with Gemini</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>定位只证明文字在源文件中；提取还要选对测量、单位、条件及目标对象。报告把LLM读取与deterministic provenance分开，不能用字符串出现替代科学语义判断。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：原文同时给出处理组与对照组浓度，两个数字都能定位；把对照值写进处理组字段仍然错误。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与评分边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/">实现解读</a> · <a href="#qa-e470ba2afc2e9552">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:scientific-dataset-curation" data-paper-title="Accurate Scientific Dataset Curation with Gemini" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Accurate Scientific Dataset Curation with Gemini Agent Google DeepMind 2026-12-01 科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。它依赖真实LLM读取与判断，不是一个确定性CSV解析器。 成本过高，不复现（审查 DONE）；仅论文与成本审查，deferred_high_cost。成本过高，不复现（审查 DONE）；没有本地提取Agent、评分器或可执行算子。仅核报告首页、§2–3、Appendix A及B的协议和成本。没有运行Antigravity、调用付费API、下载benchmark/模型、执行科学提取或写本地评分指标。schema校验、quote出现检查或示例表forward-fill不能代替主链LLM与原评分标准；本次不创建便宜替身算子。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 报告中的小任务与大批次provenance默认行为相同吗？ 不同。至多10文档且100页的小交互任务默认完整坐标定位；大批次默认轻量页级来源，完整验证需显式选择。每条规范值仍应保留verbatim source，不能把轻量页级声称为全部cell已验证。 教学例：20篇批量任务输出page=7，不等于每个数字已有精确bounding box；应展示该验证精度差别。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4fa87ea3c4341b43">报告中的小任务与大批次provenance默认行为相同吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ascientific-dataset-curation">Accurate Scientific Dataset Curation with Gemini</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不同。至多10文档且100页的小交互任务默认完整坐标定位；大批次默认轻量页级来源，完整验证需显式选择。每条规范值仍应保留verbatim source，不能把轻量页级声称为全部cell已验证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：20篇批量任务输出page=7，不等于每个数字已有精确bounding box；应展示该验证精度差别。</p>
+<p class="ar-learning-sources">依据：核心机制与评分边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/">实现解读</a> · <a href="#qa-4fa87ea3c4341b43">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:scientific-dataset-curation" data-paper-title="Accurate Scientific Dataset Curation with Gemini" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Accurate Scientific Dataset Curation with Gemini Agent Google DeepMind 2026-12-01 科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。它依赖真实LLM读取与判断，不是一个确定性CSV解析器。 成本过高，不复现（审查 DONE）；仅论文与成本审查，deferred_high_cost。成本过高，不复现（审查 DONE）；没有本地提取Agent、评分器或可执行算子。仅核报告首页、§2–3、Appendix A及B的协议和成本。没有运行Antigravity、调用付费API、下载benchmark/模型、执行科学提取或写本地评分指标。schema校验、quote出现检查或示例表forward-fill不能代替主链LLM与原评分标准；本次不创建便宜替身算子。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 Dataset Curator的F1能与MultiVerse完整case成功率直接比较吗？ 不能。前者按领域字段/记录匹配，后者按所有适用verifier的请求级合取，且缺失分母不同。报告无skill的Neon和Astra还有11而非12个benchmark均值，不能把分母变化当纯skill收益。 教学例：少抽一条记录损伤recall，而少一次DB评分在MultiVerse可能变unscored；不是同一种失败。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0954ca35c53e1903">Dataset Curator的F1能与MultiVerse完整case成功率直接比较吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ascientific-dataset-curation">Accurate Scientific Dataset Curation with Gemini</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。前者按领域字段/记录匹配，后者按所有适用verifier的请求级合取，且缺失分母不同。报告无skill的Neon和Astra还有11而非12个benchmark均值，不能把分母变化当纯skill收益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：少抽一条记录损伤recall，而少一次DB评分在MultiVerse可能变unscored；不是同一种失败。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/">实现解读</a> · <a href="#qa-0954ca35c53e1903">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:scientific-dataset-curation" data-paper-title="Accurate Scientific Dataset Curation with Gemini" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Accurate Scientific Dataset Curation with Gemini Agent Google DeepMind 2026-12-01 科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。它依赖真实LLM读取与判断，不是一个确定性CSV解析器。 成本过高，不复现（审查 DONE）；仅论文与成本审查，deferred_high_cost。成本过高，不复现（审查 DONE）；没有本地提取Agent、评分器或可执行算子。仅核报告首页、§2–3、Appendix A及B的协议和成本。没有运行Antigravity、调用付费API、下载benchmark/模型、执行科学提取或写本地评分指标。schema校验、quote出现检查或示例表forward-fill不能代替主链LLM与原评分标准；本次不创建便宜替身算子。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 为何本次不写一个fuzzy匹配器并宣称复现报告F1？ Table3给了字段和1-to-1或set F1，但通用容差、归一化和匹配细则未完整核到；自选规则会改变评估目标。完整API矩阵成本高，本次review DONE但没有提取、scorer或能力指标。 教学例：把基因名大小写归一或允许近似序列匹配，可能把原本应不匹配的记录变TP；不能为了容易实现自行加规则。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b29488e8fe587ae7">为何本次不写一个fuzzy匹配器并宣称复现报告F1？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ascientific-dataset-curation">Accurate Scientific Dataset Curation with Gemini</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Table3给了字段和1-to-1或set F1，但通用容差、归一化和匹配细则未完整核到；自选规则会改变评估目标。完整API矩阵成本高，本次review DONE但没有提取、scorer或能力指标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把基因名大小写归一或允许近似序列匹配，可能把原本应不匹配的记录变TP；不能为了容易实现自行加规则。</p>
+<p class="ar-learning-sources">依据：核心机制与评分边界、审查边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/">实现解读</a> · <a href="#qa-b29488e8fe587ae7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:branchcert" data-paper-title="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs Agent The Hong Kong University of Science and Technology 2026-11-30 每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。BranchCert 对同一目标共享一条均匀无放回任务顺序，parent 每格首次读取才计费，用无放回 confidence sequence 给出 ACCEPT、NONE BETTER 或预算耗尽的 UNDECIDED。+H 在读取顺序生成前冻结历史预测和合法逐格范围，用残差而非原差值下注；不要求预测准确，但要求范围包含真实差值。 完整模型实验成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；component_only，CPU L1 有限表统计机制；不提出程序、不运行模型，也不把合成结果当自我改进能力。完整模型实验成本过高，不复现（审查 DONE）。ResidualCS 实现整数假设、七财富混合和持久越界集合；history_prediction 实现 Eq.3；certify 只经回调逐格揭示二元结果，共享任务顺序、已付缓存、first-payment、调度和预算。预付结果可信性、候选在本轮固定、历史冻结早于任务随机序和合法范围由调用者保证。核不会查看未读答案来选候选。  有限表接纳认证 无放回confidence sequence 共享历史评分 Agent 评测与可靠性：如何知道真的做对了 为什么共享 parent 行能降低费用，却不把未读格当免费已知？ 每个目标共享同一随机任务序，parent 格仅首次回调计费；未知 parent 仍须真实读取。已付历史可以复用，但真实性和冻结时点是输入合同，不能凭候选评分猜出 parent。 教学例：两个候选都需任务7的parent分数，第一次付款后第二次命中缓存；任务8尚未读则仍要付款。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-branchcert-5be4b452" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-1012518ce8fc260c">为什么共享 parent 行能降低费用，却不把未读格当免费已知？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abranchcert">Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Hong Kong University of Science and Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个目标共享同一随机任务序，parent 格仅首次回调计费；未知 parent 仍须真实读取。已付历史可以复用，但真实性和冻结时点是输入合同，不能凭候选评分猜出 parent。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个候选都需任务7的parent分数，第一次付款后第二次命中缓存；任务8尚未读则仍要付款。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41181v1">原论文</a> · <a href="../../../../agent-research/2611.41181-branchcert/">实现解读</a> · <a href="#qa-1012518ce8fc260c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:branchcert" data-paper-title="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs Agent The Hong Kong University of Science and Technology 2026-11-30 每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。BranchCert 对同一目标共享一条均匀无放回任务顺序，parent 每格首次读取才计费，用无放回 confidence sequence 给出 ACCEPT、NONE BETTER 或预算耗尽的 UNDECIDED。+H 在读取顺序生成前冻结历史预测和合法逐格范围，用残差而非原差值下注；不要求预测准确，但要求范围包含真实差值。 完整模型实验成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；component_only，CPU L1 有限表统计机制；不提出程序、不运行模型，也不把合成结果当自我改进能力。完整模型实验成本过高，不复现（审查 DONE）。ResidualCS 实现整数假设、七财富混合和持久越界集合；history_prediction 实现 Eq.3；certify 只经回调逐格揭示二元结果，共享任务顺序、已付缓存、first-payment、调度和预算。预付结果可信性、候选在本轮固定、历史冻结早于任务随机序和合法范围由调用者保证。核不会查看未读答案来选候选。  有限表接纳认证 无放回confidence sequence 共享历史评分 Agent 评测与可靠性：如何知道真的做对了 七个下注率取平均，为什么不能平均 log 财富或只看最后一刻？ 证书混合的是非负财富过程，运行中任何阈值越界都要持续排除对应总差假设。下上界分别按alpha/(2K)和alpha/(2Q)分配；平均log或忘记早先越界会改算法和错误控制。 教学例：某假设财富曾越阈值、后来回落，仍不应复活；K=4、Q=2时两侧阈值分别为8/alpha和4/alpha。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-15175a954205b23c">七个下注率取平均，为什么不能平均 log 财富或只看最后一刻？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abranchcert">Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Hong Kong University of Science and Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>证书混合的是非负财富过程，运行中任何阈值越界都要持续排除对应总差假设。下上界分别按alpha/(2K)和alpha/(2Q)分配；平均log或忘记早先越界会改算法和错误控制。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某假设财富曾越阈值、后来回落，仍不应复活；K=4、Q=2时两侧阈值分别为8/alpha和4/alpha。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41181v1">原论文</a> · <a href="../../../../agent-research/2611.41181-branchcert/">实现解读</a> · <a href="#qa-15175a954205b23c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:branchcert" data-paper-title="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs Agent The Hong Kong University of Science and Technology 2026-11-30 每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。BranchCert 对同一目标共享一条均匀无放回任务顺序，parent 每格首次读取才计费，用无放回 confidence sequence 给出 ACCEPT、NONE BETTER 或预算耗尽的 UNDECIDED。+H 在读取顺序生成前冻结历史预测和合法逐格范围，用残差而非原差值下注；不要求预测准确，但要求范围包含真实差值。 完整模型实验成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；component_only，CPU L1 有限表统计机制；不提出程序、不运行模型，也不把合成结果当自我改进能力。完整模型实验成本过高，不复现（审查 DONE）。ResidualCS 实现整数假设、七财富混合和持久越界集合；history_prediction 实现 Eq.3；certify 只经回调逐格揭示二元结果，共享任务顺序、已付缓存、first-payment、调度和预算。预付结果可信性、候选在本轮固定、历史冻结早于任务随机序和合法范围由调用者保证。核不会查看未读答案来选候选。  有限表接纳认证 无放回confidence sequence 共享历史评分 Agent 评测与可靠性：如何知道真的做对了 BranchCert 和 TAME 都接纳改进，能直接互换保证吗？ 不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。 教学例：某候选平均改善却损害一个类别，BranchCert若未把类别列为目标可接纳；TAME类别底线仍可拒绝。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b28250d5fa4f9875">BranchCert 和 TAME 都接纳改进，能直接互换保证吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abranchcert">Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Hong Kong University of Science and Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某候选平均改善却损害一个类别，BranchCert若未把类别列为目标可接纳；TAME类别底线仍可拒绝。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41181v1">原论文</a> · <a href="../../../../agent-research/2611.41181-branchcert/">实现解读</a> · <a href="#qa-b28250d5fa4f9875">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:branchcert" data-paper-title="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs Agent The Hong Kong University of Science and Technology 2026-11-30 每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。BranchCert 对同一目标共享一条均匀无放回任务顺序，parent 每格首次读取才计费，用无放回 confidence sequence 给出 ACCEPT、NONE BETTER 或预算耗尽的 UNDECIDED。+H 在读取顺序生成前冻结历史预测和合法逐格范围，用残差而非原差值下注；不要求预测准确，但要求范围包含真实差值。 完整模型实验成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；component_only，CPU L1 有限表统计机制；不提出程序、不运行模型，也不把合成结果当自我改进能力。完整模型实验成本过高，不复现（审查 DONE）。ResidualCS 实现整数假设、七财富混合和持久越界集合；history_prediction 实现 Eq.3；certify 只经回调逐格揭示二元结果，共享任务顺序、已付缓存、first-payment、调度和预算。预付结果可信性、候选在本轮固定、历史冻结早于任务随机序和合法范围由调用者保证。核不会查看未读答案来选候选。  有限表接纳认证 无放回confidence sequence 共享历史评分 Agent 评测与可靠性：如何知道真的做对了 怎样避免 +H 预测或诊断偷看未读答案？ 历史统计和逐格范围在任务随机序前固定，certify只经回调揭示格、复制预测数组，范围必须包含真实差值。单测合成表是机制输入，不是模型输出；核没有编辑器或外部真实性认证。 教学例：看完测试答案后把预测设为真实差值虽极省读取，却不符合历史冻结协议；非法范围会被核拒绝。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9a6cf9fa75e1c198">怎样避免 +H 预测或诊断偷看未读答案？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abranchcert">Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Hong Kong University of Science and Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>历史统计和逐格范围在任务随机序前固定，certify只经回调揭示格、复制预测数组，范围必须包含真实差值。单测合成表是机制输入，不是模型输出；核没有编辑器或外部真实性认证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：看完测试答案后把预测设为真实差值虽极省读取，却不符合历史冻结协议；非法范围会被核拒绝。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41181v1">原论文</a> · <a href="../../../../agent-research/2611.41181-branchcert/">实现解读</a> · <a href="#qa-9a6cf9fa75e1c198">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:citation-antigravity" data-paper-title="Checking Scientific Citations with Antigravity" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Checking Scientific Citations with Antigravity Agent Google DeepMind 2026-11-30 书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。文本匹配遇到良性书目变化还用LLM重审；本地没有用fuzzy或正则替代这些语义步骤。 成本过高，不复现（审查 DONE）。仅CPU L0 interface：已验证引用的全文筛选与1-based原文证据接口。不是引用真假判定、NLI、Agent能力或Evolve算子。ClaimFlags拒绝隐式真值；Paragraph/Section保存显式来源；bibliography在编号前排除。引用核验、claim归因与支持性verdict都是外部输入，不提供假NLI或本地受测actor。source quote必须精确等于坐标所指的完整句/段，不能以包含关系或拼接近似通过。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 查到真实DOI为什么还不能宣布引用支持claim？ 引用存在与claim归因/蕴含是独立阶段。真实论文也可能被夸大或误引；L0只消费外部已核状态并解析原文，不生成CORRECT或SUPPORTED语义结论。 教学例：DOI确实对应单序列蛋白模型，但它不因此支持RNA复合物优于另一系统的断言。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-citation-antigravity-7fa332e1" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2326257f92d70f27">查到真实DOI为什么还不能宣布引用支持claim？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acitation-antigravity">Checking Scientific Citations with Antigravity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>引用存在与claim归因/蕴含是独立阶段。真实论文也可能被夸大或误引；L0只消费外部已核状态并解析原文，不生成CORRECT或SUPPORTED语义结论。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：DOI确实对应单序列蛋白模型，但它不因此支持RNA复合物优于另一系统的断言。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、明确可分离的接口；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261130-citation-antigravity/">实现解读</a> · <a href="#qa-2326257f92d70f27">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:citation-antigravity" data-paper-title="Checking Scientific Citations with Antigravity" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Checking Scientific Citations with Antigravity Agent Google DeepMind 2026-11-30 书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。文本匹配遇到良性书目变化还用LLM重审；本地没有用fuzzy或正则替代这些语义步骤。 成本过高，不复现（审查 DONE）。仅CPU L0 interface：已验证引用的全文筛选与1-based原文证据接口。不是引用真假判定、NLI、Agent能力或Evolve算子。ClaimFlags拒绝隐式真值；Paragraph/Section保存显式来源；bibliography在编号前排除。引用核验、claim归因与支持性verdict都是外部输入，不提供假NLI或本地受测actor。source quote必须精确等于坐标所指的完整句/段，不能以包含关系或拼接近似通过。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 全文获取gate的两个claim flag可以从不同claim拼起来吗？ 不可以。paper状态须CORRECT或MINOR_INCONSISTENCY，且存在同一条claim同时unambiguous与directly verifiable；零claim、MAJOR、SKIPPED或非paper资源不进入此全文语义路径。 教学例：claim A仅无歧义、claim B仅可直接核查，二者都不满足合取；不能对两个独立any结果再取and。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c34bde1c704a0ffb">全文获取gate的两个claim flag可以从不同claim拼起来吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acitation-antigravity">Checking Scientific Citations with Antigravity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不可以。paper状态须CORRECT或MINOR_INCONSISTENCY，且存在同一条claim同时unambiguous与directly verifiable；零claim、MAJOR、SKIPPED或非paper资源不进入此全文语义路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：claim A仅无歧义、claim B仅可直接核查，二者都不满足合取；不能对两个独立any结果再取and。</p>
+<p class="ar-learning-sources">依据：明确可分离的接口、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261130-citation-antigravity/">实现解读</a> · <a href="#qa-c34bde1c704a0ffb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:citation-antigravity" data-paper-title="Checking Scientific Citations with Antigravity" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Checking Scientific Citations with Antigravity Agent Google DeepMind 2026-11-30 书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。文本匹配遇到良性书目变化还用LLM重审；本地没有用fuzzy或正则替代这些语义步骤。 成本过高，不复现（审查 DONE）。仅CPU L0 interface：已验证引用的全文筛选与1-based原文证据接口。不是引用真假判定、NLI、Agent能力或Evolve算子。ClaimFlags拒绝隐式真值；Paragraph/Section保存显式来源；bibliography在编号前排除。引用核验、claim归因与支持性verdict都是外部输入，不提供假NLI或本地受测actor。source quote必须精确等于坐标所指的完整句/段，不能以包含关系或拼接近似通过。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 坐标quote通过与AlphaProof Code的获批规格证明通过有什么不同？ quote接口只保证返回给定源句/段而未改写；AlphaProof Code还需内核、获批规格与传递依赖一致性。文字出现不能证明它蕴含claim，更不等于安全性质获证。 教学例：证据句写着未观察到效应，索引能正确返回该句，但这不支持有效的claim。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a45e425f9eb8f2a5">坐标quote通过与AlphaProof Code的获批规格证明通过有什么不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acitation-antigravity">Checking Scientific Citations with Antigravity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>quote接口只保证返回给定源句/段而未改写；AlphaProof Code还需内核、获批规格与传递依赖一致性。文字出现不能证明它蕴含claim，更不等于安全性质获证。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：证据句写着未观察到效应，索引能正确返回该句，但这不支持有效的claim。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261130-citation-antigravity/">实现解读</a> · <a href="#qa-a45e425f9eb8f2a5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:citation-antigravity" data-paper-title="Checking Scientific Citations with Antigravity" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Checking Scientific Citations with Antigravity Agent Google DeepMind 2026-11-30 书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。文本匹配遇到良性书目变化还用LLM重审；本地没有用fuzzy或正则替代这些语义步骤。 成本过高，不复现（审查 DONE）。仅CPU L0 interface：已验证引用的全文筛选与1-based原文证据接口。不是引用真假判定、NLI、Agent能力或Evolve算子。ClaimFlags拒绝隐式真值；Paragraph/Section保存显式来源；bibliography在编号前排除。引用核验、claim归因与支持性verdict都是外部输入，不提供假NLI或本地受测actor。source quote必须精确等于坐标所指的完整句/段，不能以包含关系或拼接近似通过。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 为什么同时保存段落原文与句子span，而不把模型quote或句子join当原文？ 1-based三元坐标返回原句，二元坐标返回完整原段；段落空白和句序必须保留，bibliography排除。模型自由quote可能编造，join又可能改写空白；L0验证精确相等但不实现PDF分段或NLI。 教学例：源段为A句后换行再B句，二元坐标必须保留换行；把两句用空格拼接的quote不能精确通过。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5dcb5722f7843f6a">为什么同时保存段落原文与句子span，而不把模型quote或句子join当原文？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acitation-antigravity">Checking Scientific Citations with Antigravity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>1-based三元坐标返回原句，二元坐标返回完整原段；段落空白和句序必须保留，bibliography排除。模型自由quote可能编造，join又可能改写空白；L0验证精确相等但不实现PDF分段或NLI。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：源段为A句后换行再B句，二元坐标必须保留换行；把两句用空格拼接的quote不能精确通过。</p>
+<p class="ar-learning-sources">依据：明确可分离的接口、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf">原论文</a> · <a href="../../../../agent-research/google-deepmind-20261130-citation-antigravity/">实现解读</a> · <a href="#qa-5dcb5722f7843f6a">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tame" data-paper-title="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees Agent Tulane University 2026-11-30 平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。初始锚点不移动，record锚点只在接纳后取逐类历史最大值；incumbent锚点随当前状态下降，缺少相同的全程底线。保证针对每一个部署状态，而非只看最后一轮。fresh certification必须在候选固定后抽样；复用认证集时，提案方只能看accept/reject bit，不能看题目、输出或分数。 完整LLM实验成本过高，不复现（审查 DONE）。仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / L1 CPU 接纳规则与统计边界核；没有LLM编辑、推理或能力评测。完整LLM实验成本过高，不复现（审查 DONE）。step只接外部类别分数，使用不可变AnchorState；拒绝不改record，接纳才更新record。fresh_bounds和reuse_bounds按原式计算误差界。没有模型、题目、gold、搜索或认证集访问；配对、iid、独立类别与bit隔离都是调用方责任。均值使用等权，不擅自新增加权目标；浮点比较不加未经论文授权的宽松epsilon。  自我改进接纳 分类退化底线 认证评估 Agent 评测与可靠性：如何知道真的做对了 平均分每轮升高，为什么某类仍会被逐渐遗忘？ 平均允许类别间交换；incumbent回归检查每轮只限制一次损失，多次损失可累加。start锚点固定初始水平，record锚点不下降，分别保护初始与历史最好水平。 教学例：两类从(.75,0)到(.625,.5)，再到(.5,.875)，均值升高；容忍.125的incumbent每步通过，但start会阻止第二步。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-tame-abab0538" class="ar-learning-paper-anchor"></span>

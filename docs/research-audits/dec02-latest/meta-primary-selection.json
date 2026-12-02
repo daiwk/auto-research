@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "owner": "Meta-priority bounded primary-source review",
+  "base_commit": "6bb5923237aefacc26cc7fd107e7bf5a65a26f51",
+  "scope": {
+    "event_window_utc": "2026-12-01 through the 2026-12-02 capture time, not the entire future Dec2 day",
+    "arxiv_overlap_floor": "2026-11-27",
+    "sources": ["Official arXiv announcements and fixed abs/HTML", "Meta publication/blog first pages", "facebookresearch public created/pushed search", "Selected upstream README/commit histories", "No Reset author project and benchmark repositories"],
+    "decision": "One approved review-only paper: post-training:no-reset. No new implementation or kernel. Remaining source events are observations/exclusions, not automatic paper intake.",
+    "exhaustive_claim": false,
+    "no_deepxiv": true,
+    "checkpoint_bytes": 0,
+    "dataset_bytes": 0,
+    "container_image_bytes": 0,
+    "model_api_calls": 0,
+    "gpu_runs": 0,
+    "implementation_changes": 0
+  },
+  "input_snapshots": {
+    "fresh_bulletin": {"path": ".cache/dec02-latest/bulletin-candidates.json", "sha256": "f0c62c5dadeb4a52d9d1ff69e9156d858c075f2c63426b5da8d1e39b5ba97e53", "papers": 2385, "abstracts_complete": true, "original_dates_inferred": false},
+    "dec01_metadata": {"path": ".cache/dec01-latest/metadata-pool.json", "sha256": "d30743e2cb3c18709944f7aa4d4e39e5703a395c634a6fb9bfb8179193363f64", "papers": 3541},
+    "canonical_manifest": {"path": "docs/research-manifest.json", "sha256_at_read": "16a3be146c3608032067b67d78dc5960d35e3358e115a916efccce0a29a11a28", "papers_at_read": 1344},
+    "ledger": {"path": "docs/paper-discovery-ledger.json", "sha256_at_read": "67c15ebffcacc037ac2f350586ea559635d9226bb3b227b90f24cd5cf712b4ad"},
+    "api_exception": "Root terminated fresh unified arXiv API after HTTP403; original failure preserved, no retry by this reviewer. Announcement date is not treated as original publication."
+  },
+  "source_receipts": [
+    {"path": ".cache/dec02-latest/meta/source-receipts.json", "sha256": "bae436db0cdee7d9fd413ac47d2843f04bf9e5dc1b38f3bdd09f77e745103d80"},
+    {"path": ".cache/dec02-latest/meta/event-receipts.json", "sha256": "9af85e3a1bef0734f1d6f5cf730b0b8cd153d5540cf83320e4ee9165baeb845c"},
+    {"path": ".cache/dec02-latest/meta/selected-commit-receipts.json", "sha256": "8015c8908f4749fbdaf132348370fc92ddd001b9d1d7ae9ad364edaa06d44973"},
+    {"path": ".cache/dec02-latest/meta/primary-receipts.json", "sha256": "853cc96cda35a299d8a6f7ce9b472df2afe4b1754daaa0d4fb21321ee69e216e"},
+    {"path": ".cache/dec02-latest/meta/final-source-receipts.json", "sha256": "4197c4738159cf1ffab46167714e89ed975e8cc3603bc6682cdd95f6918a8877"},
+    {"path": ".cache/dec02-latest/meta/no-reset-code-receipts.json", "sha256": "928bacc3214ea1985999a22194c4be527b6abe41a1c6fda1bb18b6c9562546f6"},
+    {"path": ".cache/dec02-latest/meta/openreview-receipts.json", "sha256": "07fd09b0a5934a3020b70baaccb052ff4dc2132ba070d18d3e60cccc2b47e0ba"}
+  ],
+  "official_directory_observations": [
+    {"url": "https://ai.meta.com/research/publications/", "status": "unavailable_legacy_route", "bytes": 45, "sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0", "meaning": "Captured unavailable-content message, not a no-new-papers result."},
+    {"url": "https://ai.meta.com/results/?content_types%5B0%5D=publication&q=", "status": "first_page_captured", "sha256": "a66b72557b974105d51b2cb56962eb12de7f472c5dde1d4ab3ad7a4ace99b15d", "latest_visible_publication_date": "2026-11-12", "meaning": "No Dec1/2 item visible in this bounded first-page capture; stale/index coverage is not exhaustive."},
+    {"url": "https://ai.meta.com/blog/", "status": "first_page_captured", "sha256": "c4c0c1b66763560c9bc0a2f88cac6a2df6dea1af337bd473acf044fbf9743124", "latest_visible_date": "2026-07-27", "meaning": "No current-window item visible; cannot prove absence beyond this captured route."}
+  ],
+  "github_window": {
+    "created": {"url": "https://api.github.com/search/repositories?q=org%3Afacebookresearch+created%3A2026-12-01..2026-12-02&per_page=100", "count": 1, "incomplete_results": false, "sha256": "3d325815b9fd16d3ca78f009b95d4c0d71fc75b3da25c456c01777bac58f797e", "repositories": ["facebookresearch/fuxi"]},
+    "pushed": {"count": 24, "incomplete_results": false, "sha256": "aace13df628e8a45dffdad1dc183d17f025899b853edc4df93a2e0f2c12c6c86", "repositories": ["faiss", "xformers", "pytorch3d", "nevergrad", "fairchem", "MHR", "projectaria_tools", "project_superdex", "vrs", "momentum", "spdl", "atlas-lean", "neuroai", "DCPerf", "SustainableConcrete", "DRTK", "autoform-bot", "GenIA", "pyvrs", "sparse-delta-memory", "sgl-muse-mega", "logact", "fuxi", "prism"]},
+    "commit_coverage": "Unauthenticated commit API returned403 for all24; failures preserved. A single bounded configured-gh alternative succeeded for4 material leads (Fuxi/PRISM/SDM/GenIA). No claim to have inspected every pushed commit. Push alone never establishes new paper or release.",
+    "automatic_retry": false
+  },
+  "accepted": [
+    {
+      "identity": "post-training:no-reset",
+      "title": "No Reset: Evaluating and Training Persistent Agents on Task Sequences",
+      "arxiv_id": "2611.41417v1",
+      "arxiv_first_published_at": "2026-11-30T15:35:24Z",
+      "announced_on": "2026-12-01",
+      "all_channel_first_publication_at": null,
+      "prior_workshop_url": "https://openreview.net/forum?id=CQ0nBBUvj2",
+      "prior_workshop_status": "Same author list/earlier title cited by author benchmark README; exact date and full content diff unresolved due API403/browser challenge, no automatic retry.",
+      "intake_class": "new_arxiv_release_prior_workshop_date_unresolved",
+      "deduplication": "Absent from Dec1 metadata and bulletin, canonical manifest and ledger at read. Newly announced does not mean new across all channels.",
+      "affiliation_evidence": "Fixed-v1 byline: seven authors Meta Superintelligence Labs, Froger additionally Inria Paris/Sorbonne Université, Seddah Inria Paris.",
+      "source_url": "https://arxiv.org/html/2611.41417v1",
+      "source_sha256": "465bcced31150cb80e83b768bfff20e29403b5051860754e43e06f6c9465b826",
+      "abs_sha256": "1a734f23dc22e8d4475f196dc8340d391502ce91c5d63bc2f5c0f28939aa768b",
+      "project_url": "https://romainfrog.github.io/no-reset/",
+      "project_sha256": "fd48f29db97e353625ea97e7070bc163d3d50c1d631f71bae3907db390abc2c7",
+      "sections_read": ["Fixed byline and official submission history", "Sections3–6", "Tables2/3/10–14", "AppendixA", "AppendixC.1/C.3/C.4", "Project code section", "Benchmark metadata/README"],
+      "mechanism": "Frozen roughly100K-token prefill,8 independent six-scenario continuations; binary+denseF2 local reward,mean downstream credit,one token-weighted prefill-group baseline without std division;prefill/observations masked,on-policy compaction tokens trainable.",
+      "fulltext_production_check": "No production A/B reported. GAIA2 simulated stateful assistant tasks;SWE-Bench Pro offline software tasks. Output-token savings not total inference-cost savings. Prefill-only accounts for most accuracy recovery;downstream-credit CI overlaps.",
+      "code_status": "Public author-linked MIT benchmark repositories verified at AREa9fd2edccb4bc7e22fbf45c8482a5fef30a2a5a4 and SWE935250ff99db596e9ec81ad0a9de7bb79020f651;neither a Dec release. Full internal Seq-RL training chain release not verified.",
+      "cost": {"model": "Muse Glimmer-30B", "data": "27K scenarios,1.6K sequences,9.6K gradient-bearing scenarios", "published_compute": "32 H200 nodes;about25K H200 GPU-hours per Seq-RL config,22K no-prefill,19K prefill-only,15K single-task", "basis": "AppendixC.1 author report,not local measurement", "available": "one A100 or A30,or local Mac", "decision": "not_reproduced_high_cost", "review_done": true, "asset_availability": "Internal training scenarios/harness release unverified separately"},
+      "low_cost_kernel": "No kernel in approved scope. Reward arithmetic alone would not reproduce persistent-agent capability; no cheap fixture substitutes the defining stateful rollout/training chain.",
+      "implementation_status": "review_only",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "documentation": "docs/post-training/2611.41417-no-reset/README.md",
+      "readme_sha256": "17fb1b97a8a79090e4f0bde18b43a250bd672ca86e110a5968bf00b02e9c876a",
+      "english_readme_sha256": "ff2a41e996f6b48a9eeba4e5d08cf4fc93b26574dc87f649f9bde2aa6f70aee8"
+    }
+  ],
+  "source_only_observations": [
+    {
+      "repository": "https://github.com/facebookresearch/fuxi",
+      "created_at": "2026-12-02T00:18:00Z",
+      "release_commit": "be1af184692f25425ab20ed49c6113939e4f3d65",
+      "release_committed_at": "2026-12-02T00:59:04Z",
+      "event": "Initial release of Fuxi",
+      "readme_sha256": "b1cf9387acaef511f2223b7eab38bdaa0e376c7b4c4d1055cd9c4c12b53a79de",
+      "paper_identity": null,
+      "paper_date": null,
+      "fixed_paper_byline": null,
+      "paper_fulltext_review_done": false,
+      "evidence": "README says Paper:coming soon and under review. It is a unified multimodal understanding/generation code release,not existing FuXi-alpha recommendation paper2502.03036.",
+      "engineering_cost_gate": "Source-only high-cost engineering observation:Wan2.2VAE+SigLIP2so400m+Qwen2.5-1.5B+10-layer flow head,end-to-end joint training;200K pretrain+200K SFT steps and private image/text/edit pairs. Multi-node8-GPU launcher template,actualnodecount/hours unstated. No invented GPU-hours. No reproduction/download/probe,not a fake paper review-DONE claim.",
+      "asset_limit": "Internal pair manifests/checkpoint placeholders not verified released;separate from configuration-scale cost inference.",
+      "disposition": "source_observation_only_no_paper_no_component",
+      "automatic_retry": false
+    },
+    {
+      "repository": "https://github.com/facebookresearch/prism",
+      "title": "Deployed-System Paper: PRISM: Evaluating POSIX Storage Systems for AI Research Workflows",
+      "paper_url": "https://arxiv.org/abs/2607.21746v2",
+      "original_published_at": "2026-07-23T18:56:27Z",
+      "fixed_revision_at": "2026-10-02T22:48:49Z",
+      "source_sha256": "c121cf3225872b63917d5c8be68bf62918a4d0ec13fcb6a90ff5b3ec6e2af290",
+      "release_commit": "373ac8eaf4b04c1697a93eeb1fd3f87dd6ead4fb",
+      "release_committed_at": "2026-12-01T09:58:00Z",
+      "event": "Verified initial benchmark source release for an old paper,not new first publication or current paper revision.",
+      "affiliation": "Fixed byline:IITGandhinagar first author,work done at FAIR;six coauthors FAIR at Meta.",
+      "deployment_check": "18-month deployment experience,90-day telemetry from3 clusters each>8K HopperGPUs,petabytePOSIX systems;framework operations expose checkpoint/metadata regressions. This is infrastructure deployment evidence,not an online-user A/B model result. README publishes no filesystem comparison results.",
+      "cost_scope": "Full cluster/storage validation uses8–256GPUs in paper and private petabyte systems;clearly outside one-device scope plus private-infrastructure access. GPU-hours unknown,not fabricated. Standalone CPU metadata workloads exist but are not selected or implemented and would not reproduce cluster conclusions.",
+      "deduplication": "No canonical paper entry found at read;prior source identity dated July. Parent excludes automatic intake from this release observation.",
+      "disposition": "explicit_new_source_release_observation_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "repository": "https://github.com/facebookresearch/sparse-delta-memory",
+      "title": "Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity",
+      "paper_url": "https://arxiv.org/abs/2607.07386v2",
+      "original_published_at": "2026-07-08T13:17:19Z",
+      "fixed_revision_at": "2026-11-16T16:40:29Z",
+      "source_sha256": "85e78ee6281f88ff8f69205ccdef7f4d5a4c2050b0b4d2ff7787dec5ce367935",
+      "fresh_commit": "7c9762ad5fc9701f2f1d2d9ffdc0adbf03d40b4f",
+      "fresh_committed_at": "2026-12-01T19:30:17Z",
+      "event": "sparse-delta-memory2.0.1:document reset for packed documents(cu_seqlens);anotherDec1commit only addsMeta copyright header. Neither establishes a new paper revision.",
+      "affiliation": "Fixed-v2 byline MetaFAIR with Inria/ENS-PSL and Tübingen collaborations;not name matching.",
+      "method_cost": "Learned initial sparse delta state/product-key read-write;1.4B/8B activated models,>1T training tokens. Paper reports~300K GPU-hours total,mostlyH100 withGB300 appendix experiments. README fast kernels targetsm90/100/103,not assumedA100/A30compatible. No probes.",
+      "deduplication": "Old fixed paper previously visible in Nov18/19 metadata indexes;no manifest/ledger entry found at read. Do not turn the packed-document patch into a new paper or automatic task.",
+      "disposition": "engineering_revision_observation_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "repository": "https://github.com/facebookresearch/GenIA",
+      "paper_url": "https://arxiv.org/abs/2610.12388v1",
+      "original_published_at": "2026-10-08T17:38:56Z",
+      "fresh_commit": "c63f35241be04b1511240b261321cbe2d2de447f",
+      "fresh_committed_at": "2026-12-01T19:00:56Z",
+      "event": "Visitor session isolation,HF recordings,noGPLdependency,ZeroGPU Space update;not a new paper.",
+      "disposition": "preserve_existing_high_cost_terminal_no_reopen",
+      "automatic_retry": false
+    },
+    {
+      "repository": "https://github.com/facebookresearch/SustainableConcrete",
+      "event": "README cites oldBOxCrete2603.21525 and2310.18288;not an independently verified new paper event. Commit endpoint unavailable in initial403batch.",
+      "disposition": "old_domain_external_observation_no_intake"
+    }
+  ],
+  "affiliation_false_positives": [
+    {"arxiv_id": "2611.41696v1", "title": "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data", "source_sha256": "39747d1f380a9af85d2ace189ce1708b08ac3b720ad25313559e465314d33cc8", "finding": "Fixed byline logos are Brown/AMI for Balestriero and NYU/AMI for LeCun (logo_brown*,logo_nyu.svg,figs/logo_ami.png),not Meta. Author's prior employment is not current paper affiliation.", "disposition": "not_Meta_priority_no_intake_by_this_group"},
+    {"arxiv_id": "2611.41880v1", "title": "Remote MCP Endpoints After the Stateless Revision: Compatibility and Protocol-Era Transitions", "source_sha256": "1e94225a9340d2e81b6c6c99b00f23b48c2901c55a662b57db7aba7e8f2ea2b6", "finding": "ChuWang fixed byline Accentrust/UIUC,not Meta;otherbylines independent/GeorgiaTech/UMass.", "disposition": "name_collision_excluded"},
+    {"arxiv_id": "2611.41692v1", "title": "LipiMix: Transliteration of Code-Mixed Romanized Nepali–English Text to Devanagari Script", "source_sha256": "f8370e70a4a819331fdf315d5a7531bcb91554bd2b33d629f288c4ad87484ca1", "finding": "Fixed byline Tribhuvan University;Facebook comments/model references are not Meta authorship.", "disposition": "mention_only_excluded"}
+  ],
+  "deduplicated_existing": [
+    {"identity": "foundation-models:mobilellm-r2", "arxiv_id": "2611.39870v1", "action": "Already collectedDec1,no repeat"},
+    {"identity": "post-training:tap", "arxiv_id": "2611.39004v1", "action": "Already collectedDec1,no repeat"},
+    {"identity": "post-training:fade", "arxiv_id": "2607.01490v2", "action": "Already collectedDec1,no repeat"},
+    {"identity": "post-training:phygdpo", "arxiv_id": "2512.24551v6", "action": "Already collectedDec1,no repeat"},
+    {"identity": "multimodal-models:ameli", "arxiv_id": "2305.14725v3", "action": "Already collectedDec1,no repeat"}
+  ],
+  "limitations_and_exceptions": [
+    "Announcement pool is a bounded successful fallback afterAPI403,not complete fresh API overlap/revision coverage.",
+    "Legacy Meta publications unavailable;current publication/blog routes expose bounded/stale first pages.",
+    "Commit read failures for24repos preserved;configured-client alternative only for4materialleads,not a full push-by-push code audit.",
+    "OpenReview NoReset prior-workshop precise date/content relation unresolved,even though current fixed-arXiv method/cost review isDONE.",
+    "Platonic affiliation logos parsed from fixed source markup;no surname/prior-employer inference.",
+    "Archived4RROW/JEP-AV exceptions were not retried;no costly archived task reopened.",
+    "No model/data/container images downloaded,no experiments,metrics or runtime source written;original paper illustration only downloaded for documentation."
+  ],
+  "artifacts": ["paper-proposals-meta.json", "meta-authored-bundle.json", "deep-dive-proposals-meta.json"],
+  "disk_inspection": {"meta_cache_approx": "9.0 MiB", "paper_docs_approx": "3.5 MiB", "disposable_builds_or_environments_created": 0, "cleanup_bytes_reclaimed": 0, "preservation_reason": "Small primary-source captures,failed-source receipts and original illustration are evidence;no model/data/cache probes or disposable render builds were created."},
+  "status": "bounded_selection_complete_one_review_only_intake_separate_source_exceptions_preserved"
+}

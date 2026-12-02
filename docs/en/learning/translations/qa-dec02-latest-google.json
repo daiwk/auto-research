@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:scientific-dataset-curation/traceability-not-extraction-correctness": {
+      "source_sha256": "e36becaec10eed04bd0cb8693e20738318f25180c5708897438e4bff19d70343",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does field provenance not establish extraction correctness?",
+        "answer": "Localization establishes source occurrence, not the correct measurement, unit, condition or entity. The report separates real LLM extraction from deterministic provenance; string occurrence is not scientific judgment.",
+        "example": "Teaching example: both treatment and control concentrations occur in the source. Putting the control value into the treatment field remains wrong."
+      }
+    },
+    "qa/agent-research:scientific-dataset-curation/small-query-full-provenance": {
+      "source_sha256": "1c6d6d2291ac5354024ef3893d04a76aa7dc1faa856c666108494112c25eecfc",
+      "reviewed": true,
+      "fields": {
+        "question": "Do small and batch jobs use identical provenance defaults?",
+        "answer": "No. Interactive jobs with at most10 documents and100 pages default to full localization. Larger batches use page-level provenance unless full verification is requested. Page-level records are not proof that every cell box was verified.",
+        "example": "Teaching example: page7 in a20-paper batch is not an exact bounding box for every extracted number. Expose the verification precision."
+      }
+    },
+    "qa/agent-research:scientific-dataset-curation/f1-versus-complete-case": {
+      "source_sha256": "1d4e7aeb4c3e38f4a98afe0bd6b2492d783a25bed8dcf9c5fb4a5a3422376ea9",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Curator F1 be compared directly with MultiVerse complete-case success?",
+        "answer": "No. Curator matches domain fields/records; MultiVerse conjoins applicable request verifiers. Missingness and denominators differ. Neon/Astra without the skill also average11 rather than12 benchmarks, preventing a pure skill-effect reading.",
+        "example": "Teaching example: a missing extracted row lowers recall; a missing DB judgment may be unscored in MultiVerse. These are different events."
+      }
+    },
+    "qa/agent-research:scientific-dataset-curation/no-invented-curation-scorer": {
+      "source_sha256": "16a0ced01d3bfd26aa0dbdc377701775a3694449e2528daf46eecf932e807c1d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not create a fuzzy matcher and call it the report's F1 reproduction?",
+        "answer": "Table3 lists fields and one-to-one/set F1, but the reviewed source does not fully specify general tolerances, normalization and matching. Invented rules change the target. The full API campaign is costly; review DONE supplies no extraction system, scorer or capability metric.",
+        "example": "Teaching example: case-folding gene names or allowing near-matching sequences can create extra true positives. Convenience is not permission to change the protocol."
+      }
+    },
+    "qa/agent-research:citation-antigravity/exists-not-entails": {
+      "source_sha256": "d92be7a1b27dce056d9db1574dd6cc3a3f2716e64bae3a42a7646316fb14d27a",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does a real DOI not establish support for a claim?",
+        "answer": "Reference existence, attribution and entailment are distinct. Real papers can be overstated or misattributed. L0 consumes verified statuses and resolves text; it does not decide CORRECT or SUPPORTED.",
+        "example": "Teaching example: a DOI for a single-sequence protein model does not establish superiority on RNA complexes."
+      }
+    },
+    "qa/agent-research:citation-antigravity/same-claim-gate": {
+      "source_sha256": "fbc656e54193443c240e4984b467cc435b3230c3a3084ce3d80e8f23c1271602",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the two gate flags come from different claims?",
+        "answer": "No. A paper must have CORRECT or MINOR_INCONSISTENCY status and one same claim with both flags. Zero claims, MAJOR, SKIPPED and non-paper resources do not enter this full-text semantic path.",
+        "example": "Teaching example: claimA is only unambiguous and claimB only verifiable. Neither qualifies; AND over two separate ANY results is wrong."
+      }
+    },
+    "qa/agent-research:citation-antigravity/quote-versus-proof": {
+      "source_sha256": "15526273fc9ec86474c60f127dba016f3a73b105fce5e017b7231a75ea012f0f",
+      "reviewed": true,
+      "fields": {
+        "question": "How does a resolved quote differ from an AlphaProof Code proof?",
+        "answer": "The quote interface preserves supplied source text. AlphaProof Code additionally requires kernel validity and approved transitive specifications. Text occurrence proves neither entailment nor a security property.",
+        "example": "Teaching example: resolving 'no effect observed' correctly does not support a claim of effectiveness."
+      }
+    },
+    "qa/agent-research:citation-antigravity/coordinates-not-generated-quotes": {
+      "source_sha256": "0d8ebee9c7f7a630d68383152c55ee46d47ba3f5e70b7c555d1e5f91d05d5997",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain paragraph text separately from sentence spans or model quotes?",
+        "answer": "A1-based triple returns a source sentence; a pair returns the exact paragraph. Preserve whitespace/order and exclude bibliography. Model quotes can fabricate; joining sentences changes whitespace. L0 checks equality but performs neither PDF segmentation nor NLI.",
+        "example": "Teaching example: if the paragraph has a newline between two sentences, replacing it with a space must fail exact paragraph-quote validation."
+      }
+    },
+    "qa/multimodal-models:frozen-forecasting/frozen-does-not-mean-no-training": {
+      "source_sha256": "86bbe2e09c8c2025b5da5ed7efc531d64078971eb71dbca69efb21dbd0b34c31",
+      "reviewed": true,
+      "fields": {
+        "question": "Does frozen mean the whole forecaster needs no training?",
+        "answer": "No. Backbones are frozen, but task readouts and latent diffusion are trained to forecast12 frames from4 context frames. Local statistics consume external results without an encoder or diffusion model.",
+        "example": "Teaching example: fixed embeddings plus a random untrained head do not provide learned future trajectories."
+      }
+    },
+    "qa/multimodal-models:frozen-forecasting/unbiased-squared-frechet": {
+      "source_sha256": "c4006a0d5080b3d7fe8bce272329a61693de11c5a22955beb6ae3c801beed989",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not divide covariance by n or take another scalar square root?",
+        "answer": "Appendix0.A.1 specifies unbiased n−1/m−1 covariance and labels the expression FD², Gaussian squared W2. Biased covariance or scalar square-rooting changes the statistic. The PSD sandwich only computes an equivalent square-root trace.",
+        "example": "Teaching example: [-1,1] versus[-2,2] has unbiased variances2 and8, giving FD²=2, not the biased1 or scalar-root sqrt2."
+      }
+    },
+    "qa/multimodal-models:frozen-forecasting/forecast-distribution-versus-metric-geometry": {
+      "source_sha256": "1960b660581fd3b27eea7c80c7d6157004a0a570026f00b0a3e71a3e1fc2143a",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Frozen Forecasting and SCALE4D share a trajectory score?",
+        "answer": "Not directly. Frozen Forecasting compares future sample metrics and distribution FD; SCALE4D targets metric multiview geometry and AJ. Present perception, physical scale and future distributions are different claims under unmatched protocols.",
+        "example": "Teaching example: a mean path near ground truth need not have correct future diversity; metric geometric accuracy does not establish forecasting."
+      }
+    },
+    "qa/multimodal-models:frozen-forecasting/ten-samples-and-time-axis": {
+      "source_sha256": "a7cdcd8d040b31f2b69c5a7b69852ae4a326f1d82e4a6b6bdb80315c648fea3d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why require10 samples, complete12-frame paths and an explicit time axis?",
+        "answer": "These preserve the evaluator contract: per-example statistics are not global best selection; incomplete paths are excluded, not interpolated; temporal variance precedes averaging all other axes. External task vectors are not local model predictions; no checkpoint or training is supplied.",
+        "example": "Teaching example: static coordinates1 and100 have high spatial spread but zero temporal variance. Varying over features fabricates motion."
+      }
+    }
+  }
+}

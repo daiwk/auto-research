@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:branchcert": {
+      "questions": [
+        {
+          "id": "parent-paid-once-not-free-data",
+          "level": "basics",
+          "question": "为什么共享 parent 行能降低费用，却不把未读格当免费已知？",
+          "answer": "每个目标共享同一随机任务序，parent 格仅首次回调计费；未知 parent 仍须真实读取。已付历史可以复用，但真实性和冻结时点是输入合同，不能凭候选评分猜出 parent。",
+          "example": "教学例：两个候选都需任务7的parent分数，第一次付款后第二次命中缓存；任务8尚未读则仍要付款。",
+          "source_sections": [
+            "背景与主要改动",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "mixture-wealth-anytime-multiplicity",
+          "level": "mechanism",
+          "question": "七个下注率取平均，为什么不能平均 log 财富或只看最后一刻？",
+          "answer": "证书混合的是非负财富过程，运行中任何阈值越界都要持续排除对应总差假设。下上界分别按alpha/(2K)和alpha/(2Q)分配；平均log或忘记早先越界会改算法和错误控制。",
+          "example": "教学例：某假设财富曾越阈值、后来回落，仍不应复活；K=4、Q=2时两侧阈值分别为8/alpha和4/alpha。",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "finite-table-vs-category-anchor",
+          "level": "comparison",
+          "question": "BranchCert 和 TAME 都接纳改进，能直接互换保证吗？",
+          "answer": "不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。",
+          "example": "教学例：某候选平均改善却损害一个类别，BranchCert若未把类别列为目标可接纳；TAME类别底线仍可拒绝。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "frozen-ranges-not-oracle",
+          "level": "implementation",
+          "question": "怎样避免 +H 预测或诊断偷看未读答案？",
+          "answer": "历史统计和逐格范围在任务随机序前固定，certify只经回调揭示格、复制预测数组，范围必须包含真实差值。单测合成表是机制输入，不是模型输出；核没有编辑器或外部真实性认证。",
+          "example": "教学例：看完测试答案后把预测设为真实差值虽极省读取，却不符合历史冻结协议；非法范围会被核拒绝。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "foundation-models:spanner": {
+      "questions": [
+        {
+          "id": "pseudometric-not-identity",
+          "level": "basics",
+          "question": "SPANNER 距离为零，为什么不等于两个模型完全相同？",
+          "answer": "它有意忽略部分保持功能的权重对称性，并比较层span而非逐层身份。不同权重/重复层可有同一投影；零距离不是相同能力、唯一parent或法律归因证明。",
+          "example": "教学例：复制一层的fingerprint不会改变span，其角距离仍为零，但层数已经不同。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "five-invariants-shared-tokens",
+          "level": "mechanism",
+          "question": "为何要五种不变量、无迹化和固定共同 token 坐标，而不直接比较 QK？",
+          "answer": "attention和MLP的输入、输出与混合方向携带不同信息；无迹化去除各向同性部分，再通过共同E/U投影跨宽度比较。逐不变量归一化后比较两类层span直和，单个QK或每对任意token坐标不是该伪度量。",
+          "example": "教学例：两模型residual宽度不同，原QK矩阵尺寸不匹配；相同共享token数量的EFE转置矩阵仍能处于同一坐标空间。",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "lineage-vs-geometric-readout",
+          "level": "comparison",
+          "question": "SPANNER 和 SeeSE3 的几何分数能作为同一种能力排序吗？",
+          "answer": "不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。",
+          "example": "教学例：一个模型继承权重但丢失视觉任务性能，谱系仍近；SeeSE3探针可能变差，二者并不矛盾。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "dense-core-not-corpus-audit",
+          "level": "implementation",
+          "question": "本地精确 dense token 展开为什么既有保真部分又不能宣称千模型审计完成？",
+          "answer": "小词表可直接精确算五种投影和Gram伪逆，保留定义机制；没有真实checkpoint/tokenizer导入、TensorSketch或谱系标签。随机矩阵不提供真实parent证据，作者千模型耗时还排除了下载。",
+          "example": "教学例：六个共享token的矩阵能测head置换不变性，却不能判定Hub模型实际继承自谁。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "post-training:sampler-replay": {
+      "questions": [
+        {
+          "id": "sampler-target-trainer-proxy",
+          "level": "basics",
+          "question": "为什么论文要训练 sampler，而不是只要求 sampler 追上 trainer？",
+          "answer": "部署和采样真正执行的是带量化/陈旧状态的sampler；trainer提供可微代理。重放把前向点移到sampler记录，反向仍沿trainer Jacobian，目标不是假装二者原本相同。",
+          "example": "教学例：量化sampler给token概率.7，trainer给.9；重放用前者的前向分布，而不是把.9当实际采样概率。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "ste-detach-atw-gradient",
+          "level": "mechanism",
+          "question": "前向等于记录值，为何仍有 trainer 梯度，ATW 又必须 detach？",
+          "answer": "STE/clone-copy保留live图的恒等Jacobian，记录不求导。ATW是记录与live状态最大层余弦差的权重，作为估计器系数detach；若对权重或优势反传就多出论文未定义的路径。",
+          "example": "教学例：live=1000、recorded=1时clone-copy前向仍精确1，输出求和对live导数为1；不是把记录作为可训练参数。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "logit-equivalence-not-rsc",
+          "level": "comparison",
+          "question": "logits replay 等价 Score Centering，是否就等价完整 RSC？",
+          "answer": "只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。",
+          "example": "教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。",
+          "source_sections": [
+            "核心公式",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "record-routing-not-model-fixture",
+          "level": "implementation",
+          "question": "本地真正重放 expert 选择，为什么仍不是 RLVR 能力实现？",
+          "answer": "核执行外部提供的记录expert ID及真实expert函数，保留trainer gate梯度；但没有推理引擎采集、同prefix模型状态、量化、rollout或奖励。合成张量只检查Jacobian/路由，不能当真实模型成功。",
+          "example": "教学例：记录选expert2而当前gate最高是expert1，核确实执行2；这验证选择规则，不证明Sokoban胜率。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "post-training:suffice": {
+      "questions": [
+        {
+          "id": "defer-summary-reference",
+          "level": "basics",
+          "question": "为什么生成 summary 后不立即用它采集参考后缀？",
+          "answer": "要让参考动作来自未压缩历史，避免坏summary改变行动后再自评。随后仅在压缩历史评分同样动作，差值主要用于局部信息兼容性，不额外执行另一条环境轨迹。",
+          "example": "教学例：原历史记得钥匙在A，坏summary说B；参考动作仍按A采，压缩历史对该动作较低的logprob揭示不兼容。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "action-means-positive-score",
+          "level": "mechanism",
+          "question": "兼容性为什么要先按动作平均，且单个正奖励不等于summary正确？",
+          "answer": "每个动作token均值后跨动作等权，避免长动作支配；原策略采后缀时期望可联系负KL，但单个采样loglikelihood差可正。奖励是分布兼容性，不是事实正确性检验。",
+          "example": "教学例：一token动作差值-2，九token动作每token差值0：mean-of-means=-1，池化token均值=-.2，不能混用。",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "judge-vs-self-suffix",
+          "level": "comparison",
+          "question": "SuffiCE 是 AutoCompact 的 judge 修正版吗？",
+          "answer": "不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。",
+          "example": "教学例：judge能直接改正summary里的地点；SuffiCE只有参考行动概率差，不产生正确地点文本。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "summary-group-cost-review-only",
+          "level": "implementation",
+          "question": "为什么不写手工logprob小核替代本篇agentic RL？",
+          "answer": "定义机制需要同策略原/压缩上下文评分、跨轨迹summary组归一化和summary/action分开优势；手工数组不补齐模型与环境。八H100配置明确高成本，终态review-only，不借proxy生成capability指标。",
+          "example": "教学例：两条轨迹各一个summary，必须在同task组共同归一化；各自一条归一化会零方差，不能自造epsilon规则冒充释码。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

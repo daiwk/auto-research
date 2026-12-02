@@ -7,7 +7,7 @@ hide:
 
 # 世界建模：状态、生成与动作条件
 
-[多模态](index.md) / 161 个问题 · 40 篇论文
+[多模态](index.md) / 165 个问题 · 41 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">161 个问题 · 40 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">165 个问题 · 41 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:jepa-eu" data-paper-title="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models 基础模型 Fraunhofer Heinrich-Hertz-Institut 2026-11-25 冻结LeWM与DreamerV3后，在预测头最后线性层前的特征上拟合last-layer Laplace，并用五头ensemble对照。对物理状态做标准差尺度扰动再由模拟器重渲染，追踪各层相对位移；延长扰动持续K帧可分离GRU平均效应，按实体重建梯度与像素面积分析小物体效应。此处是实证诊断，不是已完成移除重建项/改变gate的因果消融，也不证明所有RSSM或JEPA都如此。 成本过高，不复现（审查 DONE），指完整论文实验矩阵；本地未执行训练、五项任务或控制成功率测量。没有本地模型实现、adapter、operator、运行命令、metrics或GPU回执。没有以通用Laplace公式或手工异常数组冒充本文多环境比较。这里只交付固定v1原文审查、图源与教学问答。  JEPA与世界模型 多模态 世界建模：状态、生成与动作条件 最后一层贝叶斯不确定性能看见任何输入异常吗？ 不能。它只读冻结特征；若前面的表示已把异常抹平，最后一层估计器也无法恢复该差异。 教学例：正常与异常帧被映射到同一psi时，二者s²严格相同，即使原始像素差异很大。 2026-11-26">
@@ -2160,6 +2160,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如区域外 log(ε) 本应是有限大负数，若下溢成零再取对数就变成负无穷，软衰减被意外改为硬禁止。</p>
 <p class="ar-learning-sources">依据：核心公式、本地复现、原文与代码版本边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2606.31278v1">原论文</a> · <a href="../../../../multimodal-models/2606.31278-mice/">实现解读</a> · <a href="#qa-9dcf4741dcb5f179">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:frozen-forecasting" data-paper-title="Frozen Forecasting: A Unified Evaluation" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Frozen Forecasting: A Unified Evaluation 多模态大模型 Google DeepMind 2025-07-18 方法分别在冻结视觉表征上训练任务readout与latent diffusion，推理时用固定readout解码预测表征中的多种未来。§4.3说明两者可以同时训练，不要求固定串行顺序；冻结backbone不等于无需训练，readout与forecasting diffusion仍要训练。论文在4帧context后预测12帧，比较像素、深度、点轨迹和框轨迹。 完整campaign成本过高，不复现（审查 DONE）。CPU L1统计评估核；只处理外部轨迹和已算task metrics，不加载encoder、diffusion或readout。完整campaign成本过高，不复现（审查 DONE）。gaussian_frechet_squared接收外部任务向量，按n−1/m−1拟合Gaussian；ten_sample_statistics要求每例恰10项且显式metric方向；temporal_variance要求显式time axis；complete_trajectory_vectors仅保留12帧均有效的外部轨迹。  世界建模 视觉几何探针 多模态 世界建模：状态、生成与动作条件 Frozen Forecasting的frozen是不是表示整个预测系统不训练？ 不是。backbone冻结，但任务readout和latent diffusion要训练，再从4帧context预测12帧未来。本地统计核只消费外部结果，没有encoder或diffusion能力。 教学例：把现成embedding送入未训练随机head不会自动得到可评估的未来轨迹；冻结主干不创造训练好的readout。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-multimodal-models-frozen-forecasting-9a853f25" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-36c3df888350cb32">Frozen Forecasting的frozen是不是表示整个预测系统不训练？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afrozen-forecasting">Frozen Forecasting: A Unified Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。backbone冻结，但任务readout和latent diffusion要训练，再从4帧context预测12帧未来。本地统计核只消费外部结果，没有encoder或diffusion能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把现成embedding送入未训练随机head不会自动得到可评估的未来轨迹；冻结主干不创造训练好的readout。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2507.13942v2">原论文</a> · <a href="../../../../multimodal-models/2507.13942-frozen-forecasting/">实现解读</a> · <a href="#qa-36c3df888350cb32">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:frozen-forecasting" data-paper-title="Frozen Forecasting: A Unified Evaluation" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Frozen Forecasting: A Unified Evaluation 多模态大模型 Google DeepMind 2025-07-18 方法分别在冻结视觉表征上训练任务readout与latent diffusion，推理时用固定readout解码预测表征中的多种未来。§4.3说明两者可以同时训练，不要求固定串行顺序；冻结backbone不等于无需训练，readout与forecasting diffusion仍要训练。论文在4帧context后预测12帧，比较像素、深度、点轨迹和框轨迹。 完整campaign成本过高，不复现（审查 DONE）。CPU L1统计评估核；只处理外部轨迹和已算task metrics，不加载encoder、diffusion或readout。完整campaign成本过高，不复现（审查 DONE）。gaussian_frechet_squared接收外部任务向量，按n−1/m−1拟合Gaussian；ten_sample_statistics要求每例恰10项且显式metric方向；temporal_variance要求显式time axis；complete_trajectory_vectors仅保留12帧均有效的外部轨迹。  世界建模 视觉几何探针 多模态 世界建模：状态、生成与动作条件 Appendix0.A.1的FD为什么不能用n作协方差分母或再开标量平方根？ 原文明确用n−1/m−1无偏协方差，公式是FD²即Gaussian squared W2。改用n或返回sqrt会改变指标尺度。本地对称PSD sandwich只等价改变square-root trace的数值求法。 教学例：两组一维样本[-1,1]与[-2,2]的无偏方差为2和8，FD²=2；有偏结果1或再开方sqrt2都不是同一值。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c9e3026f35896c04">Appendix0.A.1的FD为什么不能用n作协方差分母或再开标量平方根？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afrozen-forecasting">Frozen Forecasting: A Unified Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文明确用n−1/m−1无偏协方差，公式是FD²即Gaussian squared W2。改用n或返回sqrt会改变指标尺度。本地对称PSD sandwich只等价改变square-root trace的数值求法。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两组一维样本[-1,1]与[-2,2]的无偏方差为2和8，FD²=2；有偏结果1或再开方sqrt2都不是同一值。</p>
+<p class="ar-learning-sources">依据：核心统计与公式、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2507.13942v2">原论文</a> · <a href="../../../../multimodal-models/2507.13942-frozen-forecasting/">实现解读</a> · <a href="#qa-c9e3026f35896c04">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:frozen-forecasting" data-paper-title="Frozen Forecasting: A Unified Evaluation" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Frozen Forecasting: A Unified Evaluation 多模态大模型 Google DeepMind 2025-07-18 方法分别在冻结视觉表征上训练任务readout与latent diffusion，推理时用固定readout解码预测表征中的多种未来。§4.3说明两者可以同时训练，不要求固定串行顺序；冻结backbone不等于无需训练，readout与forecasting diffusion仍要训练。论文在4帧context后预测12帧，比较像素、深度、点轨迹和框轨迹。 完整campaign成本过高，不复现（审查 DONE）。CPU L1统计评估核；只处理外部轨迹和已算task metrics，不加载encoder、diffusion或readout。完整campaign成本过高，不复现（审查 DONE）。gaussian_frechet_squared接收外部任务向量，按n−1/m−1拟合Gaussian；ten_sample_statistics要求每例恰10项且显式metric方向；temporal_variance要求显式time axis；complete_trajectory_vectors仅保留12帧均有效的外部轨迹。  世界建模 视觉几何探针 多模态 世界建模：状态、生成与动作条件 Frozen Forecasting与SCALE4D都处理轨迹，能用相同分数比较吗？ 不能。前者比较多个未来样本的task metrics与分布FD，后者强调带物理尺度的多视角位置/轨迹及AJ。当前感知、米制尺度和多未来分布正确是不同命题，协议和数据不匹配时不能排名。 教学例：平均轨迹贴近真值不说明多个可能未来的方差正确；原生米制距离准确也不意味着能预测未来。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-4f95fa1678292617">Frozen Forecasting与SCALE4D都处理轨迹，能用相同分数比较吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afrozen-forecasting">Frozen Forecasting: A Unified Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。前者比较多个未来样本的task metrics与分布FD，后者强调带物理尺度的多视角位置/轨迹及AJ。当前感知、米制尺度和多未来分布正确是不同命题，协议和数据不匹配时不能排名。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：平均轨迹贴近真值不说明多个可能未来的方差正确；原生米制距离准确也不意味着能预测未来。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2507.13942v2">原论文</a> · <a href="../../../../multimodal-models/2507.13942-frozen-forecasting/">实现解读</a> · <a href="#qa-4f95fa1678292617">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:frozen-forecasting" data-paper-title="Frozen Forecasting: A Unified Evaluation" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Frozen Forecasting: A Unified Evaluation 多模态大模型 Google DeepMind 2025-07-18 方法分别在冻结视觉表征上训练任务readout与latent diffusion，推理时用固定readout解码预测表征中的多种未来。§4.3说明两者可以同时训练，不要求固定串行顺序；冻结backbone不等于无需训练，readout与forecasting diffusion仍要训练。论文在4帧context后预测12帧，比较像素、深度、点轨迹和框轨迹。 完整campaign成本过高，不复现（审查 DONE）。CPU L1统计评估核；只处理外部轨迹和已算task metrics，不加载encoder、diffusion或readout。完整campaign成本过高，不复现（审查 DONE）。gaussian_frechet_squared接收外部任务向量，按n−1/m−1拟合Gaussian；ten_sample_statistics要求每例恰10项且显式metric方向；temporal_variance要求显式time axis；complete_trajectory_vectors仅保留12帧均有效的外部轨迹。  世界建模 视觉几何探针 多模态 世界建模：状态、生成与动作条件 为何统计核坚持每例10sample、完整12帧与明确time axis？ 这是评估合同：逐例sample统计不能变成全局挑最好；缺帧轨迹整条排除不插值；temporal variance先按时间求方差，再平均其他轴。外部已成形task vectors不等于模型预测，本地无checkpoint或训练。 教学例：静态轨迹的两个空间坐标取1与100，空间差很大但时间方差仍0；跨feature求方差会把静态未来伪装为动态。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-64fbfa38e599e370">为何统计核坚持每例10sample、完整12帧与明确time axis？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afrozen-forecasting">Frozen Forecasting: A Unified Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这是评估合同：逐例sample统计不能变成全局挑最好；缺帧轨迹整条排除不插值；temporal variance先按时间求方差，再平均其他轴。外部已成形task vectors不等于模型预测，本地无checkpoint或训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：静态轨迹的两个空间坐标取1与100，空间差很大但时间方差仍0；跨feature求方差会把静态未来伪装为动态。</p>
+<p class="ar-learning-sources">依据：核心统计与公式、数据协议与代码映射、结果与负控；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2507.13942v2">原论文</a> · <a href="../../../../multimodal-models/2507.13942-frozen-forecasting/">实现解读</a> · <a href="#qa-64fbfa38e599e370">问题链接</a></p>
 </details>
 </article>
 </div>

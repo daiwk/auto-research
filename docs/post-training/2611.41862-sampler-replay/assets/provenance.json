@@ -1,0 +1,21 @@
+{
+  "paper_url": "https://arxiv.org/abs/2611.41862v1",
+  "source_url": "https://arxiv.org/pdf/2611.41862v1",
+  "source_sha256": "e20ae845b8c905ac928b2984285c2e8b8c62070ca9a87e2bcddd6ceee2f30e2f",
+  "reviewed_version": "v1",
+  "figure": "Figure 1",
+  "pdf_page": 2,
+  "crop_pdf_points": [
+    66,
+    56,
+    550,
+    398
+  ],
+  "render_scale": 2,
+  "file": "paper-figure-01.png",
+  "sha256": "0ead1828678a25be8f8717c93d7f7e4de7831d327d3e615f7ab352562fea6545",
+  "method": "Render original PDF crop; no redrawing, generated labels or content edits.",
+  "complete_caption_preserved": true,
+  "copyright": "Copyright remains with the original paper authors.",
+  "license_note": "Research quotation of an original figure; no transfer of author rights."
+}

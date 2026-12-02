@@ -7,7 +7,7 @@ hide:
 
 # 经验进入长期系统前，要解决存取、价值与准入
 
-[Agent](../index.md) · 更新 2026-11-30 · 68 篇主题资料 / 19 篇重点对照
+[Agent](../index.md) · 更新 2026-12-02 · 69 篇主题资料 / 20 篇重点对照
 
 MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，CMP 管效用如何识别；Voyager 把成功程序变技能，VaG 管技能进入库的风险，SkillRise 用后续任务检验整理价值。存得下、相关、合法和能帮助未来，是四个不同问题。 EMMA再把结构化记忆分配给controller、agent与skill，按失败scope限制单次编辑及下一次实际使用义务。
 
@@ -44,6 +44,7 @@ MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，C
 | [MemLife: Curating and Reasoning over Long-Term Egocentric Video Memories](../../../agent-research/2609.40195-memlife/README.md) · [原始来源](https://arxiv.org/abs/2609.40195v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、高成本完整实验 | MemLife先把每段第一视角视频和语音写成有时间锚点、实体落地的第一人称文本，再由reader按问题进行语义搜索和时间区间读取。MemOpt只训练writer，reader保持冻结；FIRM将逐token的faithfulness、逐候选的informativeness和retrievability相乘。前者看源视频是否支持内容，后两者分别看回答所需事实是否被保留、已缓存reader动作能否找回该候选，不把完整reader成败混成一个写入奖励。 | MemFolder主要改变已有记忆如何分组、合并与编码，MemOpt则改变writer生成什么文本以及如何分配训练credit；前者的结构压缩和后者的写入奖励不互相替代。MemFolder的ContextFolder blind reader看不到源记录/预期答案；MemOpt训练评审可用源视频和训练问答，但这些信息不得流向被评测reader。二者本地都是L1数学组件，不能把分组数或优势方差当QA准确率比较。 |
 | [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](../../../agent-research/2611.33612-dualpm/README.md) · [原始来源](https://arxiv.org/abs/2611.33612v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | DualPM有损归纳成功与失败程序经验，块内冻结、块后独立维护两池，整池进入下一块；本地只验证L0回调/来源合同，不声称LLM记忆质量。 | GrepMem保留完整原始轨迹并在压缩后按需词法检索；DualPM不检索、保留的是概括规则。原日志无损、程序经验容量受限与未来行为改善是三个不同命题。 |
 | [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../../../agent-research/2611.35443-memory-descendant/README.md) · [原始来源](https://arxiv.org/abs/2611.35443v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 可信源修正后，沿充分证书边求可达集，并从全部结构父值拓扑重算和刷新证书；Boolean状态核不做LLM归因。 | MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 |
+| [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../../../post-training/2611.41420-suffice/README.md) · [原始来源](https://arxiv.org/abs/2611.41420v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 延迟应用summary，在原历史采三步参考后缀，再于压缩历史仅评分同样动作；按动作token均值再平均的loglikelihood差奖励summary，分组归一化并分离outcome与budget。 | 不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。 |
 
 </div>
 
@@ -138,6 +139,12 @@ DualPM局部极性不等于整轨迹标签，两次episode模型调用后每极�
 MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访问；但旧结论被取回时仍可能依赖已修正源。Memory Descendant把结构依赖、更新敏感与实际存储错误分开，用固定规则下的充分证书保留必要传播路径。OR过度决定使but-for空边不安全，重新派生还必须读取全部结构父而非只读证书。该充分性依赖局部正确与固定DAG，不涵盖LLM算错、真实源审计或动态lookup重连。本轮只验有限状态一致性，不把更少重算节点称模型QA收益。
 
 对照来源：[memory-descendant](../../../agent-research/2611.35443-memory-descendant/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
+
+### 局部summary奖励不等于judge纠错或事实证明
+
+SuffiCE的延迟应用让参考后缀来自原历史，再用压缩历史评分同样动作，提供summary局部兼容性而非外部正确标签。动作内均值、窗口均值、跨轨迹组归一化及仅兼容性clip都改变梯度归因。AutoCompact的judge直接修正三个字段后执行，监督来源不同。正likelihood差不证明summary正确，字符串或手工logprob代理不证明编码能力。八H100训练终态高成本，保留review-only。
+
+对照来源：[suffice](../../../post-training/2611.41420-suffice/README.md) · [autocompact](../../../agent-research/2610.02163-autocompact/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -303,9 +310,23 @@ MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访
 
     对照来源：[memory-descendant](../../../agent-research/2611.35443-memory-descendant/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
 
+### SuffiCE 是 AutoCompact 的 judge 修正版吗？ {#cross-cross-dec02-suffice}
+
+??? note "展开答案与例子"
+
+    **答案：** 不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。
+
+    **教学例子：** 教学例：judge能直接改正summary里的地点；SuffiCE只有参考行动概率差，不产生正确地点文本。
+
+    对照来源：[suffice](../../../post-training/2611.41420-suffice/README.md) · [autocompact](../../../agent-research/2610.02163-autocompact/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-02** · 局部summary奖励不等于judge纠错或事实证明。CPU局部机制与review-only不作模型能力证据。
+
+涉及：[suffice](../../../post-training/2611.41420-suffice/README.md) · [autocompact](../../../agent-research/2610.02163-autocompact/README.md)
 
 **2026-11-30** · MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。
 
@@ -363,7 +384,7 @@ MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访
 
 覆盖 55 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 68 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 69 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -435,6 +456,7 @@ MemGPT把有限工作上下文与长期归档分开，通过page-in/out保持访
 - [MemLife: Curating and Reasoning over Long-Term Egocentric Video Memories](../../../agent-research/2609.40195-memlife/README.md)
 - [Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory](../../../agent-research/2611.33612-dualpm/README.md)
 - [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../../../agent-research/2611.35443-memory-descendant/README.md)
+- [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../../../post-training/2611.41420-suffice/README.md)
 
 </details>
 

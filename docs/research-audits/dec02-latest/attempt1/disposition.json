@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "preserved_superseded_not_final_evidence",
+  "original_source_commit": "3410a44788cad233ba2a738ff5ceddd150739457",
+  "final_source_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+  "original_fixture_checks_passed": true,
+  "meaning": "Initial small fixtures did not expose the independent review's finite-overflow and last-paid-parent exact-decision defects. A passed diagnostic was not treated as a complete semantic certificate.",
+  "fixes": ["Scale each state vector before cosine normalization; reject unrepresentable log probabilities/nonfinite loss instead of returning NaN.", "After each new ordinary parent cell, recheck all exact/CS verdicts before charging a child or returning budget-undecided."],
+  "new_regression_cases": 12,
+  "old_records_overwritten": false,
+  "final_evidence": ["../frozen-sources.json", "../raw-cpu.json"]
+}

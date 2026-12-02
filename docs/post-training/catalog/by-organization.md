@@ -346,6 +346,10 @@
 - 2026-10-21 · 一作：Wen Ye · [Edit, Don't Imitate: Minimal-Edit On-Policy Distillation for Multimodal Reasoning](../2610.30231-minimal-edit-opd/README.md)（`minimal-edit-opd`）：ME-OPD 用训练专属描述与参考解法，让教师为错误的学生回答打分，只纠正教师不支持的 token；正确回答只走任务奖励，避免整段模仿。它针对小型视觉语言模型误读斜边、标签或几何关系的问题，保留原回答中无需修改的推导与措辞。
 - 2026-09-12 · 一作：Sourabh Kulkarni · [MaD-RL: Matching Distributions for Calibrating LLMs with Reinforcement Learning](../2609.31644-mad-rl/README.md)（`mad-rl`）：逐条最大化正确性奖励可能令输出类别坍缩；MaD-RL为输出的类别频率拟合指定分布，而非仅提高token熵。它将组内频率与目标类别分布构造的L2、forward-KL、reverse-KL或JSD奖励，与任务正确性结合后用于GRPO。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+## Meta Superintelligence Labs / Inria Paris / Sorbonne Université
+
+- 2026-11-30 · 一作：Romain Froger · [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../2611.41417-no-reset/README.md)（`no-reset`）：逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Meta Superintelligence Labs / Johns Hopkins University
 
 - 2025-12-31 · 一作：Yuanhao Cai · [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../2512.24551-phygdpo/README.md)（`phygdpo`）：生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -357,6 +361,10 @@
 ## Microsoft Research
 
 - 2026-02-12 · 一作：Tianzhu Ye · [OPCD](../2602.12275-opcd/README.md)（`opcd`）：提示词、检索文档和历史经验在上下文清空后会消失。OPCD 让无上下文学生生成轨迹，再由带经验或系统提示的教师沿同一轨迹打分，以 reverse KL 把高概率行为内化到学生参数中。
+
+## Mila; Université de Montréal
+
+- 2026-11-30 · 一作：Milad Aghajohari · [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../2611.41862-sampler-replay/README.md)（`sampler-replay`）：RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。
 
 ## MiniMax
 
@@ -579,6 +587,7 @@
 
 ## The Chinese University of Hong Kong
 
+- 2026-11-30 · 一作：Xiangyuan Xue · [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../2611.41420-suffice/README.md)（`suffice`）：长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H' 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-10-21 · 一作：Wenhao Yu · [CORD: Conflict-Aware Optimization for Joint RL and Distillation in Agents](../2610.29965-cord/README.md)（`cord`）：任务奖励和教师指导提供不同信号，直接相加会让相反的梯度互相抵消。CORD 不替换 GRPO 或 OPD 的目标，而是明确选择一个 **protected objective**，最小修改另一个梯度。
 
 ## The Chinese University of Hong Kong, Shenzhen

@@ -71,6 +71,21 @@ def _label_map(raw: str) -> dict[str, str]:
 
 
 _LABELS = _label_map("""
+有限表接纳认证 = Finite-table acceptance certification
+无放回confidence sequence = Without-replacement confidence sequences
+共享历史评分 = Shared historical evaluations
+权重谱系 = Weight lineage
+对称不变量 = Symmetry invariants
+共享token层span = Layer spans in shared token coordinates
+RLVR训练推理差异 = RLVR training-inference mismatch
+前向状态重放 = Forward-state replay
+上下文压缩 = Context compaction
+后缀兼容性奖励 = Suffix-compatibility rewards
+世界建模 = World modeling
+训练推理一致性 = Training-inference consistency
+上下文压缩与行为保持 = Context compaction and behavior preservation
+证据定位与科学评测 = Evidence resolution and scientific evaluation
+未来轨迹与分布评测 = Future trajectories and distributional evaluation
 粗排与精排 = Pre-ranking and ranking
 视觉on-policy自蒸馏 = Visual on-policy self-distillation
 区域min-max = Regional min-max

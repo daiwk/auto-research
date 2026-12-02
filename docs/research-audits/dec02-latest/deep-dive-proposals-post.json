@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "agent-research:branchcert",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5",
+        "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+      },
+      "english_source_revisions": {
+        "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a",
+        "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "共享均匀无放回任务序与parent首次付费缓存，以七财富混合CS和冻结历史残差支持任意停时的具名接纳/全部排除。",
+        "tradeoff": "不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "固定表任意停时证书不同于历史类别底线",
+        "body": "BranchCert把有限任务表的总差判决与读取成本分开：共享随机顺序和parent缓存减少重复付费，混合CS在任意停时控制错误，+H只在先冻结的合法残差范围内改善效率。TAME用start/record守住类别底线，且另有fresh/iid或bit-only信息条件。即使两者都接纳改进，一个不自动满足另一个的数据或保护合同。CPU表回调没有模型编辑，也不制造独立能力证据。",
+        "papers": [
+          "agent-research:branchcert",
+          "agent-research:tame"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-branchcert",
+        "question": "BranchCert 和 TAME 都接纳改进，能直接互换保证吗？",
+        "answer": "不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。",
+        "example": "教学例：某候选平均改善却损害一个类别，BranchCert若未把类别列为目标可接纳；TAME类别底线仍可拒绝。",
+        "papers": [
+          "agent-research:branchcert",
+          "agent-research:tame"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "agent-research:branchcert",
+          "agent-research:tame"
+        ],
+        "source_revisions": {
+          "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5",
+          "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+        },
+        "summary": "固定表任意停时证书不同于历史类别底线。CPU局部机制与review-only不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CPU L1 full finite-table certificate core: shared without-replacement order, lazy first-payment cache, exact intervals, seven wealth mixtures over integer totals, persistent crossing masks, alpha/(2K) and alpha/(2Q), frozen Eq.3 history and Algorithm2 scheduling. Supplied binary callbacks only, no program/model proposer or generation.",
+          "tradeoff": "No. BranchCert certifies fixed finite-table totals under uniform without-replacement sampling and frozen predictions. TAME protects mean gain and start/record category floors under fresh/iid or bit-only reuse assumptions. Neither supplies the other contract."
+        },
+        "analysis": {
+          "title": "An anytime finite-table certificate is not a historical category floor",
+          "body": "BranchCert separates fixed-table verdicts from read cost: shared random order/cache avoids repeated payments; mixture confidence sequences permit optional stopping; +H improves efficiency only with frozen valid residual ranges. TAME protects start/record category floors under separate fresh/iid or bit-only assumptions. Neither supplies the other contract. CPU callbacks neither edit models nor create independent capability evidence."
+        },
+        "question": {
+          "question": "Can BranchCert and TAME exchange guarantees because both accept improvements?",
+          "answer": "No. BranchCert certifies fixed finite-table totals under uniform without-replacement sampling and frozen predictions. TAME protects mean gain and start/record category floors under fresh/iid or bit-only reuse assumptions. Neither supplies the other contract.",
+          "example": "Teaching example: an average-improving candidate harms one category. BranchCert may accept if that category is not a target, while a TAME category floor rejects."
+        },
+        "update": "An anytime finite-table certificate is not a historical category floor. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    },
+    {
+      "paper": "foundation-models:spanner",
+      "target_card": "foundation-models/evaluation-and-evidence",
+      "source_revisions": {
+        "foundation-models:spanner": "99a99ba6b6a8ace6b2f8a0e867cd7d49ef3cab7eeb5f6d3bcace2ea8cf215e38",
+        "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a"
+      },
+      "english_source_revisions": {
+        "foundation-models:spanner": "4d1b7837fb335cd51455c1360b54da868b1bacfafba4e1eeebcf313705779dc3",
+        "foundation-models:seese3": "f6b880f81b43b34f2aefc4e87881c8f69396bba3f56a34e2f7dde458d9174973"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "折叠固定线性映射后构造五不变量，投影到固定共享token坐标，比较attention/MLP层span投影直和的角距离。",
+        "tradeoff": "不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "权重谱系伪距离与特征运动可读性是不同轴",
+        "body": "SPANNER对五种权重不变量去各向同性并投影到共同token，再比较层span；它的零距离可包含不同层数和对称变换，不能当身份或能力等价。SeeSE3需要冻结视觉特征与pose，考察局部几何可读出性。两种几何各有输入与坐标合同，不能共用误差单位、拿一个的性质补另一个的纸码冲突。精确小矩阵展开验证公式，不替代千模型checkpoint审计。",
+        "papers": [
+          "foundation-models:spanner",
+          "foundation-models:seese3"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-spanner",
+        "question": "SPANNER 和 SeeSE3 的几何分数能作为同一种能力排序吗？",
+        "answer": "不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。",
+        "example": "教学例：一个模型继承权重但丢失视觉任务性能，谱系仍近；SeeSE3探针可能变差，二者并不矛盾。",
+        "papers": [
+          "foundation-models:spanner",
+          "foundation-models:seese3"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "foundation-models:spanner",
+          "foundation-models:seese3"
+        ],
+        "source_revisions": {
+          "foundation-models:spanner": "99a99ba6b6a8ace6b2f8a0e867cd7d49ef3cab7eeb5f6d3bcace2ea8cf215e38",
+          "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a"
+        },
+        "summary": "权重谱系伪距离与特征运动可读性是不同轴。CPU局部机制与review-only不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CPU L1 five actual weight invariants, traceless common-token projection, per-invariant normalization and direct-sum layer-span projector angle on supplied small matrices. Exact dense token coordinates replace TensorSketch without approximation at this size; no checkpoint/tokenizer importer or actual lineage/capability audit.",
+          "tradeoff": "No. SPANNER reads weights for symmetry-reduced lineage similarity. SeeSE3 probes camera-motion accessibility in frozen visual features. Lineage distance is not motion error and cannot resolve SeeSE3 paper/code coordinates."
+        },
+        "analysis": {
+          "title": "Weight lineage and motion accessibility are different axes",
+          "body": "SPANNER removes isotropic components from five weight invariants, projects into common tokens and compares layer spans. Zero distance may include different layer counts or symmetries, not identity/capability equivalence. SeeSE3 requires visual features and poses to probe local motion accessibility. Their input and coordinate contracts differ; neither resolves the other paper/code conflict. Exact small-matrix expansion tests formulas, not thousand-checkpoint ancestry."
+        },
+        "question": {
+          "question": "Can SPANNER and SeeSE3 geometry scores share one capability ranking?",
+          "answer": "No. SPANNER reads weights for symmetry-reduced lineage similarity. SeeSE3 probes camera-motion accessibility in frozen visual features. Lineage distance is not motion error and cannot resolve SeeSE3 paper/code coordinates.",
+          "example": "Teaching example: inherited weights remain close while visual-task performance degrades; a worse SeeSE3 probe is not contradictory."
+        },
+        "update": "Weight lineage and motion accessibility are different axes. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    },
+    {
+      "paper": "post-training:sampler-replay",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:sampler-replay": "2a16140f3d0e4e3964c7449c9d960fffae44f5bdb029a9d230cbda6d5deffced",
+        "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+      },
+      "english_source_revisions": {
+        "post-training:sampler-replay": "79f4d46e4de044f772c1d1faf1e11f23296f54b20d4d6e778dd66fe87b53b39b",
+        "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "前向重放sampler记录而反向沿trainer图，保留bit与恒等Jacobian，提供真实expert选择重放、全词表SC梯度等价及detach的最大层余弦ATW。",
+        "tradeoff": "只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "前向代理、score中心化与信赖约束不可混写",
+        "body": "Sampler Replay让前向跟随sampler记录、反向沿trainer图；logits-only在全词表q冻结时等价SC梯度而非loss数值。RSC还包含TIS加权、辅助估计与独立KL约束；状态重放和ATW既不替代KL，也不获得无偏保证。应分别审前向位置、Jacobian、估计器系数与信赖偏置。CPU负控证明这些局部数学性质，不证明量化RLVR返回或跨机器传输可行。",
+        "papers": [
+          "post-training:sampler-replay",
+          "post-training:regularized-score-centering"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-sampler-replay",
+        "question": "logits replay 等价 Score Centering，是否就等价完整 RSC？",
+        "answer": "只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。",
+        "example": "教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。",
+        "papers": [
+          "post-training:sampler-replay",
+          "post-training:regularized-score-centering"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "post-training:sampler-replay",
+          "post-training:regularized-score-centering"
+        ],
+        "source_revisions": {
+          "post-training:sampler-replay": "2a16140f3d0e4e3964c7449c9d960fffae44f5bdb029a9d230cbda6d5deffced",
+          "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+        },
+        "summary": "前向代理、score中心化与信赖约束不可混写。CPU局部机制与review-only不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CPU L1 bit-preserving STE replay, actual supplied-expert recorded routing with differentiable trainer gates, token loss/full-vocabulary SC gradient equivalence, detached max-layer ATW. No vLLM, quantization, checkpoints, rollout, rewards or transport; ATW is heuristic, not unbiasedness certification.",
+          "tradeoff": "Only the gradient matches for frozen full-vocabulary q; loss values may differ. RSC adds TIS weighting, independent auxiliary sampling and reverse-KL regularization. Hidden/router replay and ATW also exceed the logits-only case."
+        },
+        "analysis": {
+          "title": "Forward proxies, score centering and trust constraints are distinct",
+          "body": "Sampler Replay follows recorded sampler forward points with trainer Jacobians. Logits-only replay matches frozen full-vocabulary SC gradients, not loss values. RSC also contains TIS weighting, auxiliary estimation and separate KL constraints. State replay/ATW neither replace KL nor guarantee unbiasedness. Audit forward points, Jacobians, estimator coefficients and trust bias separately. CPU controls establish local math, not quantized RLVR returns or transport feasibility."
+        },
+        "question": {
+          "question": "Does logits replay equivalence to Score Centering imply full RSC equivalence?",
+          "answer": "Only the gradient matches for frozen full-vocabulary q; loss values may differ. RSC adds TIS weighting, independent auxiliary sampling and reverse-KL regularization. Hidden/router replay and ATW also exceed the logits-only case.",
+          "example": "Teaching example: adding RSC KL leaves an additional regularizer gradient even when sampled-token/logit replay gradients agree."
+        },
+        "update": "Forward proxies, score centering and trust constraints are distinct. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    },
+    {
+      "paper": "post-training:suffice",
+      "target_card": "agent-research/memory-and-skills",
+      "source_revisions": {
+        "post-training:suffice": "7b4ff91314d7c154f45d1947c403218f3c7b8f07eda746b5f55e0eacd902f0bc",
+        "agent-research:autocompact": "386048334384abcc2c181378b6344a5ec65a822875b817a27c02c3f5ed375555"
+      },
+      "english_source_revisions": {
+        "post-training:suffice": "7cce1910a0c30278ad8702f12d9373cdffe8e5a7914bf8d244c9767680eff1a2",
+        "agent-research:autocompact": "f129e5143575988414ccb2faa6289a8a7dfa791d58b0fa4f0574fe135901abc5"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "延迟应用summary，在原历史采三步参考后缀，再于压缩历史仅评分同样动作；按动作token均值再平均的loglikelihood差奖励summary，分组归一化并分离outcome与budget。",
+        "tradeoff": "不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "局部summary奖励不等于judge纠错或事实证明",
+        "body": "SuffiCE的延迟应用让参考后缀来自原历史，再用压缩历史评分同样动作，提供summary局部兼容性而非外部正确标签。动作内均值、窗口均值、跨轨迹组归一化及仅兼容性clip都改变梯度归因。AutoCompact的judge直接修正三个字段后执行，监督来源不同。正likelihood差不证明summary正确，字符串或手工logprob代理不证明编码能力。八H100训练终态高成本，保留review-only。",
+        "papers": [
+          "post-training:suffice",
+          "agent-research:autocompact"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-suffice",
+        "question": "SuffiCE 是 AutoCompact 的 judge 修正版吗？",
+        "answer": "不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。",
+        "example": "教学例：judge能直接改正summary里的地点；SuffiCE只有参考行动概率差，不产生正确地点文本。",
+        "papers": [
+          "post-training:suffice",
+          "agent-research:autocompact"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "post-training:suffice",
+          "agent-research:autocompact"
+        ],
+        "source_revisions": {
+          "post-training:suffice": "7b4ff91314d7c154f45d1947c403218f3c7b8f07eda746b5f55e0eacd902f0bc",
+          "agent-research:autocompact": "386048334384abcc2c181378b6344a5ec65a822875b817a27c02c3f5ed375555"
+        },
+        "summary": "局部summary奖励不等于judge纠错或事实证明。CPU局部机制与review-only不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Review-only method/cost documentation. Deferred application, scoring-only same-action replay, mean-of-action-token-means, summary-only local reward, group normalization and separate clipping documented. No hand-made logprob loss proxy or model substitute.",
+          "tradeoff": "No. AutoCompact directly corrects decision, summary and next action with a judge before learning. SuffiCE uses deferred self-policy suffix scoring for local summary reward. Explicit correction and relative likelihood provide different supervision and capability evidence."
+        },
+        "analysis": {
+          "title": "A local summary reward is not judge correction or factual proof",
+          "body": "Deferred application samples reference suffixes from original history, then scores identical actions under compaction. This supplies local compatibility, not external truth labels. Per-action/window means, cross-trajectory normalization and compatibility-only clipping affect credit assignment. AutoCompact directly corrects three fields with a judge before execution. Positive likelihood difference does not prove a correct summary; strings/logprob fixtures do not establish coding capability. Eight-H100 training remains cost-terminal review-only."
+        },
+        "question": {
+          "question": "Is SuffiCE a judge-corrected AutoCompact?",
+          "answer": "No. AutoCompact directly corrects decision, summary and next action with a judge before learning. SuffiCE uses deferred self-policy suffix scoring for local summary reward. Explicit correction and relative likelihood provide different supervision and capability evidence.",
+          "example": "Teaching example: a judge can rewrite a wrong location; SuffiCE gives an action-likelihood difference, not corrected location text."
+        },
+        "update": "A local summary reward is not judge correction or factual proof. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    }
+  ]
+}

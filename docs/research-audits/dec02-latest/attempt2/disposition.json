@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "preserved_superseded_not_final_evidence",
+  "source_commit": "52a42704d3701493c663d99e62b01e1ddd463b64",
+  "final_source_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+  "original_fixture_checks_passed": true,
+  "reason": "Independent review additionally found Python-finite thresholds can cast to0 or infinity in the state dtype. The final version explicitly rejects unrepresentable thresholds; two regression cases added. No original proof or raw result overwritten."
+}
