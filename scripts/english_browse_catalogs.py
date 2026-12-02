@@ -71,6 +71,11 @@ def _label_map(raw: str) -> dict[str, str]:
 
 
 _LABELS = _label_map("""
+生成式视觉任务求解 = Generative visual task solving
+零样本感知与推理 = Zero-shot perception and reasoning
+视觉提示工程 = Visual prompt engineering
+无权重更新的视频上下文学习 = Video in-context learning without weight updates
+生成骨干的任务适配 = Task adaptation of generative backbones
 有限表接纳认证 = Finite-table acceptance certification
 无放回confidence sequence = Without-replacement confidence sequences
 共享历史评分 = Shared historical evaluations

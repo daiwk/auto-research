@@ -44,8 +44,15 @@
 
 ## Google DeepMind
 
+- 2026-11-29 · [Video models are in-context learners](../../multimodal-models/2611.40122-video-icl/README.md)（`video-icl`）：论文在不更新权重、不训练 adapter、不改架构的条件下，向现成 Gemini Omni 1.1 和 Seedance 2.5 提供任务文字、query 图像或视频，以及一个或多个视觉示例。ICL 的操作性判据是上下文示例是否降低同一任务的误差，而非声称揭示了模型内部学习机制。示例既可能澄清输出格式，也可能帮助执行规则；仅凭更多 shot 的曲线，不能完全分离 task recognition 与 task learning。
+- 2026-07-28 · [Visual prompt engineering for video models](../../multimodal-models/2607.25537-visual-prompt-engineering/README.md)（`visual-prompt-engineering`）：同一个球与斜坡问题，抽象线稿和真实材质场景可能让视频模型表现不同。VIPE 不更新模型参数，而是把视觉输入当作可优化提示：构想编辑、执行图像编辑、可选保真筛选，再生成和评价视频。核心要求是对象对应、数量、布局和任务逻辑不变；更漂亮的图若改变碰撞关系，便不是原任务的有效改写。论文的主要贡献是该输入干预对推理的系统作用，不声称发明了所借用的图像编辑器或 ACE 框架。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- 2025-09-24 · [Video models are zero-shot learners and reasoners](../../multimodal-models/2509.20328-video-zero-shot/README.md)（`video-zero-shot`）：论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2025-07-18 · [Frozen Forecasting: A Unified Evaluation](../../multimodal-models/2507.13942-frozen-forecasting/README.md)（`frozen-forecasting`）：方法分别在冻结视觉表征上训练任务readout与latent diffusion，推理时用固定readout解码预测表征中的多种未来。§4.3说明两者可以同时训练，不要求固定串行顺序；冻结backbone不等于无需训练，readout与forecasting diffusion仍要训练。论文在4帧context后预测12帧，比较像素、深度、点轨迹和框轨迹。
 - 2025-02-20 · [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](../../reproductions/2502.14786-siglip2/README.md)（`siglip2`）：SigLIP 2 在 SigLIP 的 pairwise sigmoid loss 上组合 captioning pretraining、global-local self-distillation、masked prediction、在线数据筛选和 NaFlex 动态分辨率，改善语义、定位、 dense feature 与多语言公平性。
+
+## Google DeepMind; University of Toronto
+
+- 2026-07-10 · [Video Generation Models are General-Purpose Vision Learners](../../multimodal-models/2607.09024-genception/README.md)（`genception`）：GenCeption不是靠context示例给现成视频生成器临时指定新任务，而是对WAN2.1视频生成backbone做监督多任务后训练。核心是尽量保留原生VAE/text/DiT结构，把迭代生成改成单步感知，并把不同目标统一到可训练的表示与L2目标。只写RGB拼图或一个取负函数不能替代该已训练网络。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ## Harvard University
 

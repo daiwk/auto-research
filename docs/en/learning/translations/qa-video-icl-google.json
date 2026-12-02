@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/multimodal-models:video-icl/fixed-weights-not-finetuning": {
+      "source_sha256": "a5fccb33f9aac42e0d7df93a70dc40e712c112e347a5d5492931166716be7e6b",
+      "reviewed": true,
+      "fields": {
+        "question": "Does Video ICL adapt through weights or context?",
+        "answer": "The main experiments neither update commercial video-model weights nor train adapters. They supply input-output context examples and test lower task error. Examples may disambiguate formats or help execute rules; shot curves alone do not fully separate task recognition from task learning. Local color transforms do not supply that model capability.",
+        "example": "Teaching example: show two original/transformed pairs, then ask about a new image. Applying the known RGB formula creates GT, not a model that inferred the rule from demonstrations."
+      }
+    },
+    "qa/multimodal-models:video-icl/framewise-ratios-and-query-clusters": {
+      "source_sha256": "7a332d2486c1874c446b61e52b0c9f1587b4a30505581d1527dc4eed04404978",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not pool frames or independently resample attempts?",
+        "answer": "V2V divides each frame by its own no-op MSE before averaging; pooling denominators changes frame weights. Intervals jointly resample the same query cluster across all shot conditions, retaining every attempt, then apply Cousineau–Morey adjustment. Independent attempt resampling loses query correlation. Unbounded IQM and bounded/binary means are also not interchangeable.",
+        "example": "Teaching example: baseline MSEs100 and400 with prediction MSE100 yield62.5% from framewise ratios, versus40% when pooled. A difficult query must be repeated jointly across shots in bootstrap draws."
+      }
+    },
+    "qa/multimodal-models:video-icl/zero-shot-context-and-oracle-units": {
+      "source_sha256": "b10f67cafc228d7a7096ad6d422aed45a5e5923944316c4ddc2e691168200b23",
+      "reviewed": true,
+      "fields": {
+        "question": "What changes versus Video zero-shot, and is pass@10 comparable with oracle MSE?",
+        "answer": "Zero-shot supplies a task image and text without input-output demonstrations; this paper adds examples in context with unchanged weights. Pass@10 measures at-least-one-success coverage; oracle BoN averages per-query GT-normalized subset-minimum MSE. Different tasks and units cannot be ranked. Neither establishes a deployable best-video selector.",
+        "example": "Teaching example: one solved maze among ten makes pass@10 equal1. A20% minimum color-error bound is not80% maze accuracy and does not let a user select the best video without GT."
+      }
+    },
+    "qa/multimodal-models:video-icl/oracle-bound-and-unsupported-rounding": {
+      "source_sha256": "bcae5b9e9b1ce57c114d7e7216d4bee0c290638dadca22d84e2e81ca7e33addd",
+      "reviewed": true,
+      "fields": {
+        "question": "Why reject unsupported IQM counts and zero baselines, and isolate the oracle?",
+        "answer": "The source leaves nonintegral25% trimming and zero-baseline handling unspecified. Invented floor/fraction rules or epsilon would change the definition, so these are rejected; bounded/binary means need no multiple-of-four restriction. Oracle normalization is per query; m≤10 permits exact enumeration of at most252 subsets, followed by a query mean. GT stays in evaluation, without selected indices or Evolve. The full API campaign is high-cost review DONE, not a model run or synthetic ICL gain.",
+        "example": "Teaching example: six unbounded errors cannot imply trimming one or1.5 observations, but six binary errors admit an ordinary mean. A20% GT oracle bound is not a deployable20% outcome."
+      }
+    }
+  }
+}

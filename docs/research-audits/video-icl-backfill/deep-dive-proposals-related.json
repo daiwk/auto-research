@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "multimodal-models:video-zero-shot",
+      "target_card": "multimodal-models/generative-visual-task-solving",
+      "source_revisions": {
+        "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+        "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+      },
+      "english_source_revisions": {
+        "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+        "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "peer_membership_status": "root-approved two new formal members of newtopic;shared topic integration pending",
+      "comparison": {
+        "position": "不更新Veo权重，经任务图首帧与文字prompt生成视频，再做任务特定评分；七类定量任务与62类定性任务分开，oracle pass@10非已部署selector。",
+        "tradeoff": "不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。",
+        "sections": [
+          "背景与主要改动",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "固定生成器prompt与后训练感知分别改变什么",
+        "body": "零样本Veo研究通过prompt与生成过程求解视觉任务，API与任务后处理属于系统边界，oracle多采样不等于已部署selector。GenCeption则把监督信号写进共享DiT权重，dense表示与sparsetoken决定训练合同，单次前向不等于无训练。后续纯context ICL把示例放入输入而非梯度；VIPE编辑工具循环又改变任务表述。四者可比较信息与计算位置，不用不匹配结果排名。两篇本地均review-only，高成本终态，不造小核。",
+        "papers": [
+          "multimodal-models:video-zero-shot",
+          "multimodal-models:genception"
+        ]
+      },
+      "question": {
+        "id": "cross-video-icl-video-zero-shot",
+        "question": "本篇与GenCeption都输出视觉结果，区别只是调用次数吗？",
+        "answer": "不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。",
+        "example": "教学例：GenCeption用带深度标注数据更新DiT，即使推理只一次，也不是Veo的零样本prompt实验。",
+        "papers": [
+          "multimodal-models:video-zero-shot",
+          "multimodal-models:genception"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "multimodal-models:video-zero-shot",
+          "multimodal-models:genception"
+        ],
+        "source_revisions": {
+          "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+          "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+        },
+        "english_source_revisions": {
+          "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+          "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+        },
+        "summary": "固定生成器prompt与后训练感知分别改变什么。历史补录与高成本审查完成，不作新能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "review_only; noVeoAPI,taskdownload,generation,scorerorCPUproxy. Historical2025paper,not2026newrelease.",
+          "tradeoff": "No. This study prompts fixed Veo weights through generation. GenCeption supervised-post-trains WAN2.1 and uses a clean-latent,t=0,negative-velocity perception pass. Training,model access and evaluation differ,so unmatched results are not ranked."
+        },
+        "analysis": {
+          "title": "Fixed-generator prompting and post-trained perception change different things",
+          "body": "Zero-shot Veo uses prompts and generation;API/postprocessing remain system boundaries,and oracle multisampling is not deployed selection.GenCeption writes supervision into shared DiT weights,with dense representations and sparse tokens specifying its contract.One-pass inference is not training-free.Later pure-context ICL places examples in inputs rather than gradients;VIPE changes task presentation through tools.Compare where information and compute enter,not unmatched outcome tables.Both local entries are cost-terminal review-only,without proxy kernels."
+        },
+        "question": {
+          "question": "Is GenCeption different only in the number of calls?",
+          "answer": "No. This study prompts fixed Veo weights through generation. GenCeption supervised-post-trains WAN2.1 and uses a clean-latent,t=0,negative-velocity perception pass. Training,model access and evaluation differ,so unmatched results are not ranked.",
+          "example": "Teaching example: updating DiT with labeled depth is not zero-shot Veo prompting even if inference uses one pass."
+        },
+        "update": "Fixed-generator prompting and post-trained perception change different things. Historical backfill and cost review do not create new capability evidence."
+      }
+    },
+    {
+      "paper": "multimodal-models:genception",
+      "target_card": "multimodal-models/generative-visual-task-solving",
+      "source_revisions": {
+        "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+        "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+      },
+      "english_source_revisions": {
+        "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+        "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "peer_membership_status": "root-approved two new formal members of newtopic;shared topic integration pending",
+      "comparison": {
+        "position": "监督多任务后训练WAN2.1，以cleanlatent、t=0、负velocity单步感知；dense任务共享RGB/latentL2，sparse learnabletokens+MLP/outputL2；不是纯context ICL。",
+        "tradeoff": "不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。",
+        "sections": [
+          "背景与主要改动",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "单步推理不能抹掉监督适配与表示合同",
+        "body": "零样本Veo研究通过prompt与生成过程求解视觉任务，API与任务后处理属于系统边界，oracle多采样不等于已部署selector。GenCeption则把监督信号写进共享DiT权重，dense表示与sparsetoken决定训练合同，单次前向不等于无训练。后续纯context ICL把示例放入输入而非梯度；VIPE编辑工具循环又改变任务表述。四者可比较信息与计算位置，不用不匹配结果排名。两篇本地均review-only，高成本终态，不造小核。",
+        "papers": [
+          "multimodal-models:video-zero-shot",
+          "multimodal-models:genception"
+        ]
+      },
+      "question": {
+        "id": "cross-video-icl-genception",
+        "question": "单步感知是否证明比固定视频生成器的零样本方式更通用？",
+        "answer": "不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。",
+        "example": "教学例：有深度监督的单步模型误差更低，不证明它在从未训练过的新输出约定上比context示例更强。",
+        "papers": [
+          "multimodal-models:video-zero-shot",
+          "multimodal-models:genception"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "multimodal-models:video-zero-shot",
+          "multimodal-models:genception"
+        ],
+        "source_revisions": {
+          "multimodal-models:video-zero-shot": "bf0ea2b6f1b3207071547090d3b1cf879ffc8fd614643d514e4daf53290e389f",
+          "multimodal-models:genception": "176b8e9c33df1742d9d23f8eae6ef06e3626d3e626f3609afcdfdd52176ce49d"
+        },
+        "english_source_revisions": {
+          "multimodal-models:video-zero-shot": "80954276351b45013154357a31b4358801d0f1d04e52bf63dc1b53cc88da0ab0",
+          "multimodal-models:genception": "417458b14688967d82f7f8a3f45f47a767a990c63d1b842b63884ece0e15315d"
+        },
+        "summary": "单步推理不能抹掉监督适配与表示合同。历史补录与高成本审查完成，不作新能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "review_only; noDiT,VAE,tokenMLP,syntheticgenerator,lossproxy,checkpointorcapabilitymetric.",
+          "tradeoff": "No. GenCeption uses supervised adaptation,target encodings and sparse extensions for efficiency. Zero-shot Veo avoids that training but requires generation and task scoring. Unmatched models,data and protocols cannot rank generality."
+        },
+        "analysis": {
+          "title": "Single-pass inference does not erase supervision and representation contracts",
+          "body": "Zero-shot Veo uses prompts and generation;API/postprocessing remain system boundaries,and oracle multisampling is not deployed selection.GenCeption writes supervision into shared DiT weights,with dense representations and sparse tokens specifying its contract.One-pass inference is not training-free.Later pure-context ICL places examples in inputs rather than gradients;VIPE changes task presentation through tools.Compare where information and compute enter,not unmatched outcome tables.Both local entries are cost-terminal review-only,without proxy kernels."
+        },
+        "question": {
+          "question": "Does single-pass perception prove greater generality than a fixed video generator?",
+          "answer": "No. GenCeption uses supervised adaptation,target encodings and sparse extensions for efficiency. Zero-shot Veo avoids that training but requires generation and task scoring. Unmatched models,data and protocols cannot rank generality.",
+          "example": "Teaching example: lower depth error after depth supervision does not establish better adaptation to an unseen output convention."
+        },
+        "update": "Single-pass inference does not erase supervision and representation contracts. Historical backfill and cost review do not create new capability evidence."
+      }
+    }
+  ]
+}

@@ -24,6 +24,7 @@ TRACK_ANCHORS: dict[str, tuple[str, ...]] = {
     "foundation-model": (
         "language model", "transformer", "attention", "long context", "inference",
         "pretrain", "vision-language", "multimodal", "mixture of experts", "token",
+        "video model", "in-context learning", "visual prompt",
     ),
     "post-training": (
         "post-training", "preference optim", "reinforcement learning", "reward model",
@@ -40,6 +41,13 @@ METADATA_ONLY_REVIEW_SCOPES = frozenset({
     "historical_metadata_identity_date_scope_only", "identity_date_only", "metadata-only",
 })
 METADATA_ONLY_RESOLUTIONS = frozenset({"historical_first_publication", "historical_metadata_only"})
+CAPTURE_ONLY_SELECTION_DECISIONS = frozenset({
+    "not_selected_already_captured_old_v1_no_new_release",
+    "not_selected_no_new_in_window_event",
+    "not_selected_old_v1_no_new_method_or_release_event",
+    "already_captured", "already_seen_in_capture",
+})
+CAPTURE_ONLY_REPOSITORY_STATUSES = frozenset({"captured", "metadata-only", "seen-in-capture"})
 TERMINAL_EXCEPTION_RESOLUTIONS = frozenset({
     "not_reproduced_high_cost", "deferred_high_cost", "source_unavailable_archived",
     "source_exception_archived", "archived_unconfirmed_not_blocking",
@@ -64,6 +72,17 @@ def metadata_only_disposition(candidate: dict) -> bool:
     """
     if candidate.get("resolution") in TERMINAL_EXCEPTION_RESOLUTIONS:
         return False
+    capture_only = any(candidate.get(field) in CAPTURE_ONLY_SELECTION_DECISIONS
+                       for field in ("decision", "resolution"))
+    if capture_only:
+        # Preserve a genuine cost closure, including legacy prose-only cost
+        # decisions. Seeing the same capture again must not restart expensive
+        # experiments; a date/delta-only decision must not close an unreviewed
+        # method merely because its title or Methods were read.
+        if re.search(r"成本过高|not reproduced.{0,20}(?:cost|budget)|high[- ]cost",
+                     str(candidate.get("reason", "")), re.I):
+            return False
+        return True
     return (
         candidate.get("resolution") in METADATA_ONLY_RESOLUTIONS
         or candidate.get("review_scope") in METADATA_ONLY_REVIEW_SCOPES
@@ -133,6 +152,47 @@ def disposition_rank(candidate: dict) -> int:
     if substantive_review and explicit_decision:
         return 3
     return 1
+
+
+def audit_capture_exclusions(exclusions: Iterable[dict], repository_records: dict,
+                             followups: dict, *, require_accounted: bool = False) -> list[dict]:
+    """Reconcile explicit manual capture-only exclusions, not the recall pool.
+
+    Canonical catalog membership and substantive terminal records are separate
+    from a source page's selection decision. A named follow-up accounts for a
+    gap without declaring it reviewed, accepted or queued for implementation.
+    """
+    rows = []
+    for entry in exclusions:
+        if not metadata_only_disposition(entry):
+            continue
+        identity = entry.get("id", entry.get("arxiv_id"))
+        match = re.fullmatch(r"(\d{4}\.\d{4,5})(?:v[1-9]\d*)?", identity) if isinstance(identity, str) else None
+        if not match:
+            raise ValueError("capture exclusion requires a canonical arXiv identity")
+        identity = match.group(1)
+        known = repository_records.get(identity, {})
+        if known.get("catalogued") is True:
+            state = "catalogued_not_full_reproduction"
+        elif known.get("repository_status") == "reviewed" and (
+            known.get("review_disposition_rank", 0) >= 3
+            or known.get("full_experiment_resolution") in TERMINAL_EXCEPTION_RESOLUTIONS
+            or disposition_rank(known) >= 3
+        ):
+            state = "substantive_terminal_review"
+        else:
+            state = "needs_primary_review"
+        note = followups.get(identity)
+        if state == "needs_primary_review" and (not isinstance(note, str) or not note.strip()):
+            if require_accounted:
+                raise ValueError("unaccounted capture-only exclusion: " + identity)
+            note = None
+        rows.append({"id": identity, "source_decision": entry.get("decision"),
+                     "source_record": entry.get("source_record"), "state": state,
+                     "review_done": state != "needs_primary_review",
+                     "followup": note if state == "needs_primary_review" else None,
+                     "automatic_implementation_queue": False})
+    return rows
 
 
 def priority_organizations(candidate: dict) -> tuple[str, ...]:
@@ -237,6 +297,17 @@ def classify_candidate(track: str, candidate: dict) -> dict:
     industrial_evidence = tuple(anchor for anchor in INDUSTRIAL_EVIDENCE_ANCHORS if anchor in text)
     priority = priority_review_signal(candidate)
     production = bool(production_evidence_sources(candidate))
+    terminal_exception = (candidate.get("resolution") in TERMINAL_EXCEPTION_RESOLUTIONS
+                          or candidate.get("full_experiment_resolution") in TERMINAL_EXCEPTION_RESOLUTIONS
+                          or (candidate.get("repository_status") == "reviewed"
+                              and candidate.get("review_disposition_rank", 0) >= 3)
+                          or bool(re.search(r"成本过高|not reproduced.{0,20}(?:cost|budget)|high[- ]cost",
+                                            str(candidate.get("reason", "")), re.I)))
+    capture_only = (candidate.get("catalogued") is not True
+                    and candidate.get("repository_status") != "catalogued"
+                    and not terminal_exception
+                    and (metadata_only_disposition(candidate)
+                         or candidate.get("repository_status") in CAPTURE_ONLY_REPOSITORY_STATUSES))
     if candidate.get("revision_review_required"):
         bucket = "revision-fulltext-review"
         reason = "known paper revision requires independent full-text review; not a new v1"
@@ -246,9 +317,18 @@ def classify_candidate(track: str, candidate: dict) -> dict:
     elif candidate.get("repository_status") == "review-deferred":
         bucket = "review-deferred"
         reason = "retained deferral, not accepted implementation work; inspect recorded reason separately"
+    elif terminal_exception:
+        bucket = "already-closed"
+        reason = "substantive cost/source/scope closure retained; stale capture flags cannot reopen it"
+    elif candidate.get("catalogued") is True:
+        bucket = "already-closed"
+        reason = "canonical catalog membership supersedes stale capture flags; not a full reproduction claim"
     elif candidate.get("historical_review_required"):
         bucket = "priority-fulltext-review" if priority else "historical-fulltext-review"
         reason = "historical identity/date triage is not a completed method or cost review"
+    elif capture_only:
+        bucket = "priority-fulltext-review" if priority else "historical-fulltext-review"
+        reason = "previous capture or unchanged v1 is not catalog membership or method/cost closure"
     elif candidate.get("repository_status") == "selection-reviewed":
         if priority:
             bucket = "priority-fulltext-review"
@@ -282,6 +362,11 @@ def classify_candidate(track: str, candidate: dict) -> dict:
         reason = "single broad query hit without a track anchor in title or abstract"
     return {
         **candidate,
+        **({"historical_review_required": False, "capture_only_observation": False}
+           if (terminal_exception or candidate.get("catalogued") is True)
+           and not candidate.get("revision_review_required") else {}),
+        **({"historical_review_required": True, "capture_only_observation": True}
+           if capture_only else {}),
         "review_bucket": bucket,
         "review_reason": reason,
         "matched_track_anchors": list(anchors),

@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-02-video-icl-history-backfill",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_video_icl_backfill.py": "3d15b9ddcb02be0a41b25f8d969e984e103bfe410d0d9477497cee6b27a450c4",
+    "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+    "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+    "docs/research-audits/video-icl-backfill/preflight.json": "aebb6b121b926778351bc601e90b4fcfb23c51cbcdb03d3fa4f34c03f7eeb50d",
+    "src/auto_research/multimodal_models/video_icl.py": "96b64181eed6b69df3ce44a9e0cf34a7c53e96693ea804e1e486a014f712295d"
+  },
+  "code_commit": "f910f6a8f3bcf2e4cd55d8a8bf8ee92f776d6695",
+  "components": {
+    "video-icl": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "evolve_integrated": false,
+          "checks": {
+            "noop_is100_not_model_score": true,
+            "exact_target_is_zero": true,
+            "explicit_region_only": true,
+            "clustered_three_conditions": true,
+            "bounded_mean_not_iqm": true,
+            "oracle_upper_bound_only": true
+          },
+          "metrics": {
+            "fixture_noop_error_percent": 100.0,
+            "fixture_exact_error_percent": 0.0,
+            "fixture_oracle_n4_error_percent": 30.0,
+            "fixture_bootstrap_resamples": 199.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "evolve_integrated": false,
+          "checks": {
+            "noop_is100_not_model_score": true,
+            "exact_target_is_zero": true,
+            "explicit_region_only": true,
+            "clustered_three_conditions": true,
+            "bounded_mean_not_iqm": true,
+            "oracle_upper_bound_only": true
+          },
+          "metrics": {
+            "fixture_noop_error_percent": 100.0,
+            "fixture_exact_error_percent": 0.0,
+            "fixture_oracle_n4_error_percent": 30.0,
+            "fixture_bootstrap_resamples": 199.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "evolve_integrated": false,
+          "checks": {
+            "noop_is100_not_model_score": true,
+            "exact_target_is_zero": true,
+            "explicit_region_only": true,
+            "clustered_three_conditions": true,
+            "bounded_mean_not_iqm": true,
+            "oracle_upper_bound_only": true
+          },
+          "metrics": {
+            "fixture_noop_error_percent": 100.0,
+            "fixture_exact_error_percent": 0.0,
+            "fixture_oracle_n4_error_percent": 30.0,
+            "fixture_bootstrap_resamples": 199.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    }
+  },
+  "elapsed_seconds": 0.07661158312112093,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

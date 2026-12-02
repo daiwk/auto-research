@@ -1,0 +1,42 @@
+{
+  "topic": {
+    "id": "generative-visual-task-solving",
+    "title": "生成式视觉任务求解：零样本、提示与上下文学习",
+    "question": "生成视频模型怎样从内容生成转向感知与推理，推理时给示例和重新训练有什么区别？",
+    "takeaway": "先区分改变了什么：Video Zero-Shot用冻结模型与任务提示求解，VIPE改变任务输入图的视觉表示，Video ICL加入输入—输出示例但不更新权重，GenCeption则监督适配生成骨干为共享权重的多任务感知模型。它们可以组成研究路线，却不是同一训练预算或同一能力排行榜。",
+    "example": "让模型把一段视频改成指定色彩映射：文字指令是零样本条件，输入—输出示例可消除映射歧义，而为该任务更新参数已属于适配。三者应在相同query、预算和独立评价器下分别测量，不能把拿到目标图的oracle挑选当成可部署选择策略。",
+    "pitfall": "视频逼真不等于答案正确，更多示例也可能相互干扰。当前本地仅实现Video ICL的CPU变换与评测算术，未生成视频；四篇完整实验均因成本不复现。不能由教学数组、原文示例或oracle上界声称视觉推理能力已复现。",
+    "self_test": {
+      "question": "把多个示例拼进冻结视频模型与对生成骨干做任务微调，能否都记成无权重更新的ICL？",
+      "answer": "不能。必须分别记录上下文提供的信息、参数是否更新、推理接口和评价预算。微调适配不是无权重更新ICL，oracle利用目标筛选也不是模型自己推断任务。"
+    },
+    "start_here": ["multimodal-models:video-zero-shot", "multimodal-models:video-icl"],
+    "reading_order": "先读零样本论文理解视频作为通用输出空间，再读VIPE区分视觉提示设计，接着读Video ICL的示例、干扰和统计协议；最后用GenCeption检查任务适配的训练边界。",
+    "papers": []
+  },
+  "english": {
+    "title": "Generative visual task solving: zero-shot, prompting, and in-context learning",
+    "question": "How do video generators become perception and reasoning systems, and how do inference-time examples differ from training?",
+    "takeaway": "First identify the intervention. Video Zero-Shot uses frozen models and task prompts; VIPE changes the visual representation of task images; Video ICL adds input-output examples without weight updates; GenCeption supervises a generative backbone into a shared-weight multitask perceiver. These form a research direction, not one budget-matched capability leaderboard.",
+    "example": "For a prescribed video color mapping, a text instruction is a zero-shot condition, input-output examples can resolve mapping ambiguity, and parameter updates constitute adaptation. Measure these separately on the same queries with explicit budgets and an independent evaluator. Ground-truth oracle selection is not a deployable selection policy.",
+    "pitfall": "Visual realism is not task correctness, and additional examples can interfere. The local implementation only provides CPU transforms and evaluation arithmetic for Video ICL; it generates no videos. All four complete campaigns are not reproduced because of cost. Teaching arrays, paper examples, and oracle bounds do not establish reproduced visual reasoning ability.",
+    "reading_order": "Start with zero-shot video task solving, use VIPE to distinguish visual prompt design, then read Video ICL for examples, interference, and statistical protocols. Finish with GenCeption to examine the training boundary of task adaptation.",
+    "self_test": {
+      "question": "Are adding examples to a frozen video model and fine-tuning a generative backbone both weight-update-free ICL?",
+      "answer": "No. Track the information supplied in context, parameter updates, inference interface, and evaluation budget separately. Fine-tuning is not weight-update-free ICL, and selecting with target access is not the model inferring the task."
+    }
+  },
+  "deep_heading": {
+    "title": "视频生成器怎样成为视觉任务求解器",
+    "thesis": "零样本、视觉提示、上下文示例和任务训练改变不同变量；先核对参数更新与信息边界，再比较能力与成本。本地评价算术不能代替生成模型的成功。",
+    "axes": ["干预：任务文字、视觉表示、输入输出示例或参数更新", "信息：query、示例和仅评价器可见的目标", "证据：视频输出、任务误差、oracle上界或教学数组", "成本：推理次数、提示搜索与骨干适配训练"]
+  },
+  "english_deep_heading": {
+    "title": "How video generators become visual task solvers",
+    "thesis": "Zero-shot instructions, visual prompts, contextual examples, and task training change different variables. Establish parameter-update and information boundaries before comparing capability or cost. Local evaluation arithmetic cannot substitute for a successful video model.",
+    "axis_0": "Intervention: task text, visual representation, input-output examples, or parameter updates",
+    "axis_1": "Information: queries, demonstrations, and evaluator-only targets",
+    "axis_2": "Evidence: generated outputs, task errors, oracle bounds, or teaching arrays",
+    "axis_3": "Cost: inference calls, prompt search, and backbone adaptation"
+  }
+}

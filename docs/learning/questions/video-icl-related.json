@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "multimodal-models:video-zero-shot": {
+      "questions": [
+        {
+          "id": "video-output-not-demonstration",
+          "level": "basics",
+          "question": "任务结果是一段生成视频，为什么仍能研究感知，却不等于ICL？",
+          "answer": "视频像素可表达边缘、mask、对象或解题轨迹，所以能用任务判据评估；本篇只有任务图与文字，不给输入输出示例，权重也不变。感知输出媒介与是否上下文学习是不同轴。",
+          "example": "教学例：prompt让鸟变红形成mask是零样本任务要求；若另给猫图→红猫mask作为范例，才新增了示例条件。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心机制与评估边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "oracle-pass-ten-not-selector",
+          "level": "mechanism",
+          "question": "pass@10更高，为何不能当作部署后的十倍采样收益？",
+          "answer": "它表示多个生成中存在成功样本，由已知任务判据或人工评估事后识别；没有证明未知答案下的selector能选中。任务取帧/阈值/人工rating不同，API的prompt rewriter也属于黑箱系统。",
+          "example": "教学例：十个迷宫视频恰一条合法路径，oracle计成功；若部署时不知哪条合法，随机取一个仍只有十分之一机会。",
+          "source_sections": [
+            "核心机制与评估边界",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "prompt-vs-trained-perceiver",
+          "level": "comparison",
+          "question": "本篇与GenCeption都输出视觉结果，区别只是调用次数吗？",
+          "answer": "不是。这里固定Veo权重，通过生成与prompt解任务；GenCeption监督后训练WAN2.1，并在cleanlatent的t=0取负velocity实现单步感知。权重学习、可得模型与评价协议不同，不可直接排能力名次。",
+          "example": "教学例：GenCeption用带深度标注数据更新DiT，即使推理只一次，也不是Veo的零样本prompt实验。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "no-fake-pixel-core",
+          "level": "implementation",
+          "question": "为什么不写颜色替换或统一像素MSE作为本地核心？",
+          "answer": "这些不能替代Veo的生成/推理，也不能替代各任务评分。完整18384视频矩阵与闭源API成本明确超预算，终态review-only；小变换若仅检查格式，至多是接口例子，不能报能力复现。",
+          "example": "教学例：把输入所有非白像素涂红可能在某张图上像mask，却没有解决对象归属或新任务，不能计为Veo成功。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "multimodal-models:genception": {
+      "questions": [
+        {
+          "id": "post-training-not-pure-context",
+          "level": "basics",
+          "question": "GenCeption的通用任务接口为什么不表示零训练或纯ICL？",
+          "answer": "文字prompt在已经监督后训练的共享权重中选择目标任务。DiT、稀疏token与MLP经过学习；输入输出示例并非仅推理context。合成训练到真实数据的零样本泛化也仍发生在后训练之后。",
+          "example": "教学例：用合成人体法线监督训练再测试真实动物，是OOD迁移；不是第一次看到范例才在context学会法线编码。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "clean-zero-negated-velocity",
+          "level": "mechanism",
+          "question": "为何输入干净latent、固定t=0，还要取负输出？",
+          "answer": "原WAN RectifiedFlow约定预测v=epsilon−x0。GenCeption以cleaninput在t=0取一次DiT输出并取负，使表示更贴近目标latent后训练。不能把此符号与时间约定推广到任意epsilon-prediction模型。",
+          "example": "教学例：若底座输出的是epsilon而非velocity，机械取负不会自动得到目标图；必须核原预测参数化。",
+          "source_sections": [
+            "核心公式与训练合同"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "supervision-vs-fixed-generator",
+          "level": "comparison",
+          "question": "单步感知是否证明比固定视频生成器的零样本方式更通用？",
+          "answer": "不能。GenCeption换来效率的同时使用监督权重适配、统一编码与稀疏扩展；Veo零样本研究不做这些训练，但需多步生成与任务评分。没有共同模型、数据、训练与测试协议，不能据表格排名通用性。",
+          "example": "教学例：有深度监督的单步模型误差更低，不证明它在从未训练过的新输出约定上比context示例更强。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "rgb-wrapper-missing-network",
+          "level": "implementation",
+          "question": "只实现RGB目标编码和L2，为什么还不能复现GenCeption？",
+          "answer": "定义链路还需要训练后的VAE/DiT单步图、dense latent监督、相机raymap布局、稀疏token的RoPE与MLP，以及实际多任务数据。256TPU训练成本终态不复现，不能用伪latent或任务启发式填空。",
+          "example": "教学例：把6维raymap直接截成3维会丢信息；正确布局仍只解决数据表示，不产生训练好的几何预测器。",
+          "source_sections": [
+            "核心公式与训练合同",
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

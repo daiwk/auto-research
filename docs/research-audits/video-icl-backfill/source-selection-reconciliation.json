@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "explicit_manual_capture_exclusions_only",
+  "source_sha256": {
+    "docs/research-audits/dec02-latest/google-primary-selection.json": "7f7427fff150813d37f40ccb3c1aa108e6a164d0df22653e0c3f17424da6fb95"
+  },
+  "all_history_exhaustive": false,
+  "watermark_advanced": false,
+  "automatic_implementation_queue": false,
+  "records": [
+    {
+      "id": "2602.16301",
+      "source_decision": "not_selected_no_new_in_window_event",
+      "source_record": "docs/research-audits/dec02-latest/google-primary-selection.json#/exclusions/0",
+      "state": "needs_primary_review",
+      "review_done": false,
+      "followup": "Google historical method/cost disposition remains open. Prior Methods reading is retained, but a new-window exclusion is not historical closure. No automatic implementation or expensive retry.",
+      "automatic_implementation_queue": false
+    },
+    {
+      "id": "2611.40122",
+      "source_decision": "not_selected_already_captured_old_v1_no_new_release",
+      "source_record": "docs/research-audits/dec02-latest/google-primary-selection.json#/exclusions/1",
+      "state": "catalogued_not_full_reproduction",
+      "review_done": true,
+      "followup": null,
+      "automatic_implementation_queue": false
+    },
+    {
+      "id": "2607.06211",
+      "source_decision": "not_selected_old_v1_no_new_method_or_release_event",
+      "source_record": "docs/research-audits/dec02-latest/google-primary-selection.json#/exclusions/2",
+      "state": "needs_primary_review",
+      "review_done": false,
+      "followup": "Load-balancing domain/method eligibility remains unverified. Do not count as a confirmed qualifying omission, new December paper or completed method review. Bounded scope check only; no automatic intake.",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

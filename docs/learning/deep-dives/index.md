@@ -11,7 +11,7 @@ hide:
 
 每个子主题维护一张卡片。新论文进入后，更新对应卡片的比较或结论，并记录这次变化；不必再从头读整批论文。
 
-31 张精读卡片 · 1352 篇主题资料 · 按主题折叠
+32 张精读卡片 · 1356 篇主题资料 · 按主题折叠
 
 <details class="ar-deep-shelf"><summary>搜广推 · 7 张</summary>
 <div class="ar-deep-grid">
@@ -105,7 +105,7 @@ hide:
 </article>
 </div></details>
 
-<details class="ar-deep-shelf"><summary>多模态 · 3 张</summary>
+<details class="ar-deep-shelf"><summary>多模态 · 4 张</summary>
 <div class="ar-deep-grid">
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/alignment-interfaces/">多模态对齐到底对齐什么：向量、视觉接口还是证据依赖</a></h2>
@@ -121,6 +121,11 @@ hide:
 <h2><a href="multimodal-models/world-state-actions/">会预测下一幕，还不等于会行动或保持同一个世界</a></h2>
 <p>世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。</p>
 <p class="ar-learning-topic-meta">25 篇重点对照 · 22 个跨论文问答 · 2026-12-02</p>
+</article>
+<article class="ar-deep-tile">
+<h2><a href="multimodal-models/generative-visual-task-solving/">视频生成器怎样成为视觉任务求解器</a></h2>
+<p>零样本、视觉提示、上下文示例和任务训练改变不同变量；先核对参数更新与信息边界，再比较能力与成本。本地评价算术不能代替生成模型的成功。</p>
+<p class="ar-learning-topic-meta">4 篇重点对照 · 4 个跨论文问答 · 2026-12-02</p>
 </article>
 </div></details>
 

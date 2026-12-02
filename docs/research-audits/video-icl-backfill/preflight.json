@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-02-video-icl-history-backfill",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "video-icl": {"domain": "multimodal-models", "module": "multimodal_models/video_icl.py", "evaluation_tier": "l1_mechanism", "cuda": false}
+  },
+  "scope": "Synthetic RGB and explicit error-array controls only. No generated videos, semantic judges, provider calls or deployable oracle selection. The default statistical API uses9999 bootstrap replicates; short synthetic diagnostics explicitly use199."
+}

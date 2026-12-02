@@ -4,14 +4,14 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1352 entries from the shared research manifest. English write-ups available: 1352.
+The catalog lists 1356 entries from the shared research manifest. English write-ups available: 1356.
 
 ## Browse by domain
 
 - [Search, ads, recommendation, and LLM applications](recommendation.md): 355 catalog entries, 355 English write-ups
 - [Foundation models](foundation-models.md): 288 catalog entries, 288 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
-- [Multimodal models](multimodal-models.md): 37 catalog entries, 37 English write-ups
+- [Multimodal models](multimodal-models.md): 41 catalog entries, 41 English write-ups
 - [LLM post-training](post-training.md): 312 catalog entries, 312 English write-ups
 - [Agents](agent-research.md): 349 catalog entries, 349 English write-ups
 
@@ -31,6 +31,7 @@ The catalog lists 1352 entries from the shared research manifest. English write-
 - [Decoupled Visual On-Policy Self-Distillation](../../post-training/2611.40583-add-opd/README-en.md)
 - [Checking Scientific Citations with Antigravity](../../agent-research/google-deepmind-20261130-citation-antigravity/README-en.md)
 - [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README-en.md)
+- [Video models are in-context learners](../../multimodal-models/2611.40122-video-icl/README-en.md)
 - [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../foundation-models/2611.39870-mobilellm-r2/README-en.md)
 - [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../post-training/2611.39004-tap/README-en.md)
 - [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../../agent-research/2611.37957-multiverse-scoring/README-en.md)
@@ -889,6 +890,7 @@ The catalog lists 1352 entries from the shared research manifest. English write-
 - [ClockRoPE: Random Fourier Rotations for Temporal Routine Modeling](../../reproductions/2607.26369-clockrope/README-en.md)
 - [CAM-DF](../../agent-research/2607.27083-cam-df/README-en.md)
 - [ASARL: Autonomous Social-Aware Relevance Learning for QQ Search](../../reproductions/2607.26593-asarl/README-en.md)
+- [Visual prompt engineering for video models](../../multimodal-models/2607.25537-visual-prompt-engineering/README-en.md)
 - [UniMem](../../agent-research/2607.26017-unimem/README-en.md)
 - [TWICE: Two-Clock, Two-Window Learning for Long-Horizon Conversion Prediction in Online Advertising](../../reproductions/2607.25404-twice/README-en.md)
 - [Reward Guided Decoding for Generative Recommendation](../../reproductions/2607.25344-reward-guided-decoding/README-en.md)
@@ -961,6 +963,7 @@ The catalog lists 1352 entries from the shared research manifest. English write-
 - [RIPO](../../post-training/2607.10169-ripo/README-en.md)
 - [Multilingual Semantic Retrieval for Apple Music Search](../../reproductions/2607.10239-elise/README-en.md)
 - [ARMOR](../../post-training/2607.10481-armor/README-en.md)
+- [Video Generation Models are General-Purpose Vision Learners](../../multimodal-models/2607.09024-genception/README-en.md)
 - [TACO](../../post-training/2607.07976-taco/README-en.md)
 - [TurnOPD](../../agent-research/2607.05804-turn-opd/README-en.md)
 - [Turning Off-Policy Tokens On-Policy: A Plug-in Approach for Improving LLM Alignment](../../reproductions/2607.04728-sis/README-en.md)
@@ -1200,6 +1203,7 @@ The catalog lists 1352 entries from the shared research manifest. English write-
 - [Judging with Confidence: Calibrating Autoraters to Preference Distributions](../../post-training/2510.00263-probabilistic-autorater/README-en.md)
 - [DS-STAR: Data Science Agent via Iterative Planning and Verification](../../agent-research/2509.21825-ds-star/README-en.md)
 - [IntSR: An Integrated Generative Framework for Search and Recommendation](../../reproductions/2509.21179-intsr/README-en.md)
+- [Video models are zero-shot learners and reasoners](../../multimodal-models/2509.20328-video-zero-shot/README-en.md)
 - [OnePiece: Bringing Context Engineering and Reasoning to Industrial Cascade Ranking](../../reproductions/2509.18091-onepiece/README-en.md)
 - [An AI system to help scientists write expert-level empirical software (ERA)](../../agent-research/2509.06503-era-flat-puct/README-en.md)
 - [Deep Reinforcement Learning for Ranking Utility Tuning in the Ad Recommender System at Pinterest](../../reproductions/2509.05292-drl-put/README-en.md)
