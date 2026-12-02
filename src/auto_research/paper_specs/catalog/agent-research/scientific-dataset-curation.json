@@ -36,6 +36,7 @@
   ],
   "priority": "P0",
   "implementation_status": "deferred_high_cost",
+  "deferral_reason": "成本过高，不复现（审查 DONE）；12项benchmark、1036篇论文及多模型/skill对照含真实付费API和人工评分，本地仅资料审查。",
   "component_implemented": false,
   "local_operator": null,
   "local_command": null,

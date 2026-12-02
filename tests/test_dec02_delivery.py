@@ -61,6 +61,7 @@ def test_eight_selected_reviews_are_not_eight_today_or_full_reproductions():
     for row in scope["papers"]:
         assert row["full_experiment_status"] == "not_reproduced_high_cost"
         assert row["full_experiment_review_done"] is row["review_done"] is True
+        assert "不复现（审查 DONE）" in row["deferral_reason"]
         assert row["automatic_retry"] is row["automatic_implementation_queue"] is False
         assert row["full_capability_reproduced"] is row["requires_gpu_validation"] is False
         page = ROOT / "docs" / row["detail_path"]

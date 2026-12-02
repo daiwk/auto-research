@@ -66,6 +66,8 @@ def main():
         stable_id = arxiv.group() if arxiv else row["key"]
         if row["full_experiment_status"] != "not_reproduced_high_cost" or row["full_experiment_review_done"] is not True:
             raise ValueError("terminal full-campaign cost scope changed")
+        if "不复现（审查 DONE）" not in row.get("deferral_reason", ""):
+            raise ValueError("explicit terminal full-campaign reason required")
         if any(row.get(k) is not False for k in ("requires_gpu_validation", "promotion_eligible", "evolve_integrated", "automatic_retry", "automatic_implementation_queue")):
             raise ValueError("GPU/promotion/retry scope changed")
         page = ROOT / "docs" / row["detail_path"]
