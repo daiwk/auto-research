@@ -732,6 +732,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "post-training:suffice",
+          "position": "延迟应用summary，在原历史采三步参考后缀，再于压缩历史仅评分同样动作；按动作token均值再平均的loglikelihood差奖励summary，分组归一化并分离outcome与budget。",
+          "tradeoff": "不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -855,6 +866,14 @@
           "papers": [
             "agent-research:memory-descendant",
             "agent-research:memgpt"
+          ]
+        },
+        {
+          "title": "局部summary奖励不等于judge纠错或事实证明",
+          "body": "SuffiCE的延迟应用让参考后缀来自原历史，再用压缩历史评分同样动作，提供summary局部兼容性而非外部正确标签。动作内均值、窗口均值、跨轨迹组归一化及仅兼容性clip都改变梯度归因。AutoCompact的judge直接修正三个字段后执行，监督来源不同。正likelihood差不证明summary正确，字符串或手工logprob代理不证明编码能力。八H100训练终态高成本，保留review-only。",
+          "papers": [
+            "post-training:suffice",
+            "agent-research:autocompact"
           ]
         }
       ],
@@ -1018,9 +1037,19 @@
             "agent-research:memory-descendant",
             "agent-research:memgpt"
           ]
+        },
+        {
+          "id": "cross-dec02-suffice",
+          "question": "SuffiCE 是 AutoCompact 的 judge 修正版吗？",
+          "answer": "不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。",
+          "example": "教学例：judge能直接改正summary里的地点；SuffiCE只有参考行动概率差，不产生正确地点文本。",
+          "papers": [
+            "post-training:suffice",
+            "agent-research:autocompact"
+          ]
         }
       ],
-      "updated": "2026-11-30",
+      "updated": "2026-12-02",
       "reviewed_papers": [
         "agent-research:cache-engineering",
         "agent-research:tokenworth",
@@ -1089,7 +1118,8 @@
         "agent-research:memfolder",
         "agent-research:memlife",
         "agent-research:dualpm",
-        "agent-research:memory-descendant"
+        "agent-research:memory-descendant",
+        "post-training:suffice"
       ],
       "updates": [
         {
@@ -1359,6 +1389,18 @@
             "agent-research:memgpt": "468b0f83c09cf59f74f1961de490d034f5f454baae55fa2a36fcb391aa4407f3"
           },
           "summary": "MemGPT管分层容量与取回，本篇管派生状态有效性。可检索不等于正确，证书充分也不保证真实检索与source audit。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "post-training:suffice",
+            "agent-research:autocompact"
+          ],
+          "source_revisions": {
+            "post-training:suffice": "7b4ff91314d7c154f45d1947c403218f3c7b8f07eda746b5f55e0eacd902f0bc",
+            "agent-research:autocompact": "386048334384abcc2c181378b6344a5ec65a822875b817a27c02c3f5ed375555"
+          },
+          "summary": "局部summary奖励不等于judge纠错或事实证明。CPU局部机制与review-only不作模型能力证据。"
         }
       ]
     },
@@ -4678,6 +4720,34 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:scientific-dataset-curation",
+          "position": "真实LLM科学数据整理结合schema确认、全文/补充材料解析和逐字段provenance；本地仅资料与完整成本结案，不自创评分器或便宜提取Agent。",
+          "tradeoff": "完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。",
+          "sections": [
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "agent-research:citation-antigravity",
+          "position": "只实现已核引用的全文资格筛选、1-based层级证据索引与原文quote精确解析；L0接口，不执行检索、metadata真假判断、归因或NLI。",
+          "tradeoff": "完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "agent-research:branchcert",
+          "position": "共享均匀无放回任务序与parent首次付费缓存，以七财富混合CS和冻结历史残差支持任意停时的具名接纳/全部排除。",
+          "tradeoff": "不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -4802,6 +4872,30 @@
           "papers": [
             "post-training:hybrid-certified",
             "agent-research:certified-selective-eval"
+          ]
+        },
+        {
+          "title": "字段F1与请求级success不能偷换分母",
+          "body": "MultiVerse的完整case判定要求所有适用verifier可评分且通过，Curator则按字段/记录与人工GT匹配。两者都需要覆盖与缺失说明，但衡量单位不同。Curator无skill的Neon/Astra因refusal只平均11项，而with-skill平均12项，因此不能把条形差当纯skill因果收益。provenance准确也只证明源文本定位，不自动修复规范值的条件选择或GT本身错误。本地保留review-only，避免把未完整公开的匹配容差与LLM读取替换成自创fuzzy规则。",
+          "papers": [
+            "agent-research:scientific-dataset-curation",
+            "agent-research:multiverse-scoring"
+          ]
+        },
+        {
+          "title": "证据出处合同不是逻辑支持性合同",
+          "body": "AlphaProof Code把获批规格、所有传递依赖和新内核重放纳入验收。Citation Checker的gate只是决定哪些外部已核paper值得获取全文，层级坐标则让模型不能自由编写原文quote。两者都限制不可信生成，但保证对象不同：quote精确不等于claim被蕴含，更不等于形式安全性质。L0仅核同一claim的两个flag、1-based坐标与原段空白；不制造bibliography匹配、NLI或新引用真假结论。",
+          "papers": [
+            "agent-research:citation-antigravity",
+            "agent-research:alphaproof-code"
+          ]
+        },
+        {
+          "title": "固定表任意停时证书不同于历史类别底线",
+          "body": "BranchCert把有限任务表的总差判决与读取成本分开：共享随机顺序和parent缓存减少重复付费，混合CS在任意停时控制错误，+H只在先冻结的合法残差范围内改善效率。TAME用start/record守住类别底线，且另有fresh/iid或bit-only信息条件。即使两者都接纳改进，一个不自动满足另一个的数据或保护合同。CPU表回调没有模型编辑，也不制造独立能力证据。",
+          "papers": [
+            "agent-research:branchcert",
+            "agent-research:tame"
           ]
         }
       ],
@@ -4967,9 +5061,39 @@
             "post-training:hybrid-certified",
             "agent-research:certified-selective-eval"
           ]
+        },
+        {
+          "id": "cross-dec02-scientific-dataset-curation",
+          "question": "Dataset Curator的F1能与MultiVerse完整case成功率直接比较吗？",
+          "answer": "不能。前者按领域字段/记录匹配，后者按所有适用verifier的请求级合取，且缺失分母不同。报告无skill的Neon和Astra还有11而非12个benchmark均值，不能把分母变化当纯skill收益。",
+          "example": "教学例：少抽一条记录损伤recall，而少一次DB评分在MultiVerse可能变unscored；不是同一种失败。",
+          "papers": [
+            "agent-research:scientific-dataset-curation",
+            "agent-research:multiverse-scoring"
+          ]
+        },
+        {
+          "id": "cross-dec02-citation-antigravity",
+          "question": "坐标quote通过与AlphaProof Code的获批规格证明通过有什么不同？",
+          "answer": "quote接口只保证返回给定源句/段而未改写；AlphaProof Code还需内核、获批规格与传递依赖一致性。文字出现不能证明它蕴含claim，更不等于安全性质获证。",
+          "example": "教学例：证据句写着未观察到效应，索引能正确返回该句，但这不支持有效的claim。",
+          "papers": [
+            "agent-research:citation-antigravity",
+            "agent-research:alphaproof-code"
+          ]
+        },
+        {
+          "id": "cross-dec02-branchcert",
+          "question": "BranchCert 和 TAME 都接纳改进，能直接互换保证吗？",
+          "answer": "不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。",
+          "example": "教学例：某候选平均改善却损害一个类别，BranchCert若未把类别列为目标可接纳；TAME类别底线仍可拒绝。",
+          "papers": [
+            "agent-research:branchcert",
+            "agent-research:tame"
+          ]
         }
       ],
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "reviewed_papers": [
         "agent-research:physical-engineering-exam",
         "agent-research:scope-replay",
@@ -5025,7 +5149,10 @@
         "agent-research:multiverse-scoring",
         "agent-research:ids",
         "agent-research:tame",
-        "post-training:hybrid-certified"
+        "post-training:hybrid-certified",
+        "agent-research:scientific-dataset-curation",
+        "agent-research:citation-antigravity",
+        "agent-research:branchcert"
       ],
       "updates": [
         {
@@ -5275,6 +5402,50 @@
             "agent-research:certified-selective-eval": "4c92b23970fc4ef39d114d11c69df0fe8556fb651ed38e70b25c9b67084eb89f"
           },
           "summary": "精确尾概率、样本独立性与保判决停时分别成立。 CPU机制/统计重放不作模型能力证据。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "agent-research:scientific-dataset-curation",
+            "agent-research:multiverse-scoring"
+          ],
+          "source_revisions": {
+            "agent-research:scientific-dataset-curation": "e8364c36113aed810d752333242bb40247e0b83c840cd8b134b02bd339727cc1",
+            "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4"
+          },
+          "english_source_revisions": {
+            "agent-research:scientific-dataset-curation": "a0dcaffcb0954d313a1abcc6cc0bbecf504eb27b48c1149ba400412c192dc6e9",
+            "agent-research:multiverse-scoring": "368a247829cf3d39dab8a99c72a8198383b3da9ce193028d2419d42c08a4adb9"
+          },
+          "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "agent-research:citation-antigravity",
+            "agent-research:alphaproof-code"
+          ],
+          "source_revisions": {
+            "agent-research:citation-antigravity": "11c63552363630c194be61c2d9db29dc2fe613b43bbbfc18252e80aaa05c5118",
+            "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
+          },
+          "english_source_revisions": {
+            "agent-research:citation-antigravity": "fc8b8808fb286c5ac54ce6a2065634e28784f4a6b08f6fe760ca56f53e63754b",
+            "agent-research:alphaproof-code": "e0f54c5a165b85a41d9e1bbb351bc071bfc9fe8fbe2723b3c1991e5a82900cf9"
+          },
+          "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "agent-research:branchcert",
+            "agent-research:tame"
+          ],
+          "source_revisions": {
+            "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5",
+            "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+          },
+          "summary": "固定表任意停时证书不同于历史类别底线。CPU局部机制与review-only不作模型能力证据。"
         }
       ]
     }

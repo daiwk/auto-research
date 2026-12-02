@@ -36,6 +36,7 @@
 | 低资源语音翻译评测 | [NaijaS2ST: A Multi-Accent Benchmark for Speech-to-Speech Translation in Low-Resource Nigerian Languages](../multimodal-models/2604.16287-naijas2st/README.md) | Mila - Quebec AI Institute，2026-04-17 | 未复现（高成本资料） |
 | 音视频文化理解评测 | [AVMeme Exam: A Multimodal Multilingual Multicultural Benchmark for LLMs' Contextual and Cultural Knowledge and Thinking](../multimodal-models/2601.17645-avmeme-exam/README.md) | Columbia University，2026-01-25 | `avmeme-exam` |
 | 图文联合生成与奖励后训练 | [Unified Text-Image Generation with Weakness-Targeted Post-Training](../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) | FAIR at Meta SuperIntelligence Labs，2026-01-07 | 未复现（仅研究资料） |
+| 未来轨迹与分布评测 | [Frozen Forecasting: A Unified Evaluation](../multimodal-models/2507.13942-frozen-forecasting/README.md) | Google DeepMind，2025-07-18 | `frozen-forecasting` |
 | 高效视觉 token 压缩 | [SmolVLM: Redefining small and efficient multimodal models](../reproductions/2504.05299-smolvlm/README.md) | Hugging Face，2025-04-07 | `smolvlm` |
 | 对比预训练与自蒸馏 | [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](../reproductions/2502.14786-siglip2/README.md) | Google DeepMind，2025-02-20 | `siglip2` |
 | 跨模态对齐与检索 | [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../multimodal-models/2305.14725-ameli/README.md) | Virginia Tech，2023-05-24 | 未复现（仅研究资料） |

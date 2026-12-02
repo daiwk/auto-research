@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：评测采样、读出与可靠性
 
-[基础模型](index.md) / 132 个问题 · 33 篇论文
+[基础模型](index.md) / 136 个问题 · 34 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">132 个问题 · 33 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">136 个问题 · 34 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:spanner" data-paper-title="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers 基础模型 No institutional affiliation stated on fixed-v1 first page; name/email only 2026-11-30 相近输出既可能来自权重继承，也可能只是蒸馏；直接逐元素比较又受 residual 旋转、head/neuron 置换与不同层数影响。Spanner 从 attention 和 MLP 构造五种不变量，在固定共享 token 坐标投影，再比较层 fingerprint 张成空间。它是去除部分对称性后的伪度量：距离零不意味着两模型相同，更不证明相同能力或法律上的来源关系。 完整模型 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1：在调用者提供的小矩阵上实际构造五种不变量与层空间投影。无权重下载、tokenizer 导入或模型能力实验；不是谱系审计结论。完整模型 campaign 成本过高，不复现（审查 DONE）。fold_linear 只执行调用者给定的真实架构线性折叠，不自动识别任意 checkpoint；shared_token_coordinates 中心化；attention_fingerprint/mlp_fingerprint 实际构造全部五项；  权重谱系 对称不变量 共享token层span 基础模型 能力证据：评测采样、读出与可靠性 SPANNER 距离为零，为什么不等于两个模型完全相同？ 它有意忽略部分保持功能的权重对称性，并比较层span而非逐层身份。不同权重/重复层可有同一投影；零距离不是相同能力、唯一parent或法律归因证明。 教学例：复制一层的fingerprint不会改变span，其角距离仍为零，但层数已经不同。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-spanner-7b6d5838" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b0a5555c8a09b2dc">SPANNER 距离为零，为什么不等于两个模型完全相同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aspanner">Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · No institutional affiliation stated on fixed-v1 first page; name/email only</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它有意忽略部分保持功能的权重对称性，并比较层span而非逐层身份。不同权重/重复层可有同一投影；零距离不是相同能力、唯一parent或法律归因证明。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：复制一层的fingerprint不会改变span，其角距离仍为零，但层数已经不同。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41556v1">原论文</a> · <a href="../../../../foundation-models/2611.41556-spanner/">实现解读</a> · <a href="#qa-b0a5555c8a09b2dc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:spanner" data-paper-title="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers 基础模型 No institutional affiliation stated on fixed-v1 first page; name/email only 2026-11-30 相近输出既可能来自权重继承，也可能只是蒸馏；直接逐元素比较又受 residual 旋转、head/neuron 置换与不同层数影响。Spanner 从 attention 和 MLP 构造五种不变量，在固定共享 token 坐标投影，再比较层 fingerprint 张成空间。它是去除部分对称性后的伪度量：距离零不意味着两模型相同，更不证明相同能力或法律上的来源关系。 完整模型 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1：在调用者提供的小矩阵上实际构造五种不变量与层空间投影。无权重下载、tokenizer 导入或模型能力实验；不是谱系审计结论。完整模型 campaign 成本过高，不复现（审查 DONE）。fold_linear 只执行调用者给定的真实架构线性折叠，不自动识别任意 checkpoint；shared_token_coordinates 中心化；attention_fingerprint/mlp_fingerprint 实际构造全部五项；  权重谱系 对称不变量 共享token层span 基础模型 能力证据：评测采样、读出与可靠性 为何要五种不变量、无迹化和固定共同 token 坐标，而不直接比较 QK？ attention和MLP的输入、输出与混合方向携带不同信息；无迹化去除各向同性部分，再通过共同E/U投影跨宽度比较。逐不变量归一化后比较两类层span直和，单个QK或每对任意token坐标不是该伪度量。 教学例：两模型residual宽度不同，原QK矩阵尺寸不匹配；相同共享token数量的EFE转置矩阵仍能处于同一坐标空间。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-21b8ad46f54a6d46">为何要五种不变量、无迹化和固定共同 token 坐标，而不直接比较 QK？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aspanner">Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · No institutional affiliation stated on fixed-v1 first page; name/email only</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>attention和MLP的输入、输出与混合方向携带不同信息；无迹化去除各向同性部分，再通过共同E/U投影跨宽度比较。逐不变量归一化后比较两类层span直和，单个QK或每对任意token坐标不是该伪度量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两模型residual宽度不同，原QK矩阵尺寸不匹配；相同共享token数量的EFE转置矩阵仍能处于同一坐标空间。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41556v1">原论文</a> · <a href="../../../../foundation-models/2611.41556-spanner/">实现解读</a> · <a href="#qa-21b8ad46f54a6d46">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:spanner" data-paper-title="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers 基础模型 No institutional affiliation stated on fixed-v1 first page; name/email only 2026-11-30 相近输出既可能来自权重继承，也可能只是蒸馏；直接逐元素比较又受 residual 旋转、head/neuron 置换与不同层数影响。Spanner 从 attention 和 MLP 构造五种不变量，在固定共享 token 坐标投影，再比较层 fingerprint 张成空间。它是去除部分对称性后的伪度量：距离零不意味着两模型相同，更不证明相同能力或法律上的来源关系。 完整模型 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1：在调用者提供的小矩阵上实际构造五种不变量与层空间投影。无权重下载、tokenizer 导入或模型能力实验；不是谱系审计结论。完整模型 campaign 成本过高，不复现（审查 DONE）。fold_linear 只执行调用者给定的真实架构线性折叠，不自动识别任意 checkpoint；shared_token_coordinates 中心化；attention_fingerprint/mlp_fingerprint 实际构造全部五项；  权重谱系 对称不变量 共享token层span 基础模型 能力证据：评测采样、读出与可靠性 SPANNER 和 SeeSE3 的几何分数能作为同一种能力排序吗？ 不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。 教学例：一个模型继承权重但丢失视觉任务性能，谱系仍近；SeeSE3探针可能变差，二者并不矛盾。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-dd61484093750b8c">SPANNER 和 SeeSE3 的几何分数能作为同一种能力排序吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aspanner">Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · No institutional affiliation stated on fixed-v1 first page; name/email only</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一个模型继承权重但丢失视觉任务性能，谱系仍近；SeeSE3探针可能变差，二者并不矛盾。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41556v1">原论文</a> · <a href="../../../../foundation-models/2611.41556-spanner/">实现解读</a> · <a href="#qa-dd61484093750b8c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:spanner" data-paper-title="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers 基础模型 No institutional affiliation stated on fixed-v1 first page; name/email only 2026-11-30 相近输出既可能来自权重继承，也可能只是蒸馏；直接逐元素比较又受 residual 旋转、head/neuron 置换与不同层数影响。Spanner 从 attention 和 MLP 构造五种不变量，在固定共享 token 坐标投影，再比较层 fingerprint 张成空间。它是去除部分对称性后的伪度量：距离零不意味着两模型相同，更不证明相同能力或法律上的来源关系。 完整模型 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1：在调用者提供的小矩阵上实际构造五种不变量与层空间投影。无权重下载、tokenizer 导入或模型能力实验；不是谱系审计结论。完整模型 campaign 成本过高，不复现（审查 DONE）。fold_linear 只执行调用者给定的真实架构线性折叠，不自动识别任意 checkpoint；shared_token_coordinates 中心化；attention_fingerprint/mlp_fingerprint 实际构造全部五项；  权重谱系 对称不变量 共享token层span 基础模型 能力证据：评测采样、读出与可靠性 本地精确 dense token 展开为什么既有保真部分又不能宣称千模型审计完成？ 小词表可直接精确算五种投影和Gram伪逆，保留定义机制；没有真实checkpoint/tokenizer导入、TensorSketch或谱系标签。随机矩阵不提供真实parent证据，作者千模型耗时还排除了下载。 教学例：六个共享token的矩阵能测head置换不变性，却不能判定Hub模型实际继承自谁。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-24c20f0bcd2a4795">本地精确 dense token 展开为什么既有保真部分又不能宣称千模型审计完成？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aspanner">Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · No institutional affiliation stated on fixed-v1 first page; name/email only</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>小词表可直接精确算五种投影和Gram伪逆，保留定义机制；没有真实checkpoint/tokenizer导入、TensorSketch或谱系标签。随机矩阵不提供真实parent证据，作者千模型耗时还排除了下载。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：六个共享token的矩阵能测head置换不变性，却不能判定Hub模型实际继承自谁。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41556v1">原论文</a> · <a href="../../../../foundation-models/2611.41556-spanner/">实现解读</a> · <a href="#qa-24c20f0bcd2a4795">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:pairwise-eprocess-ranking" data-paper-title="Sample Efficient Ranking of Language Models Using Pairwise Comparisons" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Sample Efficient Ranking of Language Models Using Pairwise Comparisons 基础模型 Google Research 2026-11-26 LLM排名同时决定比较哪两个模型、用哪个prompt收集偏好。本文对一对模型维护两个方向的e-process；预测器只用prompt文本及已观察历史提出有区分力的问题，真实标注才更新证据。排序器请求比较，误差预算按估计难度分配。偏好可能循环，因此保证针对同一排序器在真实两两胜者下的输出，不是全局最优排行榜。 成本过高，不复现（审查 DONE）。诊断中显式给定的概率和小型排序比较器仅为算术测试，绝非模型评估结果。CPU L1 数值机制诊断；不调用LLM预测器或人工标注服务，不声称复现完整排行榜。active_proposal执行Eq8–10；PairwiseState执行Eq4/11/12；allocate_error实现Eq17；cached_mergesort缓存无序对并保留返回方向。预测器仅收到已经观察的history；judge独立提供被采样prompt的标签。组件不实现Gemini预测、embedding/BLR、真实模型响应生成或人类评分。  主动评测 序贯检验 错误预算 模型排名 基础模型 能力证据：评测采样、读出与可靠性 它是在训练更强的LLM，还是节省评测观察？ 是在固定模型之间主动收集偏好，用e-process判断方向，再提供给排序器。改变的是测谁、问哪题及何时停止，不是模型参数。 教学例：先比较两款模型更能区分的数学题，不会让任何一款模型学会新数学。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
 <span id="paper-foundation-models-pairwise-eprocess-ranking-acd137eb" class="ar-learning-paper-anchor"></span>

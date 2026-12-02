@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-12-01 · 69 篇主题资料 / 21 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-02 · 71 篇主题资料 / 23 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -46,6 +46,8 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor](../../../post-training/2611.32810-epro/README.md) · [原始来源](https://arxiv.org/abs/2611.32810v1)<br>章节：核心公式、与已有方法的关系、结果、负控与边界 | 从旧执行锚点按训练分布变化transport中心，结合old-training下log-ratio方差与outward-only软衰减；importance和gate在反传时冻结。CPU执行full-vocab和附B head-tail公式，不运行执行引擎或RL。 | RSC在固定behavior下用独立auxiliary动作估计center并加reverse-KL；EPRO使center随transport变化，再按分布移动衰减outward更新。固定behavior校正、预测执行策略和实际执行误差是不同对象，不能把两者都简化成reward减均值。没有共同LLM训练测量，不比较能力。 |
 | [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../../post-training/2611.39004-tap/README.md) · [原始来源](https://arxiv.org/abs/2611.39004v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 标准化后用softmin重加权随机结局低尾；本地只执行组公式与真实采样的合成二臂bandit。 | Safety as a Budget校准平均约束控制通道并保留dual尺度，TAP没有预算控制器；风险偏好与约束校准不同。 |
 | [Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL](../../../post-training/2607.01490-fade/README.md) · [原始来源](https://arxiv.org/abs/2607.01490v2)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 以batch成功率和熵的独立EMA调度难度指数与失败质量，逐prompt均值不变；本轮无实现。 | GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 |
+| [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../../../post-training/2611.41417-no-reset/README.md) · [原始来源](https://arxiv.org/abs/2611.41417v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、同主题比较与边界、完整实验与成本决定 | 持久历史状态分布、六场景续段与下游平均奖励；同prefill跨位置token加权中心，无标准差归一化；本轮review-only。 | GRPO同题组内z-score不能直接替代该baseline；prefill-only已恢复大部分准确率，下游信用单独效果只有有限证据。 |
+| [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../../post-training/2611.41862-sampler-replay/README.md) · [原始来源](https://arxiv.org/abs/2611.41862v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 前向重放sampler记录而反向沿trainer图，保留bit与恒等Jacobian，提供真实expert选择重放、全词表SC梯度等价及detach的最大层余弦ATW。 | 只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。 |
 
 </div>
 
@@ -146,6 +148,18 @@ EPRO Eq.2通过mu0*pi_current/pi0归一化构造当前执行策略预测；当le
 GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。成功率EMA决定梯度集中在哪个solve-rate区域，熵EMA决定失败权重，不能把当前batch成功率替代逐题均值。更高entropy target也可能导致rank-1更新集中；pass@1与长预算多样性需分别检验。本轮仅固定v2方法审查，没有把新SWE表当算法新首发或声称完成全部版本差分；64/256GPU及32GB300完整实验终态不复现。
 
 对照来源：[fade](../../../post-training/2607.01490-fade/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### 先固定状态分布与对照，再解释跨任务信用
+
+GRPO按同题回答的组内均值和标准差构造相对优势；No Reset把优化单位放到固定prefill后的多场景续段，跨位置共享token加权baseline并把未来平均局部奖励加入当前场景。SWE仓库每题仍重置，GAIA2应用状态才完全传递，状态定义不能由方法名称代替。作者prefill-only对照恢复大部分准确率，因此总收益不等于下游信用的因果效果；β=.85对1区间重叠。当前完整25K H200 GPU-hour配置成本终态不复现，也不做公式核；既有GRPO候选动作诊断与本篇持久Agent能力没有可比的本地分数。
+
+对照来源：[no-reset](../../../post-training/2611.41417-no-reset/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### 前向代理、score中心化与信赖约束不可混写
+
+Sampler Replay让前向跟随sampler记录、反向沿trainer图；logits-only在全词表q冻结时等价SC梯度而非loss数值。RSC还包含TIS加权、辅助估计与独立KL约束；状态重放和ATW既不替代KL，也不获得无偏保证。应分别审前向位置、Jacobian、估计器系数与信赖偏置。CPU负控证明这些局部数学性质，不证明量化RLVR返回或跨机器传输可行。
+
+对照来源：[sampler-replay](../../../post-training/2611.41862-sampler-replay/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -321,9 +335,37 @@ GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。�
 
     对照来源：[fade](../../../post-training/2607.01490-fade/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
 
+### 同样称critic-free，为什么不能把GRPO的逐题标准化直接搬进Seq-RL？ {#cross-cross-dec02-no-reset}
+
+??? note "展开答案与例子"
+
+    **答案：** Seq-RL在同prefill的多个续段和位置上按生成token数加权一个baseline，优势不除标准差，且奖励包含后续场景平均值。逐题标准化会改变中心和信用尺度；critic-free只说明没有独立critic，不说明两个更新相同。
+
+    **教学例子：** 教学例：长场景9个token、奖励1和短场景1个token、奖励0，Seq-RL中心为0.9而非等权0.5；此计算不等于运行持久会话。
+
+    对照来源：[no-reset](../../../post-training/2611.41417-no-reset/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### logits replay 等价 Score Centering，是否就等价完整 RSC？ {#cross-cross-dec02-sampler-replay}
+
+??? note "展开答案与例子"
+
+    **答案：** 只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。
+
+    **教学例子：** 教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。
+
+    对照来源：[sampler-replay](../../../post-training/2611.41862-sampler-replay/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-02** · 前向代理、score中心化与信赖约束不可混写。CPU局部机制与review-only不作模型能力证据。
+
+涉及：[sampler-replay](../../../post-training/2611.41862-sampler-replay/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
+
+**2026-12-02** · 新增持久状态与多场景信用的区别，并以prefill-only控制限制因果归因。固定v1只读审查；完整训练成本过高，不复现（审查DONE），无小核、模型或能力测量。旧workshop精确日期与全文差分另记检索例外。
+
+涉及：[no-reset](../../../post-training/2611.41417-no-reset/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
 
 **2026-12-01** · GRPO以组内标准化给相对优势；FADE不等于固定时间衰减或固定安全penalty，两个在线信号各有作用。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
 
@@ -389,7 +431,7 @@ GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。�
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 69 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 71 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -462,6 +504,8 @@ GRPO的组内中心化/标准化与FADE的难度和符号双轴合同不同。�
 - [EPRO: Robust Policy Optimization Through an Imperfect Execution-Policy Predictor](../../../post-training/2611.32810-epro/README.md)
 - [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../../post-training/2611.39004-tap/README.md)
 - [Don&#x27;t Let Gains FADE: Breaking Down Policy Gradient Weights in RL](../../../post-training/2607.01490-fade/README.md)
+- [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../../../post-training/2611.41417-no-reset/README.md)
+- [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../../post-training/2611.41862-sampler-replay/README.md)
 
 </details>
 

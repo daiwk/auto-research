@@ -11,7 +11,7 @@ hide:
 
 每个子主题维护一张卡片。新论文进入后，更新对应卡片的比较或结论，并记录这次变化；不必再从头读整批论文。
 
-31 张精读卡片 · 1344 篇主题资料 · 按主题折叠
+31 张精读卡片 · 1352 篇主题资料 · 按主题折叠
 
 <details class="ar-deep-shelf"><summary>搜广推 · 7 张</summary>
 <div class="ar-deep-grid">
@@ -82,7 +82,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="foundation-models/evaluation-and-evidence/">能力证据：准确打分、节省观测与解释预测</a></h2>
 <p>先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。</p>
-<p class="ar-learning-topic-meta">25 篇重点对照 · 23 个跨论文问答 · 2026-12-01</p>
+<p class="ar-learning-topic-meta">26 篇重点对照 · 24 个跨论文问答 · 2026-12-02</p>
 </article>
 </div></details>
 
@@ -120,7 +120,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/world-state-actions/">会预测下一幕，还不等于会行动或保持同一个世界</a></h2>
 <p>世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。</p>
-<p class="ar-learning-topic-meta">24 篇重点对照 · 21 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">25 篇重点对照 · 22 个跨论文问答 · 2026-12-02</p>
 </article>
 </div></details>
 
@@ -134,7 +134,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="post-training/policy-optimization/">同一个GRPO名字之外：优势尺度、裁剪单位与训推失配</a></h2>
 <p>GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。</p>
-<p class="ar-learning-topic-meta">21 篇重点对照 · 17 个跨论文问答 · 2026-12-01</p>
+<p class="ar-learning-topic-meta">23 篇重点对照 · 19 个跨论文问答 · 2026-12-02</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="post-training/reward-and-credit/">奖励从哪里来，信用才该分到哪里</a></h2>
@@ -168,7 +168,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="agent-research/memory-and-skills/">经验进入长期系统前，要解决存取、价值与准入</a></h2>
 <p>MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，CMP 管效用如何识别；Voyager 把成功程序变技能，VaG 管技能进入库的风险，SkillRise 用后续任务检验整理价值。存得下、相关、合法和能帮助未来，是四个不同问题。 EMMA再把结构化记忆分配给controller、agent与skill，按失败scope限制单次编辑及下一次实际使用义务。</p>
-<p class="ar-learning-topic-meta">19 篇重点对照 · 16 个跨论文问答 · 2026-11-30</p>
+<p class="ar-learning-topic-meta">20 篇重点对照 · 17 个跨论文问答 · 2026-12-02</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="agent-research/tools-and-collaboration/">从会调用到能交付：工具接口、可靠性与协作合同</a></h2>
@@ -188,7 +188,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="agent-research/evaluation-and-reliability/">评测追问四件事：完成了、稳健吗、靠什么、花多少</a></h2>
 <p>GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。</p>
-<p class="ar-learning-topic-meta">19 篇重点对照 · 16 个跨论文问答 · 2026-12-01</p>
+<p class="ar-learning-topic-meta">22 篇重点对照 · 19 个跨论文问答 · 2026-12-02</p>
 </article>
 </div></details>
 

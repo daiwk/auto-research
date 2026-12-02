@@ -163,6 +163,10 @@
 
 - [Learning to Learn from Language Feedback with Social Meta-Learning](../2602.16488-social-meta-learning/README.md)（`social-meta-learning`）：SML 把静态题目改成 teacher–student 多轮互动。Teacher 持有额外知识或验证结果，student 只看公开对话，逐步提问或修正答案。
 
+### 上下文压缩与行为保持
+
+- [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../2611.41420-suffice/README.md)（`suffice`）：长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H' 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## 其他
 
 ### preference-and-alignment
@@ -505,6 +509,7 @@
 
 ### Agentic RL 与教师调度
 
+- [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../2611.41417-no-reset/README.md)（`no-reset`）：逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [Stabilizing On-Policy Targeted Guidance in Agentic Reinforcement Learning](../2611.05266-targeted-guidance/README.md)（`targeted-guidance`）：标量RL奖励只能强化已有可探索行为，难以告诉Agent“怎样修正一种此前几乎不会的工具格式/沟通风格”。本文把每个criterion的文本反馈放在出错的Agent turn之前，同一策略在反馈条件下成为stop-gradient教师；学生仍在自己的实际历史上学习。
 - [CORD: Conflict-Aware Optimization for Joint RL and Distillation in Agents](../2610.29965-cord/README.md)（`cord`）：任务奖励和教师指导提供不同信号，直接相加会让相反的梯度互相抵消。CORD 不替换 GRPO 或 OPD 的目标，而是明确选择一个 **protected objective**，最小修改另一个梯度。
 - [MultiAgent-OPD: End-to-End Training of Hierarchical Multi-Agent Systems with On-Policy Distillation](../2610.23234-multiagent-opd/README.md)（`multiagent-opd`）：层级团队的最终答案能监督Leader，却难以判断Searcher的检索、总结是否真正有效。MultiAgent-OPD先在较简单的Searcher–Answerer流程训练教师，再从**相同的基础checkpoint重新开始**训练共享参数的Leader–Searcher–Answerer团队。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -543,6 +548,10 @@
 
 - [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../2611.39004-tap/README.md)（`tap`）：用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。
 - [Safety as a Budget: Calibrating the Control Channel of Constrained GRPO for Vision-Language Models](../2611.16628-safety-budget-cgrpo/README.md)（`safety-budget-cgrpo`）：给 GRPO 增加安全预算并不足够：scorer 分数的均值偏差会使 dual controller 读错约束，且对已加权总奖励作组内标准化可能消掉 multiplier 的梯度尺度。本文拆成两条通道：原始概率保留 base reward 的组内排序；用独立 judge 在**训练轨迹**上拟合的单调校准映射，只服务于 penalty 与预算控制。
+
+### 训练推理一致性
+
+- [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../2611.41862-sampler-replay/README.md)（`sampler-replay`）：RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。
 
 ## 训推一致性与高效 rollout
 

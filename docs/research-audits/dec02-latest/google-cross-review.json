@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "reviewer": "independent_other_agent",
+  "reviewed_source_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+  "scope": "Two Google CPU cores,CN/EN writeups,eight authored bilingual questions,and two same-topic deep comparisons. Scientific Dataset Curator review-only primary review is outside this cross-review scope.",
+  "reviews": [
+    {
+      "identity": "multimodal-models:frozen-forecasting",
+      "module": "src/auto_research/multimodal_models/frozen_forecasting.py",
+      "module_sha256": "7c311a0322582314954353f6d00e210f2d4daec523236ab5adb2e0fbf00595db",
+      "primary_sources": [
+        {
+          "path": ".cache/dec02-latest/google/2507.13942v2.html",
+          "sha256": "2269122195e1c4197d20d663feded8c276af8a0a60c8d80f8c56852c8162edf1"
+        },
+        {
+          "path": ".cache/dec02-latest/google/2507.13942v2.pdf",
+          "sha256": "e09062e77e4deacdcfe376a43d06130837c4df01a3ead1fdd81bc8503edf8720"
+        },
+        {
+          "path": ".cache/dec02-latest/google/representations4d-release.patch",
+          "sha256": "3e6f32e22ad90127302554aa76f85d598c59c483449f0043a25abe5a276d1209"
+        },
+        {
+          "path": ".cache/dec02-latest/google/representations4d-readme.md",
+          "sha256": "cf7d685517dd7455edd68afb9761e139f745a4df165d0005ec1ae79a3ebe7870"
+        }
+      ],
+      "primary_read_scope": "fixed v2 §3.3,§4.3,Appendix0.A.1/Table7; author release patch file inventory and README; not every architecture implementation or full appendix",
+      "mathematical_and_boundary_checks": [
+        "Unbiased sample covariance uses n-1/m-1, not population normalization.",
+        "Return FD²/squared Gaussian W2, not an extra scalar square root.",
+        "Symmetric PSD sandwich has the product-square-root trace, including singular covariance; no ridge added.",
+        "Task-output coordinates, not Inception embeddings;12-frame full-visibility filtering excludes rather than imputes.",
+        "Exactly10 supplied metrics perexample; temporal variance precedes averaging all other axes. Population normalization for descriptive sample/time variance is explicitly local convention, distinct from FD covariance.",
+        "No encoder,diffusion,readout or RGB preprocessing is invented; supplied synthetic trajectories are L1 statistics, not forecasts."
+      ],
+      "must_fix_open": [],
+      "readme_sha256": "521fa53cdf796c5eab1cbf4a747c1af78a1cf6405d6c6df8b31aa0daa084fcba",
+      "english_readme_sha256": "d08f2e5de86fc6ba8f9cf892054be1811fe56523857c318149d253e676c1415b",
+      "authored_questions_reviewed": 4,
+      "english_QA_unit_fingerprints_verified": true,
+      "same_topic_deep_content_reviewed": true,
+      "peer_documents_read": {
+        "docs/foundation-models/2611.35119-scale4d/README.md": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb",
+        "docs/foundation-models/2611.35119-scale4d/README-en.md": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
+      },
+      "same_topic_comparison_boundary": "Weight/native metric geometry or formal proof is not replaced by forecasting statistics/source occurrence; incompatible metrics are not ranked.",
+      "figure_visually_reviewed": true,
+      "figure_sha256": "982efabdf2fdeac0b406c741e4132f28a503d96867ba2ff4b5ca625a5525f740",
+      "conclusion": "Pass for declared isolated CPU statistical/interface scope; not a full capability reproduction."
+    },
+    {
+      "identity": "agent-research:citation-antigravity",
+      "module": "src/auto_research/agent_research/citation_antigravity.py",
+      "module_sha256": "71ed4a0ac750599de6d4a7f4eb21269385ba4316e57721ca5647f496d3b6954f",
+      "primary_sources": [
+        {
+          "path": ".cache/dec02-latest/google/whitepaper-citation-checking.pdf",
+          "sha256": "77fdcffc318b6acb56bc3ab3dc7f3f31948a4150660ac3aa34c1b37daadc7ef2"
+        },
+        {
+          "path": ".cache/dec02-latest/google/science-code-receipts.json",
+          "sha256": "268466cca9d2d0b0028875cb5a89ea58f167b52167fb582f3a9d734dd787a1e7"
+        }
+      ],
+      "primary_read_scope": "official report pp5–6, completeFigure2; author-source availability receipts; no unavailable method-specific source invented",
+      "mathematical_and_boundary_checks": [
+        "External CORRECT/MINOR_INCONSISTENCY paper status plus one same-claim conjunction of both explicit flags. Separate claims cannot donate one flag each.",
+        "Zero checkable claims,MAJOR,SKIPPED and nonpaper resources do not enter this retrieval path.",
+        "Bibliography excluded before1-based inorder section/paragraph/sentence indexing.",
+        "Paragraph raw whitespace retained;sentence spans must be ordered verbatim source spans;quotes resolve exact fullsentence/paragraph,not generated approximations.",
+        "L0 consumes already verified statuses and segmented text; no extraction,web matching,NLI,SUPPORTED truth or semantic capability exists.",
+        "Immutable factory-produced index prevents ordinary mutation, but source correctness and segmentation remain external obligations."
+      ],
+      "must_fix_open": [],
+      "readme_sha256": "11c63552363630c194be61c2d9db29dc2fe613b43bbbfc18252e80aaa05c5118",
+      "english_readme_sha256": "fc8b8808fb286c5ac54ce6a2065634e28784f4a6b08f6fe760ca56f53e63754b",
+      "authored_questions_reviewed": 4,
+      "english_QA_unit_fingerprints_verified": true,
+      "same_topic_deep_content_reviewed": true,
+      "peer_documents_read": {
+        "docs/agent-research/alphaproof-code/README.md": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e",
+        "docs/agent-research/alphaproof-code/README-en.md": "e0f54c5a165b85a41d9e1bbb351bc071bfc9fe8fbe2723b3c1991e5a82900cf9"
+      },
+      "same_topic_comparison_boundary": "Weight/native metric geometry or formal proof is not replaced by forecasting statistics/source occurrence; incompatible metrics are not ranked.",
+      "figure_visually_reviewed": true,
+      "figure_sha256": "8ea8467fabf6ebe30ecc55662f731e365b1da68c4beba535686070e0d932403f",
+      "conclusion": "Pass for declared isolated CPU statistical/interface scope; not a full capability reproduction."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "documentation",
+      "status": "resolved",
+      "identity": "multimodal-models:frozen-forecasting",
+      "finding": "Initial prose implied mandatory readout-then-diffusion serial training; v2 §4.3/Table7 allows parallel training with stopped gradients.",
+      "resolution": "Document owner changed both languages to independent/readout+diffusion training that may run simultaneously; no frozen code changed."
+    }
+  ],
+  "must_fix_open": [],
+  "test_review": {
+    "path": "tests/test_dec02_google_components.py",
+    "sha256": "9d123793d8c82862f9ff0d9d72deab10415808ad503f89b6d5de02017c09e73a",
+    "reviewed_oracles": [
+      "noncommuting2D covariance closedform",
+      "unbiased1D covariance FD²=2",
+      "singular/translationFD",
+      "10sample/direction/missing12frame controls",
+      "sameclaim gate conjunction",
+      "1based coordinates/raw whitespace/fabricatedquote rejection"
+    ],
+    "executed_tests_by_this_reviewer": false,
+    "reason": "Inspected source/oracles and primary formulas; root owns unified frozen execution. No duplicate formal diagnostics or metrics generated."
+  },
+  "model_or_data_downloads": 0,
+  "paid_api_calls": 0,
+  "execution_source_changed_by_this_reviewer": false,
+  "full_capability_experiments_reproduced": false,
+  "watermark_advanced": false
+}

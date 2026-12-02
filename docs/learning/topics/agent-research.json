@@ -132,7 +132,8 @@
         "agent-research:memfolder",
         "agent-research:memlife",
         "agent-research:dualpm",
-        "agent-research:memory-descendant"
+        "agent-research:memory-descendant",
+        "post-training:suffice"
       ]
     },
     {
@@ -466,7 +467,10 @@
         "agent-research:multiverse-scoring",
         "agent-research:ids",
         "agent-research:tame",
-        "post-training:hybrid-certified"
+        "post-training:hybrid-certified",
+        "agent-research:scientific-dataset-curation",
+        "agent-research:citation-antigravity",
+        "agent-research:branchcert"
       ]
     }
   ]

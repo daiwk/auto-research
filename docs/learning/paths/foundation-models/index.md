@@ -35,7 +35,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="evaluation-and-evidence/">能力证据：评测采样、读出与可靠性</a></h2>
 <p>怎样确认高分来自目标能力，而非语言、输入顺序、读出方式或统计偏差？</p>
-<p class="ar-learning-topic-meta">132 个问题 · 33 篇论文</p>
+<p class="ar-learning-topic-meta">136 个问题 · 34 篇论文</p>
 </article>
 </div>
 

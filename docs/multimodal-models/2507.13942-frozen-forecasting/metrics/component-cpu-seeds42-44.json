@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "method": "frozen-forecasting",
+  "manifest_ref": "multimodal-models:frozen-forecasting",
+  "dataset": {
+    "id": "synthetic:dec02-frozen-forecasting-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:7c311a0322582314954353f6d00e210f2d4daec523236ab5adb2e0fbf00595db",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "checks": {
+        "unbiased_fd_translation_identity": true,
+        "identical_distributions_zero": true,
+        "ten_samples_per_example": true,
+        "metric_direction_respected": true,
+        "partial_trajectories_excluded": true,
+        "time_axis_not_feature_axis": true
+      },
+      "metrics": {
+        "fixture_translation_fd_squared": 6.0,
+        "fixture_temporal_variance": 11.916666666666666
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "checks": {
+        "unbiased_fd_translation_identity": true,
+        "identical_distributions_zero": true,
+        "ten_samples_per_example": true,
+        "metric_direction_respected": true,
+        "partial_trajectories_excluded": true,
+        "time_axis_not_feature_axis": true
+      },
+      "metrics": {
+        "fixture_translation_fd_squared": 6.000000000000007,
+        "fixture_temporal_variance": 11.916666666666666
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "checks": {
+        "unbiased_fd_translation_identity": true,
+        "identical_distributions_zero": true,
+        "ten_samples_per_example": true,
+        "metric_direction_respected": true,
+        "partial_trajectories_excluded": true,
+        "time_axis_not_feature_axis": true
+      },
+      "metrics": {
+        "fixture_translation_fd_squared": 6.0,
+        "fixture_temporal_variance": 11.916666666666666
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "fixture_temporal_variance": 11.916666666666666,
+    "fixture_translation_fd_squared": 6.000000000000003
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+    "accelerator": "CPU",
+    "artifact_path": "docs/multimodal-models/2507.13942-frozen-forecasting/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec02_latest_components.py": "dab0a2b9b7d971b44696f35475acd4c9df776391ab79b388be71762126e783ef",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec02-latest/preflight.json": "0701965051a04c79660a137b7a917a737596abe51c0b3f06a1518e28262a9adb",
+      "src/auto_research/agent_research/branchcert.py": "8b4ecf02a01eac2fc49623ca6dcc274919b207dd4d1aabf6f98f9b48dfcbd9c0",
+      "src/auto_research/foundation_models/spanner.py": "4ade27036feabff3fbb43092523185b1375dbf06211a8df6945368361e1cb4f0",
+      "src/auto_research/post_training/sampler_replay.py": "71ccef028c9837444bd3b830c8f76c140e28203795370b78d9c2fa789e9bcd1b",
+      "src/auto_research/agent_research/citation_antigravity.py": "71ed4a0ac750599de6d4a7f4eb21269385ba4316e57721ca5647f496d3b6954f",
+      "src/auto_research/multimodal_models/frozen_forecasting.py": "7c311a0322582314954353f6d00e210f2d4daec523236ab5adb2e0fbf00595db"
+    },
+    "dataset_fingerprint": "sha256:d8ba62e616e46464022dbf0da37ff067c235a8de6597c8edb89da75026d1fd47",
+    "raw_runner_artifact_sha256": "23a6c21aba951485c47cb63d63f17fb7479c3c087760993ad65f06ff028555bb"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "reviews": [
+    {
+      "identity": "agent-research:branchcert",
+      "paper_url": "https://arxiv.org/abs/2611.41181v1",
+      "published_at": "2026-11-30T13:37:08Z",
+      "reviewed_version": "v1",
+      "announced_on": "2026-12-01",
+      "source_url": "https://arxiv.org/html/2611.41181v1",
+      "source_sha256": "3e5472c1c9a509e88ffaff27475791dabeb46f4517712759c040c1f9c52d5053",
+      "source_capture": ".cache/dec02-latest/other/2611.41181-html.html",
+      "pdf_source_url": "https://arxiv.org/pdf/2611.41181v1",
+      "pdf_sha256": "5f78e0e25ffa757d8205408073c669179e2ae37c9aa4fba7718e291fa3de65e9",
+      "read_scope": "Fixed-v1 definitions/Eqs1–4,7/Algorithm2, guarantee, implementation and cost sections; authorREADME and page1 affiliations; complete Figure1 p2. Not every proof page.",
+      "scope": "CPU L1 full finite-table certificate core: shared without-replacement order, lazy first-payment cache, exact intervals, seven wealth mixtures over integer totals, persistent crossing masks, alpha/(2K) and alpha/(2Q), frozen Eq.3 history and Algorithm2 scheduling. Supplied binary callbacks only, no program/model proposer or generation.",
+      "cost_basis": "Six Qwen3.5-9B chains × eight rounds × 27000 cells; live Granite4.2-8B and up-to-12-round loops use one H100 per loop, up to108000 acceptance cells plus extra evaluation. Author H200 full-table rounds2385/3212s; certificate paths1735–2448s and12–25million output tokens. Not local timing.",
+      "code_status": "作者代码可访问，MIT code / CC BY 4.0 records；独立公式实现，未复制上游源。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true,
+        "provenance": "agent-research/2611.41181-branchcert/assets/provenance.json"
+      },
+      "source_revisions": {
+        "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5",
+        "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+      },
+      "english_source_revisions": {
+        "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a",
+        "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
+      },
+      "executed_source_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+      "raw_run": "docs/research-audits/dec02-latest/raw-cpu.json",
+      "tests": "49 targeted tests passed across three CPU kernels after14 regressions; formal frozen5component execution recorded by root. Earlier proof/raw retained inattempt1 andattempt2. No full model experiment.",
+      "independent_review_repair": "Root fixed exact/statistical recheck after every newly paid parent cell before charging child; last-budget-cell regressions added. Initial raw/proof preserved, newsourcefreeze."
+    },
+    {
+      "identity": "foundation-models:spanner",
+      "paper_url": "https://arxiv.org/abs/2611.41556v1",
+      "published_at": "2026-11-30T16:28:26Z",
+      "reviewed_version": "v1",
+      "announced_on": "2026-12-01",
+      "source_url": "https://arxiv.org/html/2611.41556v1",
+      "source_sha256": "f6ddc0f8c7d0a90f449a739abf366b7486cbc8ff13b48395f1dc1ebf0948ebcb",
+      "source_capture": ".cache/dec02-latest/other/2611.41556-html.html",
+      "pdf_source_url": "https://arxiv.org/pdf/2611.41556v1",
+      "pdf_sha256": "7c7290718b508fd0a3d0edcd8d5a7cb2b08148bb9ae7d575e234f63634e4809c",
+      "read_scope": "Fixed-v1 §2 invariant/normalization/shared-token/Gram equations,§3.2 training clock,benchmarks/Table18; authorREADME and firstpage; completeFigure1 p7. Not a replication of every model audit.",
+      "scope": "CPU L1 five actual weight invariants, traceless common-token projection, per-invariant normalization and direct-sum layer-span projector angle on supplied small matrices. Exact dense token coordinates replace TensorSketch without approximation at this size; no checkpoint/tokenizer importer or actual lineage/capability audit.",
+      "cost_basis": "Table18: about58s and48MB per8B fingerprint,3.9ms perpair,16.7L40S hours for1000×8B matrix excluding weight downloads. Historical author$30 estimate, not current price/local measurement. Multiple architectures/checkpoints make full corpus expensive on oneA100/A30 orMac.",
+      "code_status": "作者仓库MIT；模型权重另有许可证，本轮未下载。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 7,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true,
+        "provenance": "foundation-models/2611.41556-spanner/assets/provenance.json"
+      },
+      "source_revisions": {
+        "foundation-models:spanner": "99a99ba6b6a8ace6b2f8a0e867cd7d49ef3cab7eeb5f6d3bcace2ea8cf215e38",
+        "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a"
+      },
+      "english_source_revisions": {
+        "foundation-models:spanner": "4d1b7837fb335cd51455c1360b54da868b1bacfafba4e1eeebcf313705779dc3",
+        "foundation-models:seese3": "f6b880f81b43b34f2aefc4e87881c8f69396bba3f56a34e2f7dde458d9174973"
+      },
+      "executed_source_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+      "raw_run": "docs/research-audits/dec02-latest/raw-cpu.json",
+      "tests": "49 targeted tests passed across three CPU kernels after14 regressions; formal frozen5component execution recorded by root. Earlier proof/raw retained inattempt1 andattempt2. No full model experiment."
+    },
+    {
+      "identity": "post-training:sampler-replay",
+      "paper_url": "https://arxiv.org/abs/2611.41862v1",
+      "published_at": "2026-11-30T18:45:22Z",
+      "reviewed_version": "v1",
+      "announced_on": "2026-12-01",
+      "source_url": "https://arxiv.org/html/2611.41862v1",
+      "source_sha256": "07998ebbfc6ad519e7fc690b5c9c6cb725773e10ebb39dbab17fab03d330c0fb",
+      "source_capture": ".cache/dec02-latest/other/2611.41862-html.html",
+      "pdf_source_url": "https://arxiv.org/pdf/2611.41862v1",
+      "pdf_sha256": "e20ae845b8c905ac928b2984285c2e8b8c62070ca9a87e2bcddd6ceee2f30e2f",
+      "read_scope": "Fixed-v1 §3 replay/SC/ATW,experimental/system-cost sections,authorREADME/replay documentation,firstpage affiliations; completeFigure1 p2. Not all appendix tables.",
+      "scope": "CPU L1 bit-preserving STE replay, actual supplied-expert recorded routing with differentiable trainer gates, token loss/full-vocabulary SC gradient equivalence, detached max-layer ATW. No vLLM, quantization, checkpoints, rollout, rewards or transport; ATW is heuristic, not unbiasedness certification.",
+      "cost_basis": "Multiple0.6B/4B/30B mismatch/task arms and3seeds. Author docs/replay.md: Qwen3-4B Sokoban600steps ~24h on4H100. Hidden records ~197/387GiB per4096/8192-token step; paper ~370GiB at batch256 is configuration-specific. Qwen3-30B-A3B up to800steps. Not local timing.",
+      "code_status": "作者仓库可访问，未核到项目级许可证；独立公式实现，未复制上游源。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true,
+        "provenance": "post-training/2611.41862-sampler-replay/assets/provenance.json"
+      },
+      "source_revisions": {
+        "post-training:sampler-replay": "2a16140f3d0e4e3964c7449c9d960fffae44f5bdb029a9d230cbda6d5deffced",
+        "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+      },
+      "english_source_revisions": {
+        "post-training:sampler-replay": "79f4d46e4de044f772c1d1faf1e11f23296f54b20d4d6e778dd66fe87b53b39b",
+        "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
+      },
+      "executed_source_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+      "raw_run": "docs/research-audits/dec02-latest/raw-cpu.json",
+      "tests": "49 targeted tests passed across three CPU kernels after14 regressions; formal frozen5component execution recorded by root. Earlier proof/raw retained inattempt1 andattempt2. No full model experiment.",
+      "independent_review_repair": "Finite-extreme cosine overflow repaired using scale-stable cosine; dtype-unrepresentable ATW thresholds andlogprob/loss rejected. Added float32/64 extreme,BF16,intermediateATW,threshold andshape/alignment regressions. Earlier raw/proof preserved inattempt1/attempt2,newsourcefreeze."
+    },
+    {
+      "identity": "post-training:suffice",
+      "paper_url": "https://arxiv.org/abs/2611.41420v1",
+      "published_at": "2026-11-30T15:37:05Z",
+      "reviewed_version": "v1",
+      "announced_on": "2026-12-01",
+      "source_url": "https://arxiv.org/html/2611.41420v1",
+      "source_sha256": "a72a7915048e052e9d993551029aec79f4736050e3aff1c3d4c4e1c79a19690b",
+      "source_capture": ".cache/dec02-latest/other/2611.41420-html.html",
+      "pdf_source_url": "https://arxiv.org/pdf/2611.41420v1",
+      "pdf_sha256": "74cb3adaa0629206679adfbc9be74c4f229bf477ba1b5df3f9bf358164af00c0",
+      "read_scope": "Fixed-v1 first-page affiliations,deferred application/suffix equations,grouped advantages/clipping,experimental configuration andFigure1 p2; upstream unavailable responses preserved.",
+      "scope": "Review-only method/cost documentation. Deferred application, scoring-only same-action replay, mean-of-action-token-means, summary-only local reward, group normalization and separate clipping documented. No hand-made logprob loss proxy or model substitute.",
+      "cost_basis": "EightH100 perexperiment,150steps,16tasks×8rollouts perstep,Qwen3-4B/Qwen2.5-7B andmultiplebenchmark/ablation arms. Published configuration, not local measured runtime. Long trajectory generation/rescoring and training exceed oneA100/A30 orMac.",
+      "code_status": "正文声明作者代码链接，但本轮repo/readme/tree均不可用；未核实可访问发布/许可证，不称已验证开源。",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "figure_review": {
+        "figure": "Figure 1",
+        "page": 2,
+        "complete_caption_preserved": true,
+        "visually_reviewed": true,
+        "provenance": "post-training/2611.41420-suffice/assets/provenance.json"
+      },
+      "source_revisions": {
+        "post-training:suffice": "7b4ff91314d7c154f45d1947c403218f3c7b8f07eda746b5f55e0eacd902f0bc",
+        "agent-research:autocompact": "386048334384abcc2c181378b6344a5ec65a822875b817a27c02c3f5ed375555"
+      },
+      "english_source_revisions": {
+        "post-training:suffice": "7cce1910a0c30278ad8702f12d9373cdffe8e5a7914bf8d244c9767680eff1a2",
+        "agent-research:autocompact": "f129e5143575988414ccb2faa6289a8a7dfa791d58b0fa4f0574fe135901abc5"
+      },
+      "executed_source_commit": null,
+      "raw_run": null,
+      "tests": "Review-only, no model or proxy experiment."
+    }
+  ],
+  "metadata_comparison": {
+    "status": "unavailable_current_raw_403_not_an_empty_inventory",
+    "seven_field_current_vs_prior_comparison_complete": false,
+    "no_identity_withdrawn_or_rejected_due_to_403": true,
+    "watermark_advanced": false
+  }
+}

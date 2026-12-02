@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:no-reset/persistence-is-benchmark-specific": {
+      "source_sha256": "46db3f5ac2eb521eed930c38e7a16e1218bf0124dbd92f3c69c220ed54fcfb62",
+      "reviewed": true,
+      "fields": {
+        "question": "Does No Reset run the next SWE task directly on the previous task's modified repository?",
+        "answer": "No. Each SWE-Bench Pro task gets a clean checkout at its own starting commit; conversation, compaction history and agent home persist. GAIA2 additionally carries application state and erroneous changes. Mixing these state boundaries changes the paper's comparison.",
+        "example": "Teaching example: a retrieval script saved in home may be reused, but a previous repository patch is not automatically applied to the next task. A mistakenly deleted GAIA2 calendar entry can affect later tasks."
+      }
+    },
+    "qa/post-training:no-reset/pooled-token-baseline-not-zscore": {
+      "source_sha256": "bd9fca36703b64ed0dd455d4af6d2ff6069b1614e3509385678d46767897819d",
+      "reviewed": true,
+      "fields": {
+        "question": "Does GRPO-style in Seq-RL permit position-wise means followed by standard-deviation normalization?",
+        "answer": "No. It pools all continuations and positions sharing one prefill into a generated-token-weighted baseline, with advantage R-b and no standard-deviation division. R also includes mean downstream local reward. Prefill and environment observations are masked; online compaction tokens are trainable.",
+        "example": "Teaching example: rewards 1 and 0 with token counts 9 and 1 yield baseline 0.9, not 0.5, and advantages 0.1 and -0.9. This is arithmetic teaching, not a local capability experiment."
+      }
+    },
+    "qa/post-training:no-reset/prefill-control-limits-attribution": {
+      "source_sha256": "02596102648d4020f13b0c2afdc80c3da249568d3f22ff5ff19bd187dd1b8725",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the SWE sequential accuracy gain from 25.6 to 42.0 be attributed entirely to downstream reward?",
+        "answer": "No. Prefill-only already reaches 41.3 and recovers most accuracy. Full Seq-RL adds 0.4–1.2 pp across three settings while using 21–41% fewer output tokens than prefill-only. The beta=0.85 versus beta=1 intervals overlap; the paper calls downstream-credit evidence limited.",
+        "example": "Teaching example: removing downstream credit still trains on persistent histories. Holding prefill, continuation structure and data fixed is needed to approach isolating the credit design."
+      }
+    },
+    "qa/post-training:no-reset/review-only-not-gold-patch-capability": {
+      "source_sha256": "32449cd5838e5ff6aedc3807b213929702181cc88e0f87c1b857a59b5bf4c14e",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not run a small reproduction when benchmark code and a 100% success record exist?",
+        "answer": "The 100% came from an excluded pilot leaking hidden Git history, not capability. Final evaluation scrubs gold patches/history and disables internet. Each full Seq-RL configuration costs about 25K H200 GPU-hours, beyond one A100/A30 or Mac. This batch is terminally review-only, without image downloads, model API calls or an arithmetic kernel advertised as an agent.",
+        "example": "Teaching example: a two-task connectivity smoke may check state transfer, but cannot demonstrate 420-task persistence or replace 30B training. The benchmark authors also distinguish smoke completion from solve quality."
+      }
+    }
+  }
+}

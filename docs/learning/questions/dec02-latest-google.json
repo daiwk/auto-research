@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:scientific-dataset-curation": {
+      "questions": [
+        {
+          "id": "traceability-not-extraction-correctness",
+          "level": "basics",
+          "question": "逐字段原文定位成功，为什么不等于数据提取正确？",
+          "answer": "定位只证明文字在源文件中；提取还要选对测量、单位、条件及目标对象。报告把LLM读取与deterministic provenance分开，不能用字符串出现替代科学语义判断。",
+          "example": "教学例：原文同时给出处理组与对照组浓度，两个数字都能定位；把对照值写进处理组字段仍然错误。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心机制与评分边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "small-query-full-provenance",
+          "level": "mechanism",
+          "question": "报告中的小任务与大批次provenance默认行为相同吗？",
+          "answer": "不同。至多10文档且100页的小交互任务默认完整坐标定位；大批次默认轻量页级来源，完整验证需显式选择。每条规范值仍应保留verbatim source，不能把轻量页级声称为全部cell已验证。",
+          "example": "教学例：20篇批量任务输出page=7，不等于每个数字已有精确bounding box；应展示该验证精度差别。",
+          "source_sections": [
+            "核心机制与评分边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "f1-versus-complete-case",
+          "level": "comparison",
+          "question": "Dataset Curator的F1能与MultiVerse完整case成功率直接比较吗？",
+          "answer": "不能。前者按领域字段/记录匹配，后者按所有适用verifier的请求级合取，且缺失分母不同。报告无skill的Neon和Astra还有11而非12个benchmark均值，不能把分母变化当纯skill收益。",
+          "example": "教学例：少抽一条记录损伤recall，而少一次DB评分在MultiVerse可能变unscored；不是同一种失败。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "no-invented-curation-scorer",
+          "level": "implementation",
+          "question": "为何本次不写一个fuzzy匹配器并宣称复现报告F1？",
+          "answer": "Table3给了字段和1-to-1或set F1，但通用容差、归一化和匹配细则未完整核到；自选规则会改变评估目标。完整API矩阵成本高，本次review DONE但没有提取、scorer或能力指标。",
+          "example": "教学例：把基因名大小写归一或允许近似序列匹配，可能把原本应不匹配的记录变TP；不能为了容易实现自行加规则。",
+          "source_sections": [
+            "核心机制与评分边界",
+            "审查边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "agent-research:citation-antigravity": {
+      "questions": [
+        {
+          "id": "exists-not-entails",
+          "level": "basics",
+          "question": "查到真实DOI为什么还不能宣布引用支持claim？",
+          "answer": "引用存在与claim归因/蕴含是独立阶段。真实论文也可能被夸大或误引；L0只消费外部已核状态并解析原文，不生成CORRECT或SUPPORTED语义结论。",
+          "example": "教学例：DOI确实对应单序列蛋白模型，但它不因此支持RNA复合物优于另一系统的断言。",
+          "source_sections": [
+            "背景与主要改动",
+            "明确可分离的接口"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "same-claim-gate",
+          "level": "mechanism",
+          "question": "全文获取gate的两个claim flag可以从不同claim拼起来吗？",
+          "answer": "不可以。paper状态须CORRECT或MINOR_INCONSISTENCY，且存在同一条claim同时unambiguous与directly verifiable；零claim、MAJOR、SKIPPED或非paper资源不进入此全文语义路径。",
+          "example": "教学例：claim A仅无歧义、claim B仅可直接核查，二者都不满足合取；不能对两个独立any结果再取and。",
+          "source_sections": [
+            "明确可分离的接口",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "quote-versus-proof",
+          "level": "comparison",
+          "question": "坐标quote通过与AlphaProof Code的获批规格证明通过有什么不同？",
+          "answer": "quote接口只保证返回给定源句/段而未改写；AlphaProof Code还需内核、获批规格与传递依赖一致性。文字出现不能证明它蕴含claim，更不等于安全性质获证。",
+          "example": "教学例：证据句写着未观察到效应，索引能正确返回该句，但这不支持有效的claim。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "coordinates-not-generated-quotes",
+          "level": "implementation",
+          "question": "为什么同时保存段落原文与句子span，而不把模型quote或句子join当原文？",
+          "answer": "1-based三元坐标返回原句，二元坐标返回完整原段；段落空白和句序必须保留，bibliography排除。模型自由quote可能编造，join又可能改写空白；L0验证精确相等但不实现PDF分段或NLI。",
+          "example": "教学例：源段为A句后换行再B句，二元坐标必须保留换行；把两句用空格拼接的quote不能精确通过。",
+          "source_sections": [
+            "明确可分离的接口",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    },
+    "multimodal-models:frozen-forecasting": {
+      "questions": [
+        {
+          "id": "frozen-does-not-mean-no-training",
+          "level": "basics",
+          "question": "Frozen Forecasting的frozen是不是表示整个预测系统不训练？",
+          "answer": "不是。backbone冻结，但任务readout和latent diffusion要训练，再从4帧context预测12帧未来。本地统计核只消费外部结果，没有encoder或diffusion能力。",
+          "example": "教学例：把现成embedding送入未训练随机head不会自动得到可评估的未来轨迹；冻结主干不创造训练好的readout。",
+          "source_sections": [
+            "背景与主要改动",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "unbiased-squared-frechet",
+          "level": "mechanism",
+          "question": "Appendix0.A.1的FD为什么不能用n作协方差分母或再开标量平方根？",
+          "answer": "原文明确用n−1/m−1无偏协方差，公式是FD²即Gaussian squared W2。改用n或返回sqrt会改变指标尺度。本地对称PSD sandwich只等价改变square-root trace的数值求法。",
+          "example": "教学例：两组一维样本[-1,1]与[-2,2]的无偏方差为2和8，FD²=2；有偏结果1或再开方sqrt2都不是同一值。",
+          "source_sections": [
+            "核心统计与公式",
+            "结果与负控"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "forecast-distribution-versus-metric-geometry",
+          "level": "comparison",
+          "question": "Frozen Forecasting与SCALE4D都处理轨迹，能用相同分数比较吗？",
+          "answer": "不能。前者比较多个未来样本的task metrics与分布FD，后者强调带物理尺度的多视角位置/轨迹及AJ。当前感知、米制尺度和多未来分布正确是不同命题，协议和数据不匹配时不能排名。",
+          "example": "教学例：平均轨迹贴近真值不说明多个可能未来的方差正确；原生米制距离准确也不意味着能预测未来。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-02"
+        },
+        {
+          "id": "ten-samples-and-time-axis",
+          "level": "implementation",
+          "question": "为何统计核坚持每例10sample、完整12帧与明确time axis？",
+          "answer": "这是评估合同：逐例sample统计不能变成全局挑最好；缺帧轨迹整条排除不插值；temporal variance先按时间求方差，再平均其他轴。外部已成形task vectors不等于模型预测，本地无checkpoint或训练。",
+          "example": "教学例：静态轨迹的两个空间坐标取1与100，空间差很大但时间方差仍0；跨feature求方差会把静态未来伪装为动态。",
+          "source_sections": [
+            "核心统计与公式",
+            "数据协议与代码映射",
+            "结果与负控"
+          ],
+          "added": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source_url": "https://arxiv.org/pdf/2507.13942v2",
+  "source_pdf_sha256": "e09062e77e4deacdcfe376a43d06130837c4df01a3ead1fdd81bc8503edf8720",
+  "page": 3,
+  "figure": "Figure 1",
+  "clip_pdf_points": [
+    128,
+    108,
+    490,
+    412
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "982efabdf2fdeac0b406c741e4132f28a503d96867ba2ff4b5ca625a5525f740",
+  "extraction": "Original fixed-source PDF figure and complete caption; no redraw or scientific edits",
+  "visual_review": "Full source figure pages and resulting crop checked for intact diagram and caption",
+  "copyright": "Original authors; attribution retained",
+  "reviewed_on": "2026-12-02"
+}

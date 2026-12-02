@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "proposals": [
+    {
+      "paper": "agent-research:scientific-dataset-curation",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:scientific-dataset-curation": "e8364c36113aed810d752333242bb40247e0b83c840cd8b134b02bd339727cc1",
+        "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4"
+      },
+      "english_source_revisions": {
+        "agent-research:scientific-dataset-curation": "a0dcaffcb0954d313a1abcc6cc0bbecf504eb27b48c1149ba400412c192dc6e9",
+        "agent-research:multiverse-scoring": "368a247829cf3d39dab8a99c72a8198383b3da9ce193028d2419d42c08a4adb9"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "真实LLM科学数据整理结合schema确认、全文/补充材料解析和逐字段provenance；本地仅资料与完整成本结案，不自创评分器或便宜提取Agent。",
+        "tradeoff": "完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。",
+        "sections": [
+          "论文离线与线上效果",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "字段F1与请求级success不能偷换分母",
+        "body": "MultiVerse的完整case判定要求所有适用verifier可评分且通过，Curator则按字段/记录与人工GT匹配。两者都需要覆盖与缺失说明，但衡量单位不同。Curator无skill的Neon/Astra因refusal只平均11项，而with-skill平均12项，因此不能把条形差当纯skill因果收益。provenance准确也只证明源文本定位，不自动修复规范值的条件选择或GT本身错误。本地保留review-only，避免把未完整公开的匹配容差与LLM读取替换成自创fuzzy规则。",
+        "papers": [
+          "agent-research:scientific-dataset-curation",
+          "agent-research:multiverse-scoring"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-scientific-dataset-curation",
+        "question": "Dataset Curator的F1能与MultiVerse完整case成功率直接比较吗？",
+        "answer": "不能。前者按领域字段/记录匹配，后者按所有适用verifier的请求级合取，且缺失分母不同。报告无skill的Neon和Astra还有11而非12个benchmark均值，不能把分母变化当纯skill收益。",
+        "example": "教学例：少抽一条记录损伤recall，而少一次DB评分在MultiVerse可能变unscored；不是同一种失败。",
+        "papers": [
+          "agent-research:scientific-dataset-curation",
+          "agent-research:multiverse-scoring"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "agent-research:scientific-dataset-curation",
+          "agent-research:multiverse-scoring"
+        ],
+        "source_revisions": {
+          "agent-research:scientific-dataset-curation": "e8364c36113aed810d752333242bb40247e0b83c840cd8b134b02bd339727cc1",
+          "agent-research:multiverse-scoring": "b8f45fbf7a942a0e1a227b55645580e169128657d1133242b55b4c6e5a3019e4"
+        },
+        "english_source_revisions": {
+          "agent-research:scientific-dataset-curation": "a0dcaffcb0954d313a1abcc6cc0bbecf504eb27b48c1149ba400412c192dc6e9",
+          "agent-research:multiverse-scoring": "368a247829cf3d39dab8a99c72a8198383b3da9ce193028d2419d42c08a4adb9"
+        },
+        "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Review-only scientific curation workflow: real LLM extraction and provenance, without an invented local scorer.",
+          "tradeoff": "Full high-cost campaigns are not reproduced. Explicit local tiers and omissions do not rank incompatible capability results."
+        },
+        "analysis": {
+          "title": "Field F1 and request success cannot exchange denominators",
+          "body": "MultiVerse complete-case success needs every applicable verifier to be scored and pass; Curator matches fields/records against expert GT. Both need coverage, but units differ. Neon/Astra without the skill average11 benchmarks after refusals versus12 with the skill, preventing pure skill-effect attribution. Provenance establishes source localization, not correct conditions or perfect GT. Review-only avoids replacing incomplete matching rules or LLM reading with invented fuzzy logic."
+        },
+        "question": {
+          "question": "Can Curator F1 be compared directly with MultiVerse complete-case success?",
+          "answer": "No. Curator matches domain fields/records; MultiVerse conjoins applicable request verifiers. Missingness and denominators differ. Neon/Astra without the skill also average11 rather than12 benchmarks, preventing a pure skill-effect reading.",
+          "example": "Teaching example: a missing extracted row lowers recall; a missing DB judgment may be unscored in MultiVerse. These are different events."
+        },
+        "update": "Add the December1 official-report or author-code event, separating provenance/statistical contracts from full-model capability and retaining terminal high-cost decisions."
+      }
+    },
+    {
+      "paper": "agent-research:citation-antigravity",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:citation-antigravity": "11c63552363630c194be61c2d9db29dc2fe613b43bbbfc18252e80aaa05c5118",
+        "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
+      },
+      "english_source_revisions": {
+        "agent-research:citation-antigravity": "fc8b8808fb286c5ac54ce6a2065634e28784f4a6b08f6fe760ca56f53e63754b",
+        "agent-research:alphaproof-code": "e0f54c5a165b85a41d9e1bbb351bc071bfc9fe8fbe2723b3c1991e5a82900cf9"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "只实现已核引用的全文资格筛选、1-based层级证据索引与原文quote精确解析；L0接口，不执行检索、metadata真假判断、归因或NLI。",
+        "tradeoff": "完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "证据出处合同不是逻辑支持性合同",
+        "body": "AlphaProof Code把获批规格、所有传递依赖和新内核重放纳入验收。Citation Checker的gate只是决定哪些外部已核paper值得获取全文，层级坐标则让模型不能自由编写原文quote。两者都限制不可信生成，但保证对象不同：quote精确不等于claim被蕴含，更不等于形式安全性质。L0仅核同一claim的两个flag、1-based坐标与原段空白；不制造bibliography匹配、NLI或新引用真假结论。",
+        "papers": [
+          "agent-research:citation-antigravity",
+          "agent-research:alphaproof-code"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-citation-antigravity",
+        "question": "坐标quote通过与AlphaProof Code的获批规格证明通过有什么不同？",
+        "answer": "quote接口只保证返回给定源句/段而未改写；AlphaProof Code还需内核、获批规格与传递依赖一致性。文字出现不能证明它蕴含claim，更不等于安全性质获证。",
+        "example": "教学例：证据句写着未观察到效应，索引能正确返回该句，但这不支持有效的claim。",
+        "papers": [
+          "agent-research:citation-antigravity",
+          "agent-research:alphaproof-code"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "agent-research:citation-antigravity",
+          "agent-research:alphaproof-code"
+        ],
+        "source_revisions": {
+          "agent-research:citation-antigravity": "11c63552363630c194be61c2d9db29dc2fe613b43bbbfc18252e80aaa05c5118",
+          "agent-research:alphaproof-code": "59b4b3240a997fe7783fb61d85fd46e7a9ffd50ba00486231218ab4f4d50ff4e"
+        },
+        "english_source_revisions": {
+          "agent-research:citation-antigravity": "fc8b8808fb286c5ac54ce6a2065634e28784f4a6b08f6fe760ca56f53e63754b",
+          "agent-research:alphaproof-code": "e0f54c5a165b85a41d9e1bbb351bc071bfc9fe8fbe2723b3c1991e5a82900cf9"
+        },
+        "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
+      },
+      "english": {
+        "comparison": {
+          "position": "L0 supplied-status retrieval gate and1-based verbatim evidence interface, without citation matching or NLI.",
+          "tradeoff": "Full high-cost campaigns are not reproduced. Explicit local tiers and omissions do not rank incompatible capability results."
+        },
+        "analysis": {
+          "title": "Evidence provenance is not logical support",
+          "body": "AlphaProof Code checks approved transitive specifications and fresh-kernel replay. Citation Checker's gate selects externally verified papers for retrieval, while coordinates prevent freely generated evidence quotes. Both constrain untrusted generation, but quote fidelity proves neither entailment nor formal security. L0 checks same-claim flags,1-based coordinates and paragraph whitespace; it supplies no bibliography matcher, NLI or citation-truth decision."
+        },
+        "question": {
+          "question": "How does a resolved quote differ from an AlphaProof Code proof?",
+          "answer": "The quote interface preserves supplied source text. AlphaProof Code additionally requires kernel validity and approved transitive specifications. Text occurrence proves neither entailment nor a security property.",
+          "example": "Teaching example: resolving 'no effect observed' correctly does not support a claim of effectiveness."
+        },
+        "update": "Add the December1 official-report or author-code event, separating provenance/statistical contracts from full-model capability and retaining terminal high-cost decisions."
+      }
+    },
+    {
+      "paper": "multimodal-models:frozen-forecasting",
+      "target_card": "multimodal-models/world-state-actions",
+      "source_revisions": {
+        "multimodal-models:frozen-forecasting": "521fa53cdf796c5eab1cbf4a747c1af78a1cf6405d6c6df8b31aa0daa084fcba",
+        "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+      },
+      "english_source_revisions": {
+        "multimodal-models:frozen-forecasting": "d08f2e5de86fc6ba8f9cf892054be1811fe56523857c318149d253e676c1415b",
+        "foundation-models:scale4d": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "CPU统计核执行原任务输出空间unbiased Gaussian FD²、每例恰10sample统计、temporal variance及完整12帧轨迹过滤；无视觉模型或diffusion采样。",
+        "tradeoff": "完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。",
+        "sections": [
+          "论文离线与线上效果",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "感知几何与未来分布需要不同验收",
+        "body": "SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Forecasting在冻结backbone上另训readout和diffusion，以多未来task metric与原输出空间FD²验收。米制AJ、最好样本和分布距离不能相互代用。FD必须用n−1/m−1无偏协方差，temporal variance必须沿时间而不是空间计算；完整12帧与每例10sample保持协议。CPU核只实现这些统计与过滤，不承担144TPUchip-days的训练，也不从合成轨迹声称视觉预测能力。",
+        "papers": [
+          "multimodal-models:frozen-forecasting",
+          "foundation-models:scale4d"
+        ]
+      },
+      "question": {
+        "id": "cross-dec02-frozen-forecasting",
+        "question": "Frozen Forecasting与SCALE4D都处理轨迹，能用相同分数比较吗？",
+        "answer": "不能。前者比较多个未来样本的task metrics与分布FD，后者强调带物理尺度的多视角位置/轨迹及AJ。当前感知、米制尺度和多未来分布正确是不同命题，协议和数据不匹配时不能排名。",
+        "example": "教学例：平均轨迹贴近真值不说明多个可能未来的方差正确；原生米制距离准确也不意味着能预测未来。",
+        "papers": [
+          "multimodal-models:frozen-forecasting",
+          "foundation-models:scale4d"
+        ]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": [
+          "multimodal-models:frozen-forecasting",
+          "foundation-models:scale4d"
+        ],
+        "source_revisions": {
+          "multimodal-models:frozen-forecasting": "521fa53cdf796c5eab1cbf4a747c1af78a1cf6405d6c6df8b31aa0daa084fcba",
+          "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+        },
+        "english_source_revisions": {
+          "multimodal-models:frozen-forecasting": "d08f2e5de86fc6ba8f9cf892054be1811fe56523857c318149d253e676c1415b",
+          "foundation-models:scale4d": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
+        },
+        "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
+      },
+      "english": {
+        "comparison": {
+          "position": "L1 task-output FD², ten-sample statistics, temporal variance and complete-trajectory filtering; no forecasting model.",
+          "tradeoff": "Full high-cost campaigns are not reproduced. Explicit local tiers and omissions do not rank incompatible capability results."
+        },
+        "analysis": {
+          "title": "Perceptual geometry and future distributions require different checks",
+          "body": "SCALE4D targets native metric multiview geometry and asymmetric camera training. Frozen Forecasting trains readouts/diffusion above frozen backbones and evaluates future samples and task-output FD². Metric AJ, best samples and distribution distances are not interchangeable. FD uses unbiased n−1/m−1 covariance; variance is over time, not space, retaining12 complete frames and10 samples per example. CPU statistics do not reproduce144TPU-chip-days or establish visual forecasting from synthetic trajectories."
+        },
+        "question": {
+          "question": "Can Frozen Forecasting and SCALE4D share a trajectory score?",
+          "answer": "Not directly. Frozen Forecasting compares future sample metrics and distribution FD; SCALE4D targets metric multiview geometry and AJ. Present perception, physical scale and future distributions are different claims under unmatched protocols.",
+          "example": "Teaching example: a mean path near ground truth need not have correct future diversity; metric geometric accuracy does not establish forecasting."
+        },
+        "update": "Add the December1 official-report or author-code event, separating provenance/statistical contracts from full-model capability and retaining terminal high-cost decisions."
+      }
+    }
+  ]
+}

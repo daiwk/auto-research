@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "status": "applicable_local_checks_passed",
+  "ci_status_at_commit": "pending_not_claimed_passed",
+  "execution_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+  "cpu_components": 5,
+  "cuda_components": 0,
+  "full_capability_reproductions": 0,
+  "unit_tests": {"other_three_components": 49, "google_two_components": 47, "result": "passed", "meaning": "Separate final-source unit checks; not capability benchmarks or a local full-suite run."},
+  "integration_tests": {"tests": 140, "failures": 0, "skipped": 0, "seconds": 35.228, "log": ".cache/dec02-latest/integration-tests-final.log", "xml": ".cache/dec02-latest/integration-tests-final.xml"},
+  "initial_integration_failure_preserved": {"tests": 140, "failures": 1, "seconds": 45.029, "log": ".cache/dec02-latest/integration-tests.log", "reason": "The first catalog generation exposed missing SPANNER browse mapping and new English labels; stale generated English catalogs failed the freshness assertion. Explicit hierarchical mappings and reviewed translations were added, then catalogs rebuilt. Assertions unchanged."},
+  "strict_documentation_build": {"result": "passed", "seconds": 79.61, "log": ".cache/dec02-latest/docs-build-final.log", "output": ".cache/dec02-latest/site", "output_cleanup": "cleanup.json"},
+  "checks_passed": ["compileall", "ruff src/tests/scripts", "frozen source/raw/metric binding", "official capture index binding", "paper spec check/validate", "fidelity inventory check", "English complete coverage", "English changed-page base gate", "learning questions/deep generation", "discovery implementation reconciliation", "GPU evidence validation (no new CUDA path)", "platform completion audit", "minimal-install contracts", "1311 metric schema artifacts, zero migration", "git diff --check"],
+  "full_suite_run_locally": false,
+  "source_coverage": "API403 remains unavailable, not an empty successful inventory; nine bulletins parsed completely, not all2385 methods reviewed; watermark remains2026-11-15.",
+  "scope": "Interface/mechanism checks only. Final required CI is reported against the PR's final head, not predeclared here. Passing diagnostics did not replace independent review; first and intermediate source proofs/raw results are preserved."
+}

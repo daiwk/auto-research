@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:no-reset",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:no-reset": "17fb1b97a8a79090e4f0bde18b43a250bd672ca86e110a5968bf00b02e9c876a",
+        "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
+      },
+      "english_source_revisions": {
+        "post-training:no-reset": "ff2a41e996f6b48a9eeba4e5d08cf4fc93b26574dc87f649f9bde2aa6f70aee8",
+        "post-training:grpo": "6fb022f37bf7a91e7bd00bc7f0b4037077d1e8f216ed584247ff9ce3a4c569a8"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "peer_review": "Both GRPO README.md and README-en.md were read; comparison concerns reward grouping/normalization and state distribution, not claims of comparable local capability.",
+      "comparison": {
+        "position": "持久历史状态分布、六场景续段与下游平均奖励；同prefill跨位置token加权中心，无标准差归一化；本轮review-only。",
+        "tradeoff": "GRPO同题组内z-score不能直接替代该baseline；prefill-only已恢复大部分准确率，下游信用单独效果只有有限证据。",
+        "sections": ["背景与主要改动", "核心公式", "论文离线与线上效果", "同主题比较与边界", "完整实验与成本决定"]
+      },
+      "analysis": {
+        "title": "先固定状态分布与对照，再解释跨任务信用",
+        "body": "GRPO按同题回答的组内均值和标准差构造相对优势；No Reset把优化单位放到固定prefill后的多场景续段，跨位置共享token加权baseline并把未来平均局部奖励加入当前场景。SWE仓库每题仍重置，GAIA2应用状态才完全传递，状态定义不能由方法名称代替。作者prefill-only对照恢复大部分准确率，因此总收益不等于下游信用的因果效果；β=.85对1区间重叠。当前完整25K H200 GPU-hour配置成本终态不复现，也不做公式核；既有GRPO候选动作诊断与本篇持久Agent能力没有可比的本地分数。",
+        "papers": ["post-training:no-reset", "post-training:grpo"]
+      },
+      "question": {
+        "id": "cross-dec02-no-reset",
+        "question": "同样称critic-free，为什么不能把GRPO的逐题标准化直接搬进Seq-RL？",
+        "answer": "Seq-RL在同prefill的多个续段和位置上按生成token数加权一个baseline，优势不除标准差，且奖励包含后续场景平均值。逐题标准化会改变中心和信用尺度；critic-free只说明没有独立critic，不说明两个更新相同。",
+        "example": "教学例：长场景9个token、奖励1和短场景1个token、奖励0，Seq-RL中心为0.9而非等权0.5；此计算不等于运行持久会话。",
+        "papers": ["post-training:no-reset", "post-training:grpo"]
+      },
+      "update": {
+        "date": "2026-12-02",
+        "papers": ["post-training:no-reset", "post-training:grpo"],
+        "source_revisions": {
+          "post-training:no-reset": "17fb1b97a8a79090e4f0bde18b43a250bd672ca86e110a5968bf00b02e9c876a",
+          "post-training:grpo": "43d89e0ce5fb714a0bd1158c64f9d7410596997dae717a03ba3dcdd99f21b6e2"
+        },
+        "english_source_revisions": {
+          "post-training:no-reset": "ff2a41e996f6b48a9eeba4e5d08cf4fc93b26574dc87f649f9bde2aa6f70aee8",
+          "post-training:grpo": "6fb022f37bf7a91e7bd00bc7f0b4037077d1e8f216ed584247ff9ce3a4c569a8"
+        },
+        "summary": "新增持久状态与多场景信用的区别，并以prefill-only控制限制因果归因。固定v1只读审查；完整训练成本过高，不复现（审查DONE），无小核、模型或能力测量。旧workshop精确日期与全文差分另记检索例外。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Persistent-history distribution, six-scenario continuations and mean downstream credit; token-weighted centering across positions under one prefill, no standard-deviation division; review only.",
+          "tradeoff": "Prompt-wise GRPO z-scores do not replace this baseline. Prefill-only recovers most accuracy, and isolated downstream-credit evidence remains limited."
+        },
+        "analysis": {
+          "title": "Fix state semantics and controls before interpreting cross-task credit",
+          "body": "GRPO normalizes responses to the same prompt by their group mean and standard deviation. No Reset optimizes multi-scenario continuations after fixed prefills, pools a token-weighted baseline across positions and adds future mean local reward. SWE repositories still reset per task, unlike carried GAIA2 application state. Prefill-only recovers most accuracy, so total gains are not the causal effect of downstream credit; beta=.85 versus1 intervals overlap. Full25K H200 GPU-hour configurations are terminally not reproduced, without even an arithmetic kernel. Existing GRPO candidate-action diagnostics do not supply comparable persistent-agent scores."
+        },
+        "question": {
+          "question": "Why can standard prompt-wise GRPO normalization not simply be copied into critic-free Seq-RL?",
+          "answer": "Seq-RL pools a generated-token-weighted baseline across continuations and positions sharing a prefill, does not divide advantages by standard deviation, and includes mean downstream reward. Prompt-wise normalization changes centering and credit scale. Critic-free does not mean identical updates.",
+          "example": "Teaching example: nine tokens at reward1 and one token at reward0 give Seq-RL baseline0.9 rather than equal-weight0.5. This calculation does not execute a persistent session."
+        },
+        "update": "Added persistent-state and multi-scenario credit distinctions, using prefill-only controls to limit causal attribution. Fixed-v1 review only; full experiments terminally not reproduced for cost, review DONE, with no kernel/model/capability measurement. Prior-workshop exact date and full diff remain separately archived retrieval exceptions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source_url": "https://arxiv.org/html/2611.41417v1#S0.F1",
+  "source_sha256": "465bcced31150cb80e83b768bfff20e29403b5051860754e43e06f6c9465b826",
+  "asset_source_url": "https://arxiv.org/html/2611.41417v1/assets/hero_figure.png",
+  "asset_sha256": "d4f178fba801a46e0b8ad98eba32ec14397540f25e7f92e3889becd6bbf480c6",
+  "figure": "Figure 1",
+  "reviewed_version": "v1",
+  "retrieved_on": "2026-12-02",
+  "visually_reviewed": true,
+  "caption_preserved_in_bitmap": false,
+  "caption_handling": "The official HTML caption is separate from the bitmap; both write-ups include a reviewed paraphrase preserving the GAIA2/SWE-Bench Pro state distinction.",
+  "copyright": "Copyright belongs to the original authors; no separate image reuse license is inferred.",
+  "transformation": "Byte-for-byte original HTML bitmap copied locally; no crop, redrawing or generative edits."
+}

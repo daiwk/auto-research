@@ -34,6 +34,7 @@
 
 ## 2025
 
+- 2025-07 · [Frozen Forecasting: A Unified Evaluation](../../multimodal-models/2507.13942-frozen-forecasting/README.md)（`frozen-forecasting`）：方法分别在冻结视觉表征上训练任务readout与latent diffusion，推理时用固定readout解码预测表征中的多种未来。§4.3说明两者可以同时训练，不要求固定串行顺序；冻结backbone不等于无需训练，readout与forecasting diffusion仍要训练。论文在4帧context后预测12帧，比较像素、深度、点轨迹和框轨迹。
 - 2025-04 · [SmolVLM: Redefining small and efficient multimodal models](../../reproductions/2504.05299-smolvlm/README.md)（`smolvlm`）：SmolVLM 重新分配小模型视觉/语言侧算力，以 pixel shuffle 将相邻空间 token 搬到 channel 维，再用 MLP 映射到 LM 空间；同时研究长上下文、图像切片、学习位置 token 和数据配比， 使 256M/500M/2.2B 模型在低显存下保持图像与视频能力。
 - 2025-02 · [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](../../reproductions/2502.14786-siglip2/README.md)（`siglip2`）：SigLIP 2 在 SigLIP 的 pairwise sigmoid loss 上组合 captioning pretraining、global-local self-distillation、masked prediction、在线数据筛选和 NaFlex 动态分辨率，改善语义、定位、 dense feature 与多语言公平性。
 

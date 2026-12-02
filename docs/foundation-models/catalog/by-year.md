@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-11 · [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](../../foundation-models/2611.41556-spanner/README.md)（`spanner`）：相近输出既可能来自权重继承，也可能只是蒸馏；直接逐元素比较又受 residual 旋转、head/neuron 置换与不同层数影响。Spanner 从 attention 和 MLP 构造五种不变量，在固定共享 token 坐标投影，再比较层 fingerprint 张成空间。它是去除部分对称性后的伪度量：距离零不意味着两模型相同，更不证明相同能力或法律上的来源关系。
 - 2026-11 · [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](../../foundation-models/2611.40377-step-jepa/README.md)（`step-jepa`）：普通CoT逐token写过程；固定预算latent CoT可以省文本，却未必直接监督每一步语义转移。StepJEPA把每个逻辑步骤编码为$K$个潜向量，由同一个严格因果Transformer兼任step encoder、latent predictor、step decoder和answer readout。角色embedding与结构化因果mask区分职责，不是另训练四套backbone。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11 · [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../foundation-models/2611.39870-mobilellm-r2/README.md)（`mobilellm-r2`）：小模型的 Agent 潜力不只由末端 SFT/RL 决定。本文递归选择预训练/中训练数据配比，加入跨域 bridge data 缓解能力竞争；用 sampling lift 及早期 checkpoint 的固定后训练结果拟合 readiness predictor；随后联合长推理与多轮 Agent SFT，再做教师 KL 蒸馏。教师从学生实际访问的中间状态继续至终局的 Till-End 数据仍归 SFT 的交叉熵阶段，不等同于最终 per-token KL 阶段。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11 · [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../foundation-models/2611.35589-fisher-allocation/README.md)（`fisher-allocation`）：同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。

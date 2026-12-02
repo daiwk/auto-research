@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：准确打分、节省观测与解释预测
 
-[基础模型](../index.md) · 更新 2026-12-01 · 33 篇主题资料 / 25 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-02 · 34 篇主题资料 / 26 篇重点对照
 
 先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。
 
@@ -50,6 +50,7 @@ hide:
 | [Inference-time Unlearning Using Conformal Prediction](../../../foundation-models/2602.03787-conformal-unlearning/README.md) · [原始来源](https://arxiv.org/abs/2602.03787v2)<br>章节：背景与主要改动、核心公式、v2修订与论文结果、同主题比较与边界、完整实验与成本决定 | 用运行verifier的反馈迭代改写，在独立校准集以首次通过次数设推理预算；权重不变。 | FUSE估计多裁判质量并集成，Conformal Unlearning校准已有裁判驱动的迭代数；二者都依赖验证器假设。v2噪声界与后续旧alpha调整式冲突显式保留，仅review无替代quantile核。 |
 | [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md) · [原始来源](https://arxiv.org/abs/2611.36603v1)<br>章节：核心公式、同主题比较与边界、数据协议与代码映射 | 对模型对维护重要性修正的双向e-process，按预测偏好主动选prompt，再将受控错误比较交给缓存排序器。 | ProEval用历史逐题GP估计总体分数；这里控制两两错误声明，不求总分后验。两者均不能看到未查询的目标标签，且都不把数值fixture当真实评测。 |
 | [SeeSE3: Emergence of 3D Space in Vision Features](../../../foundation-models/2607.14228-seese3/README.md) · [原始来源](https://arxiv.org/abs/2607.14228v1)<br>章节：核心公式、同主题比较与边界、数据协议与代码映射 | 冻结特征上比较视觉/pose邻域，并实际训练共享非线性Poincaré投影，使局部相机运动由线性层读出。 | DetectorScope在外部SAE特征上训练可加稀疏检测头，归因精确到特征置零；SeeSE3检验局部几何可读出性。两者轻量head都不证明上游特征含义或因果能力。 |
+| [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](../../../foundation-models/2611.41556-spanner/README.md) · [原始来源](https://arxiv.org/abs/2611.41556v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 折叠固定线性映射后构造五不变量，投影到固定共享token坐标，比较attention/MLP层span投影直和的角距离。 | 不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。 |
 
 </div>
 
@@ -186,6 +187,12 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 实读DetectorScope的有效token max-pool、训练集RMS、proximal L1及原尺度logit贡献。SeeSE3不同在于共享phi后差分及无bias W，读出对象是SE3运动而非文本检测标签。Siamese反对称性和伪逆投影是机制合同，不证明自然图像encoder有真实世界导航能力。固定v1 Eq1与官方初始释码存在方向和完整log/原平移冲突；本地显式选论文Eq1并保留反例，不能用作者表格暗示同协议重复。合成pose特征上的梯度更新不代替250–300 A100小时视觉矩阵。
 
 对照来源：[seese3](../../../foundation-models/2607.14228-seese3/README.md) · [detector-scope](../../../foundation-models/2610.30006-detector-scope/README.md)
+
+### 权重谱系伪距离与特征运动可读性是不同轴
+
+SPANNER对五种权重不变量去各向同性并投影到共同token，再比较层span；它的零距离可包含不同层数和对称变换，不能当身份或能力等价。SeeSE3需要冻结视觉特征与pose，考察局部几何可读出性。两种几何各有输入与坐标合同，不能共用误差单位、拿一个的性质补另一个的纸码冲突。精确小矩阵展开验证公式，不替代千模型checkpoint审计。
+
+对照来源：[spanner](../../../foundation-models/2611.41556-spanner/README.md) · [seese3](../../../foundation-models/2607.14228-seese3/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -421,9 +428,23 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 
     对照来源：[seese3](../../../foundation-models/2607.14228-seese3/README.md) · [detector-scope](../../../foundation-models/2610.30006-detector-scope/README.md)
 
+### SPANNER 和 SeeSE3 的几何分数能作为同一种能力排序吗？ {#cross-cross-dec02-spanner}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。
+
+    **教学例子：** 教学例：一个模型继承权重但丢失视觉任务性能，谱系仍近；SeeSE3探针可能变差，二者并不矛盾。
+
+    对照来源：[spanner](../../../foundation-models/2611.41556-spanner/README.md) · [seese3](../../../foundation-models/2607.14228-seese3/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-02** · 权重谱系伪距离与特征运动可读性是不同轴。CPU局部机制与review-only不作模型能力证据。
+
+涉及：[spanner](../../../foundation-models/2611.41556-spanner/README.md) · [seese3](../../../foundation-models/2607.14228-seese3/README.md)
 
 **2026-12-01** · 新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。
 
@@ -509,7 +530,7 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 
 覆盖 13 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 33 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 34 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -546,6 +567,7 @@ ProEval复用历史模型逐题关联并主动查询目标评分；HFE要求四�
 - [Inference-time Unlearning Using Conformal Prediction](../../../foundation-models/2602.03787-conformal-unlearning/README.md)
 - [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](../../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md)
 - [SeeSE3: Emergence of 3D Space in Vision Features](../../../foundation-models/2607.14228-seese3/README.md)
+- [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](../../../foundation-models/2611.41556-spanner/README.md)
 
 </details>
 

@@ -15,7 +15,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="memory-and-skills/">记忆与技能：让经验可取回、可失效</a></h2>
 <p>上下文放不下时，应该保存什么，何时取回，旧经验又如何避免误导新任务？</p>
-<p class="ar-learning-topic-meta">272 个问题 · 68 篇论文</p>
+<p class="ar-learning-topic-meta">276 个问题 · 69 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="tools-and-collaboration/">工具与协作执行：把计划变成可检查的动作</a></h2>
@@ -35,7 +35,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a></h2>
 <p>怎样区分模型成功、环境碰巧放行、评分器偏差和不安全的越权？</p>
-<p class="ar-learning-topic-meta">220 个问题 · 55 篇论文</p>
+<p class="ar-learning-topic-meta">232 个问题 · 58 篇论文</p>
 </article>
 </div>
 

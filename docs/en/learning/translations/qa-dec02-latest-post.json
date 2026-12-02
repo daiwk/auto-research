@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:branchcert/parent-paid-once-not-free-data": {
+      "source_sha256": "8f4066dd87e703fcabdd16820bb65e235ac94ec6991791556e69cc2008d1da79",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does a shared parent row save cost without making unread cells free knowledge?",
+        "answer": "The shared target order lets a parent cell be paid once and cached. Unknown parent cells still require actual reads. Paid history may be reused, but its truth and freezing time are caller obligations, not inferred from candidate scores.",
+        "example": "Teaching example: two candidates need parent task7. The first access pays and the second uses cache; unseen task8 still costs a read."
+      }
+    },
+    "qa/agent-research:branchcert/mixture-wealth-anytime-multiplicity": {
+      "source_sha256": "cdd8242975c813aca7dd9fcdc463383381de7c1828449bf672cde6d4770bf8fd",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not average log wealth or check only the final time across seven betting rates?",
+        "answer": "The certificate mixes nonnegative wealth processes and permanently excludes a total hypothesis after any crossing. Lower and upper levels are alpha/(2K) and alpha/(2Q). Averaging logs or forgetting past crossings changes the algorithm and its error control.",
+        "example": "Teaching example: wealth crosses then declines, but the hypothesis stays excluded. For K=4,Q=2, thresholds are8/alpha and4/alpha."
+      }
+    },
+    "qa/agent-research:branchcert/finite-table-vs-category-anchor": {
+      "source_sha256": "42f7bde942444955f97fda9e4c9af7330dd3026bcbdcb089fd2d9480576f892f",
+      "reviewed": true,
+      "fields": {
+        "question": "Can BranchCert and TAME exchange guarantees because both accept improvements?",
+        "answer": "No. BranchCert certifies fixed finite-table totals under uniform without-replacement sampling and frozen predictions. TAME protects mean gain and start/record category floors under fresh/iid or bit-only reuse assumptions. Neither supplies the other contract.",
+        "example": "Teaching example: an average-improving candidate harms one category. BranchCert may accept if that category is not a target, while a TAME category floor rejects."
+      }
+    },
+    "qa/agent-research:branchcert/frozen-ranges-not-oracle": {
+      "source_sha256": "1b6659e339d099e0f244417cb5aef571025f6e0038752f6f137edb47a9b44dcf",
+      "reviewed": true,
+      "fields": {
+        "question": "How is +H prevented from becoming an unread-answer oracle?",
+        "answer": "Freeze historical statistics and cell ranges before random ordering. certify reveals cells only through callbacks and copies prediction arrays; ranges must contain realized differences. Synthetic tables test mechanisms, not model outputs, and the kernel supplies no editor or external truth authentication.",
+        "example": "Teaching example: setting predictions to test answers after reading them may save reads but violates pre-order freezing; invalid observed ranges are rejected."
+      }
+    },
+    "qa/foundation-models:spanner/pseudometric-not-identity": {
+      "source_sha256": "ec0a9cdfb8236176d24a188061979983fe4082fb4bf9c44eed2854cde09b56f5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does zero SPANNER distance not mean identical models?",
+        "answer": "It intentionally removes selected functional symmetries and compares layer spans rather than layer identities. Different weights or duplicated layers can yield the same projector; zero distance does not prove identical capability, a unique parent or legal attribution.",
+        "example": "Teaching example: duplicate a fingerprint column. Its span and angle remain unchanged although the layer count differs."
+      }
+    },
+    "qa/foundation-models:spanner/five-invariants-shared-tokens": {
+      "source_sha256": "3273fce6aa000837ad222b55506a52669b9ceb986d27496ee5b9f6a7a4b3f1e9",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use five invariants, traceless maps and fixed shared-token coordinates instead of QK alone?",
+        "answer": "Attention/MLP input, output and mixed directions carry different information. Traceless maps remove isotropic parts; common E/U projections permit cross-width comparison. Normalize each invariant and compare the attention/MLP direct sum. QK alone or arbitrary pair-specific token coordinates is a different measure.",
+        "example": "Teaching example: residual widths differ, so QK shapes cannot match, but EFE-transpose projections over the same tokens share coordinates."
+      }
+    },
+    "qa/foundation-models:spanner/lineage-vs-geometric-readout": {
+      "source_sha256": "ec62847dec0c806be80841db64d76c91aa67d348572a1ae2fcccd78959fc760d",
+      "reviewed": true,
+      "fields": {
+        "question": "Can SPANNER and SeeSE3 geometry scores share one capability ranking?",
+        "answer": "No. SPANNER reads weights for symmetry-reduced lineage similarity. SeeSE3 probes camera-motion accessibility in frozen visual features. Lineage distance is not motion error and cannot resolve SeeSE3 paper/code coordinates.",
+        "example": "Teaching example: inherited weights remain close while visual-task performance degrades; a worse SeeSE3 probe is not contradictory."
+      }
+    },
+    "qa/foundation-models:spanner/dense-core-not-corpus-audit": {
+      "source_sha256": "821dc19208801186fb3411e136140645b2046c1600df268d0cb26e73ef6f05bc",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is exact dense token expansion faithful locally but not a completed thousand-model audit?",
+        "answer": "Small vocabularies permit exact five-invariant projections and Gram pseudoinverses. There is no real checkpoint/tokenizer import, TensorSketch or lineage-label study. Random matrices supply no actual parent evidence, and the author corpus cost excludes downloads.",
+        "example": "Teaching example: six common tokens can test head-permutation invariance, not identify a Hub model parent."
+      }
+    },
+    "qa/post-training:sampler-replay/sampler-target-trainer-proxy": {
+      "source_sha256": "e1df78fa9cb997a3a5ea9ca6d6b30363884397cd0d138d2a338de8cb9f737753",
+      "reviewed": true,
+      "fields": {
+        "question": "Why target the sampler instead of merely making it catch up to the trainer?",
+        "answer": "The quantized or stale sampler actually generates and deploys behavior. The trainer is a differentiable proxy. Replay moves forward values to sampler records while retaining trainer Jacobians; it does not pretend they were already identical.",
+        "example": "Teaching example: a quantized sampler assigns token probability.7 while trainer assigns.9. Replay uses the recorded forward distribution rather than claiming.9 generated the sample."
+      }
+    },
+    "qa/post-training:sampler-replay/ste-detach-atw-gradient": {
+      "source_sha256": "fcc67c822d4abdde1af1dbb6539afa43260192ac58651641f909b2c89975cd82",
+      "reviewed": true,
+      "fields": {
+        "question": "How can recorded forward values retain trainer gradients, and why detach ATW?",
+        "answer": "STE/clone-copy retains the live identity Jacobian while records remain frozen. ATW weights the maximum-layer cosine mismatch and is detached as an estimator coefficient. Differentiating through weights or advantages introduces paths absent from the specified estimator.",
+        "example": "Teaching example: live=1000 and recorded=1 gives exact forward1 with derivative1 to live, not trainable sampler records."
+      }
+    },
+    "qa/post-training:sampler-replay/logit-equivalence-not-rsc": {
+      "source_sha256": "d028a961f982ccbe7966d1e7c50483babdec9ba6f02ec5ad29dd2b142ee900a2",
+      "reviewed": true,
+      "fields": {
+        "question": "Does logits replay equivalence to Score Centering imply full RSC equivalence?",
+        "answer": "Only the gradient matches for frozen full-vocabulary q; loss values may differ. RSC adds TIS weighting, independent auxiliary sampling and reverse-KL regularization. Hidden/router replay and ATW also exceed the logits-only case.",
+        "example": "Teaching example: adding RSC KL leaves an additional regularizer gradient even when sampled-token/logit replay gradients agree."
+      }
+    },
+    "qa/post-training:sampler-replay/record-routing-not-model-fixture": {
+      "source_sha256": "0e2a791dfe38748bf135d175b0690b215468e4a3f007359167f2e4ecb81bed5a",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is actual recorded expert execution still not RLVR capability?",
+        "answer": "The kernel executes supplied recorded IDs and real expert functions with trainer-gate gradients, but lacks inference-engine capture, real same-prefix model states, quantization, rollout and rewards. Synthetic tensors test Jacobians/routing, not model success.",
+        "example": "Teaching example: record selects expert2 while current gate favors expert1. Executing2 checks routing semantics, not Sokoban win rate."
+      }
+    },
+    "qa/post-training:suffice/defer-summary-reference": {
+      "source_sha256": "351f14dbc542235892e2ebdb3dfdf13fe62d5c2ecead42e4c180e200541d2752",
+      "reviewed": true,
+      "fields": {
+        "question": "Why defer a generated summary instead of using it to collect the reference suffix?",
+        "answer": "Reference actions should follow uncompressed history, so a bad summary does not alter behavior before self-evaluation. Score identical actions under compressed history for local compatibility; this is not another environment trajectory.",
+        "example": "Teaching example: original history remembers a key atA, but the summary saysB. Reference actions still followA; lower compressed-history likelihood reveals incompatibility."
+      }
+    },
+    "qa/post-training:suffice/action-means-positive-score": {
+      "source_sha256": "d70a755d8e8287d1f8c6495854cb69bf2b436b7db0ff66d92b728c4839ea6cdd",
+      "reviewed": true,
+      "fields": {
+        "question": "Why average within actions, and why is a positive score not summary correctness?",
+        "answer": "Equal-weight action means prevent long actions dominating. Original-policy suffixes connect the expectation to negative KL, but individual sampled likelihood differences can be positive. This is distributional compatibility, not factual verification.",
+        "example": "Teaching example: one-token action has difference-2, nine-token action has per-token difference0. Mean-of-means is-1, pooled token mean-.2."
+      }
+    },
+    "qa/post-training:suffice/judge-vs-self-suffix": {
+      "source_sha256": "74a4d42bd2a24db257c7aead56b1750280ec871f6ce73ce4c6de60a453e3dc69",
+      "reviewed": true,
+      "fields": {
+        "question": "Is SuffiCE a judge-corrected AutoCompact?",
+        "answer": "No. AutoCompact directly corrects decision, summary and next action with a judge before learning. SuffiCE uses deferred self-policy suffix scoring for local summary reward. Explicit correction and relative likelihood provide different supervision and capability evidence.",
+        "example": "Teaching example: a judge can rewrite a wrong location; SuffiCE gives an action-likelihood difference, not corrected location text."
+      }
+    },
+    "qa/post-training:suffice/summary-group-cost-review-only": {
+      "source_sha256": "491c444302ccb4a33874388e9a52c61fe7c08458a97edd7dcfe79f788e78be38",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not substitute a handwritten log-probability kernel for agentic RL?",
+        "answer": "The mechanism needs same-policy scoring in original/compacted contexts, cross-trajectory summary-group normalization and separate action/summary advantages. Arrays do not supply models or environments. Eight-H100 training is terminally review-only, not proxy capability metrics.",
+        "example": "Teaching example: one summary in each of two trajectories must normalize together within the task group. Per-trajectory singleton normalization creates zero variance; an invented epsilon is not verified author code."
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source_url": "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf",
+  "source_pdf_sha256": "77fdcffc318b6acb56bc3ab3dc7f3f31948a4150660ac3aa34c1b37daadc7ef2",
+  "page": 5,
+  "figure": "Figure 2",
+  "clip_pdf_points": [
+    55,
+    80,
+    540,
+    425
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "8ea8467fabf6ebe30ecc55662f731e365b1da68c4beba535686070e0d932403f",
+  "extraction": "Original fixed-source PDF figure and complete caption; no redraw or scientific edits",
+  "visual_review": "Full source figure pages and resulting crop checked for intact diagram and caption",
+  "copyright": "Original authors; attribution retained",
+  "reviewed_on": "2026-12-02"
+}

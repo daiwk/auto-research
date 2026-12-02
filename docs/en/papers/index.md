@@ -4,25 +4,32 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1344 entries from the shared research manifest. English write-ups available: 1344.
+The catalog lists 1352 entries from the shared research manifest. English write-ups available: 1352.
 
 ## Browse by domain
 
 - [Search, ads, recommendation, and LLM applications](recommendation.md): 355 catalog entries, 355 English write-ups
-- [Foundation models](foundation-models.md): 287 catalog entries, 287 English write-ups
+- [Foundation models](foundation-models.md): 288 catalog entries, 288 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
-- [Multimodal models](multimodal-models.md): 36 catalog entries, 36 English write-ups
-- [LLM post-training](post-training.md): 309 catalog entries, 309 English write-ups
-- [Agents](agent-research.md): 346 catalog entries, 346 English write-ups
+- [Multimodal models](multimodal-models.md): 37 catalog entries, 37 English write-ups
+- [LLM post-training](post-training.md): 312 catalog entries, 312 English write-ups
+- [Agents](agent-research.md): 349 catalog entries, 349 English write-ups
 
 ## Read in English
 
+- [Accurate Scientific Dataset Curation with Gemini](../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README-en.md)
 - [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](../../post-training/2611.41071-hybrid-certified/README-en.md)
 - [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../agent-research/2611.40416-tame/README-en.md)
+- [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../../post-training/2611.41420-suffice/README-en.md)
 - [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](../../foundation-models/2611.40377-step-jepa/README-en.md)
+- [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](../../foundation-models/2611.41556-spanner/README-en.md)
+- [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../post-training/2611.41862-sampler-replay/README-en.md)
+- [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../agent-research/2611.41181-branchcert/README-en.md)
 - [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../recommendation-components/2611.40289-omniprerank/README-en.md)
+- [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../../post-training/2611.41417-no-reset/README-en.md)
 - [Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation](../../system-one/2611.41084-jev-gr/README-en.md)
 - [Decoupled Visual On-Policy Self-Distillation](../../post-training/2611.40583-add-opd/README-en.md)
+- [Checking Scientific Citations with Antigravity](../../agent-research/google-deepmind-20261130-citation-antigravity/README-en.md)
 - [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README-en.md)
 - [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../foundation-models/2611.39870-mobilellm-r2/README-en.md)
 - [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../post-training/2611.39004-tap/README-en.md)
@@ -1212,6 +1219,7 @@ The catalog lists 1344 entries from the shared research manifest. English write-
 - [GSPO](../../post-training/2507.18071-gspo/README-en.md)
 - [Beyond Binary Rewards: Training LMs to Reason About Their Uncertainty](../../post-training/2507.16806-rlcr/README-en.md)
 - [Click A, Buy B: Rethinking Conversion Attribution in E-Commerce Recommendations](../../reproductions/2507.15113-click-a-buy-b/README-en.md)
+- [Frozen Forecasting: A Unified Evaluation](../../multimodal-models/2507.13942-frozen-forecasting/README-en.md)
 - [Scaling Recommender Transformers to One Billion Parameters](../../reproductions/2507.15994-argus/README-en.md)
 - [SPIRAL](../../post-training/2506.24119-spiral/README-en.md)
 - [CISPO / MiniMax-M1](../../post-training/2506.13585-cispo/README-en.md)

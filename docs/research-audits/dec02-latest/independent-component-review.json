@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "reviewer": "independent Meta-group cross-review",
+  "scope": "Read-only original-definition/formula/code/tests comparison of BranchCert, SPANNER and Sampler Replay; bounded CPU analytical regressions only. No model/data download, training, GPU, runtime-source changes or claim to exhaust all paper sections.",
+  "initial_frozen_commit": "3410a44788cad233ba2a738ff5ceddd150739457",
+  "initial_source_sha256": {
+    "src/auto_research/agent_research/branchcert.py": "8ab9473c854bf522d8c37a59d1071521e8e974731539c6fa59f20be84691a53b",
+    "src/auto_research/foundation_models/spanner.py": "4ade27036feabff3fbb43092523185b1375dbf06211a8df6945368361e1cb4f0",
+    "src/auto_research/post_training/sampler_replay.py": "1eb02b7df5e57de28ebe3e43970d1ee970ccd11fd9157e564c9694975d170b51"
+  },
+  "initial_test_sha256": {
+    "tests/test_dec02_branchcert.py": "87efbe1ae1764179bd95da0acf90aee1d13bb06db5002f883230f8c872e1ef57",
+    "tests/test_dec02_spanner.py": "c81281aa40eeaf070843a74690c2e33cbc89e48d7ff450a71d098f6586e073b5",
+    "tests/test_dec02_sampler_replay.py": "bec406bb727cbd3865e3ea5dcf26dfe26851b35aecaa52b5e83e8f871696efe2"
+  },
+  "primary_sources": [
+    {
+      "paper": "BranchCert",
+      "url": "https://arxiv.org/html/2611.41181v1",
+      "capture": ".cache/dec02-latest/other/2611.41181-html.html",
+      "sha256": "3e5473c1c9a509e88ffaff27475791dabeb46f4517712759c040c1f9c52d5053",
+      "read": [
+        "Sections3–4",
+        "Eq1–4/7",
+        "Theorem2 requirements",
+        "AppendixB.1 Algorithm2",
+        "AppendixB.2 betting parameters"
+      ]
+    },
+    {
+      "paper": "SPANNER",
+      "url": "https://arxiv.org/html/2611.41556v1",
+      "capture": ".cache/dec02-latest/other/2611.41556-html.html",
+      "sha256": "f6ddc0f8c7d0a90f449a739abf366b7486cbc8ff13b48395f1dc1ebf0948ebcb",
+      "read": [
+        "Section2 full procedure steps1–5",
+        "Invariance/pseudometric proposition",
+        "Section4 limitations"
+      ]
+    },
+    {
+      "paper": "Sampler Replay",
+      "url": "https://arxiv.org/html/2611.41862v1",
+      "capture": ".cache/dec02-latest/other/2611.41862-html.html",
+      "sha256": "07998ebbfc6ad519e7fc690b5c9c6cb725773e10ebb39dbab17fab03d330c0fb",
+      "read": [
+        "Sections2–3",
+        "Theorem1 full-vocabulary SC/replay gradient",
+        "Section5 gradient/Jacobian argument",
+        "Section8 limitations",
+        "Section10.3 ATW-on-SC controls"
+      ]
+    }
+  ],
+  "confirmed_mechanisms": [
+    {
+      "paper": "BranchCert",
+      "findings": [
+        "Eq2 exact interval uses separate observed parent/candidate cell counts; shared cached parent is charged once.",
+        "Eq4 correctly mixes seven wealth processes with log-sum-exp, not an average of log wealth. Grid and .05 range floor match AppendixB.2/Eq7.",
+        "Residual mean nu uses only the row's own prefix and frozen predictions; newly acquired parent cells tighten exact intervals but do not change frozen residual ranges.",
+        "Lower crossings persist via alive_plus and upper crossings via alive_minus; empty statistical intersections fall back conservatively to exact intervals without erasing crossing history.",
+        "Observed source allocates alpha/(2K) lower and alpha/(2Q) upper. An independent K2,Q3,alpha=.12 constructor capture confirmed(.03,.02) for all6 candidate-target states.",
+        "Shared random order per target, independent target streams, first unexcluded candidate, normalized upper-slack target and half-row parent flush match Algorithm2 within the documented per-cell flush refinement.",
+        "+H predictor uses pseudo-count2 and known-parent ranges[-z,1-z],unknown-parent0/[-1,1]. Caller obligations about frozen table/order/ranges remain explicit."
+      ],
+      "qualification": "Normal-domain formulas and thresholds match. Budget-boundary incomplete paired reads need the separately recorded correction. No self-improving program proposer or model evaluation is implemented."
+    },
+    {
+      "paper": "SPANNER",
+      "findings": [
+        "Q sums individually Frobenius-normalized QK products;O sums VO. MLP Gin includes normalized up/gate outer products,Gout normalized output directions,andM raw up-output products.",
+        "Trace removal precedes token projection:Q/Gin useEFE^T,O/M useEFU^T,Gout usesUFU^T;each projected term is separately normalized before attention2/MLP3 concatenation.",
+        "Common token E/U are centered and optional final scale folds into U. Architecture-specific folding and GQA expansion are caller-supplied,not silently auto-inferred.",
+        "Exact dense token matrices are an explicit small-matrix realization of the projected invariants,not a fake TensorSketch or checkpoint-lineage campaign.",
+        "Layer columns define Phi;Gram pseudoinverse drops eigenvalues below1e-10lambda_max;distance is the normalized Frobenius inner product of attention/MLP projectors pooled by summed ranks,not pairwise layer cosine averaging.",
+        "Zero directions/projected terms/total rank reject. Fixed shared token coordinates are documented;zero distance is a pseudometric equivalence,not model identity,capability,distillation detection or legal attribution."
+      ],
+      "qualification": "No defining mechanism substitution found in the bounded core. Tokenizer import,model zoo,TensorSketch efficiency and architectural folds for real checkpoints are not implemented or validated."
+    },
+    {
+      "paper": "Sampler Replay",
+      "findings": [
+        "clone+no_grad copy gives recorded forward bits and trainer identity Jacobian;recorded values are not differentiable inputs,matching STE semantics without subtract/add cancellation.",
+        "Full-vocabulary SC computes logp_y minus detachedq-weightedlogp. Its trainer-logit gradient matches replay A(q-onehot)/token_count on ordinary finite inputs;the two loss values need not match.",
+        "Advantages and optional trust weights detach. ATW uses maximum layer cosine distance,clamps1-d/tau below at0,and returns detached weights;it is explicitly heuristic,not an unbiasedness guarantee.",
+        "Recorded routing executes the chosen experts and retains trainer gate-weight gradients;caller must supply aligned prefixes/positions/layers and actual trainer gate weights.",
+        "Module is CPU autograd mechanics,not vLLM/quantized kernels,full hidden-state streaming,rollout generation or RLVR capability."
+      ],
+      "qualification": "Normal-domain gradient definitions match, but admitted extreme finite tensors can yield silentNaN in ATW/full-vocabulary SC;recorded as a blocking numerical-contract defect below."
+    }
+  ],
+  "verification": {
+    "command": "PYTHONPATH=src python -m pytest tests/test_dec02_branchcert.py tests/test_dec02_spanner.py tests/test_dec02_sampler_replay.py -q",
+    "initial_result": "35 passed,exit0",
+    "interpretation": "Unit/mechanism checks only,not model experiments or formal capability comparisons. Passing tests did not cover the subsequently found finite-extreme or last-parent-budget boundaries.",
+    "source_modified_by_reviewer": false
+  },
+  "initial_findings_preserved": [
+    {
+      "id": "sampler-finite-extreme-nan",
+      "severity": "blocking_numerical_contract",
+      "source_commit": "3410a44788cad233ba2a738ff5ceddd150739457",
+      "source_sha256": "1eb02b7df5e57de28ebe3e43970d1ee970ccd11fd9157e564c9694975d170b51",
+      "command": "PYTHONPATH=src python - <<'PY'\nimport torch\nfrom auto_research.post_training.sampler_replay import trust_weights,policy_loss\nfor dt,x in [(torch.float64,1e308),(torch.float32,3e38)]:\n a=torch.tensor([[[x,x]]],dtype=dt)\n print('ATW',dt,trust_weights(a,a).tolist())\n t=torch.tensor([[x,-x]],dtype=dt,requires_grad=True)\n q=t.detach().clone();y=torch.tensor([0]);adv=torch.tensor([1.],dtype=dt)\n for c in [False,True]: print('loss',dt,c,policy_loss(t,q,y,adv,centered=c).item())\nPY",
+      "observed": "Both dtypes:ATW identical finite extreme states ->[nan];replay chosen-max loss ->-0.0;centered full-vocabSC ->nan. Norm/product overflow and zero times -inf escape initial finite-input guards.",
+      "recommended_resolution": "Stable scale-invariant cosine or explicit reject;explicitly reject nonrepresentable log-probabilities/final loss while preserving normal loss/gradients;regression both dtypes;new freeze/raw rather than reuse old execution.",
+      "reported_to_root": true,
+      "owner_response": "Root fixed stable per-vector cosine normalization and explicit logprob/loss rejection at52a42704;originalexamples and regressions pass. Reviewer did not change runtime code."
+    },
+    {
+      "id": "branchcert-last-parent-budget",
+      "severity": "conservative_verdict_boundary",
+      "source_commit": "3410a44788cad233ba2a738ff5ceddd150739457",
+      "source_sha256": "8ab9473c854bf522d8c37a59d1071521e8e974731539c6fa59f20be84691a53b",
+      "command": "PYTHONPATH=src python - <<'PY'\nfrom auto_research.agent_research.branchcert import certify\np={(0,0,1):0,(1,0,1):1}\nr=certify([2],[1.],1,lambda pr,q,i:0,seed=3,paid=p,budget=1)\nprint(r['verdict'],r['orders'],r['cache'],r['reads'])\nPY",
+      "observed": "undecided;order(0,1);one new parent0 cell reveals0 while cached parent1=0,child1=1. Exact D is already[1,2],meeting T1,but the attempted unpaid child read returns before the next certificate check.",
+      "interpretation": "No falseAccept demonstrated;this is conservative over-read/Undecided behavior. It conflicts with the same-cells exact-decision claim if exposed paid-parent cells count as current history. Existing flush path rechecks each cell;ordinary parent-to-child path did not.",
+      "recommended_resolution": "Recheck all certificate verdicts before budget-exceeded return,or return to the certificate loop after the parent read;add a last-parent-budget regression without changing verdict thresholds.",
+      "reported_to_root": true,
+      "resolution": "Root fixed ordinary parent reads to return to the certificate loop;both zero/positive-threshold regression examples pass at52a42704."
+    },
+    {
+      "id": "sampler-threshold-dtype-underflow",
+      "severity": "numerical_guard_followup",
+      "source_commit": "52a42704d3701493c663d99e62b01e1ddd463b64",
+      "source_sha256": "db7bed2d5c498f40025042112a5ab1211a7926987a73a13831479bcae7af435c",
+      "command": "PYTHONPATH=src python - <<'PY'\nimport torch\nfrom auto_research.post_training.sampler_replay import trust_weights\na=torch.tensor([[[1.,0.]]],dtype=torch.float32)\nprint(trust_weights(a,a,threshold=1e-300).tolist())\nPY",
+      "observed": "[nan]:Python threshold is finite and positive but division in float32 casts it to zero,causing0/0 for aligned states.",
+      "recommended_resolution": "Reject a threshold not representable as positive in the state dtype,or explicitly reject nonfinite final weights;preserve ordinary ATW formula and add one regression.",
+      "reported_to_root": true,
+      "resolution": "Closed at10f3c04:cutoff is converted to the state dtype and explicitly required finite and positive. Independent1e-300/1e300 float32 recheck raisesValueError;both regressioncases pass."
+    }
+  ],
+  "initial_documentation_coverage_gaps": [
+    {
+      "paper": "Sampler Replay",
+      "claim": "BF16 recorded bits tested",
+      "initial_evidence": "Existing replay test constructs defaultfloat32 tensors,notBF16;source supports floating dtypes but initialtest does not prove BF16 specifically."
+    },
+    {
+      "paper": "Sampler Replay",
+      "claim": "ATW threshold and intermediate behavior tested",
+      "initial_evidence": "Test uses aligned distance0 and opposite distance2 at tau.3;no explicit0<d<tau or exactd=tau assertion."
+    },
+    {
+      "paper": "Sampler Replay",
+      "claim": "Invalid dimensions and advantage-gradient rejection/detach tested",
+      "initial_evidence": "Source has shape checks and advantages.detach,but no direct malformed-shape or requires_grad advantage backward assertion in initial11tests."
+    },
+    {
+      "paper": "SPANNER",
+      "claim": "Different residual widths tested",
+      "initial_evidence": "Initialweight helper usesd4 throughout;distance allows supplied fixed-coordinate fingerprints,but no end-to-end pair constructed from two residual widths."
+    },
+    {
+      "paper": "BranchCert",
+      "claim": "K/Q one-sided multiplicity allocation tested",
+      "initial_evidence": "Initialcertify multi-target test hasK=Q=2;it cannot catch swappedK/Q. DirectResidualCS levels.01/.02 test martingales,not wrapper allocation.Independentread-onlyK2/Q3check confirms actualallocation correct."
+    }
+  ],
+  "coverage_gap_action": "Concrete initial assertions/gaps sent to other-group owner for precise prose or targetedtests;do not add capability claims. Preserve findings even after corrections.",
+  "post_fix_verification": {
+    "status": "passed_final_source_proof_and_boundary_rechecks",
+    "intermediate_recheck": {
+      "commit": "52a42704d3701493c663d99e62b01e1ddd463b64",
+      "source_sha256": {
+        "src/auto_research/agent_research/branchcert.py": "8b4ecf02a01eac2fc49623ca6dcc274919b207dd4d1aabf6f98f9b48dfcbd9c0",
+        "src/auto_research/foundation_models/spanner.py": "4ade27036feabff3fbb43092523185b1375dbf06211a8df6945368361e1cb4f0",
+        "src/auto_research/post_training/sampler_replay.py": "db7bed2d5c498f40025042112a5ab1211a7926987a73a13831479bcae7af435c"
+      },
+      "test_result": "47 passed,exit0 for the same3 test files",
+      "original_examples_rechecked": "Both float64/32 equal-extreme ATW weights are all1;both replay/SC nonrepresentablelogprob paths raiseValueError;bothBranchCert budgetexamples returnAccept.",
+      "coverage_fixes_read": "ActualBF16 bit/backward;ATW intermediate max-layer value;invalid state/logit shapes;SPANNER pair built fromwidth3/5;two last-parent-budget regressions.",
+      "remaining_followup": "Threshold underflow regression reported separately;no final approval at this intermediate commit."
+    },
+    "new_commit": "10f3c04cd829b4a66bb3ad41b814a99a21822757",
+    "new_source_sha256": {
+      "src/auto_research/agent_research/branchcert.py": "8b4ecf02a01eac2fc49623ca6dcc274919b207dd4d1aabf6f98f9b48dfcbd9c0",
+      "src/auto_research/foundation_models/spanner.py": "4ade27036feabff3fbb43092523185b1375dbf06211a8df6945368361e1cb4f0",
+      "src/auto_research/post_training/sampler_replay.py": "71ccef028c9837444bd3b830c8f76c140e28203795370b78d9c2fa789e9bcd1b"
+    },
+    "new_test_sha256": {
+      "tests/test_dec02_branchcert.py": "b437ce94ec887c43c1eed483dd6686e42695165bf0368e3eccbf5b10a08e9e92",
+      "tests/test_dec02_spanner.py": "b5d239e5bd098fc31e091a1602541f16f4a6c37759f4a714a5d4cc363d3188ec",
+      "tests/test_dec02_sampler_replay.py": "ea5b083b7c39d38b99587d6649030d6303b3ccb6a9e5c0f44d5a82d6a8f62435"
+    },
+    "test_result": "49 passed,exit0 at10f3c04. The final49run was already launched before root requested only the remaining guard/proof check;it was not rerun again afterward.",
+    "source_proof_command": "PYTHONPATH=src:scripts python using oct18_frozen_sources.verify_sources(root,frozen['commit'],frozen['source_sha256'],frozen['proof']);compare each reviewed module SHA with frozen map.",
+    "source_proof_result": "Valid at10f3c04;all3 reviewed sourceSHA values match finalproof.",
+    "final_guard_command": "a=torch.tensor([[[1.,0.]]],dtype=torch.float32);trust_weights(a,a,threshold) for threshold in[1e-300,1e300]",
+    "final_guard_result": "Both explicitly raiseValueError:threshold must be representable as positive finite in the state dtype;noNaN returned.",
+    "remaining_test_coverage_limits": "No direct advantage.requires_grad backward assertion or automatedK!=Q wrapperallocationtest was added in these49tests;detach and correctK/Q allocation were independently read/checked. ATW intermediate/beyond-cutoff tests do not constitute exhaustive numeric validation.",
+    "old_attempt_policy": "Bothattempt1 andattempt2 archive directories exist. Initial failures/sourceproof/raw are retained;old35pass or47pass records are not reused as proof for changed finalsource.",
+    "formal_batch_evidence": "Final full5component three-seed raw/metrics rerun is root-owned;this independent report certifies only the statedsource/formula/tests/boundaries,not the batch's eventual metrics."
+  },
+  "unverified": [
+    "Full-model/table campaigns and published benchmark numbers were not rerun.",
+    "All formal theorem proofs and every appendix experiment were not exhaustively audited.",
+    "No claim of end-to-end GPU,quantized-engine,RPC/streaming or real-checkpoint correctness.",
+    "Finite-boundary checks are targeted regressions,not proof that every possible floating-point input is supported. Unsupported/unrepresentable scalar/logprob inputs now explicitly reject."
+  ],
+  "status": "independent_mechanism_review_passed_after_recorded_fixes_no_remaining_blocker_in_reviewed_scope",
+  "command_path_sanitization": "Absolute local interpreter/user path replaced with portable python; arguments, observed results and source hashes retained."
+}

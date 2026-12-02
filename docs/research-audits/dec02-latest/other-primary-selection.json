@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "fixed_scope_count": 4,
+  "all_sources_exhaustive": false,
+  "coverage_complete": false,
+  "watermark_advanced": false,
+  "selection_basis": "Official Dec1 bulletin new events, fixed official v1 fulltext/abs, compared with last successful Dec1 raw pool and base manifest. No DeepXiv; no Google/Meta-owned discovery or industrial expansion.",
+  "current_raw_status": "HTTP403; no successful current metadata inventory; seven-field diff unavailable, not no-new-paper evidence",
+  "prior_raw_sha256": "d30743e2cb3c18709944f7aa4d4e39e5703a395c634a6fb9bfb8179193363f64",
+  "current_raw_sha256": "f290b32d03aa96b9d9f25ba519719fe15087a183974681e65a081a206e866174",
+  "announcement_pool_sha256": "b3bf6baa4d2ebc43573363c3de70b6819123d7d7bb52d74cee1f5cce94904c2f",
+  "scope_expanded": false,
+  "papers": [
+    {
+      "identity": "agent-research:branchcert",
+      "arxiv_id": "2611.41181",
+      "original_utc": "2026-11-30T13:37:08Z",
+      "reviewed_version": "v1",
+      "authors_affiliations_source": "https://arxiv.org/pdf/2611.41181v1#page=1",
+      "code": "https://github.com/ZenAlexa/pay-once-certify-every-round",
+      "code_status": "作者代码可访问，MIT code / CC BY 4.0 records；独立公式实现，未复制上游源。",
+      "not_previously_collected": {
+        "prior_raw_absent": true,
+        "prior_raw_path": ".cache/dec01-latest/metadata-pool.json",
+        "base_manifest_absent": true,
+        "manifest_base": "6bb5923237aefacc26cc7fd107e7bf5a65a26f51",
+        "after_prior_raw_latest": "2026-11-30T12:49:02Z",
+        "classification": "newly captured late Nov30 first release, not a Dec1/Dec2 original and not a historical backlog/revision"
+      },
+      "announcement": {
+        "id": "2611.41181",
+        "title": "Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs",
+        "version": "2611.41181v1",
+        "events": [
+          [
+            "cs.LG",
+            "new",
+            "2026-12-01"
+          ],
+          [
+            "cs.AI",
+            "cross-list",
+            "2026-12-01"
+          ]
+        ]
+      },
+      "source_sha256": "3e5472c1c9a509e88ffaff27475791dabeb46f4517712759c040c1f9c52d5053",
+      "core": "CPU L1 full finite-table certificate core: shared without-replacement order, lazy first-payment cache, exact intervals, seven wealth mixtures over integer totals, persistent crossing masks, alpha/(2K) and alpha/(2Q), frozen Eq.3 history and Algorithm2 scheduling. Supplied binary callbacks only, no program/model proposer or generation.",
+      "full_cost": "Six Qwen3.5-9B chains × eight rounds × 27000 cells; live Granite4.2-8B and up-to-12-round loops use one H100 per loop, up to108000 acceptance cells plus extra evaluation. Author H200 full-table rounds2385/3212s; certificate paths1735–2448s and12–25million output tokens. Not local timing.",
+      "cost_source": "https://arxiv.org/html/2611.41181v1",
+      "decision": "approved_CPU_L1_local_core_and_high_cost_full_campaign_terminal",
+      "local_model_download_bytes": 0,
+      "local_dataset_download_bytes": 0
+    },
+    {
+      "identity": "foundation-models:spanner",
+      "arxiv_id": "2611.41556",
+      "original_utc": "2026-11-30T16:28:26Z",
+      "reviewed_version": "v1",
+      "authors_affiliations_source": "https://arxiv.org/pdf/2611.41556v1#page=1",
+      "code": "https://github.com/matthew-ritch/spanner",
+      "code_status": "作者仓库MIT；模型权重另有许可证，本轮未下载。",
+      "not_previously_collected": {
+        "prior_raw_absent": true,
+        "prior_raw_path": ".cache/dec01-latest/metadata-pool.json",
+        "base_manifest_absent": true,
+        "manifest_base": "6bb5923237aefacc26cc7fd107e7bf5a65a26f51",
+        "after_prior_raw_latest": "2026-11-30T12:49:02Z",
+        "classification": "newly captured late Nov30 first release, not a Dec1/Dec2 original and not a historical backlog/revision"
+      },
+      "announcement": {
+        "id": "2611.41556",
+        "title": "Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers",
+        "version": "2611.41556v1",
+        "events": [
+          [
+            "cs.CL",
+            "cross-list",
+            "2026-12-01"
+          ],
+          [
+            "cs.LG",
+            "new",
+            "2026-12-01"
+          ]
+        ]
+      },
+      "source_sha256": "f6ddc0f8c7d0a90f449a739abf366b7486cbc8ff13b48395f1dc1ebf0948ebcb",
+      "core": "CPU L1 five actual weight invariants, traceless common-token projection, per-invariant normalization and direct-sum layer-span projector angle on supplied small matrices. Exact dense token coordinates replace TensorSketch without approximation at this size; no checkpoint/tokenizer importer or actual lineage/capability audit.",
+      "full_cost": "Table18: about58s and48MB per8B fingerprint,3.9ms perpair,16.7L40S hours for1000×8B matrix excluding weight downloads. Historical author$30 estimate, not current price/local measurement. Multiple architectures/checkpoints make full corpus expensive on oneA100/A30 orMac.",
+      "cost_source": "https://arxiv.org/html/2611.41556v1",
+      "decision": "approved_CPU_L1_local_core_and_high_cost_full_campaign_terminal",
+      "local_model_download_bytes": 0,
+      "local_dataset_download_bytes": 0
+    },
+    {
+      "identity": "post-training:sampler-replay",
+      "arxiv_id": "2611.41862",
+      "original_utc": "2026-11-30T18:45:22Z",
+      "reviewed_version": "v1",
+      "authors_affiliations_source": "https://arxiv.org/pdf/2611.41862v1#page=1",
+      "code": "https://github.com/chandar-lab/Sampler-Replay",
+      "code_status": "作者仓库可访问，未核到项目级许可证；独立公式实现，未复制上游源。",
+      "not_previously_collected": {
+        "prior_raw_absent": true,
+        "prior_raw_path": ".cache/dec01-latest/metadata-pool.json",
+        "base_manifest_absent": true,
+        "manifest_base": "6bb5923237aefacc26cc7fd107e7bf5a65a26f51",
+        "after_prior_raw_latest": "2026-11-30T12:49:02Z",
+        "classification": "newly captured late Nov30 first release, not a Dec1/Dec2 original and not a historical backlog/revision"
+      },
+      "announcement": {
+        "id": "2611.41862",
+        "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+        "version": "2611.41862v1",
+        "events": [
+          [
+            "cs.CL",
+            "cross-list",
+            "2026-12-01"
+          ],
+          [
+            "cs.LG",
+            "new",
+            "2026-12-01"
+          ],
+          [
+            "cs.AI",
+            "cross-list",
+            "2026-12-01"
+          ]
+        ]
+      },
+      "source_sha256": "07998ebbfc6ad519e7fc690b5c9c6cb725773e10ebb39dbab17fab03d330c0fb",
+      "core": "CPU L1 bit-preserving STE replay, actual supplied-expert recorded routing with differentiable trainer gates, token loss/full-vocabulary SC gradient equivalence, detached max-layer ATW. No vLLM, quantization, checkpoints, rollout, rewards or transport; ATW is heuristic, not unbiasedness certification.",
+      "full_cost": "Multiple0.6B/4B/30B mismatch/task arms and3seeds. Author docs/replay.md: Qwen3-4B Sokoban600steps ~24h on4H100. Hidden records ~197/387GiB per4096/8192-token step; paper ~370GiB at batch256 is configuration-specific. Qwen3-30B-A3B up to800steps. Not local timing.",
+      "cost_source": "https://arxiv.org/html/2611.41862v1",
+      "decision": "approved_CPU_L1_local_core_and_high_cost_full_campaign_terminal",
+      "local_model_download_bytes": 0,
+      "local_dataset_download_bytes": 0
+    },
+    {
+      "identity": "post-training:suffice",
+      "arxiv_id": "2611.41420",
+      "original_utc": "2026-11-30T15:37:05Z",
+      "reviewed_version": "v1",
+      "authors_affiliations_source": "https://arxiv.org/pdf/2611.41420v1#page=1",
+      "code": "https://github.com/xxyQwQ/SuffiCE",
+      "code_status": "正文声明作者代码链接，但本轮repo/readme/tree均不可用；未核实可访问发布/许可证，不称已验证开源。",
+      "not_previously_collected": {
+        "prior_raw_absent": true,
+        "prior_raw_path": ".cache/dec01-latest/metadata-pool.json",
+        "base_manifest_absent": true,
+        "manifest_base": "6bb5923237aefacc26cc7fd107e7bf5a65a26f51",
+        "after_prior_raw_latest": "2026-11-30T12:49:02Z",
+        "classification": "newly captured late Nov30 first release, not a Dec1/Dec2 original and not a historical backlog/revision"
+      },
+      "announcement": {
+        "id": "2611.41420",
+        "title": "SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation",
+        "version": "2611.41420v1",
+        "events": [
+          [
+            "cs.CL",
+            "new",
+            "2026-12-01"
+          ],
+          [
+            "cs.AI",
+            "cross-list",
+            "2026-12-01"
+          ]
+        ]
+      },
+      "source_sha256": "a72a7915048e052e9d993551029aec79f4736050e3aff1c3d4c4e1c79a19690b",
+      "core": "Review-only method/cost documentation. Deferred application, scoring-only same-action replay, mean-of-action-token-means, summary-only local reward, group normalization and separate clipping documented. No hand-made logprob loss proxy or model substitute.",
+      "full_cost": "EightH100 perexperiment,150steps,16tasks×8rollouts perstep,Qwen3-4B/Qwen2.5-7B andmultiplebenchmark/ablation arms. Published configuration, not local measured runtime. Long trajectory generation/rescoring and training exceed oneA100/A30 orMac.",
+      "cost_source": "https://arxiv.org/html/2611.41420v1",
+      "decision": "not_reproduced_high_cost_review_done",
+      "local_model_download_bytes": 0,
+      "local_dataset_download_bytes": 0
+    }
+  ]
+}

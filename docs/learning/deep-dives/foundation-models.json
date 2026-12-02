@@ -3545,6 +3545,17 @@
             "同主题比较与边界",
             "数据协议与代码映射"
           ]
+        },
+        {
+          "paper": "foundation-models:spanner",
+          "position": "折叠固定线性映射后构造五不变量，投影到固定共享token坐标，比较attention/MLP层span投影直和的角距离。",
+          "tradeoff": "不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -3723,6 +3734,14 @@
           "papers": [
             "foundation-models:seese3",
             "foundation-models:detector-scope"
+          ]
+        },
+        {
+          "title": "权重谱系伪距离与特征运动可读性是不同轴",
+          "body": "SPANNER对五种权重不变量去各向同性并投影到共同token，再比较层span；它的零距离可包含不同层数和对称变换，不能当身份或能力等价。SeeSE3需要冻结视觉特征与pose，考察局部几何可读出性。两种几何各有输入与坐标合同，不能共用误差单位、拿一个的性质补另一个的纸码冲突。精确小矩阵展开验证公式，不替代千模型checkpoint审计。",
+          "papers": [
+            "foundation-models:spanner",
+            "foundation-models:seese3"
           ]
         }
       ],
@@ -3956,9 +3975,19 @@
             "foundation-models:seese3",
             "foundation-models:detector-scope"
           ]
+        },
+        {
+          "id": "cross-dec02-spanner",
+          "question": "SPANNER 和 SeeSE3 的几何分数能作为同一种能力排序吗？",
+          "answer": "不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。",
+          "example": "教学例：一个模型继承权重但丢失视觉任务性能，谱系仍近；SeeSE3探针可能变差，二者并不矛盾。",
+          "papers": [
+            "foundation-models:spanner",
+            "foundation-models:seese3"
+          ]
         }
       ],
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "reviewed_papers": [
         "foundation-models:activation-model-scanner",
         "foundation-models:combinatorial-watermark",
@@ -3992,7 +4021,8 @@
         "foundation-models:hfe",
         "foundation-models:conformal-unlearning",
         "foundation-models:pairwise-eprocess-ranking",
-        "foundation-models:seese3"
+        "foundation-models:seese3",
+        "foundation-models:spanner"
       ],
       "updates": [
         {
@@ -4266,6 +4296,18 @@
             "foundation-models:detector-scope": "1cec4de6a6435be3970d4caedeef69ee5bd22fbbf384fc711cc4f313826e4f40"
           },
           "summary": "新增7月15日历史Google论文的11月30日官方释码审查；CPU真实M4及几何核，明确Eq1/authorcode坐标冲突和视觉特征缺失。"
+        },
+        {
+          "date": "2026-12-02",
+          "papers": [
+            "foundation-models:spanner",
+            "foundation-models:seese3"
+          ],
+          "source_revisions": {
+            "foundation-models:spanner": "99a99ba6b6a8ace6b2f8a0e867cd7d49ef3cab7eeb5f6d3bcace2ea8cf215e38",
+            "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a"
+          },
+          "summary": "权重谱系伪距离与特征运动可读性是不同轴。CPU局部机制与review-only不作模型能力证据。"
         }
       ]
     }

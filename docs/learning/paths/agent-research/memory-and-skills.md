@@ -7,7 +7,7 @@ hide:
 
 # 记忆与技能：让经验可取回、可失效
 
-[Agent](index.md) / 272 个问题 · 68 篇论文
+[Agent](index.md) / 276 个问题 · 69 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">272 个问题 · 68 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">276 个问题 · 69 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:suffice" data-paper-title="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation LLM 后训练 The Chinese University of Hong Kong 2026-11-30 长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H&#x27; 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。真实行为仍来自原历史，避免 summary 冷启动时自己生成劣质后缀再自评。它不是额外 judge，也不把后缀作为环境中第二条执行轨迹。 成本过高，不复现（审查 DONE）。未运行训练、推理、rollout 或模型探针，未下载模型与数据；review_only。已完成方法和成本审读；成本过高，不复现（审查 DONE）。没有本地 loss proxy、模型实验、CPU capability 指标或 Evolve operator。仅 review-only 文档及 QA/deep，无模型、tokenizer、轨迹、reward scorer 或伪 loss 模块。无法用手工 logprob 数组完成论文 agentic RL 机制，故不提交替代核心的 fixture。没有本地运行命令或正式指标可报告。  上下文压缩 后缀兼容性奖励 agenticRL Agent 记忆与技能：让经验可取回、可失效 为什么生成 summary 后不立即用它采集参考后缀？ 要让参考动作来自未压缩历史，避免坏summary改变行动后再自评。随后仅在压缩历史评分同样动作，差值主要用于局部信息兼容性，不额外执行另一条环境轨迹。 教学例：原历史记得钥匙在A，坏summary说B；参考动作仍按A采，压缩历史对该动作较低的logprob揭示不兼容。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-post-training-suffice-c20ab2b2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5edfb1ad491f80c4">为什么生成 summary 后不立即用它采集参考后缀？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asuffice">SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Chinese University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>要让参考动作来自未压缩历史，避免坏summary改变行动后再自评。随后仅在压缩历史评分同样动作，差值主要用于局部信息兼容性，不额外执行另一条环境轨迹。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：原历史记得钥匙在A，坏summary说B；参考动作仍按A采，压缩历史对该动作较低的logprob揭示不兼容。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41420v1">原论文</a> · <a href="../../../../post-training/2611.41420-suffice/">实现解读</a> · <a href="#qa-5edfb1ad491f80c4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:suffice" data-paper-title="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation LLM 后训练 The Chinese University of Hong Kong 2026-11-30 长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H&#x27; 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。真实行为仍来自原历史，避免 summary 冷启动时自己生成劣质后缀再自评。它不是额外 judge，也不把后缀作为环境中第二条执行轨迹。 成本过高，不复现（审查 DONE）。未运行训练、推理、rollout 或模型探针，未下载模型与数据；review_only。已完成方法和成本审读；成本过高，不复现（审查 DONE）。没有本地 loss proxy、模型实验、CPU capability 指标或 Evolve operator。仅 review-only 文档及 QA/deep，无模型、tokenizer、轨迹、reward scorer 或伪 loss 模块。无法用手工 logprob 数组完成论文 agentic RL 机制，故不提交替代核心的 fixture。没有本地运行命令或正式指标可报告。  上下文压缩 后缀兼容性奖励 agenticRL Agent 记忆与技能：让经验可取回、可失效 兼容性为什么要先按动作平均，且单个正奖励不等于summary正确？ 每个动作token均值后跨动作等权，避免长动作支配；原策略采后缀时期望可联系负KL，但单个采样loglikelihood差可正。奖励是分布兼容性，不是事实正确性检验。 教学例：一token动作差值-2，九token动作每token差值0：mean-of-means=-1，池化token均值=-.2，不能混用。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-78b2451a1f8cc664">兼容性为什么要先按动作平均，且单个正奖励不等于summary正确？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asuffice">SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Chinese University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个动作token均值后跨动作等权，避免长动作支配；原策略采后缀时期望可联系负KL，但单个采样loglikelihood差可正。奖励是分布兼容性，不是事实正确性检验。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一token动作差值-2，九token动作每token差值0：mean-of-means=-1，池化token均值=-.2，不能混用。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41420v1">原论文</a> · <a href="../../../../post-training/2611.41420-suffice/">实现解读</a> · <a href="#qa-78b2451a1f8cc664">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:suffice" data-paper-title="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation LLM 后训练 The Chinese University of Hong Kong 2026-11-30 长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H&#x27; 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。真实行为仍来自原历史，避免 summary 冷启动时自己生成劣质后缀再自评。它不是额外 judge，也不把后缀作为环境中第二条执行轨迹。 成本过高，不复现（审查 DONE）。未运行训练、推理、rollout 或模型探针，未下载模型与数据；review_only。已完成方法和成本审读；成本过高，不复现（审查 DONE）。没有本地 loss proxy、模型实验、CPU capability 指标或 Evolve operator。仅 review-only 文档及 QA/deep，无模型、tokenizer、轨迹、reward scorer 或伪 loss 模块。无法用手工 logprob 数组完成论文 agentic RL 机制，故不提交替代核心的 fixture。没有本地运行命令或正式指标可报告。  上下文压缩 后缀兼容性奖励 agenticRL Agent 记忆与技能：让经验可取回、可失效 SuffiCE 是 AutoCompact 的 judge 修正版吗？ 不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。 教学例：judge能直接改正summary里的地点；SuffiCE只有参考行动概率差，不产生正确地点文本。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c1bb950ad673aef6">SuffiCE 是 AutoCompact 的 judge 修正版吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asuffice">SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Chinese University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：judge能直接改正summary里的地点；SuffiCE只有参考行动概率差，不产生正确地点文本。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41420v1">原论文</a> · <a href="../../../../post-training/2611.41420-suffice/">实现解读</a> · <a href="#qa-c1bb950ad673aef6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:suffice" data-paper-title="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation LLM 后训练 The Chinese University of Hong Kong 2026-11-30 长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H&#x27; 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。真实行为仍来自原历史，避免 summary 冷启动时自己生成劣质后缀再自评。它不是额外 judge，也不把后缀作为环境中第二条执行轨迹。 成本过高，不复现（审查 DONE）。未运行训练、推理、rollout 或模型探针，未下载模型与数据；review_only。已完成方法和成本审读；成本过高，不复现（审查 DONE）。没有本地 loss proxy、模型实验、CPU capability 指标或 Evolve operator。仅 review-only 文档及 QA/deep，无模型、tokenizer、轨迹、reward scorer 或伪 loss 模块。无法用手工 logprob 数组完成论文 agentic RL 机制，故不提交替代核心的 fixture。没有本地运行命令或正式指标可报告。  上下文压缩 后缀兼容性奖励 agenticRL Agent 记忆与技能：让经验可取回、可失效 为什么不写手工logprob小核替代本篇agentic RL？ 定义机制需要同策略原/压缩上下文评分、跨轨迹summary组归一化和summary/action分开优势；手工数组不补齐模型与环境。八H100配置明确高成本，终态review-only，不借proxy生成capability指标。 教学例：两条轨迹各一个summary，必须在同task组共同归一化；各自一条归一化会零方差，不能自造epsilon规则冒充释码。 2026-12-02">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ee5bc2f051751cec">为什么不写手工logprob小核替代本篇agentic RL？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Asuffice">SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-02 · The Chinese University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>定义机制需要同策略原/压缩上下文评分、跨轨迹summary组归一化和summary/action分开优势；手工数组不补齐模型与环境。八H100配置明确高成本，终态review-only，不借proxy生成capability指标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条轨迹各一个summary，必须在同task组共同归一化；各自一条归一化会零方差，不能自造epsilon规则冒充释码。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41420v1">原论文</a> · <a href="../../../../post-training/2611.41420-suffice/">实现解读</a> · <a href="#qa-ee5bc2f051751cec">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:memory-descendant" data-paper-title="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory Agent Tsinghua University 2026-11-26 源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。关键不是随意删一半边：写入时记录的父值子集若足以无论其余父值如何都强制当前输出，它就包含证书。固定DAG/规则、局部正确写入、证书包含和每次读取全部结构父值重算这四项前提一起，才支撑跨顺序及同时修正的一致性。 完整实验成本过高，不复现（审查 DONE）。既有确定性key的MemGPT诊断不是本篇LLM attribution基线。component_only / L1 CPU可信输入下的Boolean DAG状态核；没有LLM归因、真实事实审计、语义检索或Agent能力复现。证书仅相对传入规则和值成立，不是真实世界事实证明。完整实验成本过高，不复现（审查 DONE）。Rule是固定Boolean真值表；is_certificate穷举遗漏父值，minimal_certificate在小域精确寻找充分子集；value_agreement先核每个输入单调极性，非unate显式拒绝。  记忆与技能 证书provenance 派生状态修复 Agent 记忆与技能：让经验可取回、可失效 历史上依赖某根的结论，都需要在根修正时重算吗？ 不一定。结构后代只说明曾依赖；敏感集合看真值是否因本次修正翻转；过时集合看stored value是否与修正后的真值不符。原先计算错误还会让敏感与过时不互相包含。 教学例：a或b在a=b=true时修正a=false，结论仍true。若原来错误存成false，则这次真值未变但存储仍过时。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
 <span id="paper-agent-research-memory-descendant-2d70c46f" class="ar-learning-paper-anchor"></span>

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-02-latest-and-source-release-papers",
+  "reviewed_on": "2026-12-02",
+  "base_commit": "6bb5923237aefacc26cc7fd107e7bf5a65a26f51",
+  "accepted_papers": ["agent-research:branchcert", "foundation-models:spanner", "post-training:sampler-replay", "post-training:suffice", "post-training:no-reset", "agent-research:scientific-dataset-curation", "agent-research:citation-antigravity", "multimodal-models:frozen-forecasting"],
+  "review_only_papers": ["post-training:suffice", "post-training:no-reset", "agent-research:scientific-dataset-curation"],
+  "documentation_corrections": [],
+  "groups": ["google", "meta", "post"],
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "all_captured_identities_reviewed": false,
+  "scope": "Eight selected primary-method/cost reviews; four CPU L1 mechanisms, one CPU L0 evidence interface and three review-only papers. Complete campaigns all high-cost not reproduced. Not an exhaustive review of the2385 bulletin identities or the unavailable API window."
+}

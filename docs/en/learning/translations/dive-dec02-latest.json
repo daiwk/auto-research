@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:scientific-dataset-curation": {
+      "source_sha256": "4eb615757c554a18b63fc0d718ae2e520a25d3a9f2e444b1e96a3ef6b35b7098",
+      "reviewed": true,
+      "fields": {
+        "position": "Review-only scientific curation workflow: real LLM extraction and provenance, without an invented local scorer.",
+        "tradeoff": "Full high-cost campaigns are not reproduced. Explicit local tiers and omissions do not rank incompatible capability results."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/15": {
+      "source_sha256": "766caf452fe60e000416f40aa2178a84ca60585027d5e3b03febaebc0384e520",
+      "reviewed": true,
+      "fields": {
+        "title": "Field F1 and request success cannot exchange denominators",
+        "body": "MultiVerse complete-case success needs every applicable verifier to be scored and pass; Curator matches fields/records against expert GT. Both need coverage, but units differ. Neon/Astra without the skill average11 benchmarks after refusals versus12 with the skill, preventing pure skill-effect attribution. Provenance establishes source localization, not correct conditions or perfect GT. Review-only avoids replacing incomplete matching rules or LLM reading with invented fuzzy logic."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec02-scientific-dataset-curation": {
+      "source_sha256": "6fe24325082ceec042512b790d0347c52000c135bd835a3c9b6039ca6d5358cf",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Curator F1 be compared directly with MultiVerse complete-case success?",
+        "answer": "No. Curator matches domain fields/records; MultiVerse conjoins applicable request verifiers. Missingness and denominators differ. Neon/Astra without the skill also average11 rather than12 benchmarks, preventing a pure skill-effect reading.",
+        "example": "Teaching example: a missing extracted row lowers recall; a missing DB judgment may be unscored in MultiVerse. These are different events."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-02/14": {
+      "source_sha256": "00fcbbadfaf7b8693e753574c5de8a602dd5ed5a4d3eecc4bd7a3e29cac67bbd",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the December1 official-report or author-code event, separating provenance/statistical contracts from full-model capability and retaining terminal high-cost decisions."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:citation-antigravity": {
+      "source_sha256": "23dd4732475b9c21127c5c3ef28464b9ad9080821f1780a607721d1ef0335402",
+      "reviewed": true,
+      "fields": {
+        "position": "L0 supplied-status retrieval gate and1-based verbatim evidence interface, without citation matching or NLI.",
+        "tradeoff": "Full high-cost campaigns are not reproduced. Explicit local tiers and omissions do not rank incompatible capability results."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/16": {
+      "source_sha256": "1f62b4ab404a343752c05eb7909e93ac6c964f3f8f803ac719227e8045928a75",
+      "reviewed": true,
+      "fields": {
+        "title": "Evidence provenance is not logical support",
+        "body": "AlphaProof Code checks approved transitive specifications and fresh-kernel replay. Citation Checker's gate selects externally verified papers for retrieval, while coordinates prevent freely generated evidence quotes. Both constrain untrusted generation, but quote fidelity proves neither entailment nor formal security. L0 checks same-claim flags,1-based coordinates and paragraph whitespace; it supplies no bibliography matcher, NLI or citation-truth decision."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec02-citation-antigravity": {
+      "source_sha256": "ae2da2382b8465c558ee1bfecf54a553a720c8cc4f7f03105ac64f11fea84749",
+      "reviewed": true,
+      "fields": {
+        "question": "How does a resolved quote differ from an AlphaProof Code proof?",
+        "answer": "The quote interface preserves supplied source text. AlphaProof Code additionally requires kernel validity and approved transitive specifications. Text occurrence proves neither entailment nor a security property.",
+        "example": "Teaching example: resolving 'no effect observed' correctly does not support a claim of effectiveness."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-02/15": {
+      "source_sha256": "d382bf63127794558517d8ce9a4712fea2c33d540ef71e74d598dd5c01e908e4",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the December1 official-report or author-code event, separating provenance/statistical contracts from full-model capability and retaining terminal high-cost decisions."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/comparison/multimodal-models:frozen-forecasting": {
+      "source_sha256": "e20cd6ae4a8d6e7fe7d79c063bc6c778b38f87ac57f6f3d67341de9f8640dd41",
+      "reviewed": true,
+      "fields": {
+        "position": "L1 task-output FD², ten-sample statistics, temporal variance and complete-trajectory filtering; no forecasting model.",
+        "tradeoff": "Full high-cost campaigns are not reproduced. Explicit local tiers and omissions do not rank incompatible capability results."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/analysis/20": {
+      "source_sha256": "d7bc970698efd467cbfffe53ac86a22a46b0bdbf5e8a5a0a99a2d2f238c25acc",
+      "reviewed": true,
+      "fields": {
+        "title": "Perceptual geometry and future distributions require different checks",
+        "body": "SCALE4D targets native metric multiview geometry and asymmetric camera training. Frozen Forecasting trains readouts/diffusion above frozen backbones and evaluates future samples and task-output FD². Metric AJ, best samples and distribution distances are not interchangeable. FD uses unbiased n−1/m−1 covariance; variance is over time, not space, retaining12 complete frames and10 samples per example. CPU statistics do not reproduce144TPU-chip-days or establish visual forecasting from synthetic trajectories."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/question/cross-dec02-frozen-forecasting": {
+      "source_sha256": "340f5b8a4d9a516c09da49b29c81a12e064a6b31f1e1e3ef01e8b0185198998e",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Frozen Forecasting and SCALE4D share a trajectory score?",
+        "answer": "Not directly. Frozen Forecasting compares future sample metrics and distribution FD; SCALE4D targets metric multiview geometry and AJ. Present perception, physical scale and future distributions are different claims under unmatched protocols.",
+        "example": "Teaching example: a mean path near ground truth need not have correct future diversity; metric geometric accuracy does not establish forecasting."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/update/2026-12-02/19": {
+      "source_sha256": "5a6f0e0ebfa66ab942154f88103b2b44080b77dabfd140b245c2bd9a0d7b4ab1",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the December1 official-report or author-code event, separating provenance/statistical contracts from full-model capability and retaining terminal high-cost decisions."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:no-reset": {
+      "source_sha256": "233c71c6171a93780f31d94d8dad7be82d3e0729bf6fdec2d5d33849ee02b0ff",
+      "reviewed": true,
+      "fields": {
+        "position": "Persistent-history distribution, six-scenario continuations and mean downstream credit; token-weighted centering across positions under one prefill, no standard-deviation division; review only.",
+        "tradeoff": "Prompt-wise GRPO z-scores do not replace this baseline. Prefill-only recovers most accuracy, and isolated downstream-credit evidence remains limited."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/16": {
+      "source_sha256": "9f94919940fa3f281663038c6117afd5362dd5f5c93049f303ce48b4a7ea4ec2",
+      "reviewed": true,
+      "fields": {
+        "title": "Fix state semantics and controls before interpreting cross-task credit",
+        "body": "GRPO normalizes responses to the same prompt by their group mean and standard deviation. No Reset optimizes multi-scenario continuations after fixed prefills, pools a token-weighted baseline across positions and adds future mean local reward. SWE repositories still reset per task, unlike carried GAIA2 application state. Prefill-only recovers most accuracy, so total gains are not the causal effect of downstream credit; beta=.85 versus1 intervals overlap. Full25K H200 GPU-hour configurations are terminally not reproduced, without even an arithmetic kernel. Existing GRPO candidate-action diagnostics do not supply comparable persistent-agent scores."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec02-no-reset": {
+      "source_sha256": "d4523edfb0096a34608e382626fdf2737cc23fd8b8bd3a26488ffe08038ccddb",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can standard prompt-wise GRPO normalization not simply be copied into critic-free Seq-RL?",
+        "answer": "Seq-RL pools a generated-token-weighted baseline across continuations and positions sharing a prefill, does not divide advantages by standard deviation, and includes mean downstream reward. Prompt-wise normalization changes centering and credit scale. Critic-free does not mean identical updates.",
+        "example": "Teaching example: nine tokens at reward1 and one token at reward0 give Seq-RL baseline0.9 rather than equal-weight0.5. This calculation does not execute a persistent session."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-02/16": {
+      "source_sha256": "7c941a689a26e7b95aa28472efacb0685b3b6b52bce814d53c459bd865f45877",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added persistent-state and multi-scenario credit distinctions, using prefill-only controls to limit causal attribution. Fixed-v1 review only; full experiments terminally not reproduced for cost, review DONE, with no kernel/model/capability measurement. Prior-workshop exact date and full diff remain separately archived retrieval exceptions."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:branchcert": {
+      "source_sha256": "2f267876861270ad9eaf63c6589896b5ec0e5568c5419613756f2d05e63e6693",
+      "reviewed": true,
+      "fields": {
+        "position": "CPU L1 full finite-table certificate core: shared without-replacement order, lazy first-payment cache, exact intervals, seven wealth mixtures over integer totals, persistent crossing masks, alpha/(2K) and alpha/(2Q), frozen Eq.3 history and Algorithm2 scheduling. Supplied binary callbacks only, no program/model proposer or generation.",
+        "tradeoff": "No. BranchCert certifies fixed finite-table totals under uniform without-replacement sampling and frozen predictions. TAME protects mean gain and start/record category floors under fresh/iid or bit-only reuse assumptions. Neither supplies the other contract."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/17": {
+      "source_sha256": "ce4c3766cdc0a982acd8f6b08012f91b6f3c64ce2684ce259744ba8629f8807c",
+      "reviewed": true,
+      "fields": {
+        "title": "An anytime finite-table certificate is not a historical category floor",
+        "body": "BranchCert separates fixed-table verdicts from read cost: shared random order/cache avoids repeated payments; mixture confidence sequences permit optional stopping; +H improves efficiency only with frozen valid residual ranges. TAME protects start/record category floors under separate fresh/iid or bit-only assumptions. Neither supplies the other contract. CPU callbacks neither edit models nor create independent capability evidence."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec02-branchcert": {
+      "source_sha256": "a8d6090a634fc52dfc8938a8e76669bbba49dd7a6920a4f490c619f99ee78e10",
+      "reviewed": true,
+      "fields": {
+        "question": "Can BranchCert and TAME exchange guarantees because both accept improvements?",
+        "answer": "No. BranchCert certifies fixed finite-table totals under uniform without-replacement sampling and frozen predictions. TAME protects mean gain and start/record category floors under fresh/iid or bit-only reuse assumptions. Neither supplies the other contract.",
+        "example": "Teaching example: an average-improving candidate harms one category. BranchCert may accept if that category is not a target, while a TAME category floor rejects."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-02/16": {
+      "source_sha256": "831d261a2e121f21b0f3ed8644e1ca6f8e819a8bd9b45b6c2967b10cd5113b0a",
+      "reviewed": true,
+      "fields": {
+        "summary": "An anytime finite-table certificate is not a historical category floor. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:spanner": {
+      "source_sha256": "0ddc8b71902519fef5b21fa84ef30ba55944075fa4d477b61a1ce02a4b6ead54",
+      "reviewed": true,
+      "fields": {
+        "position": "CPU L1 five actual weight invariants, traceless common-token projection, per-invariant normalization and direct-sum layer-span projector angle on supplied small matrices. Exact dense token coordinates replace TensorSketch without approximation at this size; no checkpoint/tokenizer importer or actual lineage/capability audit.",
+        "tradeoff": "No. SPANNER reads weights for symmetry-reduced lineage similarity. SeeSE3 probes camera-motion accessibility in frozen visual features. Lineage distance is not motion error and cannot resolve SeeSE3 paper/code coordinates."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/22": {
+      "source_sha256": "6899ca83baabb62158855701a304551fbe9882f625e35a009f244c88c9f609b1",
+      "reviewed": true,
+      "fields": {
+        "title": "Weight lineage and motion accessibility are different axes",
+        "body": "SPANNER removes isotropic components from five weight invariants, projects into common tokens and compares layer spans. Zero distance may include different layer counts or symmetries, not identity/capability equivalence. SeeSE3 requires visual features and poses to probe local motion accessibility. Their input and coordinate contracts differ; neither resolves the other paper/code conflict. Exact small-matrix expansion tests formulas, not thousand-checkpoint ancestry."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/cross-dec02-spanner": {
+      "source_sha256": "0c0ed8cf8d2e460a24be0c79858254d1b68603d16c7f5c5383601ee6d400b3ed",
+      "reviewed": true,
+      "fields": {
+        "question": "Can SPANNER and SeeSE3 geometry scores share one capability ranking?",
+        "answer": "No. SPANNER reads weights for symmetry-reduced lineage similarity. SeeSE3 probes camera-motion accessibility in frozen visual features. Lineage distance is not motion error and cannot resolve SeeSE3 paper/code coordinates.",
+        "example": "Teaching example: inherited weights remain close while visual-task performance degrades; a worse SeeSE3 probe is not contradictory."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-12-02/21": {
+      "source_sha256": "a9c6f94eaec0d8b07508a798c93fba705f76b5528dd226be1c33355cce9fcc01",
+      "reviewed": true,
+      "fields": {
+        "summary": "Weight lineage and motion accessibility are different axes. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:sampler-replay": {
+      "source_sha256": "e8d94950b81c08237bb17e8b8cf2ddbebec69cf8f9cc55bb20c62ed256800906",
+      "reviewed": true,
+      "fields": {
+        "position": "CPU L1 bit-preserving STE replay, actual supplied-expert recorded routing with differentiable trainer gates, token loss/full-vocabulary SC gradient equivalence, detached max-layer ATW. No vLLM, quantization, checkpoints, rollout, rewards or transport; ATW is heuristic, not unbiasedness certification.",
+        "tradeoff": "Only the gradient matches for frozen full-vocabulary q; loss values may differ. RSC adds TIS weighting, independent auxiliary sampling and reverse-KL regularization. Hidden/router replay and ATW also exceed the logits-only case."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/17": {
+      "source_sha256": "2681c4868512a2da2ceab799485c6ecb09f91e5606fd41e59697c61ed54b447a",
+      "reviewed": true,
+      "fields": {
+        "title": "Forward proxies, score centering and trust constraints are distinct",
+        "body": "Sampler Replay follows recorded sampler forward points with trainer Jacobians. Logits-only replay matches frozen full-vocabulary SC gradients, not loss values. RSC also contains TIS weighting, auxiliary estimation and separate KL constraints. State replay/ATW neither replace KL nor guarantee unbiasedness. Audit forward points, Jacobians, estimator coefficients and trust bias separately. CPU controls establish local math, not quantized RLVR returns or transport feasibility."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec02-sampler-replay": {
+      "source_sha256": "2afe6ef5138d8e8cb1089e89b68bfb0d6035b21a9eedd0b422260bdbe7716e2d",
+      "reviewed": true,
+      "fields": {
+        "question": "Does logits replay equivalence to Score Centering imply full RSC equivalence?",
+        "answer": "Only the gradient matches for frozen full-vocabulary q; loss values may differ. RSC adds TIS weighting, independent auxiliary sampling and reverse-KL regularization. Hidden/router replay and ATW also exceed the logits-only case.",
+        "example": "Teaching example: adding RSC KL leaves an additional regularizer gradient even when sampled-token/logit replay gradients agree."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-02/17": {
+      "source_sha256": "826eef427c5903136cb704136ae3bca4ee9dbc04e680b594e697e530660ca178",
+      "reviewed": true,
+      "fields": {
+        "summary": "Forward proxies, score centering and trust constraints are distinct. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    },
+    "dive/agent-research/memory-and-skills/comparison/post-training:suffice": {
+      "source_sha256": "aa75e467a19949130a22f4332df960f9081aeba869c9efbc8ac72f4eb356eb89",
+      "reviewed": true,
+      "fields": {
+        "position": "Review-only method/cost documentation. Deferred application, scoring-only same-action replay, mean-of-action-token-means, summary-only local reward, group normalization and separate clipping documented. No hand-made logprob loss proxy or model substitute.",
+        "tradeoff": "No. AutoCompact directly corrects decision, summary and next action with a judge before learning. SuffiCE uses deferred self-policy suffix scoring for local summary reward. Explicit correction and relative likelihood provide different supervision and capability evidence."
+      }
+    },
+    "dive/agent-research/memory-and-skills/analysis/15": {
+      "source_sha256": "428c45247d17834614db339051d850c2bd81785228e797c96536f17204dadd34",
+      "reviewed": true,
+      "fields": {
+        "title": "A local summary reward is not judge correction or factual proof",
+        "body": "Deferred application samples reference suffixes from original history, then scores identical actions under compaction. This supplies local compatibility, not external truth labels. Per-action/window means, cross-trajectory normalization and compatibility-only clipping affect credit assignment. AutoCompact directly corrects three fields with a judge before execution. Positive likelihood difference does not prove a correct summary; strings/logprob fixtures do not establish coding capability. Eight-H100 training remains cost-terminal review-only."
+      }
+    },
+    "dive/agent-research/memory-and-skills/question/cross-dec02-suffice": {
+      "source_sha256": "0153e45ca53842b69c0bca2b2a4785491856ce3d7402b92dfc472662717f8755",
+      "reviewed": true,
+      "fields": {
+        "question": "Is SuffiCE a judge-corrected AutoCompact?",
+        "answer": "No. AutoCompact directly corrects decision, summary and next action with a judge before learning. SuffiCE uses deferred self-policy suffix scoring for local summary reward. Explicit correction and relative likelihood provide different supervision and capability evidence.",
+        "example": "Teaching example: a judge can rewrite a wrong location; SuffiCE gives an action-likelihood difference, not corrected location text."
+      }
+    },
+    "dive/agent-research/memory-and-skills/update/2026-12-02/14": {
+      "source_sha256": "41af791f65d450e30784453faae5b024e9654adb7f9a9b93977fac41534814f1",
+      "reviewed": true,
+      "fields": {
+        "summary": "A local summary reward is not judge correction or factual proof. Local CPU mechanisms and review-only decisions are not model capability evidence."
+      }
+    }
+  }
+}

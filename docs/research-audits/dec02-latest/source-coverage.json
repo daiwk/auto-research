@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "window": {
+    "start": "2026-12-01",
+    "end": "2026-12-02"
+  },
+  "metadata_source_status": "unavailable_http_403",
+  "metadata_identities": null,
+  "metadata_coverage_complete_to_overlap_boundary": false,
+  "metadata_failure_is_no_new_paper_evidence": false,
+  "last_successful_metadata_inventory": "docs/research-audits/dec01-latest/metadata-index.json",
+  "next_metadata_overlap_floor_utc": "2026-11-27T00:00:00Z",
+  "announcement_identities": 2385,
+  "announcement_events": 3433,
+  "newly_captured_announcement_identities": 2349,
+  "announcement_dates_observed": [
+    "2026-12-01"
+  ],
+  "original_publication_dates_inferred": false,
+  "selected_method_reviews": 8,
+  "all_metadata_method_reviewed": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "review_watermark_unchanged": "2026-11-15",
+  "primary_selection_artifacts": [
+    {
+      "path": "docs/research-audits/dec02-latest/industrial-primary-review.json",
+      "sha256": "00bd217c2ef05ad26b7f2636b009ce48766f1f2e76e0115f6e687dce39387e35"
+    },
+    {
+      "path": "docs/research-audits/dec02-latest/google-primary-selection.json",
+      "sha256": "7f7427fff150813d37f40ccb3c1aa108e6a164d0df22653e0c3f17424da6fb95"
+    },
+    {
+      "path": "docs/research-audits/dec02-latest/meta-primary-selection.json",
+      "sha256": "4d20b3047d1b117620dd8d9891e22d162a3684b4d9bca828bcd76efc22d7df43"
+    }
+  ],
+  "limits": [
+    "API403保留为来源异常，不重试/绕过，不把前批3541身份改为消失、撤稿、排除或积压。",
+    "九类官方公告完整解析2385身份/3433事件，公告均为12月1日，不推断原始发表或修订时间。",
+    "Google/Meta作者归属来自固定正文byline，仓库push/博客上架不自动算新论文或新算法。",
+    "本轮只完成固定8项方法/成本审查；其余公告未声称逐篇审完，水位不推进。",
+    "No CUDA path/model calls/downloads accepted. Interface and mechanism diagnostics are not full capability results."
+  ]
+}

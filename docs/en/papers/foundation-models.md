@@ -9,6 +9,7 @@ Paper titles link to the original publication when available. An English write-u
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
 | [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](<https://arxiv.org/abs/2611.40377v1>) | 2026-11-30 | [English](../../foundation-models/2611.40377-step-jepa/README-en.md) · [Chinese](../../foundation-models/2611.40377-step-jepa/README.md) |
+| [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](<https://arxiv.org/abs/2611.41556v1>) | 2026-11-30 | [English](../../foundation-models/2611.41556-spanner/README-en.md) · [Chinese](../../foundation-models/2611.41556-spanner/README.md) |
 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](<https://arxiv.org/abs/2611.39870v1>) | 2026-11-29 | [English](../../foundation-models/2611.39870-mobilellm-r2/README-en.md) · [Chinese](../../foundation-models/2611.39870-mobilellm-r2/README.md) |
 | [Universal scaling law](<https://arxiv.org/abs/2611.35517v1>) | 2026-11-26 | [English](../../foundation-models/2611.35517-universal-scaling/README-en.md) · [Chinese](../../foundation-models/2611.35517-universal-scaling/README.md) |
 | [Simple Endpoint Reward Finetuning](<https://arxiv.org/abs/2611.36026v1>) | 2026-11-26 | [English](../../foundation-models/2611.36026-serf/README-en.md) · [Chinese](../../foundation-models/2611.36026-serf/README.md) |

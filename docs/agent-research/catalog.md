@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| Agent评测 | [Accurate Scientific Dataset Curation with Gemini](google-deepmind-20261201-scientific-dataset-curation/README.md) | Google DeepMind，2026-12-01 | 未发现官方代码 | 计划键 `scientific-dataset-curation`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| Agent评测 | [Checking Scientific Citations with Antigravity](google-deepmind-20261130-citation-antigravity/README.md) | Google DeepMind，2026-11-30 | 未发现官方代码 | `citation-antigravity`：仅低成本组件，完整实验不复现 |
+| 有限表接纳认证 | [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](2611.41181-branchcert/README.md) | The Hong Kong University of Science and Technology，2026-11-30 | [原作者入口](https://github.com/ZenAlexa/pay-once-certify-every-round)；作者代码可访问，MIT code / CC BY 4.0 records；独立公式实现，未复制上游源。 | `branchcert`：仅低成本组件，完整实验不复现 |
 | 自我改进接纳 | [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](2611.40416-tame/README.md) | Tulane University，2026-11-30 | 未发现官方代码 | `tame`：仅低成本组件，完整实验不复现 |
 | Agent评测 | [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](2611.37957-multiverse-scoring/README.md) | Google DeepMind / UCL，2026-11-27 | [原作者入口](https://github.com/google-deepmind/MultiVerse)；Official code initial captured81ed0402978340cb57f921771c0acee9e33fe589 datedNov30; latest scoring contract reviewed2dbed79133752118d58a3ee367f3fa9f0fbac3c8 datedDec1. | `multiverse-scoring`：仅低成本组件，完整实验不复现 |
 | 记忆与技能 | [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](2611.35443-memory-descendant/README.md) | Tsinghua University，2026-11-26 | 未发现官方代码 | `memory-descendant`：仅低成本组件，完整实验不复现 |

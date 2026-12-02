@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/research-audits/dec01-latest"
 DATE = "2026-12-01"
 GROUPS = ("root", "google", "meta", "post")
+SLUG = "dec01-latest"
 
 
 def load(path):
@@ -39,8 +40,8 @@ def main():
             row = english[key]
             if row.get("reviewed") is not True or set(row["fields"]) != set(unit.fields) or row.get("source_sha256") != unit.source_sha256:
                 raise ValueError("unreviewed/stale question: " + key)
-        outputs[ROOT / f"docs/learning/questions/dec01-latest-{group}.json"] = {"schema_version": 1, "papers": papers}
-        outputs[ROOT / f"docs/en/learning/translations/qa-dec01-latest-{group}.json"] = {"schema_version": 1, "units": english}
+        outputs[ROOT / f"docs/learning/questions/{SLUG}-{group}.json"] = {"schema_version": 1, "papers": papers}
+        outputs[ROOT / f"docs/en/learning/translations/qa-{SLUG}-{group}.json"] = {"schema_version": 1, "units": english}
     if found != expected:
         raise ValueError("authored question scope differs")
     proposals = [r for group in GROUPS for r in load(AUDIT / f"deep-dive-proposals-{group}.json")["proposals"]]
@@ -97,7 +98,7 @@ def main():
             if set(value) != set(units[key].fields):
                 raise ValueError("English deep fields differ")
             translations[key] = {"source_sha256": units[key].source_sha256, "reviewed": True, "fields": value}
-    target = ROOT / "docs/en/learning/translations/dive-dec01-latest.json"
+    target = ROOT / f"docs/en/learning/translations/dive-{SLUG}.json"
     outputs[target] = {"schema_version": 1, "units": translations}
     if any(path.exists() for path in outputs):
         raise ValueError("append-once output already exists")
