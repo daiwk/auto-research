@@ -89,3 +89,10 @@ def test_atw_intermediate_weight_and_maximum_layer():
 def test_invalid_state_shapes_and_logit_advantage_alignment():
     with pytest.raises(ValueError):trust_weights(torch.ones(2,3),torch.ones(2,3))
     with pytest.raises(ValueError):policy_loss(torch.ones(2,3),torch.ones(2,3),torch.tensor([0,1]),torch.ones(1))
+
+
+@pytest.mark.parametrize('threshold',[1e-300,1e300])
+def test_atw_rejects_threshold_not_representable_in_state_dtype(threshold):
+    a=torch.tensor([[[1.,0.]]],dtype=torch.float32)
+    with pytest.raises(ValueError,match='representable'):
+        trust_weights(a,a,threshold)

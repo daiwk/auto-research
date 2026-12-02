@@ -38,6 +38,9 @@ def trust_weights(live_states,recorded_states,threshold=.3):
     if (live_states.shape!=recorded_states.shape or live_states.ndim<3
             or live_states.dtype!=recorded_states.dtype or not math.isfinite(threshold) or threshold<=0):
         raise ValueError("[layers,...tokens,width] states and positive threshold required")
+    cutoff=torch.tensor(threshold,dtype=live_states.dtype,device="cpu")
+    if not torch.isfinite(cutoff) or cutoff<=0:
+        raise ValueError("threshold must be representable as positive finite in the state dtype")
     a,b=live_states.detach(),recorded_states.detach()
     # Finite states may overflow squared norms/products. Per-vector rescaling
     # preserves cosine while keeping both normalizations representable.
@@ -47,7 +50,7 @@ def trust_weights(live_states,recorded_states,threshold=.3):
     a,b=a/sa,b/sb
     a,b=a/a.norm(dim=-1,keepdim=True),b/b.norm(dim=-1,keepdim=True)
     distances=1-(a*b).sum(-1).clamp(-1,1)
-    return (1-distances.max(0).values/threshold).clamp_min(0).detach()
+    return (1-distances.max(0).values/cutoff).clamp_min(0).detach()
 
 
 def policy_loss(trainer_logits,sampler_logits,tokens,advantages,*,weights=None,centered=False):
