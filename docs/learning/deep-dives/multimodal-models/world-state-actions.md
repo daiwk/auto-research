@@ -7,7 +7,7 @@ hide:
 
 # 会预测下一幕，还不等于会行动或保持同一个世界
 
-[多模态](../index.md) · 更新 2026-12-02 · 41 篇主题资料 / 25 篇重点对照
+[多模态](../index.md) · 更新 2026-12-04 · 42 篇主题资料 / 26 篇重点对照
 
 世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。
 
@@ -50,6 +50,7 @@ hide:
 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../../../multimodal-models/2611.34907-agentic-longlive/README.md) · [原始来源](https://arxiv.org/abs/2611.34907v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | Agentic LongLive冻结视频生成器，以开放环实体记忆、后台图像绘制/预填充和边界交换保持在线一致性；planner不能看未来脚本或生成视频。 | PixVid经线性对齐、噪声校准与detailer改变latent到pixel表示；它不提供LongLive的在线记忆，而LongLive的sink注入也未取消VAE。两者未跑完整矩阵，无可比本地视频指标。 |
 | [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md) · [原始来源](https://arxiv.org/abs/2611.35119v1)<br>章节：背景与主要改动、同主题比较与边界、完整实验与成本决定 | 可选标定相机的显式米制4D感知，MCPE保留尺度、双帧ray联合归一，camera-on教师向camera-off学生传递几何监督；无本地模型。 | MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 |
 | [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [原始来源](https://arxiv.org/abs/2507.13942v2)<br>章节：论文离线与线上效果、同主题比较与边界 | CPU统计核执行原任务输出空间unbiased Gaussian FD²、每例恰10sample统计、temporal variance及完整12帧轨迹过滤；无视觉模型或diffusion采样。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
+| [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [原始来源](https://deepmind.google/models/model-cards/gemini-4-audio/)<br>章节：同主题比较与边界 | Gemini4Audio正式报告量化production流式语音/翻译与主动视频；明确pass@1、WEB/EGO子集、外部对手分数，以及开始和持续延迟的不同口径。 | RSLiveBench的live是新采场景与答案禁运，Audio的live是连续输入和及时响应。新鲜度不能替代时延，部分协议scorer不能替代闭源语音模型评测；本篇review-only。 |
 
 </div>
 
@@ -180,6 +181,12 @@ MV-JEPA强化视频encoder的跨view对应：共享student分别编码可见cont
 SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Forecasting在冻结backbone上另训readout和diffusion，以多未来task metric与原输出空间FD²验收。米制AJ、最好样本和分布距离不能相互代用。FD必须用n−1/m−1无偏协方差，temporal variance必须沿时间而不是空间计算；完整12帧与每例10sample保持协议。CPU核只实现这些统计与过滤，不承担144TPUchip-days的训练，也不从合成轨迹声称视觉预测能力。
 
 对照来源：[frozen-forecasting](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
+
+### live的两个时间轴不能互相证明
+
+RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场景FIFO与四日历月禁运控制答案污染。Audio报告测系统首音、对应词滞后和音质/语义翻译；Translate的开始更快但YAAL比前代更高，体现同一系统也有不同延迟轴。Audio的ProactiveVideoQA只覆盖82.7%turns，不能拿它与不同覆盖的外部成绩作统一重跑结论。两者都需来源/缺失合同，但没有共同能力分母。
+
+对照来源：[gemini-4-audio](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [rslivebench-uav-protocol](../../../multimodal-models/2611.14953-rslivebench-uav-protocol/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -405,9 +412,23 @@ SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Foreca
 
     对照来源：[frozen-forecasting](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
+### 实时语音的live与RSLiveBench的live是一回事吗？ {#cross-cross-dec04-gemini-4-audio}
+
+??? note "展开答案与例子"
+
+    **答案：** 不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。
+
+    **教学例子：** 教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。
+
+    对照来源：[gemini-4-audio](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [rslivebench-uav-protocol](../../../multimodal-models/2611.14953-rslivebench-uav-protocol/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-04** · 补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。
+
+涉及：[gemini-4-audio](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [rslivebench-uav-protocol](../../../multimodal-models/2611.14953-rslivebench-uav-protocol/README.md)
 
 **2026-12-02** · 补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。
 
@@ -489,7 +510,7 @@ SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Foreca
 
 覆盖 22 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 41 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 42 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -534,6 +555,7 @@ SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Foreca
 - [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../../../multimodal-models/2611.34907-agentic-longlive/README.md)
 - [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md)
 - [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md)
+- [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md)
 
 </details>
 

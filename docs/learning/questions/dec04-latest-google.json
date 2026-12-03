@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:real-labeling": {
+      "questions": [
+        {
+          "id": "annotation-not-online-ranker",
+          "level": "basics",
+          "question": "REAL线上收益是否说明它在每个请求上直接运行多Agent重排？",
+          "answer": "不是。REAL在离线链路产生标签，继续训练9B teacher，再蒸馏到同架构在线BERT student；生产AB比较的是这条新增标签干预，非请求时REAL推理。",
+          "example": "教学例：每天批量标注视频训练教师，次日在线仍只跑BERT；收益不等于多Agent在线时延可接受。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "singleton-filter-before-combinations",
+          "level": "mechanism",
+          "question": "为什么单项有负收益的patch不能靠一个高分组合重新进入候选？",
+          "answer": "Algorithm1先按同一industry validation排除单项退化patch，再只在保留集合内比较真实组合。跳过此过滤会改变接纳规则；组合分数也不能用单项收益相加。",
+          "example": "教学例：baseline60/100，A65、B59、AB99；B先被排除，本核选A而不是AB。",
+          "source_sections": [
+            "核心公式与选择合同"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "grade-rubric-vs-utility-rubric",
+          "level": "comparison",
+          "question": "REAL与元宝都用rubric，是否在优化同一种对象？",
+          "answer": "不是。REAL从人工标注错误修订行业grade规则并在validation选版本；元宝以query-specific utility rubric对齐召回/排序与集合选择训练信号。规则subset准确率不是set reward或GRPO loss。",
+          "example": "教学例：REAL澄清游戏下载query的grade边界；元宝判断多篇证据共同覆盖问题需求，两者的成功单位不同。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式与选择合同"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "matched-human-budget-not-matched-data",
+          "level": "implementation",
+          "question": "固定人工标注预算的下游比较，能否隔离REAL标签质量的因果贡献？",
+          "answer": "不能。control用H人工样本，treatment用同H加10H自动样本，总量11H。它说明额外REAL监督在该设置有用，但不能把数据扩量、质量与教师再训练/蒸馏效果拆开；本地簿记核更没有该能力证据。",
+          "example": "教学例：H=5000时两组训练5000对与55000对，不能把准确率差全归因于单条自动标签更准。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "foundation-models:unwrite": {
+      "questions": [
+        {
+          "id": "counterfactual-not-state-history",
+          "level": "basics",
+          "question": "为什么第二份记忆必须是从未读过纪录的轨迹，而不是旧状态备份？",
+          "answer": "旧备份只停在纪录之前，不能包含后缀。Unwrite的反事实行跳过纪录但读取每个后缀token，所以删除时保留后续合法信息。",
+          "example": "教学例：先写错日期，再新增地点；恢复纪录前备份会连地点一起丢失，反事实轨迹仍读到地点。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "suffix-forcing-is-recomputed",
+          "level": "mechanism",
+          "question": "只把纪录末差分乘以后缀事实转移，缺少什么？",
+          "answer": "缺少forcing：纪录改变后续层的hidden states，导致后续key/value/gate也改变。必须在反事实状态上执行同一完整F，而不是只用事实路径的A。",
+          "example": "教学例：后缀再次提到同一key；两条轨迹会生成不同写入，传播最初差分不能自动包含这次新差异。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "integration-is-not-counterfactual",
+          "level": "comparison",
+          "question": "Integral DeltaNet的积分state能直接用作Unwrite的反事实吗？",
+          "answer": "不能。Integral积分读过同一历史的fast state并学习混合读取；它没有跳过目标纪录。Unwrite的第二轨迹由删除语义定义，且必须持续执行原模型F。",
+          "example": "教学例：含错误日期的状态做指数平均仍包含该日期影响，不能当作没有读过日期的状态。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "single-delete-not-joint-replay",
+          "level": "implementation",
+          "question": "满秩是否保证独立追踪的两条纪录连续删除后等于联合回放？",
+          "answer": "不保证。首次删除无截断可精确；第二次删除使用包含另一条纪录时计算的独立差分，漏掉交互项。测试必须保留这个负控，不能只展示单删。",
+          "example": "教学例：纪录B的解释依赖纪录A，独立减去A/B影响不等于在两条都缺席时重新解释后缀。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "multimodal-models:gemini-4-audio": {
+      "questions": [
+        {
+          "id": "live-freshness-vs-latency",
+          "level": "basics",
+          "question": "实时语音的live与RSLiveBench的live是一回事吗？",
+          "answer": "不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。",
+          "example": "教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。",
+          "source_sections": [
+            "同主题比较与边界",
+            "背景与主要改动"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "onset-vs-word-lag",
+          "level": "mechanism",
+          "question": "开始翻译更快，为什么不等于整段翻译时延更低？",
+          "answer": "start offset只看首段输出何时开始；S2S YAAL看对应词持续落后。报告中4代start offset1.83秒优于3.5代3.20秒，但YAAL4.81秒高于4.00秒。",
+          "example": "教学例：系统先很快说出一个词，之后频繁等待，开始指标好而持续滞后仍大。",
+          "source_sections": [
+            "核心评测合同",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "proactive-subset-comparison",
+          "level": "comparison",
+          "question": "ProactiveVideoQA报告能当作全数据集统一重跑排名吗？",
+          "answer": "不能。仅WEB/EGO覆盖82.7% turns，其余因合规省略；对手来自各自报告。需保留子集、音频合成和外部成绩来源，不能称全部模型同协议重测。",
+          "example": "教学例：一个系统只测两类场景，另一个报告全类平均，直接相减会混合覆盖差异。",
+          "source_sections": [
+            "核心评测合同",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "no-invented-audio-scorer",
+          "level": "implementation",
+          "question": "为何不把几个公开metric名称拼成CPU scorer就称复现Audio报告？",
+          "answer": "报告使用production API、内部benchmark实现、learned语音指标与ASR词对齐，原始输出和细节未完整公开。名字相同不保证相同输入、切块或口径，本轮只review。",
+          "example": "教学例：对预先给出的起止时间做减法只能验证算术，不能测语音自然度或翻译正确性。",
+          "source_sections": [
+            "审查边界与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "agent-research:x-harness": {
+      "questions": [
+        {
+          "id": "harness-not-new-vla",
+          "level": "basics",
+          "question": "X-Harness提升的对象是VLA权重吗？",
+          "answer": "不是。它研究连接固定VLM/VLA、感知与动作工具的策略harness，用代码结构、上下文、预测试演化和调用时序改变控制；没有靠更新base policy权重实现该指南。",
+          "example": "教学例：抓取器能力不变，但策略先检测遮挡、失败时重试，成功率可以变化。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心机制与选择合同"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "rescue-not-one-shot-takeover",
+          "level": "mechanism",
+          "question": "Semi-online多轮rescue为什么不是一次性takeover？",
+          "answer": "rescue只在物理失败触发后逐步观察图像和动作反馈再恢复；一次takeover可能覆盖已演化修复并破坏本可成功的episode。触发和多轮闭环是合同的一部分。",
+          "example": "教学例：物体滑落后先重新检测再试抓，比无条件替换整段策略包含更多反馈约束。",
+          "source_sections": [
+            "核心机制与选择合同"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "targeted-check-vs-robot-harness",
+          "level": "comparison",
+          "question": "HarnessLens的行为相关验证和X-Harness的regression check能视为同一能力指标吗？",
+          "answer": "不能。前者选择受影响行为任务并要求可归因证据；后者在机器人训练seed上选策略版本，另有运行时控制。接纳约束相似不使ToolRoute分数等于机器人成功率。",
+          "example": "教学例：工具路由修改的配对通过不能证明机器人在视觉偏移下抓取成功。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心机制与选择合同"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "mock-is-not-robot-reproduction",
+          "level": "implementation",
+          "question": "作者的NumPy CPU mock能否作为本地机器人能力复现？",
+          "answer": "不能。mock只展示程序合同、错误分类和gate，没有真实VLM/VLA、感知与环境；完整论文成本含28,000+H100小时和12万美元以上API，不以mock绕过。",
+          "example": "教学例：预写reference程序在mock拿10/10，只能证明该脚本能走通接口，不证明模型生成策略能控制真实机器人。",
+          "source_sections": [
+            "审查边界与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    }
+  }
+}

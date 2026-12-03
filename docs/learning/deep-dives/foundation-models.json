@@ -271,6 +271,14 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:unwrite",
+          "position": "Unwrite在固定递归F旁持续执行跳过目标纪录的反事实轨迹，纪录末和每k步压缩真实差分；首次满秩删除等价纯递归回放，独立多删仍漏交互。",
+          "tradeoff": "Integral DeltaNet积分读过同一历史的fast state并学习双时间尺度读取；积分副本不是从未读过纪录的反事实。两份state不等于相同语义或同等开销，L1不支持语言能力比较。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -444,6 +452,14 @@
           "papers": [
             "foundation-models:integral-deltanet",
             "foundation-models:kernel-ridge-attention"
+          ]
+        },
+        {
+          "title": "第二份state由什么语义定义，比数量更重要",
+          "body": "Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-channel门保留旧信息。Unwrite不改变记忆模型，而让同一F逐token推进从未读取目标纪录的轨迹，以包含后续key/value/gate的forcing。把纪录末差分冻结或仅沿事实A传播会改变算法。首次满秩单删可回放等价，但独立两纪录差分缺交互；这与积分改善检索不是同一目标。当前CPU仅验证这些数学合同，没有预训练LM遗忘/保留分数。",
+          "papers": [
+            "foundation-models:unwrite",
+            "foundation-models:integral-deltanet"
           ]
         }
       ],
@@ -669,9 +685,19 @@
             "foundation-models:integral-deltanet",
             "foundation-models:kernel-ridge-attention"
           ]
+        },
+        {
+          "id": "cross-dec04-unwrite",
+          "question": "Integral DeltaNet的积分state能直接用作Unwrite的反事实吗？",
+          "answer": "不能。Integral积分读过同一历史的fast state并学习混合读取；它没有跳过目标纪录。Unwrite的第二轨迹由删除语义定义，且必须持续执行原模型F。",
+          "example": "教学例：含错误日期的状态做指数平均仍包含该日期影响，不能当作没有读过日期的状态。",
+          "papers": [
+            "foundation-models:unwrite",
+            "foundation-models:integral-deltanet"
+          ]
         }
       ],
-      "updated": "2026-11-27",
+      "updated": "2026-12-04",
       "reviewed_papers": [
         "foundation-models:alibi",
         "foundation-models:autonomy-heads",
@@ -724,7 +750,8 @@
         "foundation-models:canon-layers-scale",
         "foundation-models:thresholded-longce",
         "foundation-models:rap",
-        "foundation-models:integral-deltanet"
+        "foundation-models:integral-deltanet",
+        "foundation-models:unwrite"
       ],
       "updates": [
         {
@@ -1022,6 +1049,22 @@
             "foundation-models:kernel-ridge-attention": "44d055261f665849341526b12537423ee07559cebe19cec23e3ef32cbed78006"
           },
           "summary": "KRA维护回归系数与后验协方差，遗忘时恢复可写不确定性；Integral维护delta与它的指数加权历史。两份state不意味着同一内容：协方差不是记忆副本，积分history也不执行KRA的相关key校正。现有L1不能比较语言召回收益。 本轮为Nov24补漏CPU L1，完整实验高成本终态。"
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "foundation-models:unwrite",
+            "foundation-models:integral-deltanet"
+          ],
+          "source_revisions": {
+            "foundation-models:unwrite": "cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2",
+            "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
+          },
+          "english_source_revisions": {
+            "foundation-models:unwrite": "f75b1bdf28ca7d9874ef4bcea70a11363d74e5fcb00c601ec31a87f03e5c9972",
+            "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
+          },
+          "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
         }
       ]
     },

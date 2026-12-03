@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "method": "rankcert",
+  "manifest_ref": "agent-research:rankcert",
+  "dataset": {
+    "id": "synthetic:dec04-rankcert-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:faa05b68d98bc62ec37acbd8c3d3d8e230f113b65edd9e512b4c614e61f3b366",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "component": "rankcert",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "checks": {
+        "cp_contains_observed_rate": true,
+        "floor_not_clipped": true,
+        "envelope_order": true,
+        "hoeffding_bonferroni_formula": true,
+        "strict_order_certifies_extremes": true,
+        "a1_missing_disables_admission": true,
+        "no_go_does_not_need_a1": true,
+        "ebh_known_cutoff": true,
+        "prespecified_cluster_means": true,
+        "finite_log_capital": true
+      },
+      "metrics": {
+        "audit_mean_width": 0.12050848493775773,
+        "certified_edges": 3,
+        "mean_rank_set_width": 1.0,
+        "admit_count": 1,
+        "no_go_count": 1,
+        "max_log_admit_capital": 386.85612313473786
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "component": "rankcert",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "checks": {
+        "cp_contains_observed_rate": true,
+        "floor_not_clipped": true,
+        "envelope_order": true,
+        "hoeffding_bonferroni_formula": true,
+        "strict_order_certifies_extremes": true,
+        "a1_missing_disables_admission": true,
+        "no_go_does_not_need_a1": true,
+        "ebh_known_cutoff": true,
+        "prespecified_cluster_means": true,
+        "finite_log_capital": true
+      },
+      "metrics": {
+        "audit_mean_width": 0.12050848493775773,
+        "certified_edges": 3,
+        "mean_rank_set_width": 1.0,
+        "admit_count": 1,
+        "no_go_count": 1,
+        "max_log_admit_capital": 379.9651417492062
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "component": "rankcert",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "checks": {
+        "cp_contains_observed_rate": true,
+        "floor_not_clipped": true,
+        "envelope_order": true,
+        "hoeffding_bonferroni_formula": true,
+        "strict_order_certifies_extremes": true,
+        "a1_missing_disables_admission": true,
+        "no_go_does_not_need_a1": true,
+        "ebh_known_cutoff": true,
+        "prespecified_cluster_means": true,
+        "finite_log_capital": true
+      },
+      "metrics": {
+        "audit_mean_width": 0.12050848493775773,
+        "certified_edges": 3,
+        "mean_rank_set_width": 1.0,
+        "admit_count": 1,
+        "no_go_count": 1,
+        "max_log_admit_capital": 389.80940087139425
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "admit_count": 1.0,
+    "audit_mean_width": 0.12050848493775773,
+    "certified_edges": 3.0,
+    "max_log_admit_capital": 385.5435552517794,
+    "mean_rank_set_width": 1.0,
+    "no_go_count": 1.0
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+    "accelerator": "CPU",
+    "artifact_path": "docs/agent-research/2612.04061-rankcert/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec04_latest_components.py": "c41f2ffed771eff823da31dedf1c5669e23eb851062ba3195b66f131e1481788",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec04-latest/preflight.json": "78b6351b65b914ce5d8ad874ac0957c532dc036de4497139cb53e79c487ed6af",
+      "src/auto_research/foundation_models/unwrite.py": "f699936eb0eb8587087f6e65e2fc4ac229f908c9af52aa40dbf89eea929bd0e8",
+      "src/auto_research/agent_research/rankcert.py": "faa05b68d98bc62ec37acbd8c3d3d8e230f113b65edd9e512b4c614e61f3b366",
+      "src/auto_research/post_training/trait_selection_decomposition.py": "8e8c7df9cb01998cd71b030b6265cd9f5dc5a1addf72d2baf4bf87dd8375e827",
+      "src/auto_research/agent_research/crossirt.py": "20ed181c1d166d2650b7eb74f3bb0d09a6b2663acc16704ed9504e79bea75db1",
+      "src/auto_research/reproductions/real_rubric_components.py": "a44596783f2d14412561ecaee335d924284854185c004290c9e8c2d43485f844",
+      "src/auto_research/reproductions/moira_components.py": "5e814d3f0ec23956b47df18af4851dd670a87590076425fe9d7120ca03d5bbf2",
+      "src/auto_research/reproductions/rada_components.py": "cb5d49d7e3879bd0b3b0c7f35b008398b37100123fcf591752d04323d825a149",
+      "docs/agent-research/2612.04148-crossirt/assets/frozen-48x7-scores.csv": "d248d56ea436dd3ddb2641cc0e8f4268a7c732b7822f1f824a1614abfa2c1795",
+      "docs/agent-research/2612.04148-crossirt/assets/model-panel.csv": "c2d9dfd1683a182495f6355aa69ec4989b6361f95a4b9cf7775613435445f50f"
+    },
+    "dataset_fingerprint": "sha256:0a3b9d5de56d0a3723910b1ab00ea1e161245ccc8a710b48521ab4cdd2b8f6f9",
+    "raw_runner_artifact_sha256": "8256b4aab93acafc1ee7fc7d036d3e16ff217429b21e020c5589e39b6a7bc0ae"
+  }
+}

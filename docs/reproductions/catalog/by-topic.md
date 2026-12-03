@@ -181,6 +181,7 @@
 - [TIGER](../2305.05065-tiger/README.md)：先用 RQ-VAE 构造层级 Semantic ID，再自回归生成目标物品。
 
 ### 排序网络与长序列
+- [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../recommendation-components/2612.00834-moira/README.md)：MoMixer以场景gate、逐token投影、固定无放回元素采样和每层prefix保留场景信号；Moira联合训练full/lite共享embedding并按过去广告位R/Q路由请求。
 - [RECAP CTR](../2609.37905-recap-ctr/README.md)：在共享参数递归 backbone 上形成多条 estimator route，以 route 平均与训练轨迹 EMA 扩展 estimator scaling；无线上 A/B，只作为诊断与 Evolve 算子。
 - [KuaFu](../2609.31045-kuafu/README.md)：将单条行为独立编码、双轴压缩成可复用缓存，按顺序送入解码器，并以阶段化训练约束压缩事实保真。
 - [ChronicleRec](../2609.12375-chronicle-rec/README.md)：以非均匀历史合并、因果 query 锚点和多 horizon alignment 生成可缓存的长期用户 token。
@@ -514,6 +515,9 @@
 ### 空间外部性与分配
 - [Online Advertising with Spatial Interactions](../../recommendation-components/2602.12481-spatial-ads/README.md)：实现分组伪圆盘真实LP松弛、x/3独立采样和原式二次稀释，核验组互斥及中心不被覆盖。不包含全广告匹配约化、支付或PTAS，不冒称18近似端到端复现；理论论文没有完整训练实验，不伪造高成本理由。
 
+### 约束分配与在线优化
+- [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../recommendation-components/2612.01571-rada/README.md)：外部pCTCVR与机会成本上的折扣guardrail/影子调分、postbatch逐坐标AMSGrad和raw履约欠账/time-to-go校正；不是完整流量系统。
+
 ## 其他工业组件
 
 
@@ -558,6 +562,12 @@
 
 ### 召回、触发与多通道路由
 - [From Waste to Discovery: Recycling High-Scored Unexposed Candidates in Taobao Feed Recommendation](../../recommendation-components/2611.05997-ured/README.md)：从排序器已打分但未展示的候选中按会话保留高分项，聚合后按时间去重，再按近期曝光类目和商品去重筛选。本地仅验证时间、截断与过滤顺序。
+
+### 招聘匹配与多任务学习
+- [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../recommendation-components/2612.04106-job-person-multitask/README.md)：共享4B加LoRA、三独立任务样本、六教师标签融合后SFT/GSPO课程；仅review-only，保留globalAB不显著与posthoc限制。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+### 相关性标注与评测
+- [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../recommendation-components/2612.03806-real-labeling/README.md)：真实REAL含KB/独立Query-Item分析、低置信度替代标签复核、人工错误驱动rubric演化；本地仅Eq6行业混淆格与Algorithm1外部validated-subset簿记。生产11天teacher新标签/蒸馏student干预收入+1.11%、top8badcase下降3pp，扩量与质量不能隔离归因。
 
 ## 生成式推荐与语义ID
 

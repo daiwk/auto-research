@@ -10,6 +10,10 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 招聘多任务匹配 | [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../recommendation-components/2612.04106-job-person-multitask/README.md) | 51job, Inc., Shanghai, China，2026-12-02 | 未发现官方代码 | 资料键 `job-person-multitask`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| 检索与匹配 | [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../recommendation-components/2612.03806-real-labeling/README.md) | Harbin Institute of Technology，2026-12-02 | 未发现官方代码 | `real-labeling`：仅低成本组件，完整实验不复现 |
+| 周期履约 | [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../recommendation-components/2612.01571-rada/README.md) | Taobao & Tmall Group of Alibaba，2026-12-01 | 未发现官方代码 | `rada`：仅低成本组件，完整实验不复现 |
+| history-ranking-backbones | [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../recommendation-components/2612.00834-moira/README.md) | Tencent Inc.，2026-12-01 | 未发现官方代码 | `moira`：仅低成本组件，完整实验不复现 |
 | 生成、排序与冷启动 | [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README.md) | China Mobile / Migu Music，2026-11-30 | 未发现官方代码 | `cc-rankmixer`：仅低成本组件，完整实验不复现 |
 | 多阶段排序与混排 | [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../recommendation-components/2611.40289-omniprerank/README.md) | Alibaba / Taobao & Tmall Group，2026-11-30 | 未发现官方代码 | `omniprerank`：仅低成本组件，完整实验不复现 |
 | 生成、排序与冷启动 | [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services](../../recommendation-components/2611.36946-mt-star/README.md) | Meituan，2026-11-27 | 未发现官方代码 | `mt-star`：仅低成本组件，完整实验不复现 |

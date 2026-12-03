@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 232 个问题 · 58 篇论文
+[Agent](index.md) / 240 个问题 · 60 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">232 个问题 · 58 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:crossirt" data-paper-title="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals Agent MaiNLP, LMU Munich; Tencent internship contribution 2026-12-02 异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。正文再从已有轨迹重建 outcome-blinded 过程信号，隔离 final-score 别名；不能用最终答案构造所谓过程能力。 完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。component_only / l1_mechanism：真实作者公开分数的 CPU 重分析，不是新 Agent 能力或全论文复现。仅实现 Final→Final 固定转移协议。完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。保留固定作者 commit 的 20,808 字节分数 CSV及 2,135 字节模型清单。  跨benchmark测量 目标遮罩 LOMO/LOFO Agent 评测与可靠性：如何知道真的做对了 为什么七个Agent排行榜不能直接平均成一种通用能力？ 任务、环境与成功定义不同，末分压缩的是benchmark特定表现。CrossIRT用共同模型连接异质表格，询问信号对本地结果和另一benchmark是否有效；本地只复算已发表Final→Final臂，不发明通用能力分。 教学例：函数调用的AST正确率与客服任务的状态约束成功率可各自高，却不保证同一模型的排名在两处一致。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-crossirt-95f2e104" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-347a5f0f3a44ffb5">为什么七个Agent排行榜不能直接平均成一种通用能力？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acrossirt">CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · MaiNLP, LMU Munich; Tencent internship contribution</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>任务、环境与成功定义不同，末分压缩的是benchmark特定表现。CrossIRT用共同模型连接异质表格，询问信号对本地结果和另一benchmark是否有效；本地只复算已发表Final→Final臂，不发明通用能力分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：函数调用的AST正确率与客服任务的状态约束成功率可各自高，却不保证同一模型的排名在两处一致。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04148v1">原论文</a> · <a href="../../../../agent-research/2612.04148-crossirt/">实现解读</a> · <a href="#qa-347a5f0f3a44ffb5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:crossirt" data-paper-title="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals Agent MaiNLP, LMU Munich; Tencent internship contribution 2026-12-02 异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。正文再从已有轨迹重建 outcome-blinded 过程信号，隔离 final-score 别名；不能用最终答案构造所谓过程能力。 完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。component_only / l1_mechanism：真实作者公开分数的 CPU 重分析，不是新 Agent 能力或全论文复现。仅实现 Final→Final 固定转移协议。完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。保留固定作者 commit 的 20,808 字节分数 CSV及 2,135 字节模型清单。  跨benchmark测量 目标遮罩 LOMO/LOFO Agent 评测与可靠性：如何知道真的做对了 LOMO、目标遮罩与折内预处理各自防止什么泄漏？ LOMO不使用被预测模型的目标响应拟合；目标benchmark整列从输入删除，防止把它当特征。缺值均值、常数维和中心化只看训练折；λ固定0.1且不variance scaling。LOFO再排除同家族全部模型，检验家族迁移依赖。 教学例：改变留出模型在目标列的分数后，该模型的目标预测必须不变；改变同家族所有目标分数也不能改变该家族LOFO预测。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-fdf02c15e36c83a5">LOMO、目标遮罩与折内预处理各自防止什么泄漏？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acrossirt">CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · MaiNLP, LMU Munich; Tencent internship contribution</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>LOMO不使用被预测模型的目标响应拟合；目标benchmark整列从输入删除，防止把它当特征。缺值均值、常数维和中心化只看训练折；λ固定0.1且不variance scaling。LOFO再排除同家族全部模型，检验家族迁移依赖。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：改变留出模型在目标列的分数后，该模型的目标预测必须不变；改变同家族所有目标分数也不能改变该家族LOFO预测。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04148v1">原论文</a> · <a href="../../../../agent-research/2612.04148-crossirt/">实现解读</a> · <a href="#qa-fdf02c15e36c83a5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:crossirt" data-paper-title="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals Agent MaiNLP, LMU Munich; Tencent internship contribution 2026-12-02 异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。正文再从已有轨迹重建 outcome-blinded 过程信号，隔离 final-score 别名；不能用最终答案构造所谓过程能力。 完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。component_only / l1_mechanism：真实作者公开分数的 CPU 重分析，不是新 Agent 能力或全论文复现。仅实现 Final→Final 固定转移协议。完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。保留固定作者 commit 的 20,808 字节分数 CSV及 2,135 字节模型清单。  跨benchmark测量 目标遮罩 LOMO/LOFO Agent 评测与可靠性：如何知道真的做对了 CrossIRT的留出预测能像TAME一样认证自我改进不会退化吗？ 不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。 教学例：另一benchmark分数预测得准，不代表新prompt相对start的某类别分数没有下降；后者仍需TAME式合法配对认证。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-32cf051c3200add8">CrossIRT的留出预测能像TAME一样认证自我改进不会退化吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acrossirt">CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · MaiNLP, LMU Munich; Tencent internship contribution</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：另一benchmark分数预测得准，不代表新prompt相对start的某类别分数没有下降；后者仍需TAME式合法配对认证。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04148v1">原论文</a> · <a href="../../../../agent-research/2612.04148-crossirt/">实现解读</a> · <a href="#qa-32cf051c3200add8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:crossirt" data-paper-title="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals Agent MaiNLP, LMU Munich; Tencent internship contribution 2026-12-02 异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。正文再从已有轨迹重建 outcome-blinded 过程信号，隔离 final-score 别名；不能用最终答案构造所谓过程能力。 完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。component_only / l1_mechanism：真实作者公开分数的 CPU 重分析，不是新 Agent 能力或全论文复现。仅实现 Final→Final 固定转移协议。完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。保留固定作者 commit 的 20,808 字节分数 CSV及 2,135 字节模型清单。  跨benchmark测量 目标遮罩 LOMO/LOFO Agent 评测与可靠性：如何知道真的做对了 只有公开48×7分数时，哪些结果能复算、哪些不能宣称完成？ 可核固定CSV字节与每cell分母，执行论文Final→Final固定Ridge/LOMO及LOFO敏感性；不能由末分伪造native/reconstructed过程特征、neural IRT或新rollout。固定artifact跨seed相同，不是独立模型实验，完整rollout高成本审查DONE。 教学例：CSV的336格可产生Final→Final约0.300宏Spearman；没有946667行过程bank就不能报告重建信号相对native的论文提升。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-2ce7c4e981d6892d">只有公开48×7分数时，哪些结果能复算、哪些不能宣称完成？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acrossirt">CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · MaiNLP, LMU Munich; Tencent internship contribution</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>可核固定CSV字节与每cell分母，执行论文Final→Final固定Ridge/LOMO及LOFO敏感性；不能由末分伪造native/reconstructed过程特征、neural IRT或新rollout。固定artifact跨seed相同，不是独立模型实验，完整rollout高成本审查DONE。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：CSV的336格可产生Final→Final约0.300宏Spearman；没有946667行过程bank就不能报告重建信号相对native的论文提升。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04148v1">原论文</a> · <a href="../../../../agent-research/2612.04148-crossirt/">实现解读</a> · <a href="#qa-2ce7c4e981d6892d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rankcert" data-paper-title="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions Agent University of Southern California 2026-12-02 排行榜中的“通过测试”不一定是语义正确，公开任务还可能受训练污染。给原始通过率加普通误差条，只处理抽样误差，没有处理两个偏差通道。RankCert 从通过项审计得到假阳性区间，以污染预算扣减下界，以已检测假阳性的下界压低上界，再认证不能重叠的模型关系；不能认证时保留弃权。 完整实验成本过高，不复现（审查 DONE）。诊断输入只是小型合成官方结果矩阵和固定演示审计预算，没有 Agent 读 gold 的流程。component_only，CPU l1_mechanism 统计核；不运行 Agent、语义裁判或真实排行榜评测。完整实验成本过高，不复现（审查 DONE）。clopper_pearson → Eq.2；clean_envelopes → Eq.3–4；simultaneous_intervals → Eq.6 的 Hoeffding 变体；certified_order → Eq.7；  evaluation-and-reliability rankcert Agent 评测与可靠性：如何知道真的做对了 通过率高、置信区间很窄，为什么仍不能直接断言干净能力更强？ 窄区间只可能说明抽样误差小。通过项仍可有语义假阳性，公开任务也可能污染；RankCert把审计和污染预算传播到clean区间，不能认证的相近分数保留弃权。 教学例：A通过90%，但通过项10%实际错误；其语义通过贡献约81%，未必超过通过85%且没有这类错误的B。此处是假设数字，不是Agent测量。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-rankcert-aa4b8396" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-4f2dc41436d415d1">通过率高、置信区间很窄，为什么仍不能直接断言干净能力更强？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arankcert">RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · University of Southern California</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>窄区间只可能说明抽样误差小。通过项仍可有语义假阳性，公开任务也可能污染；RankCert把审计和污染预算传播到clean区间，不能认证的相近分数保留弃权。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：A通过90%，但通过项10%实际错误；其语义通过贡献约81%，未必超过通过85%且没有这类错误的B。此处是假设数字，不是Agent测量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04061v1">原论文</a> · <a href="../../../../agent-research/2612.04061-rankcert/">实现解读</a> · <a href="#qa-4f2dc41436d415d1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rankcert" data-paper-title="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions Agent University of Southern California 2026-12-02 排行榜中的“通过测试”不一定是语义正确，公开任务还可能受训练污染。给原始通过率加普通误差条，只处理抽样误差，没有处理两个偏差通道。RankCert 从通过项审计得到假阳性区间，以污染预算扣减下界，以已检测假阳性的下界压低上界，再认证不能重叠的模型关系；不能认证时保留弃权。 完整实验成本过高，不复现（审查 DONE）。诊断输入只是小型合成官方结果矩阵和固定演示审计预算，没有 Agent 读 gold 的流程。component_only，CPU l1_mechanism 统计核；不运行 Agent、语义裁判或真实排行榜评测。完整实验成本过高，不复现（审查 DONE）。clopper_pearson → Eq.2；clean_envelopes → Eq.3–4；simultaneous_intervals → Eq.6 的 Hoeffding 变体；certified_order → Eq.7；  evaluation-and-reliability rankcert Agent 评测与可靠性：如何知道真的做对了 为什么no-go不需要A1，admit却需要？ admit的floor用u+扣假阳性，若u+只覆盖已检测错误就可能仍高估，因而需要A1。no-go只用u−压低ceiling，遗漏假阳性会让真实正确率更低，不破坏这个方向；但仍需A3的失败项ceiling和A4的条件均值/预设顺序。 教学例：Y均值0.6、u−=0.2且v=0时，ceiling均值0.48；多漏检错误只会进一步压低真实正确率。能否认证低于0.5仍取决于有限样本半径/下注，不是只算0.48。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-86d2a1d7b6c23cf8">为什么no-go不需要A1，admit却需要？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arankcert">RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · University of Southern California</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>admit的floor用u+扣假阳性，若u+只覆盖已检测错误就可能仍高估，因而需要A1。no-go只用u−压低ceiling，遗漏假阳性会让真实正确率更低，不破坏这个方向；但仍需A3的失败项ceiling和A4的条件均值/预设顺序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：Y均值0.6、u−=0.2且v=0时，ceiling均值0.48；多漏检错误只会进一步压低真实正确率。能否认证低于0.5仍取决于有限样本半径/下注，不是只算0.48。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04061v1">原论文</a> · <a href="../../../../agent-research/2612.04061-rankcert/">实现解读</a> · <a href="#qa-86d2a1d7b6c23cf8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rankcert" data-paper-title="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions Agent University of Southern California 2026-12-02 排行榜中的“通过测试”不一定是语义正确，公开任务还可能受训练污染。给原始通过率加普通误差条，只处理抽样误差，没有处理两个偏差通道。RankCert 从通过项审计得到假阳性区间，以污染预算扣减下界，以已检测假阳性的下界压低上界，再认证不能重叠的模型关系；不能认证时保留弃权。 完整实验成本过高，不复现（审查 DONE）。诊断输入只是小型合成官方结果矩阵和固定演示审计预算，没有 Agent 读 gold 的流程。component_only，CPU l1_mechanism 统计核；不运行 Agent、语义裁判或真实排行榜评测。完整实验成本过高，不复现（审查 DONE）。clopper_pearson → Eq.2；clean_envelopes → Eq.3–4；simultaneous_intervals → Eq.6 的 Hoeffding 变体；certified_order → Eq.7；  evaluation-and-reliability rankcert Agent 评测与可靠性：如何知道真的做对了 BranchCert已有任意停时证书，为什么不能直接替代RankCert？ BranchCert认证固定有限评分表的总差，并共享parent已付格；RankCert的目标是弱裁判和污染下未知干净总体性能，以同时区间和e-BH分别控制排序/选择错误。前者的无放回随机序不解除后者的审计完整性或ceiling假设。 教学例：读完一个固定表可精确知道A比B多通过两题，却仍不知道其中多少是假阳性；反之，clean区间方法也不自动节省共享parent格的读取费用。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1aaa406c0a12aac8">BranchCert已有任意停时证书，为什么不能直接替代RankCert？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arankcert">RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · University of Southern California</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>BranchCert认证固定有限评分表的总差，并共享parent已付格；RankCert的目标是弱裁判和污染下未知干净总体性能，以同时区间和e-BH分别控制排序/选择错误。前者的无放回随机序不解除后者的审计完整性或ceiling假设。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：读完一个固定表可精确知道A比B多通过两题，却仍不知道其中多少是假阳性；反之，clean区间方法也不自动节省共享parent格的读取费用。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04061v1">原论文</a> · <a href="../../../../agent-research/2612.04061-rankcert/">实现解读</a> · <a href="#qa-1aaa406c0a12aac8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rankcert" data-paper-title="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions Agent University of Southern California 2026-12-02 排行榜中的“通过测试”不一定是语义正确，公开任务还可能受训练污染。给原始通过率加普通误差条，只处理抽样误差，没有处理两个偏差通道。RankCert 从通过项审计得到假阳性区间，以污染预算扣减下界，以已检测假阳性的下界压低上界，再认证不能重叠的模型关系；不能认证时保留弃权。 完整实验成本过高，不复现（审查 DONE）。诊断输入只是小型合成官方结果矩阵和固定演示审计预算，没有 Agent 读 gold 的流程。component_only，CPU l1_mechanism 统计核；不运行 Agent、语义裁判或真实排行榜评测。完整实验成本过高，不复现（审查 DONE）。clopper_pearson → Eq.2；clean_envelopes → Eq.3–4；simultaneous_intervals → Eq.6 的 Hoeffding 变体；certified_order → Eq.7；  evaluation-and-reliability rankcert Agent 评测与可靠性：如何知道真的做对了 把A1开关设True、同仓库题当独立样本，就能得到有效部署证书吗？ 不能。开关只是调用者声明，代码不能验证审计上界或污染预算。e-BH允许跨Agent依赖不代表逐题任意相关；需独立单位或预设cluster的条件均值界。不等大小簇的等权均值还改变权重目标。本地只有CP/Hoeffding/固定下注数学核，完整裁判矩阵高成本不复现。 教学例：同仓库100道近重复题若只构成5个独立簇，cluster下注只有5个单位；不能沿用100个独立单位的证据强度。这个负控不是重新测量Agent正确率。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-2a3093d3a74a4df8">把A1开关设True、同仓库题当独立样本，就能得到有效部署证书吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arankcert">RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · University of Southern California</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。开关只是调用者声明，代码不能验证审计上界或污染预算。e-BH允许跨Agent依赖不代表逐题任意相关；需独立单位或预设cluster的条件均值界。不等大小簇的等权均值还改变权重目标。本地只有CP/Hoeffding/固定下注数学核，完整裁判矩阵高成本不复现。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同仓库100道近重复题若只构成5个独立簇，cluster下注只有5个单位；不能沿用100个独立单位的证据强度。这个负控不是重新测量Agent正确率。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04061v1">原论文</a> · <a href="../../../../agent-research/2612.04061-rankcert/">实现解读</a> · <a href="#qa-2a3093d3a74a4df8">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:scientific-dataset-curation" data-paper-title="Accurate Scientific Dataset Curation with Gemini" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Accurate Scientific Dataset Curation with Gemini Agent Google DeepMind 2026-12-01 科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。它依赖真实LLM读取与判断，不是一个确定性CSV解析器。 成本过高，不复现（审查 DONE）；仅论文与成本审查，deferred_high_cost。成本过高，不复现（审查 DONE）；没有本地提取Agent、评分器或可执行算子。仅核报告首页、§2–3、Appendix A及B的协议和成本。没有运行Antigravity、调用付费API、下载benchmark/模型、执行科学提取或写本地评分指标。schema校验、quote出现检查或示例表forward-fill不能代替主链LLM与原评分标准；本次不创建便宜替身算子。  Agent评测 评分完整性 Agent 评测与可靠性：如何知道真的做对了 逐字段原文定位成功，为什么不等于数据提取正确？ 定位只证明文字在源文件中；提取还要选对测量、单位、条件及目标对象。报告把LLM读取与deterministic provenance分开，不能用字符串出现替代科学语义判断。 教学例：原文同时给出处理组与对照组浓度，两个数字都能定位；把对照值写进处理组字段仍然错误。 2026-12-02">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-scientific-dataset-curation-07cb950d" class="ar-learning-paper-anchor"></span>

@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -706,7 +706,8 @@
         "post-training:tap",
         "post-training:fade",
         "post-training:no-reset",
-        "post-training:sampler-replay"
+        "post-training:sampler-replay",
+        "post-training:trait-selection-decomposition"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -953,6 +954,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "post-training:trait-selection-decomposition",
+          "position": "对已有SGD样本更新执行真实score梯度的S/W分解，保留独立readout与空类边界。",
+          "tradeoff": "RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1100,6 +1112,14 @@
           "body": "Sampler Replay让前向跟随sampler记录、反向沿trainer图；logits-only在全词表q冻结时等价SC梯度而非loss数值。RSC还包含TIS加权、辅助估计与独立KL约束；状态重放和ATW既不替代KL，也不获得无偏保证。应分别审前向位置、Jacobian、估计器系数与信赖偏置。CPU负控证明这些局部数学性质，不证明量化RLVR返回或跨机器传输可行。",
           "papers": [
             "post-training:sampler-replay",
+            "post-training:regularized-score-centering"
+          ]
+        },
+        {
+          "title": "解释更新压力不同于修正训练梯度",
+          "body": "TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类内奖励变化；独立readout、Nro−1以及逐prompt乘积决定估计对象。RSC则修正behavior下learner score均值并用reverseKL约束漂移。一个是归因分解，另一个是训练估计器；奖励中心化既不替代score center，也不令W消失。本地只实现SGD数学核，不执行LLM训练或检验安全因果效应。",
+          "papers": [
+            "post-training:trait-selection-decomposition",
             "post-training:regularized-score-centering"
           ]
         }
@@ -1295,6 +1315,16 @@
           "example": "教学例：加入RSC的KL项后，即使采样token与logit重放梯度吻合，总梯度仍多一项正则。",
           "papers": [
             "post-training:sampler-replay",
+            "post-training:regularized-score-centering"
+          ]
+        },
+        {
+          "id": "cross-dec04-trait-selection-decomposition",
+          "question": "TSD和Regularized Score Centering都中心化，为什么不是同一个训练技巧？",
+          "answer": "RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。",
+          "example": "教学例：reward都加10不应改变TSD分解；但换behavior概率会改变RSC需要减去的weighted score期望。",
+          "papers": [
+            "post-training:trait-selection-decomposition",
             "post-training:regularized-score-centering"
           ]
         }
@@ -1615,6 +1645,22 @@
             "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
           },
           "summary": "前向代理、score中心化与信赖约束不可混写。CPU局部机制与review-only不作模型能力证据。"
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "post-training:trait-selection-decomposition",
+            "post-training:regularized-score-centering"
+          ],
+          "source_revisions": {
+            "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
+            "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+          },
+          "summary": "解释更新压力不同于修正训练梯度；CPU局部机制或固定artifact重析不作模型能力证据。",
+          "english_source_revisions": {
+            "post-training:trait-selection-decomposition": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+            "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
+          }
         }
       ]
     },

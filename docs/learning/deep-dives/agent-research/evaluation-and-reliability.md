@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-12-02 · 58 篇主题资料 / 22 篇重点对照
+[Agent](../index.md) · 更新 2026-12-04 · 60 篇主题资料 / 24 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -47,6 +47,8 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [Accurate Scientific Dataset Curation with Gemini](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md) · [原始来源](https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf)<br>章节：论文离线与线上效果、同主题比较与边界 | 真实LLM科学数据整理结合schema确认、全文/补充材料解析和逐字段provenance；本地仅资料与完整成本结案，不自创评分器或便宜提取Agent。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
 | [Checking Scientific Citations with Antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md) · [原始来源](https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf)<br>章节：同主题比较与边界 | 只实现已核引用的全文资格筛选、1-based层级证据索引与原文quote精确解析；L0接口，不执行检索、metadata真假判断、归因或NLI。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
 | [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../../agent-research/2611.41181-branchcert/README.md) · [原始来源](https://arxiv.org/abs/2611.41181v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 共享均匀无放回任务序与parent首次付费缓存，以七财富混合CS和冻结历史残差支持任意停时的具名接纳/全部排除。 | 不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。 |
+| [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../../agent-research/2612.04061-rankcert/README.md) · [原始来源](https://arxiv.org/abs/2612.04061v1)<br>章节：核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 把弱裁判假阳性审计和污染预算传播为clean同时区间、严格部分序、名次集合与双向e-BH gate；本地只实现CP/Hoeffding/固定可预测下注。 | BranchCert认证固定有限表总差并共享已付parent；RankCert瞄准干净总体性能。无放回任意停时、审计A1、ceiling A3与下注A4保护的对象不同，不能互相替代。 |
+| [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../../agent-research/2612.04148-crossirt/README.md) · [原始来源](https://arxiv.org/abs/2612.04148v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 对作者固定末分执行Final→Final的target-masked Ridge/LOMO及LOFO敏感性，不重建过程信号。 | 不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。 |
 
 </div>
 
@@ -159,6 +161,18 @@ AlphaProof Code把获批规格、所有传递依赖和新内核重放纳入验�
 BranchCert把有限任务表的总差判决与读取成本分开：共享随机顺序和parent缓存减少重复付费，混合CS在任意停时控制错误，+H只在先冻结的合法残差范围内改善效率。TAME用start/record守住类别底线，且另有fresh/iid或bit-only信息条件。即使两者都接纳改进，一个不自动满足另一个的数据或保护合同。CPU表回调没有模型编辑，也不制造独立能力证据。
 
 对照来源：[branchcert](../../../agent-research/2611.41181-branchcert/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
+
+### 先明确认证对象，再讨论可复用的统计工具
+
+BranchCert把候选与parent总差视为固定有限表上的未知量，以共享任务随机序和confidence sequence节省逐格付款；RankCert先承认通过分数可能因弱裁判和污染偏离干净总体目标，再用假阳性上下界建立不对称floor/ceiling。u+有效时floor支持正向接纳，检测型审计不足以自动解除A1；仅用u−的反射no-go不依赖A1，却仍需A3/A4。e-BH允许跨Agent的e-values相关，不表示同仓库任务可以当独立证据。不等簇等权又改变目标权重。两个本地L1核都未运行Agent，数学边界和合成检查不等于真实clean-FDR或模型能力。
+
+对照来源：[rankcert](../../../agent-research/2612.04061-rankcert/README.md) · [branchcert](../../../agent-research/2611.41181-branchcert/README.md)
+
+### 跨榜测量有效性不是自我改进的接纳证书
+
+CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出预测分开。目标列遮罩、折内预处理和LOFO限制信号泄漏；本地真实作者48×7末分只支持已有Final→Final臂。TAME则在合法认证样本与信息边界下守平均及类别锚点，判断候选是否可部署。预测相关性不保护start/record底线，固定分数重析也不是新的Agent能力。
+
+对照来源：[crossirt](../../../agent-research/2612.04148-crossirt/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -354,9 +368,37 @@ BranchCert把有限任务表的总差判决与读取成本分开：共享随机�
 
     对照来源：[branchcert](../../../agent-research/2611.41181-branchcert/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
 
+### RankCert允许e-values任意相关，是否意味着可以把同仓库的近重复题全部当独立下注单位？ {#cross-cross-dec04-rankcert-dependence}
+
+??? note "展开答案与例子"
+
+    **答案：** 不可以。任意相关是e-BH对不同Agent e-value集合的条件；每个e-value自身仍需固定顺序、冻结预算后的条件均值界。可以预设簇并对簇均值下注，但簇间条件仍须成立。BranchCert的有限表无放回保证是另一种合同，不替代这些条件。
+
+    **教学例子：** 教学例：100题只有5个预设独立仓库簇时，只形成5个cluster下注单位；即使10个Agent共享这5簇，跨Agent相关许可也不会把单位数变回100。
+
+    对照来源：[rankcert](../../../agent-research/2612.04061-rankcert/README.md) · [branchcert](../../../agent-research/2611.41181-branchcert/README.md)
+
+### CrossIRT的留出预测能像TAME一样认证自我改进不会退化吗？ {#cross-cross-dec04-crossirt}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。
+
+    **教学例子：** 教学例：另一benchmark分数预测得准，不代表新prompt相对start的某类别分数没有下降；后者仍需TAME式合法配对认证。
+
+    对照来源：[crossirt](../../../agent-research/2612.04148-crossirt/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-04** · 跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。
+
+涉及：[crossirt](../../../agent-research/2612.04148-crossirt/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
+
+**2026-12-04** · 新增RankCert，将未知干净总体性能的审计/污染证书与BranchCert固定有限表付费读取认证分开；保留A1-free no-go仍依赖A3/A4和cluster权重条件。只实现CPU CP/Hoeffding/固定下注L1核，完整八排行榜/裁判矩阵成本过高不复现（审查DONE），无能力或Evolve晋级。
+
+涉及：[rankcert](../../../agent-research/2612.04061-rankcert/README.md) · [branchcert](../../../agent-research/2611.41181-branchcert/README.md)
 
 **2026-12-02** · 固定表任意停时证书不同于历史类别底线。CPU局部机制与review-only不作模型能力证据。
 
@@ -426,7 +468,7 @@ BranchCert把有限任务表的总差判决与读取成本分开：共享随机�
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 58 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 60 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -488,6 +530,8 @@ BranchCert把有限任务表的总差判决与读取成本分开：共享随机�
 - [Accurate Scientific Dataset Curation with Gemini](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md)
 - [Checking Scientific Citations with Antigravity](../../../agent-research/google-deepmind-20261130-citation-antigravity/README.md)
 - [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../../agent-research/2611.41181-branchcert/README.md)
+- [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../../agent-research/2612.04061-rankcert/README.md)
+- [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../../agent-research/2612.04148-crossirt/README.md)
 
 </details>
 

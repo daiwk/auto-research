@@ -22,6 +22,10 @@
 
 - 2026-10-20 · [Multimodal Reranking Is a System One Decision](../../multimodal-models/2610.28435-system-one-rerank/README.md)（`system-one-rerank`）：论文把重排视作一个选择决策：把 query 和首阶段候选放入同一多模态上下文，让通用视觉语言模型比较全部候选。它不生成排序文本，也不额外训练一个 pointwise reranker，而是在首个答案位置直接读取候选字母的概率。该读出继承 setwise / FIRST 的方法；论文的新论点与实验是通用 VLM 在图像、视觉文档上的零样本表现，以及纯文本 decision tuning 是否迁移到视觉重排。
 
+## 原生音频与实时交互
+
+- 2026-12-02 · [Gemini 4 Audio (Live, Live Translate)](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md)（`gemini-4-audio`）：材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## 图像匹配与稀疏对应
 
 - 2026-10-23 · [FlexGlue: Sparse-to-Dense Feature Matching and Visual Disambiguation](../../multimodal-models/2610.32976-flexglue/README.md)（`flexglue`）：稀疏matcher受两图keypoint重复检测能力限制，dense matcher则昂贵，而且两者常只在共视正样本训练，面对对称建筑等doppelganger会给出高置信假匹配。FlexGlue在stride8全图token网格上先做self/cross attention，再只对给定query插值读取特征并寻找另一图的坐标。局部3×3窗口读取避免全局期望在多个候选间平均；轻量MLP对两个方向的offset bins取期望做局部细化。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

@@ -61,6 +61,7 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "trait-selection-decomposition": ("奖励、信用与课程", "优势估计与多目标优化"),
         "sampler-replay": ("在线强化学习与稳定性", "训练推理一致性"),
         "suffice": ("蒸馏与训练闭环", "上下文压缩与行为保持"),
         "no-reset": ("在线强化学习与稳定性", "Agentic RL 与教师调度"),
@@ -190,6 +191,9 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "rankcert": ("评测、安全与可靠性", "独立校验与部署门"),
+        "crossirt": ("评测、安全与可靠性", "主动评测与性能估计"),
+        "x-harness": ("规划、搜索与反思", "Harness 与自我改进"),
         "branchcert": ("规划、搜索与反思", "Harness 与自我改进"),
         "scientific-dataset-curation": ("规划、搜索与反思", "科学发现与实验闭环"),
         "citation-antigravity": ("评测、安全与可靠性", "证据定位与科学评测"),
@@ -368,6 +372,7 @@ POST_TRAINING_REPRODUCTION_KEYS = {
     "sis",
 }
 FOUNDATION_TOPIC_HIERARCHY = {
+    "unwrite": ("注意力与长上下文", "线性注意力与状态空间"),
     "spanner": ("网络架构", "权重空间编程与审计"),
     "pairwise-eprocess-ranking": ("推理与系统效率", "主动评测与性能估计"),
     "seese3": ("多模态基础模型", "视觉几何探针与冻结表征"),
@@ -981,6 +986,7 @@ def foundation_rows() -> list[dict[str, str]]:
             }
         )
     extra = manifest_domain_rows("foundation-models", {
+        "unwrite": FOUNDATION_TOPIC_HIERARCHY["unwrite"],
         "spanner": FOUNDATION_TOPIC_HIERARCHY["spanner"],
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in (
             "pairwise-eprocess-ranking", "seese3", "mobilellm-r2", "step-jepa",
@@ -1238,6 +1244,7 @@ def multimodal_rows() -> list[dict[str, str]]:
     for row in rows:
         row["index_href"] = f"../reproductions/{row['link']}"
     rows.extend(manifest_domain_rows("multimodal-models", {
+        "gemini-4-audio": ("多模态基础模型", "原生音频与实时交互"),
         "video-zero-shot": ("生成式视觉任务求解", "零样本感知与推理"),
         "visual-prompt-engineering": ("生成式视觉任务求解", "视觉提示工程"),
         "video-icl": ("生成式视觉任务求解", "无权重更新的视频上下文学习"),

@@ -146,7 +146,8 @@
         "post-training:tap",
         "post-training:fade",
         "post-training:no-reset",
-        "post-training:sampler-replay"
+        "post-training:sampler-replay",
+        "post-training:trait-selection-decomposition"
       ]
     },
     {

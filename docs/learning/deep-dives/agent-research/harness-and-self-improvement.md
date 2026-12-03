@@ -7,7 +7,7 @@ hide:
 
 # 自改进先标对象：答案、经验、接口与系统版本
 
-[Agent](../index.md) · 更新 2026-11-29 · 86 篇主题资料 / 49 篇重点对照
+[Agent](../index.md) · 更新 2026-12-04 · 87 篇主题资料 / 50 篇重点对照
 
 Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens 检查局部流程改动，Agent S4 演化接口仓库，RSIFlow 选择干预层，AgentX 把候选送到有护栏的生产闭环。多跑几轮不是共同算法，持久状态与接纳规则才决定在改什么。 CROP离线改系统提示并显式惩罚输出成本；EvalAlloc不替候选修代码，而是分配SEARCH评测预算、固定参照估计fitness并组织最终配对确认。
 
@@ -74,6 +74,7 @@ Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens �
 | [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](../../../agent-research/2611.34624-home/README.md) · [原始来源](https://arxiv.org/abs/2611.34624v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | HoMe把文件记忆构建/检索/回答的失败用session差分追溯到harness，再用结构探索、两级采样和构建复用提高评价效率；本地只执行采样/复用，不执行诊断或优化agent。 | MORSE的Editor可在线研究并经host准入扩展视频感知工具，受accuracy/efficiency阶段合同约束；HoMe固定ReMe运行时，编辑应用harness。二者评价分数与改进对象不可混为一谈。 |
 | [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../../../agent-research/2611.31160-habitats/README.md) · [原始来源](https://arxiv.org/abs/2611.31160v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、论文与作者源码的区别、同主题比较与边界、完整实验与成本决定 | 固定环境动力学而进化奖励目标，用受训练策略的全种群交叉适应度区分目标引发的真实行为；本地仅论文数学评价和选择。 | AlphaEvolve在人固定评价合同下进化候选程序；Habitats改奖励及其评价坐标，跨代profile不可直接当固定基准比较。两者本库无完整发现能力证据。 |
 | [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../../agent-research/2606.11459-apex-prompt/README.md) · [原始来源](https://arxiv.org/abs/2606.11459v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与未规定情形、同主题比较与边界、完整实验与成本决定 | 用提示谱系中逐样本最近k个有效二元结果动态分层，Mixed错误驱动变异，Mixed-unknown与正负配额驱动候选比较；本地仅CPU计划和缓存核。 | CROP改变准确性/长度反馈目标，EvalAlloc拟合固定item响应参照并校准fitness；APEX只改变数据选择，不应把三者局部诊断混成统一费用或能力排名。 |
+| [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../../../agent-research/2611.34778-x-harness/README.md) · [原始来源](https://arxiv.org/abs/2611.34778v1)<br>章节：同主题比较与边界 | X-Harness把固定VLM/VLA与感知/动作工具连接为闭环policy代码，训练seed演化后以regressioncheck选版本，再冻结测test；运行时失败触发多轮rescue。 | HarnessLens按受影响行为挑任务并要求可归因配对证据；X-Harness另含机器人控制时序、basepolicy依赖与实机合同。局部接纳相似不使ToolRoute与机器人分数可比。 |
 
 </div>
 
@@ -324,6 +325,12 @@ CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，
 本次修正的是作者材料可用性，不是准入算法或本地能力。Verified Quantum Wiki的库/冻结规格在main，解在discoveries，已抽读成本界、Grover规格和challenge配置；规格里的sorry是待填挑战，不等于解已通过独立Comparator。本地仍没有Lean核验。与PASE的held-out validation严格改善、FGSE的迁移/证伪/归档损伤三门相比，形式规范核验提供的是另一类有条件保证，不能用源码链接替代任何一类执行证据。作者科学问题Comparator峰值230–233GB加swap进一步支持保留完整实验高成本终态；开源不触发自动重跑，原CPU诊断与指标不变。
 
 对照来源：[verified-quantum-wiki](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [pase](../../../agent-research/2611.14019-pase/README.md) · [fgse](../../../agent-research/2611.14326-fgse/README.md)
+
+### 接纳门与运行时救援属于不同阶段
+
+HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有可归因收益。X-Harness在测试前用训练seed做4–8轮策略演化与回归选择，测试期执行冻结代码或由物理故障触发多轮VLM救援。若把testdiagnostics暴露给策略生成者，或把一次takeover当rescue，会改变它的证据和控制合同。官方CPUmock只展示程序接口与错误gate，不能作为robot-use能力或可执行Evolve集成。
+
+对照来源：[x-harness](../../../agent-research/2611.34778-x-harness/README.md) · [harnesslens](../../../agent-research/2608.27311-harnesslens/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -749,9 +756,23 @@ CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，
 
     对照来源：[verified-quantum-wiki](../../../agent-research/2611.09822-verified-quantum-wiki/README.md) · [pase](../../../agent-research/2611.14019-pase/README.md) · [fgse](../../../agent-research/2611.14326-fgse/README.md)
 
+### HarnessLens的行为相关验证和X-Harness的regression check能视为同一能力指标吗？ {#cross-cross-dec04-x-harness}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。前者选择受影响行为任务并要求可归因证据；后者在机器人训练seed上选策略版本，另有运行时控制。接纳约束相似不使ToolRoute分数等于机器人成功率。
+
+    **教学例子：** 教学例：工具路由修改的配对通过不能证明机器人在视觉偏移下抓取成功。
+
+    对照来源：[x-harness](../../../agent-research/2611.34778-x-harness/README.md) · [harnesslens](../../../agent-research/2608.27311-harnesslens/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-04** · 补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。
+
+涉及：[x-harness](../../../agent-research/2611.34778-x-harness/README.md) · [harnesslens](../../../agent-research/2608.27311-harnesslens/README.md)
 
 **2026-11-29** · 纠正Verified Quantum Wiki旧的作者源码未发布结论，实核main库/规格与discoveries解；保留v1历史、原效果和0次本地Lean核验。对照PASE/FGSE重申来源、外部执行证据与准入保证不同。作者230–233GB加swap资源证据支持完整实验仍成本过高、不复现（审查DONE）；不重开或晋级。
 
@@ -917,7 +938,7 @@ CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 86 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 87 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -1007,6 +1028,7 @@ CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，
 - [HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants](../../../agent-research/2611.34624-home/README.md)
 - [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../../../agent-research/2611.31160-habitats/README.md)
 - [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../../agent-research/2606.11459-apex-prompt/README.md)
+- [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../../../agent-research/2611.34778-x-harness/README.md)
 
 </details>
 

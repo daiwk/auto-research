@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: a7f5ab94b69b980158e93d1860d983ee97f227df7702decf112b33fa23c6e3e4 -->
+<!-- source-sha256: 29c17e5efca33cac828d336e78e03c3c3a91d50c2a3d380a8c3967e812d2f2bf -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,12 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### December 4: rule improvement, runtime improvement and capability certification differ
+
+[REAL](../../recommendation-components/2612.03806-real-labeling/README-en.md) uses human-reviewed errors to revise industry relevance rubrics over multiple rounds. The local scope is confusion-cell and external-validation patch bookkeeping, not rule generation or labeling-model training. [X-Harness](../../agent-research/2611.34778-x-harness/README-en.md) optimizes a robotic agent's runtime and resource use. Its new code release is not a new first publication; the complete VLM/robotics campaign is too costly and not reproduced, with literature-only intake here.
+
+[RankCert](../../agent-research/2612.04061-rankcert/README-en.md) is an acceptance-side statistical component: false-positive audits, contamination budgets and partial orders distinguish certified conclusions from abstention. The local fixed predictable betting and Hoeffding kernels do not authenticate A1/A3/A4 or reproduce every interval method. These three works concern rule versions, runtimes and certification respectively. A local score does not establish complete recursive improvement; this batch claims neither executable Evolve promotion nor persistent improvement on unknown tasks. Full high-cost campaigns are terminally not reproduced; see the [batch delivery](../research-audits/dec04-latest/README.md).
 
 ### December 2: reuse evaluation cost, not unverified conclusions
 

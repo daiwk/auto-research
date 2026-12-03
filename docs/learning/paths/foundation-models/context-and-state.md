@@ -7,7 +7,7 @@ hide:
 
 # 长上下文：注意力、递归状态与记忆
 
-[基础模型](index.md) / 208 个问题 · 52 篇论文
+[基础模型](index.md) / 212 个问题 · 53 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">208 个问题 · 52 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">212 个问题 · 53 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:unwrite" data-paper-title="Unwrite: Deleting Records from Linear Attention Memory without Replay" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Unwrite: Deleting Records from Linear Attention Memory without Replay 基础模型 New York University 2026-12-02 线性 attention 把历史写进固定矩阵，不能像 softmax KV 那样直接移除一段 token 的独立槽位。只保存纪录结束时的差分，再减去或沿事实路径的转移传播，会漏掉纪录对后续 token 的 key、value 和 gate 的影响。Unwrite 在纪录开始时复制状态，反事实行跳过该纪录，随后用同一模型的完整前向读取每个后缀 token，使它自己的隐状态决定后续写入。删除时读取的是一直推进的差分，不是一次冻结的线性传播。 完整实验成本过高，不复现（审查 DONE）。CPU L1 数学机制：调用者提供的同一递归前向逐 token 推进两条轨迹，周期压缩真实差分。不是预训练语言模型、混合 attention 删除器或遗忘能力实验。完整实验成本过高，不复现（审查 DONE）。RecurrentState 保存各 head/layer 矩阵和未压缩缓存；UnwriteTracker.begin_record/advance/end_record/delete 实际执行跳过、双路逐 token 前向、纪录末/周期截断和全行 rebase；randomized_truncation 保留原文 range-finder 参数。  线性Attention 递归状态删除 基础模型 长上下文：注意力、递归状态与记忆 为什么第二份记忆必须是从未读过纪录的轨迹，而不是旧状态备份？ 旧备份只停在纪录之前，不能包含后缀。Unwrite的反事实行跳过纪录但读取每个后缀token，所以删除时保留后续合法信息。 教学例：先写错日期，再新增地点；恢复纪录前备份会连地点一起丢失，反事实轨迹仍读到地点。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<span id="paper-foundation-models-unwrite-f9720b38" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-55380a679e4290d0">为什么第二份记忆必须是从未读过纪录的轨迹，而不是旧状态备份？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aunwrite">Unwrite: Deleting Records from Linear Attention Memory without Replay</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · New York University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>旧备份只停在纪录之前，不能包含后缀。Unwrite的反事实行跳过纪录但读取每个后缀token，所以删除时保留后续合法信息。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：先写错日期，再新增地点；恢复纪录前备份会连地点一起丢失，反事实轨迹仍读到地点。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04321v1">原论文</a> · <a href="../../../../foundation-models/2612.04321-unwrite/">实现解读</a> · <a href="#qa-55380a679e4290d0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:unwrite" data-paper-title="Unwrite: Deleting Records from Linear Attention Memory without Replay" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Unwrite: Deleting Records from Linear Attention Memory without Replay 基础模型 New York University 2026-12-02 线性 attention 把历史写进固定矩阵，不能像 softmax KV 那样直接移除一段 token 的独立槽位。只保存纪录结束时的差分，再减去或沿事实路径的转移传播，会漏掉纪录对后续 token 的 key、value 和 gate 的影响。Unwrite 在纪录开始时复制状态，反事实行跳过该纪录，随后用同一模型的完整前向读取每个后缀 token，使它自己的隐状态决定后续写入。删除时读取的是一直推进的差分，不是一次冻结的线性传播。 完整实验成本过高，不复现（审查 DONE）。CPU L1 数学机制：调用者提供的同一递归前向逐 token 推进两条轨迹，周期压缩真实差分。不是预训练语言模型、混合 attention 删除器或遗忘能力实验。完整实验成本过高，不复现（审查 DONE）。RecurrentState 保存各 head/layer 矩阵和未压缩缓存；UnwriteTracker.begin_record/advance/end_record/delete 实际执行跳过、双路逐 token 前向、纪录末/周期截断和全行 rebase；randomized_truncation 保留原文 range-finder 参数。  线性Attention 递归状态删除 基础模型 长上下文：注意力、递归状态与记忆 只把纪录末差分乘以后缀事实转移，缺少什么？ 缺少forcing：纪录改变后续层的hidden states，导致后续key/value/gate也改变。必须在反事实状态上执行同一完整F，而不是只用事实路径的A。 教学例：后缀再次提到同一key；两条轨迹会生成不同写入，传播最初差分不能自动包含这次新差异。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-29a312c45d7c51c1">只把纪录末差分乘以后缀事实转移，缺少什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aunwrite">Unwrite: Deleting Records from Linear Attention Memory without Replay</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · New York University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>缺少forcing：纪录改变后续层的hidden states，导致后续key/value/gate也改变。必须在反事实状态上执行同一完整F，而不是只用事实路径的A。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：后缀再次提到同一key；两条轨迹会生成不同写入，传播最初差分不能自动包含这次新差异。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04321v1">原论文</a> · <a href="../../../../foundation-models/2612.04321-unwrite/">实现解读</a> · <a href="#qa-29a312c45d7c51c1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:unwrite" data-paper-title="Unwrite: Deleting Records from Linear Attention Memory without Replay" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Unwrite: Deleting Records from Linear Attention Memory without Replay 基础模型 New York University 2026-12-02 线性 attention 把历史写进固定矩阵，不能像 softmax KV 那样直接移除一段 token 的独立槽位。只保存纪录结束时的差分，再减去或沿事实路径的转移传播，会漏掉纪录对后续 token 的 key、value 和 gate 的影响。Unwrite 在纪录开始时复制状态，反事实行跳过该纪录，随后用同一模型的完整前向读取每个后缀 token，使它自己的隐状态决定后续写入。删除时读取的是一直推进的差分，不是一次冻结的线性传播。 完整实验成本过高，不复现（审查 DONE）。CPU L1 数学机制：调用者提供的同一递归前向逐 token 推进两条轨迹，周期压缩真实差分。不是预训练语言模型、混合 attention 删除器或遗忘能力实验。完整实验成本过高，不复现（审查 DONE）。RecurrentState 保存各 head/layer 矩阵和未压缩缓存；UnwriteTracker.begin_record/advance/end_record/delete 实际执行跳过、双路逐 token 前向、纪录末/周期截断和全行 rebase；randomized_truncation 保留原文 range-finder 参数。  线性Attention 递归状态删除 基础模型 长上下文：注意力、递归状态与记忆 Integral DeltaNet的积分state能直接用作Unwrite的反事实吗？ 不能。Integral积分读过同一历史的fast state并学习混合读取；它没有跳过目标纪录。Unwrite的第二轨迹由删除语义定义，且必须持续执行原模型F。 教学例：含错误日期的状态做指数平均仍包含该日期影响，不能当作没有读过日期的状态。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-d475ad8770be1c8a">Integral DeltaNet的积分state能直接用作Unwrite的反事实吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aunwrite">Unwrite: Deleting Records from Linear Attention Memory without Replay</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · New York University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Integral积分读过同一历史的fast state并学习混合读取；它没有跳过目标纪录。Unwrite的第二轨迹由删除语义定义，且必须持续执行原模型F。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：含错误日期的状态做指数平均仍包含该日期影响，不能当作没有读过日期的状态。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04321v1">原论文</a> · <a href="../../../../foundation-models/2612.04321-unwrite/">实现解读</a> · <a href="#qa-d475ad8770be1c8a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:unwrite" data-paper-title="Unwrite: Deleting Records from Linear Attention Memory without Replay" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Unwrite: Deleting Records from Linear Attention Memory without Replay 基础模型 New York University 2026-12-02 线性 attention 把历史写进固定矩阵，不能像 softmax KV 那样直接移除一段 token 的独立槽位。只保存纪录结束时的差分，再减去或沿事实路径的转移传播，会漏掉纪录对后续 token 的 key、value 和 gate 的影响。Unwrite 在纪录开始时复制状态，反事实行跳过该纪录，随后用同一模型的完整前向读取每个后缀 token，使它自己的隐状态决定后续写入。删除时读取的是一直推进的差分，不是一次冻结的线性传播。 完整实验成本过高，不复现（审查 DONE）。CPU L1 数学机制：调用者提供的同一递归前向逐 token 推进两条轨迹，周期压缩真实差分。不是预训练语言模型、混合 attention 删除器或遗忘能力实验。完整实验成本过高，不复现（审查 DONE）。RecurrentState 保存各 head/layer 矩阵和未压缩缓存；UnwriteTracker.begin_record/advance/end_record/delete 实际执行跳过、双路逐 token 前向、纪录末/周期截断和全行 rebase；randomized_truncation 保留原文 range-finder 参数。  线性Attention 递归状态删除 基础模型 长上下文：注意力、递归状态与记忆 满秩是否保证独立追踪的两条纪录连续删除后等于联合回放？ 不保证。首次删除无截断可精确；第二次删除使用包含另一条纪录时计算的独立差分，漏掉交互项。测试必须保留这个负控，不能只展示单删。 教学例：纪录B的解释依赖纪录A，独立减去A/B影响不等于在两条都缺席时重新解释后缀。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-73d7ccae5a696ccb">满秩是否保证独立追踪的两条纪录连续删除后等于联合回放？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aunwrite">Unwrite: Deleting Records from Linear Attention Memory without Replay</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · New York University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不保证。首次删除无截断可精确；第二次删除使用包含另一条纪录时计算的独立差分，漏掉交互项。测试必须保留这个负控，不能只展示单删。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：纪录B的解释依赖纪录A，独立减去A/B影响不等于在两条都缺席时重新解释后缀。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04321v1">原论文</a> · <a href="../../../../foundation-models/2612.04321-unwrite/">实现解读</a> · <a href="#qa-73d7ccae5a696ccb">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rap" data-paper-title="RAP: Radial-Angular Random Projection for Hyperbolic Representations" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="RAP: Radial-Angular Random Projection for Hyperbolic Representations 基础模型 The Chinese University of Hong Kong 2026-11-25 普通空间坐标投影会同时改变径向深度与角相似度。RAP拆开这两者：到所选原点的半径不变，角向量乘一次高斯矩阵后归一化，再提升回目标 Lorentz 双曲面。它不是对原始坐标做普通欧氏 JL；保证仍受半径上界、点间分离和 arcosh 条件数限制。 128个32维随机点压到8维，固定种子共享源点与投影矩阵，仅作机制诊断，和作者每方法独立随机投影协议不同。polar_to_lorentz、lorentz_to_polar、project_rap、pairwise_distance真实执行极坐标分解、Eq11–12及双曲距离；另有原点 tangent 与 spatial 两对照。128个32维随机点压到8维，固定种子共享源点与投影矩阵，仅作机制诊断，和作者每方法独立随机投影协议不同。无WordNet、冻结视觉语言特征或百万点压力测试。  表征压缩与几何 基础模型 长上下文：注意力、递归状态与记忆 保持半径是否表示所有距离都不变？ 不是。半径只固定每点到选定原点的距离，角向随机投影仍改变不同射线间距离。 教学例：两个半径同为1的点可夹角90度；投影后夹角变为60度时，两半径不变而点间距离改变。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
 <span id="paper-foundation-models-rap-d82a4736" class="ar-learning-paper-anchor"></span>

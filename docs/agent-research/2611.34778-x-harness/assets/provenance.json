@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2611.34778v1",
+  "source_sha256": "afa1dcf17061833d75b86316a815a3f00e8eb5878f017ca079181aef85e8a8e5",
+  "source_complete": false,
+  "source_note": "Partial PDF after a 35-second transfer and one progress-making 45-second resume both timed out; retained as incomplete, not a complete fixed PDF. PyMuPDF repair used only for page 1. Full method source is fixed HTML SHA256 8dacbfd9e1e9346597d6d860ab06eb3b3e005739a5979c5b31cf02cfd60dc14b.",
+  "page": 1,
+  "figure": "Figure 1 and full caption, repaired first-page raster with numbered byline",
+  "image": "paper-figure-01.png",
+  "image_sha256": "7f9a673c6c3faf8587a13ceec28e5780b5f23a8d8819f37ed31fa2642f22b5f5",
+  "render": "PyMuPDF repaired open, page 0 get_pixmap scale 1.4",
+  "visually_verified_on": "2026-12-04",
+  "scientific_edits": false,
+  "copyright": "Google / original paper authors"
+}

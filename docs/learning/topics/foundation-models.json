@@ -71,7 +71,8 @@
         "foundation-models:canon-layers-scale",
         "foundation-models:thresholded-longce",
         "foundation-models:rap",
-        "foundation-models:integral-deltanet"
+        "foundation-models:integral-deltanet",
+        "foundation-models:unwrite"
       ]
     },
     {

@@ -152,7 +152,8 @@
         "foundation-models:jepa-eu",
         "multimodal-models:agentic-longlive",
         "foundation-models:scale4d",
-        "multimodal-models:frozen-forecasting"
+        "multimodal-models:frozen-forecasting",
+        "multimodal-models:gemini-4-audio"
       ]
     },
     {

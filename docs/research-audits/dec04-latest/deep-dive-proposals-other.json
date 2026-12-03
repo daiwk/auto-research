@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:trait-selection-decomposition",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
+        "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+      },
+      "english_source_revisions": {
+        "post-training:trait-selection-decomposition": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+        "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "对已有SGD样本更新执行真实score梯度的S/W分解，保留独立readout与空类边界。",
+        "tradeoff": "RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "解释更新压力不同于修正训练梯度",
+        "body": "TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类内奖励变化；独立readout、Nro−1以及逐prompt乘积决定估计对象。RSC则修正behavior下learner score均值并用reverseKL约束漂移。一个是归因分解，另一个是训练估计器；奖励中心化既不替代score center，也不令W消失。本地只实现SGD数学核，不执行LLM训练或检验安全因果效应。",
+        "papers": [
+          "post-training:trait-selection-decomposition",
+          "post-training:regularized-score-centering"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-trait-selection-decomposition",
+        "question": "TSD和Regularized Score Centering都中心化，为什么不是同一个训练技巧？",
+        "answer": "RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。",
+        "example": "教学例：reward都加10不应改变TSD分解；但换behavior概率会改变RSC需要减去的weighted score期望。",
+        "papers": [
+          "post-training:trait-selection-decomposition",
+          "post-training:regularized-score-centering"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "post-training:trait-selection-decomposition",
+          "post-training:regularized-score-centering"
+        ],
+        "source_revisions": {
+          "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
+          "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
+        },
+        "summary": "解释更新压力不同于修正训练梯度；CPU局部机制或固定artifact重析不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Decompose actual SGD score-gradient updates into S/W with independent readout and explicit empty-class handling.",
+          "tradeoff": "RSC corrects behavior-averaged learner scores and adds reverse-KL control: it is a training-gradient estimator. TSD attributes an existing update's trait change to S and W. Reward centering is neither weighted score centering nor removal of W."
+        },
+        "analysis": {
+          "title": "Attributing update pressure is not correcting the training estimator",
+          "body": "TSD separates first-order trait change into reward-gap times gradient transfer and within-class variation. Independent readout, Nro−1 and prompt-specific products define the estimator. RSC instead corrects behavior-averaged learner scores and constrains drift with reverse KL. Attribution is not a training estimator: reward centering neither replaces score centering nor removes W. Local SGD mathematics does not execute LLM training or establish a safety-related causal effect."
+        },
+        "question": {
+          "question": "Why are TSD and Regularized Score Centering different despite both centering quantities?",
+          "answer": "RSC corrects behavior-averaged learner scores and adds reverse-KL control: it is a training-gradient estimator. TSD attributes an existing update's trait change to S and W. Reward centering is neither weighted score centering nor removal of W.",
+          "example": "Teaching example: adding ten to every reward leaves TSD unchanged, while a changed behavior distribution changes the score expectation RSC subtracts."
+        },
+        "update": "Attributing update pressure is not correcting the training estimator. CPU mathematics and fixed-artifact reanalysis are not model capability evidence."
+      }
+    },
+    {
+      "paper": "agent-research:crossirt",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:crossirt": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
+        "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+      },
+      "english_source_revisions": {
+        "agent-research:crossirt": "64287c4c88fd535690c8f35b906b877e40b07c611ee783702deb98359f07dc18",
+        "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "对作者固定末分执行Final→Final的target-masked Ridge/LOMO及LOFO敏感性，不重建过程信号。",
+        "tradeoff": "不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "跨榜测量有效性不是自我改进的接纳证书",
+        "body": "CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出预测分开。目标列遮罩、折内预处理和LOFO限制信号泄漏；本地真实作者48×7末分只支持已有Final→Final臂。TAME则在合法认证样本与信息边界下守平均及类别锚点，判断候选是否可部署。预测相关性不保护start/record底线，固定分数重析也不是新的Agent能力。",
+        "papers": [
+          "agent-research:crossirt",
+          "agent-research:tame"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-crossirt",
+        "question": "CrossIRT的留出预测能像TAME一样认证自我改进不会退化吗？",
+        "answer": "不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。",
+        "example": "教学例：另一benchmark分数预测得准，不代表新prompt相对start的某类别分数没有下降；后者仍需TAME式合法配对认证。",
+        "papers": [
+          "agent-research:crossirt",
+          "agent-research:tame"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "agent-research:crossirt",
+          "agent-research:tame"
+        ],
+        "source_revisions": {
+          "agent-research:crossirt": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
+          "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+        },
+        "summary": "跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Audit the author's fixed Final-to-Final target-masked Ridge/LOMO arm plus LOFO sensitivity, without process reconstruction.",
+          "tradeoff": "No. CrossIRT validates cross-benchmark predictive relationships among existing measurements. TAME accepts candidates subject to average/category floors and valid certification information. High LOMO correlation supplies no anytime deployment guarantee, proposer or acceptance controller."
+        },
+        "analysis": {
+          "title": "Cross-form validity is not an acceptance certificate for self-improvement",
+          "body": "CrossIRT connects benchmarks through common models and separates local relevance from held-out cross-form prediction. Target masking, in-fold preprocessing and LOFO restrict leakage. The actual published 48-by-7 final-score panel supports only the existing Final-to-Final arm locally. TAME instead protects mean and category anchors under valid certification information. Predictive correlation supplies no start/record floor, and fixed-score reanalysis is not new agent capability."
+        },
+        "question": {
+          "question": "Does CrossIRT held-out prediction certify non-degrading self-improvement like TAME?",
+          "answer": "No. CrossIRT validates cross-benchmark predictive relationships among existing measurements. TAME accepts candidates subject to average/category floors and valid certification information. High LOMO correlation supplies no anytime deployment guarantee, proposer or acceptance controller.",
+          "example": "Teaching example: accurately predicting another benchmark's score does not ensure a new prompt preserves a start-anchor category floor."
+        },
+        "update": "Cross-form validity is not an acceptance certificate for self-improvement. CPU mathematics and fixed-artifact reanalysis are not model capability evidence."
+      }
+    },
+    {
+      "paper": "recommendation:rada",
+      "target_card": "recommendation/slates-business-value",
+      "source_revisions": {
+        "recommendation:rada": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
+        "recommendation:dual-rerank": "d3fbca24a9c4b3d462486378c1c4da5c6cf0563007a8f97b1b85a6d0598d0d5a"
+      },
+      "english_source_revisions": {
+        "recommendation:rada": "411d667f280d9c8e0802a70e068e83ed49e0e64e49ee56bf8d79e77c10728cfa",
+        "recommendation:dual-rerank": "54872ee5d3f499303c0c828aa6eadf6124096812f740289088556e02bf184bb6"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
+      "comparison": {
+        "position": "Eq7–20的guardrail、影子score、postbatch逐坐标AMSGrad与raw履约欠账数学核，不含完整traffic算法。",
+        "tradeoff": "Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "周期欠账控制不同于排序依赖蒸馏",
+        "body": "RADA把外部候选预测经guardrail转换为影子调分，并在batch后使用raw欠账/time-to-go及逐坐标AMSGrad更新下一批价格。Dual-Rerank学习AR教师到NAR学生的顺序依赖与效用。周期履约与排序表示学习可处于不同层，但不是相同机制或可交换保证。RADA canonical iid非负packing定理也不覆盖signed/non-iid生产配置；作者订单share/GMV与本地CPU核必须分开。",
+        "papers": [
+          "recommendation:rada",
+          "recommendation:dual-rerank"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-rada",
+        "question": "RADA与Dual-Rerank都改变推荐排序，为什么不能当同一类能力？",
+        "answer": "Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。",
+        "example": "教学例：学生能并行给出较好顺序，却不知道前几批少履约多少；RADA知道欠账，但没有训练AR教师或NAR学生。",
+        "papers": [
+          "recommendation:rada",
+          "recommendation:dual-rerank"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "recommendation:rada",
+          "recommendation:dual-rerank"
+        ],
+        "source_revisions": {
+          "recommendation:rada": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
+          "recommendation:dual-rerank": "d3fbca24a9c4b3d462486378c1c4da5c6cf0563007a8f97b1b85a6d0598d0d5a"
+        },
+        "summary": "周期欠账控制不同于排序依赖蒸馏；保留生产负/零结果与本地证据边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Eqs7–20 guardrail/score/post-batch coordinate AMSGrad and raw-debt mathematics, not a full traffic-allocation algorithm.",
+          "tradeoff": "Dual-Rerank distills ordering dependencies and utility from an AR teacher into an NAR student. RADA controls cycle-wide shadow prices/debt over external candidate predictions. Distillation supplies no cycle-fulfillment controller; dual arithmetic trains no sequential scorer. Their metrics are not interchangeable."
+        },
+        "analysis": {
+          "title": "Cycle-debt control differs from ranking-dependency distillation",
+          "body": "RADA maps supplied candidate predictions into shadow-adjusted scores and updates next-batch prices after aggregation using raw debt/time-to-go and coordinate-specific AMSGrad. Dual-Rerank learns AR-to-NAR ordering and utility. Cycle fulfillment and representation learning are distinct layers, not interchangeable mechanisms or guarantees. Canonical iid nonnegative-packing theory does not cover signed/non-iid production, and author order-share/GMV effects are separate from CPU arithmetic."
+        },
+        "question": {
+          "question": "Why are RADA and Dual-Rerank not the same capability despite both changing ranking?",
+          "answer": "Dual-Rerank distills ordering dependencies and utility from an AR teacher into an NAR student. RADA controls cycle-wide shadow prices/debt over external candidate predictions. Distillation supplies no cycle-fulfillment controller; dual arithmetic trains no sequential scorer. Their metrics are not interchangeable.",
+          "example": "Teaching example: a parallel ranking student need not know earlier fulfillment debt, while RADA knows the debt without training either AR teacher or NAR student."
+        },
+        "update": "Cycle-debt control differs from ranking-dependency distillation. Preserve production null/negative findings and local evidence boundaries."
+      }
+    },
+    {
+      "paper": "recommendation:job-person-multitask",
+      "target_card": "recommendation/feedback-multitask-causality",
+      "source_revisions": {
+        "recommendation:job-person-multitask": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
+        "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1"
+      },
+      "english_source_revisions": {
+        "recommendation:job-person-multitask": "bc18eefad010c5bdc2d6c0ff64d82363538f4e28d8fcba63675f2d34d7fece7d",
+        "recommendation:mmoe": "b9e5024bd0c21f9878a24b055f82a739ff7704a2e1e557d72ee68965433d4ade"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
+      "comparison": {
+        "position": "单4B+LoRA的SFT/GSPO多任务与分层线上证据审查；review-only，不实现门控/训练/scorer。",
+        "tradeoff": "MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式与训练协议",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "后训练任务调度不等于专家门控的正迁移保证",
+        "body": "51job在一个4B语言模型上用独立任务样本、单任务step和GSPO课程组织后训练；MMoE通过任务gate组合共享experts，改变参数共享结构。两种机制不能互相冒名，抽取改善也不能覆盖整体匹配的零增益。六教师标签融合与四独立baseline须分开；offline固定正确抽取不测online级联误差，全局AB无显著提升，posthoc无多重校正的家族子集只支持方向。完整训练高成本审查DONE，无本地operator或metrics。",
+        "papers": [
+          "recommendation:job-person-multitask",
+          "recommendation:mmoe"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-job-person-multitask",
+        "question": "单任务batch的共享4B后训练，与MMoE的任务专属gate有什么根本区别？",
+        "answer": "MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。",
+        "example": "教学例：轮流做抽取batch和整体匹配batch不会自动产生两个softmax专家gate；若整体匹配噪声大，抽取提高也不能推出它同样提高。",
+        "papers": [
+          "recommendation:job-person-multitask",
+          "recommendation:mmoe"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "recommendation:job-person-multitask",
+          "recommendation:mmoe"
+        ],
+        "source_revisions": {
+          "recommendation:job-person-multitask": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
+          "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1"
+        },
+        "summary": "后训练任务调度不等于专家门控的正迁移保证；保留生产负/零结果与本地证据边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Review of single4B+LoRA SFT/GSPO multitask training and stratified online evidence; no gates,training or scorer implemented.",
+          "tradeoff": "MMoE changes sharing architecture through task-specific mixtures of shared experts. The 51job pipeline updates one language model plus LoRA through independent task samples, rewards and curricula, without MMoE gates. Avoiding mixed rewards in a batch does not guarantee positive transfer; overall matching has no clear RL gain."
+        },
+        "analysis": {
+          "title": "Post-training task schedules are not expert-gating guarantees of positive transfer",
+          "body": "51job organizes one4B language model through independent samples,single-task steps andGSPO curricula;MMoE changes sharing architecture through task-gated experts. Better extraction does not erase overall matching's null gain. Six-teacher label fusion differs from four standalone baselines. Correct-extraction offline tests do not quantify online cascade errors; globalAB is insignificant and uncorrected post-hoc family subsets are directional only. Full training is terminally cost-deferred,without a local operator or metrics."
+        },
+        "question": {
+          "question": "How does single-task-batch 4B post-training differ from MMoE task gates?",
+          "answer": "MMoE changes sharing architecture through task-specific mixtures of shared experts. The 51job pipeline updates one language model plus LoRA through independent task samples, rewards and curricula, without MMoE gates. Avoiding mixed rewards in a batch does not guarantee positive transfer; overall matching has no clear RL gain.",
+          "example": "Teaching example: alternating extraction and overall-matching batches does not create two softmax expert gates. Better extraction need not improve noisy overall judgment."
+        },
+        "update": "Post-training task schedules are not expert-gating guarantees of positive transfer. Preserve production null/negative findings and local evidence boundaries."
+      }
+    }
+  ]
+}

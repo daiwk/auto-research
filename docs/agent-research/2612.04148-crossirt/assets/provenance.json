@@ -1,0 +1,23 @@
+{
+  "paper_url": "https://arxiv.org/abs/2612.04148v1",
+  "source_url": "https://arxiv.org/pdf/2612.04148v1",
+  "source_sha256": "ea77601e65c49f48e0762a2d474c45ffdd865a22e071d405f0065a5b539f0381",
+  "reviewed_version": "v1",
+  "figure": "Figure 1",
+  "pdf_page": 3,
+  "crop_pdf_points": [
+    50,
+    49,
+    294,
+    317
+  ],
+  "render_scale": 2,
+  "file": "paper-figure-01.png",
+  "sha256": "a6d13c980634246572a21f48b74cf961e8f0da3546ea374237f7a71e82d933dd",
+  "method": "Render original PDF crop including full original caption; no redrawing, labels or scientific content edits.",
+  "complete_caption_preserved": true,
+  "visually_reviewed": true,
+  "visual_review": "completed",
+  "asset_sha256": "a6d13c980634246572a21f48b74cf961e8f0da3546ea374237f7a71e82d933dd",
+  "copyright": "Copyright remains with original authors."
+}

@@ -9,6 +9,7 @@
 
 | 方法族 | 论文 / 官方模型 | 机构与日期 | Adapter / 独立组件 |
 |---|---|---|---|
+| 原生音频与实时交互 | [Gemini 4 Audio (Live, Live Translate)](../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) | Google DeepMind，2026-12-02 | 未复现（高成本资料） |
 | 无权重更新的视频上下文学习 | [Video models are in-context learners](../multimodal-models/2611.40122-video-icl/README.md) | Google DeepMind，2026-11-29 | `video-icl` |
 | 持续指令适配与LoRA合成 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../multimodal-models/2611.36074-sears/README.md) | Xidian University，2026-11-26 | `sears` |
 | 长视频生成与Agent记忆 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](../multimodal-models/2611.34907-agentic-longlive/README.md) | The Chinese University of Hong Kong (CUHK)，2026-11-25 | 未复现（高成本资料） |

@@ -7,7 +7,7 @@ hide:
 
 # 候选生成与搜索匹配
 
-[搜广推](index.md) / 172 个问题 · 43 篇论文
+[搜广推](index.md) / 176 个问题 · 44 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">172 个问题 · 43 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">176 个问题 · 44 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:real-labeling" data-paper-title="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance 搜广推与 LLM 应用 Harbin Institute of Technology 2026-12-02 REAL 把搜索相关性标注分成证据分析、判断、低置信度复核和跨批次 rubric 修订。知识库含 query 历史 top-5 点击视频、视频 dense caption 和版本化规则；Query/Item Analyzer 独立分析，避免候选反过来塑造 query 意图、或 query 诱导视频内容描述。Judge 使用原始输入、分析证据和适用行业规则输出四级相关性、理由与置信度。视频 caption 是模型生成的补充证据，须与可见帧一致，不直接当事实。 完整实验成本过高，不复现（审查 DONE）。跨批次则从人工核查错误中诊断/聚类模式，按支持数选至多三种模式生成候选规则，在独立 validation 上选择，而非直接把错误标签暴露给待评 Judge。CPU L1 仅覆盖 Eq6 的 confusion-cell 选择和 Algorithm1 的外部验证 subset 选择。无知识库、LLM 分析/判别/复核或规则生成，不是完整 REAL 标注能力。完整实验成本过高，不复现（审查 DONE）。select_confusion_cells 只接收外部 (industry,human_reference,prediction) 离线反馈及排除格，执行 Eq6；  检索与匹配 搜索相关性标注 Rubric演化 搜广推 候选生成与搜索匹配 REAL线上收益是否说明它在每个请求上直接运行多Agent重排？ 不是。REAL在离线链路产生标签，继续训练9B teacher，再蒸馏到同架构在线BERT student；生产AB比较的是这条新增标签干预，非请求时REAL推理。 教学例：每天批量标注视频训练教师，次日在线仍只跑BERT；收益不等于多Agent在线时延可接受。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-real-labeling-a59c7a8a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-4da920e388986312">REAL线上收益是否说明它在每个请求上直接运行多Agent重排？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Areal-labeling">REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Harbin Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。REAL在离线链路产生标签，继续训练9B teacher，再蒸馏到同架构在线BERT student；生产AB比较的是这条新增标签干预，非请求时REAL推理。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：每天批量标注视频训练教师，次日在线仍只跑BERT；收益不等于多Agent在线时延可接受。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03806v1">原论文</a> · <a href="../../../../recommendation-components/2612.03806-real-labeling/">实现解读</a> · <a href="#qa-4da920e388986312">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:real-labeling" data-paper-title="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance 搜广推与 LLM 应用 Harbin Institute of Technology 2026-12-02 REAL 把搜索相关性标注分成证据分析、判断、低置信度复核和跨批次 rubric 修订。知识库含 query 历史 top-5 点击视频、视频 dense caption 和版本化规则；Query/Item Analyzer 独立分析，避免候选反过来塑造 query 意图、或 query 诱导视频内容描述。Judge 使用原始输入、分析证据和适用行业规则输出四级相关性、理由与置信度。视频 caption 是模型生成的补充证据，须与可见帧一致，不直接当事实。 完整实验成本过高，不复现（审查 DONE）。跨批次则从人工核查错误中诊断/聚类模式，按支持数选至多三种模式生成候选规则，在独立 validation 上选择，而非直接把错误标签暴露给待评 Judge。CPU L1 仅覆盖 Eq6 的 confusion-cell 选择和 Algorithm1 的外部验证 subset 选择。无知识库、LLM 分析/判别/复核或规则生成，不是完整 REAL 标注能力。完整实验成本过高，不复现（审查 DONE）。select_confusion_cells 只接收外部 (industry,human_reference,prediction) 离线反馈及排除格，执行 Eq6；  检索与匹配 搜索相关性标注 Rubric演化 搜广推 候选生成与搜索匹配 为什么单项有负收益的patch不能靠一个高分组合重新进入候选？ Algorithm1先按同一industry validation排除单项退化patch，再只在保留集合内比较真实组合。跳过此过滤会改变接纳规则；组合分数也不能用单项收益相加。 教学例：baseline60/100，A65、B59、AB99；B先被排除，本核选A而不是AB。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-9f5ddb2f2d3e2ed3">为什么单项有负收益的patch不能靠一个高分组合重新进入候选？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Areal-labeling">REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Harbin Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Algorithm1先按同一industry validation排除单项退化patch，再只在保留集合内比较真实组合。跳过此过滤会改变接纳规则；组合分数也不能用单项收益相加。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：baseline60/100，A65、B59、AB99；B先被排除，本核选A而不是AB。</p>
+<p class="ar-learning-sources">依据：核心公式与选择合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03806v1">原论文</a> · <a href="../../../../recommendation-components/2612.03806-real-labeling/">实现解读</a> · <a href="#qa-9f5ddb2f2d3e2ed3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:real-labeling" data-paper-title="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance 搜广推与 LLM 应用 Harbin Institute of Technology 2026-12-02 REAL 把搜索相关性标注分成证据分析、判断、低置信度复核和跨批次 rubric 修订。知识库含 query 历史 top-5 点击视频、视频 dense caption 和版本化规则；Query/Item Analyzer 独立分析，避免候选反过来塑造 query 意图、或 query 诱导视频内容描述。Judge 使用原始输入、分析证据和适用行业规则输出四级相关性、理由与置信度。视频 caption 是模型生成的补充证据，须与可见帧一致，不直接当事实。 完整实验成本过高，不复现（审查 DONE）。跨批次则从人工核查错误中诊断/聚类模式，按支持数选至多三种模式生成候选规则，在独立 validation 上选择，而非直接把错误标签暴露给待评 Judge。CPU L1 仅覆盖 Eq6 的 confusion-cell 选择和 Algorithm1 的外部验证 subset 选择。无知识库、LLM 分析/判别/复核或规则生成，不是完整 REAL 标注能力。完整实验成本过高，不复现（审查 DONE）。select_confusion_cells 只接收外部 (industry,human_reference,prediction) 离线反馈及排除格，执行 Eq6；  检索与匹配 搜索相关性标注 Rubric演化 搜广推 候选生成与搜索匹配 REAL与元宝都用rubric，是否在优化同一种对象？ 不是。REAL从人工标注错误修订行业grade规则并在validation选版本；元宝以query-specific utility rubric对齐召回/排序与集合选择训练信号。规则subset准确率不是set reward或GRPO loss。 教学例：REAL澄清游戏下载query的grade边界；元宝判断多篇证据共同覆盖问题需求，两者的成功单位不同。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a955072c64ae6cff">REAL与元宝都用rubric，是否在优化同一种对象？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Areal-labeling">REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Harbin Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。REAL从人工标注错误修订行业grade规则并在validation选版本；元宝以query-specific utility rubric对齐召回/排序与集合选择训练信号。规则subset准确率不是set reward或GRPO loss。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：REAL澄清游戏下载query的grade边界；元宝判断多篇证据共同覆盖问题需求，两者的成功单位不同。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式与选择合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03806v1">原论文</a> · <a href="../../../../recommendation-components/2612.03806-real-labeling/">实现解读</a> · <a href="#qa-a955072c64ae6cff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:real-labeling" data-paper-title="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance 搜广推与 LLM 应用 Harbin Institute of Technology 2026-12-02 REAL 把搜索相关性标注分成证据分析、判断、低置信度复核和跨批次 rubric 修订。知识库含 query 历史 top-5 点击视频、视频 dense caption 和版本化规则；Query/Item Analyzer 独立分析，避免候选反过来塑造 query 意图、或 query 诱导视频内容描述。Judge 使用原始输入、分析证据和适用行业规则输出四级相关性、理由与置信度。视频 caption 是模型生成的补充证据，须与可见帧一致，不直接当事实。 完整实验成本过高，不复现（审查 DONE）。跨批次则从人工核查错误中诊断/聚类模式，按支持数选至多三种模式生成候选规则，在独立 validation 上选择，而非直接把错误标签暴露给待评 Judge。CPU L1 仅覆盖 Eq6 的 confusion-cell 选择和 Algorithm1 的外部验证 subset 选择。无知识库、LLM 分析/判别/复核或规则生成，不是完整 REAL 标注能力。完整实验成本过高，不复现（审查 DONE）。select_confusion_cells 只接收外部 (industry,human_reference,prediction) 离线反馈及排除格，执行 Eq6；  检索与匹配 搜索相关性标注 Rubric演化 搜广推 候选生成与搜索匹配 固定人工标注预算的下游比较，能否隔离REAL标签质量的因果贡献？ 不能。control用H人工样本，treatment用同H加10H自动样本，总量11H。它说明额外REAL监督在该设置有用，但不能把数据扩量、质量与教师再训练/蒸馏效果拆开；本地簿记核更没有该能力证据。 教学例：H=5000时两组训练5000对与55000对，不能把准确率差全归因于单条自动标签更准。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-275a9fbb27c4cdc8">固定人工标注预算的下游比较，能否隔离REAL标签质量的因果贡献？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Areal-labeling">REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Harbin Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。control用H人工样本，treatment用同H加10H自动样本，总量11H。它说明额外REAL监督在该设置有用，但不能把数据扩量、质量与教师再训练/蒸馏效果拆开；本地簿记核更没有该能力证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：H=5000时两组训练5000对与55000对，不能把准确率差全归因于单条自动标签更准。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03806v1">原论文</a> · <a href="../../../../recommendation-components/2612.03806-real-labeling/">实现解读</a> · <a href="#qa-275a9fbb27c4cdc8">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:onequery" data-paper-title="OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding 搜广推与 LLM 应用 Xiamen University; co-first author Jiejie Qin, Alibaba Group; Harbin Institute of Technology collaborator 2026-11-25 OneQuery把语言识别、纠错、英语翻译和查询标注作为同一次schema引导JSON生成，而不是四个独立模型逐级传错。Stage1混合四类单任务SFT；Stage2从部分标注中保留真值、用Stage1补齐缺字段，清洗后混合3.6M伪标注与310K人工样本；Stage3用任务特定reward做GRPO。生产端14B离线缓存头部查询，蒸馏0.3B学生实时处理尾部。 成本过高，不复现（审查 DONE）；L1机制诊断，不是完整能力复现；L1机制诊断，不是完整能力复现；高成本完整实验不复现（审查 DONE），不接Evolve晋级。本地只执行Eq5–13的reward、优势和clipping算术。QT输入为显式tuple列表，不发明私有标注串的parser；无效schema直接拒绝，不猜造格式reward。空串对空串编辑相似度取1、sigma采用总体标准差、delta=1e-8是显式边界约定。没有语言模型、schema约束解码、部分标注补齐、SFT、GRPO参数训练、蒸馏或服务；gold只作为reward计算输入，不存在读取gold的Agent。  大模型能力与推荐融合 查询理解与结构化生成 搜广推 候选生成与搜索匹配 把四项任务放进一个JSON，改变了什么？ 模型可从原查询联合生成四字段，避免独立流水线只看到上游错误结果；但联合格式本身不保证语义一致，仍需训练与清洗。 教学例：错译商品词会误导流水线QT；联合模型同时看原始拼写和其他字段，有机会纠正，但本地reward并不具备这种生成能力。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
 <span id="paper-recommendation-onequery-ecd2a82c" class="ar-learning-paper-anchor"></span>

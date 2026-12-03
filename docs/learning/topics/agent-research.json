@@ -314,7 +314,8 @@
         "agent-research:recurscibench",
         "agent-research:home",
         "agent-research:habitats",
-        "agent-research:apex-prompt"
+        "agent-research:apex-prompt",
+        "agent-research:x-harness"
       ]
     },
     {
@@ -470,7 +471,9 @@
         "post-training:hybrid-certified",
         "agent-research:scientific-dataset-curation",
         "agent-research:citation-antigravity",
-        "agent-research:branchcert"
+        "agent-research:branchcert",
+        "agent-research:rankcert",
+        "agent-research:crossirt"
       ]
     }
   ]

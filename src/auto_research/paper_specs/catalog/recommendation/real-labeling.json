@@ -1,0 +1,97 @@
+{
+  "domain": "recommendation",
+  "key": "real-labeling",
+  "title": "REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance",
+  "paper_url": "https://arxiv.org/abs/2612.03806v1",
+  "reviewed_version_url": "https://arxiv.org/html/2612.03806v1",
+  "reviewed_version": "v1",
+  "detail_path": "recommendation-components/2612.03806-real-labeling/README.md",
+  "first_author": "Yuansu Hao",
+  "first_author_affiliation": "Harbin Institute of Technology",
+  "organizations": [
+    "Harbin Institute of Technology",
+    "Kuaishou Technology"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-02",
+  "published_at": "2026-12-02T13:17:15Z",
+  "updated_at": "2026-12-02T13:17:15Z",
+  "code": null,
+  "code_status": "No REAL-specific author execution repository found in fixed-v1 paper/linked sources. Dataset/model links are not REAL code; no exhaustive global absence claim.",
+  "topic": [
+    "检索与匹配",
+    "搜索相关性标注",
+    "Rubric演化"
+  ],
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.real_rubric_components.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.real_rubric_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "method_source_sha256": "40ae912e24164a088b553ebb4a1a14cd394656b95cd2bf3385ae1dd1605d879b",
+  "readme_sha256": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
+  "english_readme_sha256": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+  "summary": "真实REAL含KB/独立Query-Item分析、低置信度替代标签复核、人工错误驱动rubric演化；本地仅Eq6行业混淆格与Algorithm1外部validated-subset簿记。生产11天teacher新标签/蒸馏student干预收入+1.11%、top8badcase下降3pp，扩量与质量不能隔离归因。",
+  "intake_class": "new_dec2_arxiv_first_publication_industrial_ab_verified",
+  "schema_version": 1,
+  "adapter": null,
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.03806v1#page=1",
+  "affiliation_evidence": "Fixed-v1 first-page byline: YuansuHao atHIT; footnote says work duringKuaishou internship;remainingauthorsKuaishou. Grouped undergoogle ownership for delivery only, not institution.",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-04",
+  "reviewed_on": "2026-12-04",
+  "priority": "P1",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "成本过高，不复现（审查 DONE）；完整模型/实验矩阵与本地组件证据分开。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/html/2612.03806v1#S5.SS5",
+    "basis": "§V-A/E:Qwen3.5-9B Judge,Qwen3.6-27B review/evolution,multi-model baselines;privateKVAS/clicks/captions,fourrounds×~10000human-reviewedannotations;production2servers×8V100~50000labels/day;multi-budget9Bfinetune,teacher→BERTdistillationand11-dayproductionA/B. Published configuration, not local full cost/runtime.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_full_experiments": 0,
+      "local_component_seconds_per_seed_cap": 5
+    }
+  },
+  "online_ab": [
+    {
+      "product": "Kuaishou search advertising",
+      "metric": "core advertising revenue",
+      "lift_percent": 1.11,
+      "traffic": "26.92% production BERT control vs13.46% student distilled from REAL-updated9Bteacher; same student architecture/features/serving pipeline",
+      "source_url": "https://arxiv.org/html/2612.03806v1#S5.SS5",
+      "source_location": "§V-E Industrial Utility, Online A/B test",
+      "experiment_duration": "eleven days",
+      "significance": "No online p-value or confidence interval disclosed",
+      "retrieved_at": "2026-12-04"
+    }
+  ],
+  "evidence_limits": {
+    "intervention": "AdditionalREALlabels→continued9Bteachertraining→BERTstudentdistillation,notrequest-timeREALAgent",
+    "secondary_metric": "Top8human-assessedgrade0/1bad-case rate−3percentagepoints;1000pairsperarm,norelativepercentconversion",
+    "downstream_confounds": "HumanbudgetHheldfixedbuttreatmentusesH+10HREALlabels,total11H;doesnotisolatelabelqualityfromdatasize",
+    "local_scope": "CPU L1 bookkeeping only; no LLM,KB,semanticjudge,rubricgeneration,teacher/studenttrainingorEvolve"
+  },
+  "browse_topic": [
+    "召回与匹配",
+    "相关性标注与评测"
+  ]
+}

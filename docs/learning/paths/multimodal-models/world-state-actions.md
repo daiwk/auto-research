@@ -7,7 +7,7 @@ hide:
 
 # 世界建模：状态、生成与动作条件
 
-[多模态](index.md) / 165 个问题 · 41 篇论文
+[多模态](index.md) / 169 个问题 · 42 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">165 个问题 · 41 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">169 个问题 · 42 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:gemini-4-audio" data-paper-title="Gemini 4 Audio (Live, Live Translate)" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Gemini 4 Audio (Live, Live Translate) 多模态大模型 Google DeepMind 2026-12-02 材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 完整实验成本过高，不复现（审查 DONE）。正式模型卡及两份评测报告的 review-only 收录。无本地模型、API、通用 scorer 或能力实现；完整实验成本过高，不复现（审查 DONE）。无实现、无付费 API、无音频/视频或权重下载。公开材料未完整指定 AutoMQM 内部实现、音频切块/对齐与全部原始输出，故不按名字拼装一个通用 scorer 并称复现。也不以无语音模型的时间戳减法代替实时语音能力。  流式多模态 评测协议 多模态 世界建模：状态、生成与动作条件 实时语音的live与RSLiveBench的live是一回事吗？ 不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。 教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-multimodal-models-gemini-4-audio-b78b2607" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-959f331e24053dd1">实时语音的live与RSLiveBench的live是一回事吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Agemini-4-audio">Gemini 4 Audio (Live, Live Translate)</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://deepmind.google/models/model-cards/gemini-4-audio/">原论文</a> · <a href="../../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/">实现解读</a> · <a href="#qa-959f331e24053dd1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:gemini-4-audio" data-paper-title="Gemini 4 Audio (Live, Live Translate)" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Gemini 4 Audio (Live, Live Translate) 多模态大模型 Google DeepMind 2026-12-02 材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 完整实验成本过高，不复现（审查 DONE）。正式模型卡及两份评测报告的 review-only 收录。无本地模型、API、通用 scorer 或能力实现；完整实验成本过高，不复现（审查 DONE）。无实现、无付费 API、无音频/视频或权重下载。公开材料未完整指定 AutoMQM 内部实现、音频切块/对齐与全部原始输出，故不按名字拼装一个通用 scorer 并称复现。也不以无语音模型的时间戳减法代替实时语音能力。  流式多模态 评测协议 多模态 世界建模：状态、生成与动作条件 开始翻译更快，为什么不等于整段翻译时延更低？ start offset只看首段输出何时开始；S2S YAAL看对应词持续落后。报告中4代start offset1.83秒优于3.5代3.20秒，但YAAL4.81秒高于4.00秒。 教学例：系统先很快说出一个词，之后频繁等待，开始指标好而持续滞后仍大。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b90f67da0411f849">开始翻译更快，为什么不等于整段翻译时延更低？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Agemini-4-audio">Gemini 4 Audio (Live, Live Translate)</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>start offset只看首段输出何时开始；S2S YAAL看对应词持续落后。报告中4代start offset1.83秒优于3.5代3.20秒，但YAAL4.81秒高于4.00秒。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：系统先很快说出一个词，之后频繁等待，开始指标好而持续滞后仍大。</p>
+<p class="ar-learning-sources">依据：核心评测合同、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://deepmind.google/models/model-cards/gemini-4-audio/">原论文</a> · <a href="../../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/">实现解读</a> · <a href="#qa-b90f67da0411f849">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:gemini-4-audio" data-paper-title="Gemini 4 Audio (Live, Live Translate)" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Gemini 4 Audio (Live, Live Translate) 多模态大模型 Google DeepMind 2026-12-02 材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 完整实验成本过高，不复现（审查 DONE）。正式模型卡及两份评测报告的 review-only 收录。无本地模型、API、通用 scorer 或能力实现；完整实验成本过高，不复现（审查 DONE）。无实现、无付费 API、无音频/视频或权重下载。公开材料未完整指定 AutoMQM 内部实现、音频切块/对齐与全部原始输出，故不按名字拼装一个通用 scorer 并称复现。也不以无语音模型的时间戳减法代替实时语音能力。  流式多模态 评测协议 多模态 世界建模：状态、生成与动作条件 ProactiveVideoQA报告能当作全数据集统一重跑排名吗？ 不能。仅WEB/EGO覆盖82.7% turns，其余因合规省略；对手来自各自报告。需保留子集、音频合成和外部成绩来源，不能称全部模型同协议重测。 教学例：一个系统只测两类场景，另一个报告全类平均，直接相减会混合覆盖差异。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-89dc9fc4c631489d">ProactiveVideoQA报告能当作全数据集统一重跑排名吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Agemini-4-audio">Gemini 4 Audio (Live, Live Translate)</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。仅WEB/EGO覆盖82.7% turns，其余因合规省略；对手来自各自报告。需保留子集、音频合成和外部成绩来源，不能称全部模型同协议重测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一个系统只测两类场景，另一个报告全类平均，直接相减会混合覆盖差异。</p>
+<p class="ar-learning-sources">依据：核心评测合同、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://deepmind.google/models/model-cards/gemini-4-audio/">原论文</a> · <a href="../../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/">实现解读</a> · <a href="#qa-89dc9fc4c631489d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:gemini-4-audio" data-paper-title="Gemini 4 Audio (Live, Live Translate)" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Gemini 4 Audio (Live, Live Translate) 多模态大模型 Google DeepMind 2026-12-02 材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 完整实验成本过高，不复现（审查 DONE）。正式模型卡及两份评测报告的 review-only 收录。无本地模型、API、通用 scorer 或能力实现；完整实验成本过高，不复现（审查 DONE）。无实现、无付费 API、无音频/视频或权重下载。公开材料未完整指定 AutoMQM 内部实现、音频切块/对齐与全部原始输出，故不按名字拼装一个通用 scorer 并称复现。也不以无语音模型的时间戳减法代替实时语音能力。  流式多模态 评测协议 多模态 世界建模：状态、生成与动作条件 为何不把几个公开metric名称拼成CPU scorer就称复现Audio报告？ 报告使用production API、内部benchmark实现、learned语音指标与ASR词对齐，原始输出和细节未完整公开。名字相同不保证相同输入、切块或口径，本轮只review。 教学例：对预先给出的起止时间做减法只能验证算术，不能测语音自然度或翻译正确性。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-20f8bce293006897">为何不把几个公开metric名称拼成CPU scorer就称复现Audio报告？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Agemini-4-audio">Gemini 4 Audio (Live, Live Translate)</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>报告使用production API、内部benchmark实现、learned语音指标与ASR词对齐，原始输出和细节未完整公开。名字相同不保证相同输入、切块或口径，本轮只review。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：对预先给出的起止时间做减法只能验证算术，不能测语音自然度或翻译正确性。</p>
+<p class="ar-learning-sources">依据：审查边界与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://deepmind.google/models/model-cards/gemini-4-audio/">原论文</a> · <a href="../../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/">实现解读</a> · <a href="#qa-20f8bce293006897">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:jepa-eu" data-paper-title="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models 基础模型 Fraunhofer Heinrich-Hertz-Institut 2026-11-25 冻结LeWM与DreamerV3后，在预测头最后线性层前的特征上拟合last-layer Laplace，并用五头ensemble对照。对物理状态做标准差尺度扰动再由模拟器重渲染，追踪各层相对位移；延长扰动持续K帧可分离GRU平均效应，按实体重建梯度与像素面积分析小物体效应。此处是实证诊断，不是已完成移除重建项/改变gate的因果消融，也不证明所有RSSM或JEPA都如此。 成本过高，不复现（审查 DONE），指完整论文实验矩阵；本地未执行训练、五项任务或控制成功率测量。没有本地模型实现、adapter、operator、运行命令、metrics或GPU回执。没有以通用Laplace公式或手工异常数组冒充本文多环境比较。这里只交付固定v1原文审查、图源与教学问答。  JEPA与世界模型 多模态 世界建模：状态、生成与动作条件 最后一层贝叶斯不确定性能看见任何输入异常吗？ 不能。它只读冻结特征；若前面的表示已把异常抹平，最后一层估计器也无法恢复该差异。 教学例：正常与异常帧被映射到同一psi时，二者s²严格相同，即使原始像素差异很大。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
 <span id="paper-foundation-models-jepa-eu-07f97930" class="ar-learning-paper-anchor"></span>

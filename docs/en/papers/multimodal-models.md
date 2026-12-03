@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Gemini 4 Audio (Live, Live Translate)](<https://deepmind.google/models/model-cards/gemini-4-audio/>) | 2026-12-02 | [English](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README-en.md) · [Chinese](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) |
 | [Video models are in-context learners](<https://arxiv.org/abs/2611.40122v1>) | 2026-11-29 | [English](../../multimodal-models/2611.40122-video-icl/README-en.md) · [Chinese](../../multimodal-models/2611.40122-video-icl/README.md) |
 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](<https://arxiv.org/abs/2611.36074v1>) | 2026-11-26 | [English](../../multimodal-models/2611.36074-sears/README-en.md) · [Chinese](../../multimodal-models/2611.36074-sears/README.md) |
 | [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](<https://arxiv.org/abs/2611.34907v1>) | 2026-11-25 | [English](../../multimodal-models/2611.34907-agentic-longlive/README-en.md) · [Chinese](../../multimodal-models/2611.34907-agentic-longlive/README.md) |

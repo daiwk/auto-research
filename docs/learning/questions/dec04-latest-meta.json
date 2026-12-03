@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:rankcert": {
+      "questions": [
+        {
+          "id": "pass-rate-is-not-clean-rate",
+          "level": "basics",
+          "question": "通过率高、置信区间很窄，为什么仍不能直接断言干净能力更强？",
+          "answer": "窄区间只可能说明抽样误差小。通过项仍可有语义假阳性，公开任务也可能污染；RankCert把审计和污染预算传播到clean区间，不能认证的相近分数保留弃权。",
+          "example": "教学例：A通过90%，但通过项10%实际错误；其语义通过贡献约81%，未必超过通过85%且没有这类错误的B。此处是假设数字，不是Agent测量。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "a1-free-is-not-assumption-free",
+          "level": "mechanism",
+          "question": "为什么no-go不需要A1，admit却需要？",
+          "answer": "admit的floor用u+扣假阳性，若u+只覆盖已检测错误就可能仍高估，因而需要A1。no-go只用u−压低ceiling，遗漏假阳性会让真实正确率更低，不破坏这个方向；但仍需A3的失败项ceiling和A4的条件均值/预设顺序。",
+          "example": "教学例：Y均值0.6、u−=0.2且v=0时，ceiling均值0.48；多漏检错误只会进一步压低真实正确率。能否认证低于0.5仍取决于有限样本半径/下注，不是只算0.48。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "rankcert-versus-branchcert",
+          "level": "comparison",
+          "question": "BranchCert已有任意停时证书，为什么不能直接替代RankCert？",
+          "answer": "BranchCert认证固定有限评分表的总差，并共享parent已付格；RankCert的目标是弱裁判和污染下未知干净总体性能，以同时区间和e-BH分别控制排序/选择错误。前者的无放回随机序不解除后者的审计完整性或ceiling假设。",
+          "example": "教学例：读完一个固定表可精确知道A比B多通过两题，却仍不知道其中多少是假阳性；反之，clean区间方法也不自动节省共享parent格的读取费用。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "cluster-and-component-contract",
+          "level": "implementation",
+          "question": "把A1开关设True、同仓库题当独立样本，就能得到有效部署证书吗？",
+          "answer": "不能。开关只是调用者声明，代码不能验证审计上界或污染预算。e-BH允许跨Agent依赖不代表逐题任意相关；需独立单位或预设cluster的条件均值界。不等大小簇的等权均值还改变权重目标。本地只有CP/Hoeffding/固定下注数学核，完整裁判矩阵高成本不复现。",
+          "example": "教学例：同仓库100道近重复题若只构成5个独立簇，cluster下注只有5个单位；不能沿用100个独立单位的证据强度。这个负控不是重新测量Agent正确率。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "recommendation:moira": {
+      "questions": [
+        {
+          "id": "moira-not-only-larger-momixer",
+          "level": "basics",
+          "question": "Moira只是把一个MoMixer扩大到100M参数吗？",
+          "answer": "不是。MoMixer负责场景门控、固定稀疏token mixing和每层场景prefix；Moira还联合训练共享embedding的full/lite分支，按广告位过去R/Q价值把请求路由到不同分支。两个分支都训练全样本，不按价值层隔开训练。",
+          "example": "教学例：某广告位今天由低价值升为高价值时，full并非从未见过该位样本；此前两分支都训练全样本，线上才切路由。例子不是本地服务实现。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "fixed-sparse-indices-and-dedicated-prefix",
+          "level": "mechanism",
+          "question": "固定无放回采样是否要求所有输出token互不重复使用输入元素？",
+          "answer": "不要求。每个输出token的索引只在初始化时独立抽一次，行内无放回，不同行可以重复选同一个源元素；前向时不重采样。prefix来自与eg不同的专用ep表，Dp+Dm=D保持PFFN输入宽度。",
+          "example": "教学例：展平向量有8个元素，token1取[0,3]、token2取[0,6]合法；同一token取[0,0]不合法。两个token共享源0不等于做了专家路由。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "resource-cost-needs-qps-not-parameter-mix",
+          "level": "comparison",
+          "question": "为什么11.7%资源增幅不能用20%×100M+80%×35M解释？",
+          "answer": "服务资源由固定请求量下的单实例吞吐容量决定。原文full/lite相对QPS为0.4582和1.175，故资源比为0.2/0.4582+0.8/1.175约1.117；参数量、FLOPs与QPS不是同一量，FP32到FP16也影响吞吐。RankMixer的专家稀疏性和Moira价值层路由同样不能混为一种节省。",
+          "example": "教学例：两分支参数量相同但QPS分别减半和翻倍，等量请求的资源比仍为0.5/0.5+0.5/2=1.25，而不是由相同参数量推成1。",
+          "source_sections": [
+            "核心公式",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "overall-gmv-and-local-slice-boundaries",
+          "level": "implementation",
+          "question": "CPU公式核和20%/80%请求路由能否复现overall GMV+1.96%？",
+          "answer": "不能。overall包含不分层的GD合约广告，且GMV按收入而不是请求量权重变化；20/80是Moira组内full/lite路由，不是A/B组分流。L1核没有PFFN训练、双分支或生产服务，R/Q也不自动保证输入来自过去30天。论文12天AB的+1.96%是作者线上证据，未报p值，完整私有工业矩阵成本过高不复现。",
+          "example": "教学例：0.2×2.64%+0.8×0.64%=1.04%，不能据此说论文1.96%矛盾，因为收入权重不同且overall还有GD；算出容量1.117也没有生成一个转化预测。",
+          "source_sections": [
+            "论文离线与线上效果",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    }
+  }
+}

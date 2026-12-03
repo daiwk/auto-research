@@ -1,0 +1,18 @@
+{
+  "figure": "Figure 1.",
+  "source_url": "https://arxiv.org/pdf/2612.04106v1#page=3",
+  "source_sha256": "2f5c1aaa1c3eb40cee3500f09af8ae9a0b00ce6b55f0fa982555fbb523310394",
+  "page": 3,
+  "clip_points": [
+    70,
+    125,
+    542,
+    391
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "56223a9c2d80be1f7f49eb5598da85bc45429d08bf06c5a85fb1748a1a3521c2",
+  "caption": "Figure 1. Overall framework: two deployment scenarios, a three-task capability ladder, and two-stage post-training.",
+  "extraction": "direct_rendered_original_pdf_figure_and_complete_caption",
+  "visual_review": "completed",
+  "complete_caption_preserved": true
+}

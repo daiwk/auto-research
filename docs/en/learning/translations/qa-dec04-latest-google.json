@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:real-labeling/annotation-not-online-ranker": {
+      "source_sha256": "0fa5ea5d8c05099af528c70a70db93cf8f958521df08f72c44b9cdcd4f648fc2",
+      "reviewed": true,
+      "fields": {
+        "question": "Do REAL's online gains mean multiple Agents rerank every live request?",
+        "answer": "No. REAL produces offline labels, continues training a9B teacher and distills it into the same online BERT student architecture. The A/B tests that additional-label intervention, not request-time REAL inference.",
+        "example": "Teaching example: videos are batch-labeled to update a teacher, while live requests still run BERT; the gain does not establish acceptable online multi-Agent latency."
+      }
+    },
+    "qa/recommendation:real-labeling/singleton-filter-before-combinations": {
+      "source_sha256": "db3d89bf5a689373a5cf14566d38de24aaea07adc3e23e09e258981192440606",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a regressing singleton not reenter through a high-scoring combination?",
+        "answer": "Algorithm1 filters regressing patches on the same industry validation split before searching combinations of survivors. Bypassing that filter changes acceptance; combination scores also cannot be sums of singleton gains.",
+        "example": "Teaching example: baseline60/100,A65,B59,AB99. B is removed first, so the component chooses A, not AB."
+      }
+    },
+    "qa/recommendation:real-labeling/grade-rubric-vs-utility-rubric": {
+      "source_sha256": "02729c3e1e9449bd349d41f2cf08ada3a3ae36c1e275021e9e663252f73b65b7",
+      "reviewed": true,
+      "fields": {
+        "question": "Do REAL and Yuanbao optimize the same object because both use rubrics?",
+        "answer": "No. REAL revises industry grading rules from human-reviewed errors and selects versions on validation. Yuanbao aligns retrieval/ranking/set-selection training with query-specific utility rubrics. Subset accuracy is not set reward or GRPO loss.",
+        "example": "Teaching example: REAL clarifies a grade boundary for game-download queries; Yuanbao scores collective evidence coverage. Their success units differ."
+      }
+    },
+    "qa/recommendation:real-labeling/matched-human-budget-not-matched-data": {
+      "source_sha256": "9ec93a4598ab980e834717a86c394648e51086a31129d7ca36d7961213cca922",
+      "reviewed": true,
+      "fields": {
+        "question": "Does matching the human labeling budget isolate the causal contribution of REAL label quality?",
+        "answer": "No. Control uses H human examples; treatment adds10H automatic examples for11H total. Extra REAL supervision is useful in that setting, but data expansion, quality and teacher training/distillation are not separately isolated. Local bookkeeping supplies none of that capability evidence.",
+        "example": "Teaching example: at H=5000,the two training sets contain5000 versus55000 pairs, so their accuracy difference cannot all be assigned to more accurate individual automatic labels."
+      }
+    },
+    "qa/foundation-models:unwrite/counterfactual-not-state-history": {
+      "source_sha256": "4b174d26ebbaed6df54a764ab3451467e311cf61ca7cba7c6f7732aee2b10e98",
+      "reviewed": true,
+      "fields": {
+        "question": "Why must the second memory be a record-free trajectory rather than an old backup?",
+        "answer": "A backup stops before the record and misses the suffix. Unwrite skips the record but processes every later token, retaining subsequent legitimate information.",
+        "example": "Teaching example: a wrong date is followed by a new location. A pre-record backup loses the location; the counterfactual still reads it."
+      }
+    },
+    "qa/foundation-models:unwrite/suffix-forcing-is-recomputed": {
+      "source_sha256": "9250b8d589fb163a75cd721b4105a7605cc902da9e135f3d91beddc8c8f89662",
+      "reviewed": true,
+      "fields": {
+        "question": "What is missing when the record-end difference is propagated only through factual transitions?",
+        "answer": "The forcing response: the record changes later hidden states and hence keys, values and gates. The same complete F must execute on the counterfactual, not merely factual A matrices.",
+        "example": "Teaching example: a later token repeats the key. Its writes differ between trajectories; propagating the initial difference cannot create that new term."
+      }
+    },
+    "qa/foundation-models:unwrite/integration-is-not-counterfactual": {
+      "source_sha256": "9efd179bc5172e38a92c7988ad3a5def93c7406b652dcb847891f790d39ee804",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Integral DeltaNet's integrated state serve directly as Unwrite's counterfactual?",
+        "answer": "No. Integral averages fast states that read the same history and learns their readout; it never omits the record. Unwrite's second trajectory is defined by omission and continued execution of the original F.",
+        "example": "Teaching example: averaging states that contain a wrong date still contains its influence; it is not the state that never read the date."
+      }
+    },
+    "qa/foundation-models:unwrite/single-delete-not-joint-replay": {
+      "source_sha256": "923aaad1d9deec9906f758c9b7588290286f581fe0e73c79c14d0cd7a0ad0b52",
+      "reviewed": true,
+      "fields": {
+        "question": "Does full rank guarantee that two independently tracked sequential deletions equal joint replay?",
+        "answer": "No. The first untruncated deletion can be exact; the next uses an independently computed difference that still included the other record, omitting interactions. Tests must retain this negative control.",
+        "example": "Teaching example: record B's interpretation depends on A. Subtracting their separate effects is not reinterpreting the suffix with both absent."
+      }
+    },
+    "qa/multimodal-models:gemini-4-audio/live-freshness-vs-latency": {
+      "source_sha256": "63168772add01796310f1ce327ddf67cc4df5803b08d54fe5ba88da56d8def8a",
+      "reviewed": true,
+      "fields": {
+        "question": "Does live mean the same thing in real-time speech and RSLiveBench?",
+        "answer": "No. Speech live means continuous input and timely output; RSLiveBench means fresh scenes, rolling windows and answer embargo. Neither latency nor freshness establishes the other.",
+        "example": "Teaching example: old video can be processed in milliseconds, while newly captured UAV imagery can be evaluated in a slow offline batch."
+      }
+    },
+    "qa/multimodal-models:gemini-4-audio/onset-vs-word-lag": {
+      "source_sha256": "8b734b676d83488fcc8221d5b8be21d97664f8d9cb76758d7330e5b372fdf7d4",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does faster translation onset not imply less delay throughout a session?",
+        "answer": "Start offset measures when output begins; S2S YAAL measures sustained aligned word lag. The report gives 1.83 versus 3.20 seconds onset for generation 4/3.5, but 4.81 versus 4.00 seconds YAAL.",
+        "example": "Teaching example: one word arrives quickly, followed by repeated waits; onset improves while ongoing lag remains high."
+      }
+    },
+    "qa/multimodal-models:gemini-4-audio/proactive-subset-comparison": {
+      "source_sha256": "d4a716937abe16e589b078d51135972cae22c129dcbc97b11550328c18b55b82",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the ProactiveVideoQA report be treated as a unified full-dataset ranking?",
+        "answer": "No. Only WEB/EGO, 82.7% of turns, are evaluated; other subsets are excluded for compliance, and competitor scores come from external reports. Subsets, synthesized audio and score provenance must remain explicit.",
+        "example": "Teaching example: subtracting a two-domain score from another system's all-domain mean mixes coverage with performance."
+      }
+    },
+    "qa/multimodal-models:gemini-4-audio/no-invented-audio-scorer": {
+      "source_sha256": "f3e63f78d37c4b9319b82f8eeef73a2872e3f603d7bb901b7b0cc229c0508fef",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not combine public metric names into a CPU scorer and call it a reproduction?",
+        "answer": "The reports use production APIs, internal implementations, learned speech metrics and ASR alignment without complete raw outputs/details. Matching names do not establish matching inputs, chunks or conventions; this intake remains review-only.",
+        "example": "Teaching example: subtracting supplied timestamps checks arithmetic, not speech naturalness or translation correctness."
+      }
+    },
+    "qa/agent-research:x-harness/harness-not-new-vla": {
+      "source_sha256": "31ea3d71488918593f4124ebc60f7d2fb1f0d544e2a787c205d40c4fedbcba34",
+      "reviewed": true,
+      "fields": {
+        "question": "Does X-Harness improve VLA weights?",
+        "answer": "No. It studies policy harnesses joining fixed VLM/VLA models with perception/action tools, changing code, context, pre-test evolution and call timing rather than updating base-policy weights.",
+        "example": "Teaching example: the grasper is unchanged, but code detects occlusion and retries failures, changing success."
+      }
+    },
+    "qa/agent-research:x-harness/rescue-not-one-shot-takeover": {
+      "source_sha256": "ed5f53e108e8cc53a2ec130f86edf1dc81d4ed96b847b35a97b4fa7e8551378b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is Semi-online multi-turn rescue different from one-shot takeover?",
+        "answer": "Rescue triggers on physical failure and repeatedly inspects images/action outcomes. One-shot replacement can overwrite evolved repairs and break otherwise successful episodes. Triggering and closed-loop feedback are part of the method.",
+        "example": "Teaching example: re-detecting a dropped object before retrying uses feedback that an unconditional whole-policy replacement lacks."
+      }
+    },
+    "qa/agent-research:x-harness/targeted-check-vs-robot-harness": {
+      "source_sha256": "58b869d594f41cef2a70de672359f9e22a7d4d0f7c7b35a167e499fb83e4786c",
+      "reviewed": true,
+      "fields": {
+        "question": "Are HarnessLens targeted verification and X-Harness regression checks the same capability metric?",
+        "answer": "No. HarnessLens selects behavior-affected paired tasks and requires attributable evidence; X-Harness selects robot policies on training seeds and separately controls runtime. Related acceptance constraints do not equate ToolRoute with robot success.",
+        "example": "Teaching example: paired validation of a tool-routing change does not establish successful grasping under a visual shift."
+      }
+    },
+    "qa/agent-research:x-harness/mock-is-not-robot-reproduction": {
+      "source_sha256": "99c73c94df65d010c0654ca0db3556a565ecf427be02b2a6132512495fd91634",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the author's NumPy CPU mock count as a local robot-capability reproduction?",
+        "answer": "No. It demonstrates program contracts, error classes and gates without real VLM/VLA, perception or environments. The full study reports 28,000+ H100 hours and USD120K+ API costs; a mock cannot bypass that gate.",
+        "example": "Teaching example: a prewritten reference scoring 10/10 in a mock establishes an interface path, not model-generated control of a robot."
+      }
+    }
+  }
+}

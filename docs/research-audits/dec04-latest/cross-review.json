@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "reviewer": "dec04_meta subagent",
+  "status": "bounded_cross_review_complete_no_remaining_blockers",
+  "scope": {
+    "independently_reviewed_algorithms": [
+      "post-training:trait-selection-decomposition",
+      "agent-research:crossirt"
+    ],
+    "independently_spot_checked_industrial_documents": [
+      "recommendation:real-labeling",
+      "recommendation:rada",
+      "recommendation:job-person-multitask"
+    ],
+    "author_source_consistency_recheck": [
+      "recommendation:moira"
+    ],
+    "independence_boundary": "Moira中英正文/QA由本reviewer撰写，随后对原文作一致性复核；不将这项自查冒称与作者独立。REAL/RADA/51job正文由其他代理撰写，本reviewer做独立数值及边界抽查。",
+    "review_limits": [
+      "仅列本reviewer亲自阅读、复现或核验的范围；不宣称全库、全新增池、全部论文source或所有模型输出穷尽审查。",
+      "工业抽查核对中英文相关章节和四级QA的论文数值/证据边界，不宣称重新逐页审读所有peer论文或逐字重做全部翻译。",
+      "本记录不产生新模型实验、GPU验证、生产A/B、部署或Evolve晋级。"
+    ],
+    "files_modified_for_this_receipt": [
+      "docs/research-audits/dec04-latest/cross-review.json"
+    ],
+    "new_algorithm_execution_for_this_receipt": false
+  },
+  "resolved_findings": [
+    {
+      "id": "tsd-alias-before-float64-conversion",
+      "priority": "P2",
+      "status": "resolved_and_retested_before_formal_freeze",
+      "file": "src/auto_research/post_training/trait_selection_decomposition.py",
+      "problem": "先转换为float64再检查shares_memory，会漏掉原始int/float32相同数组或重叠view；同一个list对象也可被重复传入，从而把复用训练批当作独立readout。",
+      "personally_reproduced_before_fix": "g=np.array([[1,0],[0,1]],dtype=int); decompose(g,[0,1],[0,1],g,[0,1])返回total=.25而非拒绝；同list复用亦返回.25。",
+      "resolution": "已直接通知负责代理；该代理在dtype转换前检查原始identity/ndarray shares_memory，并保留转换后guard。独立但数值相同的输入仍允许，不以array_equal假装认证独立来源。",
+      "regressions_reviewed": [
+        "int16重叠view",
+        "int32重叠view",
+        "float32重叠view",
+        "同list拒绝、独立等值list允许"
+      ],
+      "verification": "本reviewer实读修复并独立重跑该组23项测试和ruff，均通过。",
+      "source": "https://arxiv.org/html/2612.04323v1",
+      "source_location": "Algorithm1 step2 independent evaluation batch; step11 Nro−1; Eq8 and B.1.2 independent training/readout requirement"
+    },
+    {
+      "id": "51job-offline-correct-input-versus-online-cascade",
+      "priority": "P2",
+      "status": "resolved_and_documentation_rechecked",
+      "files": [
+        "docs/recommendation-components/2612.04106-job-person-multitask/README.md",
+        "docs/recommendation-components/2612.04106-job-person-multitask/README-en.md"
+      ],
+      "problem": "原背景句“不等于在线串联”/“not an online cascade”可能否定真实线上抽取→逐维匹配级联，与§6的construct-validity限制冲突。",
+      "resolution": "已直接通知负责代理。修正文档明确：训练样本逐任务独立；离线逐维评测给定validated-correct抽取输入、不是端到端；线上确实级联，上游错误传播未量化。",
+      "qa_rechecked": "qa/recommendation:job-person-multitask/offline-cascade-and-posthoc-boundaries",
+      "verification": "本reviewer复读更新后的CNEN背景段和implementation中英文QA，修正已落实。",
+      "source": "https://arxiv.org/html/2612.04106v1",
+      "source_location": "Section6, Construct validity"
+    }
+  ],
+  "algorithm_reviews": [
+    {
+      "identity": "post-training:trait-selection-decomposition",
+      "fixed_paper_url": "https://arxiv.org/html/2612.04323v1",
+      "sections_read": [
+        "Section3 Eqs4–8",
+        "Algorithm1 steps1–27",
+        "B.1.2 prompt-level products and estimator discussion"
+      ],
+      "local_source_commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+      "files": {
+        "src/auto_research/post_training/trait_selection_decomposition.py": "8e8c7df9cb01998cd71b030b6265cd9f5dc5a1addf72d2baf4bf87dd8375e827",
+        "tests/test_dec04_trait_selection_decomposition.py": "15c7089e69b512e093996e815aa48d36d0118751e4f11837913c9ba2ef000941"
+      },
+      "confirmed": [
+        "readout中心化协方差除Nro−1；training trait-gradient及实际centered-SGD update用Ntr均值。",
+        "S为每prompt reward-gap乘train/readout梯度点积，W为类内中心化reward贡献；S+W回收样本centered-SGD update的一阶readout投影。",
+        "空trait类分支S=0、W使用全训练奖励中心化，未硬造缺失类均值。",
+        "多training prompt先逐prompt计算gap×transfer和W再按固定权重求和，不把全局平均gap与平均transfer相乘。",
+        "categorical_scores有真实解析log-softmax score导数及有限差分/枚举检查；不是把奖励或任意随机向量冒充LLM梯度。",
+        "修复后的原始输入alias防护及独立等值样本允许分支均已核验。"
+      ],
+      "limits": [
+        "独立采样来源仍是调用者义务，拒绝内存alias不证明统计独立。",
+        "只覆盖vanilla-SGD单步数值分解与一个固定readout分布；未实现AdamW/GRPO/KL广义链路、LLM生成、trait detector或真实RL训练。",
+        "S/W分别可有有限样本偏差；selection是关联分解，不是trait的因果效应。"
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "identity": "agent-research:crossirt",
+      "fixed_paper_url": "https://arxiv.org/html/2612.04148v1",
+      "sections_read": [
+        "Section3.3 transfer equation and target exclusion",
+        "Section3.4 macro metrics",
+        "S3.1/S3.2 in-fold preprocessing and fixed lambda"
+      ],
+      "upstream_reference": {
+        "repository": "https://github.com/Mckysse/CrossIRT",
+        "commit": "c0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db",
+        "file_url": "https://github.com/Mckysse/CrossIRT/blob/c0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db/scripts/fixed_crossirt/_crossirt_core.py",
+        "cached_file_read": ".cache/dec04-latest/other/_crossirt_core.py",
+        "provenance_boundary": "阅读负责代理已固定的upstream实现缓存及tree路径，未独立重复联网取码。固定公开panel字节由已执行的load_frozen_panel测试核验。"
+      },
+      "local_source_commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+      "files": {
+        "src/auto_research/agent_research/crossirt.py": "20ed181c1d166d2650b7eb74f3bb0d09a6b2663acc16704ed9504e79bea75db1",
+        "tests/test_dec04_crossirt.py": "2d3eb83258946fa6aa8111c5ce12868ca41d82a388c30c149d2136441e7337ec"
+      },
+      "confirmed": [
+        "只用作者既有48模型×7榜公开Final分数；固定CSV与13-family panel有字节SHA和336格覆盖检查。",
+        "每个target benchmark列在拟合前从source features排除，LOMO不使用留出模型target拟合，LOFO整家族留出。",
+        "缺失均值、全缺失/常数维筛选与均值中心化都只看外层training fold；没有variance scaling。",
+        "Ridge lambda固定.1，不在test调参；source helper的均值中心化回归/常数维流程与本地薄臂一致。",
+        "按benchmark分别计算MSE/Spearman/pairwise后macro平均；truth ties排除规则与已读上游实现一致。",
+        "测试保留held-out target扰动不改变自身LOMO预测，以及同家族target扰动不改变该家族LOFO预测。"
+      ],
+      "limits": [
+        "本审查限固定公开Final→Final arm及其LOFO敏感性，不保证任意退化面板、所有通用API输入或全部上游功能。",
+        "未重建native/reconstructed过程信号、未运行neural IRT、未生成新Agent rollouts；未下载946667行过程bank。",
+        "固定artifact跨seed相同不是独立模型能力实验；预测相关性不提供任意停时接纳或部署保证。"
+      ],
+      "remaining_blockers": []
+    }
+  ],
+  "personally_executed_verification": {
+    "executed_before_this_receipt": true,
+    "executor": "this reviewer",
+    "environment": "repository Python environment, current checkout selected through PYTHONPATH=src",
+    "pytest": {
+      "normalized_reproducible_command": "PYTHONPATH=src python -m pytest tests/test_dec04_trait_selection_decomposition.py tests/test_dec04_crossirt.py -q",
+      "tests_passed": 23,
+      "exit_code": 0,
+      "scope": "alias修复后的TSD/CrossIRT定向测试；不是全库测试或完整论文实验"
+    },
+    "ruff": {
+      "normalized_reproducible_command": "ruff check src/auto_research/post_training/trait_selection_decomposition.py src/auto_research/agent_research/crossirt.py tests/test_dec04_trait_selection_decomposition.py tests/test_dec04_crossirt.py",
+      "exit_code": 0
+    },
+    "new_rerun_for_json_receipt": false,
+    "gpu_runs": 0
+  },
+  "industrial_document_checks": [
+    {
+      "identity": "recommendation:real-labeling",
+      "review_mode": "independent_CN_EN_and_QA_spot_check",
+      "fixed_source_url": "https://arxiv.org/pdf/2612.03806v1",
+      "source_location": "V-E downstream evaluation and online A/B; corresponding README/QA evidence boundary",
+      "confirmed_numeric_contracts": [
+        "H人工样本control，对照同H+10H REAL标签treatment，总训练量H→11H；人工预算匹配不等于样本总量匹配，不能隔离label质量与扩量。",
+        "同Qwen3.5-9B checkpoint、5000 held-out，对五档H=5000–50000作者报告3.18–5.18pp，非本地标签能力测量。",
+        "REAL离线标注→9B teacher继续训练→同架构在线BERT student蒸馏，不是多Agent逐请求重排。",
+        "11day生产A/B control/treatment流量26.92%/13.46%，revenue+1.11%；每组top8抽1000对的人审badcase下降3个百分点，不是3%相对。",
+        "线上p值/CI未披露，未编造显著性。"
+      ],
+      "qa_ids_checked": [
+        "annotation-not-online-ranker",
+        "singleton-filter-before-combinations",
+        "grade-rubric-vs-utility-rubric",
+        "matched-human-budget-not-matched-data"
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "identity": "recommendation:rada",
+      "review_mode": "independent_CN_EN_and_QA_spot_check",
+      "fixed_source_url": "https://arxiv.org/html/2612.01571v1#S4.SS5",
+      "source_location": "Section4.5; reviewed corresponding CNEN production-evidence and QA sections",
+      "confirmed_numeric_contracts": [
+        "14day traffic-level随机A/B，eligible traffic50/50；control incumbent Dual-Based PID，treatment RADA，同serving/update pipeline。",
+        "目标供给paid-order share相对+12.7%，分母为eligible实验流量产生的全部paid orders；overall search GMV相对+.13%。",
+        "仅作者称GMV在内部检验协议下显著，未披露p/CI；9month后续部署不改写为9month随机试验。",
+        "净市场效应不能分别识别需求扩张、替代与蚕食；CPU核不产生市场响应或复现订单收益。",
+        "raw debt例题H4/t3/R10/q4/gamma.5/w.5给rho1，当前g−3后raw debt7而非8，与所述时序一致。"
+      ],
+      "qa_ids_checked": [
+        "cycle-debt-not-latest-residual",
+        "raw-debt-post-batch-timing",
+        "dual-control-versus-rank-distillation",
+        "canonical-bound-not-production-reproduction"
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "identity": "recommendation:job-person-multitask",
+      "review_mode": "independent_CN_EN_and_QA_spot_check_and_correction_verification",
+      "fixed_source_url": "https://arxiv.org/pdf/2612.04106v1",
+      "source_location": "Sections4.1.2/4.5/5.4–5.5/6 and AppendixC.3",
+      "confirmed_numeric_contracts": [
+        "六教师共识/HR验证/部分人工复核是监督来源，Table10四闭源独立baseline不是融合标签源；88.42−82.00=6.42pp不等于超过六教师监督。",
+        "人工送审比例8.3%/15.1%已报告，但推翻majority比例未记录；不据此编造融合标签因果优势。",
+        "标注教师和独立baseline版本/调用窗口不同；同no-CoT比较并不等于同一标签生成协议。",
+        "August全局+0.19pp,p=.28；September−.23pp,p=.39；DID−.42pp,p=.19，无显著全局提升。",
+        "soft-semantic相对+7%至28%、hard-skill−8%至−24%；排除这两类后约一月剩余子集+9.6%/−3.0%/+2.4%是posthoc且未多重比较校正，只作方向证据。",
+        "离线validated-correct抽取输入不代表线上级联端到端；线上抽取→逐维确实级联且错误传播未量化。CNEN与implementation QA均已修正。"
+      ],
+      "qa_ids_checked": [
+        "six-label-teachers-four-baselines",
+        "sequence-ratio-and-curriculum-source",
+        "task-scheduling-not-mmoe-gates",
+        "offline-cascade-and-posthoc-boundaries"
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "identity": "recommendation:moira",
+      "review_mode": "author_self_source_consistency_check_not_independent_authorship_review",
+      "fixed_source_url": "https://arxiv.org/pdf/2612.00834v1",
+      "source_location": "SectionsIV-A/B,V-F/V-G,Eqs2–6/8,TablesIII/IV",
+      "confirmed_numeric_contracts": [
+        "full100M/lite35M的20%/80%是Moira组内请求路由，不是A/B两组分流比例。",
+        "相对QPS容量.4582/1.175；资源比.2/.4582+.8/1.175≈1.117，不按参数量加权，FP32→FP16也是吞吐差异来源。",
+        "12day生产A/B overall GMV+1.96%包含untiered GD；high/low+2.64%/+.64%不能按20/80请求占比直接合成overall。",
+        "无公开p值/CI，不造显著性；L1 gate/projector/fixed-mix/prefix/RQ/capacity不等于PFFN/双分支训练或完整MoMixer。",
+        "固定PDF page4 Fig3及完整caption已亲自目视，无需重裁；本条图检属于此前Moira作者工作，不冒称四篇图均独立重检。"
+      ],
+      "qa_ids_checked": [
+        "moira-not-only-larger-momixer",
+        "fixed-sparse-indices-and-dedicated-prefix",
+        "resource-cost-needs-qps-not-parameter-mix",
+        "overall-gmv-and-local-slice-boundaries"
+      ],
+      "remaining_blockers": []
+    }
+  ],
+  "document_sha256_at_receipt": {
+    "docs/recommendation-components/2612.03806-real-labeling/README.md": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
+    "docs/recommendation-components/2612.03806-real-labeling/README-en.md": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+    "docs/recommendation-components/2612.01571-rada/README.md": "c59808f15fd1c2fae0e82880570a4e4849b1fd208e09295d17f070df866cfb49",
+    "docs/recommendation-components/2612.01571-rada/README-en.md": "2b42cac8556589d78d8b46dd05374011a63ab5cbcbf59197df41d3cf1a18f6ca",
+    "docs/recommendation-components/2612.04106-job-person-multitask/README.md": "114c4450e08953e0b37988e49607655e228ea17cf08dfbb995eb026ffad2e3cb",
+    "docs/recommendation-components/2612.04106-job-person-multitask/README-en.md": "a1dfa046d12f4dc1e1def1240124ae2414fcfc7ce55e734e0bf47cce09afbd5a",
+    "docs/recommendation-components/2612.00834-moira/README.md": "ae8c6383e912b5e36480a375585aec80a3bbe2121bd37209ddafdd99b046ea21",
+    "docs/recommendation-components/2612.00834-moira/README-en.md": "67e585523f4e94488cf559cfadcb0a90095dc085c4931e3a2f4eb366b0ac240b"
+  },
+  "qa_bundle_sha256_at_receipt": {
+    "google-authored-bundle.json": "247b773635c5caad3f80fddb5630a854470080fbf01e2868b166e0b6cffcb9f8",
+    "other-authored-bundle.json": "1c0cde49bb1b6a210ea36bdcc267c57f5156e782c2670221071f83e6612369d6",
+    "meta-authored-bundle.json": "e7256f384fde766f53db54932d4228ffa6a8a74d0629634e38212975bed2c7c5"
+  },
+  "root_formal_cpu_evidence": {
+    "executor": "root agent, not this reviewer",
+    "source_commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+    "raw_path": "docs/research-audits/dec04-latest/raw-cpu.json",
+    "raw_sha256": "8256b4aab93acafc1ee7fc7d036d3e16ff217429b21e020c5589e39b6a7bc0ae",
+    "reported_scope": "7 CPU components × seeds42/43/44",
+    "reported_batch_elapsed_seconds": 1.6022357079200447,
+    "personally_read_raw_boundary": "本reviewer读取raw元信息，并核验RankCert/Moira各3seed checks全True与有限metrics；不宣称亲自执行全部7组件。",
+    "gpu_evidence": false,
+    "interpretation": "整批CPU诊断耗时不是单方法延迟、LLM/Agent能力、生产QPS/GMV、真实clean-FDR或A100/A30验证；多seed不升级L1层级。"
+  },
+  "conclusion": {
+    "remaining_blockers": [],
+    "resolved_findings_count": 2,
+    "disposition": "上述有界范围无剩余阻断；完整高成本实验仍按各篇成本结案保留not_reproduced_high_cost，不冒充完成复现。",
+    "no_global_completeness_claim": true,
+    "no_capability_promotion": true
+  }
+}

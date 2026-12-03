@@ -1,0 +1,1 @@
+{"schema_version":1,"attempts":[{"stage":"before_execution","result":"rejected","source_commit_argument":"HEAD","reason":"Runner requires the exact frozen commit SHA, not a symbolic ref; no diagnostic or result artifact was produced.","automatic_retry":false}]}

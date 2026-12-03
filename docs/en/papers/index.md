@@ -4,19 +4,28 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1356 entries from the shared research manifest. English write-ups available: 1356.
+The catalog lists 1366 entries from the shared research manifest. English write-ups available: 1366.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 355 catalog entries, 355 English write-ups
-- [Foundation models](foundation-models.md): 288 catalog entries, 288 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 359 catalog entries, 359 English write-ups
+- [Foundation models](foundation-models.md): 289 catalog entries, 289 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
-- [Multimodal models](multimodal-models.md): 41 catalog entries, 41 English write-ups
-- [LLM post-training](post-training.md): 312 catalog entries, 312 English write-ups
-- [Agents](agent-research.md): 349 catalog entries, 349 English write-ups
+- [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
+- [LLM post-training](post-training.md): 313 catalog entries, 313 English write-ups
+- [Agents](agent-research.md): 352 catalog entries, 352 English write-ups
 
 ## Read in English
 
+- [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../foundation-models/2612.04321-unwrite/README-en.md)
+- [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../post-training/2612.04323-trait-selection-decomposition/README-en.md)
+- [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../agent-research/2612.04061-rankcert/README-en.md)
+- [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../recommendation-components/2612.03806-real-labeling/README-en.md)
+- [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../recommendation-components/2612.04106-job-person-multitask/README-en.md)
+- [Gemini 4 Audio (Live, Live Translate)](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README-en.md)
+- [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../agent-research/2612.04148-crossirt/README-en.md)
+- [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../recommendation-components/2612.00834-moira/README-en.md)
+- [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../recommendation-components/2612.01571-rada/README-en.md)
 - [Accurate Scientific Dataset Curation with Gemini](../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README-en.md)
 - [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](../../post-training/2611.41071-hybrid-certified/README-en.md)
 - [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../../agent-research/2611.40416-tame/README-en.md)
@@ -47,6 +56,7 @@ The catalog lists 1356 entries from the shared research manifest. English write-
 - [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../recommendation-components/2611.35395-duoformer/README-en.md)
 - [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../foundation-models/2611.35589-fisher-allocation/README-en.md)
 - [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](../../post-training/2611.36016-abstention-opsd/README-en.md)
+- [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../../agent-research/2611.34778-x-harness/README-en.md)
 - [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../../agent-research/2611.35250-swe-sweep/README-en.md)
 - [RAP: Radial-Angular Random Projection for Hyperbolic Representations](../../foundation-models/2611.34298-rap/README-en.md)
 - [OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding](../../recommendation-components/2611.33653-onequery/README-en.md)

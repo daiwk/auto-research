@@ -25,6 +25,10 @@ def dump(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
 
 
+def figure_asset(page):
+    return page.parent / "assets/paper-figure-01.png"
+
+
 def proposals():
     rows = []
     for group in GROUPS:
@@ -73,7 +77,7 @@ def main():
         page = ROOT / "docs" / row["detail_path"]
         if f"<!-- source-sha256: {digest(page)} -->" not in page.with_name("README-en.md").read_text():
             raise ValueError("stale English: " + identity)
-        asset = page.parent / "assets/paper-figure-01.png"
+        asset = figure_asset(page)
         provenance = load(asset.with_name("provenance.json"))
         if "figures" in provenance:
             provenance = next(r for r in provenance["figures"] if r.get("file") == asset.name)
