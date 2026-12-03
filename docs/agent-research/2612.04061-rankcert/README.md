@@ -36,7 +36,7 @@ flowchart LR
 
 [![RankCert 原始 Figure 2：审计到排行榜证书的流程](assets/paper-figure-01.png)](https://arxiv.org/pdf/2612.04061v1)
 
-图片来自作者[固定提交](https://github.com/hobezhang816/Rankcert/blob/c80a6d0848b6beb114800120bce8b34042c25e89/code/figures/pipeline.png)的原始 PNG，版权归原作者所有；原始字节未修改，非 PDF 裁剪。已目视核验全部四阶段、箭头和 admit/no-go 条件。[来源、SHA256 与获取例外](assets/provenance.json)。图示不是本地能力结果。
+图片来自[原论文](https://arxiv.org/pdf/2612.04061v1)，版权归原作者所有。实际保存的字节来自作者[固定提交](https://github.com/hobezhang816/Rankcert/blob/c80a6d0848b6beb114800120bce8b34042c25e89/code/figures/pipeline.png)的原始 PNG，原始字节未修改，非 PDF 裁剪。已目视核验全部四阶段、箭头和 admit/no-go 条件。[来源、SHA256 与获取例外](assets/provenance.json)。图示不是本地能力结果。
 
 完整图注意译：输入是 M 个 Agent、n 个任务的二元排行榜矩阵。第一阶段对通过项分层审计，得到假阳性下界 u−，以及仅在 A1 或完整审计下有效的上界 u+；第二阶段把 stale/fresh 通过率差转成污染扣减 c。第三阶段由它们形成逐项 floor f=Y(1−u+)−c 和 ceiling g=Y(1−u−)+v(1−Y)，v 为可能正确的失败项提供信用；有限样本半径和 Bonferroni/maxT 同时性再扩成 clean 区间 [L,U]。第四阶段以不重叠区间认证部分序、名次集合和 top-k（FWER），并把下注 e-values 交给 e-BH：floor 形成需 A1 和实例独立性的 admit，ceiling 形成 A1-free 的反射 no-go。u−压低 ceiling；当审计与样本量足够时，证书可能支持与原始分数相反的结论。这里保留原图注全部机制与条件，非逐字引用，也不暗示本地实现了图中全部区间方法。
 <!-- paper-figure:end -->

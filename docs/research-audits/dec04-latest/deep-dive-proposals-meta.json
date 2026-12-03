@@ -7,11 +7,11 @@
       "paper": "agent-research:rankcert",
       "target_card": "agent-research/evaluation-and-reliability",
       "source_revisions": {
-        "agent-research:rankcert": "32d195777ee1245606282c6af7120a4f35bd933542dfc7cfeca1d04f1c939ac7",
+        "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
         "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5"
       },
       "english_source_revisions": {
-        "agent-research:rankcert": "80265836e0c18196c6693d6fa44bf938dd2b08cda3822ca91dc3de8a0e384c1c",
+        "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
         "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a"
       },
       "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
@@ -51,11 +51,11 @@
           "agent-research:branchcert"
         ],
         "source_revisions": {
-          "agent-research:rankcert": "32d195777ee1245606282c6af7120a4f35bd933542dfc7cfeca1d04f1c939ac7",
+          "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
           "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5"
         },
         "english_source_revisions": {
-          "agent-research:rankcert": "80265836e0c18196c6693d6fa44bf938dd2b08cda3822ca91dc3de8a0e384c1c",
+          "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
           "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a"
         },
         "summary": "新增RankCert，将未知干净总体性能的审计/污染证书与BranchCert固定有限表付费读取认证分开；保留A1-free no-go仍依赖A3/A4和cluster权重条件。只实现CPU CP/Hoeffding/固定下注L1核，完整八排行榜/裁判矩阵成本过高不复现（审查DONE），无能力或Evolve晋级。"

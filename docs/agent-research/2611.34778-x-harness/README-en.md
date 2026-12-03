@@ -1,6 +1,6 @@
 # X-Harness: conditional design of policy harnesses for robot-use agents
 
-<!-- source-sha256: 49755f900d568b59f2c5dd01fb4913db039eb6e189596e0802ea3fd15fa18308 -->
+<!-- source-sha256: db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b -->
 [简体中文](README.md)
 
 > Review-only intake of fixed-v1 paper and recent official code leads. A CPU mock is not robot capability. Full experiments are too costly: not reproduced, review DONE.
@@ -39,7 +39,7 @@ with mean control steps S and native simulator rate f. Zero VLM calls reach the 
 
 [![Figure 1: scale, cost and seven design studies](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.34778v1#page=1)
 
-The interrupted fixed-v1 PDF was repaired with PyMuPDF **only to inspect page 1**. Its byline, Figure 1 and caption are complete and visually checked. This does not establish a complete PDF; fixed HTML supports the method review. [Provenance](assets/provenance.json). Copyright Google/authors; not local evidence.
+The interrupted fixed-v1 PDF was repaired with PyMuPDF **only to inspect page 1**. Its byline, Figure 1 and caption are complete and visually checked. This does not establish a complete PDF; fixed HTML supports the method review. [Provenance](assets/provenance.json). Image from the [original paper](https://arxiv.org/pdf/2611.34778v1#page=1); copyright remains with the original authors. The first page states © 2026 Google; this is not local evidence.
 <!-- paper-figure:end -->
 
 ### Published evidence

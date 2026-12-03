@@ -549,11 +549,11 @@
             "recommendation:yuanbao-rubric"
           ],
           "source_revisions": {
-            "recommendation:real-labeling": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
+            "recommendation:real-labeling": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
             "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
           },
           "english_source_revisions": {
-            "recommendation:real-labeling": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+            "recommendation:real-labeling": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
             "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
           },
           "summary": "补入REAL固定v1、11天生产AB和L1外部验证簿记；区分行业grade规则修订与元宝utility训练奖励，保留扩量混杂和完整高成本DONE。"
@@ -2647,12 +2647,12 @@
             "recommendation:mmoe"
           ],
           "source_revisions": {
-            "recommendation:job-person-multitask": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
+            "recommendation:job-person-multitask": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
             "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1"
           },
           "summary": "后训练任务调度不等于专家门控的正迁移保证；保留生产负/零结果与本地证据边界。",
           "english_source_revisions": {
-            "recommendation:job-person-multitask": "bc18eefad010c5bdc2d6c0ff64d82363538f4e28d8fcba63675f2d34d7fece7d",
+            "recommendation:job-person-multitask": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
             "recommendation:mmoe": "b9e5024bd0c21f9878a24b055f82a739ff7704a2e1e557d72ee68965433d4ade"
           }
         }
@@ -3088,12 +3088,12 @@
             "recommendation:dual-rerank"
           ],
           "source_revisions": {
-            "recommendation:rada": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
+            "recommendation:rada": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
             "recommendation:dual-rerank": "d3fbca24a9c4b3d462486378c1c4da5c6cf0563007a8f97b1b85a6d0598d0d5a"
           },
           "summary": "周期欠账控制不同于排序依赖蒸馏；保留生产负/零结果与本地证据边界。",
           "english_source_revisions": {
-            "recommendation:rada": "411d667f280d9c8e0802a70e068e83ed49e0e64e49ee56bf8d79e77c10728cfa",
+            "recommendation:rada": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
             "recommendation:dual-rerank": "54872ee5d3f499303c0c828aa6eadf6124096812f740289088556e02bf184bb6"
           }
         }

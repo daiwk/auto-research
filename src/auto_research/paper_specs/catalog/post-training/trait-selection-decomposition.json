@@ -55,8 +55,8 @@
   "fidelity_note": "CPU simplified vanilla-SGD Algorithm1 / Eqs4–8 with caller-supplied true score gradients, independent readout covariance, prompt-specific products and empty-class branch. Diagnostic uses real analytic categorical-policy scores; no LLM model, trait detector, optimizer generalization or RL run.",
   "method_source_sha256": "278a60a6a109235947340587ce47c67f37a3eee67d04be97da8b962ead9ba994",
   "method_source_kind": "fixed_v1_full_html",
-  "readme_sha256": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
-  "english_readme_sha256": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+  "readme_sha256": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee",
+  "english_readme_sha256": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
   "deferral_reason": "完整多模型、多研究臂RL和per-sample梯度采集成本过高，不复现（审查 DONE）；CPU数学核不是能力比较。",
   "cost_assessment": {
     "source": "https://arxiv.org/html/2612.04323v1",

@@ -6,11 +6,11 @@
       "paper": "recommendation:real-labeling",
       "target_card": "recommendation/retrieval-matching",
       "source_revisions": {
-        "recommendation:real-labeling": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
+        "recommendation:real-labeling": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
         "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
       },
       "english_source_revisions": {
-        "recommendation:real-labeling": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+        "recommendation:real-labeling": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
         "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
       },
       "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
@@ -49,11 +49,11 @@
           "recommendation:yuanbao-rubric"
         ],
         "source_revisions": {
-          "recommendation:real-labeling": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
+          "recommendation:real-labeling": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
           "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
         },
         "english_source_revisions": {
-          "recommendation:real-labeling": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+          "recommendation:real-labeling": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
           "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
         },
         "summary": "补入REAL固定v1、11天生产AB和L1外部验证簿记；区分行业grade规则修订与元宝utility训练奖励，保留扩量混杂和完整高成本DONE。"
@@ -79,11 +79,11 @@
       "paper": "foundation-models:unwrite",
       "target_card": "foundation-models/context-and-state",
       "source_revisions": {
-        "foundation-models:unwrite": "cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2",
+        "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85",
         "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
       },
       "english_source_revisions": {
-        "foundation-models:unwrite": "f75b1bdf28ca7d9874ef4bcea70a11363d74e5fcb00c601ec31a87f03e5c9972",
+        "foundation-models:unwrite": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e",
         "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
       },
       "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
@@ -119,11 +119,11 @@
           "foundation-models:integral-deltanet"
         ],
         "source_revisions": {
-          "foundation-models:unwrite": "cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2",
+          "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85",
           "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
         },
         "english_source_revisions": {
-          "foundation-models:unwrite": "f75b1bdf28ca7d9874ef4bcea70a11363d74e5fcb00c601ec31a87f03e5c9972",
+          "foundation-models:unwrite": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e",
           "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
         },
         "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
@@ -219,11 +219,11 @@
       "paper": "agent-research:x-harness",
       "target_card": "agent-research/harness-and-self-improvement",
       "source_revisions": {
-        "agent-research:x-harness": "49755f900d568b59f2c5dd01fb4913db039eb6e189596e0802ea3fd15fa18308",
+        "agent-research:x-harness": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
         "agent-research:harnesslens": "3100193b7773779338fcb465a62d16395d2644032b7ca9772a236c377751ccd2"
       },
       "english_source_revisions": {
-        "agent-research:x-harness": "0397fe7c82e85dd81e151e8881ad50f50952cb5baa8860395919a186318d28db",
+        "agent-research:x-harness": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
         "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
       },
       "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
@@ -259,11 +259,11 @@
           "agent-research:harnesslens"
         ],
         "source_revisions": {
-          "agent-research:x-harness": "49755f900d568b59f2c5dd01fb4913db039eb6e189596e0802ea3fd15fa18308",
+          "agent-research:x-harness": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
           "agent-research:harnesslens": "3100193b7773779338fcb465a62d16395d2644032b7ca9772a236c377751ccd2"
         },
         "english_source_revisions": {
-          "agent-research:x-harness": "0397fe7c82e85dd81e151e8881ad50f50952cb5baa8860395919a186318d28db",
+          "agent-research:x-harness": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
           "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
         },
         "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"

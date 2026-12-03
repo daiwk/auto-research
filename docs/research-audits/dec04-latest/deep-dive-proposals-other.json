@@ -7,11 +7,11 @@
       "paper": "post-training:trait-selection-decomposition",
       "target_card": "post-training/policy-optimization",
       "source_revisions": {
-        "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
+        "post-training:trait-selection-decomposition": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee",
         "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
       },
       "english_source_revisions": {
-        "post-training:trait-selection-decomposition": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+        "post-training:trait-selection-decomposition": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
         "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
       },
       "peer_membership_verified_in": "docs/learning/topics/post-training.json",
@@ -50,10 +50,14 @@
           "post-training:regularized-score-centering"
         ],
         "source_revisions": {
-          "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
+          "post-training:trait-selection-decomposition": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee",
           "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
         },
-        "summary": "解释更新压力不同于修正训练梯度；CPU局部机制或固定artifact重析不作模型能力证据。"
+        "summary": "解释更新压力不同于修正训练梯度；CPU局部机制或固定artifact重析不作模型能力证据。",
+        "english_source_revisions": {
+          "post-training:trait-selection-decomposition": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
+          "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
+        }
       },
       "english": {
         "comparison": {
@@ -76,11 +80,11 @@
       "paper": "agent-research:crossirt",
       "target_card": "agent-research/evaluation-and-reliability",
       "source_revisions": {
-        "agent-research:crossirt": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
+        "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029",
         "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
       },
       "english_source_revisions": {
-        "agent-research:crossirt": "64287c4c88fd535690c8f35b906b877e40b07c611ee783702deb98359f07dc18",
+        "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
         "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
       },
       "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
@@ -119,10 +123,14 @@
           "agent-research:tame"
         ],
         "source_revisions": {
-          "agent-research:crossirt": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
+          "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029",
           "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
         },
-        "summary": "跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。"
+        "summary": "跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。",
+        "english_source_revisions": {
+          "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
+          "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
+        }
       },
       "english": {
         "comparison": {
@@ -145,11 +153,11 @@
       "paper": "recommendation:rada",
       "target_card": "recommendation/slates-business-value",
       "source_revisions": {
-        "recommendation:rada": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
+        "recommendation:rada": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
         "recommendation:dual-rerank": "d3fbca24a9c4b3d462486378c1c4da5c6cf0563007a8f97b1b85a6d0598d0d5a"
       },
       "english_source_revisions": {
-        "recommendation:rada": "411d667f280d9c8e0802a70e068e83ed49e0e64e49ee56bf8d79e77c10728cfa",
+        "recommendation:rada": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
         "recommendation:dual-rerank": "54872ee5d3f499303c0c828aa6eadf6124096812f740289088556e02bf184bb6"
       },
       "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
@@ -188,10 +196,14 @@
           "recommendation:dual-rerank"
         ],
         "source_revisions": {
-          "recommendation:rada": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
+          "recommendation:rada": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
           "recommendation:dual-rerank": "d3fbca24a9c4b3d462486378c1c4da5c6cf0563007a8f97b1b85a6d0598d0d5a"
         },
-        "summary": "周期欠账控制不同于排序依赖蒸馏；保留生产负/零结果与本地证据边界。"
+        "summary": "周期欠账控制不同于排序依赖蒸馏；保留生产负/零结果与本地证据边界。",
+        "english_source_revisions": {
+          "recommendation:rada": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
+          "recommendation:dual-rerank": "54872ee5d3f499303c0c828aa6eadf6124096812f740289088556e02bf184bb6"
+        }
       },
       "english": {
         "comparison": {
@@ -214,11 +226,11 @@
       "paper": "recommendation:job-person-multitask",
       "target_card": "recommendation/feedback-multitask-causality",
       "source_revisions": {
-        "recommendation:job-person-multitask": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
+        "recommendation:job-person-multitask": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
         "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1"
       },
       "english_source_revisions": {
-        "recommendation:job-person-multitask": "bc18eefad010c5bdc2d6c0ff64d82363538f4e28d8fcba63675f2d34d7fece7d",
+        "recommendation:job-person-multitask": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
         "recommendation:mmoe": "b9e5024bd0c21f9878a24b055f82a739ff7704a2e1e557d72ee68965433d4ade"
       },
       "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
@@ -257,10 +269,14 @@
           "recommendation:mmoe"
         ],
         "source_revisions": {
-          "recommendation:job-person-multitask": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
+          "recommendation:job-person-multitask": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
           "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1"
         },
-        "summary": "后训练任务调度不等于专家门控的正迁移保证；保留生产负/零结果与本地证据边界。"
+        "summary": "后训练任务调度不等于专家门控的正迁移保证；保留生产负/零结果与本地证据边界。",
+        "english_source_revisions": {
+          "recommendation:job-person-multitask": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
+          "recommendation:mmoe": "b9e5024bd0c21f9878a24b055f82a739ff7704a2e1e557d72ee68965433d4ade"
+        }
       },
       "english": {
         "comparison": {

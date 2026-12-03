@@ -12,7 +12,7 @@
 | 公司 / 作者机构 | 一作 Beiduo Chen；MaiNLP, LMU Munich；Tencent Hunyuan AI Data；含腾讯实习贡献 |
 | 首次公开日期 | **2026-12-02 16:48:42 UTC**，arXiv v1，不是公告日 |
 | 原作者代码 | [Mckysse/CrossIRT](https://github.com/Mckysse/CrossIRT/tree/c0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db)，commit c0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db；Apache-2.0，外部 benchmark 各守许可 |
-| 本地 adapter / key | adapter: null；crossirt |
+| 本地 adapter / key | adapter: null；`crossirt` |
 | 本地复现代码目录 | src/auto_research/agent_research/crossirt.py；tests/test_dec04_crossirt.py |
 
 ## 原始论文总结
@@ -35,7 +35,7 @@ flowchart LR
 
 ![CrossIRT 原论文 Figure 1](assets/paper-figure-01.png)
 
-来自[固定 v1 PDF 第3页](https://arxiv.org/pdf/2612.04148v1#page=3)，完整原图和原图注，仅裁掉周围正文；无重绘、改标签或数值。版权归原作者。[来源与裁切指纹](assets/provenance.json)。不是本地重新运行模型的证据。
+图片来自[原论文](https://arxiv.org/pdf/2612.04148v1#page=3)的固定 v1 PDF 第3页，完整原图和原图注，仅裁掉周围正文；无重绘、改标签或数值。版权归原作者所有。[来源与裁切指纹](assets/provenance.json)。不是本地重新运行模型的证据。
 <!-- paper-figure:end -->
 
 ### 核心公式

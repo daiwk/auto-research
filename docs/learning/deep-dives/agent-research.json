@@ -3996,11 +3996,11 @@
             "agent-research:harnesslens"
           ],
           "source_revisions": {
-            "agent-research:x-harness": "49755f900d568b59f2c5dd01fb4913db039eb6e189596e0802ea3fd15fa18308",
+            "agent-research:x-harness": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
             "agent-research:harnesslens": "3100193b7773779338fcb465a62d16395d2644032b7ca9772a236c377751ccd2"
           },
           "english_source_revisions": {
-            "agent-research:x-harness": "0397fe7c82e85dd81e151e8881ad50f50952cb5baa8860395919a186318d28db",
+            "agent-research:x-harness": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
             "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
           },
           "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
@@ -5557,11 +5557,11 @@
             "agent-research:branchcert"
           ],
           "source_revisions": {
-            "agent-research:rankcert": "32d195777ee1245606282c6af7120a4f35bd933542dfc7cfeca1d04f1c939ac7",
+            "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
             "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5"
           },
           "english_source_revisions": {
-            "agent-research:rankcert": "80265836e0c18196c6693d6fa44bf938dd2b08cda3822ca91dc3de8a0e384c1c",
+            "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
             "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a"
           },
           "summary": "新增RankCert，将未知干净总体性能的审计/污染证书与BranchCert固定有限表付费读取认证分开；保留A1-free no-go仍依赖A3/A4和cluster权重条件。只实现CPU CP/Hoeffding/固定下注L1核，完整八排行榜/裁判矩阵成本过高不复现（审查DONE），无能力或Evolve晋级。"
@@ -5573,12 +5573,12 @@
             "agent-research:tame"
           ],
           "source_revisions": {
-            "agent-research:crossirt": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
+            "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029",
             "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
           },
           "summary": "跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。",
           "english_source_revisions": {
-            "agent-research:crossirt": "64287c4c88fd535690c8f35b906b877e40b07c611ee783702deb98359f07dc18",
+            "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
             "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
           }
         }

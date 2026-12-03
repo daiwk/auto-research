@@ -69,6 +69,8 @@ def test_ten_reviews_are_not_ten_today_or_full_reproductions():
         assert row["full_capability_reproduced"] is row["requires_gpu_validation"] is False
         page = ROOT / "docs" / row["detail_path"]
         assert f"<!-- source-sha256: {sha256(page.read_bytes()).hexdigest()} -->" in page.with_name("README-en.md").read_text()
+        if row["component_implemented"]:
+            assert f"`{row['key']}`" in page.read_text()
         if not row["component_implemented"]:
             assert row["local_operator"] is row["local_command"] is None
             assert not (page.parent / "metrics").exists()
@@ -118,3 +120,6 @@ def test_all_ten_original_figures_bind_the_actual_asset_not_a_filename_conventio
         assert figure["asset_sha256"] in {provenance.get(k) for k in ("asset_sha256", "image_sha256", "sha256", "output_sha256")}
         assert any(provenance.get(k) for k in ("visual_review", "visually_verified_on", "visual_verification"))
         assert figure["width"] > 0 and figure["height"] > 0
+        if row["domain"] in {"agent-research", "post-training"}:
+            assert "图片来自[原论文]" in page.read_text()
+            assert "版权归原作者所有" in page.read_text()

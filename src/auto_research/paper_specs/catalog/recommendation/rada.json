@@ -98,7 +98,7 @@
       "local_component_seconds_per_seed_cap": 30
     }
   },
-  "readme_sha256": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
-  "english_readme_sha256": "411d667f280d9c8e0802a70e068e83ed49e0e64e49ee56bf8d79e77c10728cfa",
+  "readme_sha256": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
+  "english_readme_sha256": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
   "raw_run": "docs/research-audits/dec04-latest/raw-cpu.json"
 }

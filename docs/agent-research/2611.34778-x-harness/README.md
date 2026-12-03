@@ -38,7 +38,7 @@ $$
 
 [![Figure 1：研究规模、成本和七项设计](assets/paper-figure-01.png)](https://arxiv.org/pdf/2611.34778v1#page=1)
 
-下载中断的固定 v1 PDF 经 PyMuPDF repair **仅恢复和核验第 1 页**；该页 byline、Figure 1 和图注完整可见、已目视核验。此图不证明整份 PDF 完整；方法正文以固定 HTML 为准。[来源与 SHA256](assets/provenance.json)。版权归 Google/原作者，非本地结果。
+下载中断的固定 v1 PDF 经 PyMuPDF repair **仅恢复和核验第 1 页**；该页 byline、Figure 1 和图注完整可见、已目视核验。此图不证明整份 PDF 完整；方法正文以固定 HTML 为准。[来源与 SHA256](assets/provenance.json)。图片来自[原论文](https://arxiv.org/pdf/2611.34778v1#page=1)，版权归原作者所有；首页标注 © 2026 Google，非本地结果。
 <!-- paper-figure:end -->
 
 ### 论文离线与线上效果

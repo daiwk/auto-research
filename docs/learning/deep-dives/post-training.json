@@ -1653,12 +1653,12 @@
             "post-training:regularized-score-centering"
           ],
           "source_revisions": {
-            "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
+            "post-training:trait-selection-decomposition": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee",
             "post-training:regularized-score-centering": "19435f7b79d7e4ed8130b2b8f144410da32517d77ac78aff028ba1d87c77f3a2"
           },
           "summary": "解释更新压力不同于修正训练梯度；CPU局部机制或固定artifact重析不作模型能力证据。",
           "english_source_revisions": {
-            "post-training:trait-selection-decomposition": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+            "post-training:trait-selection-decomposition": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
             "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
           }
         }

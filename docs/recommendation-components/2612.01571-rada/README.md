@@ -12,7 +12,7 @@
 | 公司 / 作者机构 | 一作 Kaiyuan Liu：Taobao & Tmall Group of Alibaba；共同作者另有 Tsinghua University、National University of Defense Technology |
 | 首次公开日期 | **2026-12-01 11:24:52 UTC**，arXiv v1；不是本批审查日 |
 | 原作者开源代码 | 本轮固定正文/附录未找到此方法的作者代码仓库；不把未找到说成确定从未发布 |
-| 本地 adapter / key | adapter: null；rada；独立入口 auto_research.reproductions.rada_components.diagnostic |
+| 本地 adapter / key | adapter: null；`rada`；独立入口 auto_research.reproductions.rada_components.diagnostic |
 | 本地复现代码目录 | src/auto_research/reproductions/rada_components.py |
 
 ## 原始论文总结
@@ -36,7 +36,7 @@ flowchart LR
 
 ![RADA 原论文 Figure 1](assets/paper-figure-01.png)
 
-来自[固定 v1 HTML 原位图](https://arxiv.org/html/2612.01571v1/test.png)，未重绘或改变科学内容，版权归原作者。完整原图注见 [caption.txt](assets/caption.txt)，[来源指纹](assets/provenance.json)。示意排列不是本地测量；上方 oracle 仅为参考。
+图片来自[原论文](https://arxiv.org/html/2612.01571v1)的固定 v1 HTML [原位图](https://arxiv.org/html/2612.01571v1/test.png)，未重绘或改变科学内容，版权归原作者所有。完整原图注见 [caption.txt](assets/caption.txt)，[来源指纹](assets/provenance.json)。示意排列不是本地测量；上方 oracle 仅为参考。
 <!-- paper-figure:end -->
 
 ### 核心公式

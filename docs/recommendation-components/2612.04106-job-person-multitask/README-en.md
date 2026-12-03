@@ -1,4 +1,4 @@
-<!-- source-sha256: b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1 -->
+<!-- source-sha256: dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2 -->
 
 # 51job multitask post-training: usable small models do not imply aggregate online lift
 
@@ -30,7 +30,7 @@ Training labels use **six teachers**, voting and partial human/HR verification. 
 
 ![Original 51job Figure 1](assets/paper-figure-01.png)
 
-Complete figure/caption from [fixed-v1 PDF page 3](https://arxiv.org/pdf/2612.04106v1#page=3), surrounding text cropped, no scientific edits. Copyright the authors. [Provenance](assets/provenance.json). Four H20 GPUs are author training hardware, not locally available/executed resources.
+Image from the [original paper](https://arxiv.org/pdf/2612.04106v1#page=3), fixed-v1 PDF page 3, preserving the complete figure and caption, surrounding text cropped, no scientific edits. Copyright remains with the original authors. [Provenance](assets/provenance.json). Four H20 GPUs are author training hardware, not locally available/executed resources.
 <!-- paper-figure:end -->
 
 ### Core equations and training protocol

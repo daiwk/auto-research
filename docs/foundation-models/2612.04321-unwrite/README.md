@@ -12,7 +12,7 @@
 | 公司 / 作者机构 | Yihao Qiao：New York University；Sihao Hu：Georgia Institute of Technology，固定 v1 首页 byline |
 | 原始首次公开日期 | **2026-12-02 18:47:33 UTC**，arXiv v1；PDF 封面 2026-12-3 是文档日期，不改写首发 |
 | 原作者开源代码 | [yihao-qiao/Unwrite](https://github.com/yihao-qiao/Unwrite)，MIT；本轮仓库版本 `7690c408844eb132aae460dfd0c65280f2156b21`，模型与数据另有许可证，未下载 |
-| 本地 Adapter / 方法键 | `adapter: null`；`foundation-models:unwrite`；不接 Evolve |
+| 本地 Adapter / 方法键 | `adapter: null`；方法键 `unwrite`（域限定身份 `foundation-models:unwrite`）；不接 Evolve |
 | 本地复现代码目录 | `src/auto_research/foundation_models/unwrite.py`；`tests/test_unwrite.py` |
 
 ## 原始论文总结

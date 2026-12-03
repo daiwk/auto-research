@@ -1,6 +1,6 @@
 # Unwrite: advance counterfactual differences, then delete recurrent memory
 
-<!-- source-sha256: cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2 -->
+<!-- source-sha256: 2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85 -->
 [简体中文](README.md)
 
 > CPU L1 mathematics: the same caller-supplied recurrent forward advances both trajectories on every suffix token, periodically compressing their actual difference. No pretrained LM, hybrid-attention editor or forgetting-capability experiment. Full experiments are too costly: not reproduced, review DONE.
@@ -13,7 +13,7 @@
 | Institutions | Yihao Qiao: New York University; Sihao Hu: Georgia Institute of Technology, fixed-v1 byline |
 | Original publication | **2026-12-02 18:47:33 UTC**, arXiv v1; cover date 2026-12-3 does not replace submission time |
 | Author code | [yihao-qiao/Unwrite](https://github.com/yihao-qiao/Unwrite), MIT, observed revision `7690c408844eb132aae460dfd0c65280f2156b21`; weights/data retain their own licenses and were not downloaded |
-| Local adapter / key | `adapter: null`; `foundation-models:unwrite`; no Evolve |
+| Local adapter / key | `adapter: null`; method key `unwrite` (domain-qualified identity `foundation-models:unwrite`); no Evolve |
 | Local code | `src/auto_research/foundation_models/unwrite.py`; `tests/test_unwrite.py` |
 
 ## Original paper

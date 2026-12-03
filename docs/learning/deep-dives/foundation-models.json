@@ -1057,11 +1057,11 @@
             "foundation-models:integral-deltanet"
           ],
           "source_revisions": {
-            "foundation-models:unwrite": "cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2",
+            "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85",
             "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
           },
           "english_source_revisions": {
-            "foundation-models:unwrite": "f75b1bdf28ca7d9874ef4bcea70a11363d74e5fcb00c601ec31a87f03e5c9972",
+            "foundation-models:unwrite": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e",
             "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
           },
           "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"

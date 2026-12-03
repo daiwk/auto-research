@@ -1,4 +1,4 @@
-<!-- source-sha256: 80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658 -->
+<!-- source-sha256: 4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d -->
 
 # RADA: current residuals, accumulated debt and time-to-go are distinct
 
@@ -14,7 +14,7 @@
 | Authors / institutions | First author Kaiyuan Liu, Taobao & Tmall Group of Alibaba; coauthors also at Tsinghua University and National University of Defense Technology |
 | Original publication | **2026-12-01 11:24:52 UTC**, arXiv v1, not review date |
 | Author code | No author repository for this method found in the inspected fixed paper/appendices; not a claim it was never released |
-| Local adapter / key | adapter: null; rada; auto_research.reproductions.rada_components.diagnostic |
+| Local adapter / key | adapter: null; `rada`; auto_research.reproductions.rada_components.diagnostic |
 | Local code | src/auto_research/reproductions/rada_components.py |
 
 ## Original paper summary
@@ -28,7 +28,7 @@ Request-local boosting does not ensure cycle-wide fulfillment. Reacting only to 
 
 ![Original RADA Figure 1](assets/paper-figure-01.png)
 
-Unmodified [fixed-v1 original HTML bitmap](https://arxiv.org/html/2612.01571v1/test.png), copyright the authors. Complete original caption in [caption.txt](assets/caption.txt); [provenance](assets/provenance.json). Item orders are illustrative; the upper oracle is a reference, not a local result.
+Image from the [original paper](https://arxiv.org/html/2612.01571v1), preserved as the unmodified [fixed-v1 original HTML bitmap](https://arxiv.org/html/2612.01571v1/test.png). Copyright remains with the original authors. Complete original caption in [caption.txt](assets/caption.txt); [provenance](assets/provenance.json). Item orders are illustrative; the upper oracle is a reference, not a local result.
 <!-- paper-figure:end -->
 
 ### Core equations

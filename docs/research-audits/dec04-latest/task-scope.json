@@ -66,8 +66,8 @@
       "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.real_rubric_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
       "evaluation_tier": "l1_mechanism",
       "method_source_sha256": "40ae912e24164a088b553ebb4a1a14cd394656b95cd2bf3385ae1dd1605d879b",
-      "readme_sha256": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
-      "english_readme_sha256": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+      "readme_sha256": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
+      "english_readme_sha256": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
       "summary": "真实REAL含KB/独立Query-Item分析、低置信度替代标签复核、人工错误驱动rubric演化；本地仅Eq6行业混淆格与Algorithm1外部validated-subset簿记。生产11天teacher新标签/蒸馏student干预收入+1.11%、top8badcase下降3pp，扩量与质量不能隔离归因。",
       "intake_class": "new_dec2_arxiv_first_publication_industrial_ab_verified",
       "schema_version": 1,
@@ -169,8 +169,8 @@
       "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.unwrite import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
       "evaluation_tier": "l1_mechanism",
       "method_source_sha256": "91fae500a4497a63d8d066b3c813c2d9902902de93f54fe0ea2d653bfcd467b7",
-      "readme_sha256": "cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2",
-      "english_readme_sha256": "f75b1bdf28ca7d9874ef4bcea70a11363d74e5fcb00c601ec31a87f03e5c9972",
+      "readme_sha256": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85",
+      "english_readme_sha256": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e",
       "summary": "同一F逐token推进反事实行，纪录末及每k步以原文randomized finder压缩差分，删除不重新前向；仅CPU L1，无真实LM/hybrid能力或Evolve。",
       "intake_class": "new_dec2_arxiv_first_publication",
       "schema_version": 1,
@@ -340,8 +340,8 @@
       "local_command": null,
       "evaluation_tier": null,
       "method_source_sha256": "8dacbfd9e1e9346597d6d860ab06eb3b3e005739a5979c5b31cf02cfd60dc14b",
-      "readme_sha256": "49755f900d568b59f2c5dd01fb4913db039eb6e189596e0802ea3fd15fa18308",
-      "english_readme_sha256": "0397fe7c82e85dd81e151e8881ad50f50952cb5baa8860395919a186318d28db",
+      "readme_sha256": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
+      "english_readme_sha256": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
       "summary": "机器人policy harness的七项受控研究和条件化指南；训练seed演化/回归选择后冻结，运行时按失败触发多轮rescue；仅review不把CPU mock当能力。",
       "intake_class": "historical_nov25_v1_recent_official_code_activity_backfill",
       "original_document_date": "2026-11-26",
@@ -451,8 +451,8 @@
       "summary": "弱裁判FP审计与污染预算形成逐项floor/ceiling，经同时区间输出部分序与名次集合，并用可预测下注及e-BH给出A1-conditional admit和A1-free no-go。",
       "fidelity_note": "Independent CPU CP/Hoeffding+Bonferroni/strict-order/rank-set/fixed-predictable-bet/e-BH component. Fixed bets are permitted by Eq8; experimental truncated-Kelly/eB/WSR/maxT are not implemented. A1/A3/A4 flags are caller assertions, not verification. Negative floors preserved; clustered units require pre-specified IDs and valid conditional means, with unequal-cluster weighting caveat. No Agent, semantic judge, contamination estimator, real board measurement or Evolve.",
       "method_source_sha256": "18c9fc0e48acc06922b718be8abcc5a8e3ed327d6e1509c245b7da8bfccc13d9",
-      "readme_sha256": "32d195777ee1245606282c6af7120a4f35bd933542dfc7cfeca1d04f1c939ac7",
-      "english_readme_sha256": "80265836e0c18196c6693d6fa44bf938dd2b08cda3822ca91dc3de8a0e384c1c",
+      "readme_sha256": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
+      "english_readme_sha256": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2612.04061v1",
         "source_location": "Experimental setup/Tables1–3, AppendixB/C; pinned upstream README Reproducing the paper",
@@ -629,8 +629,8 @@
       "fidelity_note": "CPU simplified vanilla-SGD Algorithm1 / Eqs4–8 with caller-supplied true score gradients, independent readout covariance, prompt-specific products and empty-class branch. Diagnostic uses real analytic categorical-policy scores; no LLM model, trait detector, optimizer generalization or RL run.",
       "method_source_sha256": "278a60a6a109235947340587ce47c67f37a3eee67d04be97da8b962ead9ba994",
       "method_source_kind": "fixed_v1_full_html",
-      "readme_sha256": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
-      "english_readme_sha256": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+      "readme_sha256": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee",
+      "english_readme_sha256": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
       "deferral_reason": "完整多模型、多研究臂RL和per-sample梯度采集成本过高，不复现（审查 DONE）；CPU数学核不是能力比较。",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2612.04323v1",
@@ -713,8 +713,8 @@
       "fidelity_note": "CPU author-artifact Final-to-Final Gate2 reanalysis only:48×7 actual published scores, fixed unscaled Ridgeλ=.1, strict in-fold preprocessing, LOMO/LOFO and target masking. No process reconstruction, native/reconstructed bank, Gate1 process validity, neuralIRT, new model rollout or capability comparison.",
       "method_source_sha256": "ea77601e65c49f48e0762a2d474c45ffdd865a22e071d405f0065a5b539f0381",
       "method_source_kind": "fixed_v1_full_pdf",
-      "readme_sha256": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
-      "english_readme_sha256": "64287c4c88fd535690c8f35b906b877e40b07c611ee783702deb98359f07dc18",
+      "readme_sha256": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029",
+      "english_readme_sha256": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
       "deferral_reason": "完整48模型×7环境、闭源API及语义标注矩阵成本过高，不复现（审查 DONE）；小表重分析是独立scope，过程bank不取不伪造。",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2612.04148v1",
@@ -839,8 +839,8 @@
           "local_component_seconds_per_seed_cap": 30
         }
       },
-      "readme_sha256": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
-      "english_readme_sha256": "411d667f280d9c8e0802a70e068e83ed49e0e64e49ee56bf8d79e77c10728cfa",
+      "readme_sha256": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
+      "english_readme_sha256": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
       "raw_run": "docs/research-audits/dec04-latest/raw-cpu.json",
       "browse_topic": [
         "广告与商业决策",
@@ -960,8 +960,8 @@
           "paid_api_calls": 0
         }
       },
-      "readme_sha256": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
-      "english_readme_sha256": "bc18eefad010c5bdc2d6c0ff64d82363538f4e28d8fcba63675f2d34d7fece7d",
+      "readme_sha256": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
+      "english_readme_sha256": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
       "browse_topic": [
         "召回与匹配",
         "招聘匹配与多任务学习"

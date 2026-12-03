@@ -12,7 +12,7 @@
 | 公司 / 作者机构 | 一作 Teun van der Weij；Apollo Research；共同作者机构包括 OpenAI、Anthropic、Redwood Research |
 | 首次公开日期 | **2026-12-02 18:48:01 UTC**，arXiv v1；不是页眉 November 或次日公告 |
 | 原作者代码 | [ApolloResearch/rl-dynamics](https://github.com/ApolloResearch/rl-dynamics/tree/52f5aaf2b2b4080501f7f15cc1ea65ecb3613dae)，固定 commit 52f5aaf2b2b4080501f7f15cc1ea65ecb3613dae；MIT，第三方部分另有许可 |
-| 本地 adapter / key | adapter: null；trait-selection-decomposition |
+| 本地 adapter / key | adapter: null；`trait-selection-decomposition` |
 | 本地复现代码目录 | src/auto_research/post_training/trait_selection_decomposition.py；tests/test_dec04_trait_selection_decomposition.py |
 
 ## 原始论文总结
@@ -36,7 +36,7 @@ flowchart LR
 
 ![TSD 原论文 Figure 6](assets/paper-figure-01.png)
 
-来自[固定 v1 Figure 6](https://arxiv.org/html/2612.04323v1#S3.F6)，原始 PNG 未重绘，版权归原作者，论文 CC BY 4.0。[来源指纹](assets/provenance.json)；完整原图注见 [caption.txt](assets/caption.txt)。图中的示意不是本地测量。
+图片来自[原论文](https://arxiv.org/html/2612.04323v1#S3.F6)的固定 v1 Figure 6，原始 PNG 未重绘，版权归原作者所有，论文 CC BY 4.0。[来源指纹](assets/provenance.json)；完整原图注见 [caption.txt](assets/caption.txt)。图中的示意不是本地测量。
 <!-- paper-figure:end -->
 
 ### 核心公式

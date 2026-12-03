@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3 -->
+<!-- source-sha256: d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029 -->
 
 # CrossIRT: held-out measurement audits beyond leaderboard correlations
 
@@ -14,7 +14,7 @@
 | Authors / institutions | First author Beiduo Chen; MaiNLP, LMU Munich; Tencent Hunyuan AI Data; contribution during a Tencent internship |
 | Original publication | **2026-12-02 16:48:42 UTC**, arXiv v1, not announcement |
 | Author code | [Mckysse/CrossIRT](https://github.com/Mckysse/CrossIRT/tree/c0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db), commit c0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db; Apache-2.0 plus upstream benchmark terms |
-| Local adapter / key | adapter: null; crossirt |
+| Local adapter / key | adapter: null; `crossirt` |
 | Local code | src/auto_research/agent_research/crossirt.py; tests/test_dec04_crossirt.py |
 
 ## Original paper summary
@@ -28,7 +28,7 @@ Heterogeneous agent benchmarks measure different tasks; leaderboard correlation 
 
 ![Original CrossIRT Figure 1](assets/paper-figure-01.png)
 
-[Fixed-v1 PDF page 3](https://arxiv.org/pdf/2612.04148v1#page=3), preserving the complete figure and caption, cropping surrounding text only. No scientific labels or values are edited. Copyright remains with the authors. [Provenance](assets/provenance.json). Not evidence of locally rerunning models.
+Image from the [original paper](https://arxiv.org/pdf/2612.04148v1#page=3), fixed-v1 PDF page 3, preserving the complete figure and caption, cropping surrounding text only. No scientific labels or values are edited. Copyright remains with the original authors. [Provenance](assets/provenance.json). Not evidence of locally rerunning models.
 <!-- paper-figure:end -->
 
 ### Core equations

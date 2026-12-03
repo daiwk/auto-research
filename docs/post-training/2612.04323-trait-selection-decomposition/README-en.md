@@ -1,4 +1,4 @@
-<!-- source-sha256: 4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820 -->
+<!-- source-sha256: 38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee -->
 
 # TSD: a reward gap does not explain trait-rate changes by itself
 
@@ -14,7 +14,7 @@
 | Authors / institutions | First author Teun van der Weij, Apollo Research; coauthor institutions include OpenAI, Anthropic and Redwood Research |
 | Original publication | **2026-12-02 18:48:01 UTC**, arXiv v1, not the November header or announcement |
 | Author code | [ApolloResearch/rl-dynamics](https://github.com/ApolloResearch/rl-dynamics/tree/52f5aaf2b2b4080501f7f15cc1ea65ecb3613dae), commit 52f5aaf2b2b4080501f7f15cc1ea65ecb3613dae; MIT with third-party terms |
-| Local adapter / key | adapter: null; trait-selection-decomposition |
+| Local adapter / key | adapter: null; `trait-selection-decomposition` |
 | Local code | src/auto_research/post_training/trait_selection_decomposition.py; tests/test_dec04_trait_selection_decomposition.py |
 
 ## Original paper summary
@@ -28,7 +28,7 @@ Higher mean reward for a trait does not determine its change after an update. TS
 
 ![Original TSD Figure 6](assets/paper-figure-01.png)
 
-Unchanged original PNG from [fixed-v1 Figure 6](https://arxiv.org/html/2612.04323v1#S3.F6), copyright the authors, paper CC BY 4.0. [Provenance](assets/provenance.json); complete original caption in [caption.txt](assets/caption.txt). The illustration is not local evidence.
+Image from the [original paper](https://arxiv.org/html/2612.04323v1#S3.F6), fixed-v1 Figure 6, preserved as the unchanged original PNG. Copyright remains with the original authors; the paper is CC BY 4.0. [Provenance](assets/provenance.json); complete original caption in [caption.txt](assets/caption.txt). The illustration is not local evidence.
 <!-- paper-figure:end -->
 
 ### Core equations

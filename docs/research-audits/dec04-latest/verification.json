@@ -16,6 +16,7 @@
     "metric_schema": "1319 artifacts audited; zero migrations"
   },
   "preserved_failures": [
+    "First complete remote quality run47162824426:10060passed,18skipped,2failed in425.44s. Both failures were document contracts (standalone backticked method keys and standard original-figure attribution), not algorithms. README wording/format and current-date bilingual/source fingerprints repaired; existing assertions not weakened, matching local delivery regressions added, frozen algorithms/execution evidence unchanged. Initial failed CI log retained privately; final-head CI required.",
     "A symbolic HEAD source argument was rejected before execution; no experiment produced, see execution-attempts.json.",
     "An exact floating-point test oracle initially used decimal .01 rather than published (1-beta2); corrected the oracle without weakening exact assertions or changing the algorithm; private first log retained.",
     "Initial English generation lacked reviewed labels and a standard method heading; original logs retained, parser/assertions not relaxed.",

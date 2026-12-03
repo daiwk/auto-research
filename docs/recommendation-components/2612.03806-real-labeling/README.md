@@ -12,7 +12,7 @@
 | 公司 / 作者机构 | 一作 Yuansu Hao：Harbin Institute of Technology；首页脚注写明工作于 Kuaishou Technology 实习期间完成。其余作者 Yi Lu、Li Wang、Xialong Liu、Peng Jiang 署 Kuaishou Technology；不是 Google 论文 |
 | 原始首次公开日期 | **2026-12-02 13:17:15 UTC**，arXiv v1 |
 | 原作者开源代码 | 固定论文及其链接未找到本方法专属执行代码；MSRD/WANDS 数据仓库、Qwen/其他模型链接不是 REAL 源码，不声称穷尽所有渠道 |
-| 本地 Adapter / 方法键 | `adapter: null`；`recommendation:real-labeling`；无 Evolve 集成 |
+| 本地 Adapter / 方法键 | `adapter: null`；方法键 `real-labeling`（域限定身份 `recommendation:real-labeling`）；无 Evolve 集成 |
 | 本地复现代码目录 | `src/auto_research/reproductions/real_rubric_components.py`；`tests/test_dec04_industrial_components.py`（共享工业核专测） |
 
 ## 原始论文总结

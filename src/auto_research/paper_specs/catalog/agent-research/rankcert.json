@@ -58,8 +58,8 @@
   "summary": "弱裁判FP审计与污染预算形成逐项floor/ceiling，经同时区间输出部分序与名次集合，并用可预测下注及e-BH给出A1-conditional admit和A1-free no-go。",
   "fidelity_note": "Independent CPU CP/Hoeffding+Bonferroni/strict-order/rank-set/fixed-predictable-bet/e-BH component. Fixed bets are permitted by Eq8; experimental truncated-Kelly/eB/WSR/maxT are not implemented. A1/A3/A4 flags are caller assertions, not verification. Negative floors preserved; clustered units require pre-specified IDs and valid conditional means, with unequal-cluster weighting caveat. No Agent, semantic judge, contamination estimator, real board measurement or Evolve.",
   "method_source_sha256": "18c9fc0e48acc06922b718be8abcc5a8e3ed327d6e1509c245b7da8bfccc13d9",
-  "readme_sha256": "32d195777ee1245606282c6af7120a4f35bd933542dfc7cfeca1d04f1c939ac7",
-  "english_readme_sha256": "80265836e0c18196c6693d6fa44bf938dd2b08cda3822ca91dc3de8a0e384c1c",
+  "readme_sha256": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
+  "english_readme_sha256": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
   "cost_assessment": {
     "source": "https://arxiv.org/html/2612.04061v1",
     "source_location": "Experimental setup/Tables1–3, AppendixB/C; pinned upstream README Reproducing the paper",

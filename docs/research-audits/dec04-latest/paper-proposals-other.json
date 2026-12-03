@@ -59,8 +59,8 @@
       "fidelity_note": "CPU simplified vanilla-SGD Algorithm1 / Eqs4–8 with caller-supplied true score gradients, independent readout covariance, prompt-specific products and empty-class branch. Diagnostic uses real analytic categorical-policy scores; no LLM model, trait detector, optimizer generalization or RL run.",
       "method_source_sha256": "278a60a6a109235947340587ce47c67f37a3eee67d04be97da8b962ead9ba994",
       "method_source_kind": "fixed_v1_full_html",
-      "readme_sha256": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820",
-      "english_readme_sha256": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5",
+      "readme_sha256": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee",
+      "english_readme_sha256": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
       "deferral_reason": "完整多模型、多研究臂RL和per-sample梯度采集成本过高，不复现（审查 DONE）；CPU数学核不是能力比较。",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2612.04323v1",
@@ -136,8 +136,8 @@
       "fidelity_note": "CPU author-artifact Final-to-Final Gate2 reanalysis only:48×7 actual published scores, fixed unscaled Ridgeλ=.1, strict in-fold preprocessing, LOMO/LOFO and target masking. No process reconstruction, native/reconstructed bank, Gate1 process validity, neuralIRT, new model rollout or capability comparison.",
       "method_source_sha256": "ea77601e65c49f48e0762a2d474c45ffdd865a22e071d405f0065a5b539f0381",
       "method_source_kind": "fixed_v1_full_pdf",
-      "readme_sha256": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3",
-      "english_readme_sha256": "64287c4c88fd535690c8f35b906b877e40b07c611ee783702deb98359f07dc18",
+      "readme_sha256": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029",
+      "english_readme_sha256": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
       "deferral_reason": "完整48模型×7环境、闭源API及语义标注矩阵成本过高，不复现（审查 DONE）；小表重分析是独立scope，过程bank不取不伪造。",
       "cost_assessment": {
         "source": "https://arxiv.org/html/2612.04148v1",
@@ -255,8 +255,8 @@
           "local_component_seconds_per_seed_cap": 30
         }
       },
-      "readme_sha256": "80f784a57b07ba91463133e060010bfba355ce9eb493d55b685df8f924707658",
-      "english_readme_sha256": "411d667f280d9c8e0802a70e068e83ed49e0e64e49ee56bf8d79e77c10728cfa",
+      "readme_sha256": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
+      "english_readme_sha256": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
       "raw_run": "docs/research-audits/dec04-latest/raw-cpu.json",
       "browse_topic": [
         "广告与商业决策",
@@ -369,8 +369,8 @@
           "paid_api_calls": 0
         }
       },
-      "readme_sha256": "b2d05a4fd330dc1a4d303ad3b731637d09ed9a04ad517737e651eaeb7f5333b1",
-      "english_readme_sha256": "bc18eefad010c5bdc2d6c0ff64d82363538f4e28d8fcba63675f2d34d7fece7d",
+      "readme_sha256": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
+      "english_readme_sha256": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
       "browse_topic": [
         "召回与匹配",
         "招聘匹配与多任务学习"

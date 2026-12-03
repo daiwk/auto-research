@@ -37,7 +37,7 @@ flowchart LR
 
 ![51job 原论文 Figure 1](assets/paper-figure-01.png)
 
-[固定 v1 PDF 第3页](https://arxiv.org/pdf/2612.04106v1#page=3)原图及完整原图注，仅裁掉周围正文，未重绘/改数字，版权归原作者。[来源](assets/provenance.json)。其中 4×H20 是作者训练配置，不是本地资源或执行证据。
+图片来自[原论文](https://arxiv.org/pdf/2612.04106v1#page=3)的固定 v1 PDF 第3页，保留原图及完整原图注，仅裁掉周围正文，未重绘/改数字，版权归原作者所有。[来源](assets/provenance.json)。其中 4×H20 是作者训练配置，不是本地资源或执行证据。
 <!-- paper-figure:end -->
 
 ### 核心公式与训练协议

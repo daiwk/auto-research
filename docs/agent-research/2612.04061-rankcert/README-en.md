@@ -1,6 +1,6 @@
 # RankCert: leaderboard certificates with weak-oracle and contamination budgets
 
-<!-- source-sha256: 32d195777ee1245606282c6af7120a4f35bd933542dfc7cfeca1d04f1c939ac7 -->
+<!-- source-sha256: dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665 -->
 
 [简体中文](README.md)
 
@@ -38,7 +38,7 @@ flowchart LR
 
 [![Original RankCert Figure 2: audit-to-certificate pipeline](assets/paper-figure-01.png)](https://arxiv.org/pdf/2612.04061v1)
 
-Original PNG from the author's [pinned commit](https://github.com/hobezhang816/Rankcert/blob/c80a6d0848b6beb114800120bce8b34042c25e89/code/figures/pipeline.png); copyright remains with its authors. Bytes are unchanged, not cropped from the PDF. All four stages, arrows and admit/no-go qualifications were visually checked. [Provenance, SHA256 and retrieval exceptions](assets/provenance.json). It is not a local capability result.
+Image from the [original paper](https://arxiv.org/pdf/2612.04061v1); copyright belongs to the original authors. The stored bytes come from the original PNG in the author's [pinned commit](https://github.com/hobezhang816/Rankcert/blob/c80a6d0848b6beb114800120bce8b34042c25e89/code/figures/pipeline.png), unchanged and not cropped from the PDF. All four stages, arrows and admit/no-go qualifications were visually checked. [Provenance, SHA256 and retrieval exceptions](assets/provenance.json). It is not a local capability result.
 
 Complete caption paraphrase: the input is a binary outcome matrix for M agents and n tasks. Stage 1 audits passing cells by stratum, giving FP lower bounds u- and upper bounds u+ valid under A1 or a complete audit. Stage 2 converts stale/fresh pass-rate gaps into contamination debit c. Stage 3 constructs floors f=Y(1-u+)-c and ceilings g=Y(1-u-)+v(1-Y), where v credits possibly correct failures. Finite-sample radii and Bonferroni/maxT simultaneity widen these into clean intervals [L,U]. Stage 4 certifies partial orders, rank sets and top-k membership from nonoverlap with family-wise error control; betting e-values feed e-BH admission from floors (needs A1 and independent instances) and reflected A1-free no-go from ceilings. Lower FP bounds deflate ceilings and, with sufficient audit/sample power, may certify conclusions contradicting raw scores. This preserves all caption mechanisms/conditions in paraphrase, not a verbatim quotation or a claim that the local kernel implements every displayed interval method.
 <!-- paper-figure:end -->

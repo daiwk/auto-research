@@ -27,7 +27,7 @@
       }
     },
     "dive/recommendation/retrieval-matching/update/2026-12-04/9": {
-      "source_sha256": "50d107a46ff8a26e689d44e333a0755c33fd7c2d0814aabb3749ebaf247288af",
+      "source_sha256": "c678c0832175ae0ef54bae6866b8aa6bea8b012718c958d0746aedd78aa637a8",
       "reviewed": true,
       "fields": {
         "summary": "Add fixed-v1 REAL, eleven-day production A/B and L1 external-validation bookkeeping; distinguish grading-rule revisions from utility training rewards and preserve data-expansion confounds and terminal high-cost full experiments."
@@ -59,7 +59,7 @@
       }
     },
     "dive/foundation-models/context-and-state/update/2026-12-04/20": {
-      "source_sha256": "ad9cf5d097ddb74521e79bdf283a3231204c75eb508b02df0add797f021bb82d",
+      "source_sha256": "1ef9c56f6ee85bcd9a57ec2b4036582b01797e0cf67ffc80d60c6f14ad81cf33",
       "reviewed": true,
       "fields": {
         "summary": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
@@ -123,7 +123,7 @@
       }
     },
     "dive/agent-research/harness-and-self-improvement/update/2026-12-04/41": {
-      "source_sha256": "5c68495aafe8f4846e83adba15be34a6a7141d94ec6a0bebf1212122d2aae476",
+      "source_sha256": "6580140b91597259aeb28239d548fd29c962598e981e6c50eba5153557b6d140",
       "reviewed": true,
       "fields": {
         "summary": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
@@ -155,7 +155,7 @@
       }
     },
     "dive/agent-research/evaluation-and-reliability/update/2026-12-04/17": {
-      "source_sha256": "8d75447972822a205090e3e3559e39a7bd40590e1b37616edd8c1c781708d8d2",
+      "source_sha256": "d6a76d4045c453074c0809cdaddc6b5c4e1d81547e857012a6280d6abbc61676",
       "reviewed": true,
       "fields": {
         "summary": "Added RankCert, separating audit/contamination certificates for clean population performance from BranchCert's paid-read finite-table certification. A1-free no-go retains A3/A4 and cluster-weighting conditions. Only a CPU CP/Hoeffding/fixed-bet L1 kernel is implemented; full eight-board/judge campaigns are terminally not reproduced for cost, review DONE, with no capability/Evolve promotion."
@@ -219,7 +219,7 @@
       }
     },
     "dive/post-training/policy-optimization/update/2026-12-04/18": {
-      "source_sha256": "6dfd07248de76b1504a28ec7cacc405b71f46d2a76a20ea57ac1e0009f425a4c",
+      "source_sha256": "cc2844daf38bfd22562f05152b98c5cd58a9538089c04d254c36376e95d6efcd",
       "reviewed": true,
       "fields": {
         "summary": "Attributing update pressure is not correcting the training estimator. CPU mathematics and fixed-artifact reanalysis are not model capability evidence."
@@ -251,7 +251,7 @@
       }
     },
     "dive/agent-research/evaluation-and-reliability/update/2026-12-04/18": {
-      "source_sha256": "4ce848a2defb8731ca74def04471de0dd6d5fa7b19a86f5dcc4787dea6921b3d",
+      "source_sha256": "792fb09c488a726725c06ccae890c51961f24be47b784bc2598812c07f24fb8f",
       "reviewed": true,
       "fields": {
         "summary": "Cross-form validity is not an acceptance certificate for self-improvement. CPU mathematics and fixed-artifact reanalysis are not model capability evidence."
@@ -283,7 +283,7 @@
       }
     },
     "dive/recommendation/slates-business-value/update/2026-12-04/5": {
-      "source_sha256": "ce117e96e6e810ee1d1536eed630f8b7dc5e644c812bdc4c529bbd927820cb4a",
+      "source_sha256": "5ec78fc6eaac98caa29a7a7701bd85cdd92125c00168aae0561037d6a79a2ab1",
       "reviewed": true,
       "fields": {
         "summary": "Cycle-debt control differs from ranking-dependency distillation. Preserve production null/negative findings and local evidence boundaries."
@@ -315,7 +315,7 @@
       }
     },
     "dive/recommendation/feedback-multitask-causality/update/2026-12-04/6": {
-      "source_sha256": "45f7478ab6a0e5c1cd848b473bdb3bc2a64697ea5251d41027df9e1cd5b8416f",
+      "source_sha256": "dacc3838e34981047f3f63430f7e4800bca14da70f1e399e4903817f9a00c78a",
       "reviewed": true,
       "fields": {
         "summary": "Post-training task schedules are not expert-gating guarantees of positive transfer. Preserve production null/negative findings and local evidence boundaries."

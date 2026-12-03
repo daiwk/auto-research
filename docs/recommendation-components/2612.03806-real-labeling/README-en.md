@@ -1,6 +1,6 @@
 # REAL: evidence-driven labeling and validation-constrained rubric evolution
 
-<!-- source-sha256: 4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d -->
+<!-- source-sha256: 284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542 -->
 [简体中文](README.md)
 
 > CPU L1 covers only Eq6 confusion-cell selection and Algorithm1 subset selection from external validation results. No knowledge base, LLM analysis/judgment/review or rule generation: not complete REAL labeling capability. Full experiments are too costly: not reproduced, review DONE.
@@ -13,7 +13,7 @@
 | Institutions | First author Yuansu Hao: Harbin Institute of Technology; the first-page footnote says work completed during a Kuaishou Technology internship. Yi Lu, Li Wang, Xialong Liu and Peng Jiang: Kuaishou Technology. Not a Google paper |
 | Original publication | **2026-12-02 13:17:15 UTC**, arXiv v1 |
 | Author code | No paper-specific execution code found in fixed paper/links. MSRD/WANDS datasets and Qwen/other model links are not REAL source. No claim of exhaustive global absence |
-| Local adapter / key | `adapter: null`; `recommendation:real-labeling`; no Evolve |
+| Local adapter / key | `adapter: null`; method key `real-labeling` (domain-qualified identity `recommendation:real-labeling`); no Evolve |
 | Local implementation | `src/auto_research/reproductions/real_rubric_components.py`; `tests/test_dec04_industrial_components.py` (shared industrial-component tests) |
 
 ## Original paper
