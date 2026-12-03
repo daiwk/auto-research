@@ -1,0 +1,49 @@
+model_id,family,coverage_role
+qwen3-max,Alibaba Qwen,dense_anchor
+qwen3.5-flash,Alibaba Qwen,sparse_expansion
+qwen3.5-plus,Alibaba Qwen,sparse_expansion
+qwen3.6-plus,Alibaba Qwen,sparse_expansion
+qwen3.7-plus,Alibaba Qwen,sparse_expansion
+anthropic-claude-4.8,Anthropic Claude,dense_anchor
+anthropic-claude-haiku-4.5,Anthropic Claude,sparse_expansion
+anthropic-claude-4.6,Anthropic Claude,sparse_expansion
+anthropic-claude-4.7,Anthropic Claude,sparse_expansion
+anthropic-claude-sonnet-4.6,Anthropic Claude,sparse_expansion
+GPT-5.2,OpenAI GPT,dense_anchor
+GPT-5,OpenAI GPT,sparse_expansion
+GPT-5.5,OpenAI GPT,sparse_expansion
+GPT-OSS-120B,OpenAI GPT,sparse_expansion
+o4-mini,OpenAI GPT,sparse_expansion
+ERNIE-5.1,Baidu ERNIE,dense_anchor
+ERNIE-5.0-Thinking-Preview,Baidu ERNIE,sparse_expansion
+DeepSeek-v4-Pro,DeepSeek,dense_anchor
+DeepSeek-Chat,DeepSeek,sparse_expansion
+DeepSeek-Reasoner,DeepSeek,sparse_expansion
+DeepSeek-v4-Flash,DeepSeek,sparse_expansion
+Doubao-Seed-2.0-Pro,ByteDance Doubao,dense_anchor
+Doubao-Seed-1.6,ByteDance Doubao,sparse_expansion
+Doubao-Seed-1.6-Flash,ByteDance Doubao,sparse_expansion
+Doubao-Seed-1.6-Thinking,ByteDance Doubao,sparse_expansion
+Doubao-Seed-2.0-Lite,ByteDance Doubao,sparse_expansion
+MiniMax-M3,MiniMax,dense_anchor
+MiniMax-M2.1,MiniMax,sparse_expansion
+MiniMax-M2.5,MiniMax,sparse_expansion
+MiniMax-M2.7,MiniMax,sparse_expansion
+Kimi-K2.6,Moonshot Kimi,dense_anchor
+Kimi-K2.5,Moonshot Kimi,sparse_expansion
+Gemini-3.1-Pro-Preview,Google Gemini,dense_anchor
+Gemini-2.5-Flash,Google Gemini,sparse_expansion
+Gemini-2.5-Pro,Google Gemini,sparse_expansion
+Gemini-3.1-Flash-Lite,Google Gemini,sparse_expansion
+Gemini-3.5-Flash,Google Gemini,sparse_expansion
+Hunyuan-Hy3-Preview,Tencent Hunyuan,dense_anchor
+Grok-4-Fast-Non-Reasoning,xAI Grok,dense_anchor
+Grok-4.20-beta-0309-Non-Reasoning,xAI Grok,sparse_expansion
+Grok-4,xAI Grok,sparse_expansion
+MiMo-v2.5-Pro,Xiaomi MiMo,dense_anchor
+MiMo-v2.5,Xiaomi MiMo,sparse_expansion
+GLM-5.1,Zhipu GLM,dense_anchor
+GLM-4.5,Zhipu GLM,sparse_expansion
+GLM-4.6,Zhipu GLM,sparse_expansion
+GLM-4.7,Zhipu GLM,sparse_expansion
+GLM-5,Zhipu GLM,sparse_expansion
