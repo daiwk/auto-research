@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../2612.04323-trait-selection-decomposition/README.md)（`trait-selection-decomposition`）：行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。
 - 2026-11 · [Decoupled Visual On-Policy Self-Distillation](../2611.40583-add-opd/README.md)（`add-opd`）：视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。
 - 2026-11 · [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../2611.41417-no-reset/README.md)（`no-reset`）：逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11 · [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../2611.41862-sampler-replay/README.md)（`sampler-replay`）：RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。

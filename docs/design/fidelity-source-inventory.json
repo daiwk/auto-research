@@ -11667,6 +11667,40 @@
         "fingerprint": "b29c52465342867a78796daa6a45e7b3ec88ef32a790b486695a203ce20b8560"
       }
     ],
+    "src/auto_research/foundation_models/unwrite.py": [
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "_step",
+        "line": 121,
+        "qualified_name": "UnwriteTracker._step",
+        "expression": "self.forward_calls += 1",
+        "fingerprint": "48d7c9a6a96796c6fae4be11f3a4ed8144a4675e0edbb9ab7a526e1f058b6db9"
+      },
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "advance",
+        "line": 126,
+        "qualified_name": "UnwriteTracker.advance",
+        "expression": "self.tokens += 1",
+        "fingerprint": "1a748fc897cfded760b2f7a1cdcd80ba1073188235016cde2b2a76ac9bac2000"
+      },
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "advance",
+        "line": 131,
+        "qualified_name": "UnwriteTracker.advance",
+        "expression": "row.age += 1",
+        "fingerprint": "3b3168f36fa5ae93da8c600deafdce6e69919be4a8894d09f0ccc26e4eef0b3f"
+      },
+      {
+        "kind": "state_update_not_execution_evidence",
+        "function": "_compress",
+        "line": 140,
+        "qualified_name": "UnwriteTracker._compress",
+        "expression": "self.compressions += 1",
+        "fingerprint": "118903ae477f3701d3791e19c978ed2fdf546f22c29aafa53f4e2cb97e4730b6"
+      }
+    ],
     "src/auto_research/multimodal/benchmarks.py": [
       {
         "kind": "label_access_requires_role_review",

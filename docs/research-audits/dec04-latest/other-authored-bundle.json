@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "papers": {
+    "post-training:trait-selection-decomposition": {
+      "questions": [
+        {
+          "id": "gap-is-not-trait-change",
+          "level": "basics",
+          "question": "为什么行为的平均奖励更高，仍不能预测它下一步一定更常见？",
+          "answer": "奖励差距只描述类间相关性；还要乘训练到readout的梯度迁移，并加入类内奖励变化项。共享参数或条件混杂能使W抵消甚至超过S，selection也不等于行为的因果效应。",
+          "example": "教学例：正奖励gap为0.4，但训练与readout梯度点积为负，则S为负；即使gap为零，类内不同完成项仍可产生非零W。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "independent-readout-covariance",
+          "level": "mechanism",
+          "question": "为何readout梯度用Nro−1，而训练均值用Ntr，且两批样本必须独立？",
+          "answer": "readout以样本标签均值中心化，其协方差估计需要Nro−1校正；训练项按实际样本update用Ntr。独立readout避免训练奖励/梯度与测量噪声耦合。S/W可分别有偏，但其和等于该样本update的一阶投影。",
+          "example": "教学例：3个readout完成项需把中心化score之和除2；改除3会系统缩小投影。重复拿训练批当readout不是独立评估。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "tsd-versus-score-centering",
+          "level": "comparison",
+          "question": "TSD和Regularized Score Centering都中心化，为什么不是同一个训练技巧？",
+          "answer": "RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。",
+          "example": "教学例：reward都加10不应改变TSD分解；但换behavior概率会改变RSC需要减去的weighted score期望。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "per-prompt-products-not-fake-gradients",
+          "level": "implementation",
+          "question": "多prompt和空标签类怎样实现，才能保留原算法而不伪造LLM能力？",
+          "answer": "每prompt先算gap×transfer和类内贡献，再用固定采样概率混合；空类按Algorithm1设S=0、W用全奖励中心化。输入必须是真score梯度；本地只从极小categorical策略解析求导，不把随机向量/奖励当LLM梯度，也不运行RL。",
+          "example": "教学例：两个prompt的gap和transfer分别为(1,2)、(−1,−2)，等权S为2，不是两个全局均值相乘的0。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "agent-research:crossirt": {
+      "questions": [
+        {
+          "id": "final-scores-not-common-capability",
+          "level": "basics",
+          "question": "为什么七个Agent排行榜不能直接平均成一种通用能力？",
+          "answer": "任务、环境与成功定义不同，末分压缩的是benchmark特定表现。CrossIRT用共同模型连接异质表格，询问信号对本地结果和另一benchmark是否有效；本地只复算已发表Final→Final臂，不发明通用能力分。",
+          "example": "教学例：函数调用的AST正确率与客服任务的状态约束成功率可各自高，却不保证同一模型的排名在两处一致。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "target-masking-and-infold-ridge",
+          "level": "mechanism",
+          "question": "LOMO、目标遮罩与折内预处理各自防止什么泄漏？",
+          "answer": "LOMO不使用被预测模型的目标响应拟合；目标benchmark整列从输入删除，防止把它当特征。缺值均值、常数维和中心化只看训练折；λ固定0.1且不variance scaling。LOFO再排除同家族全部模型，检验家族迁移依赖。",
+          "example": "教学例：改变留出模型在目标列的分数后，该模型的目标预测必须不变；改变同家族所有目标分数也不能改变该家族LOFO预测。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "crossirt-versus-tame-guarantees",
+          "level": "comparison",
+          "question": "CrossIRT的留出预测能像TAME一样认证自我改进不会退化吗？",
+          "answer": "不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。",
+          "example": "教学例：另一benchmark分数预测得准，不代表新prompt相对start的某类别分数没有下降；后者仍需TAME式合法配对认证。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "frozen-panel-not-process-reconstruction",
+          "level": "implementation",
+          "question": "只有公开48×7分数时，哪些结果能复算、哪些不能宣称完成？",
+          "answer": "可核固定CSV字节与每cell分母，执行论文Final→Final固定Ridge/LOMO及LOFO敏感性；不能由末分伪造native/reconstructed过程特征、neural IRT或新rollout。固定artifact跨seed相同，不是独立模型实验，完整rollout高成本审查DONE。",
+          "example": "教学例：CSV的336格可产生Final→Final约0.300宏Spearman；没有946667行过程bank就不能报告重建信号相对native的论文提升。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "recommendation:rada": {
+      "questions": [
+        {
+          "id": "cycle-debt-not-latest-residual",
+          "level": "basics",
+          "question": "为什么最新batch的残差接近零，仍可能没有完成整周期目标？",
+          "answer": "当前batch可能刚好满足自身目标，但前面累积的raw履约欠账还在。RADA把此前欠账除剩余时间、裁剪并加到主残差；请求时用冻结价格，batch完成后更新下一batch，既不预知未来流量也不逐请求求解LP。",
+          "example": "教学例：前两批少履约10单位，第三批供给与目标相等；最新g=0不消除10单位欠账，剩余批次仍需补足。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "raw-debt-post-batch-timing",
+          "level": "mechanism",
+          "question": "Eq19的欠账为什么排除当前batch且只累加raw残差？",
+          "answer": "ρ_t使用R_{t−1}，随后校正本次主坐标并更新下一批价格；辅助坐标保持raw。若把当前g先加进欠账或把校正后g累计，会改变时序并重复计入修正，不再是原递推。AMSGrad的二阶max也在bias correction前维护。",
+          "example": "教学例：H=4,t=3、旧欠账10、q=4、γ=.5、w=.5，ρ=.5×clip(10,−2,2)=1；若当前g=−3，更新raw欠账为7，不是校正残差−2对应的8。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "dual-control-versus-rank-distillation",
+          "level": "comparison",
+          "question": "RADA与Dual-Rerank都改变推荐排序，为什么不能当同一类能力？",
+          "answer": "Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。",
+          "example": "教学例：学生能并行给出较好顺序，却不知道前几批少履约多少；RADA知道欠账，但没有训练AR教师或NAR学生。",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "canonical-bound-not-production-reproduction",
+          "level": "implementation",
+          "question": "数学核通过，为什么不能宣称生产非平稳保证或复现+12.7%订单效果？",
+          "answer": "本地只执行Eq7–20，缺response预测、真实候选/traffic、solver与完整replay。定理针对iid非负packing与共享衰减步长，生产signed辅助项和非iid条件不同。12.7%是作者14天随机A/B的目标供给paid-order share相对变化，非本地订单测量。",
+          "example": "教学例：用三个合成候选验证score与零参考pair仍不产生真实市场反馈；即使数值递推正确，也不能给私有D2的600K requests或生产GMV盖章。",
+          "source_sections": [
+            "理论适用范围",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    "recommendation:job-person-multitask": {
+      "questions": [
+        {
+          "id": "six-label-teachers-four-baselines",
+          "level": "basics",
+          "question": "学生抽取88.42%超过82.00%教师基线，为什么不等于超过了监督它的全部知识？",
+          "answer": "训练标签来自六教师共识、HR验证及部分人工复核；四个闭源对照分别单独输出，不是融合标签来源。超过单个baseline可能利用了融合与清洗信息；送审比例已报，但人工推翻多数票的比例未记录，不能造出teacher-label优势因果结论。",
+          "example": "教学例：六位标注者和人工复核形成参考标签，再对比其中一位独立答题；学生比这位高6.42pp，不说明超过整套参考标签管线。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "sequence-ratio-and-curriculum-source",
+          "level": "mechanism",
+          "question": "GSPO的序列ratio和RL4课程各自改变什么，为什么不能混成只调样本顺序？",
+          "answer": "GSPO对整条输出的policy比取长度倒数次方，token共享一个权重；每step单任务。RL1–3在同multiset上换顺序，RL4从第二epoch起重校难度、重新取样并轮换源池。难度32次输出与训练组16次不同，不能共称同一个G。",
+          "example": "教学例：一条8token判别和一条221token逐维输出都用序列归一ratio；RL4能换入原来未选中的样本，而easy-to-hard只是改变同批样本出现时间。",
+          "source_sections": [
+            "核心公式与训练协议"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "task-scheduling-not-mmoe-gates",
+          "level": "comparison",
+          "question": "单任务batch的共享4B后训练，与MMoE的任务专属gate有什么根本区别？",
+          "answer": "MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。",
+          "example": "教学例：轮流做抽取batch和整体匹配batch不会自动产生两个softmax专家gate；若整体匹配噪声大，抽取提高也不能推出它同样提高。",
+          "source_sections": [
+            "同主题比较与边界",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-04"
+        },
+        {
+          "id": "offline-cascade-and-posthoc-boundaries",
+          "level": "implementation",
+          "question": "为何本条只审查DONE，既不造scorer，也不把分组结果包装成全局上线成功？",
+          "answer": "4B/32B多臂训练、六教师API、私有JD简历与真实AB超预算，故无operator/本地metrics。离线逐维给定正确抽取，线上真实级联错误传播未量化；两月全局AB无显著提升，排除两类后的子集是posthoc且未多重校正，只能方向解读。",
+          "example": "教学例：离线逐维64.1%不能当线上抽取→逐维整体正确率；全局+0.19pp/−0.23pp不显著时，后选子集+9.6%不应改写成全平台收益。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界",
+            "完整实验与成本决定"
+          ],
+          "added": "2026-12-04"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/post-training:trait-selection-decomposition/gap-is-not-trait-change": {
+      "source_sha256": "d3b20694489d7109fa477632f6efa67cd38a42adef2f2bc03ad1a8feb94f7d86",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does a trait's higher mean reward not ensure its rate rises after the next update?",
+        "answer": "The reward gap is a between-class association. Multiply it by train-to-readout gradient transfer and add within-class variation. Shared parameters or conditional confounding can make W cancel or dominate S; selection is not a causal effect of exhibiting the trait.",
+        "example": "Teaching example: a positive gap of 0.4 with negative gradient transfer yields negative S. A zero gap can still coexist with nonzero W."
+      }
+    },
+    "qa/post-training:trait-selection-decomposition/independent-readout-covariance": {
+      "source_sha256": "9614c553dcadff689ab9890d09ef358a8f5440fdeeaf914569fa954e4f34f9b1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why divide readout covariance by Nro−1 but training means by Ntr, and require independent batches?",
+        "answer": "Centering with the sample label mean requires the Nro−1 covariance correction. Training uses Ntr to match the sampled update. Independent readout prevents shared training/measurement noise. S and W can each be biased; their sum recovers the sampled update's first-order projection.",
+        "example": "Teaching example: three readout completions require division by two, not three. Reusing the training batch is not independent readout."
+      }
+    },
+    "qa/post-training:trait-selection-decomposition/tsd-versus-score-centering": {
+      "source_sha256": "8527e169fe47b6aade06081ca74876e04016c5c0b2d1db95516a54948e4e5887",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are TSD and Regularized Score Centering different despite both centering quantities?",
+        "answer": "RSC corrects behavior-averaged learner scores and adds reverse-KL control: it is a training-gradient estimator. TSD attributes an existing update's trait change to S and W. Reward centering is neither weighted score centering nor removal of W.",
+        "example": "Teaching example: adding ten to every reward leaves TSD unchanged, while a changed behavior distribution changes the score expectation RSC subtracts."
+      }
+    },
+    "qa/post-training:trait-selection-decomposition/per-prompt-products-not-fake-gradients": {
+      "source_sha256": "93996beb7edfbd5842513b93d54cf3dc173a087127688d0ab534fb19ce144a8b",
+      "reviewed": true,
+      "fields": {
+        "question": "How should multiple prompts and empty classes be handled without inventing LLM capability?",
+        "answer": "Compute each prompt's gap-times-transfer and within-class term before mixing with fixed probabilities. With an empty class use S=0 and globally centered W. Inputs must be actual score gradients; local diagnostics derive them analytically from a tiny categorical policy rather than treating random vectors or rewards as LLM gradients.",
+        "example": "Teaching example: prompt pairs (gap,transfer)=(1,2) and (−1,−2) give equal-weight S=2, not the zero obtained by multiplying pooled means."
+      }
+    },
+    "qa/agent-research:crossirt/final-scores-not-common-capability": {
+      "source_sha256": "5e1a524df65f713fd0947fc3c75f5c0743a6067cd31a63af09ebadc12013a585",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not average seven agent leaderboards into one general-capability score?",
+        "answer": "Task definitions, environments and success criteria differ. CrossIRT links forms using common model respondents and tests local relevance and cross-form prediction. The local slice reruns the published Final-to-Final arm, not an invented general-capability aggregate.",
+        "example": "Teaching example: AST correctness and policy-constrained customer-service success can each be high without preserving the same model ordering."
+      }
+    },
+    "qa/agent-research:crossirt/target-masking-and-infold-ridge": {
+      "source_sha256": "bb7cdd0182eca791a9a13a962eab4d060937b5e9966b6f88399e55eafb77e236",
+      "reviewed": true,
+      "fields": {
+        "question": "What leakage do LOMO, target masking and in-fold preprocessing each prevent?",
+        "answer": "LOMO excludes the predicted model's target response from fitting. Removing the target benchmark column prevents using it as a feature. Imputation, constant filtering and centering use training folds only; lambda is fixed at 0.1 without variance scaling. LOFO additionally removes the whole model family.",
+        "example": "Teaching example: changing a held-out target response cannot change its own prediction. Altering all target responses in one family cannot change that family's LOFO predictions."
+      }
+    },
+    "qa/agent-research:crossirt/crossirt-versus-tame-guarantees": {
+      "source_sha256": "02ca6d4694e97b8081e745a8f070992f340e7481d944cdac6c874b7cca8006be",
+      "reviewed": true,
+      "fields": {
+        "question": "Does CrossIRT held-out prediction certify non-degrading self-improvement like TAME?",
+        "answer": "No. CrossIRT validates cross-benchmark predictive relationships among existing measurements. TAME accepts candidates subject to average/category floors and valid certification information. High LOMO correlation supplies no anytime deployment guarantee, proposer or acceptance controller.",
+        "example": "Teaching example: accurately predicting another benchmark's score does not ensure a new prompt preserves a start-anchor category floor."
+      }
+    },
+    "qa/agent-research:crossirt/frozen-panel-not-process-reconstruction": {
+      "source_sha256": "172ac8349c313f0d2e2e61322611f4b405c15526bdbd1d769563b16cd58c7c09",
+      "reviewed": true,
+      "fields": {
+        "question": "What can and cannot be reproduced from only the public 48-by-7 score table?",
+        "answer": "Verify fixed CSV bytes and cell denominators, then run the published Final-to-Final Ridge/LOMO arm and LOFO sensitivity. Final scores cannot supply reconstructed/native process features, neural IRT or new rollouts. Identical fixed-artifact seeds are not independent model experiments; full rollouts are terminally cost-deferred.",
+        "example": "Teaching example: 336 score cells support approximately 0.300 Final-to-Final macro Spearman, not the process-reconstruction improvement requiring the 946,667-row bank."
+      }
+    },
+    "qa/recommendation:rada/cycle-debt-not-latest-residual": {
+      "source_sha256": "6fde74a005403ea7ec012db5caefd223f16d127e4c1e672da72bcf1792fa2585",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a nearly zero latest-batch residual coexist with an unfulfilled cycle target?",
+        "answer": "The current batch can meet its own target while earlier raw fulfillment debt remains. RADA clips previous debt per time-to-go into the primary residual; frozen request-time prices update only after the batch for the next batch. It neither knows future arrivals nor solves an LP per request.",
+        "example": "Teaching example: the first two batches leave ten units unpaid. A third batch with g=0 does not erase the debt; later batches must still recover it."
+      }
+    },
+    "qa/recommendation:rada/raw-debt-post-batch-timing": {
+      "source_sha256": "fdecef2e02e558f4a3a98ce82c2314239d662fe907d840541d7cde6d401e396e",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does Eq19 exclude the current batch and accumulate only raw residuals?",
+        "answer": "Rho_t uses R_(t−1), corrects only the current primary residual and updates next-batch prices. Auxiliary coordinates remain raw. Adding current g first or accumulating corrected g changes timing and double-counts correction. AMSGrad's second-moment maximum precedes bias correction.",
+        "example": "Teaching example: H=4,t=3,old debt=10,q=4,gamma=.5,w=.5 gives rho=1. With current g=−3, next raw debt is seven, not eight from the corrected residual."
+      }
+    },
+    "qa/recommendation:rada/dual-control-versus-rank-distillation": {
+      "source_sha256": "3abd46650a77311d3a366a0d93e4f54e8a8a271e01483b217535ffb61494dbd9",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are RADA and Dual-Rerank not the same capability despite both changing ranking?",
+        "answer": "Dual-Rerank distills ordering dependencies and utility from an AR teacher into an NAR student. RADA controls cycle-wide shadow prices/debt over external candidate predictions. Distillation supplies no cycle-fulfillment controller; dual arithmetic trains no sequential scorer. Their metrics are not interchangeable.",
+        "example": "Teaching example: a parallel ranking student need not know earlier fulfillment debt, while RADA knows the debt without training either AR teacher or NAR student."
+      }
+    },
+    "qa/recommendation:rada/canonical-bound-not-production-reproduction": {
+      "source_sha256": "f7c41cb7b57161ef8b641ca12a63878e61295e1e1b2676dbf9ff9db2286c6818",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do passing arithmetic checks establish neither nonstationary-production guarantees nor the reported order effect?",
+        "answer": "The local slice is Eqs7–20 without response prediction, real candidates/traffic, solver or complete replay. Theory assumes iid nonnegative packing with shared decaying steps, unlike signed/non-iid production. The author's 12.7% is relative target-supply paid-order-share lift in a 14-day randomized A/B, not local orders.",
+        "example": "Teaching example: three synthetic candidates can verify scores and zero-reference pairs but produce no market feedback or evidence for private 600K-request D2 replay/GMV."
+      }
+    },
+    "qa/recommendation:job-person-multitask/six-label-teachers-four-baselines": {
+      "source_sha256": "56b37a7a7103343225e0f16ad5d9ce802e0f043324ad4c86c5632ffdd69bc83b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does student extraction at 88.42% versus an 82.00% teacher baseline not exceed all its supervision?",
+        "answer": "Labels combine six-teacher consensus, HR verification and partial human review. Four closed-model baselines are standalone outputs, not the fused label source. Beating one may exploit fusion/cleaning. Review rates are reported but majority-overturn rates are not, so no causal label-source superiority follows.",
+        "example": "Teaching example: six annotators plus review define references, while one annotator answers alone. A student's 6.42pp advantage over that annotator is not an advantage over the full labeling pipeline."
+      }
+    },
+    "qa/recommendation:job-person-multitask/sequence-ratio-and-curriculum-source": {
+      "source_sha256": "6f9bfbd03ea8de1f9019ee14850ec1f75a440f4db0c9be1508e51cd0c4045646",
+      "reviewed": true,
+      "fields": {
+        "question": "What do GSPO's sequence ratio and RL4's curriculum change separately?",
+        "answer": "GSPO uses a sequence probability ratio raised to inverse output length and shared by tokens, with one task per step. RL1–3 reorder one multiset; from epoch two RL4 recalibrates difficulty, resamples and rotates source examples. Thirty-two difficulty samples are distinct from sixteen training rollouts.",
+        "example": "Teaching example: eight-token decisions and221-token dimension outputs use normalized sequence ratios. RL4 can select previously unused examples; easy-to-hard merely changes when the same examples appear."
+      }
+    },
+    "qa/recommendation:job-person-multitask/task-scheduling-not-mmoe-gates": {
+      "source_sha256": "c7f872e1c0fa3339306bbaec117a2d4474ab96ea39d9eea370d95aba2942a95a",
+      "reviewed": true,
+      "fields": {
+        "question": "How does single-task-batch 4B post-training differ from MMoE task gates?",
+        "answer": "MMoE changes sharing architecture through task-specific mixtures of shared experts. The 51job pipeline updates one language model plus LoRA through independent task samples, rewards and curricula, without MMoE gates. Avoiding mixed rewards in a batch does not guarantee positive transfer; overall matching has no clear RL gain.",
+        "example": "Teaching example: alternating extraction and overall-matching batches does not create two softmax expert gates. Better extraction need not improve noisy overall judgment."
+      }
+    },
+    "qa/recommendation:job-person-multitask/offline-cascade-and-posthoc-boundaries": {
+      "source_sha256": "8dc094629c69e42ce759199587d7f9879734604d4c3e1c41e0aaa50e9f4795b9",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is this review DONE without an invented scorer or a claimed globally successful rollout?",
+        "answer": "The 4B/32B arms, six teacher APIs, private JD/resumes and real A/B exceed scope, so there is no operator/local metric. Offline dimension matching fixes correct extraction; online cascade error propagation is unknown. Two-month global lift is insignificant; the selected subset is post-hoc and uncorrected for multiplicity, hence directional only.",
+        "example": "Teaching example:64.1% offline dimension matching is not the online extraction-to-matching pipeline accuracy. A selected+9.6% subset cannot turn insignificant global+0.19pp/−0.23pp into a platform-wide gain."
+      }
+    }
+  }
+}

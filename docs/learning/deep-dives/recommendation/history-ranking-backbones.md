@@ -7,7 +7,7 @@ hide:
 
 # DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？
 
-[搜广推](../index.md) · 更新 2026-12-01 · 80 篇主题资料 / 12 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-04 · 81 篇主题资料 / 13 篇重点对照
 
 比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。
 
@@ -37,6 +37,7 @@ hide:
 | [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../../recommendation-components/2511.21095-tesr/README.md) · [原始来源](https://arxiv.org/abs/2511.21095v3)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与资源决定 | 保留生产双塔，按action精确ID与候选到共享history的HSTU交互互补，以请求级复用/fusedkernel/AOT实现ESR服务；本地只读审查。 | SIM先搜索相关子历史减少精建模输入；TESR复用候选无关history编码并优化候选相关执行。共享K/V不消除NLd算术，模型核QPS下降与服务QPS上升可同时发生。 |
 | [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../../recommendation-components/2611.40289-omniprerank/README.md) · [原始来源](https://arxiv.org/abs/2611.40289v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
 | [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [原始来源](https://arxiv.org/abs/2611.40710v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 每个view的FFN权重分解为中心乘相对offset，训练时共享中心以耦合view更新，服务前精确折叠为独立FFN；本地实现GELU前向、有限SGD恒等式与Adagrad后折叠。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
+| [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../../recommendation-components/2612.00834-moira/README.md) · [原始来源](https://arxiv.org/abs/2612.00834v1)<br>章节：核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界 | 用场景gate、每token独立投影、初始化固定元素采样和每层专用prefix保留场景信号；Moira额外按历史广告位R/Q分层full/lite服务。本地仅Eq2–6及价值/容量算术L1核。 | RankMixer的head/token重排与ReLU专家稀疏化不同于固定元素采样；Moira的价值路由又是服务层机制。架构、省算力和商业增益须分开验证，既有RankMixer训练结果不能替代本篇完整模型或12天AB。 |
 
 </div>
 
@@ -95,6 +96,12 @@ OneTransV2统一输入和主干建模，OmniPreRank解决粗精排截断后的�
 RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享center、通过offset保留差异，最后折叠回同一类独立FFN。因此前向等价不表示训练等价：view梯度会经center影响其他view，而且有限SGD展开有二阶交叉项。Adagrad的状态又不同，不能挪用SGD公式冒称准确更新。局部GELU与折叠测试只证明算子约束；作者线上p<.20业务门槛、非p<.05及Taobao-UB回退必须保留，不能从形式耦合推断能力必胜。
 
 对照来源：[cc-rankmixer](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
+
+### 区分表征稀疏性、服务容量与商业价值
+
+RankMixer通过无参数head/token重排与独立PFFN提高特征交互效率，Sparse版本另有ReLU专家激活和dense-training/sparse-inference。MoMixer的稀疏性则来自初始化固定、行内无放回的元素索引，不同行可共享元素；场景gate和独立ep prefix表为稀疏场景保留路径。Moira再按过去30天广告位R/Q和请求量分层，把100M full只用于20%请求，35M lite服务其余请求；两分支仍都训练全样本。资源+11.7%来自请求加权QPS倒数，不能用参数加权或流量加权GMV代替。overall+1.96%还含未分层GD且无公开p值。本地只有算子/容量核，不证明已训练完整MoMixer、真实服务收益或GPU性能。
+
+对照来源：[moira](../../../recommendation-components/2612.00834-moira/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -200,9 +207,23 @@ RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享c
 
     对照来源：[cc-rankmixer](../../../recommendation-components/2611.40710-cc-rankmixer/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
 
+### 固定稀疏token采样、稀疏专家和价值分层路由都叫省算力，能否共用同一个收益结论？ {#cross-cross-dec04-moira-sparsity-routing}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能。它们改变的分别是输入元素连接、激活专家集合和请求选择的服务分支。Moira的QPS容量算术与作者12天GMV来自完整系统，不能由任何单个L1采样或门控检查推导；RankMixer本地训练消融也不是同预算下的Moira实验。
+
+    **教学例子：** 教学例：固定索引使两个token都读取源元素0仍合法；路由只把高价值请求交full也不意味着内部用了ReLU experts。即便两者都减少某种计算，服务QPS与GMV仍需独立测量。
+
+    对照来源：[moira](../../../recommendation-components/2612.00834-moira/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-04** · 新增腾讯Moira，将场景显式路径/固定稀疏元素混合与RankMixer专家稀疏及价值分层服务区分；保留20/80是请求路由、overall含GD、QPS倒数资源计算和未报p值等边界。只交CPU L1组件，完整私有分布式训练/生产矩阵成本过高不复现（审查DONE），不晋级模型或Evolve能力。
+
+涉及：[moira](../../../recommendation-components/2612.00834-moira/README.md) · [rankmixer](../../../reproductions/2507.15551-rankmixer/README.md)
 
 **2026-12-01** · 补入cc-rankmixer原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。
 
@@ -240,7 +261,7 @@ RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享c
 
 覆盖 73 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 80 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 81 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -324,6 +345,7 @@ RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享c
 - [TESR: Target-Aware Early-Stage Ranking through Model–Serving Co-Design](../../../recommendation-components/2511.21095-tesr/README.md)
 - [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../../recommendation-components/2611.40289-omniprerank/README.md)
 - [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../../recommendation-components/2611.40710-cc-rankmixer/README.md)
+- [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../../recommendation-components/2612.00834-moira/README.md)
 
 </details>
 

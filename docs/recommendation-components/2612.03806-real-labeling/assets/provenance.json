@@ -1,0 +1,18 @@
+{
+  "figure": "Fig. 1.",
+  "source_url": "https://arxiv.org/pdf/2612.03806v1#page=5",
+  "source_sha256": "509f1166f796fb3a459201ad8a32bfc419539c3936f02cb078031d4c408b0331",
+  "page": 5,
+  "clip_points": [
+    45,
+    50,
+    568,
+    360
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "6ef40df6b24545f697ff8a4898b662e5697a00b54049f3c74ecb6754bf98ea02",
+  "caption": "Fig. 1. Overview of the REAL framework. (a) The Judge Agent uses query intent, item context, and the applicable rubric to make an initial relevance judgment.\n(b) Selective counterfactual verification reviews low-confidence judgments by checking evidence for alternative labels. (c) Feedback from annotation errors\nguides rubric revisions, which REAL evaluates before adopting them for subsequent batches. Annotation results are used for training the downstream relevance\nmodel.",
+  "extraction": "direct_rendered_original_pdf_figure_and_complete_caption",
+  "visual_review": "verified_2026-12-04",
+  "visual_review_note": "All three panels, arrows and complete Fig.1 caption inspected at delivered resolution; no clipping or scientific edits."
+}

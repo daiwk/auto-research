@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:rankcert/pass-rate-is-not-clean-rate": {
+      "source_sha256": "b794ddf1163e9ba586cfb4898e69949232131eeb52c6990ad1977be32724ac29",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a high pass rate with a narrow interval still fail to establish better clean ability?",
+        "answer": "A narrow interval addresses sampling error only. Passing outputs may be semantically wrong and public tasks contaminated. RankCert propagates audit/bias budgets to clean intervals and abstains on unsupported close comparisons.",
+        "example": "Teaching example: 90% passes with 10% false positives among passes contribute about 81% semantic passes, potentially below an 85% model without such errors. These are hypothetical numbers, not Agent measurements."
+      }
+    },
+    "qa/agent-research:rankcert/a1-free-is-not-assumption-free": {
+      "source_sha256": "e927b3a62ec5675041b9a7be28fd70afe9b5998742c702880a5bf6a768c2556b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is no-go A1-free while admission needs A1?",
+        "answer": "Admission debits floors with u+; if that only bounds detected errors, the floor may still over-credit, requiring A1. No-go deflates ceilings with u-: undetected errors lower true correctness further. It still needs A3's failure ceiling and A4's conditional mean/fixed-order conditions.",
+        "example": "Teaching example: mean Y=.6, u-=.2 and v=0 give mean ceiling .48. Additional missed errors lower true correctness. Certifying below .5 still requires finite-sample radii or betting, not just the .48 calculation."
+      }
+    },
+    "qa/agent-research:rankcert/rankcert-versus-branchcert": {
+      "source_sha256": "48e5a456c4131c3ae50f771753c5efb88db65f7c8335699215216932b494daf0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does BranchCert's anytime certificate not replace RankCert?",
+        "answer": "BranchCert certifies total differences on a fixed finite score table and shares paid parent cells. RankCert targets unknown clean population performance under weak-oracle/contamination bias, controlling ordering and selection separately. A without-replacement order does not establish audit completeness or valid ceilings.",
+        "example": "Teaching example: reading a fixed table may establish that A passes two more tasks than B without revealing how many passes are false positives. Clean-interval methods do not automatically save shared-parent reading costs either."
+      }
+    },
+    "qa/agent-research:rankcert/cluster-and-component-contract": {
+      "source_sha256": "161f1520db175aadddb045379fb4bdbbb56442a24779a448a177eae2cce768dc",
+      "reviewed": true,
+      "fields": {
+        "question": "Do a True A1 flag and treating same-repository tasks as independent establish valid deployment certificates?",
+        "answer": "No. Flags are caller assertions, not validation of audit/bias budgets. e-BH permits dependence across agents, not arbitrary within-agent task dependence. Independent units or pre-specified clusters need the stated conditional means. Equal weighting of unequal clusters also changes the target. The local kernel is CP/Hoeffding/fixed betting only; full judging campaigns are not reproduced for cost.",
+        "example": "Teaching example: 100 near-duplicate same-repository tasks may form only 5 independent clusters, yielding 5 betting units rather than 100. This negative control does not remeasure Agent correctness."
+      }
+    },
+    "qa/recommendation:moira/moira-not-only-larger-momixer": {
+      "source_sha256": "285b226ad712486265e659e75b9eeec46e4694f2fde52dd9618d4c83a78cb533",
+      "reviewed": true,
+      "fields": {
+        "question": "Is Moira merely one MoMixer expanded to100M parameters?",
+        "answer": "No. MoMixer supplies scenario gates, fixed sparse token mixing and per-layer prefixes. Moira also jointly trains shared-embedding full/lite branches and routes requests by a slot's past R/Q value. Both branches train on all samples rather than isolated value tiers.",
+        "example": "Teaching example: when a slot moves from low to high value, the full branch has not been deprived of its earlier training samples. Only online routing changes. This is not a locally implemented service."
+      }
+    },
+    "qa/recommendation:moira/fixed-sparse-indices-and-dedicated-prefix": {
+      "source_sha256": "15224512d0ad613240995b0e0fb3c751af165c64ec61c3c0c2b18ba8b9b592b7",
+      "reviewed": true,
+      "fields": {
+        "question": "Does without-replacement sampling require different output tokens to use disjoint source elements?",
+        "answer": "No. Each output token independently samples its fixed indices once at initialization, without replacement within its own row. Different rows may select the same element, and forwards do not resample. Prefixes use a dedicated e_p table distinct from e_g, with D_p+D_m=D.",
+        "example": "Teaching example: from8 flattened elements, token1 selecting[0,3] and token2 selecting[0,6] is valid; one token selecting[0,0] is not. Sharing source0 is not expert routing."
+      }
+    },
+    "qa/recommendation:moira/resource-cost-needs-qps-not-parameter-mix": {
+      "source_sha256": "4ed085cb4cabd5de7b0ae405443477b58558eb4e8ebe5b5e37747e53bb8a1d8f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does20%*100M+80%*35M not explain the11.7% serving-resource increase?",
+        "answer": "For fixed demand, resources depend on per-instance capacity. Full/lite relative QPS is.4582/1.175, so the resource ratio is.2/.4582+.8/1.175, about1.117. Parameters, FLOPs and QPS differ, and FP32-to-FP16 inference also affects throughput. RankMixer expert sparsity and Moira value-tier routing are distinct mechanisms.",
+        "example": "Teaching example: equal-parameter branches with half/double QPS serving equal request shares require.5/.5+.5/2=1.25 times resources; equal parameters do not imply ratio1."
+      }
+    },
+    "qa/recommendation:moira/overall-gmv-and-local-slice-boundaries": {
+      "source_sha256": "458912013a91959ce2872d820397a26fb06127296a0e489f999ce3b38eb070d9",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the CPU formula kernel and20/80 request routing reproduce overall GMV+1.96%?",
+        "answer": "No. Overall includes untiered GD contract ads, and revenue weights differ from request weights.20/80 is full/lite routing inside Moira, not A/B arm allocation. The kernel lacks PFFN training, dual branches and serving; R/Q does not verify past30-day inputs. The12-day A/B result is author production evidence with no reported p-value; the full private campaign is not reproduced for cost.",
+        "example": "Teaching example:.2*2.64%+.8*.64%=1.04% does not contradict1.96% overall, because revenue weights differ and GD is included. Recalculating capacity1.117 generates no conversion prediction."
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@ hide:
 
 # 学习信号、多任务与反馈偏差
 
-[搜广推](index.md) / 160 个问题 · 40 篇论文
+[搜广推](index.md) / 164 个问题 · 41 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">160 个问题 · 40 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">164 个问题 · 41 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:job-person-multitask" data-paper-title="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning 搜广推与 LLM 应用 51job, Inc., Shanghai, China 2026-12-02 简历筛选需一分钟内完成，广告邀请的近线全候选处理约十分钟；长 CoT 无法满足吞吐。作者以一个 Qwen3-4B 加共享 LoRA 服务 JD 维度抽取、逐维匹配和整体匹配，先 SFT cold-start，再 GSPO RL。三任务训练样本彼此独立；离线逐维评测固定经核验的正确抽取输入，不是端到端评测。线上抽取→逐维匹配确实级联，但原文没有量化上游抽取错误的传播，不能把离线分数当作该级联表现。训练标签来自六教师 CoT 标注、投票及部分人工复核/HR 标签； 完整复现成本过高，不复现（审查 DONE）；未运行任何实验，不生成虚假零指标。review_only / deferred_high_cost：只审查方法与生产证据，未实现 operator、训练、评分器或本地指标。完整复现成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。仅 review-only，无执行入口、合成 scorer、外部 API、私有 JD/简历或本地结果。不会用题目答案/固定 teacher 标签夹具冒充三任务能力，不把 GSPO 公式单测宣传为工业后训练复现。  招聘多任务匹配 SFT与GSPO课程 线上异质效应 搜广推 学习信号、多任务与反馈偏差 学生抽取88.42%超过82.00%教师基线，为什么不等于超过了监督它的全部知识？ 训练标签来自六教师共识、HR验证及部分人工复核；四个闭源对照分别单独输出，不是融合标签来源。超过单个baseline可能利用了融合与清洗信息；送审比例已报，但人工推翻多数票的比例未记录，不能造出teacher-label优势因果结论。 教学例：六位标注者和人工复核形成参考标签，再对比其中一位独立答题；学生比这位高6.42pp，不说明超过整套参考标签管线。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-job-person-multitask-2bae3528" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-be7d61147aec7c15">学生抽取88.42%超过82.00%教师基线，为什么不等于超过了监督它的全部知识？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ajob-person-multitask">Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · 51job, Inc., Shanghai, China</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>训练标签来自六教师共识、HR验证及部分人工复核；四个闭源对照分别单独输出，不是融合标签来源。超过单个baseline可能利用了融合与清洗信息；送审比例已报，但人工推翻多数票的比例未记录，不能造出teacher-label优势因果结论。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：六位标注者和人工复核形成参考标签，再对比其中一位独立答题；学生比这位高6.42pp，不说明超过整套参考标签管线。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04106v1">原论文</a> · <a href="../../../../recommendation-components/2612.04106-job-person-multitask/">实现解读</a> · <a href="#qa-be7d61147aec7c15">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:job-person-multitask" data-paper-title="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning 搜广推与 LLM 应用 51job, Inc., Shanghai, China 2026-12-02 简历筛选需一分钟内完成，广告邀请的近线全候选处理约十分钟；长 CoT 无法满足吞吐。作者以一个 Qwen3-4B 加共享 LoRA 服务 JD 维度抽取、逐维匹配和整体匹配，先 SFT cold-start，再 GSPO RL。三任务训练样本彼此独立；离线逐维评测固定经核验的正确抽取输入，不是端到端评测。线上抽取→逐维匹配确实级联，但原文没有量化上游抽取错误的传播，不能把离线分数当作该级联表现。训练标签来自六教师 CoT 标注、投票及部分人工复核/HR 标签； 完整复现成本过高，不复现（审查 DONE）；未运行任何实验，不生成虚假零指标。review_only / deferred_high_cost：只审查方法与生产证据，未实现 operator、训练、评分器或本地指标。完整复现成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。仅 review-only，无执行入口、合成 scorer、外部 API、私有 JD/简历或本地结果。不会用题目答案/固定 teacher 标签夹具冒充三任务能力，不把 GSPO 公式单测宣传为工业后训练复现。  招聘多任务匹配 SFT与GSPO课程 线上异质效应 搜广推 学习信号、多任务与反馈偏差 GSPO的序列ratio和RL4课程各自改变什么，为什么不能混成只调样本顺序？ GSPO对整条输出的policy比取长度倒数次方，token共享一个权重；每step单任务。RL1–3在同multiset上换顺序，RL4从第二epoch起重校难度、重新取样并轮换源池。难度32次输出与训练组16次不同，不能共称同一个G。 教学例：一条8token判别和一条221token逐维输出都用序列归一ratio；RL4能换入原来未选中的样本，而easy-to-hard只是改变同批样本出现时间。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-692bebc999e68b7e">GSPO的序列ratio和RL4课程各自改变什么，为什么不能混成只调样本顺序？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ajob-person-multitask">Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · 51job, Inc., Shanghai, China</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>GSPO对整条输出的policy比取长度倒数次方，token共享一个权重；每step单任务。RL1–3在同multiset上换顺序，RL4从第二epoch起重校难度、重新取样并轮换源池。难度32次输出与训练组16次不同，不能共称同一个G。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一条8token判别和一条221token逐维输出都用序列归一ratio；RL4能换入原来未选中的样本，而easy-to-hard只是改变同批样本出现时间。</p>
+<p class="ar-learning-sources">依据：核心公式与训练协议；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04106v1">原论文</a> · <a href="../../../../recommendation-components/2612.04106-job-person-multitask/">实现解读</a> · <a href="#qa-692bebc999e68b7e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:job-person-multitask" data-paper-title="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning 搜广推与 LLM 应用 51job, Inc., Shanghai, China 2026-12-02 简历筛选需一分钟内完成，广告邀请的近线全候选处理约十分钟；长 CoT 无法满足吞吐。作者以一个 Qwen3-4B 加共享 LoRA 服务 JD 维度抽取、逐维匹配和整体匹配，先 SFT cold-start，再 GSPO RL。三任务训练样本彼此独立；离线逐维评测固定经核验的正确抽取输入，不是端到端评测。线上抽取→逐维匹配确实级联，但原文没有量化上游抽取错误的传播，不能把离线分数当作该级联表现。训练标签来自六教师 CoT 标注、投票及部分人工复核/HR 标签； 完整复现成本过高，不复现（审查 DONE）；未运行任何实验，不生成虚假零指标。review_only / deferred_high_cost：只审查方法与生产证据，未实现 operator、训练、评分器或本地指标。完整复现成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。仅 review-only，无执行入口、合成 scorer、外部 API、私有 JD/简历或本地结果。不会用题目答案/固定 teacher 标签夹具冒充三任务能力，不把 GSPO 公式单测宣传为工业后训练复现。  招聘多任务匹配 SFT与GSPO课程 线上异质效应 搜广推 学习信号、多任务与反馈偏差 单任务batch的共享4B后训练，与MMoE的任务专属gate有什么根本区别？ MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。 教学例：轮流做抽取batch和整体匹配batch不会自动产生两个softmax专家gate；若整体匹配噪声大，抽取提高也不能推出它同样提高。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b6081a4d1bde6dae">单任务batch的共享4B后训练，与MMoE的任务专属gate有什么根本区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ajob-person-multitask">Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · 51job, Inc., Shanghai, China</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：轮流做抽取batch和整体匹配batch不会自动产生两个softmax专家gate；若整体匹配噪声大，抽取提高也不能推出它同样提高。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04106v1">原论文</a> · <a href="../../../../recommendation-components/2612.04106-job-person-multitask/">实现解读</a> · <a href="#qa-b6081a4d1bde6dae">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:job-person-multitask" data-paper-title="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning 搜广推与 LLM 应用 51job, Inc., Shanghai, China 2026-12-02 简历筛选需一分钟内完成，广告邀请的近线全候选处理约十分钟；长 CoT 无法满足吞吐。作者以一个 Qwen3-4B 加共享 LoRA 服务 JD 维度抽取、逐维匹配和整体匹配，先 SFT cold-start，再 GSPO RL。三任务训练样本彼此独立；离线逐维评测固定经核验的正确抽取输入，不是端到端评测。线上抽取→逐维匹配确实级联，但原文没有量化上游抽取错误的传播，不能把离线分数当作该级联表现。训练标签来自六教师 CoT 标注、投票及部分人工复核/HR 标签； 完整复现成本过高，不复现（审查 DONE）；未运行任何实验，不生成虚假零指标。review_only / deferred_high_cost：只审查方法与生产证据，未实现 operator、训练、评分器或本地指标。完整复现成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。仅 review-only，无执行入口、合成 scorer、外部 API、私有 JD/简历或本地结果。不会用题目答案/固定 teacher 标签夹具冒充三任务能力，不把 GSPO 公式单测宣传为工业后训练复现。  招聘多任务匹配 SFT与GSPO课程 线上异质效应 搜广推 学习信号、多任务与反馈偏差 为何本条只审查DONE，既不造scorer，也不把分组结果包装成全局上线成功？ 4B/32B多臂训练、六教师API、私有JD简历与真实AB超预算，故无operator/本地metrics。离线逐维给定正确抽取，线上真实级联错误传播未量化；两月全局AB无显著提升，排除两类后的子集是posthoc且未多重校正，只能方向解读。 教学例：离线逐维64.1%不能当线上抽取→逐维整体正确率；全局+0.19pp/−0.23pp不显著时，后选子集+9.6%不应改写成全平台收益。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-fec43662ed91a5b9">为何本条只审查DONE，既不造scorer，也不把分组结果包装成全局上线成功？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ajob-person-multitask">Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · 51job, Inc., Shanghai, China</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>4B/32B多臂训练、六教师API、私有JD简历与真实AB超预算，故无operator/本地metrics。离线逐维给定正确抽取，线上真实级联错误传播未量化；两月全局AB无显著提升，排除两类后的子集是posthoc且未多重校正，只能方向解读。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：离线逐维64.1%不能当线上抽取→逐维整体正确率；全局+0.19pp/−0.23pp不显著时，后选子集+9.6%不应改写成全平台收益。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04106v1">原论文</a> · <a href="../../../../recommendation-components/2612.04106-job-person-multitask/">实现解读</a> · <a href="#qa-fec43662ed91a5b9">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:duoformer" data-paper-title="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation 搜广推与 LLM 应用 Alibaba Group 2026-11-26 先共享编码、最后才分任务，会把早期交互压成任务无关视图。DuoFormer让共享特征与每任务 hub/facet 从早期并行发展：facet检索特征，hub汇总并跨任务通信；低秩 K/V 增量让同一特征对不同任务有不同解释。CDGR再用此前梯度的分歧，减弱共享路径更新、增强任务适配路径，而不改变前向值。 完整实验成本过高，不复现（审查 DONE）。局部诊断的beta=.5、epsilon=1e-8仅为教学配置。component_only / CPU L1：角色掩码、显式低秩增量和 CDGR 算子。不是完整推荐网络、训练结果或线上收益复现；完整实验成本过高，不复现（审查 DONE）。role_mask精确构造Eq.11许可图；low_rank_increment执行Eq.13，gate和矩阵由调用方提供，不伪造Eq.12的已训练gate网络。ema_signatures和routing_coefficients执行Eq.21–24，cdgr_step先算旧状态路由、再生成新状态，不原地改输入。  训练目标与决策优化 多任务与联合建模 搜广推 学习信号、多任务与反馈偏差 DuoFormer为何不只在共享编码器后加任务头？ 其问题是早期交互已经任务无关。hub/facet从第一层与共享特征并行发展，facet检索不同特征，hub汇总并通信；低秩K/V再改变同一特征对任务的解释。仅加末端head不能等同该设计。 教学例：退款与购买任务对同一价格特征可能有不同依赖；多facet检索及任务专属K/V能在早期保留差异，并非复制整套特征编码器。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
 <span id="paper-recommendation-duoformer-3a9bf3e9" class="ar-learning-paper-anchor"></span>

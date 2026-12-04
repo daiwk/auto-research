@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "agent-research:rankcert",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
+        "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5"
+      },
+      "english_source_revisions": {
+        "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
+        "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "peer_review": "Read both BranchCert README.md and README-en.md, including protected estimand, without-replacement sampling, historical prediction freezing, cost and L1 boundary.",
+      "comparison": {
+        "position": "把弱裁判假阳性审计和污染预算传播为clean同时区间、严格部分序、名次集合与双向e-BH gate；本地只实现CP/Hoeffding/固定可预测下注。",
+        "tradeoff": "BranchCert认证固定有限表总差并共享已付parent；RankCert瞄准干净总体性能。无放回任意停时、审计A1、ceiling A3与下注A4保护的对象不同，不能互相替代。",
+        "sections": [
+          "核心公式",
+          "数据协议与代码映射",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "先明确认证对象，再讨论可复用的统计工具",
+        "body": "BranchCert把候选与parent总差视为固定有限表上的未知量，以共享任务随机序和confidence sequence节省逐格付款；RankCert先承认通过分数可能因弱裁判和污染偏离干净总体目标，再用假阳性上下界建立不对称floor/ceiling。u+有效时floor支持正向接纳，检测型审计不足以自动解除A1；仅用u−的反射no-go不依赖A1，却仍需A3/A4。e-BH允许跨Agent的e-values相关，不表示同仓库任务可以当独立证据。不等簇等权又改变目标权重。两个本地L1核都未运行Agent，数学边界和合成检查不等于真实clean-FDR或模型能力。",
+        "papers": [
+          "agent-research:rankcert",
+          "agent-research:branchcert"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-rankcert-dependence",
+        "question": "RankCert允许e-values任意相关，是否意味着可以把同仓库的近重复题全部当独立下注单位？",
+        "answer": "不可以。任意相关是e-BH对不同Agent e-value集合的条件；每个e-value自身仍需固定顺序、冻结预算后的条件均值界。可以预设簇并对簇均值下注，但簇间条件仍须成立。BranchCert的有限表无放回保证是另一种合同，不替代这些条件。",
+        "example": "教学例：100题只有5个预设独立仓库簇时，只形成5个cluster下注单位；即使10个Agent共享这5簇，跨Agent相关许可也不会把单位数变回100。",
+        "papers": [
+          "agent-research:rankcert",
+          "agent-research:branchcert"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "agent-research:rankcert",
+          "agent-research:branchcert"
+        ],
+        "source_revisions": {
+          "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
+          "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5"
+        },
+        "english_source_revisions": {
+          "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
+          "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a"
+        },
+        "summary": "新增RankCert，将未知干净总体性能的审计/污染证书与BranchCert固定有限表付费读取认证分开；保留A1-free no-go仍依赖A3/A4和cluster权重条件。只实现CPU CP/Hoeffding/固定下注L1核，完整八排行榜/裁判矩阵成本过高不复现（审查DONE），无能力或Evolve晋级。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Propagates weak-oracle FP audits and contamination budgets to clean simultaneous intervals, strict partial orders, rank sets and two-sided e-BH gates; local CP/Hoeffding/fixed-predictable-bet component only.",
+          "tradeoff": "BranchCert certifies fixed finite-table total differences and shares paid parent cells; RankCert targets clean population performance. Anytime without-replacement validity, auditA1, ceilingA3 and bettingA4 protect different quantities and are not interchangeable."
+        },
+        "analysis": {
+          "title": "Specify the certified target before sharing statistical tools",
+          "body": "BranchCert treats candidate-parent total differences as unknown entries of a fixed finite table, using a shared random order and confidence sequences to save paid reads. RankCert first admits weak-oracle/contamination bias between observed passes and the clean population target, then builds asymmetric floors/ceilings from FP bounds. Valid u+ supports admission; a detect-only audit does not establish A1. Reflected no-go uses u- without A1 but still needs A3/A4. e-BH's between-agent dependence allowance does not make same-repository tasks independent, while equal weighting of unequal clusters changes the target. Neither local L1 kernel runs Agents; synthetic arithmetic checks do not measure real clean-FDR or model ability."
+        },
+        "question": {
+          "question": "Does e-BH's arbitrary e-value dependence allowance let all near-duplicate same-repository tasks become independent betting units?",
+          "answer": "No. That allowance concerns the collection of different agents' valid e-values. Each e-value still needs fixed order and the conditional mean bounds after budgets are frozen. Pre-specified cluster means are permitted, but the across-cluster conditions remain. BranchCert's finite-table without-replacement contract is different.",
+          "example": "Teaching example:100 tasks in5 pre-specified independent repository clusters yield5 betting units. Ten agents sharing those clusters may be dependent, but the between-agent allowance does not restore100 units."
+        },
+        "update": "Added RankCert, separating audit/contamination certificates for clean population performance from BranchCert's paid-read finite-table certification. A1-free no-go retains A3/A4 and cluster-weighting conditions. Only a CPU CP/Hoeffding/fixed-bet L1 kernel is implemented; full eight-board/judge campaigns are terminally not reproduced for cost, review DONE, with no capability/Evolve promotion."
+      }
+    },
+    {
+      "paper": "recommendation:moira",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:moira": "ae8c6383e912b5e36480a375585aec80a3bbe2121bd37209ddafdd99b046ea21",
+        "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
+      },
+      "english_source_revisions": {
+        "recommendation:moira": "67e585523f4e94488cf559cfadcb0a90095dc085c4931e3a2f4eb366b0ac240b",
+        "recommendation:rankmixer": "f0ad82c545a99a3bb5d8d3bf3c1cfd4acad60e79cc68f578f9224bd1c3bd1611"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
+      "peer_review": "Read RankMixer README.md and README-en.md completely: parameter-free head/token mixing, per-token FFNs, ReLU experts/DTSI, original production evidence and local-training limits.",
+      "comparison": {
+        "position": "用场景gate、每token独立投影、初始化固定元素采样和每层专用prefix保留场景信号；Moira额外按历史广告位R/Q分层full/lite服务。本地仅Eq2–6及价值/容量算术L1核。",
+        "tradeoff": "RankMixer的head/token重排与ReLU专家稀疏化不同于固定元素采样；Moira的价值路由又是服务层机制。架构、省算力和商业增益须分开验证，既有RankMixer训练结果不能替代本篇完整模型或12天AB。",
+        "sections": [
+          "核心公式",
+          "论文离线与线上效果",
+          "数据协议与代码映射",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "区分表征稀疏性、服务容量与商业价值",
+        "body": "RankMixer通过无参数head/token重排与独立PFFN提高特征交互效率，Sparse版本另有ReLU专家激活和dense-training/sparse-inference。MoMixer的稀疏性则来自初始化固定、行内无放回的元素索引，不同行可共享元素；场景gate和独立ep prefix表为稀疏场景保留路径。Moira再按过去30天广告位R/Q和请求量分层，把100M full只用于20%请求，35M lite服务其余请求；两分支仍都训练全样本。资源+11.7%来自请求加权QPS倒数，不能用参数加权或流量加权GMV代替。overall+1.96%还含未分层GD且无公开p值。本地只有算子/容量核，不证明已训练完整MoMixer、真实服务收益或GPU性能。",
+        "papers": [
+          "recommendation:moira",
+          "recommendation:rankmixer"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-moira-sparsity-routing",
+        "question": "固定稀疏token采样、稀疏专家和价值分层路由都叫省算力，能否共用同一个收益结论？",
+        "answer": "不能。它们改变的分别是输入元素连接、激活专家集合和请求选择的服务分支。Moira的QPS容量算术与作者12天GMV来自完整系统，不能由任何单个L1采样或门控检查推导；RankMixer本地训练消融也不是同预算下的Moira实验。",
+        "example": "教学例：固定索引使两个token都读取源元素0仍合法；路由只把高价值请求交full也不意味着内部用了ReLU experts。即便两者都减少某种计算，服务QPS与GMV仍需独立测量。",
+        "papers": [
+          "recommendation:moira",
+          "recommendation:rankmixer"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "recommendation:moira",
+          "recommendation:rankmixer"
+        ],
+        "source_revisions": {
+          "recommendation:moira": "ae8c6383e912b5e36480a375585aec80a3bbe2121bd37209ddafdd99b046ea21",
+          "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
+        },
+        "english_source_revisions": {
+          "recommendation:moira": "67e585523f4e94488cf559cfadcb0a90095dc085c4931e3a2f4eb366b0ac240b",
+          "recommendation:rankmixer": "f0ad82c545a99a3bb5d8d3bf3c1cfd4acad60e79cc68f578f9224bd1c3bd1611"
+        },
+        "summary": "新增腾讯Moira，将场景显式路径/固定稀疏元素混合与RankMixer专家稀疏及价值分层服务区分；保留20/80是请求路由、overall含GD、QPS倒数资源计算和未报p值等边界。只交CPU L1组件，完整私有分布式训练/生产矩阵成本过高不复现（审查DONE），不晋级模型或Evolve能力。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Scenario gates, separate token projections, initialization-fixed element sampling and dedicated per-layer prefixes preserve scenario signals; Moira adds historical slot-R/Q full/lite routing. Local Eqs2–6 and value/capacity arithmetic only.",
+          "tradeoff": "RankMixer's head/token rearrangement and ReLU expert sparsity differ from fixed element sampling; Moira value routing is a serving mechanism. Architecture, capacity and business gains require separate evidence. Prior RankMixer training results do not reproduce Moira or its12-day A/B."
+        },
+        "analysis": {
+          "title": "Separate representation sparsity, serving capacity and business value",
+          "body": "RankMixer uses parameter-free head/token rearrangement and per-token FFNs; its sparse variant adds ReLU experts and dense-training/sparse-inference. MoMixer instead fixes per-token without-replacement element indices at initialization, allowing cross-token reuse, and retains scenario information through gates and a separate e_p prefix table. Moira routes only20% of requests to100M full and the remainder to35M lite using past30-day slot R/Q, while both branches train on all samples. Its11.7% resource increase comes from request-weighted reciprocal QPS, not weighted parameters or request-weighted GMV. Overall1.96% includes untiered GD with no reported p-value. The local operator/capacity kernel establishes no complete MoMixer, serving gains or GPU performance."
+        },
+        "question": {
+          "question": "Can fixed token-element sampling, sparse experts and value-tier routing share one compute-saving result?",
+          "answer": "No. They change input connectivity, active expert sets and request-to-branch serving choices, respectively. Moira's QPS arithmetic and12-day GMV come from the complete system and do not follow from an L1 sampling/gating check. Existing RankMixer training ablations are not matched-budget Moira experiments.",
+          "example": "Teaching example: two fixed token rows may both select source0; sending high-value requests to full also does not imply ReLU experts inside it. Saving one kind of computation does not establish serving QPS or GMV."
+        },
+        "update": "Added Tencent Moira, separating explicit scenario paths/fixed element mixing from RankMixer expert sparsity and value-tier serving. Preserved request-routing20/80, overall-GD coverage, reciprocal-QPS resources and absent p-values. CPU L1 component only; full private distributed-training/production campaigns are terminally not reproduced for cost, review DONE, without model/Evolve promotion."
+      }
+    }
+  ]
+}

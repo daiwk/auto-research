@@ -1,0 +1,21 @@
+{
+  "figure": "Fig. 3.",
+  "source_url": "https://arxiv.org/pdf/2612.00834v1#page=4",
+  "source_sha256": "7e421291b8be5cec10e2366acd17cba57b3babc01f42e243d5f88e207a0b836f",
+  "page": 4,
+  "clip_points": [
+    45,
+    45,
+    305,
+    385
+  ],
+  "file": "paper-figure-01.png",
+  "asset_sha256": "5a0efda6c373c8597aa6f69889b71268f6f427cf54b2316a9c172728ca48c07f",
+  "caption": "Fig. 3. Architecture of MoMixer.",
+  "extraction": "direct_rendered_original_pdf_figure_and_complete_caption",
+  "visual_review": "passed: complete Fig.3 and caption visible; all task heads, residual blocks, sparse mixing, dedicated eg/ep inputs, scenario arrows and lower boundary legible; no recrop needed",
+  "visually_reviewed": true,
+  "complete_caption_preserved": true,
+  "scientific_content_modified": false,
+  "copyright": "Copyright remains with the original paper authors."
+}

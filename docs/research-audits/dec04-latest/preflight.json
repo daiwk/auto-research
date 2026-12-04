@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-04-latest-and-official-release-papers",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "public_scored_artifact_download_bytes": 22943,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "unwrite": {"domain": "foundation-models", "module": "foundation_models/unwrite.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "rankcert": {"domain": "agent-research", "module": "agent_research/rankcert.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "trait-selection-decomposition": {"domain": "post-training", "module": "post_training/trait_selection_decomposition.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "crossirt": {"domain": "agent-research", "module": "agent_research/crossirt.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "real-labeling": {"domain": "recommendation", "module": "reproductions/real_rubric_components.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "moira": {"domain": "recommendation", "module": "reproductions/moira_components.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "rada": {"domain": "recommendation", "module": "reproductions/rada_components.py", "evaluation_tier": "l1_mechanism", "cuda": false}
+  },
+  "scope": "Small CPU tensors/control mathematics; CrossIRT also reanalyzes the fixed public48×7 Final-to-Final scored panel (22943bytes), not new model evaluations. No process-bank download, model/benchmark dataset download, provider call, CUDA or capability promotion. Seeds on fixed scored artifacts are deterministic repetitions, not independent agent evaluations."
+}

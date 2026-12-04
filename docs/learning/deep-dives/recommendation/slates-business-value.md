@@ -7,7 +7,7 @@ hide:
 
 # 从列表边际价值到出价控制：策略权重与约束
 
-[搜广推](../index.md) · 更新 2026-11-30 · 40 篇主题资料 / 8 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-04 · 41 篇主题资料 / 9 篇重点对照
 
 CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。
 
@@ -33,6 +33,7 @@ CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计
 | [OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer](../../../recommendation-components/2611.04720-onetrans-gsr/README.md) · [原始来源](https://arxiv.org/abs/2611.04720v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界 | 以单个自回归policy统一重排与混排，RM仅离线训练使用；解码保留硬mask/有限偏置，RM和规则奖励分别标准化后组合。 | 几何奖励与集成惩罚是代理目标，不保证每个真实业务指标改善；局部规则不保证全局可行，本地仅CPU约束/算术参考，未训练整页模型。 |
 | [Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking](../../../recommendation-components/2611.07591-ice/README.md) · [原始来源](https://arxiv.org/abs/2611.07591)<br>章节：核心公式、数据协议、代码映射与结果边界 | 用达到概率与条件点击给固定生成器的候选列表算联合效用，另加列表点击分布监督。 | 深度先验适合顺序浏览，不适用于任意非前缀曝光界面；目标分布匹配不等于新策略。 |
 | [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../../recommendation-components/2611.35508-rem/README.md) · [原始来源](https://arxiv.org/abs/2611.35508v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 意图policy调节属性权重与两轴tier顺序，以个性化只打破最细joint tier平局；本地是显式tier的CPU计分/融合。 | 词典序不等于加权和，也没有CDM/SORT-Gen的前缀多样性/列表边际建模；本地不生成属性或意图policy。 |
+| [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../../recommendation-components/2612.01571-rada/README.md) · [原始来源](https://arxiv.org/abs/2612.01571v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | Eq7–20的guardrail、影子score、postbatch逐坐标AMSGrad与raw履约欠账数学核，不含完整traffic算法。 | Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。 |
 
 </div>
 
@@ -73,6 +74,12 @@ ICE 固定生成器，在曝光先于点击的假设下改变候选序列的估�
 REM以schema pair计分，再用离线意图policy规定视觉与属性分级的严格优先级；没有让后级分数跨越前级tier。CDM按已选相似度调节边际收益，SORT-Gen以因果ordered-regression预测前缀累积价值，并结合队列和MMR。因此给REM接一个加权和会丢掉词典序约束，给CDM/SORT-Gen换成静态tier也会丢掉前缀依赖。REM未规定具体Q^g阈值，局部接口必须显式给tier，不可把用test真值构造的分档当成VLM能力。三者的生产收益和本地代理实验协议也不能直接混排比较。
 
 对照来源：[rem](../../../recommendation-components/2611.35508-rem/README.md) · [cdm](../../../reproductions/2406.09021-cdm/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
+
+### 周期欠账控制不同于排序依赖蒸馏
+
+RADA把外部候选预测经guardrail转换为影子调分，并在batch后使用raw欠账/time-to-go及逐坐标AMSGrad更新下一批价格。Dual-Rerank学习AR教师到NAR学生的顺序依赖与效用。周期履约与排序表示学习可处于不同层，但不是相同机制或可交换保证。RADA canonical iid非负packing定理也不覆盖signed/non-iid生产配置；作者订单share/GMV与本地CPU核必须分开。
+
+对照来源：[rada](../../../recommendation-components/2612.01571-rada/README.md) · [dual-rerank](../../../reproductions/2604.07420-dual-rerank/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -148,9 +155,23 @@ REM以schema pair计分，再用离线意图policy规定视觉与属性分级的
 
     对照来源：[rem](../../../recommendation-components/2611.35508-rem/README.md) · [cdm](../../../reproductions/2406.09021-cdm/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
 
+### RADA与Dual-Rerank都改变推荐排序，为什么不能当同一类能力？ {#cross-cross-dec04-rada}
+
+??? note "展开答案与例子"
+
+    **答案：** Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。
+
+    **教学例子：** 教学例：学生能并行给出较好顺序，却不知道前几批少履约多少；RADA知道欠账，但没有训练AR教师或NAR学生。
+
+    对照来源：[rada](../../../recommendation-components/2612.01571-rada/README.md) · [dual-rerank](../../../reproductions/2604.07420-dual-rerank/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-04** · 周期欠账控制不同于排序依赖蒸馏；保留生产负/零结果与本地证据边界。
+
+涉及：[rada](../../../recommendation-components/2612.01571-rada/README.md) · [dual-rerank](../../../reproductions/2604.07420-dual-rerank/README.md)
 
 **2026-11-30** · 补入rem的原文机制、生产证据与CPU边界；按操作对象区分同主题方法，完整实验高成本不复现。
 
@@ -172,7 +193,7 @@ REM以schema pair计分，再用离线意图policy规定视觉与属性分级的
 
 覆盖 36 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 40 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 41 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -216,6 +237,7 @@ REM以schema pair计分，再用离线意图policy规定视觉与属性分级的
 - [OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer](../../../recommendation-components/2611.04720-onetrans-gsr/README.md)
 - [Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking](../../../recommendation-components/2611.07591-ice/README.md)
 - [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../../recommendation-components/2611.35508-rem/README.md)
+- [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../../recommendation-components/2612.01571-rada/README.md)
 
 </details>
 

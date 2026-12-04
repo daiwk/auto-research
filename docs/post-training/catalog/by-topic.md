@@ -47,6 +47,7 @@
 
 ### 优势估计与多目标优化
 
+- [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../2612.04323-trait-selection-decomposition/README.md)（`trait-selection-decomposition`）：行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。
 - [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../2512.24551-phygdpo/README.md)（`phygdpo`）：生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ### 多模态与结构化 reward

@@ -1172,7 +1172,7 @@
     "world-state-actions": {
       "title": "会预测下一幕，还不等于会行动或保持同一个世界",
       "thesis": "世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。",
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "reviewed_papers": [
         "foundation-models:alps",
         "multimodal-models:aw0",
@@ -1214,7 +1214,8 @@
         "foundation-models:jepa-eu",
         "multimodal-models:agentic-longlive",
         "foundation-models:scale4d",
-        "multimodal-models:frozen-forecasting"
+        "multimodal-models:frozen-forecasting",
+        "multimodal-models:gemini-4-audio"
       ],
       "axes": [
         "学习对象：未来latent、动作分布、视觉转移、持久几何",
@@ -1475,6 +1476,14 @@
             "论文离线与线上效果",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "multimodal-models:gemini-4-audio",
+          "position": "Gemini4Audio正式报告量化production流式语音/翻译与主动视频；明确pass@1、WEB/EGO子集、外部对手分数，以及开始和持续延迟的不同口径。",
+          "tradeoff": "RSLiveBench的live是新采场景与答案禁运，Audio的live是连续输入和及时响应。新鲜度不能替代时延，部分协议scorer不能替代闭源语音模型评测；本篇review-only。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1646,6 +1655,14 @@
           "papers": [
             "multimodal-models:frozen-forecasting",
             "foundation-models:scale4d"
+          ]
+        },
+        {
+          "title": "live的两个时间轴不能互相证明",
+          "body": "RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场景FIFO与四日历月禁运控制答案污染。Audio报告测系统首音、对应词滞后和音质/语义翻译；Translate的开始更快但YAAL比前代更高，体现同一系统也有不同延迟轴。Audio的ProactiveVideoQA只覆盖82.7%turns，不能拿它与不同覆盖的外部成绩作统一重跑结论。两者都需来源/缺失合同，但没有共同能力分母。",
+          "papers": [
+            "multimodal-models:gemini-4-audio",
+            "multimodal-models:rslivebench-uav-protocol"
           ]
         }
       ],
@@ -1869,6 +1886,16 @@
           "papers": [
             "multimodal-models:frozen-forecasting",
             "foundation-models:scale4d"
+          ]
+        },
+        {
+          "id": "cross-dec04-gemini-4-audio",
+          "question": "实时语音的live与RSLiveBench的live是一回事吗？",
+          "answer": "不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。",
+          "example": "教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。",
+          "papers": [
+            "multimodal-models:gemini-4-audio",
+            "multimodal-models:rslivebench-uav-protocol"
           ]
         }
       ],
@@ -2152,6 +2179,22 @@
             "foundation-models:scale4d": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
           },
           "summary": "补入Dec1官方报告或作者源码事件，区分来源/统计合同与完整模型能力，保持高成本campaign终态。"
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "multimodal-models:gemini-4-audio",
+            "multimodal-models:rslivebench-uav-protocol"
+          ],
+          "source_revisions": {
+            "multimodal-models:gemini-4-audio": "1abefbe9277213152ef153a5a54e0f61d12a24fd05df544ad0f75d93fe065623",
+            "multimodal-models:rslivebench-uav-protocol": "fd7ec0c903a2ca99b30f35a323af497cc2c51ae5579795ec96e8fc2440a22908"
+          },
+          "english_source_revisions": {
+            "multimodal-models:gemini-4-audio": "37a2330eb64dcf688e0736588319429ba87e4f6623e2d68be806aa518a8e4110",
+            "multimodal-models:rslivebench-uav-protocol": "f40ef2abcdbf1903bd52c81eaf7c8396dd9242cbec5993ce0e83b23467b8ce5d"
+          },
+          "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
         }
       ]
     },

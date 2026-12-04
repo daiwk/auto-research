@@ -44,6 +44,7 @@
 
 ## Google DeepMind
 
+- 2026-12-02 · [Gemini 4 Audio (Live, Live Translate)](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md)（`gemini-4-audio`）：材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11-29 · [Video models are in-context learners](../../multimodal-models/2611.40122-video-icl/README.md)（`video-icl`）：论文在不更新权重、不训练 adapter、不改架构的条件下，向现成 Gemini Omni 1.1 和 Seedance 2.5 提供任务文字、query 图像或视频，以及一个或多个视觉示例。ICL 的操作性判据是上下文示例是否降低同一任务的误差，而非声称揭示了模型内部学习机制。示例既可能澄清输出格式，也可能帮助执行规则；仅凭更多 shot 的曲线，不能完全分离 task recognition 与 task learning。
 - 2026-07-28 · [Visual prompt engineering for video models](../../multimodal-models/2607.25537-visual-prompt-engineering/README.md)（`visual-prompt-engineering`）：同一个球与斜坡问题，抽象线稿和真实材质场景可能让视频模型表现不同。VIPE 不更新模型参数，而是把视觉输入当作可优化提示：构想编辑、执行图像编辑、可选保真筛选，再生成和评价视频。核心要求是对象对应、数量、布局和任务逻辑不变；更漂亮的图若改变碰撞关系，便不是原任务的有效改写。论文的主要贡献是该输入干预对推理的系统作用，不声称发明了所借用的图像编辑器或 ACE 框架。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2025-09-24 · [Video models are zero-shot learners and reasoners](../../multimodal-models/2509.20328-video-zero-shot/README.md)（`video-zero-shot`）：论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

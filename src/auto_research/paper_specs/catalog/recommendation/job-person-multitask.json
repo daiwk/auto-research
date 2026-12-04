@@ -1,0 +1,113 @@
+{
+  "domain": "recommendation",
+  "adapter": null,
+  "priority": "P0",
+  "published": "2026-12-02",
+  "announced_on": "2026-12-03",
+  "discovered_on": "2026-12-04",
+  "reviewed_on": "2026-12-04",
+  "reviewed_version": "v1",
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "local_model_download_bytes": 0,
+  "paid_api_calls": 0,
+  "key": "job-person-multitask",
+  "browse_topic": [
+    "召回与匹配",
+    "招聘匹配与多任务学习"
+  ],
+  "first_author": "Fuyuan Zhang",
+  "first_author_affiliation": "51job, Inc., Shanghai, China",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.04106v1#page=1",
+  "organizations": [
+    "51job, Inc."
+  ],
+  "title": "Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning",
+  "published_at": "2026-12-02T16:24:56Z",
+  "updated_at": "2026-12-02T16:24:56Z",
+  "paper_url": "https://arxiv.org/abs/2612.04106v1",
+  "reviewed_version_url": "https://arxiv.org/html/2612.04106v1",
+  "reviewed_arxiv_id": "2612.04106v1",
+  "intake_class": "new_original_v1_in_2026-12-02_to_2026-12-04_window",
+  "code": null,
+  "code_status": "本轮完整固定正文/附录未找到该工业pipeline作者仓库；未核实代码发布，不作确定未开源断言。",
+  "topic": [
+    "招聘多任务匹配",
+    "SFT与GSPO课程",
+    "线上异质效应"
+  ],
+  "summary": "共享4B加LoRA、三独立任务样本、六教师标签融合后SFT/GSPO课程；仅review-only，保留globalAB不显著与posthoc限制。",
+  "detail_path": "recommendation-components/2612.04106-job-person-multitask/README.md",
+  "implementation_status": "review_only",
+  "catalog_status": "deferred_high_cost",
+  "status": "deferred",
+  "component_implemented": false,
+  "evaluation_tier": null,
+  "local_operator": null,
+  "local_command": null,
+  "fidelity_note": "Review-only; no model/operator/scorer/local metrics. Six-teacher labeling differs from four standalone closed-model baselines. Offline dimension matching fixes correct extraction while online extraction→matching is cascaded with unquantified upstream error propagation. Global AB null and uncorrected posthoc subsets are retained.",
+  "method_source_sha256": "2f5c1aaa1c3eb40cee3500f09af8ae9a0b00ce6b55f0fa982555fbb523310394",
+  "method_source_kind": "fixed_v1_full_pdf",
+  "deferral_reason": "4B/32B多臂SFT与GSPO、六教师API、私有JD/简历及两个月真实AB成本过高，不复现（审查 DONE）；不造scorer或localmetrics。",
+  "online_ab": {
+    "reported": true,
+    "source": "https://arxiv.org/html/2612.04106v1",
+    "source_location": "§5.4/§6",
+    "duration": "August and September,two months,fixedmodelversion",
+    "randomization": "traffic-layer randomized",
+    "control": "original reranker only",
+    "treatment": "LLM signal plus original reranker",
+    "global_effects": [
+      {
+        "month": "August",
+        "positive_handling_difference_pp": 0.19,
+        "p_value": 0.28
+      },
+      {
+        "month": "September",
+        "positive_handling_difference_pp": -0.23,
+        "p_value": 0.39
+      },
+      {
+        "name": "difference-in-differences",
+        "difference_pp": -0.42,
+        "p_value": 0.19
+      }
+    ],
+    "global_lift_significant": false,
+    "subgroup_direction": "soft-semantic+7%–28%;hard-skill−8%–24% relative",
+    "posthoc_remaining_traffic": {
+      "positive_handling_relative_percent": 9.6,
+      "negative_handling_relative_percent": -3,
+      "invitation_to_application_relative_percent": 2.4,
+      "limitation": "Subsets defined after observing directions,no multiplicity correction,directional evidence only"
+    }
+  },
+  "cost_assessment": {
+    "source": "https://arxiv.org/html/2612.04106v1",
+    "source_location": "Table5,§4.1.2/4.5/5.4",
+    "basis": "Qwen3-4B LoRArank32,length12288,batch32,1250steps on4H2096GB;32Bcontrols.4RLarms×4epochs×6000prompts×16rollouts plus32-sample difficultycalibration;6cloudteacherCoT up to5000tokens;privateJD/resume/HRlabel and2monthAB. Four closed baselines are not the six label teachers.",
+    "model_scale": "4B+32Bcontrols; six label teachers; four standalone closed-model baselines",
+    "data_scale": "40KSFT;6Kprompts/epoch/arm;privateJD/resume/HRlabels;384Krollouts per4epocharm beforedifficultycalibration",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_estimate_not_local_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "readme_sha256": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
+  "english_readme_sha256": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273"
+}

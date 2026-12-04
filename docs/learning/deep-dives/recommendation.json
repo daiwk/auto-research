@@ -5,7 +5,7 @@
     "retrieval-matching": {
       "title": "召回覆盖从哪里来：用户表示、正例组织与负例难度",
       "thesis": "候选生成先决定后续排序能看见什么。YouTube DNN说明单用户向量如何进入近邻检索，Airbnb EBR把监督放回搜索—浏览—预订旅程，MIMA让同请求多正例分配给互补兴趣，MDCNS改变负例的难度与多视角监督。这四种改动分别作用于表示、标签、兴趣分工和梯度，不能用召回数变大统一解释。",
-      "updated": "2026-11-26",
+      "updated": "2026-12-04",
       "axes": [
         "召回接口：单向量还是多兴趣通道",
         "正例来自下一行为、旅程还是同请求集合",
@@ -123,6 +123,17 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "recommendation:real-labeling",
+          "position": "REAL把人工核查错误按行业与混淆格组织，诊断/聚类后生成规则patch，先排除单项退化再在固定validation选subset；低置信度替代label复核服务离线标注。",
+          "tradeoff": "元宝用query-specificutilityrubric统一召回/排序标签与集合奖励；REAL优化grade规则版本，不执行元宝setreward/GRPO。生产新增标签和teacher更新蒸馏是整体干预，局部核不支持两系统能力比较。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与选择合同",
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -198,6 +209,14 @@
           "papers": [
             "recommendation:onequery",
             "recommendation:larf"
+          ]
+        },
+        {
+          "title": "同叫rubric，规则版本与训练奖励不是同一对象",
+          "body": "元宝rubric描述查询需要怎样的证据，正向标准可由多文档共同覆盖，负向标准由任一文档触发，并用于召回/排序与集合选择训练。REALrubric界定query–item四级相关性，错误模式触发行业规则修订；candidate由固定validation做singleton非退化过滤和subset选择。相似的术语不意味着REAL本地selector保留了元宝训练算法，也不意味着两篇线上收益来自同一机制。REAL下游只固定人工H而总数据增至11H，线上还经过teacher继续训练/蒸馏，必须保留整体干预和扩量混杂边界。",
+          "papers": [
+            "recommendation:real-labeling",
+            "recommendation:yuanbao-rubric"
           ]
         }
       ],
@@ -292,6 +311,16 @@
             "recommendation:onequery",
             "recommendation:larf"
           ]
+        },
+        {
+          "id": "cross-dec04-real-labeling",
+          "question": "REAL与元宝都用rubric，是否在优化同一种对象？",
+          "answer": "不是。REAL从人工标注错误修订行业grade规则并在validation选版本；元宝以query-specific utility rubric对齐召回/排序与集合选择训练信号。规则subset准确率不是set reward或GRPO loss。",
+          "example": "教学例：REAL澄清游戏下载query的grade边界；元宝判断多篇证据共同覆盖问题需求，两者的成功单位不同。",
+          "papers": [
+            "recommendation:real-labeling",
+            "recommendation:yuanbao-rubric"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -337,7 +366,8 @@
         "recommendation:intentflow",
         "recommendation:lser-serving",
         "recommendation:larf",
-        "recommendation:onequery"
+        "recommendation:onequery",
+        "recommendation:real-labeling"
       ],
       "updates": [
         {
@@ -511,6 +541,22 @@
             "recommendation:onequery": "b5f8701ce65c21788e1f430185e4b4591f720c600552f0ea82ff14c452a556cb",
             "recommendation:larf": "8e6ff5949d91269651760f74be419371c5d839daaf6d007c3339d3035a431b4d"
           }
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "recommendation:real-labeling",
+            "recommendation:yuanbao-rubric"
+          ],
+          "source_revisions": {
+            "recommendation:real-labeling": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
+            "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
+          },
+          "english_source_revisions": {
+            "recommendation:real-labeling": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
+            "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
+          },
+          "summary": "补入REAL固定v1、11天生产AB和L1外部验证簿记；区分行业grade规则修订与元宝utility训练奖励，保留扩量混杂和完整高成本DONE。"
         }
       ]
     },
@@ -816,7 +862,7 @@
     "history-ranking-backbones": {
       "title": "DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？",
       "thesis": "比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。",
-      "updated": "2026-12-01",
+      "updated": "2026-12-04",
       "axes": [
         "交互对象：历史内部、目标读取还是字段混合",
         "每层传播的状态及原始历史是否持续可读",
@@ -945,6 +991,17 @@
             "数据协议与代码映射",
             "结果与负控"
           ]
+        },
+        {
+          "paper": "recommendation:moira",
+          "position": "用场景gate、每token独立投影、初始化固定元素采样和每层专用prefix保留场景信号；Moira额外按历史广告位R/Q分层full/lite服务。本地仅Eq2–6及价值/容量算术L1核。",
+          "tradeoff": "RankMixer的head/token重排与ReLU专家稀疏化不同于固定元素采样；Moira的价值路由又是服务层机制。架构、省算力和商业增益须分开验证，既有RankMixer训练结果不能替代本篇完整模型或12天AB。",
+          "sections": [
+            "核心公式",
+            "论文离线与线上效果",
+            "数据协议与代码映射",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1023,6 +1080,14 @@
           "body": "RankMixer用per-token FFN保留特征异构性；CC-RankMixer在训练时共享center、通过offset保留差异，最后折叠回同一类独立FFN。因此前向等价不表示训练等价：view梯度会经center影响其他view，而且有限SGD展开有二阶交叉项。Adagrad的状态又不同，不能挪用SGD公式冒称准确更新。局部GELU与折叠测试只证明算子约束；作者线上p<.20业务门槛、非p<.05及Taobao-UB回退必须保留，不能从形式耦合推断能力必胜。",
           "papers": [
             "recommendation:cc-rankmixer",
+            "recommendation:rankmixer"
+          ]
+        },
+        {
+          "title": "区分表征稀疏性、服务容量与商业价值",
+          "body": "RankMixer通过无参数head/token重排与独立PFFN提高特征交互效率，Sparse版本另有ReLU专家激活和dense-training/sparse-inference。MoMixer的稀疏性则来自初始化固定、行内无放回的元素索引，不同行可共享元素；场景gate和独立ep prefix表为稀疏场景保留路径。Moira再按过去30天广告位R/Q和请求量分层，把100M full只用于20%请求，35M lite服务其余请求；两分支仍都训练全样本。资源+11.7%来自请求加权QPS倒数，不能用参数加权或流量加权GMV代替。overall+1.96%还含未分层GD且无公开p值。本地只有算子/容量核，不证明已训练完整MoMixer、真实服务收益或GPU性能。",
+          "papers": [
+            "recommendation:moira",
             "recommendation:rankmixer"
           ]
         }
@@ -1130,6 +1195,16 @@
             "recommendation:cc-rankmixer",
             "recommendation:rankmixer"
           ]
+        },
+        {
+          "id": "cross-dec04-moira-sparsity-routing",
+          "question": "固定稀疏token采样、稀疏专家和价值分层路由都叫省算力，能否共用同一个收益结论？",
+          "answer": "不能。它们改变的分别是输入元素连接、激活专家集合和请求选择的服务分支。Moira的QPS容量算术与作者12天GMV来自完整系统，不能由任何单个L1采样或门控检查推导；RankMixer本地训练消融也不是同预算下的Moira实验。",
+          "example": "教学例：固定索引使两个token都读取源元素0仍合法；路由只把高价值请求交full也不意味着内部用了ReLU experts。即便两者都减少某种计算，服务QPS与GMV仍需独立测量。",
+          "papers": [
+            "recommendation:moira",
+            "recommendation:rankmixer"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1212,7 +1287,8 @@
         "recommendation:camar",
         "recommendation:tesr",
         "recommendation:omniprerank",
-        "recommendation:cc-rankmixer"
+        "recommendation:cc-rankmixer",
+        "recommendation:moira"
       ],
       "updates": [
         {
@@ -1462,6 +1538,22 @@
             "recommendation:cc-rankmixer": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971",
             "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
           }
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "recommendation:moira",
+            "recommendation:rankmixer"
+          ],
+          "source_revisions": {
+            "recommendation:moira": "ae8c6383e912b5e36480a375585aec80a3bbe2121bd37209ddafdd99b046ea21",
+            "recommendation:rankmixer": "2ca7eabf43a432f34229ef9203891ead3c7274bf2a1c8487411e85bb49872fe9"
+          },
+          "english_source_revisions": {
+            "recommendation:moira": "67e585523f4e94488cf559cfadcb0a90095dc085c4931e3a2f4eb366b0ac240b",
+            "recommendation:rankmixer": "f0ad82c545a99a3bb5d8d3bf3c1cfd4acad60e79cc68f578f9224bd1c3bd1611"
+          },
+          "summary": "新增腾讯Moira，将场景显式路径/固定稀疏元素混合与RankMixer专家稀疏及价值分层服务区分；保留20/80是请求路由、overall含GD、QPS倒数资源计算和未报p值等边界。只交CPU L1组件，完整私有分布式训练/生产矩阵成本过高不复现（审查DONE），不晋级模型或Evolve能力。"
         }
       ]
     },
@@ -2085,7 +2177,7 @@
     "feedback-multitask-causality": {
       "title": "从CTR到满意度与uplift：先定义监督对象，再决定怎样共享",
       "thesis": "ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。",
-      "updated": "2026-11-30",
+      "updated": "2026-12-04",
       "axes": [
         "标签是条件事件、反馈测量还是潜在结果差",
         "任务共享发生在哪些参数和路由上",
@@ -2190,6 +2282,17 @@
             "数据协议与代码映射",
             "结果与负控"
           ]
+        },
+        {
+          "paper": "recommendation:job-person-multitask",
+          "position": "单4B+LoRA的SFT/GSPO多任务与分层线上证据审查；review-only，不实现门控/训练/scorer。",
+          "tradeoff": "MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与训练协议",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2250,6 +2353,14 @@
             "recommendation:duoformer",
             "recommendation:mmoe",
             "recommendation:ple"
+          ]
+        },
+        {
+          "title": "后训练任务调度不等于专家门控的正迁移保证",
+          "body": "51job在一个4B语言模型上用独立任务样本、单任务step和GSPO课程组织后训练；MMoE通过任务gate组合共享experts，改变参数共享结构。两种机制不能互相冒名，抽取改善也不能覆盖整体匹配的零增益。六教师标签融合与四独立baseline须分开；offline固定正确抽取不测online级联误差，全局AB无显著提升，posthoc无多重校正的家族子集只支持方向。完整训练高成本审查DONE，无本地operator或metrics。",
+          "papers": [
+            "recommendation:job-person-multitask",
+            "recommendation:mmoe"
           ]
         }
       ],
@@ -2335,6 +2446,16 @@
             "recommendation:mmoe",
             "recommendation:ple"
           ]
+        },
+        {
+          "id": "cross-dec04-job-person-multitask",
+          "question": "单任务batch的共享4B后训练，与MMoE的任务专属gate有什么根本区别？",
+          "answer": "MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。",
+          "example": "教学例：轮流做抽取batch和整体匹配batch不会自动产生两个softmax专家gate；若整体匹配噪声大，抽取提高也不能推出它同样提高。",
+          "papers": [
+            "recommendation:job-person-multitask",
+            "recommendation:mmoe"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -2377,7 +2498,8 @@
         "recommendation:cotti",
         "recommendation:antom-3-in-1",
         "recommendation:elbo-tds",
-        "recommendation:duoformer"
+        "recommendation:duoformer",
+        "recommendation:job-person-multitask"
       ],
       "updates": [
         {
@@ -2517,13 +2639,29 @@
             "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1",
             "recommendation:ple": "eab8131455b798e7c5e22ee907a207da513bc1535b061ea939f47874b8cc4af0"
           }
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "recommendation:job-person-multitask",
+            "recommendation:mmoe"
+          ],
+          "source_revisions": {
+            "recommendation:job-person-multitask": "dc0cdd90e72fa33b9434c9c2e5ba696bfc880754ddd911b20846cdbf0d83aef2",
+            "recommendation:mmoe": "f2d1cf4015ce2210470ee7ec24eae9cd6eb3875193cbfc405bdf572b3e6d20b1"
+          },
+          "summary": "后训练任务调度不等于专家门控的正迁移保证；保留生产负/零结果与本地证据边界。",
+          "english_source_revisions": {
+            "recommendation:job-person-multitask": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
+            "recommendation:mmoe": "b9e5024bd0c21f9878a24b055f82a739ff7704a2e1e557d72ee68965433d4ade"
+          }
         }
       ]
     },
     "slates-business-value": {
       "title": "从列表边际价值到出价控制：策略权重与约束",
       "thesis": "CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。",
-      "updated": "2026-11-30",
+      "updated": "2026-12-04",
       "axes": [
         "价值属于单物品、已选前缀还是整套策略",
         "训练期蒸馏与推理期搜索的分工",
@@ -2610,6 +2748,17 @@
             "数据协议与代码映射",
             "结果与负控"
           ]
+        },
+        {
+          "paper": "recommendation:rada",
+          "position": "Eq7–20的guardrail、影子score、postbatch逐坐标AMSGrad与raw履约欠账数学核，不含完整traffic算法。",
+          "tradeoff": "Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -2662,6 +2811,14 @@
             "recommendation:rem",
             "recommendation:cdm",
             "recommendation:sort-gen"
+          ]
+        },
+        {
+          "title": "周期欠账控制不同于排序依赖蒸馏",
+          "body": "RADA把外部候选预测经guardrail转换为影子调分，并在batch后使用raw欠账/time-to-go及逐坐标AMSGrad更新下一批价格。Dual-Rerank学习AR教师到NAR学生的顺序依赖与效用。周期履约与排序表示学习可处于不同层，但不是相同机制或可交换保证。RADA canonical iid非负packing定理也不覆盖signed/non-iid生产配置；作者订单share/GMV与本地CPU核必须分开。",
+          "papers": [
+            "recommendation:rada",
+            "recommendation:dual-rerank"
           ]
         }
       ],
@@ -2738,6 +2895,16 @@
             "recommendation:cdm",
             "recommendation:sort-gen"
           ]
+        },
+        {
+          "id": "cross-dec04-rada",
+          "question": "RADA与Dual-Rerank都改变推荐排序，为什么不能当同一类能力？",
+          "answer": "Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。",
+          "example": "教学例：学生能并行给出较好顺序，却不知道前几批少履约多少；RADA知道欠账，但没有训练AR教师或NAR学生。",
+          "papers": [
+            "recommendation:rada",
+            "recommendation:dual-rerank"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -2780,7 +2947,8 @@
         "recommendation:uame",
         "recommendation:youtube-freshness",
         "recommendation:ice",
-        "recommendation:rem"
+        "recommendation:rem",
+        "recommendation:rada"
       ],
       "updates": [
         {
@@ -2911,6 +3079,22 @@
             "recommendation:rem": "0356bd95d8618a02e63a0b1f30b742fb08f5d2b0da4a053a13289c1a22158850",
             "recommendation:cdm": "884477285fff2fd44b4116d22b7b1acd5fc3c26e4b0581f580dfc31a066df185",
             "recommendation:sort-gen": "995cb655764c84cc0860e0851c53c4941f8c0929cbe94fac18684659705377dd"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "recommendation:rada",
+            "recommendation:dual-rerank"
+          ],
+          "source_revisions": {
+            "recommendation:rada": "4ca0db8e7e61aedaa82de18ddd32dd3eeaa884d7b63d25242844b3d034aad73d",
+            "recommendation:dual-rerank": "d3fbca24a9c4b3d462486378c1c4da5c6cf0563007a8f97b1b85a6d0598d0d5a"
+          },
+          "summary": "周期欠账控制不同于排序依赖蒸馏；保留生产负/零结果与本地证据边界。",
+          "english_source_revisions": {
+            "recommendation:rada": "d345bcd345c37cdd1272892d03123f15e961ac15bb7f534a121dcad948c25eeb",
+            "recommendation:dual-rerank": "54872ee5d3f499303c0c828aa6eadf6124096812f740289088556e02bf184bb6"
           }
         }
       ]

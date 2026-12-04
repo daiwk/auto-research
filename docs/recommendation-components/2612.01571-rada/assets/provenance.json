@@ -1,0 +1,13 @@
+{
+  "figure": "Figure1",
+  "source_url": "https://arxiv.org/html/2612.01571v1/test.png",
+  "source_html_sha256": "f605cacb82deb81c4c2aa2fac66c3c58275274e0cd4488d8da8263b3f05d5a0b",
+  "file": "paper-figure-01.png",
+  "asset_sha256": "ac1543bb8299154ac0f93e1615e39bf03a1e0aadf1257121df2821b53b583420",
+  "caption": "Figure 1 . Conceptual comparison of representative traffic-steering paradigms\nunder traffic drift. The upper panel presents a full-cycle global\noffline oracle as a reference. (a) Weighted ranking combines a base\nscore with a fixed business-preference score and optimizes a local\nrequest-level objective without explicit cycle-level feedback.\n(b) Periodic re-solving uses accumulated historical observations\nand constraints to derive dual prices, but recalibrates them\nintermittently and with delay. (c) Reactive first-order learning\nupdates dual prices after each batch using observed residuals, but\ndoes not explicitly represent accumulated fulfillment debt or\ntime-to-go. (d) RADA incorporates observed residuals,\nfulfillment debt, and time-to-go through adaptive dual\nupdates and residual-aware correction, enabling cycle-aware tracking without future-traffic\nforecasting. The displayed item orders are illustrative. The upper panel presents a full-cycle global offline oracle and an\nillustrative reference item order. Four lower panels compare\nweighted ranking, periodic re-solving, reactive first-order dual\nlearning, and RADA in terms of their objectives, dual-price\ncalibration mechanisms, and use of fulfillment debt and\ntime-to-go.",
+  "extraction": "unmodified_original_html_bitmap_with_caption_preserved_separately",
+  "visual_review": "completed",
+  "complete_caption_preserved": true,
+  "caption_file": "caption.txt",
+  "caption_embedded_in_png": false
+}

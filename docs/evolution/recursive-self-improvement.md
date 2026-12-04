@@ -28,6 +28,12 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-04：改进规则、改进运行时与认证能力要分开
+
+[REAL](../recommendation-components/2612.03806-real-labeling/README.md)用人工错误驱动行业相关性 rubric 的多轮修订；本地只实现混淆格与外部 validation patch 选择簿记，没有生成规则或训练标签模型。[X-Harness](../agent-research/2611.34778-x-harness/README.md)优化机器人 Agent 的运行时与资源使用；新释码不等于新首发，完整大规模 VLM/机器人实验高成本不复现，本地仅收录资料。
+
+[RankCert](../agent-research/2612.04061-rankcert/README.md)则是验收侧的统计组件：用假阳性审计、污染预算和部分序区分可认证结论与弃权。本地固定可预测下注和 Hoeffding 核不自动验证 A1/A3/A4，也不复现原文全部区间方法。三者分别涉及规则版本、运行时和认证，不可用同一个局部分数代表完整递归改进；本批没有可执行 Evolve 晋级或未知任务上的持续能力声明。完整高成本实验均终态不复现，详情见[本轮交付](../research-audits/dec04-latest/README.md)。
+
 ### 2026-12-02：共用评测成本，不共用未经验证的结论
 
 [BranchCert](../agent-research/2611.41181-branchcert/README.md)在每轮比较多个程序与父代时，缓存已付费单元、共享无放回随机前缀，以整数总差假设上的双向 mixture confidence sequence 进行接纳与排除。预测和范围须在本轮随机读取前冻结；缓存复用不意味着可根据已看的结果重写统计假设。本地只有显式二元单元回调与证书核，没有程序提案器、LLM评估或可执行Evolve晋级。

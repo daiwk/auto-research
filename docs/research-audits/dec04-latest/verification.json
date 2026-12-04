@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "scope": "Ten selected primary-method/cost reviews, seven CPU L1 components, three review-only records; no capability reproduction or exhaustive source review.",
+  "source_commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+  "execution": {"device":"cpu","components":7,"seeds":[42,43,44],"elapsed_seconds":1.6022357079200447,"cuda_components":0,"gpu_runs":0,"pretrained_model_calls":0,"paid_api_calls":0,"model_or_training_dataset_downloads":0,"public_scored_artifact_bytes":22943},
+  "local_checks": {
+    "final_bilingual_delivery_and_learning_checks": "55 passed after final reviewed-source/provenance synchronization and generated-page refresh; overlaps earlier checks, not an additional unique test total",
+    "component_unit_tests": "91 passed before source freeze; mathematical, boundary, negative-control and public scored-panel tests, not capability comparisons",
+    "independent_delivery_and_english_sources": "16 passed; tests/test_dec04_delivery.py and tests/test_english_learning_sources.py",
+    "capture_contracts": "8 passed; public indexes and local Atom fixtures, no CI dependency on private captures",
+    "math_format_regression": "2 passed after portable-delimiter-only fixes; formulas unchanged",
+    "documentation_contracts": "69 passed and one English-catalog freshness failure; original log/XML retained, exact failure regression passed after reviewed labels and regeneration",
+    "strict_site_build": "passed in 76.93 seconds before final provenance-only rebinding and browse-category refresh; final-head build also required in CI",
+    "ruff_compile_spec_fidelity_gpu_platform_minimal": "passed locally; final-head required CI remains authoritative",
+    "metric_schema": "1319 artifacts audited; zero migrations"
+  },
+  "preserved_failures": [
+    "First complete remote quality run47162824426:10060passed,18skipped,2failed in425.44s. Both failures were document contracts (standalone backticked method keys and standard original-figure attribution), not algorithms. README wording/format and current-date bilingual/source fingerprints repaired; existing assertions not weakened, matching local delivery regressions added, frozen algorithms/execution evidence unchanged. Initial failed CI log retained privately; final-head CI required.",
+    "A symbolic HEAD source argument was rejected before execution; no experiment produced, see execution-attempts.json.",
+    "An exact floating-point test oracle initially used decimal .01 rather than published (1-beta2); corrected the oracle without weakening exact assertions or changing the algorithm; private first log retained.",
+    "Initial English generation lacked reviewed labels and a standard method heading; original logs retained, parser/assertions not relaxed.",
+    "Initial docs-math gate rejected legacy delimiters; notation formatting and current-date source fingerprints repaired, not formulas or old review decisions."
+  ],
+  "learning_provenance": "Forty reviewed bilingual four-level questions and ten same-topic deep updates. Five current-date update provenance records normalized against final reviewed CN/EN sources; unchanged translation fields re-fingerprinted. No append-once integrator rerun or old-date history rewrite.",
+  "review_watermark_unchanged": "2026-11-15",
+  "all_sources_exhaustive": false,
+  "capability_promotions": 0,
+  "remote_ci": "pending_at_commit; check final PR head for actual required-check results, not this static snapshot",
+  "merged_or_deployed": false
+}

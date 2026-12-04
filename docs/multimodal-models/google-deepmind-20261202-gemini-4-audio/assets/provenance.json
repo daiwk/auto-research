@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_url": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+  "source_sha256": "2d9289acc91ffcbbb1ab7a617147d3c2fa0b77f5b0288359c84fc9bffec01d75",
+  "page": 3,
+  "figure": "Overall metrics table and surrounding methodology, full-page raster",
+  "image": "paper-figure-3.png",
+  "image_sha256": "3b8cc0ea4a7f740be70666da522662b1d7c9754699249fad2b67ab872b415638",
+  "render": "pdftoppm -f 3 -l 3 -scale-to 1400 -png",
+  "visually_verified_on": "2026-12-04",
+  "scientific_edits": false,
+  "copyright": "Google"
+}

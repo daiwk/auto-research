@@ -7,7 +7,7 @@ hide:
 
 # 运行流程与自进化：改的是哪一层
 
-[Agent](index.md) / 344 个问题 · 86 篇论文
+[Agent](index.md) / 348 个问题 · 87 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">344 个问题 · 86 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">348 个问题 · 87 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:home" data-paper-title="HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants Agent Shanghai Jiao Tong University 2026-11-25 HoMe让代码agent从此前任意已评估harness派生新候选，以逐session记忆版本和执行trace追溯信息丢失，再跨case归纳共同失败机制。早期门控拒绝只有prompt/参数变化的候选，后期放开细调；评价前先smoke。自适应采样减少case/query数；若构建未变，则以0.6概率重用最近兼容祖先的已构建记忆，仅重跑检索、回答和评分。模型固定，变化的是代码、prompt和配置，不是模型权重。 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，仅CPU采样与复用协议诊断；component_only / l1_mechanism，仅CPU采样与复用协议诊断；不是LLM诊断、harness优化或Agent能力复现。完整实验成本过高，不复现（审查 DONE）；不接入Evolve晋级。纯标准库实现observe/probabilities/sample/mark_selected，保留公式、无放回、真实uniform混合和选择时间戳。输入只有case/query ID与host验证侧标量；没有gold答案或完整任务表进入被测policy。  Harness 与自改进 记忆harness评价 CPU机制组件 Agent 运行流程与自进化：改的是哪一层 为什么自适应子集均分不能直接给候选排名？ 不同轮次覆盖和难度不同，采样又偏向旧失败。它用于找到可修复错误，不是无偏全量性能估计；选择须看共同case/query、覆盖与回归。 教学例：A被抽到三道难题得0.6，B抽到三道易题得0.9，不能由此断言B更强。 2026-11-26">
@@ -80,6 +80,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：只改检索可获host批准复用；修改记忆schema却沿用旧快照，会漏测新构建缺陷。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、同主题比较与边界、完整实验与成本决定；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34624v1">原论文</a> · <a href="../../../../agent-research/2611.34624-home/">实现解读</a> · <a href="#qa-6154c6bc0136a6d2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:x-harness" data-paper-title="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents Agent Google; Emory University 2026-11-25 VLM 能解释场景却不擅长直接输出精确 3D gripper poses；VLA/WAM 能平滑控制，但容易在记忆、推理及分布偏移下失效。论文研究连接二者的 policy harness：输入上下文、感知/动作工具、策略代码形式、测试前代码演化和运行时 VLM 介入。结果是依赖 VLM 编码强度和 base policy 能力的条件化设计指南，不是一个模板对所有模型都更好。 完整实验成本过高，不复现（审查 DONE）。未 clone、未执行 mock 或机器人控制固定 v1 正式论文与近期官方代码线索的 review-only 收录。CPU mock 不是机器人能力；完整实验成本过高，不复现（审查 DONE）。只审查论文与官方 README。作者 CPU mock 演示 set_task/get_action/update_step 合同、ProgramError 与 InfrastructureError、test gate 和 replay 页面；它不运行真实 VLM/VLA、感知模型或环境，不足以验证策略生成和 robot-use 能力。  Harness优化 机器人Agent Agent 运行流程与自进化：改的是哪一层 X-Harness提升的对象是VLA权重吗？ 不是。它研究连接固定VLM/VLA、感知与动作工具的策略harness，用代码结构、上下文、预测试演化和调用时序改变控制；没有靠更新base policy权重实现该指南。 教学例：抓取器能力不变，但策略先检测遮挡、失败时重试，成功率可以变化。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-x-harness-689ad5e8" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c848fae71c8e3607">X-Harness提升的对象是VLA权重吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ax-harness">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google; Emory University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。它研究连接固定VLM/VLA、感知与动作工具的策略harness，用代码结构、上下文、预测试演化和调用时序改变控制；没有靠更新base policy权重实现该指南。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：抓取器能力不变，但策略先检测遮挡、失败时重试，成功率可以变化。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心机制与选择合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34778v1">原论文</a> · <a href="../../../../agent-research/2611.34778-x-harness/">实现解读</a> · <a href="#qa-c848fae71c8e3607">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:x-harness" data-paper-title="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents Agent Google; Emory University 2026-11-25 VLM 能解释场景却不擅长直接输出精确 3D gripper poses；VLA/WAM 能平滑控制，但容易在记忆、推理及分布偏移下失效。论文研究连接二者的 policy harness：输入上下文、感知/动作工具、策略代码形式、测试前代码演化和运行时 VLM 介入。结果是依赖 VLM 编码强度和 base policy 能力的条件化设计指南，不是一个模板对所有模型都更好。 完整实验成本过高，不复现（审查 DONE）。未 clone、未执行 mock 或机器人控制固定 v1 正式论文与近期官方代码线索的 review-only 收录。CPU mock 不是机器人能力；完整实验成本过高，不复现（审查 DONE）。只审查论文与官方 README。作者 CPU mock 演示 set_task/get_action/update_step 合同、ProgramError 与 InfrastructureError、test gate 和 replay 页面；它不运行真实 VLM/VLA、感知模型或环境，不足以验证策略生成和 robot-use 能力。  Harness优化 机器人Agent Agent 运行流程与自进化：改的是哪一层 Semi-online多轮rescue为什么不是一次性takeover？ rescue只在物理失败触发后逐步观察图像和动作反馈再恢复；一次takeover可能覆盖已演化修复并破坏本可成功的episode。触发和多轮闭环是合同的一部分。 教学例：物体滑落后先重新检测再试抓，比无条件替换整段策略包含更多反馈约束。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-05893a29e9143afa">Semi-online多轮rescue为什么不是一次性takeover？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ax-harness">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google; Emory University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>rescue只在物理失败触发后逐步观察图像和动作反馈再恢复；一次takeover可能覆盖已演化修复并破坏本可成功的episode。触发和多轮闭环是合同的一部分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：物体滑落后先重新检测再试抓，比无条件替换整段策略包含更多反馈约束。</p>
+<p class="ar-learning-sources">依据：核心机制与选择合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34778v1">原论文</a> · <a href="../../../../agent-research/2611.34778-x-harness/">实现解读</a> · <a href="#qa-05893a29e9143afa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:x-harness" data-paper-title="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents Agent Google; Emory University 2026-11-25 VLM 能解释场景却不擅长直接输出精确 3D gripper poses；VLA/WAM 能平滑控制，但容易在记忆、推理及分布偏移下失效。论文研究连接二者的 policy harness：输入上下文、感知/动作工具、策略代码形式、测试前代码演化和运行时 VLM 介入。结果是依赖 VLM 编码强度和 base policy 能力的条件化设计指南，不是一个模板对所有模型都更好。 完整实验成本过高，不复现（审查 DONE）。未 clone、未执行 mock 或机器人控制固定 v1 正式论文与近期官方代码线索的 review-only 收录。CPU mock 不是机器人能力；完整实验成本过高，不复现（审查 DONE）。只审查论文与官方 README。作者 CPU mock 演示 set_task/get_action/update_step 合同、ProgramError 与 InfrastructureError、test gate 和 replay 页面；它不运行真实 VLM/VLA、感知模型或环境，不足以验证策略生成和 robot-use 能力。  Harness优化 机器人Agent Agent 运行流程与自进化：改的是哪一层 HarnessLens的行为相关验证和X-Harness的regression check能视为同一能力指标吗？ 不能。前者选择受影响行为任务并要求可归因证据；后者在机器人训练seed上选策略版本，另有运行时控制。接纳约束相似不使ToolRoute分数等于机器人成功率。 教学例：工具路由修改的配对通过不能证明机器人在视觉偏移下抓取成功。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f88f86982c1da54d">HarnessLens的行为相关验证和X-Harness的regression check能视为同一能力指标吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ax-harness">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google; Emory University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。前者选择受影响行为任务并要求可归因证据；后者在机器人训练seed上选策略版本，另有运行时控制。接纳约束相似不使ToolRoute分数等于机器人成功率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：工具路由修改的配对通过不能证明机器人在视觉偏移下抓取成功。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心机制与选择合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34778v1">原论文</a> · <a href="../../../../agent-research/2611.34778-x-harness/">实现解读</a> · <a href="#qa-f88f86982c1da54d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:x-harness" data-paper-title="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents Agent Google; Emory University 2026-11-25 VLM 能解释场景却不擅长直接输出精确 3D gripper poses；VLA/WAM 能平滑控制，但容易在记忆、推理及分布偏移下失效。论文研究连接二者的 policy harness：输入上下文、感知/动作工具、策略代码形式、测试前代码演化和运行时 VLM 介入。结果是依赖 VLM 编码强度和 base policy 能力的条件化设计指南，不是一个模板对所有模型都更好。 完整实验成本过高，不复现（审查 DONE）。未 clone、未执行 mock 或机器人控制固定 v1 正式论文与近期官方代码线索的 review-only 收录。CPU mock 不是机器人能力；完整实验成本过高，不复现（审查 DONE）。只审查论文与官方 README。作者 CPU mock 演示 set_task/get_action/update_step 合同、ProgramError 与 InfrastructureError、test gate 和 replay 页面；它不运行真实 VLM/VLA、感知模型或环境，不足以验证策略生成和 robot-use 能力。  Harness优化 机器人Agent Agent 运行流程与自进化：改的是哪一层 作者的NumPy CPU mock能否作为本地机器人能力复现？ 不能。mock只展示程序合同、错误分类和gate，没有真实VLM/VLA、感知与环境；完整论文成本含28,000+H100小时和12万美元以上API，不以mock绕过。 教学例：预写reference程序在mock拿10/10，只能证明该脚本能走通接口，不证明模型生成策略能控制真实机器人。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-3c41ef7d8004e180">作者的NumPy CPU mock能否作为本地机器人能力复现？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ax-harness">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Google; Emory University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。mock只展示程序合同、错误分类和gate，没有真实VLM/VLA、感知与环境；完整论文成本含28,000+H100小时和12万美元以上API，不以mock绕过。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预写reference程序在mock拿10/10，只能证明该脚本能走通接口，不证明模型生成策略能控制真实机器人。</p>
+<p class="ar-learning-sources">依据：审查边界与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.34778v1">原论文</a> · <a href="../../../../agent-research/2611.34778-x-harness/">实现解读</a> · <a href="#qa-3c41ef7d8004e180">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:recurscibench" data-paper-title="RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research Agent Data Intelligence for Scientific Innovation Lab, Computer Network Information Center, Chinese Academy of Sciences 2026-11-24 任务内涨分不等于获得可迁移的科研能力。RecurSciPipe从原始科学数据生成共享背景的建模F/分析A任务，先查合同、信息隔离、可执行、scorer行为，再查目标、输入和评价的科学有效性；设计错回Designer，实施错回Builder，两任务全过才准入。58 families分成38个G-evolve F/A配对和20个独立G-test F，共96任务、四科学域。四种RSI各在六种source设置演化，共24个冻结evolved states； 成本过高，不复现（审查 DONE）。deferred_high_cost / review-only资料收录，未实现、未运行；deferred_high_cost / review-only资料收录，未实现、未运行；成本过高，不复现（审查 DONE）。首发2026-11-24，发现/审查2026-11-25；封面November25不是arXiv首发日。本地仅审查固定v1、F/A来源与隔离契约、冻结评估协议、成本及同主题差异。没有运行GLM、RSI系统、科学任务构建、scorer、参考解、模型训练或benchmark；仅重写归一化公式不构成本论文复现。  Harness与自改进 review-only Agent 运行流程与自进化：改的是哪一层 源科学任务上进步，为什么还不能证明经验有用？ 记忆或harness可能只适合源条件。RecurSciBench冻结从G-evolve选择的状态，再以独立副本在G-test比较初始与演化状态，不携带测试任务间经验，以区分迁移和源任务适配。 教学例：化学曲线中的简单模型经验可能帮外推物理曲线，却伤害需要多协变量的叶绿素任务。 2026-11-25">

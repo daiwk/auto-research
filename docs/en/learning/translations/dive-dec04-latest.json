@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/recommendation/retrieval-matching/comparison/recommendation:real-labeling": {
+      "source_sha256": "10e67372d287185bf271636bf38aa16675173ac58d332e5a0b60b11cfb3d40ba",
+      "reviewed": true,
+      "fields": {
+        "position": "REAL groups human-reviewed errors by industry/confusion cell, diagnoses patterns and generates patches, filters regressing singletons and selects subsets on fixed validation; alternative-label review serves offline annotation.",
+        "tradeoff": "Yuanbao uses query-specific utility rubrics for retrieval/ranking labels and set reward. REAL selects grading-rule versions, not Yuanbao GRPO/set reward. Additional labels and teacher update/distillation form a combined production intervention; local kernels do not rank either system."
+      }
+    },
+    "dive/recommendation/retrieval-matching/analysis/9": {
+      "source_sha256": "d558f9c224f81ad9e86d352aa0c9e1d668791dd52dc50c1885406bb01f448960",
+      "reviewed": true,
+      "fields": {
+        "title": "Rule versions and training rewards are different rubric objects",
+        "body": "Yuanbao rubrics specify required evidence: multiple documents can jointly cover positive criteria and any document can trigger a deduction, supporting retrieval/ranking and set-selection training. REAL rubrics define query-item grades, with error patterns prompting industry-rule revisions selected by singleton filtering and fixed-validation subsets. Shared terminology neither implements Yuanbao training in REAL's local selector nor identifies a shared source of online gains. REAL's downstream comparison fixes human H but increases total data to11H,and online deployment also updates/distills a teacher, requiring explicit combined-intervention and data-expansion limits."
+      }
+    },
+    "dive/recommendation/retrieval-matching/question/cross-dec04-real-labeling": {
+      "source_sha256": "5e17a47373bbc8c2f396e6e9e17351f4a1fb670758f18215ec4241b51dce900b",
+      "reviewed": true,
+      "fields": {
+        "question": "Do REAL and Yuanbao optimize the same object because both use rubrics?",
+        "answer": "No. REAL revises industry grading rules from human-reviewed errors and selects versions on validation. Yuanbao aligns retrieval/ranking/set-selection training with query-specific utility rubrics. Subset accuracy is not set reward or GRPO loss.",
+        "example": "Teaching example: REAL clarifies a grade boundary for game-download queries; Yuanbao scores collective evidence coverage. Their success units differ."
+      }
+    },
+    "dive/recommendation/retrieval-matching/update/2026-12-04/9": {
+      "source_sha256": "c678c0832175ae0ef54bae6866b8aa6bea8b012718c958d0746aedd78aa637a8",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add fixed-v1 REAL, eleven-day production A/B and L1 external-validation bookkeeping; distinguish grading-rule revisions from utility training rewards and preserve data-expansion confounds and terminal high-cost full experiments."
+      }
+    },
+    "dive/foundation-models/context-and-state/comparison/foundation-models:unwrite": {
+      "source_sha256": "ffb417ecd68008dc2844d4fd464b63e1fbb2e3b37bf277b9cecdcf835469ea21",
+      "reviewed": true,
+      "fields": {
+        "position": "Unwrite continuously executes a record-free trajectory of fixed recurrent F, compressing its actual difference at record end and every k tokens. The first full-rank deletion equals recurrent replay; independent multiple deletions miss interactions.",
+        "tradeoff": "Integral DeltaNet integrates fast states that read the same history and learns two-timescale readout. Integrated history is not a record-free counterfactual; two states do not imply shared semantics or costs. L1 does not rank language capability."
+      }
+    },
+    "dive/foundation-models/context-and-state/analysis/21": {
+      "source_sha256": "b6b51f6a69e0017825623eb9a7810c6de5a2e5db4c1d014333654dc360852ad5",
+      "reviewed": true,
+      "fields": {
+        "title": "A second state is defined by semantics, not merely its existence",
+        "body": "Integral DeltaNet summarizes fast-state history and learns per-key-channel readout gates. Unwrite instead runs the same F on every suffix token from a record-free trajectory, capturing later key/value/gate forcing. Frozen record-end differences or factual-only propagation change the algorithm. Full rank guarantees the first recurrent deletion, not independent joint deletion because interactions are omitted. These CPU controls provide no pretrained-LM forgetting/retention scores."
+      }
+    },
+    "dive/foundation-models/context-and-state/question/cross-dec04-unwrite": {
+      "source_sha256": "cbf81488644501352daa993bfb7020cc2a7445b98b95ffb91ad4e4b2204aca3b",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Integral DeltaNet's integrated state serve directly as Unwrite's counterfactual?",
+        "answer": "No. Integral averages fast states that read the same history and learns their readout; it never omits the record. Unwrite's second trajectory is defined by omission and continued execution of the original F.",
+        "example": "Teaching example: averaging states that contain a wrong date still contains its influence; it is not the state that never read the date."
+      }
+    },
+    "dive/foundation-models/context-and-state/update/2026-12-04/20": {
+      "source_sha256": "1ef9c56f6ee85bcd9a57ec2b4036582b01797e0cf67ffc80d60c6f14ad81cf33",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/comparison/multimodal-models:gemini-4-audio": {
+      "source_sha256": "d3a745478d99a403704c1fa6b6dbb5d96ad439326a65c8c69d5add4a44740013",
+      "reviewed": true,
+      "fields": {
+        "position": "Formal Gemini4Audio reports evaluate production streaming speech/translation and proactive video, retaining pass@1, WEB/EGO coverage, literature competitor scores and distinct onset/ongoing latency.",
+        "tradeoff": "Live in RSLiveBench means fresh scenes and answer embargo; in Audio it means continuous input and timely response. Freshness cannot stand in for latency, and a partial protocol scorer cannot replace closed-model evaluation. Review-only here."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/analysis/21": {
+      "source_sha256": "13500506c2fed0de74ede8296fe1b24dc36ae39d9f6784396169cd7a1e403b33",
+      "reviewed": true,
+      "fields": {
+        "title": "Two meanings of live use different clocks",
+        "body": "RSLiveBench constrains capture, release and retirement times through four-scene FIFO and a four-calendar-month embargo. Audio measures onset, aligned word lag and speech/translation quality. Translate begins faster yet has higher YAAL than its predecessor, exposing separate latency axes even within one system. ProactiveVideoQA covers82.7% of turns, so external scores with different coverage are not a unified rerun. Both require provenance/missingness contracts without sharing a capability denominator."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/question/cross-dec04-gemini-4-audio": {
+      "source_sha256": "62d6a9b9574d4b3164c073b017e62e566dd4832c0d6f5637502cee2ade6e9eb4",
+      "reviewed": true,
+      "fields": {
+        "question": "Does live mean the same thing in real-time speech and RSLiveBench?",
+        "answer": "No. Speech live means continuous input and timely output; RSLiveBench means fresh scenes, rolling windows and answer embargo. Neither latency nor freshness establishes the other.",
+        "example": "Teaching example: old video can be processed in milliseconds, while newly captured UAV imagery can be evaluated in a slow offline batch."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/update/2026-12-04/20": {
+      "source_sha256": "a8eb82c3246db7affc7a5a72a56f93393f284625b009874095a410c1bfc5a13e",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/comparison/agent-research:x-harness": {
+      "source_sha256": "1b0a1e9994283874c784ff1184742af56123e4e82ed69d148ba1772c83cd3812",
+      "reviewed": true,
+      "fields": {
+        "position": "X-Harness connects fixed VLM/VLA models and perception/action tools through closed-loop policy code, selects evolved versions on training seeds under regression checks, freezes for test and invokes multi-turn rescue on failure.",
+        "tradeoff": "HarnessLens selects behavior-affected tasks and attributable paired evidence. X-Harness additionally controls robot runtime timing, base-policy dependence and physical validation. Similar acceptance gates do not equate ToolRoute and robot scores."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/41": {
+      "source_sha256": "a2df62440d5c6c9b55e902a8afd2b53c412e33a1111461bbfd6f1a475b03a457",
+      "reviewed": true,
+      "fields": {
+        "title": "Acceptance gates and runtime rescue occur at different stages",
+        "body": "HarnessLens reduces validation cost by identifying attributable gains on affected behavior. X-Harness performs4–8 rounds of pre-test policy evolution on training seeds, then runs frozen code or failure-triggered multi-turn VLM rescue at test time. Exposing test diagnostics or replacing rescue with one-shot takeover changes the evidence/control contract. Official CPU mocks demonstrate interfaces and error gates, not robot-use capability or executable Evolve integration."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-dec04-x-harness": {
+      "source_sha256": "7854c20df6e2a48a42bea5c2cff462cfc2bf9ee13f97e8f921ccfeb2eee8be3f",
+      "reviewed": true,
+      "fields": {
+        "question": "Are HarnessLens targeted verification and X-Harness regression checks the same capability metric?",
+        "answer": "No. HarnessLens selects behavior-affected paired tasks and requires attributable evidence; X-Harness selects robot policies on training seeds and separately controls runtime. Related acceptance constraints do not equate ToolRoute with robot success.",
+        "example": "Teaching example: paired validation of a tool-routing change does not establish successful grasping under a visual shift."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-12-04/41": {
+      "source_sha256": "6580140b91597259aeb28239d548fd29c962598e981e6c50eba5153557b6d140",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:rankcert": {
+      "source_sha256": "1429381c32b5d909c37932d5d77a901b94da0a3b4bd72e09a45b0cb6dfce2e9f",
+      "reviewed": true,
+      "fields": {
+        "position": "Propagates weak-oracle FP audits and contamination budgets to clean simultaneous intervals, strict partial orders, rank sets and two-sided e-BH gates; local CP/Hoeffding/fixed-predictable-bet component only.",
+        "tradeoff": "BranchCert certifies fixed finite-table total differences and shares paid parent cells; RankCert targets clean population performance. Anytime without-replacement validity, auditA1, ceilingA3 and bettingA4 protect different quantities and are not interchangeable."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/18": {
+      "source_sha256": "bc609bfb86de35dc461081c90e76d507df5a6034037bf6b66f858a64cdec9f54",
+      "reviewed": true,
+      "fields": {
+        "title": "Specify the certified target before sharing statistical tools",
+        "body": "BranchCert treats candidate-parent total differences as unknown entries of a fixed finite table, using a shared random order and confidence sequences to save paid reads. RankCert first admits weak-oracle/contamination bias between observed passes and the clean population target, then builds asymmetric floors/ceilings from FP bounds. Valid u+ supports admission; a detect-only audit does not establish A1. Reflected no-go uses u- without A1 but still needs A3/A4. e-BH's between-agent dependence allowance does not make same-repository tasks independent, while equal weighting of unequal clusters changes the target. Neither local L1 kernel runs Agents; synthetic arithmetic checks do not measure real clean-FDR or model ability."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec04-rankcert-dependence": {
+      "source_sha256": "4375729710b67ee424413f88b7572aa5b5c6c3a46640eaade59175c67139202d",
+      "reviewed": true,
+      "fields": {
+        "question": "Does e-BH's arbitrary e-value dependence allowance let all near-duplicate same-repository tasks become independent betting units?",
+        "answer": "No. That allowance concerns the collection of different agents' valid e-values. Each e-value still needs fixed order and the conditional mean bounds after budgets are frozen. Pre-specified cluster means are permitted, but the across-cluster conditions remain. BranchCert's finite-table without-replacement contract is different.",
+        "example": "Teaching example:100 tasks in5 pre-specified independent repository clusters yield5 betting units. Ten agents sharing those clusters may be dependent, but the between-agent allowance does not restore100 units."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-04/17": {
+      "source_sha256": "d6a76d4045c453074c0809cdaddc6b5c4e1d81547e857012a6280d6abbc61676",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added RankCert, separating audit/contamination certificates for clean population performance from BranchCert's paid-read finite-table certification. A1-free no-go retains A3/A4 and cluster-weighting conditions. Only a CPU CP/Hoeffding/fixed-bet L1 kernel is implemented; full eight-board/judge campaigns are terminally not reproduced for cost, review DONE, with no capability/Evolve promotion."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:moira": {
+      "source_sha256": "a886327a51194d4e027d27fbadc8b2ddd1f7784eba0f8843544cd5ccbd0ed7d3",
+      "reviewed": true,
+      "fields": {
+        "position": "Scenario gates, separate token projections, initialization-fixed element sampling and dedicated per-layer prefixes preserve scenario signals; Moira adds historical slot-R/Q full/lite routing. Local Eqs2–6 and value/capacity arithmetic only.",
+        "tradeoff": "RankMixer's head/token rearrangement and ReLU expert sparsity differ from fixed element sampling; Moira value routing is a serving mechanism. Architecture, capacity and business gains require separate evidence. Prior RankMixer training results do not reproduce Moira or its12-day A/B."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/9": {
+      "source_sha256": "a4281aec380529e9cc22004722e6c45f14daedd541201878b441a19888331073",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate representation sparsity, serving capacity and business value",
+        "body": "RankMixer uses parameter-free head/token rearrangement and per-token FFNs; its sparse variant adds ReLU experts and dense-training/sparse-inference. MoMixer instead fixes per-token without-replacement element indices at initialization, allowing cross-token reuse, and retains scenario information through gates and a separate e_p prefix table. Moira routes only20% of requests to100M full and the remainder to35M lite using past30-day slot R/Q, while both branches train on all samples. Its11.7% resource increase comes from request-weighted reciprocal QPS, not weighted parameters or request-weighted GMV. Overall1.96% includes untiered GD with no reported p-value. The local operator/capacity kernel establishes no complete MoMixer, serving gains or GPU performance."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-dec04-moira-sparsity-routing": {
+      "source_sha256": "cf1333501017e817617d83d696bed627139fe486165600bd5491265877b26376",
+      "reviewed": true,
+      "fields": {
+        "question": "Can fixed token-element sampling, sparse experts and value-tier routing share one compute-saving result?",
+        "answer": "No. They change input connectivity, active expert sets and request-to-branch serving choices, respectively. Moira's QPS arithmetic and12-day GMV come from the complete system and do not follow from an L1 sampling/gating check. Existing RankMixer training ablations are not matched-budget Moira experiments.",
+        "example": "Teaching example: two fixed token rows may both select source0; sending high-value requests to full also does not imply ReLU experts inside it. Saving one kind of computation does not establish serving QPS or GMV."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-04/9": {
+      "source_sha256": "6be5ea9d5cee1f9e4a59ca2f22a77d109aaab53da5f21aa50e56fc537eeaa038",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added Tencent Moira, separating explicit scenario paths/fixed element mixing from RankMixer expert sparsity and value-tier serving. Preserved request-routing20/80, overall-GD coverage, reciprocal-QPS resources and absent p-values. CPU L1 component only; full private distributed-training/production campaigns are terminally not reproduced for cost, review DONE, without model/Evolve promotion."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:trait-selection-decomposition": {
+      "source_sha256": "150a6a0d4156e37d79661dce732372aa9c75873535f5959780d797dbe5ad30d1",
+      "reviewed": true,
+      "fields": {
+        "position": "Decompose actual SGD score-gradient updates into S/W with independent readout and explicit empty-class handling.",
+        "tradeoff": "RSC corrects behavior-averaged learner scores and adds reverse-KL control: it is a training-gradient estimator. TSD attributes an existing update's trait change to S and W. Reward centering is neither weighted score centering nor removal of W."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/18": {
+      "source_sha256": "385550e279cb1e02461130bea0e418ff6ab8da05d257704fa911ae1980d09a00",
+      "reviewed": true,
+      "fields": {
+        "title": "Attributing update pressure is not correcting the training estimator",
+        "body": "TSD separates first-order trait change into reward-gap times gradient transfer and within-class variation. Independent readout, Nro−1 and prompt-specific products define the estimator. RSC instead corrects behavior-averaged learner scores and constrains drift with reverse KL. Attribution is not a training estimator: reward centering neither replaces score centering nor removes W. Local SGD mathematics does not execute LLM training or establish a safety-related causal effect."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec04-trait-selection-decomposition": {
+      "source_sha256": "0e2af4c180c0414b3a746bf6d76bd382a30c89c8be1924b5e9ecd2cea754d438",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are TSD and Regularized Score Centering different despite both centering quantities?",
+        "answer": "RSC corrects behavior-averaged learner scores and adds reverse-KL control: it is a training-gradient estimator. TSD attributes an existing update's trait change to S and W. Reward centering is neither weighted score centering nor removal of W.",
+        "example": "Teaching example: adding ten to every reward leaves TSD unchanged, while a changed behavior distribution changes the score expectation RSC subtracts."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-04/18": {
+      "source_sha256": "cc2844daf38bfd22562f05152b98c5cd58a9538089c04d254c36376e95d6efcd",
+      "reviewed": true,
+      "fields": {
+        "summary": "Attributing update pressure is not correcting the training estimator. CPU mathematics and fixed-artifact reanalysis are not model capability evidence."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:crossirt": {
+      "source_sha256": "0d9b23d78a545aaa5586b6b4af14739301f7b06e9197fcb29938414a4e3c628b",
+      "reviewed": true,
+      "fields": {
+        "position": "Audit the author's fixed Final-to-Final target-masked Ridge/LOMO arm plus LOFO sensitivity, without process reconstruction.",
+        "tradeoff": "No. CrossIRT validates cross-benchmark predictive relationships among existing measurements. TAME accepts candidates subject to average/category floors and valid certification information. High LOMO correlation supplies no anytime deployment guarantee, proposer or acceptance controller."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/19": {
+      "source_sha256": "6fbe5233c710e177cf3954353d736cb81a139559db622141f6b1cc0c27886858",
+      "reviewed": true,
+      "fields": {
+        "title": "Cross-form validity is not an acceptance certificate for self-improvement",
+        "body": "CrossIRT connects benchmarks through common models and separates local relevance from held-out cross-form prediction. Target masking, in-fold preprocessing and LOFO restrict leakage. The actual published 48-by-7 final-score panel supports only the existing Final-to-Final arm locally. TAME instead protects mean and category anchors under valid certification information. Predictive correlation supplies no start/record floor, and fixed-score reanalysis is not new agent capability."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec04-crossirt": {
+      "source_sha256": "4cd45da6389b6deaeda5ea40e7872ed037c2966e0430fbe569a9a71dbc999daf",
+      "reviewed": true,
+      "fields": {
+        "question": "Does CrossIRT held-out prediction certify non-degrading self-improvement like TAME?",
+        "answer": "No. CrossIRT validates cross-benchmark predictive relationships among existing measurements. TAME accepts candidates subject to average/category floors and valid certification information. High LOMO correlation supplies no anytime deployment guarantee, proposer or acceptance controller.",
+        "example": "Teaching example: accurately predicting another benchmark's score does not ensure a new prompt preserves a start-anchor category floor."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-04/18": {
+      "source_sha256": "792fb09c488a726725c06ccae890c51961f24be47b784bc2598812c07f24fb8f",
+      "reviewed": true,
+      "fields": {
+        "summary": "Cross-form validity is not an acceptance certificate for self-improvement. CPU mathematics and fixed-artifact reanalysis are not model capability evidence."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:rada": {
+      "source_sha256": "c85b5ef79a32854801c6c2e278887a4f001c7157846de5bb0c45052a5b989c0c",
+      "reviewed": true,
+      "fields": {
+        "position": "Eqs7–20 guardrail/score/post-batch coordinate AMSGrad and raw-debt mathematics, not a full traffic-allocation algorithm.",
+        "tradeoff": "Dual-Rerank distills ordering dependencies and utility from an AR teacher into an NAR student. RADA controls cycle-wide shadow prices/debt over external candidate predictions. Distillation supplies no cycle-fulfillment controller; dual arithmetic trains no sequential scorer. Their metrics are not interchangeable."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/6": {
+      "source_sha256": "69b33eb73716415a142e7820bbeb73f451526f70476116716f0553780675cf4b",
+      "reviewed": true,
+      "fields": {
+        "title": "Cycle-debt control differs from ranking-dependency distillation",
+        "body": "RADA maps supplied candidate predictions into shadow-adjusted scores and updates next-batch prices after aggregation using raw debt/time-to-go and coordinate-specific AMSGrad. Dual-Rerank learns AR-to-NAR ordering and utility. Cycle fulfillment and representation learning are distinct layers, not interchangeable mechanisms or guarantees. Canonical iid nonnegative-packing theory does not cover signed/non-iid production, and author order-share/GMV effects are separate from CPU arithmetic."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/cross-dec04-rada": {
+      "source_sha256": "aa350b3ead7c7165db6d50340644402ba7764c9ebad80d5d3dc1c07fc1e64213",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are RADA and Dual-Rerank not the same capability despite both changing ranking?",
+        "answer": "Dual-Rerank distills ordering dependencies and utility from an AR teacher into an NAR student. RADA controls cycle-wide shadow prices/debt over external candidate predictions. Distillation supplies no cycle-fulfillment controller; dual arithmetic trains no sequential scorer. Their metrics are not interchangeable.",
+        "example": "Teaching example: a parallel ranking student need not know earlier fulfillment debt, while RADA knows the debt without training either AR teacher or NAR student."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-04/5": {
+      "source_sha256": "5ec78fc6eaac98caa29a7a7701bd85cdd92125c00168aae0561037d6a79a2ab1",
+      "reviewed": true,
+      "fields": {
+        "summary": "Cycle-debt control differs from ranking-dependency distillation. Preserve production null/negative findings and local evidence boundaries."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:job-person-multitask": {
+      "source_sha256": "b7a19929065badea5b224afc2aa6ba1b4fbb27923991f44bdf1d0264f47f84a3",
+      "reviewed": true,
+      "fields": {
+        "position": "Review of single4B+LoRA SFT/GSPO multitask training and stratified online evidence; no gates,training or scorer implemented.",
+        "tradeoff": "MMoE changes sharing architecture through task-specific mixtures of shared experts. The 51job pipeline updates one language model plus LoRA through independent task samples, rewards and curricula, without MMoE gates. Avoiding mixed rewards in a batch does not guarantee positive transfer; overall matching has no clear RL gain."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/7": {
+      "source_sha256": "9a4689083a219ed8e1178acb7bf1815c40fca233813a8c75efe436fafcbfc8eb",
+      "reviewed": true,
+      "fields": {
+        "title": "Post-training task schedules are not expert-gating guarantees of positive transfer",
+        "body": "51job organizes one4B language model through independent samples,single-task steps andGSPO curricula;MMoE changes sharing architecture through task-gated experts. Better extraction does not erase overall matching's null gain. Six-teacher label fusion differs from four standalone baselines. Correct-extraction offline tests do not quantify online cascade errors; globalAB is insignificant and uncorrected post-hoc family subsets are directional only. Full training is terminally cost-deferred,without a local operator or metrics."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/cross-dec04-job-person-multitask": {
+      "source_sha256": "f2becbcb70c0a6d3d7d578cce841705d3f794b419a183305ccaf657bfddb90a7",
+      "reviewed": true,
+      "fields": {
+        "question": "How does single-task-batch 4B post-training differ from MMoE task gates?",
+        "answer": "MMoE changes sharing architecture through task-specific mixtures of shared experts. The 51job pipeline updates one language model plus LoRA through independent task samples, rewards and curricula, without MMoE gates. Avoiding mixed rewards in a batch does not guarantee positive transfer; overall matching has no clear RL gain.",
+        "example": "Teaching example: alternating extraction and overall-matching batches does not create two softmax expert gates. Better extraction need not improve noisy overall judgment."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-12-04/6": {
+      "source_sha256": "dacc3838e34981047f3f63430f7e4800bca14da70f1e399e4903817f9a00c78a",
+      "reviewed": true,
+      "fields": {
+        "summary": "Post-training task schedules are not expert-gating guarantees of positive transfer. Preserve production null/negative findings and local evidence boundaries."
+      }
+    }
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "review_as_of_utc": "2026-12-03T16:37:04Z",
+  "base_commit": "6f4bb10898e11e6a9e44834d17605d351a12ca70",
+  "scope": "Bounded official Google/DeepMind leads: two formal-source reviews; separately assigned non-Google Unwrite mathematics and REAL labeling bookkeeping/documentation are delivery ownership supplements, not Google affiliations. Eight official leads inspected; not an institution-wide census.",
+  "window": {
+    "main_start_utc": "2026-12-02T00:00:00Z",
+    "requested_end_utc": "2026-12-04T23:59:59Z",
+    "metadata_overlap_start_utc": "2026-11-27T00:00:00Z",
+    "as_of_precedes_requested_end": true
+  },
+  "coverage_baseline": {
+    "canonical_manifest": "docs/research-manifest.json",
+    "ledger": "docs/paper-discovery-ledger.json",
+    "last_google_audit": "docs/research-audits/dec02-latest/google-primary-review.json",
+    "last_source_coverage": "docs/research-audits/dec02-latest/source-coverage.json",
+    "review_watermark_unchanged": "2026-11-15",
+    "overlap_basis": "Dec02 retains Nov27 overlap after failed API. Final12-category merge has3839identities and verified pagination EOF; raw complete=true is a transport claim only. Atom echoes submittedDate instead of requested lastUpdatedDate, so older-paper revision-window coverage is unverified. No new network retrieval; watermark remainsNov15.",
+    "metadata_pool": ".cache/dec04-latest/metadata-combined.json",
+    "metadata_identities": 3839,
+    "metadata_complete_to_overlap_boundary": false,
+    "metadata_is_method_closure": false,
+    "announcement_source_status": "Root reports all nine current new-bulletin direct transfers failed; zero captured is not empty announcements.",
+    "no_old_capture_substituted_for_catalog": true,
+    "metadata_categories": 12,
+    "initial_main_query_identities": 3682,
+    "raw_reported_complete_to_overlap_boundary": true,
+    "verified_revision_window_coverage": false,
+    "requested_date_filter": "lastUpdatedDate",
+    "feed_reported_date_filter": "submittedDate"
+  },
+  "sources": [
+    {
+      "url": "https://deepmind.google/research/publications/",
+      "capture": ".cache/dec04-latest/google/deepmind-pubs.html",
+      "sha256": "02b01651a96810f1ca6fc4254d187fbf8712f7659b0c257b3d05233b6a2fb64c",
+      "http_status": 200,
+      "result": "Latest visible publication Nov29VideoICL; official page is a selection, not exhaustive."
+    },
+    {
+      "url": "https://research.google/pubs/",
+      "capture": null,
+      "status": "web_rendering_readable_local_direct_timeout",
+      "result": "Default page exposes15items sorted byyear, including2027; these are not proven Dec2–4 first publications. Direct capture timed out35sec with no body; did not repeatedly retry."
+    },
+    {
+      "url": "https://research.google/blog/",
+      "capture": null,
+      "status": "official_web_rendering_read",
+      "result": "Latest visible Nov30GenFocal; no global absence claim."
+    },
+    {
+      "url": "https://deepmind.google/blog/",
+      "capture": null,
+      "status": "official_web_rendering_read",
+      "result": "Dec2Audio andDec1CellGemma leads, dates verified on individual announcements."
+    },
+    {
+      "url": "https://github.com/orgs/google-deepmind/repositories",
+      "capture": ".cache/dec04-latest/google/deepmind-repos.html",
+      "sha256": "14f1375792c0b53575b3a99627c1163c41e490ea59cdb0d963ea60ca6467e0eb",
+      "http_status": 200,
+      "result": "Bounded firstpage updatedDec3;maintenance pushes do not establish new papers."
+    },
+    {
+      "url": "https://github.com/orgs/google-research/repositories",
+      "capture": ".cache/dec04-latest/google/research-repos.html",
+      "sha256": "de2894490d78882feecee10ef3558ef27129aa61fd600f92293686d168d6e549",
+      "http_status": 200,
+      "result": "Bounded recent repository list surfaced x-as-policies and dream-folding-bench."
+    },
+    {
+      "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+      "capture": ".cache/dec04-latest/google/gemini-audio-card.html",
+      "sha256": "017a9bfe58e34dceb1f6016094c6955ff183919a6ea4a8227920cc03cda5e43a",
+      "http_status": 200
+    },
+    {
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+      "capture": ".cache/dec04-latest/google/gemini-live.pdf",
+      "sha256": "77f892ee97ffe09e9a317b06753841e48d8255f62569752e44250179ddc04e0c",
+      "bytes": 676813,
+      "http_status": 200,
+      "storage_last_modified": "2026-12-02T16:59:48Z",
+      "storage_time_is_original_publication": false
+    },
+    {
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+      "capture": ".cache/dec04-latest/google/gemini-translate.pdf",
+      "sha256": "2d9289acc91ffcbbb1ab7a617147d3c2fa0b77f5b0288359c84fc9bffec01d75",
+      "bytes": 517206,
+      "http_status": 200,
+      "storage_last_modified": "2026-12-02T16:59:31Z",
+      "storage_time_is_original_publication": false
+    },
+    {
+      "url": "https://arxiv.org/html/2611.34778v1",
+      "capture": ".cache/dec04-latest/google/x-policies-v1.html",
+      "sha256": "8dacbfd9e1e9346597d6d860ab06eb3b3e005739a5979c5b31cf02cfd60dc14b",
+      "status": "complete_html",
+      "read_locations": "§3–6,AppendixE/F; byline macros incomplete, fixed PDF page1 used."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.34778v1",
+      "capture": ".cache/dec04-latest/google/x-policies-v1.pdf",
+      "sha256": "afa1dcf17061833d75b86316a815a3f00e8eb5878f017ca079181aef85e8a8e5",
+      "status": "incomplete_pdf_preserved",
+      "transfers": [
+        {
+          "seconds_cap": 35,
+          "received_bytes": 2325471,
+          "result": "timeout"
+        },
+        {
+          "seconds_cap": 45,
+          "resume": true,
+          "additional_received_bytes": 1599668,
+          "result": "timeout"
+        }
+      ],
+      "read_locations": "PyMuPDF repaired page1 only, visually verified numbered byline/Figure1/cost. Not full-PDF completeness."
+    },
+    {
+      "url": "https://github.com/google-research/x-as-policies",
+      "capture": ".cache/dec04-latest/google/x-policies.html",
+      "sha256": "12982646a0d516a90f5c2ffd9256019775840d34d324449cad46745e6a2f1bd5",
+      "revision": "29737ac01459f2101ffd262fbf590317013e798e",
+      "read_locations": "README mechanism,programcontract,limitations,citation"
+    },
+    {
+      "url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "capture": ".cache/dec04-latest/google/cellgemma-report.pdf",
+      "sha256": "2f2e085527f7a0a925aa0cc0222b9aecd1cfa3628cf0afda2b332fe3b2c801ff",
+      "bytes": 18031525,
+      "http_status": 200,
+      "storage_last_modified": "2026-12-03T06:34:06Z",
+      "storage_time_is_original_publication": false,
+      "read_locations": "Cover,pp18/20–23/28/32–33/53; cover visually checked"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.04321v1",
+      "capture": ".cache/dec04-latest/google/unwrite-v1.pdf",
+      "sha256": "91fae500a4497a63d8d066b3c813c2d9902902de93f54fe0ea2d653bfcd467b7",
+      "read_locations": "Byline,§3–4,Figure2,AppendixF p53,proofs p56;Figure2 visually checked"
+    },
+    {
+      "url": "https://github.com/yihao-qiao/Unwrite",
+      "capture": ".cache/dec04-latest/google/unwrite-repo.html",
+      "sha256": "f80d24625e4fe17b8a4427257ca0227b34f0a3ca45b32b42e614285fe27f738d",
+      "revision": "7690c408844eb132aae460dfd0c65280f2156b21",
+      "source_track": "separately_assigned_non_google"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yihao-qiao/Unwrite/main/unwrite/evaluate_linear_attention_tofu.py",
+      "capture": ".cache/dec04-latest/google/unwrite-upstream.py",
+      "sha256": "125a4e4296ea041f36e8d5d1fba173027397aca44263374eeda4cf0367ffc023",
+      "read_locations": "truncate_rows/truncate_worlds/retruncate/settle;oversampling8,power2,no cache truncation"
+    }
+  ],
+  "leads": [
+    {
+      "title": "Gemini 4 Audio (Live, Live Translate)",
+      "identity": "multimodal-models:gemini-4-audio",
+      "event": "official_model_card_and_evaluation_reports",
+      "original_publication": "2026-12-02",
+      "original_publication_precision": "day",
+      "announced_on": "2026-12-02",
+      "first_online_utc": null,
+      "already_cataloged_on_base": false,
+      "decision": "selected_review_only",
+      "byline_affiliation": "Google DeepMind corporatecard",
+      "official_code": null,
+      "method_read_done": true,
+      "review_done": true
+    },
+    {
+      "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+      "identity": "agent-research:x-harness",
+      "arxiv_id": "2611.34778v1",
+      "original_publication": "2026-11-25T17:39:10Z",
+      "document_cover_date": "2026-11-26",
+      "revision": "v1 only",
+      "repo_observed_updated_on": "2026-12-02",
+      "repo_first_release_utc": null,
+      "event": "historical_paper_with_recent_official_code_activity",
+      "already_cataloged_on_base": false,
+      "decision": "selected_review_only_historical_backfill",
+      "byline_affiliation": "Yuxiang Lai¹²;¹Google,²EmoryUniversity,verified recoveredPDFpage1",
+      "official_code": "https://github.com/google-research/x-as-policies/tree/29737ac01459f2101ffd262fbf590317013e798e",
+      "method_read_done": true,
+      "review_done": true
+    },
+    {
+      "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+      "identity": null,
+      "original_document_date": "2026-12-01",
+      "announced_on": "2026-12-01",
+      "first_online_utc": null,
+      "revision": "Official report snapshot SHA2562f2e085527f7a0a925aa0cc0222b9aecd1cfa3628cf0afda2b332fe3b2c801ff;no numbered revision",
+      "byline_affiliation": "EricWang/ParsaMahmoudieh jointlead GoogleDeepMind;alsoGoogleResearch,UPenn,UMich",
+      "official_code": "https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76",
+      "code_note": "Author inference code anddecoders inofficialHFREADME/docs;GitHublinkisgeneralgoogle-gemmaorganization,notspecifictrainingrepo.",
+      "already_cataloged_on_base": false,
+      "decision": "not_selected_scoped_transcriptomics_application",
+      "scope_basis": "ReadM.1pp20–28:19881HGNCtokens/rankedcellsequences,domainresidualbaselines,STRINGinteractomesanddataset-specific13-inputMLPdecoder/asymmetricMSE. These are genuine domain-method contributions, not dismissed as mere application; contribution/evaluation is transcriptional perturbation prediction and wet-lab oncology, not a general LM/post-training/multimodal method within this batch. No generic tokenization/optimizer operator extracted by fiat.",
+      "cost_basis": "Cover/M.1:564Mprofiles/500Btokens,Gemma4E4B8Btotal/4.5Beffective;10datasets32splits;TableA3p53:9.3e12FLOPs/cell;officialHFweights15.6GB,docs~18GBbf16VRAM;millionsvirtualscreenspluswetlab. FullcampaignclearlybeyondoneA100/A30-orMac;notprobed.",
+      "low_cost_operator": null,
+      "source_and_scope_review_done": true,
+      "full_method_closure_claimed": false,
+      "automatic_retry": false
+    },
+    {
+      "title": "Video models are in-context learners",
+      "identity": "multimodal-models:video-icl",
+      "arxiv_id": "2611.40122v1",
+      "original_publication": "2026-11-29T22:34:50Z",
+      "already_cataloged_on_base": true,
+      "canonical_detail": "docs/multimodal-models/2611.40122-video-icl/README.md",
+      "decision": "preserve_done_no_new_revision_or_code_event",
+      "prior_audit": "docs/research-audits/dec02-latest/google-primary-review.json",
+      "reopened": false
+    },
+    {
+      "title": "Bringing climate risk into focus with GenFocal",
+      "original_publication": null,
+      "announced_on": "2026-11-30",
+      "source": "https://research.google/blog/",
+      "decision": "not_selected_no_new_main_window_event",
+      "method_review_done": false,
+      "limit": "Official announcement lead only; no inferred paper identity or method closure."
+    },
+    {
+      "title": "Dream-Folding-Bench",
+      "source": "https://github.com/google-research/dream-folding-bench",
+      "repo_observed_updated_on": "2026-12-02",
+      "original_publication": null,
+      "official_code": true,
+      "decision": "unresolved_formal_paper_not_available",
+      "evidence": "OfficialREADMEexplicitlyPaper(comingsoon);53CASP16targets,3hoursand1CPUcorepertarget,modelAPIagentcosts;noformalpaperIDorbylinefixed.",
+      "low_cost_operator": null,
+      "method_review_done": false,
+      "automatic_implementation_queue": false
+    },
+    {
+      "title": "Gembassy",
+      "source": "https://github.com/google-gemma/gembassy",
+      "repo_observed_updated_on": "2026-12-03",
+      "original_publication": null,
+      "decision": "not_selected_prototype_not_formal_paper",
+      "evidence": "READMEcallsitdeveloperwalkthroughprototype;fiverolepromptsoneGemma4E4B,mosthouseeventsandsensorssimulated;noformalpaperlinked.",
+      "method_review_done": false
+    },
+    {
+      "title": "REAF-Sim",
+      "source": "https://github.com/google-deepmind/reaf-sim",
+      "repo_observed_updated_on": "2026-12-03",
+      "original_publication": null,
+      "decision": "not_selected_infrastructure_repository_no_verified_new_method_paper",
+      "evidence": "NativeMuJoCo/PyTorchrobotenvironmentauthoringlibrary;pushdoesnotestablishpaperfirstpublication.",
+      "method_review_done": false
+    }
+  ],
+  "selected": [
+    {
+      "identity": "foundation-models:unwrite",
+      "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+      "fixed_version": "v1",
+      "original_publication": "2026-12-02T18:47:33Z",
+      "byline_affiliation": "New York University",
+      "official_code": "https://github.com/yihao-qiao/Unwrite",
+      "already_cataloged_on_base": false,
+      "source_track": "separately_assigned_non_google",
+      "method_source_sha256": "91fae500a4497a63d8d066b3c813c2d9902902de93f54fe0ea2d653bfcd467b7",
+      "readme_sha256": "cc9cefebc711163b8eccd60b8f7582e28ec0c1ecdd924016a1f2b310dfb787b2",
+      "english_readme_sha256": "f75b1bdf28ca7d9874ef4bcea70a11363d74e5fcb00c601ec31a87f03e5c9972",
+      "local_scope": "cpu_l1_mathematics",
+      "low_cost_operator": "auto_research.foundation_models.unwrite.diagnostic",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.04321v1",
+        "basis": "§4/Appendix F: GLA/GDN340M,GDN1.3B,Qwen3.5 4B/9B; TOFU/KVEraser multi-arm rank/interval and1K–16K context scans; float32 GPU timings with warmups and5/20 repeats. Full campaign exceeds bounded single A100/A30-or-Mac budget; no local full timing measured.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      },
+      "review_done": true,
+      "full_campaign": "not_reproduced_high_cost"
+    },
+    {
+      "identity": "multimodal-models:gemini-4-audio",
+      "title": "Gemini 4 Audio (Live, Live Translate)",
+      "fixed_version": "Official model card Published 2 December 2026; mutable HTML snapshot SHA256 plus two evaluation PDFs, no numbered version",
+      "original_publication": "2026-12-02",
+      "byline_affiliation": "Google DeepMind",
+      "official_code": null,
+      "already_cataloged_on_base": false,
+      "source_track": "google_official",
+      "method_source_sha256": "017a9bfe58e34dceb1f6016094c6955ff183919a6ea4a8227920cc03cda5e43a",
+      "readme_sha256": "1abefbe9277213152ef153a5a54e0f61d12a24fd05df544ad0f75d93fe065623",
+      "english_readme_sha256": "37a2330eb64dcf688e0736588319429ba87e4f6623e2d68be806aa518a8e4110",
+      "local_scope": "review_only",
+      "low_cost_operator": null,
+      "cost_assessment": {
+        "source": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+        "basis": "Translate report pp2–3:5 systems×1500 segments=7500 outputs,12 language pairs, learned speech scorers and ASR/word alignment/internal implementations. Live adds multiple production API/video/listener/arena evaluations. Closed weights and undisclosed full API/human cost; no invented local estimate or probe.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 0
+        }
+      },
+      "review_done": true,
+      "full_campaign": "not_reproduced_high_cost"
+    },
+    {
+      "identity": "agent-research:x-harness",
+      "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+      "fixed_version": "v1",
+      "original_publication": "2026-11-25T17:39:10Z",
+      "byline_affiliation": "Google; Emory University",
+      "official_code": "https://github.com/google-research/x-as-policies",
+      "already_cataloged_on_base": false,
+      "source_track": "google_official",
+      "method_source_sha256": "8dacbfd9e1e9346597d6d860ab06eb3b3e005739a5979c5b31cf02cfd60dc14b",
+      "readme_sha256": "49755f900d568b59f2c5dd01fb4913db039eb6e189596e0802ea3fd15fa18308",
+      "english_readme_sha256": "0397fe7c82e85dd81e151e8881ad50f50952cb5baa8860395919a186318d28db",
+      "local_scope": "review_only",
+      "low_cost_operator": null,
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2611.34778v1",
+        "basis": "Fixedv1 Figure1/AppendixE:28000+H100GPU-hours,42B+VLMtokens,USD120K+API,55000+taskruns;489380loggedrollouts/4025cells,8benchmarks267tasks,15VLA-WAMcheckpoints,4perceptionmodels and physicalYAM validation. Published cost, not local or assumed A100 conversion.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 0
+        }
+      },
+      "review_done": true,
+      "full_campaign": "not_reproduced_high_cost"
+    }
+  ],
+  "verification": {
+    "unwrite_tests": {
+      "command": "PYTHONPATH=src /Users/bytedance/Documents/git_daiwk/auto-research/.venv/bin/python -m pytest tests/test_unwrite.py -q",
+      "passed": 21,
+      "source_frozen_three_seed_receipt": "docs/research-audits/dec04-latest/raw-cpu.json; frozen0520159e2af04a547fd293ee403cb61e87bcb5a7; CPU mechanism only"
+    },
+    "bilingual_questions": 16,
+    "readme_fingerprints_verified": 4,
+    "independent_peer_cn_en_reads": [
+      "foundation-models:integral-deltanet",
+      "multimodal-models:rslivebench-uav-protocol",
+      "agent-research:harnesslens",
+      "recommendation:yuanbao-rubric"
+    ],
+    "paid_api_calls": 0,
+    "weight_dataset_downloads": 0,
+    "gpu_runs": 0
+  },
+  "exceptions": [
+    "Initial sandboxDNSfailurewasinfrastructure;oneauthorizeddirectnetworkcaptureworked.Notinterpretedasremoteunavailability.",
+    "WebtoolcouldnotopenCellGemmaPDF;directofficial18MBreportcaptureworked.NoWeightsOrDataDownloaded.",
+    "Googlepubsqueryvariantswereunreadableandunfilteredlocalcapturetimedout;nogloballatest-paperabsenceclaim.",
+    "X-HarnessPDFisincompleteaftertwoprogress-makingboundedtransfers;noadditionalretry,first-pageonlyrepairandfullHTMLused.",
+    "GitHubcommit-listwebpagesunreadable;noAPI403endpointretriesorclaimedcompletecreation/commitcoverage."
+  ],
+  "all_sources_exhaustive": false,
+  "all_captured_methods_reviewed": false,
+  "selected_primary_reviews_done": true,
+  "watermark_advanced": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "cleanup": {
+    "private_cache_approx_mib": 29,
+    "policy": "Retain fixed primary-source PDFs/HTML, incomplete-source failure evidence and inspectable renders as reusable audit evidence. No disposable build/site/env or model/data artifacts created.",
+    "reclaimed_bytes": 0
+  },
+  "ownership_supplement": {
+    "identity": "recommendation:real-labeling",
+    "institution_note": "HIT first author; Kuaishou internship/team. Group google is ownership only, not affiliation.",
+    "source": "https://arxiv.org/html/2612.03806v1",
+    "method_source_sha256": "40ae912e24164a088b553ebb4a1a14cd394656b95cd2bf3385ae1dd1605d879b",
+    "readme_sha256": "4bbbb45f753dc7741ee4e20e7cd61b580d39437a453e390d360cb741db54c82d",
+    "english_readme_sha256": "73f33f13c9342fa66e1dffad0c6db3c437cf5de9b062e57e3363d7929f0ed729",
+    "local_scope": "CPU L1 Eq6/Algorithm1 external validation bookkeeping only; no LLM/KB/semantic judge",
+    "review_done": true,
+    "full_campaign": "not_reproduced_high_cost"
+  }
+}

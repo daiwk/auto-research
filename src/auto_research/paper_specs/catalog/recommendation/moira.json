@@ -1,0 +1,87 @@
+{
+  "domain": "recommendation",
+  "key": "moira",
+  "title": "Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic",
+  "paper_url": "https://arxiv.org/abs/2612.00834v1",
+  "reviewed_version_url": "https://arxiv.org/html/2612.00834v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.00834v1",
+  "detail_path": "recommendation-components/2612.00834-moira/README.md",
+  "first_author": "Cuiwen Che",
+  "first_author_affiliation": "Tencent Inc.",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.00834v1#page=1",
+  "organizations": [
+    "Tencent"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-01",
+  "published_at": "2026-12-01T03:20:42Z",
+  "updated_at": "2026-12-01T03:20:42Z",
+  "announced_on": null,
+  "discovered_on": "2026-12-04",
+  "reviewed_on": "2026-12-04",
+  "code": null,
+  "code_status": "固定v1全文未附作者代码链接；本轮来源未找到/未确认公开专属仓库，不等同证明从未发布。",
+  "adapter": null,
+  "topic": [
+    "history-ranking-backbones",
+    "moira"
+  ],
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "排序网络与长序列"
+  ],
+  "priority": "P0",
+  "intake_class": "overlap_new_arxiv_industrial_tencent_not_meta",
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "local_operator": "auto_research.reproductions.moira_components.diagnostic",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.moira_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "review_done": true,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "deferral_reason": "完整私有分布式GPU训练、双分支/生产A/B矩阵成本过高，不复现（审查 DONE）；只交既定CPU L1算子。",
+  "summary": "MoMixer以场景gate、逐token投影、固定无放回元素采样和每层prefix保留场景信号；Moira联合训练full/lite共享embedding并按过去广告位R/Q路由请求。",
+  "fidelity_note": "仅Eq2–6 gate/per-token bias-free matrix projection/fixed within-row without-replacement mixing+scenario-prefix，以及给定过去聚合R/Q和QPS容量算术。无PFFN/LN/task towers/训练/双分支模型/embedding更新/生产tier服务，不称完整MoMixer。输入表独立性和过去时间窗是外部责任。",
+  "method_source_sha256": "3248011ac46c69fec5e65a76a856824a978ab5967629263ae2ffc8a1ae088688",
+  "readme_sha256": "ae8c6383e912b5e36480a375585aec80a3bbe2121bd37209ddafdd99b046ea21",
+  "english_readme_sha256": "67e585523f4e94488cf559cfadcb0a90095dc085c4931e3a2f4eb366b0ac240b",
+  "online_ab": [
+    {
+      "product": "Tencent Ads PCAD",
+      "metric": "overall GMV",
+      "lift_percent": 1.96,
+      "p_value": null,
+      "traffic": "12-day production A/B versus existing PNN&MLP6M baseline. Moira treatment routes20%/80% requests to100M full/35M lite; this is not experiment-arm allocation. Overall includes untiered GD contract ads. Sample size, randomization unit and p-values not reported.",
+      "source_url": "https://arxiv.org/pdf/2612.00834v1",
+      "source_location": "SectionsV-F/V-G, TablesIII/IV"
+    }
+  ],
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.00834v1",
+    "source_location": "SectionsV-A/V-D/V-F/V-G",
+    "basis": "TensorFlow distributed-GPU industrial training on private May2025–Sep2026 logs, hundreds of millions of daily samples/>1000features;100M-dense full/35M-lite, fullT48/D384/two blocks, three tasks and multi-model/scaling ablations plus12-day production A/B. No total GPU-hours/GPU count/data bytes reported; no invented single-device memory infeasibility.",
+    "model_scale": "100M dense full,35M dense lite;6M production baseline",
+    "data_scale": "Private PCAD logs May2025–Sep2026;hundreds of millions of samples daily,>1000features",
+    "available_resource": "one NVIDIA A100 or A30,or local Mac",
+    "cost_type": "paper_configuration_and_private_asset_limits_not_local_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0,
+      "local_component_seconds_per_seed_cap": 30
+    }
+  }
+}

@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| RL动力学 | [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](2612.04323-trait-selection-decomposition/README.md) | Apollo Research，2026-12-02 | [原作者入口](https://github.com/ApolloResearch/rl-dynamics)；作者仓库可访问，MIT与第三方许可；固定commit52f5aaf2b2b4080501f7f15cc1ea65ecb3613dae，独立公式实现。 | `trait-selection-decomposition`：仅低成本组件，完整实验不复现 |
 | 视觉on-policy自蒸馏 | [Decoupled Visual On-Policy Self-Distillation](2611.40583-add-opd/README.md) | Tianjin University，2026-11-30 | 未发现官方代码 | `add-opd`：仅低成本组件，完整实验不复现 |
 | policy-optimization | [No Reset: Evaluating and Training Persistent Agents on Task Sequences](2611.41417-no-reset/README.md) | Meta Superintelligence Labs / Inria Paris / Sorbonne Université，2026-11-30 | [原作者入口](https://github.com/RomainFrog/swebench-pro-sequential)；Author project links public MIT benchmark code: ARE HEAD a9fd2edccb4bc7e22fbf45c8482a5fef30a2a5a4 (Sep30) and SWE-Bench Pro Sequential HEAD 935250ff99db596e9ec81ad0a9de7bb79020f651 (Oct23). These are not December releases. Complete internal Seq-RL training-code release not verified. | 资料键 `no-reset`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | RLVR训练推理差异 | [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](2611.41862-sampler-replay/README.md) | Mila; Université de Montréal，2026-11-30 | [原作者入口](https://github.com/chandar-lab/Sampler-Replay)；作者仓库可访问，未核到项目级许可证；独立公式实现，未复制上游源。 | `sampler-replay`：仅低成本组件，完整实验不复现 |

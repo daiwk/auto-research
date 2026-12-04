@@ -1,0 +1,18 @@
+{
+  "paper_url": "https://arxiv.org/abs/2612.04323v1",
+  "source_url": "https://arxiv.org/html/2612.04323v1/figures/notion-6.png",
+  "source_sha256": "c749684723e45e0f4465a71147a96df2656dff7445f47a90024008238c6b22da",
+  "reviewed_version": "v1",
+  "figure": "Figure 6",
+  "file": "paper-figure-01.png",
+  "sha256": "c749684723e45e0f4465a71147a96df2656dff7445f47a90024008238c6b22da",
+  "method": "Byte-identical original HTML figure PNG, no scientific edits. Complete original HTML caption transcribed separately in caption.txt.",
+  "caption_file": "caption.txt",
+  "complete_caption_preserved": true,
+  "caption_embedded_in_png": false,
+  "visually_reviewed": true,
+  "visual_review": "completed",
+  "asset_sha256": "c749684723e45e0f4465a71147a96df2656dff7445f47a90024008238c6b22da",
+  "copyright": "Copyright original authors; paper CC BY 4.0.",
+  "retrieval_exception": "Large PDF retrieval timed out once; incomplete PDF is not used as a source or fingerprint."
+}

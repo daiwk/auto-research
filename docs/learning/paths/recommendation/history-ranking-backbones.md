@@ -7,7 +7,7 @@ hide:
 
 # 用户历史与排序骨干
 
-[搜广推](index.md) / 327 个问题 · 80 篇论文
+[搜广推](index.md) / 331 个问题 · 81 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">327 个问题 · 80 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">331 个问题 · 81 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:moira" data-paper-title="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic 搜广推与 LLM 应用 Tencent Inc. 2026-12-01 腾讯 PCAD 的上万个广告位跨平台、场景与媒体，流量价值不均：覆盖约 20% 请求的高价值广告位贡献超过 80% 收入。统一扩容会把推理成本摊到所有请求，而稀疏场景信号又可能被高频特征淹没。Moira 联合解决两件事：MoMixer 为场景信息保留显式路径；价值分层把 full 分支的新增算力集中给高价值请求。full/lite 在同一计算图联合训练、共享底层 embedding，且两个分支都使用完整训练样本并回传共享 embedding 梯度。只按价值层分别训练会引入选择偏差及广告位换层时的分布变化。 完整工业实验成本过高，不复现（审查 DONE）。这个耗时是整批 CPU 诊断时间，不是单方法延迟、训练吞吐、线上 QPS/GMV 或 GPU 结果；component_only，CPU l1_mechanism。本地仅实现 Eq.2–6 的门控、逐 token 投影、固定稀疏采样和场景前缀，以及 R/Q 与 QPS 容量算术；不是完整 MoMixer 或 Moira 排序模型。完整工业实验成本过高，不复现（审查 DONE）。scenario_tokens 计算 Eq.2–4 的 gate 与逐 token 无 bias 矩阵投影；fixed_indices 生成一次性无放回索引；  history-ranking-backbones moira 搜广推 用户历史与排序骨干 Moira只是把一个MoMixer扩大到100M参数吗？ 不是。MoMixer负责场景门控、固定稀疏token mixing和每层场景prefix；Moira还联合训练共享embedding的full/lite分支，按广告位过去R/Q价值把请求路由到不同分支。两个分支都训练全样本，不按价值层隔开训练。 教学例：某广告位今天由低价值升为高价值时，full并非从未见过该位样本；此前两分支都训练全样本，线上才切路由。例子不是本地服务实现。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-moira-d5c22df7" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-608c0e64bc4970e4">Moira只是把一个MoMixer扩大到100M参数吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amoira">Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不是。MoMixer负责场景门控、固定稀疏token mixing和每层场景prefix；Moira还联合训练共享embedding的full/lite分支，按广告位过去R/Q价值把请求路由到不同分支。两个分支都训练全样本，不按价值层隔开训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某广告位今天由低价值升为高价值时，full并非从未见过该位样本；此前两分支都训练全样本，线上才切路由。例子不是本地服务实现。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00834v1">原论文</a> · <a href="../../../../recommendation-components/2612.00834-moira/">实现解读</a> · <a href="#qa-608c0e64bc4970e4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:moira" data-paper-title="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic 搜广推与 LLM 应用 Tencent Inc. 2026-12-01 腾讯 PCAD 的上万个广告位跨平台、场景与媒体，流量价值不均：覆盖约 20% 请求的高价值广告位贡献超过 80% 收入。统一扩容会把推理成本摊到所有请求，而稀疏场景信号又可能被高频特征淹没。Moira 联合解决两件事：MoMixer 为场景信息保留显式路径；价值分层把 full 分支的新增算力集中给高价值请求。full/lite 在同一计算图联合训练、共享底层 embedding，且两个分支都使用完整训练样本并回传共享 embedding 梯度。只按价值层分别训练会引入选择偏差及广告位换层时的分布变化。 完整工业实验成本过高，不复现（审查 DONE）。这个耗时是整批 CPU 诊断时间，不是单方法延迟、训练吞吐、线上 QPS/GMV 或 GPU 结果；component_only，CPU l1_mechanism。本地仅实现 Eq.2–6 的门控、逐 token 投影、固定稀疏采样和场景前缀，以及 R/Q 与 QPS 容量算术；不是完整 MoMixer 或 Moira 排序模型。完整工业实验成本过高，不复现（审查 DONE）。scenario_tokens 计算 Eq.2–4 的 gate 与逐 token 无 bias 矩阵投影；fixed_indices 生成一次性无放回索引；  history-ranking-backbones moira 搜广推 用户历史与排序骨干 固定无放回采样是否要求所有输出token互不重复使用输入元素？ 不要求。每个输出token的索引只在初始化时独立抽一次，行内无放回，不同行可以重复选同一个源元素；前向时不重采样。prefix来自与eg不同的专用ep表，Dp+Dm=D保持PFFN输入宽度。 教学例：展平向量有8个元素，token1取[0,3]、token2取[0,6]合法；同一token取[0,0]不合法。两个token共享源0不等于做了专家路由。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-34f55f879fca4242">固定无放回采样是否要求所有输出token互不重复使用输入元素？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amoira">Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不要求。每个输出token的索引只在初始化时独立抽一次，行内无放回，不同行可以重复选同一个源元素；前向时不重采样。prefix来自与eg不同的专用ep表，Dp+Dm=D保持PFFN输入宽度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：展平向量有8个元素，token1取[0,3]、token2取[0,6]合法；同一token取[0,0]不合法。两个token共享源0不等于做了专家路由。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00834v1">原论文</a> · <a href="../../../../recommendation-components/2612.00834-moira/">实现解读</a> · <a href="#qa-34f55f879fca4242">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:moira" data-paper-title="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic 搜广推与 LLM 应用 Tencent Inc. 2026-12-01 腾讯 PCAD 的上万个广告位跨平台、场景与媒体，流量价值不均：覆盖约 20% 请求的高价值广告位贡献超过 80% 收入。统一扩容会把推理成本摊到所有请求，而稀疏场景信号又可能被高频特征淹没。Moira 联合解决两件事：MoMixer 为场景信息保留显式路径；价值分层把 full 分支的新增算力集中给高价值请求。full/lite 在同一计算图联合训练、共享底层 embedding，且两个分支都使用完整训练样本并回传共享 embedding 梯度。只按价值层分别训练会引入选择偏差及广告位换层时的分布变化。 完整工业实验成本过高，不复现（审查 DONE）。这个耗时是整批 CPU 诊断时间，不是单方法延迟、训练吞吐、线上 QPS/GMV 或 GPU 结果；component_only，CPU l1_mechanism。本地仅实现 Eq.2–6 的门控、逐 token 投影、固定稀疏采样和场景前缀，以及 R/Q 与 QPS 容量算术；不是完整 MoMixer 或 Moira 排序模型。完整工业实验成本过高，不复现（审查 DONE）。scenario_tokens 计算 Eq.2–4 的 gate 与逐 token 无 bias 矩阵投影；fixed_indices 生成一次性无放回索引；  history-ranking-backbones moira 搜广推 用户历史与排序骨干 为什么11.7%资源增幅不能用20%×100M+80%×35M解释？ 服务资源由固定请求量下的单实例吞吐容量决定。原文full/lite相对QPS为0.4582和1.175，故资源比为0.2/0.4582+0.8/1.175约1.117；参数量、FLOPs与QPS不是同一量，FP32到FP16也影响吞吐。RankMixer的专家稀疏性和Moira价值层路由同样不能混为一种节省。 教学例：两分支参数量相同但QPS分别减半和翻倍，等量请求的资源比仍为0.5/0.5+0.5/2=1.25，而不是由相同参数量推成1。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-80c7adbac6e05770">为什么11.7%资源增幅不能用20%×100M+80%×35M解释？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amoira">Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>服务资源由固定请求量下的单实例吞吐容量决定。原文full/lite相对QPS为0.4582和1.175，故资源比为0.2/0.4582+0.8/1.175约1.117；参数量、FLOPs与QPS不是同一量，FP32到FP16也影响吞吐。RankMixer的专家稀疏性和Moira价值层路由同样不能混为一种节省。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两分支参数量相同但QPS分别减半和翻倍，等量请求的资源比仍为0.5/0.5+0.5/2=1.25，而不是由相同参数量推成1。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00834v1">原论文</a> · <a href="../../../../recommendation-components/2612.00834-moira/">实现解读</a> · <a href="#qa-80c7adbac6e05770">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:moira" data-paper-title="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic 搜广推与 LLM 应用 Tencent Inc. 2026-12-01 腾讯 PCAD 的上万个广告位跨平台、场景与媒体，流量价值不均：覆盖约 20% 请求的高价值广告位贡献超过 80% 收入。统一扩容会把推理成本摊到所有请求，而稀疏场景信号又可能被高频特征淹没。Moira 联合解决两件事：MoMixer 为场景信息保留显式路径；价值分层把 full 分支的新增算力集中给高价值请求。full/lite 在同一计算图联合训练、共享底层 embedding，且两个分支都使用完整训练样本并回传共享 embedding 梯度。只按价值层分别训练会引入选择偏差及广告位换层时的分布变化。 完整工业实验成本过高，不复现（审查 DONE）。这个耗时是整批 CPU 诊断时间，不是单方法延迟、训练吞吐、线上 QPS/GMV 或 GPU 结果；component_only，CPU l1_mechanism。本地仅实现 Eq.2–6 的门控、逐 token 投影、固定稀疏采样和场景前缀，以及 R/Q 与 QPS 容量算术；不是完整 MoMixer 或 Moira 排序模型。完整工业实验成本过高，不复现（审查 DONE）。scenario_tokens 计算 Eq.2–4 的 gate 与逐 token 无 bias 矩阵投影；fixed_indices 生成一次性无放回索引；  history-ranking-backbones moira 搜广推 用户历史与排序骨干 CPU公式核和20%/80%请求路由能否复现overall GMV+1.96%？ 不能。overall包含不分层的GD合约广告，且GMV按收入而不是请求量权重变化；20/80是Moira组内full/lite路由，不是A/B组分流。L1核没有PFFN训练、双分支或生产服务，R/Q也不自动保证输入来自过去30天。论文12天AB的+1.96%是作者线上证据，未报p值，完整私有工业矩阵成本过高不复现。 教学例：0.2×2.64%+0.8×0.64%=1.04%，不能据此说论文1.96%矛盾，因为收入权重不同且overall还有GD；算出容量1.117也没有生成一个转化预测。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b64f78b0934e6148">CPU公式核和20%/80%请求路由能否复现overall GMV+1.96%？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amoira">Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。overall包含不分层的GD合约广告，且GMV按收入而不是请求量权重变化；20/80是Moira组内full/lite路由，不是A/B组分流。L1核没有PFFN训练、双分支或生产服务，R/Q也不自动保证输入来自过去30天。论文12天AB的+1.96%是作者线上证据，未报p值，完整私有工业矩阵成本过高不复现。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：0.2×2.64%+0.8×0.64%=1.04%，不能据此说论文1.96%矛盾，因为收入权重不同且overall还有GD；算出容量1.117也没有生成一个转化预测。</p>
+<p class="ar-learning-sources">依据：论文离线与线上效果、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00834v1">原论文</a> · <a href="../../../../recommendation-components/2612.00834-moira/">实现解读</a> · <a href="#qa-b64f78b0934e6148">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cc-rankmixer" data-paper-title="CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking 搜广推与 LLM 应用 China Mobile / Migu Music 2026-11-30 RankMixer给不同feature view独立FFN，保留异构性，但低频view的更新也更孤立。CC-RankMixer只改变训练参数化：共享center负责跨view联动，相对offset保留view差异；参数化不要求服务时共享同一FFN。Figure1明确使用GELU，本地保留该激活，不换成ReLU。 完整研究链路仍成本过高，不复现（审查DONE）。教学诊断实际做一步Adagrad后比较折叠结果，并另用SGD负控检查公式。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。ViewCenteredFFN用torch float64在CPU运行两层GELU FFN；sgd_effective_change保留有限步交叉项；fold复制detached独立权重与偏置。教学诊断实际做一步Adagrad后比较折叠结果，并另用SGD负控检查公式。token mixing只是固定重排，不是attention。诊断损失是显式教学损失，不冒充未完整定义的生产ranking objective。  生成、排序与冷启动 粗排与精排 搜广推 用户历史与排序骨干 CC-RankMixer是不是把独立FFN改成一个共享FFN？ 不是。共享的是训练参数center，各view仍有offset和不同有效权重。服务前可将center与offset折叠回独立权重，前向结构仍是per-view FFN。 教学例：中心权重2、两个offset为0与.5，有效权重为2与3，而非两个view都用2。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
 <span id="paper-recommendation-cc-rankmixer-80d4a5ae" class="ar-learning-paper-anchor"></span>

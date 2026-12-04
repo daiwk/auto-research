@@ -7,7 +7,7 @@ hide:
 
 # 列表与业务控制：重排、出价和长期价值
 
-[搜广推](index.md) / 160 个问题 · 40 篇论文
+[搜广推](index.md) / 164 个问题 · 41 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">160 个问题 · 40 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">164 个问题 · 41 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rada" data-paper-title="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-12-01 逐请求提高目标供给分数不保证整周期达标；只响应最新 batch 残差，也可能忽略前面欠下的履约量。RADA 在请求时用已冻结的影子价格调分，在 batch 完成后更新各约束的 AMSGrad 风格对偶状态，并仅给主履约残差增加历史 raw debt / time-to-go 修正。它不预测未来流量，也不是每个请求调用 LP solver。 生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 约束与对偶更新数学核；不是完整流量分配系统。生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。discount_guardrails、shadow_scores、update_duals 只实现 Eq.7–20 的数学组件：外部给定 pCTCVR/机会成本/参考桶/超参及 batch 原始残差。保留逐坐标 AMSGrad、post-batch 更新与 raw debt。  周期履约 对偶影子价格 流量分配 搜广推 列表与业务控制：重排、出价和长期价值 为什么最新batch的残差接近零，仍可能没有完成整周期目标？ 当前batch可能刚好满足自身目标，但前面累积的raw履约欠账还在。RADA把此前欠账除剩余时间、裁剪并加到主残差；请求时用冻结价格，batch完成后更新下一batch，既不预知未来流量也不逐请求求解LP。 教学例：前两批少履约10单位，第三批供给与目标相等；最新g=0不消除10单位欠账，剩余批次仍需补足。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-rada-2300324c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d44ae166a90acc99">为什么最新batch的残差接近零，仍可能没有完成整周期目标？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arada">RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>当前batch可能刚好满足自身目标，但前面累积的raw履约欠账还在。RADA把此前欠账除剩余时间、裁剪并加到主残差；请求时用冻结价格，batch完成后更新下一batch，既不预知未来流量也不逐请求求解LP。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：前两批少履约10单位，第三批供给与目标相等；最新g=0不消除10单位欠账，剩余批次仍需补足。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.01571v1">原论文</a> · <a href="../../../../recommendation-components/2612.01571-rada/">实现解读</a> · <a href="#qa-d44ae166a90acc99">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rada" data-paper-title="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-12-01 逐请求提高目标供给分数不保证整周期达标；只响应最新 batch 残差，也可能忽略前面欠下的履约量。RADA 在请求时用已冻结的影子价格调分，在 batch 完成后更新各约束的 AMSGrad 风格对偶状态，并仅给主履约残差增加历史 raw debt / time-to-go 修正。它不预测未来流量，也不是每个请求调用 LP solver。 生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 约束与对偶更新数学核；不是完整流量分配系统。生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。discount_guardrails、shadow_scores、update_duals 只实现 Eq.7–20 的数学组件：外部给定 pCTCVR/机会成本/参考桶/超参及 batch 原始残差。保留逐坐标 AMSGrad、post-batch 更新与 raw debt。  周期履约 对偶影子价格 流量分配 搜广推 列表与业务控制：重排、出价和长期价值 Eq19的欠账为什么排除当前batch且只累加raw残差？ ρ_t使用R_{t−1}，随后校正本次主坐标并更新下一批价格；辅助坐标保持raw。若把当前g先加进欠账或把校正后g累计，会改变时序并重复计入修正，不再是原递推。AMSGrad的二阶max也在bias correction前维护。 教学例：H=4,t=3、旧欠账10、q=4、γ=.5、w=.5，ρ=.5×clip(10,−2,2)=1；若当前g=−3，更新raw欠账为7，不是校正残差−2对应的8。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-95fb8f4660e79859">Eq19的欠账为什么排除当前batch且只累加raw残差？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arada">RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ρ_t使用R_{t−1}，随后校正本次主坐标并更新下一批价格；辅助坐标保持raw。若把当前g先加进欠账或把校正后g累计，会改变时序并重复计入修正，不再是原递推。AMSGrad的二阶max也在bias correction前维护。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：H=4,t=3、旧欠账10、q=4、γ=.5、w=.5，ρ=.5×clip(10,−2,2)=1；若当前g=−3，更新raw欠账为7，不是校正残差−2对应的8。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.01571v1">原论文</a> · <a href="../../../../recommendation-components/2612.01571-rada/">实现解读</a> · <a href="#qa-95fb8f4660e79859">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rada" data-paper-title="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-12-01 逐请求提高目标供给分数不保证整周期达标；只响应最新 batch 残差，也可能忽略前面欠下的履约量。RADA 在请求时用已冻结的影子价格调分，在 batch 完成后更新各约束的 AMSGrad 风格对偶状态，并仅给主履约残差增加历史 raw debt / time-to-go 修正。它不预测未来流量，也不是每个请求调用 LP solver。 生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 约束与对偶更新数学核；不是完整流量分配系统。生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。discount_guardrails、shadow_scores、update_duals 只实现 Eq.7–20 的数学组件：外部给定 pCTCVR/机会成本/参考桶/超参及 batch 原始残差。保留逐坐标 AMSGrad、post-batch 更新与 raw debt。  周期履约 对偶影子价格 流量分配 搜广推 列表与业务控制：重排、出价和长期价值 RADA与Dual-Rerank都改变推荐排序，为什么不能当同一类能力？ Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。 教学例：学生能并行给出较好顺序，却不知道前几批少履约多少；RADA知道欠账，但没有训练AR教师或NAR学生。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-fdf57b6b2b046550">RADA与Dual-Rerank都改变推荐排序，为什么不能当同一类能力？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arada">RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：学生能并行给出较好顺序，却不知道前几批少履约多少；RADA知道欠账，但没有训练AR教师或NAR学生。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.01571v1">原论文</a> · <a href="../../../../recommendation-components/2612.01571-rada/">实现解读</a> · <a href="#qa-fdf57b6b2b046550">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rada" data-paper-title="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-12-01 逐请求提高目标供给分数不保证整周期达标；只响应最新 batch 残差，也可能忽略前面欠下的履约量。RADA 在请求时用已冻结的影子价格调分，在 batch 完成后更新各约束的 AMSGrad 风格对偶状态，并仅给主履约残差增加历史 raw debt / time-to-go 修正。它不预测未来流量，也不是每个请求调用 LP solver。 生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 约束与对偶更新数学核；不是完整流量分配系统。生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。discount_guardrails、shadow_scores、update_duals 只实现 Eq.7–20 的数学组件：外部给定 pCTCVR/机会成本/参考桶/超参及 batch 原始残差。保留逐坐标 AMSGrad、post-batch 更新与 raw debt。  周期履约 对偶影子价格 流量分配 搜广推 列表与业务控制：重排、出价和长期价值 数学核通过，为什么不能宣称生产非平稳保证或复现+12.7%订单效果？ 本地只执行Eq7–20，缺response预测、真实候选/traffic、solver与完整replay。定理针对iid非负packing与共享衰减步长，生产signed辅助项和非iid条件不同。12.7%是作者14天随机A/B的目标供给paid-order share相对变化，非本地订单测量。 教学例：用三个合成候选验证score与零参考pair仍不产生真实市场反馈；即使数值递推正确，也不能给私有D2的600K requests或生产GMV盖章。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e01e6ef8618e8808">数学核通过，为什么不能宣称生产非平稳保证或复现+12.7%订单效果？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arada">RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Taobao &amp; Tmall Group of Alibaba</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>本地只执行Eq7–20，缺response预测、真实候选/traffic、solver与完整replay。定理针对iid非负packing与共享衰减步长，生产signed辅助项和非iid条件不同。12.7%是作者14天随机A/B的目标供给paid-order share相对变化，非本地订单测量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：用三个合成候选验证score与零参考pair仍不产生真实市场反馈；即使数值递推正确，也不能给私有D2的600K requests或生产GMV盖章。</p>
+<p class="ar-learning-sources">依据：理论适用范围、结果、负控与边界、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.01571v1">原论文</a> · <a href="../../../../recommendation-components/2612.01571-rada/">实现解读</a> · <a href="#qa-e01e6ef8618e8808">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rem" data-paper-title="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-11-26 200mL与250mL商品包装可能几乎一样，视觉相似并不等于SKU准确匹配。REM先用商品内容与历史搜索/筛选行为，让teacher区分“哪个属性重要”和“哪个候选值有事实支持”，再蒸馏只读内容的student；查询端VLM从检索出的闭合schema选属性。最后按意图调节AVF-IPF属性权重、视觉/属性分级的优先顺序与粒度，以个性化分数打破最细层内的平局。 完整实验成本过高，不复现（审查 DONE）。component_only / CPU L1：AVF-IPF属性计分、受限policy与词典序融合。没有VLM、teacher、行为挖掘或生产搜索；完整实验成本过高，不复现（审查 DONE）。attribute_pairs接收显式schema键值，不猜字符串parser；每商品用set计数。avf_ipf执行Eq.7–9；factor_scores执行Eq.10–12，输入是调用方给出的query pair与商品库存，没有真实相关性答案或候选选择oracle。Policy验证边界；hierarchical_rank执行Eq.14。  多阶段排序与混排 重排与混排 搜广推 列表与业务控制：重排、出价和长期价值 视觉很像的商品为什么仍不该排到首位？ 外观相似可能掩盖容量、材质、型号等身份关键规格差异。REM将behavior-informed商品属性与schema约束的查询属性对齐，再按意图在视觉和属性tier间选择优先级；个性化只在最细joint tier内打平。 教学例：红色包装的250mL商品可能比200mL目标更像，但若当前意图关心容量，属性优先policy可提升规格一致的200mL候选。这不是本地VLM识别结果。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-rem-13fbdbc0" class="ar-learning-paper-anchor"></span>

@@ -1,0 +1,40 @@
+{
+  "paper_url": "https://arxiv.org/abs/2612.04061v1",
+  "reviewed_version": "v1",
+  "figure": "Figure 2",
+  "source_url": "https://raw.githubusercontent.com/hobezhang816/Rankcert/c80a6d0848b6beb114800120bce8b34042c25e89/code/figures/pipeline.png",
+  "source_repository": "https://github.com/hobezhang816/Rankcert",
+  "source_commit": "c80a6d0848b6beb114800120bce8b34042c25e89",
+  "source_sha256": "c9cbf9819e2cd73cbd4cf37933108b3cc04c218fbc0f5ca3b4a90eac9e5d36a7",
+  "file": "paper-figure-01.png",
+  "sha256": "c9cbf9819e2cd73cbd4cf37933108b3cc04c218fbc0f5ca3b4a90eac9e5d36a7",
+  "bytes": 588194,
+  "width": 1600,
+  "height": 872,
+  "method": "Unmodified original PNG bytes from fixed author commit. No PDF crop, redrawing, generated labels or scientific-content edits.",
+  "caption": "RankCert pipeline.",
+  "caption_source_url": "https://arxiv.org/html/2612.04061v1#Sx3.F2",
+  "caption_representation": "Complete caption mechanisms and qualifications are paraphrased in both README languages; the long caption is not reproduced verbatim or included inside the PNG.",
+  "complete_caption_preserved": false,
+  "complete_caption_semantics_preserved_in_bilingual_readmes": true,
+  "visually_reviewed": true,
+  "visual_review": "Entire four-stage diagram and all boundaries/arrows visible; floor/ceiling, u-/u+, c/v, rank/abstain and A1-qualified admit/A1-free no-go labels legible.",
+  "arxiv_image_byte_identity_verified": false,
+  "byte_identity_limit": "arXiv PDF and HTML PNG requests timed out; fixed author PNG was not compared byte-for-byte to the incomplete arXiv asset. Its diagram content matches the fixed HTML Figure2 pipeline.",
+  "source_exceptions": [
+    {
+      "url": "https://arxiv.org/pdf/2612.04061v1",
+      "status": "timeout",
+      "automatic_retry": false,
+      "receipt": ".cache/dec04-latest/shared-primary/receipts.json"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.04061v1/figures/pipeline.png",
+      "status": "timeout_partial_not_used",
+      "automatic_retry": false,
+      "receipt": ".cache/dec04-latest/meta/rankcert-image-receipt.json"
+    }
+  ],
+  "copyright": "Copyright remains with the original authors.",
+  "license_note": "Original figure reproduced with attribution for research discussion. No transfer of author rights; upstream code's MIT license is not assumed to establish a separate license for the paper."
+}

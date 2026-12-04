@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "owner": "Meta/FAIR bounded primary-source review",
+  "base_commit": "6f4bb10898e11e6a9e44834d17605d351a12ca70",
+  "scope": {
+    "requested_event_window_utc": {
+      "start": "2026-12-02",
+      "end": "2026-12-04"
+    },
+    "capture_boundary": "Sources captured on 2026-12-03 UTC; this audit does not assert coverage of the entire future Dec4 UTC day.",
+    "metadata_overlap_floor_utc": "2026-11-27T00:00:00Z",
+    "maximum_concrete_leads": 12,
+    "concrete_leads_reviewed": 8,
+    "prioritized_new_source_events": 2,
+    "accepted_new_papers": 0,
+    "implemented_methods": 0,
+    "exhaustive_method_review": false,
+    "watermark_advanced": false,
+    "no_deepxiv": true
+  },
+  "inputs": [
+    {
+      "path": "docs/research-manifest.json",
+      "sha256": "c80a4e5aa9ce4121acd899a8779f9243e5acd2ef11416bb86a821c16661c80a3",
+      "purpose": "Canonical paper and upstream-code deduplication."
+    },
+    {
+      "path": "docs/paper-discovery-ledger.json",
+      "sha256": "5b2ae54c72b880ad46ab6ef26a85e37f3f32002d0c9f3aa7773dabd2b4040d13",
+      "purpose": "Prior decisions and preserved terminal high-cost dispositions."
+    },
+    {
+      "path": "docs/research-audits/dec02-latest/meta-primary-selection.json",
+      "sha256": "4d20b3047d1b117620dd8d9891e22d162a3684b4d9bca828bcd76efc22d7df43",
+      "purpose": "Dec2 source-event overlap; Fuxi is not newly reviewed paper intake."
+    },
+    {
+      "path": ".cache/dec04-latest/metadata-pool.json",
+      "sha256": "03dcb79f7eb87af9fec5ce324eb69ad8ffb0fd08935bd74b655f0fd8300e901e",
+      "identities": 3682,
+      "coverage_complete_to_overlap_boundary": true,
+      "latest_actual_published_at": "2026-12-02T18:59:55Z",
+      "latest_actual_updated_at": "2026-12-02T18:59:55Z",
+      "review_boundary": "Metadata capture and bounded author/title/abstract triage only; not full-text method closure for all 3682 identities."
+    }
+  ],
+  "official_directories": [
+    {
+      "url": "https://ai.meta.com/results/?content_types%5B0%5D=publication&q=",
+      "status": "bounded_first_page_read",
+      "latest_visible_publication_date": "2026-11-12",
+      "finding": "No main-window item visible on this captured first page; stale directory is not evidence of no new papers."
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "status": "bounded_first_page_read",
+      "latest_visible_date": "2026-07-27",
+      "finding": "Stale first page, not an exhaustive release index."
+    },
+    {
+      "url": "https://research.facebook.com/publications/",
+      "status": "source_exception_login_redirect_temporarily_blocked",
+      "finding": "Redirected to Facebook login with temporarily-blocked message. No retry, login attempt or bypass."
+    }
+  ],
+  "github_search": {
+    "query": "org:facebookresearch created:2026-12-02..2026-12-04",
+    "transport": "GitHub connected read-only repository search",
+    "returned_repositories": [
+      "facebookresearch/agent-write-then-execute",
+      "facebookresearch/mcp-tool-authorization",
+      "facebookresearch/fuxi"
+    ],
+    "receipt": ".cache/dec04-latest/meta/github-created.json",
+    "interpretation": "Repository creation/initial-commit events are source leads, not verified paper first-publication dates or automatic intake."
+  },
+  "source_only_observations": [
+    {
+      "repository": "https://github.com/facebookresearch/agent-write-then-execute",
+      "observed_name": "A2: recorded-data replay for GitHub",
+      "fixed_commit": "b8baade66f3311ee93cd7719eb29404cf15b37e2",
+      "initial_commit_at": "2026-12-03T13:54:28Z",
+      "initial_commit_url": "https://github.com/facebookresearch/agent-write-then-execute/commit/b8baade66f3311ee93cd7719eb29404cf15b37e2",
+      "fixed_readme_url": "https://github.com/facebookresearch/agent-write-then-execute/blob/b8baade66f3311ee93cd7719eb29404cf15b37e2/README.md",
+      "readme_blob_sha": "650b8d182f10984586225f6efb5a515c84b98f7b",
+      "readme_content_sha256": "f2264f9b88be6a6dc403872bfa28b24bbea951e885bbc974424c7b30c5e06e22",
+      "paper_identity": null,
+      "paper_url": null,
+      "paper_first_publication_at": null,
+      "fixed_paper_byline": null,
+      "paper_fulltext_review_done": false,
+      "source_evidence": "Fixed README, DATA.md and PROVENANCE.json describe recorded per-case flags plus aggregate-table replay. No manuscript, original host/kernel harness, model runs or full-system launchers are shipped. PROVENANCE explicitly has public_release_approved/data_release_approved/license_approved/full_paper_reproduction=false. Public repository visibility does not override these author-written qualification flags.",
+      "measured_results_boundary": "Only 40 positive/20 negative recorded cases can be recounted; other tables re-render existing aggregates. Producer exclusion of the golden comparator is a replay-integrity property, not independent capability or system-experiment evidence.",
+      "cost": {
+        "available_resource": "one A100 or A30, or local Mac",
+        "supported_path": "Linux CPython3.12 standard-library recorded-data analysis, two scientific JSON inputs total10461bytes; no model/GPU/service requirement.",
+        "cost_basis": "Publisher README/DATA/PROVENANCE, not local measurement.",
+        "full_method_cost": "Unknown because manuscript and original experiment chain are absent; no costly probe is authorized or needed.",
+        "decision": "No reproduction selected: cheap recorded-data replay must not be relabeled as a faithful new Agent method."
+      },
+      "production_ab": "Not assessable without paper/full original experiments; recorded security corpus tables are not production online A/B.",
+      "disposition": "new_source_event_reviewed_only_paper_identity_unresolved_no_catalog_intake",
+      "review_done_scope": "Source-event classification only, not paper/method review DONE.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false
+    },
+    {
+      "repository": "https://github.com/facebookresearch/mcp-tool-authorization",
+      "observed_name": "MCP stale authority: defensive regression and recorded outcomes",
+      "fixed_commit": "a5e87b8dd298661d53a2495b6d21b6f10a0e6120",
+      "initial_commit": "c64dd401b3846e364d67745334e1f3ceb011de72",
+      "initial_commit_at": "2026-12-02T21:55:52Z",
+      "fixed_commit_at": "2026-12-02T22:33:14Z",
+      "fixed_readme_url": "https://github.com/facebookresearch/mcp-tool-authorization/blob/a5e87b8dd298661d53a2495b6d21b6f10a0e6120/README.md",
+      "readme_blob_sha": "f51ef37c44ef81548f8ed506bead0128a24b9172",
+      "readme_content_sha256": "9f6547ae17e09071f6b50aaaca874faa56deb59252ca9047efc93db95109cb44",
+      "paper_identity": null,
+      "paper_url": null,
+      "paper_first_publication_at": null,
+      "fixed_paper_byline": null,
+      "paper_fulltext_review_done": false,
+      "source_evidence": "A1 reader verifies approval-policy/scoring code against small fixtures and can summarize recorded approval/dispatch flags. README says release candidate and no public/data release approval is asserted. The 28-file tree does not ship original transcripts, historical census inputs, all3 host verifiers, seventeen defense launchers or live hosts.",
+      "event_distinction": "Initial commit is a new source observation. The later commit replaces headers and regenerates the integrity manifest; it explicitly leaves scientific ASTs/inputs unchanged, so it is not a new method.",
+      "cost": {
+        "available_resource": "one A100 or A30, or local Mac",
+        "supported_path": "Publisher describes regression/recorded-summary checks as laptop-seconds; exact pinned Python dependencies, no model/server startup.",
+        "cost_basis": "Fixed README and tree, not local timing.",
+        "asset_gap": "Recorded archive path is outside the28-file tree; no verified public approved archive location. Do not fetch the historical HISTOR census for this reader.",
+        "full_method_cost": "Unknown and original full-study assets absent; no experiment probe.",
+        "decision": "No reproduction selected; regression fixtures and recorded flags do not reproduce original paper claims."
+      },
+      "production_ab": "No manuscript available to verify full production evidence. Approval/dispatch flags are not exploit success or production A/B.",
+      "disposition": "new_source_event_reviewed_only_paper_identity_unresolved_no_catalog_intake",
+      "review_done_scope": "Source-event classification only, not paper/method review DONE.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false
+    },
+    {
+      "repository": "https://github.com/facebookresearch/fuxi",
+      "fixed_prior_release_commit": "be1af184692f25425ab20ed49c6113939e4f3d65",
+      "prior_release_at": "2026-12-02T00:59:04Z",
+      "source_url": "https://github.com/facebookresearch/fuxi",
+      "finding": "Current README still says Paper:coming soon. This is the same source-only observation fixed by Dec2 audit, not FuXi-alpha2502.03036 and not a newly verified paper.",
+      "cost_from_prior_audit": "Wan2.2VAE, SigLIP2so400m, Qwen2.5-1.5B,10-layer flow head;200K pretrain+200K SFT steps, private image/text/edit pairs and multi-node8-GPU launcher template. Actual nodes/hours unknown; no fabricated GPU-hours.",
+      "disposition": "deduplicated_dec02_source_only_no_reopen",
+      "paper_fulltext_review_done": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false
+    }
+  ],
+  "deduplicated_existing": [
+    {
+      "repository": "https://github.com/facebookresearch/context-language-models",
+      "identity": "agent-research:context-lm",
+      "paper_url": "https://arxiv.org/abs/2609.37725",
+      "original_published": "2026-09-29",
+      "finding": "Canonical manifest already lists this paper and upstream. Dec3 last-pushed directory observation alone is not a new paper or method."
+    },
+    {
+      "repository": "https://github.com/facebookresearch/swe-sweep",
+      "identity": "agent-research:swe-sweep",
+      "paper_url": "https://arxiv.org/abs/2611.35250v1",
+      "original_published_at": "2026-11-25T21:43:50Z",
+      "finding": "Already in manifest/ledger; directory push not intake or new source-release evidence. Preserve existing licensing/fidelity boundaries."
+    },
+    {
+      "repository": "https://github.com/facebookresearch/logact",
+      "identity": "agent-research:logact",
+      "paper_url": "https://arxiv.org/abs/2604.07988",
+      "finding": "Already in manifest/ledger; Dec2 pushed listing is an observation, not a new paper review."
+    }
+  ],
+  "affiliation_false_positives": [
+    {
+      "arxiv_id": "2612.02599v1",
+      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable3D Environments",
+      "fixed_abs_url": "https://arxiv.org/abs/2612.02599v1",
+      "fixed_html_url": "https://arxiv.org/html/2612.02599v1",
+      "first_arxiv_publication_at": "2026-12-01T19:00:12Z",
+      "fixed_byline": "Nicolás Ugrinovic, Xiaoxuan Ma, Takaaki Shiratori, Kris Kitani; Affiliation:Carnegie Mellon University.",
+      "finding": "No Meta affiliation in fixed byline; Shiratori's name/prior employment cannot establish current Meta authorship.",
+      "disposition": "not_meta_priority_handed_to_general_agent_scope",
+      "full_method_review_by_this_group": false
+    },
+    {
+      "arxiv_id": "2612.02821v1",
+      "title": "DR Tulu2: Scaling Simulated Environments for Deep Research Agents",
+      "fixed_abs_url": "https://arxiv.org/abs/2612.02821v1",
+      "fixed_html_url": "https://arxiv.org/html/2612.02821v1",
+      "first_arxiv_publication_at": "2026-12-01T21:56:20Z",
+      "fixed_byline": "Allen Institute for AI, University of Washington, University of Waterloo and Carnegie Mellon University. Luke Zettlemoyer is marked University of Washington.",
+      "finding": "No Meta affiliation in fixed byline; prior employer/name matching is insufficient. DR-Anything is a general Agent/RL candidate, handed to parent rather than evaluated as Meta.",
+      "disposition": "not_meta_priority_handed_to_general_agent_scope",
+      "full_method_review_by_this_group": false
+    }
+  ],
+  "source_exceptions": [
+    {
+      "source": "Official GitHub search via web",
+      "status": "unsupported_or_unavailable_by_web_transport",
+      "url": "https://api.github.com/search/repositories?q=org%3Afacebookresearch+created%3A2026-12-02..2026-12-04&per_page=100",
+      "finding": "One direct shell read also returned DNS failureHTTP000. The configured GitHub read-only connector then succeeded once; these transport failures are not a no-new-repository result."
+    },
+    {
+      "source": "Fresh nine-category arXiv announcements",
+      "path": ".cache/dec04-latest/announcement-pool.json",
+      "status": "all9_transports_failed_no_retry",
+      "finding": "Zero parsed entries is failed retrieval, not zero announcements. Successful metadata API coverage is separate."
+    },
+    {
+      "source": "Dec2 archived API403/OpenReview/4RROW/JEP-AV exceptions",
+      "status": "not_retried_by_this_reviewer",
+      "finding": "No archived failed source or terminal costly reproduction reopened."
+    }
+  ],
+  "integrity_and_cost_gate": {
+    "accepted_cuda_paths": 0,
+    "checkpoint_bytes_downloaded": 0,
+    "dataset_bytes_downloaded": 0,
+    "container_bytes_downloaded": 0,
+    "model_api_calls": 0,
+    "gpu_runs": 0,
+    "local_reproduction_runs": 0,
+    "implementation_changes": 0,
+    "high_cost_rule": "A future faithful expensive matrix must be closed as 成本过高，不复现（审查 DONE） after a sourced cost assessment; no cheap fixture may substitute its core model/policy. This audit has no newly accepted paper to assign that disposition.",
+    "industrial_rule": "Industrial intake requires full-text quantified production traffic/control evidence. No new source-only observation is admitted as industrial evidence.",
+    "unresolved_boundary": "Paper identity/byline/original publication date for A1/A2 remain unknown; source capture is complete enough to classify the event but is not paper catalog or method closure."
+  },
+  "private_source_receipts": [
+    ".cache/dec04-latest/meta/github-created.json",
+    ".cache/dec04-latest/meta/commit-receipts.json",
+    ".cache/dec04-latest/meta/agent-write-then-execute-readme.json",
+    ".cache/dec04-latest/meta/agent-write-then-execute-data.json",
+    ".cache/dec04-latest/meta/agent-write-then-execute-provenance.json",
+    ".cache/dec04-latest/meta/mcp-tool-authorization-readme.json",
+    ".cache/dec04-latest/meta/mcp-tool-authorization-notice.json"
+  ],
+  "disk_inspection": {
+    "private_source_cache_approx": "48KiB at completion of Meta-only source review; the same private directory later also holds separately authorized RankCert evidence",
+    "large_assets_created": 0,
+    "disposable_builds_created": 0,
+    "cleanup_bytes_reclaimed": 0,
+    "preserved": "Small exact source/commit receipts retained as audit evidence."
+  },
+  "status": "bounded_meta_source_review_complete_no_new_paper_intake_paper_identity_exceptions_preserved"
+}

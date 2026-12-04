@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 284 个问题 · 71 篇论文
+[LLM 后训练](index.md) / 288 个问题 · 72 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">284 个问题 · 71 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">288 个问题 · 72 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:trait-selection-decomposition" data-paper-title="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition LLM 后训练 Apollo Research 2026-12-02 行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。共享参数和条件混杂都可能进入后者；selection 不是已证明的行为因果效应。 完整 RL 矩阵成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。完整 RL 矩阵成本过高，不复现（审查 DONE）；不接 Evolve、不自动重试。decompose 接收真实 per-completion log-policy 梯度、标签、奖励和独立 readout 梯度；不生成、猜测或用奖励替代梯度。拒绝训练/readout 数组共享存储，但采样独立性仍由调用方保证。  RL动力学 类间选择与类内变化 独立readout梯度 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么行为的平均奖励更高，仍不能预测它下一步一定更常见？ 奖励差距只描述类间相关性；还要乘训练到readout的梯度迁移，并加入类内奖励变化项。共享参数或条件混杂能使W抵消甚至超过S，selection也不等于行为的因果效应。 教学例：正奖励gap为0.4，但训练与readout梯度点积为负，则S为负；即使gap为零，类内不同完成项仍可产生非零W。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-trait-selection-decomposition-62cdc300" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-cd60b3d2f76b1ba1">为什么行为的平均奖励更高，仍不能预测它下一步一定更常见？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atrait-selection-decomposition">Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Apollo Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>奖励差距只描述类间相关性；还要乘训练到readout的梯度迁移，并加入类内奖励变化项。共享参数或条件混杂能使W抵消甚至超过S，selection也不等于行为的因果效应。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：正奖励gap为0.4，但训练与readout梯度点积为负，则S为负；即使gap为零，类内不同完成项仍可产生非零W。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04323v1">原论文</a> · <a href="../../../../post-training/2612.04323-trait-selection-decomposition/">实现解读</a> · <a href="#qa-cd60b3d2f76b1ba1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:trait-selection-decomposition" data-paper-title="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition LLM 后训练 Apollo Research 2026-12-02 行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。共享参数和条件混杂都可能进入后者；selection 不是已证明的行为因果效应。 完整 RL 矩阵成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。完整 RL 矩阵成本过高，不复现（审查 DONE）；不接 Evolve、不自动重试。decompose 接收真实 per-completion log-policy 梯度、标签、奖励和独立 readout 梯度；不生成、猜测或用奖励替代梯度。拒绝训练/readout 数组共享存储，但采样独立性仍由调用方保证。  RL动力学 类间选择与类内变化 独立readout梯度 LLM 后训练 策略优化：谁在采样，谁在被更新 为何readout梯度用Nro−1，而训练均值用Ntr，且两批样本必须独立？ readout以样本标签均值中心化，其协方差估计需要Nro−1校正；训练项按实际样本update用Ntr。独立readout避免训练奖励/梯度与测量噪声耦合。S/W可分别有偏，但其和等于该样本update的一阶投影。 教学例：3个readout完成项需把中心化score之和除2；改除3会系统缩小投影。重复拿训练批当readout不是独立评估。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3b728e56e30ab50a">为何readout梯度用Nro−1，而训练均值用Ntr，且两批样本必须独立？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atrait-selection-decomposition">Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Apollo Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>readout以样本标签均值中心化，其协方差估计需要Nro−1校正；训练项按实际样本update用Ntr。独立readout避免训练奖励/梯度与测量噪声耦合。S/W可分别有偏，但其和等于该样本update的一阶投影。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：3个readout完成项需把中心化score之和除2；改除3会系统缩小投影。重复拿训练批当readout不是独立评估。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04323v1">原论文</a> · <a href="../../../../post-training/2612.04323-trait-selection-decomposition/">实现解读</a> · <a href="#qa-3b728e56e30ab50a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:trait-selection-decomposition" data-paper-title="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition LLM 后训练 Apollo Research 2026-12-02 行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。共享参数和条件混杂都可能进入后者；selection 不是已证明的行为因果效应。 完整 RL 矩阵成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。完整 RL 矩阵成本过高，不复现（审查 DONE）；不接 Evolve、不自动重试。decompose 接收真实 per-completion log-policy 梯度、标签、奖励和独立 readout 梯度；不生成、猜测或用奖励替代梯度。拒绝训练/readout 数组共享存储，但采样独立性仍由调用方保证。  RL动力学 类间选择与类内变化 独立readout梯度 LLM 后训练 策略优化：谁在采样，谁在被更新 TSD和Regularized Score Centering都中心化，为什么不是同一个训练技巧？ RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。 教学例：reward都加10不应改变TSD分解；但换behavior概率会改变RSC需要减去的weighted score期望。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-165bba13df24f609">TSD和Regularized Score Centering都中心化，为什么不是同一个训练技巧？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atrait-selection-decomposition">Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Apollo Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：reward都加10不应改变TSD分解；但换behavior概率会改变RSC需要减去的weighted score期望。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04323v1">原论文</a> · <a href="../../../../post-training/2612.04323-trait-selection-decomposition/">实现解读</a> · <a href="#qa-165bba13df24f609">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:trait-selection-decomposition" data-paper-title="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition LLM 后训练 Apollo Research 2026-12-02 行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。共享参数和条件混杂都可能进入后者；selection 不是已证明的行为因果效应。 完整 RL 矩阵成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。完整 RL 矩阵成本过高，不复现（审查 DONE）；不接 Evolve、不自动重试。decompose 接收真实 per-completion log-policy 梯度、标签、奖励和独立 readout 梯度；不生成、猜测或用奖励替代梯度。拒绝训练/readout 数组共享存储，但采样独立性仍由调用方保证。  RL动力学 类间选择与类内变化 独立readout梯度 LLM 后训练 策略优化：谁在采样，谁在被更新 多prompt和空标签类怎样实现，才能保留原算法而不伪造LLM能力？ 每prompt先算gap×transfer和类内贡献，再用固定采样概率混合；空类按Algorithm1设S=0、W用全奖励中心化。输入必须是真score梯度；本地只从极小categorical策略解析求导，不把随机向量/奖励当LLM梯度，也不运行RL。 教学例：两个prompt的gap和transfer分别为(1,2)、(−1,−2)，等权S为2，不是两个全局均值相乘的0。 2026-12-04">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-61452a44c7b7a761">多prompt和空标签类怎样实现，才能保留原算法而不伪造LLM能力？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Atrait-selection-decomposition">Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-04 · Apollo Research</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每prompt先算gap×transfer和类内贡献，再用固定采样概率混合；空类按Algorithm1设S=0、W用全奖励中心化。输入必须是真score梯度；本地只从极小categorical策略解析求导，不把随机向量/奖励当LLM梯度，也不运行RL。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两个prompt的gap和transfer分别为(1,2)、(−1,−2)，等权S为2，不是两个全局均值相乘的0。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、完整实验与成本决定；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04323v1">原论文</a> · <a href="../../../../post-training/2612.04323-trait-selection-decomposition/">实现解读</a> · <a href="#qa-61452a44c7b7a761">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:no-reset" data-paper-title="No Reset: Evaluating and Training Persistent Agents on Task Sequences" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="No Reset: Evaluating and Training Persistent Agents on Task Sequences LLM 后训练 Meta Superintelligence Labs / Inria Paris / Sorbonne Université 2026-11-30 逐题清空上下文的基准只测“从干净状态解题”。实际会话会保留脚本、先前判断和失败留下的环境修改，因而短轨迹可能表示有效复用，也可能表示省略核验。No Reset 在保持任务与 grader 不变的前提下，对比独立任务和持久任务序列，并提出 Seq-RL：固定长上下文 prefill 后，在线采样多任务续段，让模型同时面对当前任务和它留给后续任务的状态。“不重置”须按基准解释，而不是所有目录和环境一概保留： 完整实验成本过高，不复现（审查 DONE）。review_only；完整实验成本过高，不复现（审查 DONE）。本轮不做奖励小核、Agent 训练或 API 评测，不创建指标、Adapter 或 Evolve 算子。本轮只有固定全文、项目页及小量仓库 metadata/README 审查；没有下载 checkpoint、训练场景或公开评测数据，没有 rollout、模型 API 调用、CPU 奖励核或 CUDA 路径。作者的 benchmark 代码与内部 Seq-RL harness/训练代码分别记录，不因基准可见就声称完整方法已开源。  policy-optimization no-reset LLM 后训练 策略优化：谁在采样，谁在被更新 No Reset 是否意味着下一道 SWE 任务直接接着上题改过的仓库运行？ 不是。SWE-Bench Pro 每题清理并切到自己的起始 commit，只保留会话、compaction history 和 Agent home；GAIA2 则连应用状态和错误修改也保留。不区分状态边界，就改了论文的比较对象。 教学例：上一题在 home 写的检索脚本能复用，但上一题对仓库函数的补丁不会自动成为下一题代码；GAIA2 中误删日历项却可能影响下一任务。 2026-12-02">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-no-reset-19db0c01" class="ar-learning-paper-anchor"></span>

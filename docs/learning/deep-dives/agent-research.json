@@ -2516,6 +2516,14 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:x-harness",
+          "position": "X-Harness把固定VLM/VLA与感知/动作工具连接为闭环policy代码，训练seed演化后以regressioncheck选版本，再冻结测test；运行时失败触发多轮rescue。",
+          "tradeoff": "HarnessLens按受影响行为挑任务并要求可归因配对证据；X-Harness另含机器人控制时序、basepolicy依赖与实机合同。局部接纳相似不使ToolRoute与机器人分数可比。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2858,6 +2866,14 @@
             "agent-research:verified-quantum-wiki",
             "agent-research:pase",
             "agent-research:fgse"
+          ]
+        },
+        {
+          "title": "接纳门与运行时救援属于不同阶段",
+          "body": "HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有可归因收益。X-Harness在测试前用训练seed做4–8轮策略演化与回归选择，测试期执行冻结代码或由物理故障触发多轮VLM救援。若把testdiagnostics暴露给策略生成者，或把一次takeover当rescue，会改变它的证据和控制合同。官方CPUmock只展示程序接口与错误gate，不能作为robot-use能力或可执行Evolve集成。",
+          "papers": [
+            "agent-research:x-harness",
+            "agent-research:harnesslens"
           ]
         }
       ],
@@ -3286,9 +3302,19 @@
             "agent-research:pase",
             "agent-research:fgse"
           ]
+        },
+        {
+          "id": "cross-dec04-x-harness",
+          "question": "HarnessLens的行为相关验证和X-Harness的regression check能视为同一能力指标吗？",
+          "answer": "不能。前者选择受影响行为任务并要求可归因证据；后者在机器人训练seed上选策略版本，另有运行时控制。接纳约束相似不使ToolRoute分数等于机器人成功率。",
+          "example": "教学例：工具路由修改的配对通过不能证明机器人在视觉偏移下抓取成功。",
+          "papers": [
+            "agent-research:x-harness",
+            "agent-research:harnesslens"
+          ]
         }
       ],
-      "updated": "2026-11-29",
+      "updated": "2026-12-04",
       "reviewed_papers": [
         "agent-research:verified-quantum-wiki",
         "agent-research:rsi-opt",
@@ -3375,7 +3401,8 @@
         "agent-research:recurscibench",
         "agent-research:home",
         "agent-research:habitats",
-        "agent-research:apex-prompt"
+        "agent-research:apex-prompt",
+        "agent-research:x-harness"
       ],
       "updates": [
         {
@@ -3961,6 +3988,22 @@
             "agent-research:fgse": "9caa7552e0d61e3278ab9656b244e3285659e1729284b9c838cfdda2a413a8d9"
           },
           "summary": "纠正Verified Quantum Wiki旧的作者源码未发布结论，实核main库/规格与discoveries解；保留v1历史、原效果和0次本地Lean核验。对照PASE/FGSE重申来源、外部执行证据与准入保证不同。作者230–233GB加swap资源证据支持完整实验仍成本过高、不复现（审查DONE）；不重开或晋级。"
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "agent-research:x-harness",
+            "agent-research:harnesslens"
+          ],
+          "source_revisions": {
+            "agent-research:x-harness": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
+            "agent-research:harnesslens": "3100193b7773779338fcb465a62d16395d2644032b7ca9772a236c377751ccd2"
+          },
+          "english_source_revisions": {
+            "agent-research:x-harness": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
+            "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
+          },
+          "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
         }
       ]
     },
@@ -4748,6 +4791,28 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:rankcert",
+          "position": "把弱裁判假阳性审计和污染预算传播为clean同时区间、严格部分序、名次集合与双向e-BH gate；本地只实现CP/Hoeffding/固定可预测下注。",
+          "tradeoff": "BranchCert认证固定有限表总差并共享已付parent；RankCert瞄准干净总体性能。无放回任意停时、审计A1、ceiling A3与下注A4保护的对象不同，不能互相替代。",
+          "sections": [
+            "核心公式",
+            "数据协议与代码映射",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
+        },
+        {
+          "paper": "agent-research:crossirt",
+          "position": "对作者固定末分执行Final→Final的target-masked Ridge/LOMO及LOFO敏感性，不重建过程信号。",
+          "tradeoff": "不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -4895,6 +4960,22 @@
           "body": "BranchCert把有限任务表的总差判决与读取成本分开：共享随机顺序和parent缓存减少重复付费，混合CS在任意停时控制错误，+H只在先冻结的合法残差范围内改善效率。TAME用start/record守住类别底线，且另有fresh/iid或bit-only信息条件。即使两者都接纳改进，一个不自动满足另一个的数据或保护合同。CPU表回调没有模型编辑，也不制造独立能力证据。",
           "papers": [
             "agent-research:branchcert",
+            "agent-research:tame"
+          ]
+        },
+        {
+          "title": "先明确认证对象，再讨论可复用的统计工具",
+          "body": "BranchCert把候选与parent总差视为固定有限表上的未知量，以共享任务随机序和confidence sequence节省逐格付款；RankCert先承认通过分数可能因弱裁判和污染偏离干净总体目标，再用假阳性上下界建立不对称floor/ceiling。u+有效时floor支持正向接纳，检测型审计不足以自动解除A1；仅用u−的反射no-go不依赖A1，却仍需A3/A4。e-BH允许跨Agent的e-values相关，不表示同仓库任务可以当独立证据。不等簇等权又改变目标权重。两个本地L1核都未运行Agent，数学边界和合成检查不等于真实clean-FDR或模型能力。",
+          "papers": [
+            "agent-research:rankcert",
+            "agent-research:branchcert"
+          ]
+        },
+        {
+          "title": "跨榜测量有效性不是自我改进的接纳证书",
+          "body": "CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出预测分开。目标列遮罩、折内预处理和LOFO限制信号泄漏；本地真实作者48×7末分只支持已有Final→Final臂。TAME则在合法认证样本与信息边界下守平均及类别锚点，判断候选是否可部署。预测相关性不保护start/record底线，固定分数重析也不是新的Agent能力。",
+          "papers": [
+            "agent-research:crossirt",
             "agent-research:tame"
           ]
         }
@@ -5091,9 +5172,29 @@
             "agent-research:branchcert",
             "agent-research:tame"
           ]
+        },
+        {
+          "id": "cross-dec04-rankcert-dependence",
+          "question": "RankCert允许e-values任意相关，是否意味着可以把同仓库的近重复题全部当独立下注单位？",
+          "answer": "不可以。任意相关是e-BH对不同Agent e-value集合的条件；每个e-value自身仍需固定顺序、冻结预算后的条件均值界。可以预设簇并对簇均值下注，但簇间条件仍须成立。BranchCert的有限表无放回保证是另一种合同，不替代这些条件。",
+          "example": "教学例：100题只有5个预设独立仓库簇时，只形成5个cluster下注单位；即使10个Agent共享这5簇，跨Agent相关许可也不会把单位数变回100。",
+          "papers": [
+            "agent-research:rankcert",
+            "agent-research:branchcert"
+          ]
+        },
+        {
+          "id": "cross-dec04-crossirt",
+          "question": "CrossIRT的留出预测能像TAME一样认证自我改进不会退化吗？",
+          "answer": "不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。",
+          "example": "教学例：另一benchmark分数预测得准，不代表新prompt相对start的某类别分数没有下降；后者仍需TAME式合法配对认证。",
+          "papers": [
+            "agent-research:crossirt",
+            "agent-research:tame"
+          ]
         }
       ],
-      "updated": "2026-12-02",
+      "updated": "2026-12-04",
       "reviewed_papers": [
         "agent-research:physical-engineering-exam",
         "agent-research:scope-replay",
@@ -5152,7 +5253,9 @@
         "post-training:hybrid-certified",
         "agent-research:scientific-dataset-curation",
         "agent-research:citation-antigravity",
-        "agent-research:branchcert"
+        "agent-research:branchcert",
+        "agent-research:rankcert",
+        "agent-research:crossirt"
       ],
       "updates": [
         {
@@ -5446,6 +5549,38 @@
             "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
           },
           "summary": "固定表任意停时证书不同于历史类别底线。CPU局部机制与review-only不作模型能力证据。"
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "agent-research:rankcert",
+            "agent-research:branchcert"
+          ],
+          "source_revisions": {
+            "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665",
+            "agent-research:branchcert": "3492850a0d514afdfab6d8d3c6ec784fb2fd728e7ff614f1dbe46e0dcabc75d5"
+          },
+          "english_source_revisions": {
+            "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d",
+            "agent-research:branchcert": "caa432873e921b0897633f73b5cc7150a75a31c58581e663305c4293c194f30a"
+          },
+          "summary": "新增RankCert，将未知干净总体性能的审计/污染证书与BranchCert固定有限表付费读取认证分开；保留A1-free no-go仍依赖A3/A4和cluster权重条件。只实现CPU CP/Hoeffding/固定下注L1核，完整八排行榜/裁判矩阵成本过高不复现（审查DONE），无能力或Evolve晋级。"
+        },
+        {
+          "date": "2026-12-04",
+          "papers": [
+            "agent-research:crossirt",
+            "agent-research:tame"
+          ],
+          "source_revisions": {
+            "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029",
+            "agent-research:tame": "20de18f2ce2849de9096aa4011ef0ddd8ec3d09dd43adab7a33df4424a9e02f0"
+          },
+          "summary": "跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。",
+          "english_source_revisions": {
+            "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
+            "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
+          }
         }
       ]
     }

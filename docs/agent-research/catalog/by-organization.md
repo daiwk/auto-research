@@ -317,6 +317,10 @@
 
 - 2026-11-18 · 一作：John Wu · [BuggyMLE: Scaling Machine Learning Engineering Difficulty with Bug Injection](../2611.25088-buggymle-cci/README.md)（`buggymle-cci`）：BuggyMLE先审核可运行、指标稳定且对代码变化敏感的ML仓库，再让Injector注入不同规模的错误。Oracle通过逐个恢复变动找最小恢复集合，再把每个改动单独应用到干净仓库，筛出确有独立指标影响的错误。
 
+## Google; Emory University
+
+- 2026-11-25 · 一作：Yuxiang Lai · [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../2611.34778-x-harness/README.md)（`x-harness`）：VLM 能解释场景却不擅长直接输出精确 3D gripper poses；VLA/WAM 能平滑控制，但容易在记忆、推理及分布偏移下失效。论文研究连接二者的 policy harness：输入上下文、感知/动作工具、策略代码形式、测试前代码演化和运行时 VLM 介入。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## HKU
 
 - 2025-04-04 · 一作：Yuxiang Zheng · [DeepResearcher](../2504.03160-deepresearcher/README.md)（`deepresearcher`）：把 search、browse、证据收集和带引用回答作为一条轨迹，用答案与引用联合奖励训练研究策略。
@@ -449,6 +453,10 @@
 ## MIT CSAIL
 
 - 2026-11-17 · 一作：Shobhita Sundaram · [Do LLM Agents Still Need to Be Told How to Self-Improve?](../2611.23219-self-organized-learning/README.md)（`self-organized-learning`）：本文不先指定GEPA式优化循环，而是给冻结teacher通用自改进目标、文件读写／Bash／gameplay原语与资源预算。teacher可自己造游戏、观察短生命周期player、编辑文本产物，自行决定何时探索、比较和更新。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+## MaiNLP, LMU Munich; Tencent internship contribution
+
+- 2026-12-02 · 一作：Beiduo Chen · [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../2612.04148-crossirt/README.md)（`crossirt`）：异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。
 
 ## Manulife
 
@@ -916,6 +924,7 @@
 
 ## University of Southern California
 
+- 2026-12-02 · 一作：Zhengtao Yao · [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../2612.04061-rankcert/README.md)（`rankcert`）：排行榜中的“通过测试”不一定是语义正确，公开任务还可能受训练污染。给原始通过率加普通误差条，只处理抽样误差，没有处理两个偏差通道。
 - 2026-11-18 · 一作：Ziyan Yang · [Forget Freely, Grep Later: Lossless, Index-Free Memory for Long-Horizon LLM Agents](../2611.25123-grepmem/README.md)（`grepmem`）：GrepMem把有限工作上下文和完整历史分开：压缩时只把活跃上下文换成系统提示、任务与摘要，原始消息、工具调用/输出和摘要仍追加到纯文本日志。第一次压缩之后才开放grep_history，让模型按需用大小写不敏感正则取回遗漏细节。
 - 2026-10-08 · 一作：Seyedarmin Azizi · [One Word Opens the Gate: The Option-Channel Attack on Typed Decision Models as Agent Guardrails](../2610.12292-option-channel-attack/README.md)（`option-channel-attack`）：类型化模型对调用方给定的选项输出概率，但选项名字本身也进入模型输入。保持动作、可信策略定义不变，仅把允许选项换成误导性标签，就可能让本来正确的拒绝变成放行。
 

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-04-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-04",
+  "base_commit": "6f4bb10898e11e6a9e44834d17605d351a12ca70",
+  "accepted_papers": ["foundation-models:unwrite", "multimodal-models:gemini-4-audio", "agent-research:x-harness", "agent-research:rankcert", "post-training:trait-selection-decomposition", "agent-research:crossirt", "recommendation:real-labeling", "recommendation:moira", "recommendation:rada", "recommendation:job-person-multitask"],
+  "review_only_papers": ["multimodal-models:gemini-4-audio", "agent-research:x-harness", "recommendation:job-person-multitask"],
+  "documentation_corrections": [],
+  "groups": ["google", "meta", "other"],
+  "group_semantics": "Work ownership groups, not paper institutional affiliations. Fixed bylines determine affiliations.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Ten selected papers/reports, seven CPU reference/mechanism components and three review-only entries. Full campaigns not reproduced because of cost; no model, paid API, CUDA path or Evolve promotion. X-Harness is a historical paper with a new official code event, not a new December first publication."
+}

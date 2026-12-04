@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.04321v1",
+  "source_sha256": "91fae500a4497a63d8d066b3c813c2d9902902de93f54fe0ea2d653bfcd467b7",
+  "page": 6,
+  "figure": "Figure 2 and full caption, full-page raster",
+  "image": "paper-figure-06.png",
+  "image_sha256": "3c960d24dde5a470ebefa70a9d1f390a2478909b1771786558ff0d1af02435e3",
+  "render": "pdftoppm -f 6 -l 6 -scale-to 1400 -png",
+  "visually_verified_on": "2026-12-04",
+  "scientific_edits": false,
+  "copyright": "Original paper authors"
+}

@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 注意力与长上下文 | [Unwrite: Deleting Records from Linear Attention Memory without Replay](2612.04321-unwrite/README.md) | New York University，2026-12-02 | [原作者入口](https://github.com/yihao-qiao/Unwrite)；Released MIT author source; observed revision 7690c408844eb132aae460dfd0c65280f2156b21. Weights/data not downloaded. | `unwrite`：仅低成本组件，完整实验不复现 |
 | 网络架构 | [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](2611.41556-spanner/README.md) | No institutional affiliation stated on fixed-v1 first page; name/email only，2026-11-30 | [原作者入口](https://github.com/matthew-ritch/spanner)；作者仓库MIT；模型权重另有许可证，本轮未下载。 | `spanner`：仅低成本组件，完整实验不复现 |
 | 网络架构 | [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](2611.40377-step-jepa/README.md) | MBZUAI / NICT, Japan，2026-11-30 | 未发现官方代码 | 计划键 `step-jepa`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 预训练与数据 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](2611.39870-mobilellm-r2/README.md) | Meta AI，2026-11-29 | [原作者入口](https://huggingface.co/facebook/MobileLLM-R2-2.5B)；Author model metadata revision de2f4b43fc62e409848016ee579d19072f93ed12 lists modeling/configuration and vLLM inference code with manual gating; full R2 training-chain code not verified. Old MobileLLM README is not R2 training release. | 资料键 `mobilellm-r2`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |

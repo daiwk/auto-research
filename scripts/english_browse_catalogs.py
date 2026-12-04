@@ -71,6 +71,29 @@ def _label_map(raw: str) -> dict[str, str]:
 
 
 _LABELS = _label_map("""
+相关性标注与评测 = Relevance labeling and evaluation
+搜索相关性标注 = Search-relevance labeling
+Rubric演化 = Rubric evolution
+线性Attention = Linear attention
+递归状态删除 = Recurrent-state deletion
+流式多模态 = Streaming multimodality
+评测协议 = Evaluation protocols
+机器人Agent = Robotic agents
+类间选择与类内变化 = Between-trait selection and within-trait change
+独立readout梯度 = Independent readout gradients
+目标遮罩 = Target masking
+周期履约 = Horizon fulfillment
+对偶影子价格 = Dual shadow prices
+流量分配 = Traffic allocation
+SFT与GSPO课程 = SFT and GSPO curricula
+线上异质效应 = Heterogeneous production effects
+Harness优化 = Harness optimization
+招聘多任务匹配 = Multitask job-person matching
+约束分配与在线优化 = Constrained allocation and online optimization
+招聘匹配与多任务学习 = Job-person matching and multitask learning
+RL动力学 = Reinforcement-learning dynamics
+跨benchmark测量 = Cross-benchmark measurement
+原生音频与实时交互 = Native audio and real-time interaction
 生成式视觉任务求解 = Generative visual task solving
 零样本感知与推理 = Zero-shot perception and reasoning
 视觉提示工程 = Visual prompt engineering

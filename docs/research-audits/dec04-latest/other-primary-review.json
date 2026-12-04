@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "ownership": "dec04_other",
+  "base_commit": "6f4bb10898e11e6a9e44834d17605d351a12ca70",
+  "scope": {
+    "primary_window": "2026-12-02 through2026-12-04",
+    "overlap_start": "2026-11-27",
+    "domains": [
+      "foundation-model",
+      "multimodal",
+      "JEPA/JEV",
+      "post-training",
+      "agent",
+      "RSI"
+    ],
+    "excludes": "Google/Meta author-owned papers and root industrial selection",
+    "max_concrete_candidates": 12,
+    "selected_independent_components": 4,
+    "implemented_by_this_owner": 2
+  },
+  "coverage_complete": false,
+  "watermark_advanced": false,
+  "all_sources_exhaustive": false,
+  "temporal_boundary": "All twelve selected screening identities are original v1 on Dec2; Dec3 announcement is separate. Recent category pages showed latest Dec3 bulletin; no claim of exhausting later Dec3/Dec4 submissions.",
+  "sources": [
+    "https://arxiv.org/list/cs.AI/recent?show=2000&skip=0",
+    "https://arxiv.org/list/cs.LG/recent?show=2000&skip=0",
+    "https://arxiv.org/list/cs.CL/recent?show=2000&skip=0",
+    "https://arxiv.org/list/cs.CV/recent?show=2000&skip=0",
+    "Fixed arXiv v1 abstract/HTML/PDF and author repositories; noDeepXiv or old sessions"
+  ],
+  "duplicate_check": {
+    "checked": "Exact12IDs against manifest,discoveryledger,dec02/nov27audits before integration; no matches. Exact method/key search of existing evolution/paper_specs found no equivalent operator.",
+    "manifest_sha256_at_check": "c80a4e5aa9ce4121acd899a8779f9243e5acd2ef11416bb86a821c16661c80a3",
+    "ledger_sha256_at_check": "5b2ae54c72b880ad46ab6ef26a85e37f3f32002d0c9f3aa7773dabd2b4040d13",
+    "metadata_pool": ".cache/dec04-latest/metadata-pool.json",
+    "metadata_pool_sha256": "03dcb79f7eb87af9fec5ce324eb69ad8ffb0fd08935bd74b655f0fd8300e901e",
+    "announcement_pool_sha256": "9cd3a11d5f02ec87c74210895101a05f03f38554993fdefe563ae1600f185b96",
+    "not_a_method_closure": "Capture of a URL/abstract alone is not implementation, method review closure or evidence of improvement."
+  },
+  "reviews": [
+    {
+      "identity": "post-training:trait-selection-decomposition",
+      "paper_url": "https://arxiv.org/abs/2612.04323v1",
+      "published_at": "2026-12-02T18:48:01Z",
+      "reviewed_version": "v1",
+      "source_url": "https://arxiv.org/html/2612.04323v1",
+      "source_sha256": "278a60a6a109235947340587ce47c67f37a3eee67d04be97da8b962ead9ba994",
+      "read_scope": "Fixedv1§3Algorithm1/Eqs4–8;§4/§6cost/config;authorREADME;notall100pages",
+      "scope": "CPU simplified vanilla-SGD Algorithm1 / Eqs4–8 with caller-supplied true score gradients, independent readout covariance, prompt-specific products and empty-class branch. Diagnostic uses real analytic categorical-policy scores; no LLM model, trait detector, optimizer generalization or RL run.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.04323v1",
+        "source_location": "§§4–6, Algorithm1, open-source README",
+        "basis": "Olmo-3.1-32B LoRA RL150steps,4problems×16rollouts/update plus independent readout/per-sample gradients;Qwen3.5-4B10-company multi-run diversity study and internal~50B model. Multi-arm generation/backprop/gradientstorage clearly costly; no local full-run timing.",
+        "model_scale": "4B,32B,internal~50B",
+        "data_scale": "Multiple RL tasks, readout distributions, ten-company studies; no dataset/checkpoint downloaded",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "source_configuration_estimate_not_local_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_component_seconds_per_seed_cap": 30
+        }
+      },
+      "figure_review": {
+        "figure": "Figure6",
+        "visually_reviewed": true,
+        "provenance": "post-training/2612.04323-trait-selection-decomposition/assets/provenance.json",
+        "complete_caption_preserved": true,
+        "caption_separate": true
+      },
+      "source_revisions": {
+        "post-training:trait-selection-decomposition": "4475a746837fa0788c5440c4d671bde6059c23750606e44c56e80343d43b6820"
+      },
+      "english_source_revisions": {
+        "post-training:trait-selection-decomposition": "a6ff0f57fc88070c21d909490aabd5993ff8e37365a4efe41405d6f888938df5"
+      },
+      "formal_frozen_run": "docs/research-audits/dec04-latest/raw-cpu.json",
+      "tests": "23 targeted tests and ruff passed across two components after independent-review alias-guard repair; no model experiment",
+      "independent_review_repair": "Meta reviewer found dtype conversion could hide original int/float32 overlapping arrays or identical-list inputs. Original identity/storage are now checked before conversion; four regression cases retain independently equal-valued inputs.",
+      "executed_source_commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+      "metrics": "post-training/2612.04323-trait-selection-decomposition/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "identity": "agent-research:crossirt",
+      "paper_url": "https://arxiv.org/abs/2612.04148v1",
+      "published_at": "2026-12-02T16:48:42Z",
+      "reviewed_version": "v1",
+      "source_url": "https://arxiv.org/pdf/2612.04148v1",
+      "source_sha256": "ea77601e65c49f48e0762a2d474c45ffdd865a22e071d405f0065a5b539f0381",
+      "read_scope": "Fixedv1§3,S2.3,S3;authorcommit transfer/core definitions;actualsmallCSVpanel;noteveryrollout",
+      "scope": "CPU author-artifact Final-to-Final Gate2 reanalysis only:48×7 actual published scores, fixed unscaled Ridgeλ=.1, strict in-fold preprocessing, LOMO/LOFO and target masking. No process reconstruction, native/reconstructed bank, Gate1 process validity, neuralIRT, new model rollout or capability comparison.",
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.04148v1",
+        "source_location": "S2.3/S3 and fixed author repository artifact tree/reproduction scripts",
+        "basis": "Full rollout study covers48markers×7agentbenchmarks,13families including closedAPI models, semantic annotations and learnedIRT; model/API availability not guaranteed. Cheap fixedscore reanalysis only needs20,808B scoreCSV+2,135B modelCSV.946,667-row processbank2,345,088B intentionally not downloaded under approved scope.",
+        "model_scale": "48model markers across13families, including closed APIs",
+        "data_scale": "336fixedcells;946,667processrows omitted; original rollout matrix not rerun",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "source_configuration_and_artifact_sizes_not_local_model_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 22943,
+          "paid_api_calls": 0,
+          "local_component_seconds_per_seed_cap": 30
+        }
+      },
+      "figure_review": {
+        "figure": "Figure1",
+        "visually_reviewed": true,
+        "provenance": "agent-research/2612.04148-crossirt/assets/provenance.json",
+        "complete_caption_preserved": true,
+        "caption_separate": false
+      },
+      "source_revisions": {
+        "agent-research:crossirt": "3d5e1f81054b061acf3b57ba9f1bfba7d68028cf9bd1fc37ef3c10561008e0f3"
+      },
+      "english_source_revisions": {
+        "agent-research:crossirt": "64287c4c88fd535690c8f35b906b877e40b07c611ee783702deb98359f07dc18"
+      },
+      "formal_frozen_run": "docs/research-audits/dec04-latest/raw-cpu.json",
+      "tests": "23 targeted tests and ruff passed across two components; independent meta reviewer reran the same23tests and ruff successfully. Final-only target masking/LOMO/LOFO/fold preprocessing matched inspected source definitions. No model experiment.",
+      "executed_source_commit": "0520159e2af04a547fd293ee403cb61e87bcb5a7",
+      "metrics": "agent-research/2612.04148-crossirt/metrics/component-cpu-seeds42-44.json"
+    }
+  ],
+  "candidates": [
+    {
+      "arxiv_id": "2612.04321",
+      "reviewed_arxiv_id": "2612.04321v1",
+      "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+      "published_at": "2026-12-02T18:47:33Z",
+      "updated_at": "2026-12-02T18:47:33Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04321v1",
+      "version_checked": "v1",
+      "track": "foundation-model",
+      "affiliations": "NYU; Georgia Institute of Technology",
+      "disposition": "forwarded_to_dec04_google",
+      "note": "Fixed-v1 §4 Eqs5–7/Algorithm1 supports actual counterfactual-row low-rank differences; full-model scope/cost belongs to google agent. No implementation in this ownership.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": true,
+      "screening_only": false
+    },
+    {
+      "arxiv_id": "2612.04323",
+      "reviewed_arxiv_id": "2612.04323v1",
+      "title": "Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition",
+      "published_at": "2026-12-02T18:48:01Z",
+      "updated_at": "2026-12-02T18:48:01Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04323v1",
+      "version_checked": "v1",
+      "track": "post-training",
+      "affiliations": "Apollo Research; OpenAI; Anthropic; Redwood Research",
+      "disposition": "approved_cpu_component",
+      "note": "New score-gradient decomposition; actual SGD Algorithm1 implemented, not a gradient-free heuristic. Full RL matrix terminally cost-deferred.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": true,
+      "screening_only": false
+    },
+    {
+      "arxiv_id": "2612.04061",
+      "reviewed_arxiv_id": "2612.04061v1",
+      "title": "RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions",
+      "published_at": "2026-12-02T15:59:49Z",
+      "updated_at": "2026-12-02T15:59:49Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04061v1",
+      "version_checked": "v1",
+      "track": "agent",
+      "affiliations": "USC; Peking; Macau; Manchester; Stevens; Westlake",
+      "disposition": "forwarded_to_dec04_meta",
+      "note": "Fixed-v1 Method/Alg1 supports clean envelopes, partial orders and e-BH gates; implementation delegated to meta agent. No implementation here.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": true,
+      "screening_only": false
+    },
+    {
+      "arxiv_id": "2612.04148",
+      "reviewed_arxiv_id": "2612.04148v1",
+      "title": "CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals",
+      "published_at": "2026-12-02T16:48:42Z",
+      "updated_at": "2026-12-02T16:48:42Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04148v1",
+      "version_checked": "v1",
+      "track": "agent",
+      "affiliations": "LMU Munich; Tencent Hunyuan AI Data",
+      "disposition": "approved_cpu_component",
+      "note": "Author frozen48×7 panel and fixed final-to-final protocol actually available. Only target-masked unscaledRidge/LOMO/LOFO reanalysis implemented; no fabricated process aggregator.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": true,
+      "screening_only": false
+    },
+    {
+      "arxiv_id": "2612.04217",
+      "reviewed_arxiv_id": "2612.04217v1",
+      "title": "Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use",
+      "published_at": "2026-12-02T17:39:03Z",
+      "updated_at": "2026-12-02T17:39:03Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04217v1",
+      "version_checked": "v1",
+      "track": "agent",
+      "affiliations": "Zhejiang; Tsinghua; Manchester; NUS; Shanghai Jiao Tong; Om AI Research",
+      "disposition": "selection_record_only",
+      "note": "New207-task benchmark; §4 protocol allows15models×207tasks with100modelcalls/task and30min shell/waits. Full benchmark execution not selected; metadata/protocol screen only, not advertised as reproduction DONE.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.04357",
+      "reviewed_arxiv_id": "2612.04357v1",
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "published_at": "2026-12-02T18:59:45Z",
+      "updated_at": "2026-12-02T18:59:45Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04357v1",
+      "version_checked": "v1",
+      "track": "post-training",
+      "affiliations": "KAIST; Seoul National University",
+      "disposition": "selection_record_only",
+      "note": "New counterfactualscreen/descriptions + DPO-derived GPL andCUASense. AppendixA two9B policies, LoRArank32,3037counterfactualsteps plus361OSWorld tasks×50steps and8responses per screen. No learner/metric fixture implemented; not selected.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.03235",
+      "reviewed_arxiv_id": "2612.03235v1",
+      "title": "Mid-JEPA: Learning Representations and Control through Multiscale Goal Decomposition",
+      "published_at": "2026-12-02T06:11:51Z",
+      "updated_at": "2026-12-02T06:11:51Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.03235v1",
+      "version_checked": "v1",
+      "track": "JEPA",
+      "affiliations": "Peking University; Physis AI",
+      "disposition": "selection_record_only",
+      "note": "New shared endpoint-conditioned midpoint prediction with differentiable recursive endpoints, multiscale action/sum heads andSIGReg. Read §3/AlgS1/TableS1–S2;50kupdatesbatch352 or5kbatch128plusGCheads50epochs/simulatorcontrol. No matching existing operator found, not selected over four approved independent kernels/protocols.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.04319",
+      "reviewed_arxiv_id": "2612.04319v1",
+      "title": "Generative Curriculum Learning",
+      "published_at": "2026-12-02T18:46:04Z",
+      "updated_at": "2026-12-02T18:46:04Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04319v1",
+      "version_checked": "v1",
+      "track": "foundation-model",
+      "affiliations": "Not affiliation-verified in this bounded screen",
+      "disposition": "selection_record_only",
+      "note": "Fixedv1 abstract/metadata only: generativecurriculum0.6B/1.7B, stagedsyntheticmath/code. Not fully method/cost-reviewed or selected; no reproduction claim.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.04338",
+      "reviewed_arxiv_id": "2612.04338v1",
+      "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+      "published_at": "2026-12-02T18:55:16Z",
+      "updated_at": "2026-12-02T18:55:16Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04338v1",
+      "version_checked": "v1",
+      "track": "RSI",
+      "affiliations": "Not affiliation-verified in this bounded screen",
+      "disposition": "selection_record_only",
+      "note": "Fixedv1 abstract/metadata only: frozenVLM harness evolution across prompt/tools/code, held-out transfer. No implementation, no full method/cost closure.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.03907",
+      "reviewed_arxiv_id": "2612.03907v1",
+      "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+      "published_at": "2026-12-02T14:25:40Z",
+      "updated_at": "2026-12-02T14:25:40Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.03907v1",
+      "version_checked": "v1",
+      "track": "foundation-model",
+      "affiliations": "Not affiliation-verified in this bounded screen",
+      "disposition": "selection_record_only",
+      "note": "Fixedv1 abstract/metadata only: gatedRMS feedback,two-stream multiplexing,periodicmulti-pass113M–1.3B. No implementation or full cost review.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.04349",
+      "reviewed_arxiv_id": "2612.04349v1",
+      "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+      "published_at": "2026-12-02T18:59:03Z",
+      "updated_at": "2026-12-02T18:59:03Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04349v1",
+      "version_checked": "v1",
+      "track": "multimodal",
+      "affiliations": "Not affiliation-verified in this bounded screen",
+      "disposition": "selection_record_only",
+      "note": "Fixedv1 abstract/metadata only:Quartet4D question-grounded relative trajectories. No fake grounding/QA metric and no reproduction claim.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    },
+    {
+      "arxiv_id": "2612.04227",
+      "reviewed_arxiv_id": "2612.04227v1",
+      "title": "Additive write-time verification corrects early-committed visual errors",
+      "published_at": "2026-12-02T17:46:05Z",
+      "updated_at": "2026-12-02T17:46:05Z",
+      "announced_on": "2026-12-03",
+      "paper_url": "https://arxiv.org/abs/2612.04227v1",
+      "version_checked": "v1",
+      "track": "multimodal",
+      "affiliations": "Not affiliation-verified in this bounded screen",
+      "disposition": "selection_record_only",
+      "note": "Fixedv1 abstract/metadata only:write-time monitor+external verifiers+commitdistribution across7B–32BVLMs. No substitute verifier/decoder implemented; not full method/cost-reviewed.",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_method_review_done": false,
+      "screening_only": true
+    }
+  ],
+  "source_exceptions": [
+    {
+      "source": "localcurl https://arxiv.org/pdf/2612.04321v1",
+      "failure": "sandboxDNSresolution",
+      "classification": "localnetworkpermissionsnotproofsourceunavailable",
+      "resolution": "No repeat in sandbox;rootclarified permittednetwork. Unwriteowner handles source."
+    },
+    {
+      "source": "webPDFscreenshot https://arxiv.org/pdf/2612.04321v1 p5",
+      "failure": "toolsourceinaccessible",
+      "resolution": "Recorded;notretried;Unwriteowner informed"
+    },
+    {
+      "source": "web GitHubCrossIRT tree/script/LICENSE pages",
+      "failure": "toolURLinaccessible",
+      "resolution": "No repeatedwebrequests;rootauthorized correctnetwork. A single GitHubAPI tree snapshot plus commit-pinned rawsmallfiles succeeded."
+    },
+    {
+      "source": "https://arxiv.org/pdf/2612.04323v1",
+      "failure": "one45secondcurltimeout after1938806/17779886bytes",
+      "resolution": "IncompletePDFnotusedorfingerprinted;notretried. CompletefixedHTML reviewed instead."
+    },
+    {
+      "source": "https://arxiv.org/html/2612.04323v1/figures/figure-01.png",
+      "failure": "one25secondcurltimeout after1138942/1203917bytes",
+      "resolution": "Incompleteimageunused;notretried. DifferentmethodFigure6 completeoriginalPNG obtained andvisuallyreviewed."
+    }
+  ],
+  "resource_use": {
+    "checkpoint_download_bytes": 0,
+    "paid_api_calls": 0,
+    "model_rollouts": 0,
+    "process_bank_downloaded": false,
+    "small_author_score_and_model_data_bytes": 22943,
+    "cuda_implementation": false
+  },
+  "cleanup": {
+    "completed": true,
+    "scope": "Removed only this owner's incomplete TSD PDF, incomplete Figure1 PNG and temporary CrossIRT page3 render; failure receipts remain in this audit.",
+    "removed_paths": [
+      ".cache/dec04-latest/other/2612.04323v1.pdf",
+      ".cache/dec04-latest/other/tsd-figure-01.png",
+      ".cache/dec04-latest/other/crossirt-page3.png"
+    ],
+    "bytes_reclaimed": 3456792,
+    "preserved": "Complete fixed HTML/PDF sources, original Figure6, fixed public scores, reviewer excerpts and failed-retrieval records.",
+    "remaining_private_cache": "6.4 MiB by du; no model/checkpoint downloads"
+  },
+  "remaining": "Root integrates specs/manifest/ledger/learning banks and curates the verified frozen CPU receipt. Unselected screens remain selection records,not implementation queues. Additional root-owned RADA/51job docs are included in this group's3JSON under explicit later delegation; industrial primary review remains root-owned.",
+  "additional_root_owned_documentation": {
+    "papers": [
+      "recommendation:rada",
+      "recommendation:job-person-multitask"
+    ],
+    "scope": "Bilingual docs,originalfigures,4-levelQA,peerSHA updates only; RADA module unchanged and51job review-only",
+    "independent_source_correction": "Meta reviewer caught online extraction→dimension cascade in51job§6;docs andQA now distinguish validated-correct offline inputs from unquantified online error propagation."
+  },
+  "format_only_repair": {
+    "date": "2026-12-04",
+    "scope": "Four bilingual README math delimiters changed from legacy bracket/parenthesis delimiters to standalone display dollars and inline dollars. Formula content and QA/translation prose unchanged.",
+    "source_revision_sync": "Canonical/proposal/readme markers and Dec04-only deep update fingerprints synchronized; older update history untouched."
+  }
+}

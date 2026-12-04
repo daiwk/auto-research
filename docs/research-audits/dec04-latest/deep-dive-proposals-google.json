@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "proposals": [
+    {
+      "paper": "recommendation:real-labeling",
+      "target_card": "recommendation/retrieval-matching",
+      "source_revisions": {
+        "recommendation:real-labeling": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
+        "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
+      },
+      "english_source_revisions": {
+        "recommendation:real-labeling": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
+        "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/recommendation.json",
+      "comparison": {
+        "position": "REAL把人工核查错误按行业与混淆格组织，诊断/聚类后生成规则patch，先排除单项退化再在固定validation选subset；低置信度替代label复核服务离线标注。",
+        "tradeoff": "元宝用query-specificutilityrubric统一召回/排序标签与集合奖励；REAL优化grade规则版本，不执行元宝setreward/GRPO。生产新增标签和teacher更新蒸馏是整体干预，局部核不支持两系统能力比较。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式与选择合同",
+          "论文离线与线上效果",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "同叫rubric，规则版本与训练奖励不是同一对象",
+        "body": "元宝rubric描述查询需要怎样的证据，正向标准可由多文档共同覆盖，负向标准由任一文档触发，并用于召回/排序与集合选择训练。REALrubric界定query–item四级相关性，错误模式触发行业规则修订；candidate由固定validation做singleton非退化过滤和subset选择。相似的术语不意味着REAL本地selector保留了元宝训练算法，也不意味着两篇线上收益来自同一机制。REAL下游只固定人工H而总数据增至11H，线上还经过teacher继续训练/蒸馏，必须保留整体干预和扩量混杂边界。",
+        "papers": [
+          "recommendation:real-labeling",
+          "recommendation:yuanbao-rubric"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-real-labeling",
+        "question": "REAL与元宝都用rubric，是否在优化同一种对象？",
+        "answer": "不是。REAL从人工标注错误修订行业grade规则并在validation选版本；元宝以query-specific utility rubric对齐召回/排序与集合选择训练信号。规则subset准确率不是set reward或GRPO loss。",
+        "example": "教学例：REAL澄清游戏下载query的grade边界；元宝判断多篇证据共同覆盖问题需求，两者的成功单位不同。",
+        "papers": [
+          "recommendation:real-labeling",
+          "recommendation:yuanbao-rubric"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "recommendation:real-labeling",
+          "recommendation:yuanbao-rubric"
+        ],
+        "source_revisions": {
+          "recommendation:real-labeling": "284d9470207e1274710e6a5d10760dbe9a35d3eb0b7ffdbb39b8a9016e370542",
+          "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
+        },
+        "english_source_revisions": {
+          "recommendation:real-labeling": "fe0ee4d289d6dce896c9eb7997698602824f6ea06dc6da19139a279489d44633",
+          "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
+        },
+        "summary": "补入REAL固定v1、11天生产AB和L1外部验证簿记；区分行业grade规则修订与元宝utility训练奖励，保留扩量混杂和完整高成本DONE。"
+      },
+      "english": {
+        "comparison": {
+          "position": "REAL groups human-reviewed errors by industry/confusion cell, diagnoses patterns and generates patches, filters regressing singletons and selects subsets on fixed validation; alternative-label review serves offline annotation.",
+          "tradeoff": "Yuanbao uses query-specific utility rubrics for retrieval/ranking labels and set reward. REAL selects grading-rule versions, not Yuanbao GRPO/set reward. Additional labels and teacher update/distillation form a combined production intervention; local kernels do not rank either system."
+        },
+        "analysis": {
+          "title": "Rule versions and training rewards are different rubric objects",
+          "body": "Yuanbao rubrics specify required evidence: multiple documents can jointly cover positive criteria and any document can trigger a deduction, supporting retrieval/ranking and set-selection training. REAL rubrics define query-item grades, with error patterns prompting industry-rule revisions selected by singleton filtering and fixed-validation subsets. Shared terminology neither implements Yuanbao training in REAL's local selector nor identifies a shared source of online gains. REAL's downstream comparison fixes human H but increases total data to11H,and online deployment also updates/distills a teacher, requiring explicit combined-intervention and data-expansion limits."
+        },
+        "question": {
+          "question": "Do REAL and Yuanbao optimize the same object because both use rubrics?",
+          "answer": "No. REAL revises industry grading rules from human-reviewed errors and selects versions on validation. Yuanbao aligns retrieval/ranking/set-selection training with query-specific utility rubrics. Subset accuracy is not set reward or GRPO loss.",
+          "example": "Teaching example: REAL clarifies a grade boundary for game-download queries; Yuanbao scores collective evidence coverage. Their success units differ."
+        },
+        "update": "Add fixed-v1 REAL, eleven-day production A/B and L1 external-validation bookkeeping; distinguish grading-rule revisions from utility training rewards and preserve data-expansion confounds and terminal high-cost full experiments."
+      }
+    },
+    {
+      "paper": "foundation-models:unwrite",
+      "target_card": "foundation-models/context-and-state",
+      "source_revisions": {
+        "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85",
+        "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
+      },
+      "english_source_revisions": {
+        "foundation-models:unwrite": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e",
+        "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "Unwrite在固定递归F旁持续执行跳过目标纪录的反事实轨迹，纪录末和每k步压缩真实差分；首次满秩删除等价纯递归回放，独立多删仍漏交互。",
+        "tradeoff": "Integral DeltaNet积分读过同一历史的fast state并学习双时间尺度读取；积分副本不是从未读过纪录的反事实。两份state不等于相同语义或同等开销，L1不支持语言能力比较。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "第二份state由什么语义定义，比数量更重要",
+        "body": "Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-channel门保留旧信息。Unwrite不改变记忆模型，而让同一F逐token推进从未读取目标纪录的轨迹，以包含后续key/value/gate的forcing。把纪录末差分冻结或仅沿事实A传播会改变算法。首次满秩单删可回放等价，但独立两纪录差分缺交互；这与积分改善检索不是同一目标。当前CPU仅验证这些数学合同，没有预训练LM遗忘/保留分数。",
+        "papers": [
+          "foundation-models:unwrite",
+          "foundation-models:integral-deltanet"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-unwrite",
+        "question": "Integral DeltaNet的积分state能直接用作Unwrite的反事实吗？",
+        "answer": "不能。Integral积分读过同一历史的fast state并学习混合读取；它没有跳过目标纪录。Unwrite的第二轨迹由删除语义定义，且必须持续执行原模型F。",
+        "example": "教学例：含错误日期的状态做指数平均仍包含该日期影响，不能当作没有读过日期的状态。",
+        "papers": [
+          "foundation-models:unwrite",
+          "foundation-models:integral-deltanet"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "foundation-models:unwrite",
+          "foundation-models:integral-deltanet"
+        ],
+        "source_revisions": {
+          "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85",
+          "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
+        },
+        "english_source_revisions": {
+          "foundation-models:unwrite": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e",
+          "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
+        },
+        "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Unwrite continuously executes a record-free trajectory of fixed recurrent F, compressing its actual difference at record end and every k tokens. The first full-rank deletion equals recurrent replay; independent multiple deletions miss interactions.",
+          "tradeoff": "Integral DeltaNet integrates fast states that read the same history and learns two-timescale readout. Integrated history is not a record-free counterfactual; two states do not imply shared semantics or costs. L1 does not rank language capability."
+        },
+        "analysis": {
+          "title": "A second state is defined by semantics, not merely its existence",
+          "body": "Integral DeltaNet summarizes fast-state history and learns per-key-channel readout gates. Unwrite instead runs the same F on every suffix token from a record-free trajectory, capturing later key/value/gate forcing. Frozen record-end differences or factual-only propagation change the algorithm. Full rank guarantees the first recurrent deletion, not independent joint deletion because interactions are omitted. These CPU controls provide no pretrained-LM forgetting/retention scores."
+        },
+        "question": {
+          "question": "Can Integral DeltaNet's integrated state serve directly as Unwrite's counterfactual?",
+          "answer": "No. Integral averages fast states that read the same history and learns their readout; it never omits the record. Unwrite's second trajectory is defined by omission and continued execution of the original F.",
+          "example": "Teaching example: averaging states that contain a wrong date still contains its influence; it is not the state that never read the date."
+        },
+        "update": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
+      }
+    },
+    {
+      "paper": "multimodal-models:gemini-4-audio",
+      "target_card": "multimodal-models/world-state-actions",
+      "source_revisions": {
+        "multimodal-models:gemini-4-audio": "1abefbe9277213152ef153a5a54e0f61d12a24fd05df544ad0f75d93fe065623",
+        "multimodal-models:rslivebench-uav-protocol": "fd7ec0c903a2ca99b30f35a323af497cc2c51ae5579795ec96e8fc2440a22908"
+      },
+      "english_source_revisions": {
+        "multimodal-models:gemini-4-audio": "37a2330eb64dcf688e0736588319429ba87e4f6623e2d68be806aa518a8e4110",
+        "multimodal-models:rslivebench-uav-protocol": "f40ef2abcdbf1903bd52c81eaf7c8396dd9242cbec5993ce0e83b23467b8ce5d"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "comparison": {
+        "position": "Gemini4Audio正式报告量化production流式语音/翻译与主动视频；明确pass@1、WEB/EGO子集、外部对手分数，以及开始和持续延迟的不同口径。",
+        "tradeoff": "RSLiveBench的live是新采场景与答案禁运，Audio的live是连续输入和及时响应。新鲜度不能替代时延，部分协议scorer不能替代闭源语音模型评测；本篇review-only。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "live的两个时间轴不能互相证明",
+        "body": "RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场景FIFO与四日历月禁运控制答案污染。Audio报告测系统首音、对应词滞后和音质/语义翻译；Translate的开始更快但YAAL比前代更高，体现同一系统也有不同延迟轴。Audio的ProactiveVideoQA只覆盖82.7%turns，不能拿它与不同覆盖的外部成绩作统一重跑结论。两者都需来源/缺失合同，但没有共同能力分母。",
+        "papers": [
+          "multimodal-models:gemini-4-audio",
+          "multimodal-models:rslivebench-uav-protocol"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-gemini-4-audio",
+        "question": "实时语音的live与RSLiveBench的live是一回事吗？",
+        "answer": "不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。",
+        "example": "教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。",
+        "papers": [
+          "multimodal-models:gemini-4-audio",
+          "multimodal-models:rslivebench-uav-protocol"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "multimodal-models:gemini-4-audio",
+          "multimodal-models:rslivebench-uav-protocol"
+        ],
+        "source_revisions": {
+          "multimodal-models:gemini-4-audio": "1abefbe9277213152ef153a5a54e0f61d12a24fd05df544ad0f75d93fe065623",
+          "multimodal-models:rslivebench-uav-protocol": "fd7ec0c903a2ca99b30f35a323af497cc2c51ae5579795ec96e8fc2440a22908"
+        },
+        "english_source_revisions": {
+          "multimodal-models:gemini-4-audio": "37a2330eb64dcf688e0736588319429ba87e4f6623e2d68be806aa518a8e4110",
+          "multimodal-models:rslivebench-uav-protocol": "f40ef2abcdbf1903bd52c81eaf7c8396dd9242cbec5993ce0e83b23467b8ce5d"
+        },
+        "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Formal Gemini4Audio reports evaluate production streaming speech/translation and proactive video, retaining pass@1, WEB/EGO coverage, literature competitor scores and distinct onset/ongoing latency.",
+          "tradeoff": "Live in RSLiveBench means fresh scenes and answer embargo; in Audio it means continuous input and timely response. Freshness cannot stand in for latency, and a partial protocol scorer cannot replace closed-model evaluation. Review-only here."
+        },
+        "analysis": {
+          "title": "Two meanings of live use different clocks",
+          "body": "RSLiveBench constrains capture, release and retirement times through four-scene FIFO and a four-calendar-month embargo. Audio measures onset, aligned word lag and speech/translation quality. Translate begins faster yet has higher YAAL than its predecessor, exposing separate latency axes even within one system. ProactiveVideoQA covers82.7% of turns, so external scores with different coverage are not a unified rerun. Both require provenance/missingness contracts without sharing a capability denominator."
+        },
+        "question": {
+          "question": "Does live mean the same thing in real-time speech and RSLiveBench?",
+          "answer": "No. Speech live means continuous input and timely output; RSLiveBench means fresh scenes, rolling windows and answer embargo. Neither latency nor freshness establishes the other.",
+          "example": "Teaching example: old video can be processed in milliseconds, while newly captured UAV imagery can be evaluated in a slow offline batch."
+        },
+        "update": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
+      }
+    },
+    {
+      "paper": "agent-research:x-harness",
+      "target_card": "agent-research/harness-and-self-improvement",
+      "source_revisions": {
+        "agent-research:x-harness": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
+        "agent-research:harnesslens": "3100193b7773779338fcb465a62d16395d2644032b7ca9772a236c377751ccd2"
+      },
+      "english_source_revisions": {
+        "agent-research:x-harness": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
+        "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "X-Harness把固定VLM/VLA与感知/动作工具连接为闭环policy代码，训练seed演化后以regressioncheck选版本，再冻结测test；运行时失败触发多轮rescue。",
+        "tradeoff": "HarnessLens按受影响行为挑任务并要求可归因配对证据；X-Harness另含机器人控制时序、basepolicy依赖与实机合同。局部接纳相似不使ToolRoute与机器人分数可比。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "接纳门与运行时救援属于不同阶段",
+        "body": "HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有可归因收益。X-Harness在测试前用训练seed做4–8轮策略演化与回归选择，测试期执行冻结代码或由物理故障触发多轮VLM救援。若把testdiagnostics暴露给策略生成者，或把一次takeover当rescue，会改变它的证据和控制合同。官方CPUmock只展示程序接口与错误gate，不能作为robot-use能力或可执行Evolve集成。",
+        "papers": [
+          "agent-research:x-harness",
+          "agent-research:harnesslens"
+        ]
+      },
+      "question": {
+        "id": "cross-dec04-x-harness",
+        "question": "HarnessLens的行为相关验证和X-Harness的regression check能视为同一能力指标吗？",
+        "answer": "不能。前者选择受影响行为任务并要求可归因证据；后者在机器人训练seed上选策略版本，另有运行时控制。接纳约束相似不使ToolRoute分数等于机器人成功率。",
+        "example": "教学例：工具路由修改的配对通过不能证明机器人在视觉偏移下抓取成功。",
+        "papers": [
+          "agent-research:x-harness",
+          "agent-research:harnesslens"
+        ]
+      },
+      "update": {
+        "date": "2026-12-04",
+        "papers": [
+          "agent-research:x-harness",
+          "agent-research:harnesslens"
+        ],
+        "source_revisions": {
+          "agent-research:x-harness": "db611916ccf308d0b5d2dbc97e26812c0d7ae0e28f08f49013fde630bf74d50b",
+          "agent-research:harnesslens": "3100193b7773779338fcb465a62d16395d2644032b7ca9772a236c377751ccd2"
+        },
+        "english_source_revisions": {
+          "agent-research:x-harness": "90176fa9309fecd8aefd1be74a5d2e141cc300a4f9c63e91ab9376fd86e115ed",
+          "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
+        },
+        "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
+      },
+      "english": {
+        "comparison": {
+          "position": "X-Harness connects fixed VLM/VLA models and perception/action tools through closed-loop policy code, selects evolved versions on training seeds under regression checks, freezes for test and invokes multi-turn rescue on failure.",
+          "tradeoff": "HarnessLens selects behavior-affected tasks and attributable paired evidence. X-Harness additionally controls robot runtime timing, base-policy dependence and physical validation. Similar acceptance gates do not equate ToolRoute and robot scores."
+        },
+        "analysis": {
+          "title": "Acceptance gates and runtime rescue occur at different stages",
+          "body": "HarnessLens reduces validation cost by identifying attributable gains on affected behavior. X-Harness performs4–8 rounds of pre-test policy evolution on training seeds, then runs frozen code or failure-triggered multi-turn VLM rescue at test time. Exposing test diagnostics or replacing rescue with one-shot takeover changes the evidence/control contract. Official CPU mocks demonstrate interfaces and error gates, not robot-use capability or executable Evolve integration."
+        },
+        "question": {
+          "question": "Are HarnessLens targeted verification and X-Harness regression checks the same capability metric?",
+          "answer": "No. HarnessLens selects behavior-affected paired tasks and requires attributable evidence; X-Harness selects robot policies on training seeds and separately controls runtime. Related acceptance constraints do not equate ToolRoute with robot success.",
+          "example": "Teaching example: paired validation of a tool-routing change does not establish successful grasping under a visual shift."
+        },
+        "update": "Add fixed-source review, distinguish state semantics, evaluation clocks and selection stages, retain terminal high-cost full campaigns and avoid treating mathematical controls or mocks as model capability."
+      }
+    }
+  ]
+}

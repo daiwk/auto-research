@@ -63,7 +63,8 @@
         "recommendation:intentflow",
         "recommendation:lser-serving",
         "recommendation:larf",
-        "recommendation:onequery"
+        "recommendation:onequery",
+        "recommendation:real-labeling"
       ]
     },
     {
@@ -243,7 +244,8 @@
         "recommendation:camar",
         "recommendation:tesr",
         "recommendation:omniprerank",
-        "recommendation:cc-rankmixer"
+        "recommendation:cc-rankmixer",
+        "recommendation:moira"
       ]
     },
     {
@@ -391,7 +393,8 @@
         "recommendation:cotti",
         "recommendation:antom-3-in-1",
         "recommendation:elbo-tds",
-        "recommendation:duoformer"
+        "recommendation:duoformer",
+        "recommendation:job-person-multitask"
       ]
     },
     {
@@ -451,7 +454,8 @@
         "recommendation:pinterest-rlbp",
         "recommendation:onetrans-gsr",
         "recommendation:ice",
-        "recommendation:rem"
+        "recommendation:rem",
+        "recommendation:rada"
       ]
     },
     {
