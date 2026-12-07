@@ -8,6 +8,9 @@ from math import fsum, isfinite
 from random import Random
 
 
+REQUIRES_GPU_VALIDATION = False
+
+
 @dataclass(frozen=True)
 class GradedTask:
     """Two trials on a single task and GPU calibration. None marks an invalid deliverable."""
