@@ -1,6 +1,6 @@
 # GRID: select positions to unmask together using effective resistance
 
-<!-- source-sha256: 6b23808c94f0508f61d24fef8bdc373a05a5f959ecd6ae549e1e405d390d444a -->
+<!-- source-sha256: b2979f5608c9df488a678da2d174548429070a8105f750e685d92c8b312ac56a -->
 
 [简体中文](README.md)
 
@@ -22,6 +22,17 @@
 ### Motivation and changes
 
 A masked diffusion LM can commit several positions in one step. Even without a direct attention edge, two positions can depend on each other through other uncommitted positions. GRID retains DAWN's attention aggregation over the last four layers and heads, attention-sink filtering and confidence-ordered greedy selection. It estimates multi-hop dependency through effective resistance on a denoised graph. Graph vertices are limited to currently masked positions. Prompt and committed tokens still influence the attention weights through the model forward pass.
+
+~~~mermaid
+flowchart LR
+  A[Masked-position attention and confidence] --> B[Remove self-edges and symmetrize]
+  B --> C[Subtract degree-based expected edge weight]
+  C --> D[Compute multi-hop coupling via effective resistance]
+  A --> E[Commit high-confidence positions directly]
+  D --> F[Select remaining eligible positions greedily]
+  E --> G[Combine committed positions for this step]
+  F --> G
+~~~
 
 <!-- paper-figure:start -->
 ### Original paper figure

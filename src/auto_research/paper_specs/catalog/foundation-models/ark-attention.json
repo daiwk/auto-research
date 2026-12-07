@@ -73,7 +73,7 @@
     }
   },
   "method_source_sha256": "3b6fc8c7a5a58e79aabae309f50ccb0624eec91e2140d7486f596ae9dfeecb42",
-  "readme_sha256": "ca4e1fbbe16ccfd548a3cc34d200fc1100166dbdf9f21da0c651a7af9190699f",
-  "english_readme_sha256": "cfdc7749447fd0f89e365b5dfad8989a69a8e260619781adf0f603c60ff2a6cd",
+  "readme_sha256": "86f170c1f9a4ddf856cc7a327a20ac360a63b515c6a2a0c07925c105726990f6",
+  "english_readme_sha256": "5ccd6266c8e1377846a6913a5061ea22c4429f82eb808f9fa9a372ca84063266",
   "summary": "Ark按层/组/条目硬路由指数 KV 或线性状态，给定路由时共用衰减和分母。CPU L1 验证明确的读出公式，无学习路由器、训练或吞吐实测。"
 }

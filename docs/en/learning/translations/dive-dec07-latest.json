@@ -27,7 +27,7 @@
       }
     },
     "dive/post-training/policy-optimization/update/2026-12-07/19": {
-      "source_sha256": "bcfcd4317ab9c6c7ea1805d9d52dd6d31dd1c941959e2e2653100b7a327c80ac",
+      "source_sha256": "1af5c9b24c572443c42114ef7658a51641f89fc827c8a8ea5c2273125bbf9076",
       "reviewed": true,
       "fields": {
         "summary": "Add the historical Google paper surfaced by the December blog, distinguish GARL per-example amplification and the conditional-answer gradient from classic RLOO, and record the local numerical check and terminal cost decision for the full cold-start matrix."
@@ -91,7 +91,7 @@
       }
     },
     "dive/foundation-models/generation-paths/update/2026-12-07/5": {
-      "source_sha256": "8afe37aed097fedeebe277d9fbcfdb6b0b1b2759b09e94f9a2a581a5a0207b40",
+      "source_sha256": "2c905f4c518aa30eb7f1503f596fe529824689e7dcb12eddec79f32f7a950d1c",
       "reviewed": true,
       "fields": {
         "summary": "Add GRID's per-component effective-resistance and one-step masked-commitment diagnostic, distinguishing an existing diffusion model's position policy from dQwen3.5's backbone conversion and training."
@@ -123,7 +123,7 @@
       }
     },
     "dive/foundation-models/context-and-state/update/2026-12-07/21": {
-      "source_sha256": "2fdab0f33c3fd130b48e9e2d51b647c19c047d74527958a32f2e394519d9da5c",
+      "source_sha256": "92ecb2a7142e1e095b2abc4e0983ebfc7336e6bae669a4a0aa20f9a63b288a92",
       "reviewed": true,
       "fields": {
         "summary": "Add Ark's entry routing and shared denominator, contrasting Integral DeltaNet's integral of fast states. Record the boundary of the CPU tests."

@@ -1699,11 +1699,11 @@
             "post-training:rloo"
           ],
           "source_revisions": {
-            "post-training:commitment-tuning": "376d1f5b2fe9af68eff8ff45a8f773a61e472ea298ab57cfdb5b9ef7d093af69",
+            "post-training:commitment-tuning": "e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb",
             "post-training:rloo": "07ebf63638eb93c804d3122a7c60995c0a29db5eb1ab2023b10546f87a50a0a1"
           },
           "english_source_revisions": {
-            "post-training:commitment-tuning": "9c82fea3743ee82b0968eb4501df4165ae098b21d62c2312decd254720089673",
+            "post-training:commitment-tuning": "0e9407e028cba7a49d39d592fd158f789a6abc2352c3aef9c4871154a542a554",
             "post-training:rloo": "8520ae9abfc90fce7429b2f2da0124443c15584327f6c065edd5292e275926cd"
           },
           "summary": "补入 Google 官方 12 月博客发现的历史论文，记录 GARL 的逐样本放大、去一基线与答案路径项，区分经典 RLOO。定值合成梯度上的 CPU 核验证数值行为，作者的多模型冷启动矩阵按成本结案。"

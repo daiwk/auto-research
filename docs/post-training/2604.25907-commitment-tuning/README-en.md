@@ -1,6 +1,6 @@
 # Commitment tuning links reinforcement learning and maximum likelihood through per-example gradient amplification
 
-<!-- source-sha256: 376d1f5b2fe9af68eff8ff45a8f773a61e472ea298ab57cfdb5b9ef7d093af69 -->
+<!-- source-sha256: e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb -->
 [简体中文](README.md)
 
 > CPU L1 mechanism diagnostic. Implements the loss and per-example GARL gradient from fixed v3. The full training matrix was too costly to reproduce. Review DONE.
@@ -21,6 +21,14 @@
 ### Motivation and changes
 
 The model samples a latent rationale before generating an answer. Exact-match reinforcement learning can stall at cold start when the marginal probability of a correct answer is very small. The paper uses $q$ to adjust the gradient magnitude for each training example. Higher $q$ strengthens the update on examples the model finds harder and also speeds up fitting mislabeled examples. GARL samples rationales from the current model and teacher-forces the canonical answer conditional on each rationale. PAFT importance-resamples these rationales from an approximate posterior and attenuates the joint log-probability gradient.
+
+~~~mermaid
+flowchart LR
+  A[Question and canonical answer] --> B[Sample rationales from the current model]
+  B --> C[Compute conditional answer likelihood per rationale]
+  C --> D[Apply sample weights and leave-one-out baseline]
+  D --> E[Combine rationale and answer gradients]
+~~~
 
 <!-- paper-figure:start -->
 ### Original paper figure

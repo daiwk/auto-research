@@ -114,7 +114,7 @@
   "automatic_retry": false,
   "automatic_implementation_queue": false,
   "provenance": {
-    "commit": "1e4b89db97e15ae44563ef3feb3c748b0d5dd42d",
+    "commit": "2b5f00f976d99d054e9b1ad52f2fc5c99e0913aa",
     "accelerator": "CPU",
     "artifact_path": "docs/foundation-models/2612.06029-grid-masked-decoding/metrics/component-cpu-seeds42-44.json",
     "executed_source_sha256": {
@@ -125,9 +125,9 @@
       "src/auto_research/post_training/commitment_tuning.py": "51827f616ee39788ef5ead7e835c621907e24e704dd45c68df9d60beb5d5e567",
       "src/auto_research/agent_research/mini_frontier_lab.py": "6c61dfbe12fba15274f7e740c19794b81c6dba598c65250edef0f2970c2d66f3",
       "src/auto_research/foundation_models/grid_masked_decoding.py": "40e1c3f2f8c911cfc9d8db84fb7c4c9c51cb87a7c6b44985b61695bbe3ebc433",
-      "src/auto_research/foundation_models/ark_attention.py": "a1953c00771687aff4396d6f98711e236b02d9cddd8fc37cb10181c3a1093cbe"
+      "src/auto_research/foundation_models/ark_attention.py": "7fb6341b2ffbd65f79550cff778778443b91117a6239452e35c07e6cce08ffac"
     },
     "dataset_fingerprint": "sha256:7e464443e068c6a6e824c15a7916da5001261e8f6cd8f2e7d0075f32fd5c2f48",
-    "raw_runner_artifact_sha256": "2b6b5f227b1f7b9dd097ae78136d87c02f9d95820c147c4c160c5ed29f42c410"
+    "raw_runner_artifact_sha256": "b130dcbf8e28cb4a6155b255bff9583b6a3bc898f2b7883ea685723de1265143"
   }
 }

@@ -62,7 +62,7 @@ $$
 
 ## 本地复现
 
-`routed_attention` 接收一组已投影和缩放的指数路 Q/K、已转换的正值线性特征、V、布尔路由与每步衰减。CPU 参考用定长矩阵和向量保存压缩条目，使用对数尺度处理跨分支质量。测试将混合、全指数和全线性读出分别对照显式因果矩阵，还覆盖衰减至普通浮点不足以表示的长间隔。
+`routed_attention` 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将 $1/\sqrt{d_k}$ 同时吸收到指数路 Q 和线性路 $\phi(q)$，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。超出 float64 的指数 logits 会直接报错。
 
 ```bash
 PYTHONPATH=src python -c 'from auto_research.foundation_models.ark_attention import diagnostic; print(diagnostic(42, device="cpu"))'

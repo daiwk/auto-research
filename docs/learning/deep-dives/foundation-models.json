@@ -1101,7 +1101,7 @@
           ],
           "summary": "加入 Ark 的逐条目硬路由和共享分母，对照 Integral DeltaNet 的历史状态积分，注明训练和吞吐未复现。",
           "source_revisions": {
-            "foundation-models:ark-attention": "ca4e1fbbe16ccfd548a3cc34d200fc1100166dbdf9f21da0c651a7af9190699f",
+            "foundation-models:ark-attention": "86f170c1f9a4ddf856cc7a327a20ac360a63b515c6a2a0c07925c105726990f6",
             "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
           }
         }
@@ -3392,11 +3392,11 @@
             "foundation-models:dqwen35"
           ],
           "source_revisions": {
-            "foundation-models:grid-masked-decoding": "6b23808c94f0508f61d24fef8bdc373a05a5f959ecd6ae549e1e405d390d444a",
+            "foundation-models:grid-masked-decoding": "b2979f5608c9df488a678da2d174548429070a8105f750e685d92c8b312ac56a",
             "foundation-models:dqwen35": "1f25909a5a37a42548bbb72c3aa6526027be675a8796f710388ca65244c26f3f"
           },
           "english_source_revisions": {
-            "foundation-models:grid-masked-decoding": "d755a6cf53a03ff4d32ab96bc8421f7707a28b4a9f148cd8ea595653c0285ce3",
+            "foundation-models:grid-masked-decoding": "6a737afba8ccf4823e73f7a8298059fb5b57ec7f9f58a0b82b7f84e8f16fb431",
             "foundation-models:dqwen35": "ab61f413cceebb63a6230ff86bcabdd197b006f57fd02dda673d0347ebd3e086"
           },
           "summary": "补入 GRID 的分量有效电阻与单步掩码提交诊断，区分已有扩散模型的选位规则与 dQwen3.5 的骨干转换及训练。"

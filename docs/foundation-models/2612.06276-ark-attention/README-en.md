@@ -1,6 +1,6 @@
 # Ark: token-level routing between attention kernels
 
-<!-- source-sha256: ca4e1fbbe16ccfd548a3cc34d200fc1100166dbdf9f21da0c651a7af9190699f -->
+<!-- source-sha256: 86f170c1f9a4ddf856cc7a327a20ac360a63b515c6a2a0c07925c105726990f6 -->
 [简体中文](README.md)
 
 > This CPU L1 component verifies the shared normalization of a KV cache and a recurrent state under supplied hard routes. Full pretraining and GPU throughput experiments are too costly for this pass. Cost review is complete.
@@ -65,7 +65,7 @@ In the roughly 2B-parameter, 200B-training-token comparison in Table 5, Ark stor
 
 ## Local reproduction
 
-`routed_attention` takes projected, scaled exponential Q/K, positive linear features, values, Boolean routes and stepwise decay for one head and KV group. The CPU reference uses a fixed-size matrix and vector for compressed entries and log scales for the branch masses. Tests compare mixed, all-exponential and all-linear routes with an explicit causal matrix. Another test covers a gap whose cumulative decay falls below standard floating-point representation.
+`routed_attention` takes projected exponential Q/K, positive linear features, values, Boolean routes and stepwise decay for one head and KV group. The caller absorbs $1/\sqrt{d_k}$ into both exponential Q and linear $\phi(q)$, leaving both keys unscaled. The CPU reference keeps a log mass and a conditional value mean per linear feature, avoiding extreme feature products before the final branch-mass merge. Tests compare mixed, all-exponential and all-linear routes with an explicit causal matrix and cover very small and large linear features and large cumulative decay. Exponential logits outside float64 are rejected.
 
 ```bash
 PYTHONPATH=src python -c 'from auto_research.foundation_models.ark_attention import diagnostic; print(diagnostic(42, device="cpu"))'

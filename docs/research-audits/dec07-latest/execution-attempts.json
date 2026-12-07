@@ -17,6 +17,14 @@
     },
     {
       "source_commit": "1e4b89db97e15ae44563ef3feb3c748b0d5dd42d",
+      "status": "passed_superseded",
+      "raw_output_written": true,
+      "proof": "frozen-sources-attempt3.json",
+      "raw": "raw-cpu-attempt3.json",
+      "superseded_reason": "Ark finite feature contraction could underflow or overflow on valid inputs. This run remains historical."
+    },
+    {
+      "source_commit": "2b5f00f976d99d054e9b1ad52f2fc5c99e0913aa",
       "status": "passed",
       "raw_output_written": true,
       "proof": "frozen-sources.json",

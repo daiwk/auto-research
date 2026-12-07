@@ -16,9 +16,9 @@
     "src/auto_research/post_training/commitment_tuning.py": "51827f616ee39788ef5ead7e835c621907e24e704dd45c68df9d60beb5d5e567",
     "src/auto_research/agent_research/mini_frontier_lab.py": "6c61dfbe12fba15274f7e740c19794b81c6dba598c65250edef0f2970c2d66f3",
     "src/auto_research/foundation_models/grid_masked_decoding.py": "40e1c3f2f8c911cfc9d8db84fb7c4c9c51cb87a7c6b44985b61695bbe3ebc433",
-    "src/auto_research/foundation_models/ark_attention.py": "a1953c00771687aff4396d6f98711e236b02d9cddd8fc37cb10181c3a1093cbe"
+    "src/auto_research/foundation_models/ark_attention.py": "7fb6341b2ffbd65f79550cff778778443b91117a6239452e35c07e6cce08ffac"
   },
-  "code_commit": "1e4b89db97e15ae44563ef3feb3c748b0d5dd42d",
+  "code_commit": "2b5f00f976d99d054e9b1ad52f2fc5c99e0913aa",
   "components": {
     "commitment-tuning": {
       "per_seed": [
@@ -241,7 +241,7 @@
             "all_linear_max_abs_error": true
           },
           "metrics": {
-            "mixed_max_abs_error": 8.881784197001252e-16,
+            "mixed_max_abs_error": 6.661338147750939e-16,
             "all_exponential_max_abs_error": 2.220446049250313e-16,
             "all_linear_max_abs_error": 4.440892098500626e-16,
             "retained_entries": 5
@@ -261,9 +261,9 @@
             "all_linear_max_abs_error": true
           },
           "metrics": {
-            "mixed_max_abs_error": 2.220446049250313e-16,
+            "mixed_max_abs_error": 4.440892098500626e-16,
             "all_exponential_max_abs_error": 2.220446049250313e-16,
-            "all_linear_max_abs_error": 3.3306690738754696e-16,
+            "all_linear_max_abs_error": 4.440892098500626e-16,
             "retained_entries": 4
           },
           "execution_device": "cpu",
@@ -281,9 +281,9 @@
             "all_linear_max_abs_error": true
           },
           "metrics": {
-            "mixed_max_abs_error": 2.7755575615628914e-16,
+            "mixed_max_abs_error": 3.3306690738754696e-16,
             "all_exponential_max_abs_error": 2.220446049250313e-16,
-            "all_linear_max_abs_error": 3.3306690738754696e-16,
+            "all_linear_max_abs_error": 4.440892098500626e-16,
             "retained_entries": 6
           },
           "execution_device": "cpu",
@@ -293,7 +293,7 @@
       "evaluation_tier": "l1_mechanism"
     }
   },
-  "elapsed_seconds": 0.05362345790490508,
+  "elapsed_seconds": 0.03748095780611038,
   "diagnostic_only": true,
   "formal_comparison": false,
   "promotion_eligible": false,

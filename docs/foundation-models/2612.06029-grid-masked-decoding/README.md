@@ -21,12 +21,23 @@
 
 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。
 
+~~~mermaid
+flowchart LR
+  A[掩码位置注意力与置信度] --> B[去自环与对称化]
+  B --> C[去除度数预期边权]
+  C --> D[有效电阻给出多跳耦合]
+  A --> E[直接提交高置信位置]
+  D --> F[在低置信候选中按耦合贪心选位]
+  E --> G[合并本步提交位置]
+  F --> G
+~~~
+
 <!-- paper-figure:start -->
 ### 原论文关键图
 
 [![固定 v1 Figure 3：Dep-Bench 的依赖结构和单跳、多跳耦合图](assets/paper-figure-03.png)](https://arxiv.org/pdf/2612.06029v1#page=7)
 
-固定 v1 第 7 页 Figure 3 与完整图注，从原 PDF 裁切渲染并目视核对。[来源与 SHA256](assets/provenance.json)。版权归原作者所有，原文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+图片来自[原论文](https://arxiv.org/pdf/2612.06029v1#page=7)固定 v1 第 7 页 Figure 3，保留完整图注，从原 PDF 裁切渲染并目视核对。[来源与 SHA256](assets/provenance.json)。版权归原作者所有，原文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 <!-- paper-figure:end -->
 
 ### 核心公式与选位规则

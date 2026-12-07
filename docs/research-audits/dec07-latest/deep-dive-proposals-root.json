@@ -6,11 +6,11 @@
       "paper": "foundation-models:ark-attention",
       "target_card": "foundation-models/context-and-state",
       "source_revisions": {
-        "foundation-models:ark-attention": "ca4e1fbbe16ccfd548a3cc34d200fc1100166dbdf9f21da0c651a7af9190699f",
+        "foundation-models:ark-attention": "86f170c1f9a4ddf856cc7a327a20ac360a63b515c6a2a0c07925c105726990f6",
         "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
       },
       "english_source_revisions": {
-        "foundation-models:ark-attention": "cfdc7749447fd0f89e365b5dfad8989a69a8e260619781adf0f603c60ff2a6cd",
+        "foundation-models:ark-attention": "5ccd6266c8e1377846a6913a5061ea22c4429f82eb808f9fa9a372ca84063266",
         "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
       },
       "comparison": {

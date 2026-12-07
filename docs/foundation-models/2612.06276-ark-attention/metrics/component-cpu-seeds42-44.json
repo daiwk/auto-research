@@ -5,7 +5,7 @@
   "dataset": {
     "id": "synthetic:dec07-ark-attention-component-v1",
     "kind": "explicit_protocol_or_mechanism_fixtures",
-    "revision": "sha256:a1953c00771687aff4396d6f98711e236b02d9cddd8fc37cb10181c3a1093cbe",
+    "revision": "sha256:7fb6341b2ffbd65f79550cff778778443b91117a6239452e35c07e6cce08ffac",
     "public_capability_benchmark": false,
     "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
   },
@@ -32,7 +32,7 @@
         "all_linear_max_abs_error": true
       },
       "metrics": {
-        "mixed_max_abs_error": 8.881784197001252e-16,
+        "mixed_max_abs_error": 6.661338147750939e-16,
         "all_exponential_max_abs_error": 2.220446049250313e-16,
         "all_linear_max_abs_error": 4.440892098500626e-16,
         "retained_entries": 5
@@ -52,9 +52,9 @@
         "all_linear_max_abs_error": true
       },
       "metrics": {
-        "mixed_max_abs_error": 2.220446049250313e-16,
+        "mixed_max_abs_error": 4.440892098500626e-16,
         "all_exponential_max_abs_error": 2.220446049250313e-16,
-        "all_linear_max_abs_error": 3.3306690738754696e-16,
+        "all_linear_max_abs_error": 4.440892098500626e-16,
         "retained_entries": 4
       },
       "execution_device": "cpu",
@@ -72,9 +72,9 @@
         "all_linear_max_abs_error": true
       },
       "metrics": {
-        "mixed_max_abs_error": 2.7755575615628914e-16,
+        "mixed_max_abs_error": 3.3306690738754696e-16,
         "all_exponential_max_abs_error": 2.220446049250313e-16,
-        "all_linear_max_abs_error": 3.3306690738754696e-16,
+        "all_linear_max_abs_error": 4.440892098500626e-16,
         "retained_entries": 6
       },
       "execution_device": "cpu",
@@ -83,8 +83,8 @@
   ],
   "metrics": {
     "all_exponential_max_abs_error": 2.220446049250313e-16,
-    "all_linear_max_abs_error": 3.7007434154171886e-16,
-    "mixed_max_abs_error": 4.625929269271486e-16,
+    "all_linear_max_abs_error": 4.440892098500626e-16,
+    "mixed_max_abs_error": 4.810966440042345e-16,
     "retained_entries": 5.0
   },
   "diagnostic_only": true,
@@ -108,7 +108,7 @@
   "automatic_retry": false,
   "automatic_implementation_queue": false,
   "provenance": {
-    "commit": "1e4b89db97e15ae44563ef3feb3c748b0d5dd42d",
+    "commit": "2b5f00f976d99d054e9b1ad52f2fc5c99e0913aa",
     "accelerator": "CPU",
     "artifact_path": "docs/foundation-models/2612.06276-ark-attention/metrics/component-cpu-seeds42-44.json",
     "executed_source_sha256": {
@@ -119,9 +119,9 @@
       "src/auto_research/post_training/commitment_tuning.py": "51827f616ee39788ef5ead7e835c621907e24e704dd45c68df9d60beb5d5e567",
       "src/auto_research/agent_research/mini_frontier_lab.py": "6c61dfbe12fba15274f7e740c19794b81c6dba598c65250edef0f2970c2d66f3",
       "src/auto_research/foundation_models/grid_masked_decoding.py": "40e1c3f2f8c911cfc9d8db84fb7c4c9c51cb87a7c6b44985b61695bbe3ebc433",
-      "src/auto_research/foundation_models/ark_attention.py": "a1953c00771687aff4396d6f98711e236b02d9cddd8fc37cb10181c3a1093cbe"
+      "src/auto_research/foundation_models/ark_attention.py": "7fb6341b2ffbd65f79550cff778778443b91117a6239452e35c07e6cce08ffac"
     },
-    "dataset_fingerprint": "sha256:70f0c681ba972e1a3cf9093c9e639ef36031f87c8c2b9e4cf99828b98943c799",
-    "raw_runner_artifact_sha256": "2b6b5f227b1f7b9dd097ae78136d87c02f9d95820c147c4c160c5ed29f42c410"
+    "dataset_fingerprint": "sha256:02cfdad8721790e6067453e9ea55803565bedf298c2159cd24dcdbda5f6651f1",
+    "raw_runner_artifact_sha256": "b130dcbf8e28cb4a6155b255bff9583b6a3bc898f2b7883ea685723de1265143"
   }
 }

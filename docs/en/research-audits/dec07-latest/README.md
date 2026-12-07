@@ -1,6 +1,6 @@
 # December 7, 2026 paper scan and CPU components
 
-<!-- source-sha256: 33b2b1b7eeee72726c5e39266a2d87930ac31203f6291d1e419fe14b60365796 -->
+<!-- source-sha256: ad1604497de3ea29f94092ddd1b54e1c44935797e4d62835cb25519128a9d572 -->
 [简体中文](../../../research-audits/dec07-latest/README.md)
 
 This intake adds four CPU L1 components, four paired write-ups with original figures, 16 bilingual questions and four topic deep-dive updates. Cost review closed the full experiments as too costly to reproduce.
@@ -20,4 +20,4 @@ The [Google source review](../../../research-audits/dec07-latest/google-primary-
 
 ## Execution evidence
 
-The [portable source proof](../../../research-audits/dec07-latest/frozen-sources.json) binds eight files at commit `1e4b89db97e15ae44563ef3feb3c748b0d5dd42d`. The [raw CPU output](../../../research-audits/dec07-latest/raw-cpu.json) records all four components at seeds 42, 43 and 44, with 0.054 seconds in the timed diagnostic region. Inputs were small and synthetic. This run used no model or training data downloads, model API calls, training, GPU, production traffic, or Evolve integration. Two earlier runs stopped on runner contract errors before producing batch output. [Execution attempts](../../../research-audits/dec07-latest/execution-attempts.json) · [Fixed intake and cost decisions](../../../research-audits/dec07-latest/task-scope.json)
+The [portable source proof](../../../research-audits/dec07-latest/frozen-sources.json) binds eight files at commit `2b5f00f976d99d054e9b1ad52f2fc5c99e0913aa`. The [raw CPU output](../../../research-audits/dec07-latest/raw-cpu.json) records all four components at seeds 42, 43 and 44, with 0.037 seconds in the timed diagnostic region. Inputs were small and synthetic. This run used no model or training data downloads, model API calls, training, GPU, production traffic, or Evolve integration. Two earlier runs stopped on runner contract errors before producing batch output. The third run passed, then independent review found that extreme finite linear features could produce NaNs in Ark. The current source tracks log mass and a conditional mean per feature and was frozen and run again. [Execution attempts](../../../research-audits/dec07-latest/execution-attempts.json) · [Fixed intake and cost decisions](../../../research-audits/dec07-latest/task-scope.json)
