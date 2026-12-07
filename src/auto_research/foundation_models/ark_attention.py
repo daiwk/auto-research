@@ -119,6 +119,7 @@ def diagnostic(seed: int, *, device: str = "cpu") -> dict:
     checks = {key: value < 1e-12 for key, value in errors.items()}
     return {
         "seed": seed, "device": device, "evaluation_tier": "l1_mechanism",
+        "diagnostic_only": True,
         "status": "passed" if all(checks.values()) else "failed",
         "checks": checks, "metrics": errors | {"retained_entries": int(mixed.sum())},
     }
