@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "papers": {
+    "foundation-models:grid-masked-decoding": {
+      "domain": "foundation-models",
+      "key": "grid-masked-decoding",
+      "title": "Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs",
+      "paper_url": "https://arxiv.org/abs/2612.06029v1",
+      "reviewed_version_url": "https://arxiv.org/pdf/2612.06029v1",
+      "reviewed_version": "v1",
+      "detail_path": "foundation-models/2612.06029-grid-masked-decoding/README.md",
+      "first_author": "Harel Mendelman",
+      "first_author_affiliation": "Technion – Israel Institute of Technology",
+      "organizations": [
+        "Technion – Israel Institute of Technology",
+        "Amazon Web Services, AGI"
+      ],
+      "verified_priority_organizations": [],
+      "published": "2026-12-03",
+      "published_at": "2026-12-03T16:36:51Z",
+      "updated_at": "2026-12-03T16:36:51Z",
+      "code": null,
+      "code_status": "No public GRID author source identified as of 2026-12-07 from fixed v1 or targeted title and author searches. Linked baseline projects are not GRID releases.",
+      "topic": [
+        "扩散语言模型",
+        "扩散语言模型解码"
+      ],
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "local_operator": "auto_research.foundation_models.grid_masked_decoding.diagnostic",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.grid_masked_decoding import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "method_source_sha256": "a313b06aa907a4e5120a7c49887001afbcf0131c83169076da33a62cb841fc11",
+      "readme_sha256": "b2979f5608c9df488a678da2d174548429070a8105f750e685d92c8b312ac56a",
+      "english_readme_sha256": "6a737afba8ccf4823e73f7a8298059fb5b57ec7f9f58a0b82b7f84e8f16fb431",
+      "summary": "对过滤后的掩码位置注意力图执行模块度去噪、分量内有效电阻、全图归一化与分阶段贪心选位。CPU L1 小图检查。",
+      "intake_class": "new_dec3_arxiv_first_publication",
+      "schema_version": 1,
+      "adapter": null,
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2612.06029v1",
+      "affiliation_evidence": "Fixed-v1 PDF page 1 superscripts identify first author at Technion. The dagger footnote records work during an internship/employment at Amazon.",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "announced_on": "2026-12-04",
+      "discovered_on": "2026-12-07",
+      "reviewed_on": "2026-12-07",
+      "priority": "P1",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "deferral_reason": "成本过高，不复现（审查 DONE）。完整模型矩阵与小图诊断分开。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.06029v1",
+        "basis": "Section 5 and Appendices D–E: LLaDA-8B-Instruct, LLaDA 1.5, LLaDA 2 Mini (16B), Dream-v0-Instruct-7B, Dep-Bench, 17 ParallelBench tasks, four code/math datasets and multiple threshold sweeps/baselines. Authors used one 24 GB A10G for three models and two for the 16B model. The full matrix exceeds the bounded budget. No local model timing.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      }
+    }
+  }
+}

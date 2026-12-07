@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "scope": {
+    "organization_priority": "Meta and Meta FAIR, with a separate industrial holdout",
+    "metadata_overlap_floor_utc": "2026-11-27T00:00:00Z",
+    "github_created_query": "org:facebookresearch created:2026-12-04..2026-12-07",
+    "capture_boundary": "Bounded live observations during Dec7 Asia/Shanghai, before the end of Dec7 UTC.",
+    "all_sources_exhaustive": false,
+    "watermark_advanced": false
+  },
+  "official_sources": [
+    {
+      "url": "https://ai.meta.com/results/",
+      "status": "visible_first_page_read",
+      "latest_visible_research_publication": "2026-11-12",
+      "limitation": "The stale first-page ordering cannot establish the absence of newly released reports."
+    },
+    {
+      "url": "https://engineering.fb.com/category/ml-applications/",
+      "status": "visible_archive_and_linked_primary_report_read",
+      "latest_relevant_report": "2026-12-04",
+      "finding": "The ML Applications archive surfaced Meta Long Memory Search Modeling, independent of the stale Meta AI publication listing."
+    },
+    {
+      "url": "https://github.com/facebookresearch",
+      "status": "official_org_visible_and_bounded_repositories_search_succeeded",
+      "queried_created_window": ["2026-12-04", "2026-12-07"],
+      "returned_repositories": [
+        "facebookresearch/Mini-Frontier-Lab",
+        "facebookresearch/sara",
+        "facebookresearch/approval-decisions-replay",
+        "facebookresearch/ambient-authority-replay"
+      ],
+      "limitation": "Repository creation or update is an event and does not itself prove a paper identity. The two defensive replay listings were used as repository-name observations only; no operational payload, task or replay was accessed."
+    },
+    {
+      "url": "https://arxiv.org/list/cs.IR/new",
+      "status": "official_bulletin_visible",
+      "announced_on": "2026-12-04",
+      "entries_in_visible_bulletin": 27,
+      "finding": "Directed Upstream Learning and Shopee re-ranking both have Dec2 source submissions and appear in the Dec4 bulletin."
+    }
+  ],
+  "candidates": [
+    {
+      "identity": "agent-research:mini-frontier-lab",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "source": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf",
+      "pdf_sha256": "f1fad7ea5a0c32efec1e81d99942fa9dc9f3a9c2209c4e0c10d5eb388b4ea07d",
+      "first_author": "Jiacheng Zhu",
+      "first_author_affiliation": "Meta FAIR",
+      "cover_date": "2026-12",
+      "first_public_source_date": "2026-12-06",
+      "precision": "day",
+      "published_at": null,
+      "arxiv_identity": null,
+      "date_basis": "Author initial GitHub commit on Dec6 at 03:14:18 UTC already links the report URL. The report's cover shows the month, and the reviewed PDF embeds a Dec6 13:43:51 UTC creation stamp. The same date's report-title citation commit fixes the title. Neither a commit timestamp nor a PDF creation timestamp is treated as an exact first-online instant.",
+      "first_author_repo_commit": "https://github.com/facebookresearch/Mini-Frontier-Lab/commit/a42aef10f3a8981293024fc9be0944396f194b92",
+      "pinned_code": "https://github.com/facebookresearch/Mini-Frontier-Lab/tree/25de3af9be9063bb77c331ea509b99431908ed85",
+      "license": "MIT",
+      "locations": ["PDF first page and Figure 1", "Section 2.1 scoring", "Section 3 and Table 2", "Project page leaderboard"],
+      "evidence": "Offline 29-task research benchmark. The strict report threshold is meet-or-beat. The repository CLI description includes within one SD, which was kept separate. The local component consumes only already-graded synthetic scalar outcomes and implements the report gap score, pass@1 and pass@2 with equal task weights. It neither reads gold recipes nor runs agents.",
+      "cost": "Published eight H100 or H200 GPUs for 3–14 hours per task and eight H200s for 54 hours per five-stage full loop exceed one A100/A30 or local Mac. The full study is not reproduced because of cost, review DONE; no automatic retry.",
+      "disposition": "accepted_cpu_l1_component"
+    },
+    {
+      "identity": "meta-long-memory-search-modeling",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+      "source": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "title_page_publication_on": "2026-12-04",
+      "reported_production_since_year": 2025,
+      "first_author": "Xiaoyu Chen",
+      "byline": ["Xiaoyu Chen", "Ruichen Wang", "Xiao Yang", "Pan Chen", "Matt Iannone", "Min Yun"],
+      "organization": "Meta",
+      "author_code": null,
+      "author_code_status": "No system code is linked from the report or found in the bounded repository/title search. The MMR citation describes the prior algorithm, not Meta system code.",
+      "locations": ["Design Approach", "Meta Long Memory Search — Model", "Applications", "Impact and Future Work", "Figure 5"],
+      "evidence": "The article reports deployment to major ads rankers since 2025 and +1% production CTR on Facebook Feed and Reels. The article summary also reports +1.2% conversion rate without specifying the affected surface or protocol. Section Impact compares normalized entropy with linear history scaling offline and reports 5–10x modeling ROI with combined system improvements. No production comparison group, assignment, exposure window or uncertainty is disclosed; ROI is not a production control arm and CTR lift cannot be attributed to MMR alone.",
+      "principle": "Weekly history chunks, prebuilt vector index, compact quantized representations, and MMR relevance/diversity selection. Retrieved embeddings can augment inference; retrieved training samples can be replayed.",
+      "disposition": "source_verified_production_outcomes_control_unreported_industrial_intake_unresolved",
+      "review_done_scope": "Public report evidence classification only",
+      "full_experiment_attempted": false,
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.04678v1",
+      "title": "Directed Upstream Learning: Steering Auxiliary Models for Frozen Recommenders",
+      "source": "https://arxiv.org/html/2612.04678v1",
+      "submitted_at": "2026-12-02T21:59:56Z",
+      "announced_on": "2026-12-04",
+      "first_author_affiliation": "University of Pennsylvania; work done while at Meta",
+      "verified_priority_organization": "Meta",
+      "byline_evidence": "The v1 first page identifies seven Meta coauthors. Jiaxiang Li is affiliated with Virginia Tech and also marked work done while at Meta.",
+      "author_code": null,
+      "author_code_status": "No attributable public release found in the title/author search and no author repository cited in v1.",
+      "locations": ["Section 3 equations 1–4", "Sections 4.1–4.5, Tables 1–5", "Section 5 and Appendix A–E"],
+      "evidence": "Four frozen sequential downstream architectures on thirteen offline datasets (2K–2M users and 1.6K–144K items), with HR@10, NDCG@10 and probe R@1. Full experimental sections supply neither own production traffic nor a production control. DUL's recommendation loss, one-way image-to-title InfoNCE and cached directional anchor are separable mathematics, but the recommendation admission gate was not met.",
+      "disposition": "excluded_from_recommendation_intake_offline_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2608.00316v2",
+      "title": "Agentic Bayesian Optimization through Surrogate-Augmented Autoresearch",
+      "source": "https://arxiv.org/html/2608.00316v2",
+      "source_first_submission_on": "2026-07-31",
+      "reviewed_revision_on": "2026-08-11",
+      "author_code_published_at": "2026-12-04T04:27:18Z",
+      "author_release": "https://github.com/facebookresearch/sara/commit/75da329cc6818c1ddd7316038187fb63a658ec04",
+      "license": "CC BY-NC 4.0",
+      "first_author": "Paul Brunzema",
+      "first_author_affiliation": "Meta and RWTH Aachen University; work at Meta during an internship",
+      "locations": ["Version 2 first page", "Section 4", "Section 6.5", "Appendix A and Table 4"],
+      "evidence": "A new upstream-code event for the historical SARA/lenz paper. Lenz supplies a Gaussian-process surrogate and acquisition functions. The defining mechanism is an LLM taking decisions, observing results and reconfiguring search. Table 4 spans 40–200 objective evaluations by condition and the main setup calls Claude Opus 4.8. A bare CPU acquisition function cannot establish agentic Bayesian optimization.",
+      "disposition": "historical_source_release_observed_not_selected",
+      "review_done_scope": "Code release and bounded method/cost triage",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.04447v1",
+      "title": "Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation",
+      "source": "https://arxiv.org/html/2612.04447v1#S4.SS4",
+      "submitted_at": "2026-12-02T13:11:32Z",
+      "announced_on": "2026-12-04",
+      "first_author": "Lele Chang",
+      "organizations": ["Shopee Pte. Ltd."],
+      "source_notes": "The v1 abstract describes an earlier on-hold submission. The HTML header contains placeholder ACM template fields. Neither provides a verified earlier public date or formal conference.",
+      "locations": ["Sections 3.4–3.5", "Section 4.1", "Section 4.4, Tables 4–5", "Section 4.5"],
+      "evidence": "One-week A/B on six PDP regions, 3% treatment compared against two pooled baseline groups. The deployed control is a one-layer production Transformer. Table 4 author-reported Order lifts +2.58% to +4.66% and GMV lifts +2.38% to +5.80% concern the full reranking package, which later served 100% of PDP production traffic. Author-reported user-clustered 95% intervals for Order are above zero. A separate PH switching test reports ODT-specific +0.87% order/UU, +2.98% GMV and +3.48% revenue. Daily Discover Indonesia rollout is a separate scenario.",
+      "optional_low_cost_scope": "Exact candidate-to-context ODT attention and its empty-context branch can be isolated on tiny CPU tensors; production TensorFlow serving and the private three-layer, D=128, PDP data and traffic remain outside a CPU mechanism check.",
+      "disposition": "production_control_verified_future_intake_candidate",
+      "automatic_implementation_queue": false
+    }
+  ],
+  "deduplication": {
+    "checked_against": ["base research-manifest.json", "base paper-discovery-ledger.json", "Dec04 accepted scope"],
+    "prior_corpus_note": "RoboJEPA 2610.10515 and SCALE4D are prior identities. Current repository visibility or pushes did not establish a new in-window method release for them.",
+    "accepted_this_scope": ["agent-research:mini-frontier-lab"],
+    "unresolved_industrial_intake": ["meta-long-memory-search-modeling"],
+    "verified_for_later_intake": ["2612.04447v1"]
+  }
+}

@@ -7,7 +7,7 @@ hide:
 
 # 长上下文不是一条轴：位置、读取与状态压缩
 
-[基础模型](../index.md) · 更新 2026-12-04 · 53 篇主题资料 / 27 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-07 · 54 篇主题资料 / 28 篇重点对照
 
 先问历史以什么形式存在，再问当前 token 怎样读它。RoPE 改变相对位置关系，Mamba 把历史写入递归状态，NSA 在多条读取路径间分工，OpenAttention 为未精读部分保留代理，TTR 则为当前输入求一个压缩表示。这些方法不能只按“支持多长”排成一列。 MERLIN在多个压缩状态之外保留routing key矩统计，改变段间读取权重，而不替换每段内部的递归写入。
 
@@ -52,6 +52,7 @@ hide:
 | [RAP: Radial-Angular Random Projection for Hyperbolic Representations](../../../foundation-models/2611.34298-rap/README.md) · [原始来源](https://arxiv.org/abs/2611.34298v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | RAP在同一双曲空间中压缩维度，保持每点到指定原点的半径，只随机投影并归一化角方向；不拟合数据。 | HVMap学习异构编码器空间的配对映射并联合原生/映射分数；RAP不对齐不同编码器，也不能把不同曲率或原点的向量直接混用。二者解决的不是同一检索瓶颈，现有L1不支持语义检索收益比较。 |
 | [Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration](../../../foundation-models/2611.32063-integral-deltanet/README.md) · [原始来源](https://arxiv.org/abs/2611.32063v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | Integral DeltaNet保留fast delta state并新增其历史积分state；按key channel分别控制积分速度和当前/历史读出，积分state不反向改变delta更新。 | KRA维护回归系数与后验协方差，遗忘时恢复可写不确定性；Integral维护delta与它的指数加权历史。两份state不意味着同一内容：协方差不是记忆副本，积分history也不执行KRA的相关key校正。现有L1不能比较语言召回收益。 |
 | [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../../foundation-models/2612.04321-unwrite/README.md) · [原始来源](https://arxiv.org/abs/2612.04321v1)<br>章节：同主题比较与边界 | Unwrite在固定递归F旁持续执行跳过目标纪录的反事实轨迹，纪录末和每k步压缩真实差分；首次满秩删除等价纯递归回放，独立多删仍漏交互。 | Integral DeltaNet积分读过同一历史的fast state并学习双时间尺度读取；积分副本不是从未读过纪录的反事实。两份state不等于相同语义或同等开销，L1不支持语言能力比较。 |
+| [Not Every Token Deserves Softmax](../../../foundation-models/2612.06276-ark-attention/README.md) · [原始来源](https://arxiv.org/abs/2612.06276v1)<br>章节：同主题比较与边界 | Ark在写入时按层和KV组将条目送入指数缓存或共享线性状态，查询按两路的原始质量合并。 | Integral DeltaNet用积分保留同一路快速状态的过去，门控引入慢时间尺度。Ark的指数路线用显式存储换来单条评分。 |
 
 </div>
 
@@ -188,6 +189,12 @@ KRA维护回归系数与后验协方差，遗忘时恢复可写不确定性；In
 Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-channel门保留旧信息。Unwrite不改变记忆模型，而让同一F逐token推进从未读取目标纪录的轨迹，以包含后续key/value/gate的forcing。把纪录末差分冻结或仅沿事实A传播会改变算法。首次满秩单删可回放等价，但独立两纪录差分缺交互；这与积分改善检索不是同一目标。当前CPU仅验证这些数学合同，没有预训练LM遗忘/保留分数。
 
 对照来源：[unwrite](../../../foundation-models/2612.04321-unwrite/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
+
+### 区分条目路由与双时间尺度
+
+Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条目之后仍可经递归统计量影响输出，且与保留条目共享分母。Integral DeltaNet保留同一历史的慢状态，有独立读出门。仅知道两个模型都持有多个记忆对象，无法判断哪种模型更适合对特定条目做精确检索。
+
+对照来源：[ark-attention](../../../foundation-models/2612.06276-ark-attention/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -423,9 +430,23 @@ Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-c
 
     对照来源：[unwrite](../../../foundation-models/2612.04321-unwrite/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
 
+### 一个查询在 Ark 读到线性分支的信号，能否把其中某条旧记录临时送回指数路？ {#cross-dec07-ark-routing}
+
+??? note "展开答案与例子"
+
+    **答案：** 本论文机制没有这种重路由。压缩条目已累计进状态，指数路只能逐条处理写入时被保留的键值。
+
+    **教学例子：** 教学例：把人名和地点都折入状态后，查询可以读到聚合向量，保留分支无法再调用压缩前的人名键。
+
+    对照来源：[ark-attention](../../../foundation-models/2612.06276-ark-attention/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-07** · 加入 Ark 的逐条目硬路由和共享分母，对照 Integral DeltaNet 的历史状态积分，注明训练和吞吐未复现。
+
+涉及：[ark-attention](../../../foundation-models/2612.06276-ark-attention/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
 
 **2026-12-04** · 补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。
 
@@ -511,7 +532,7 @@ Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-c
 
 覆盖 31 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 53 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 54 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -568,6 +589,7 @@ Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-c
 - [RAP: Radial-Angular Random Projection for Hyperbolic Representations](../../../foundation-models/2611.34298-rap/README.md)
 - [Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration](../../../foundation-models/2611.32063-integral-deltanet/README.md)
 - [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../../foundation-models/2612.04321-unwrite/README.md)
+- [Not Every Token Deserves Softmax](../../../foundation-models/2612.06276-ark-attention/README.md)
 
 </details>
 

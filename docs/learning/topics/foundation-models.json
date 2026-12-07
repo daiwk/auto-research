@@ -72,7 +72,8 @@
         "foundation-models:thresholded-longce",
         "foundation-models:rap",
         "foundation-models:integral-deltanet",
-        "foundation-models:unwrite"
+        "foundation-models:unwrite",
+        "foundation-models:ark-attention"
       ]
     },
     {
@@ -282,7 +283,8 @@
         "foundation-models:b3",
         "foundation-models:real-loss",
         "foundation-models:narrow-spec",
-        "foundation-models:serf"
+        "foundation-models:serf",
+        "foundation-models:grid-masked-decoding"
       ]
     },
     {

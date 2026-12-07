@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "papers": {
+    "post-training:commitment-tuning": {
+      "schema_version": 1,
+      "domain": "post-training",
+      "key": "commitment-tuning",
+      "title": "How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum",
+      "paper_url": "https://arxiv.org/abs/2604.25907v3",
+      "reviewed_version_url": "https://arxiv.org/html/2604.25907v3",
+      "reviewed_version": "v3",
+      "reviewed_arxiv_id": "2604.25907v3",
+      "detail_path": "post-training/2604.25907-commitment-tuning/README.md",
+      "first_author": "Chu-Cheng Lin",
+      "first_author_affiliation": "Google",
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2604.25907v3#page=1",
+      "affiliation_evidence": "Both authors are affiliated with Google on the first page of the fixed-v3 PDF.",
+      "organizations": [
+        "Google"
+      ],
+      "verified_priority_organizations": [
+        "Google"
+      ],
+      "published": "2026-04-28",
+      "published_at": "2026-04-28T17:52:38Z",
+      "updated_at": "2026-10-30T03:56:49Z",
+      "announced_on": null,
+      "official_blog_date": "2026-12-04",
+      "official_blog_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "discovered_on": "2026-12-07",
+      "reviewed_on": "2026-12-07",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "code": null,
+      "code_status": "No public author implementation repository found in the fixed paper, official Google blog or targeted title/author repository search. Appendix E.4 provides pseudocode.",
+      "topic": [
+        "策略优化",
+        "RLVR",
+        "冷启动梯度放大"
+      ],
+      "browse_topic": [
+        "策略优化",
+        "RLVR"
+      ],
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "local_operator": "auto_research.post_training.commitment_tuning.diagnostic",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.post_training.commitment_tuning import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "method_source_sha256": "156f33ad0025157544fec25c73c3bac86efa981a8383f34515b7f2fbf4b2ec93",
+      "method_source_kind": "fixed_v3_full_pdf",
+      "readme_sha256": "e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb",
+      "english_readme_sha256": "0e9407e028cba7a49d39d592fd158f789a6abc2352c3aef9c4871154a542a554",
+      "summary": "对潜在推理轨迹边缘化的成功概率施加 Tsallis 损失，逐样本放大低成功率梯度。CPU 实现 GARL Algorithm 1 的去一基线与条件答案路径项，验证端点、原式及下溢边界。",
+      "fidelity_note": "Fixed-v3 Eq. (1), Eq. (19) and Algorithm 1 with M^-q normalization, caller-provided log likelihoods and exact conditional scores. The CPU diagnostic computes scores from a tiny analytic policy. No rollout generator, PAFT, LLM update, capability or Evolve.",
+      "intake_class": "historical_backfill_from_2026_12_04_official_google_blog",
+      "adapter": null,
+      "priority": "P1",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "deferral_reason": "完整多模型、多臂训练每次需 8 张 A100 且单步数分钟，成本过高，不复现（审查 DONE）。CPU 机制诊断单独交付。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2604.25907v3#A6",
+        "source_location": "§5.1, Appendix F Compute",
+        "basis": "Each run used 8 NVIDIA A100 80GB accelerators. Published step times excluding validation: 2–4.5 minutes (Qwen 3 0.6B), 3–5 minutes (Qwen 3 8B), 5–8 minutes (Gemma 4 E4B). Two epochs at batch size 64, 16 or 32 rollouts per training prompt, rationale caps 2048–4096 tokens plus 128 for the answer. Multi-q, multi-seed, cold/prompted and label-noise matrix.",
+        "model_scale": "Qwen 3 0.6B / 8B and Gemma 4 E4B",
+        "data_scale": "FinQA 6145/872/1132, HotPotQA 9067/342/343, MuSiQue 9985/579/445 train/validation/test",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_and_author_step_time_not_local_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      },
+      "online_ab": []
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "papers": {
+    "foundation-models:ark-attention": {
+      "questions": [
+        {
+          "id": "write-time-kernel",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-07",
+          "question": "一个 token 的分支何时确定，后续查询还能改变它吗？",
+          "answer": "在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。",
+          "example": "教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。"
+        },
+        {
+          "id": "common-decayed-normalizer",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-07",
+          "question": "为什么合并两路输出时要保留各自的未归一化质量？",
+          "answer": "式（5）用两路分子之和除以分母之和。分支质量决定每个局部均值在全局加权平均中的权重。",
+          "example": "教学例：指数路质量 3、值 10，线性路质量 1、值 2，输出为 8，等权平均则为 6。"
+        },
+        {
+          "id": "archive-entries-or-state-history",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-07",
+          "question": "Ark 的 KV 保留和 Integral DeltaNet 的积分状态分别保留什么？",
+          "answer": "Ark 的指数路保留单条键值以供未来单独评分。Integral DeltaNet 积分快速状态的历史，服务较慢的读出时间尺度。",
+          "example": "教学例：同一个早期名称，Ark 若保留其键就能指数评分该条目，积分状态则读出其写入在状态历史中的累积影响。"
+        },
+        {
+          "id": "stable-decayed-memory",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-07",
+          "question": "为什么要测试普通浮点下溢时线性状态仍能支配输出的情况？",
+          "answer": "归一化依赖相对质量。旧线性条目衰减很小，若指数路更小，提前把线性质量置零会让指数路错误获胜。",
+          "example": "教学例：两路对数质量分别为 −1200 和 −1800，普通 exp 都可能得到零，使用相对对数尺度仍能判定两路权重。"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/foundation-models:ark-attention/write-time-kernel": {
+      "source_sha256": "d7eb92ab6100100c140658979cb7d4541d904ca8ab348662558d4fe6ba2ef354",
+      "reviewed": true,
+      "fields": {
+        "question": "When is a token's branch set, and can a later query change it?",
+        "answer": "It is set when the entry is written in each layer and KV group. Later queries associated with the group read it through that branch.",
+        "example": "If token two entered the state, query five can read the state but has no cached entry to score token two separately."
+      }
+    },
+    "qa/foundation-models:ark-attention/common-decayed-normalizer": {
+      "source_sha256": "f934292138358df48c825ae4442850eddd01fd0516014270ebed13aa3922757d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain the unnormalized mass of each branch when merging the outputs?",
+        "answer": "Equation (5) divides the sum of the numerators by the sum of the denominators. The branch masses set the weights of their local means.",
+        "example": "With exponential mass 3 and mean 10, and linear mass 1 and mean 2, the output is 8. Equal mixing gives 6."
+      }
+    },
+    "qa/foundation-models:ark-attention/archive-entries-or-state-history": {
+      "source_sha256": "3ad2d72afdea7a66d7eec703d30a1bcbf00ad305052d0936936784170afd069d",
+      "reviewed": true,
+      "fields": {
+        "question": "What do Ark's retained KV entries and Integral DeltaNet's integral state preserve?",
+        "answer": "Ark's exponential branch preserves individual key–value entries. Integral DeltaNet integrates the history of the fast state to support a slower readout timescale.",
+        "example": "If Ark retains an early name's key, it can score that entry separately. The integral state instead reads its accumulated effect in the state history."
+      }
+    },
+    "qa/foundation-models:ark-attention/stable-decayed-memory": {
+      "source_sha256": "fb282229d15a808ae513ee3f384388c6a77b4eb1cff2b78340e289e08f398a3c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why test a case where an underflowing linear mass should still dominate?",
+        "answer": "Normalization depends on relative mass. Zeroing a very small linear contribution prematurely can hand the readout to an even smaller exponential branch.",
+        "example": "Log masses of −1200 and −1800 can both underflow in an ordinary exponential. Relative log scales preserve their ordering and mixing weights."
+      }
+    }
+  }
+}

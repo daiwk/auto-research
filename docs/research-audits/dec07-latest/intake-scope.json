@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-07-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-07",
+  "base_commit": "c03ad8f861111b446131ac264f6c365960992fe6",
+  "accepted_papers": [
+    "post-training:commitment-tuning",
+    "agent-research:mini-frontier-lab",
+    "foundation-models:grid-masked-decoding",
+    "foundation-models:ark-attention"
+  ],
+  "review_only_papers": [],
+  "documentation_corrections": [],
+  "groups": [
+    "google",
+    "meta",
+    "other",
+    "root"
+  ],
+  "group_semantics": "Ownership labels; author affiliations come from fixed primary sources.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Two December 3 arXiv first submissions, one December public technical report, and one historical Google paper resurfaced by an official December blog."
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/post-training/policy-optimization/comparison/post-training:commitment-tuning": {
+      "source_sha256": "570f925810f51ab97e102416e1fd328781ba4f0130b766073b8c64d14b10b070",
+      "reviewed": true,
+      "fields": {
+        "position": "GARL uses canonical-answer likelihoods in its leave-one-out baseline, retains a conditional answer term alongside the rationale score, and uses q to adjust the relative weight of low-success training examples.",
+        "tradeoff": "Classic RLOO centers KL-shaped rewards for full responses. Both construct leave-one-out means from the samples, but their treatment of the rationale and answer differs. The local CPU kernel does not compare their eventual trained capability."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/19": {
+      "source_sha256": "0cc33734491c62448b524b4d570e2b57ce3342a10535c8ba02c22c43bcb44a33",
+      "reviewed": true,
+      "fields": {
+        "title": "The leave-one-out baselines act on different random variables",
+        "body": "Classic RLOO builds its baseline from KL-shaped rewards for full responses and uses it to adjust the complete-response score. GARL centers the score of prior-sampled rationales and gets both the rationale coefficient and a differentiable answer term from the canonical answer likelihood. Equal weights can erase the rationale advantage while leaving the answer term active. A finite estimate of marginal success also introduces q-dependent bias. Variance reduction, cold-start escape, and improvements on real tasks are distinct effects and each needs its own verification."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec07-commitment-tuning": {
+      "source_sha256": "13920b197f36b85a569d20bd53a540c89b2c4030580542f67951b94862aaab28",
+      "reviewed": true,
+      "fields": {
+        "question": "Classic RLOO and GARL both use a leave-one-out baseline. What goes into each gradient?",
+        "answer": "Classic RLOO multiplies the difference in KL-shaped response rewards by the complete-response score. GARL constructs a rationale advantage from conditional canonical-answer likelihoods and retains a pathwise term that differentiates answer log likelihood with the rationale fixed. That term remains in GARL at q=0.",
+        "example": "Teaching example: if two rationales both assign probability 0.2 to the canonical answer, their GARL rationale advantages cancel. The answer term can still be nonzero when the conditional answer probability depends on the parameters."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-07/19": {
+      "source_sha256": "1af5c9b24c572443c42114ef7658a51641f89fc827c8a8ea5c2273125bbf9076",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the historical Google paper surfaced by the December blog, distinguish GARL per-example amplification and the conditional-answer gradient from classic RLOO, and record the local numerical check and terminal cost decision for the full cold-start matrix."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/comparison/agent-research:mini-frontier-lab": {
+      "source_sha256": "32d3198665e22091a16c443d5d8551a968599b3b92db6b8c692580f581acea9f",
+      "reviewed": true,
+      "fields": {
+        "position": "Evaluates existing agents against task- and hardware-calibrated frontiers under fixed budgets. Checkpoint and note handoffs expose cross-stage effects.",
+        "tradeoff": "Stage dependencies raise full-loop cost. RSI-Dojo instead selects executable, discriminative environments to teach post-training work through updates to the agent weights."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/42": {
+      "source_sha256": "f2397d3ffd8c71a108e2a0fb15e87a50eb9e9a4c9eb8dcd2d521cc01bea872c0",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate benchmark handoffs from training the agent itself",
+        "body": "Single tasks in Mini-Frontier-Lab often produce a checkpoint or training code. Passing checkpoints and notes changes the next stage’s starting state, so later evaluations reflect previous deliverables as well as current training. RSI-Dojo filters environments and trajectories and then fine-tunes the agent itself. A high end-to-end score does not identify the most effective stage, and a better fine-tuned agent has not necessarily trained a full LM. The local Mini-Frontier-Lab component summarizes synthetic scalars. Neither entry has a local full-loop comparison."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-dec07-mini-frontier-handoff": {
+      "source_sha256": "8aac172b20134f77032dae4254b56483d57484075b5de07520e5bda21c5636ea",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a higher full-loop score after changing an intermediate checkpoint establish a stronger final RLHF procedure?",
+        "answer": "The different checkpoint changes the inputs to the final stage. Hold the checkpoint and grading protocol fixed to compare RLHF candidates on validation, then confirm the selected procedure on held-out results.",
+        "example": "Teaching example. With both RLHF procedures unchanged, the run that receives a better SFT checkpoint can still score higher."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-12-07/42": {
+      "source_sha256": "e09789af7f7fe03a43d49a9e777c7e34ee7e577e213f109e5fd0e7fbf78cabfe",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added Mini-Frontier-Lab to distinguish cross-stage evaluation of existing agents from RSI-Dojo’s filtered trajectories and agent fine-tuning. Only the local CPU L1 scoring arithmetic is implemented. The complete benchmark was not reproduced because of cost. Review DONE."
+      }
+    },
+    "dive/foundation-models/generation-paths/comparison/foundation-models:grid-masked-decoding": {
+      "source_sha256": "82b89cab80255193667fdb036a51820d354ac5b205159b0aaff8a41aab10eb2c",
+      "reviewed": true,
+      "fields": {
+        "position": "GRID estimates multi-hop coupling on the attention graph of an existing masked diffusion model to choose which positions to unmask while keeping that model's prediction interface.",
+        "tradeoff": "dQwen3.5 converts a hybrid backbone to bidirectional propagation and retrains it. GRID adds resistance computation within each step. A complete-model benchmark is needed to see whether fewer steps offset this cost."
+      }
+    },
+    "dive/foundation-models/generation-paths/analysis/6": {
+      "source_sha256": "2eedd1be33201eef0a55ad79bce5cb8e918ec6b47636df4148c2416dc5e97692",
+      "reviewed": true,
+      "fields": {
+        "title": "Model forward passes and masked-position commitment shape the generation trajectory",
+        "body": "dQwen3.5 changes the source of marginals via bidirectional state propagation and a masked objective. GRID builds a graph on the masked positions from supplied attention and uses above-threshold multi-hop coupling to limit joint commitment in the lower-confidence stage. A three-node path verifies a two-hop conflict. It does not establish model call counts, throughput, quality or gains from pairing GRID with dQwen3.5."
+      }
+    },
+    "dive/foundation-models/generation-paths/question/cross-dec07-grid-masked-decoding": {
+      "source_sha256": "e351534ba5fd915da6628063c02f62e7204e9c30db8e7bd7ac6ecfa6c20be09e",
+      "reviewed": true,
+      "fields": {
+        "question": "Which quantities must be measured again when only a masked model's commitment policy changes?",
+        "answer": "Measure unmasking steps, model forwards and their elapsed time, graph-computation overhead and final text quality. Changing the positions committed in a step changes the context seen by later forwards.",
+        "example": "Teaching example: committing two dependent blanks at once can save a step but introduce a wrong word into the next round's context. Checking graph coupling and mask counts does not estimate that error cascade."
+      }
+    },
+    "dive/foundation-models/generation-paths/update/2026-12-07/5": {
+      "source_sha256": "2c905f4c518aa30eb7f1503f596fe529824689e7dcb12eddec79f32f7a950d1c",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add GRID's per-component effective-resistance and one-step masked-commitment diagnostic, distinguishing an existing diffusion model's position policy from dQwen3.5's backbone conversion and training."
+      }
+    },
+    "dive/foundation-models/context-and-state/comparison/foundation-models:ark-attention": {
+      "source_sha256": "8087e779656686160b7d436fa51faddbbd28478612c4b5c7a23d610347371515",
+      "reviewed": true,
+      "fields": {
+        "position": "Ark routes each entry per layer and KV group at write time. Queries merge exponential-cache and recurrent-state readouts by their original masses.",
+        "tradeoff": "Integral DeltaNet integrates the history of the same fast state into a slower readout timescale. Ark's exponential branch spends explicit storage to score individual entries."
+      }
+    },
+    "dive/foundation-models/context-and-state/analysis/22": {
+      "source_sha256": "b507e0dfb8faf500ab82f1be5beab042fd28f7c4dcd06a3840d758da6bd28b67",
+      "reviewed": true,
+      "fields": {
+        "title": "Entry routing and two readout timescales serve different purposes",
+        "body": "Ark commits at write time to whether an old entry remains individually accessible. A compressed entry can still affect readout through statistics that share a normalizer with retained entries. Integral DeltaNet maintains a slow state over the same history with its own readout gate. Merely counting the memory objects does not establish retrieval performance."
+      }
+    },
+    "dive/foundation-models/context-and-state/question/dec07-ark-routing": {
+      "source_sha256": "6f9a08b4eb3f56425f458219f580793560b02de8315d378586632e0ef12836b0",
+      "reviewed": true,
+      "fields": {
+        "question": "Can an Ark query move a single old entry back from the linear state into the exponential cache?",
+        "answer": "The described mechanism does not reroute entries. A compressed entry is already folded into state, and the exponential branch scores only the key–value entries retained at write time.",
+        "example": "After a name and a place have been folded into state, the query may read the aggregate vector. The original name key is unavailable for individual exponential scoring."
+      }
+    },
+    "dive/foundation-models/context-and-state/update/2026-12-07/21": {
+      "source_sha256": "92ecb2a7142e1e095b2abc4e0983ebfc7336e6bae669a4a0aa20f9a63b288a92",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add Ark's entry routing and shared denominator, contrasting Integral DeltaNet's integral of fast states. Record the boundary of the CPU tests."
+      }
+    }
+  }
+}

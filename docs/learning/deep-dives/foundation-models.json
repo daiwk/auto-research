@@ -279,6 +279,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:ark-attention",
+          "position": "Ark在写入时按层和KV组将条目送入指数缓存或共享线性状态，查询按两路的原始质量合并。",
+          "tradeoff": "Integral DeltaNet用积分保留同一路快速状态的过去，门控引入慢时间尺度。Ark的指数路线用显式存储换来单条评分。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -459,6 +467,14 @@
           "body": "Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-channel门保留旧信息。Unwrite不改变记忆模型，而让同一F逐token推进从未读取目标纪录的轨迹，以包含后续key/value/gate的forcing。把纪录末差分冻结或仅沿事实A传播会改变算法。首次满秩单删可回放等价，但独立两纪录差分缺交互；这与积分改善检索不是同一目标。当前CPU仅验证这些数学合同，没有预训练LM遗忘/保留分数。",
           "papers": [
             "foundation-models:unwrite",
+            "foundation-models:integral-deltanet"
+          ]
+        },
+        {
+          "title": "区分条目路由与双时间尺度",
+          "body": "Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条目之后仍可经递归统计量影响输出，且与保留条目共享分母。Integral DeltaNet保留同一历史的慢状态，有独立读出门。仅知道两个模型都持有多个记忆对象，无法判断哪种模型更适合对特定条目做精确检索。",
+          "papers": [
+            "foundation-models:ark-attention",
             "foundation-models:integral-deltanet"
           ]
         }
@@ -695,9 +711,19 @@
             "foundation-models:unwrite",
             "foundation-models:integral-deltanet"
           ]
+        },
+        {
+          "id": "dec07-ark-routing",
+          "question": "一个查询在 Ark 读到线性分支的信号，能否把其中某条旧记录临时送回指数路？",
+          "answer": "本论文机制没有这种重路由。压缩条目已累计进状态，指数路只能逐条处理写入时被保留的键值。",
+          "example": "教学例：把人名和地点都折入状态后，查询可以读到聚合向量，保留分支无法再调用压缩前的人名键。",
+          "papers": [
+            "foundation-models:ark-attention",
+            "foundation-models:integral-deltanet"
+          ]
         }
       ],
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "reviewed_papers": [
         "foundation-models:alibi",
         "foundation-models:autonomy-heads",
@@ -751,7 +777,8 @@
         "foundation-models:thresholded-longce",
         "foundation-models:rap",
         "foundation-models:integral-deltanet",
-        "foundation-models:unwrite"
+        "foundation-models:unwrite",
+        "foundation-models:ark-attention"
       ],
       "updates": [
         {
@@ -1065,6 +1092,18 @@
             "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
           },
           "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
+        },
+        {
+          "date": "2026-12-07",
+          "papers": [
+            "foundation-models:ark-attention",
+            "foundation-models:integral-deltanet"
+          ],
+          "summary": "加入 Ark 的逐条目硬路由和共享分母，对照 Integral DeltaNet 的历史状态积分，注明训练和吞吐未复现。",
+          "source_revisions": {
+            "foundation-models:ark-attention": "86f170c1f9a4ddf856cc7a327a20ac360a63b515c6a2a0c07925c105726990f6",
+            "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
+          }
         }
       ]
     },
@@ -3083,6 +3122,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:grid-masked-decoding",
+          "position": "GRID 对既有掩码扩散模型的 attention 图估计多跳耦合，决定哪些位置在本轮解掩，保持原模型的预测接口。",
+          "tradeoff": "dQwen3.5 改造双向混合骨干并重新训练。GRID 的电阻计算增加每步工作，减少步数能否抵消这一成本要在完整模型上另测。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与选位规则",
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -3134,6 +3184,14 @@
           "papers": [
             "foundation-models:serf",
             "foundation-models:data-space-iteration"
+          ]
+        },
+        {
+          "title": "模型前向与去噪位置提交分别影响生成轨迹",
+          "body": "dQwen3.5 通过双向状态传播和掩码目标改变边缘预测的来源。GRID 利用预先给出的注意力构造掩码诱导子图，以超过阈值的多跳耦合限制低置信位置共同提交。能从三个节点的路径验证两跳冲突，但不能据此推导模型调用量、吞吐、质量或与 dQwen3.5 组合后的实际收益。",
+          "papers": [
+            "foundation-models:grid-masked-decoding",
+            "foundation-models:dqwen35"
           ]
         }
       ],
@@ -3207,9 +3265,19 @@
             "foundation-models:serf",
             "foundation-models:data-space-iteration"
           ]
+        },
+        {
+          "id": "cross-dec07-grid-masked-decoding",
+          "question": "同一掩码模型只替换提交策略，哪些量需要重新测量？",
+          "answer": "需要测解掩步数、模型前向次数和耗时、图计算开销与最终文本质量。每轮提交集合变化后，后续前向读到的上下文也会变化。",
+          "example": "教学例：一次提交两个相互依赖的填空可能省一步，却使次轮上下文包含错误词。只检查图耦合和掩码计数无法估计错误传播。",
+          "papers": [
+            "foundation-models:grid-masked-decoding",
+            "foundation-models:dqwen35"
+          ]
         }
       ],
-      "updated": "2026-11-30",
+      "updated": "2026-12-07",
       "reviewed_papers": [
         "foundation-models:aspire",
         "foundation-models:data-space-iteration",
@@ -3229,7 +3297,8 @@
         "foundation-models:b3",
         "foundation-models:real-loss",
         "foundation-models:narrow-spec",
-        "foundation-models:serf"
+        "foundation-models:serf",
+        "foundation-models:grid-masked-decoding"
       ],
       "updates": [
         {
@@ -3315,6 +3384,22 @@
             "foundation-models:data-space-iteration": "346250a4450eef15a45bc519ab35068f813efae5b8ac72cf9a84a91308910907"
           },
           "summary": "Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。"
+        },
+        {
+          "date": "2026-12-07",
+          "papers": [
+            "foundation-models:grid-masked-decoding",
+            "foundation-models:dqwen35"
+          ],
+          "source_revisions": {
+            "foundation-models:grid-masked-decoding": "b2979f5608c9df488a678da2d174548429070a8105f750e685d92c8b312ac56a",
+            "foundation-models:dqwen35": "1f25909a5a37a42548bbb72c3aa6526027be675a8796f710388ca65244c26f3f"
+          },
+          "english_source_revisions": {
+            "foundation-models:grid-masked-decoding": "6a737afba8ccf4823e73f7a8298059fb5b57ec7f9f58a0b82b7f84e8f16fb431",
+            "foundation-models:dqwen35": "ab61f413cceebb63a6230ff86bcabdd197b006f57fd02dda673d0347ebd3e086"
+          },
+          "summary": "补入 GRID 的分量有效电阻与单步掩码提交诊断，区分已有扩散模型的选位规则与 dQwen3.5 的骨干转换及训练。"
         }
       ]
     },

@@ -7,7 +7,7 @@ hide:
 
 # 自改进先标对象：答案、经验、接口与系统版本
 
-[Agent](../index.md) · 更新 2026-12-04 · 87 篇主题资料 / 50 篇重点对照
+[Agent](../index.md) · 更新 2026-12-07 · 88 篇主题资料 / 51 篇重点对照
 
 Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens 检查局部流程改动，Agent S4 演化接口仓库，RSIFlow 选择干预层，AgentX 把候选送到有护栏的生产闭环。多跑几轮不是共同算法，持久状态与接纳规则才决定在改什么。 CROP离线改系统提示并显式惩罚输出成本；EvalAlloc不替候选修代码，而是分配SEARCH评测预算、固定参照估计fitness并组织最终配对确认。
 
@@ -75,6 +75,7 @@ Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens �
 | [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../../../agent-research/2611.31160-habitats/README.md) · [原始来源](https://arxiv.org/abs/2611.31160v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、论文与作者源码的区别、同主题比较与边界、完整实验与成本决定 | 固定环境动力学而进化奖励目标，用受训练策略的全种群交叉适应度区分目标引发的真实行为；本地仅论文数学评价和选择。 | AlphaEvolve在人固定评价合同下进化候选程序；Habitats改奖励及其评价坐标，跨代profile不可直接当固定基准比较。两者本库无完整发现能力证据。 |
 | [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../../agent-research/2606.11459-apex-prompt/README.md) · [原始来源](https://arxiv.org/abs/2606.11459v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与未规定情形、同主题比较与边界、完整实验与成本决定 | 用提示谱系中逐样本最近k个有效二元结果动态分层，Mixed错误驱动变异，Mixed-unknown与正负配额驱动候选比较；本地仅CPU计划和缓存核。 | CROP改变准确性/长度反馈目标，EvalAlloc拟合固定item响应参照并校准fitness；APEX只改变数据选择，不应把三者局部诊断混成统一费用或能力排名。 |
 | [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../../../agent-research/2611.34778-x-harness/README.md) · [原始来源](https://arxiv.org/abs/2611.34778v1)<br>章节：同主题比较与边界 | X-Harness把固定VLM/VLA与感知/动作工具连接为闭环policy代码，训练seed演化后以regressioncheck选版本，再冻结测test；运行时失败触发多轮rescue。 | HarnessLens按受影响行为挑任务并要求可归因配对证据；X-Harness另含机器人控制时序、basepolicy依赖与实机合同。局部接纳相似不使ToolRoute与机器人分数可比。 |
+| [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../../agent-research/mini-frontier-lab/README.md) · [原始来源](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 用固定预算和按任务/硬件校准的前沿评价既有 Agent；用跨阶段 checkpoint 和笔记交接观察误差传播。 | 跨阶段保留实验依赖，但提高全链路资源要求。RSI-Dojo 则选择可执行、可区分的训练环境，让 Agent 权重内化后训练工作。 |
 
 </div>
 
@@ -331,6 +332,12 @@ CROP调整准确性和长度文本反馈，APEX调整谱系上的样本选择，
 HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有可归因收益。X-Harness在测试前用训练seed做4–8轮策略演化与回归选择，测试期执行冻结代码或由物理故障触发多轮VLM救援。若把testdiagnostics暴露给策略生成者，或把一次takeover当rescue，会改变它的证据和控制合同。官方CPUmock只展示程序接口与错误gate，不能作为robot-use能力或可执行Evolve集成。
 
 对照来源：[x-harness](../../../agent-research/2611.34778-x-harness/README.md) · [harnesslens](../../../agent-research/2608.27311-harnesslens/README.md)
+
+### 区分基准的阶段交接与训练 Agent 本身
+
+Mini-Frontier-Lab 的单任务改动多是提交 checkpoint 或训练代码。链路把 checkpoint 和笔记作为下一阶段初始状态，因此后测变化由前序提交和当前训练共同决定。RSI-Dojo 的过滤单元是环境与轨迹，其后对 Agent 本身做 SFT。一个链路取得高分无法定位哪个阶段最有效，一个 SFT Agent 得分提升也无法说明它已训练过完整 LM。本地 Mini-Frontier-Lab 只汇总合成标量；两篇均无本地全链路对照。
+
+对照来源：[mini-frontier-lab](../../../agent-research/mini-frontier-lab/README.md) · [rsi-dojo](../../../agent-research/2611.03698-rsi-dojo/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -766,9 +773,23 @@ HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有
 
     对照来源：[x-harness](../../../agent-research/2611.34778-x-harness/README.md) · [harnesslens](../../../agent-research/2608.27311-harnesslens/README.md)
 
+### 换掉中途的 checkpoint 后全链路得分变高，是否说明最后一次 RLHF 的方案更强？ {#cross-cross-dec07-mini-frontier-handoff}
+
+??? note "展开答案与例子"
+
+    **答案：** 不能单独归因。换 checkpoint 已改变最后一阶段的上游输入；需要固定 checkpoint 和相同评分协议再在验证上比较 RLHF 变体，最后用留出的结果验收。
+
+    **教学例子：** 教学例：两个 RLHF 方案都保持不变，一边拿到质量更好的 SFT checkpoint，最终分数仍可能更高。
+
+    对照来源：[mini-frontier-lab](../../../agent-research/mini-frontier-lab/README.md) · [rsi-dojo](../../../agent-research/2611.03698-rsi-dojo/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-07** · 新增 Mini-Frontier-Lab，区分跨阶段依赖的既有 Agent 评估与 RSI-Dojo 对轨迹的筛选及 Agent 微调。仅新增 CPU L1 算术核，完整基准成本过高不复现（审查 DONE）。
+
+涉及：[mini-frontier-lab](../../../agent-research/mini-frontier-lab/README.md) · [rsi-dojo](../../../agent-research/2611.03698-rsi-dojo/README.md)
 
 **2026-12-04** · 补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。
 
@@ -938,7 +959,7 @@ HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 87 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 88 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -1029,6 +1050,7 @@ HarnessLens压缩验证预算，关注候选改动是否在受影响行为上有
 - [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../../../agent-research/2611.31160-habitats/README.md)
 - [APEX: Automated Prompt Engineering eXpert with Dynamic Data Selection](../../../agent-research/2606.11459-apex-prompt/README.md)
 - [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../../../agent-research/2611.34778-x-harness/README.md)
+- [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../../agent-research/mini-frontier-lab/README.md)
 
 </details>
 

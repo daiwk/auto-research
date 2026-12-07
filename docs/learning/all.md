@@ -70,9 +70,168 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5474 个问题 · 1366 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5490 个问题 · 1370 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 为什么 Frontier score 0.8 仍然可能对应零达标率？ 前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。 教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-mini-frontier-lab-2c7028ec" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2c34a71ce5cfd3ac">为什么 Frontier score 0.8 仍然可能对应零达标率？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。</p>
+<p class="ar-learning-sources">依据：核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-2c34a71ce5cfd3ac">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 怎样处理越低越好的损失和未提交的第二次试验？ 以基线与前沿的顺序确定方向。低优任务向下逼近前沿，达到或低于前沿才通过；第二次无有效提交则计零分和失败，仍保留在两次试验的分母。 教学例：基线损失 4、前沿 2。第一次损失为 2、第二次没有有效提交，则分数 0.5、pass@1 为 0.5、pass@2 为 1。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-d43639c578a8b514">怎样处理越低越好的损失和未提交的第二次试验？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>以基线与前沿的顺序确定方向。低优任务向下逼近前沿，达到或低于前沿才通过；第二次无有效提交则计零分和失败，仍保留在两次试验的分母。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：基线损失 4、前沿 2。第一次损失为 2、第二次没有有效提交，则分数 0.5、pass@1 为 0.5、pass@2 为 1。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-d43639c578a8b514">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 Mini-Frontier-Lab 的跨阶段交接与 RSI-Dojo 的轨迹训练研究有何不同？ Mini-Frontier-Lab 把上阶段产出的 checkpoint 与笔记送入下一训练阶段，既考查单项研究也看已有 Agent 的连续产出。RSI-Dojo 筛选真实环境和轨迹，再训练一个更擅长完成后训练任务的 Agent。 教学例：中训阶段提交的 checkpoint 被下阶段拿来做 SFT，是交接测试；把多条高质量中训操作日志用于更新 Agent 参数，则是轨迹训练。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c734434fa6ffa508">Mini-Frontier-Lab 的跨阶段交接与 RSI-Dojo 的轨迹训练研究有何不同？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Mini-Frontier-Lab 把上阶段产出的 checkpoint 与笔记送入下一训练阶段，既考查单项研究也看已有 Agent 的连续产出。RSI-Dojo 筛选真实环境和轨迹，再训练一个更擅长完成后训练任务的 Agent。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：中训阶段提交的 checkpoint 被下阶段拿来做 SFT，是交接测试；把多条高质量中训操作日志用于更新 Agent 参数，则是轨迹训练。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-c734434fa6ffa508">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 实现前沿计分时，为什么不能给受测 Agent 读校准配方？ 配方用于确定并验证门槛，受测者应从公开目标与初始状态提出方案。隔离评分器产出结果后，计分组件只读标量门槛与试验结果。读取配方会改变可获得的信息，从而破坏评价。 教学例：Agent 可见目标吞吐和可用训练栈，但隔离评分后只需给汇总模块传入基线、前沿与测得吞吐。无需把参考补丁交给 Agent。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5877d5d6b31f0280">实现前沿计分时，为什么不能给受测 Agent 读校准配方？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>配方用于确定并验证门槛，受测者应从公开目标与初始状态提出方案。隔离评分器产出结果后，计分组件只读标量门槛与试验结果。读取配方会改变可获得的信息，从而破坏评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：Agent 可见目标吞吐和可用训练栈，但隔离评分后只需给汇总模块传入基线、前沿与测得吞吐。无需把参考补丁交给 Agent。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-5877d5d6b31f0280">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 一个 token 的分支何时确定，后续查询还能改变它吗？ 在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。 教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/context-and-state/">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<span id="paper-foundation-models-ark-attention-2d80030d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-aef6b1164ec77e39">一个 token 的分支何时确定，后续查询还能改变它吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-aef6b1164ec77e39">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 为什么合并两路输出时要保留各自的未归一化质量？ 式（5）用两路分子之和除以分母之和。分支质量决定每个局部均值在全局加权平均中的权重。 教学例：指数路质量 3、值 10，线性路质量 1、值 2，输出为 8，等权平均则为 6。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/context-and-state/">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-90285bf21e40b748">为什么合并两路输出时要保留各自的未归一化质量？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>式（5）用两路分子之和除以分母之和。分支质量决定每个局部均值在全局加权平均中的权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：指数路质量 3、值 10，线性路质量 1、值 2，输出为 8，等权平均则为 6。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-90285bf21e40b748">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 Ark 的 KV 保留和 Integral DeltaNet 的积分状态分别保留什么？ Ark 的指数路保留单条键值以供未来单独评分。Integral DeltaNet 积分快速状态的历史，服务较慢的读出时间尺度。 教学例：同一个早期名称，Ark 若保留其键就能指数评分该条目，积分状态则读出其写入在状态历史中的累积影响。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/context-and-state/">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-785f50120d5d1c44">Ark 的 KV 保留和 Integral DeltaNet 的积分状态分别保留什么？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Ark 的指数路保留单条键值以供未来单独评分。Integral DeltaNet 积分快速状态的历史，服务较慢的读出时间尺度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一个早期名称，Ark 若保留其键就能指数评分该条目，积分状态则读出其写入在状态历史中的累积影响。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-785f50120d5d1c44">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 为什么要测试普通浮点下溢时线性状态仍能支配输出的情况？ 归一化依赖相对质量。旧线性条目衰减很小，若指数路更小，提前把线性质量置零会让指数路错误获胜。 教学例：两路对数质量分别为 −1200 和 −1800，普通 exp 都可能得到零，使用相对对数尺度仍能判定两路权重。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/context-and-state/">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4a1fe1fb2c36f1b2">为什么要测试普通浮点下溢时线性状态仍能支配输出的情况？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>归一化依赖相对质量。旧线性条目衰减很小，若指数路更小，提前把线性质量置零会让指数路错误获胜。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两路对数质量分别为 −1200 和 −1800，普通 exp 都可能得到零，使用相对对数尺度仍能判定两路权重。</p>
+<p class="ar-learning-sources">依据：核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-4a1fe1fb2c36f1b2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？ 两处经其他掩码位置仍可能存在正权路径。GRID 聚合去噪图上的路径，以有限有效电阻的倒数形成耦合。低置信度阶段只允许耦合不超过阈值的组合。 教学例：A—B—C 等权链的两个端点没有直接边，但本地解析耦合为 0.375。阈值 0.3 时，先选中的 A 会阻止 C 同轮进入低置信集合。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<span id="paper-foundation-models-grid-masked-decoding-9ea47ac2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-f383ff6d2fa0b981">两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两处经其他掩码位置仍可能存在正权路径。GRID 聚合去噪图上的路径，以有限有效电阻的倒数形成耦合。低置信度阶段只允许耦合不超过阈值的组合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：A—B—C 等权链的两个端点没有直接边，但本地解析耦合为 0.375。阈值 0.3 时，先选中的 A 会阻止 C 同轮进入低置信集合。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与选位规则、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-f383ff6d2fa0b981">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 GRID 怎样兼顾分量断开和整幅 attention 同比缩放？ 分量断开时，跨分量的电阻视为无穷，耦合为零。分量内部的电阻倒数再除以整个去噪图的平均加权度。统一缩放同时放大电导和平均度，归一化后的耦合保持原值。 教学例：有两条互不相连、权重不同的边。每条边只在自己的分量内计算电阻，但两条边共用一个平均度，因而较重边的耦合较大。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-31de09883999eb96">GRID 怎样兼顾分量断开和整幅 attention 同比缩放？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>分量断开时，跨分量的电阻视为无穷，耦合为零。分量内部的电阻倒数再除以整个去噪图的平均加权度。统一缩放同时放大电导和平均度，归一化后的耦合保持原值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：有两条互不相连、权重不同的边。每条边只在自己的分量内计算电阻，但两条边共用一个平均度，因而较重边的耦合较大。</p>
+<p class="ar-learning-sources">依据：核心公式与选位规则、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-31de09883999eb96">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？ dQwen3.5 改混合骨干并做掩码去噪训练，决定每处的预测如何产生。GRID 读取现有模型的边缘概率和注意力，决定哪些预测在这轮提交。 教学例：骨干一次给出两个填空的词表概率，GRID 根据两处的耦合决定本轮提交一处或两处。测试一个掩码图只覆盖后一个选择步骤。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-4cde82c4de270de9">dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>dQwen3.5 改混合骨干并做掩码去噪训练，决定每处的预测如何产生。GRID 读取现有模型的边缘概率和注意力，决定哪些预测在这轮提交。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：骨干一次给出两个填空的词表概率，GRID 根据两处的耦合决定本轮提交一处或两处。测试一个掩码图只覆盖后一个选择步骤。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-4cde82c4de270de9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？ 返回 A 和 B。A 从高置信阶段直接提交，B 只对第二阶段已选者检查冲突，此处集合为空。若两者都低于置信门槛，则提交最大置信位置。 教学例：高低置信门槛为 0.9、0.5，A 和 B 分别为 0.95、0.65，即使耦合为 0.8 且阈值为 0.3，也都会进入结果。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/generation-paths/">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a30726f31ec7aaff">高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>返回 A 和 B。A 从高置信阶段直接提交，B 只对第二阶段已选者检查冲突，此处集合为空。若两者都低于置信门槛，则提交最大置信位置。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：高低置信门槛为 0.9、0.5，A 和 B 分别为 0.95、0.65，即使耦合为 0.8 且阈值为 0.3，也都会进入结果。</p>
+<p class="ar-learning-sources">依据：核心公式与选位规则、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-a30726f31ec7aaff">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:crossirt" data-paper-title="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals Agent MaiNLP, LMU Munich; Tencent internship contribution 2026-12-02 异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。正文再从已有轨迹重建 outcome-blinded 过程信号，隔离 final-score 别名；不能用最终答案构造所谓过程能力。 完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。component_only / l1_mechanism：真实作者公开分数的 CPU 重分析，不是新 Agent 能力或全论文复现。仅实现 Final→Final 固定转移协议。完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。保留固定作者 commit 的 20,808 字节分数 CSV及 2,135 字节模型清单。  跨benchmark测量 目标遮罩 LOMO/LOFO Agent 评测与可靠性：如何知道真的做对了 为什么七个Agent排行榜不能直接平均成一种通用能力？ 任务、环境与成功定义不同，末分压缩的是benchmark特定表现。CrossIRT用共同模型连接异质表格，询问信号对本地结果和另一benchmark是否有效；本地只复算已发表Final→Final臂，不发明通用能力分。 教学例：函数调用的AST正确率与客服任务的状态约束成功率可各自高，却不保证同一模型的排名在两处一致。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-crossirt-95f2e104" class="ar-learning-paper-anchor"></span>
@@ -55349,6 +55508,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如完全相同表达的额外分离项消失，不表示整个偏好损失都直接返回零。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.27733v1">原论文</a> · <a href="../../post-training/2604.27733-sa-dpo/">实现解读</a> · <a href="#qa-b5a27901e7c2d8b2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 Commitment 参数为 0 和 1 时各优化什么？有轨迹标注的 SFT 与哪一端有关？ 零端点最小化 1 减去规范答案的边缘成功概率，对应精确匹配的期望奖励。一端点最小化负边缘对数似然。有轨迹标注的 SFT 优化同一边缘似然的证据下界。 教学例：两条轨迹分别以 0.8 和 0.2 的概率被抽到，条件正确率为 0.1 和 0.6。边缘成功率是 0.20，两端损失分别为 0.80 和约 1.61。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-commitment-tuning-65cb7d40" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-72e5708021ffc778">Commitment 参数为 0 和 1 时各优化什么？有轨迹标注的 SFT 与哪一端有关？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>零端点最小化 1 减去规范答案的边缘成功概率，对应精确匹配的期望奖励。一端点最小化负边缘对数似然。有轨迹标注的 SFT 优化同一边缘似然的证据下界。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条轨迹分别以 0.8 和 0.2 的概率被抽到，条件正确率为 0.1 和 0.6。边缘成功率是 0.20，两端损失分别为 0.80 和约 1.61。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-72e5708021ffc778">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 增大 q 为什么能缓解冷启动，却会加快拟合错误监督？ 对同一个训练样本和参数，精确梯度相对 q=0 乘以边缘成功率 P 的负 q 次方。模型给规范答案的概率越低，同一个 q 带来的放大越强。这一规则也会放大低概率的错标答案，无法区分标签对错。 教学例：P 分别为 0.01 和 0.5 时，q=1 对两个梯度分别乘 100 和 2。如果第一个目标是错误标签，它也会被放大 100 倍。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ae7e4a81ae423665">增大 q 为什么能缓解冷启动，却会加快拟合错误监督？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对同一个训练样本和参数，精确梯度相对 q=0 乘以边缘成功率 P 的负 q 次方。模型给规范答案的概率越低，同一个 q 带来的放大越强。这一规则也会放大低概率的错标答案，无法区分标签对错。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：P 分别为 0.01 和 0.5 时，q=1 对两个梯度分别乘 100 和 2。如果第一个目标是错误标签，它也会被放大 100 倍。</p>
+<p class="ar-learning-sources">依据：核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-ae7e4a81ae423665">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？ 经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。 教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-e78e0430dfc4cc32">经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-e78e0430dfc4cc32">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么先将 rollout 的 log-likelihood 转为线性概率、再从总和减去当前样本会破坏 GARL？ 规范答案跨多个 token，相乘后可能下溢。即使总和可表示，减掉主导权重时也可能丢掉其余样本。局部核用 log 空间计算路径权重，用前缀和后缀的 log-sum-exp 直接构造去一均值。 教学例：log-likelihood 是 0 和 −800，排除第一条以后，第二条的 log 均值仍是 −800。用线性总和 1 减 1 得到 0，会丢掉 q 接近 1 时本可表示的基线。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-206ce74377908232">为什么先将 rollout 的 log-likelihood 转为线性概率、再从总和减去当前样本会破坏 GARL？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>规范答案跨多个 token，相乘后可能下溢。即使总和可表示，减掉主导权重时也可能丢掉其余样本。局部核用 log 空间计算路径权重，用前缀和后缀的 log-sum-exp 直接构造去一均值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：log-likelihood 是 0 和 −800，排除第一条以后，第二条的 log 均值仍是 −800。用线性总和 1 减 1 得到 0，会丢掉 q 接近 1 时本可表示的基线。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-206ce74377908232">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:glorank" data-paper-title="From Local Indices to Global Identifiers: Generative Reranking via Global Action Space" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Local Indices to Global Identifiers: Generative Reranking via Global Action Space 搜广推与 LLM 应用 City University of Hong Kong / Kuaishou / UC San Diego 2026-04-28 全局 Semantic ID 空间把局部候选重排改写为全库生成；先做 listwise SFT，再用组相对奖励优化列表效用与长尾覆盖。 保真度：核心机制复现。保真度：核心机制复现。原文结论、本地公开数据实验和未复刻部分分开陈述。在 MovieLens-100K 全库排序上实际执行论文核心状态、训练目标或推理路径；未使用公司私有特征、生产流量和在线服务，线上 A/B 数字只引用原文。本地数值不等同于原论文大模型、私有数据、生产流量或专用 kernel；本地相对变化不得与原文提升混写。本地对照口径：基线为共享 transition + content scorer，实验组只加入 glorank 核心机制；相对 NDCG@10 -44.26%。  reranking generative-recommendation semantic-id reinforcement-learning 搜广推 列表与业务控制：重排、出价和长期价值 GloRank 使用全局 SID 后，为什么可以选出局部候选池之外的物品？ 局部索引只指向当前集合，生成全局标识则在整个物品空间定义动作，任务从重排扩展到重新提名。它可突破局部召回限制，也带来更大搜索空间、合法映射与列表目标难度，不能继续按固定候选重排的假设解释全部结果。 示意：局部列表只有五本热门书，编号排序永远选不到冷门专业书；全局 SID 可提名它，但必须确保目录合法且相关。 2026-10-27">

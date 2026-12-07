@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:commitment-tuning",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:commitment-tuning": "e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb",
+        "post-training:rloo": "07ebf63638eb93c804d3122a7c60995c0a29db5eb1ab2023b10546f87a50a0a1"
+      },
+      "english_source_revisions": {
+        "post-training:commitment-tuning": "0e9407e028cba7a49d39d592fd158f789a6abc2352c3aef9c4871154a542a554",
+        "post-training:rloo": "8520ae9abfc90fce7429b2f2da0124443c15584327f6c065edd5292e275926cd"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "GARL 用规范答案概率构造去一基线，在推理轨迹梯度之外保留条件答案路径项。参数 q 调整边缘成功率较低的训练样本相对权重。",
+        "tradeoff": "经典 RLOO 中基线作用于完整回答的 KL 整形奖励。两者都用已有样本构造去一均值，但对轨迹与答案的拆分不同。本地 CPU 核不能比较两种训练方式的最终能力。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界",
+          "完整实验与成本决定"
+        ]
+      },
+      "analysis": {
+        "title": "去一基线在两种估计器里作用于不同的随机变量",
+        "body": "经典 RLOO 把完整响应的 KL 整形奖励作为控制变量的输入，去一基线调整整个响应的 score。GARL 对先验采样的推理轨迹做基线校正，从其条件规范答案概率同时获得轨迹系数和可微的答案项。两轨迹的权重相同会让轨迹优势归零，但答案路径项可以保留。有限样本下对成功率的估计还会引入 q 依赖的偏差。降低方差、加快冷启动和发现真实任务的能力提升是三种需要分别验证的效果。",
+        "papers": [
+          "post-training:commitment-tuning",
+          "post-training:rloo"
+        ]
+      },
+      "question": {
+        "id": "cross-dec07-commitment-tuning",
+        "question": "经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？",
+        "answer": "经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。",
+        "example": "教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。",
+        "papers": [
+          "post-training:commitment-tuning",
+          "post-training:rloo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-07",
+        "papers": [
+          "post-training:commitment-tuning",
+          "post-training:rloo"
+        ],
+        "source_revisions": {
+          "post-training:commitment-tuning": "e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb",
+          "post-training:rloo": "07ebf63638eb93c804d3122a7c60995c0a29db5eb1ab2023b10546f87a50a0a1"
+        },
+        "english_source_revisions": {
+          "post-training:commitment-tuning": "0e9407e028cba7a49d39d592fd158f789a6abc2352c3aef9c4871154a542a554",
+          "post-training:rloo": "8520ae9abfc90fce7429b2f2da0124443c15584327f6c065edd5292e275926cd"
+        },
+        "summary": "补入 Google 官方 12 月博客发现的历史论文，记录 GARL 的逐样本放大、去一基线与答案路径项，区分经典 RLOO。定值合成梯度上的 CPU 核验证数值行为，作者的多模型冷启动矩阵按成本结案。"
+      },
+      "english": {
+        "comparison": {
+          "position": "GARL uses canonical-answer likelihoods in its leave-one-out baseline, retains a conditional answer term alongside the rationale score, and uses q to adjust the relative weight of low-success training examples.",
+          "tradeoff": "Classic RLOO centers KL-shaped rewards for full responses. Both construct leave-one-out means from the samples, but their treatment of the rationale and answer differs. The local CPU kernel does not compare their eventual trained capability."
+        },
+        "analysis": {
+          "title": "The leave-one-out baselines act on different random variables",
+          "body": "Classic RLOO builds its baseline from KL-shaped rewards for full responses and uses it to adjust the complete-response score. GARL centers the score of prior-sampled rationales and gets both the rationale coefficient and a differentiable answer term from the canonical answer likelihood. Equal weights can erase the rationale advantage while leaving the answer term active. A finite estimate of marginal success also introduces q-dependent bias. Variance reduction, cold-start escape, and improvements on real tasks are distinct effects and each needs its own verification."
+        },
+        "question": {
+          "question": "Classic RLOO and GARL both use a leave-one-out baseline. What goes into each gradient?",
+          "answer": "Classic RLOO multiplies the difference in KL-shaped response rewards by the complete-response score. GARL constructs a rationale advantage from conditional canonical-answer likelihoods and retains a pathwise term that differentiates answer log likelihood with the rationale fixed. That term remains in GARL at q=0.",
+          "example": "Teaching example: if two rationales both assign probability 0.2 to the canonical answer, their GARL rationale advantages cancel. The answer term can still be nonzero when the conditional answer probability depends on the parameters."
+        },
+        "update": "Add the historical Google paper surfaced by the December blog, distinguish GARL per-example amplification and the conditional-answer gradient from classic RLOO, and record the local numerical check and terminal cost decision for the full cold-start matrix."
+      }
+    }
+  ]
+}

@@ -4,19 +4,22 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1366 entries from the shared research manifest. English write-ups available: 1366.
+The catalog lists 1370 entries from the shared research manifest. English write-ups available: 1370.
 
 ## Browse by domain
 
 - [Search, ads, recommendation, and LLM applications](recommendation.md): 359 catalog entries, 359 English write-ups
-- [Foundation models](foundation-models.md): 289 catalog entries, 289 English write-ups
+- [Foundation models](foundation-models.md): 291 catalog entries, 291 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
-- [LLM post-training](post-training.md): 313 catalog entries, 313 English write-ups
-- [Agents](agent-research.md): 352 catalog entries, 352 English write-ups
+- [LLM post-training](post-training.md): 314 catalog entries, 314 English write-ups
+- [Agents](agent-research.md): 353 catalog entries, 353 English write-ups
 
 ## Read in English
 
+- [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../agent-research/mini-frontier-lab/README-en.md)
+- [Not Every Token Deserves Softmax](../../foundation-models/2612.06276-ark-attention/README-en.md)
+- [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README-en.md)
 - [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../foundation-models/2612.04321-unwrite/README-en.md)
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../post-training/2612.04323-trait-selection-decomposition/README-en.md)
 - [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../agent-research/2612.04061-rankcert/README-en.md)
@@ -1053,6 +1056,7 @@ The catalog lists 1366 entries from the shared research manifest. English write-
 - [A General Framework for Multimodal LLM-Based Multimedia Understanding in Large-Scale Recommendation Systems](../../reproductions/2605.09338-mm-llm/README-en.md)
 - [Optimized Deferral for Imbalanced Settings](../../foundation-models/2604.27723-mild/README-en.md)
 - [Mind the Gap: Structure-Aware Consistency in Preference Learning](../../post-training/2604.27733-sa-dpo/README-en.md)
+- [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../post-training/2604.25907-commitment-tuning/README-en.md)
 - [From Local Indices to Global Identifiers: Generative Reranking via Global Action Space](../../reproductions/2604.25291-glorank/README-en.md)
 - [Don't Pause&#33; Every prediction matters in a streaming video](../../foundation-models/2604.24317-spot-bench/README-en.md)
 - [Co-Director: Agentic Generative Video Storytelling](../../agent-research/2604.24842-co-director/README-en.md)

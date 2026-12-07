@@ -28,6 +28,10 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-07：单任务计分与跨阶段交接
+
+[Mini-Frontier-Lab](../agent-research/mini-frontier-lab/README.md)用隔离评分器比较固定预算下的研究提交。单任务的前沿分数按任务与硬件校准，五阶段实验另外评估 checkpoint 和笔记能否支持下一阶段。本地只汇总已批阅的合成分数，未执行 Agent 或跨阶段训练。[本轮证据](../research-audits/dec07-latest/README.md)
+
 ### 2026-12-04：改进规则、改进运行时与认证能力要分开
 
 [REAL](../recommendation-components/2612.03806-real-labeling/README.md)用人工错误驱动行业相关性 rubric 的多轮修订；本地只实现混淆格与外部 validation patch 选择簿记，没有生成规则或训练标签模型。[X-Harness](../agent-research/2611.34778-x-harness/README.md)优化机器人 Agent 的运行时与资源使用；新释码不等于新首发，完整大规模 VLM/机器人实验高成本不复现，本地仅收录资料。

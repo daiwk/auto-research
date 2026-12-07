@@ -7,7 +7,7 @@ hide:
 
 # 长上下文：注意力、递归状态与记忆
 
-[基础模型](index.md) / 212 个问题 · 53 篇论文
+[基础模型](index.md) / 216 个问题 · 54 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">212 个问题 · 53 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">216 个问题 · 54 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 一个 token 的分支何时确定，后续查询还能改变它吗？ 在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。 教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<span id="paper-foundation-models-ark-attention-2d80030d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-aef6b1164ec77e39">一个 token 的分支何时确定，后续查询还能改变它吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-aef6b1164ec77e39">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 为什么合并两路输出时要保留各自的未归一化质量？ 式（5）用两路分子之和除以分母之和。分支质量决定每个局部均值在全局加权平均中的权重。 教学例：指数路质量 3、值 10，线性路质量 1、值 2，输出为 8，等权平均则为 6。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-90285bf21e40b748">为什么合并两路输出时要保留各自的未归一化质量？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>式（5）用两路分子之和除以分母之和。分支质量决定每个局部均值在全局加权平均中的权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：指数路质量 3、值 10，线性路质量 1、值 2，输出为 8，等权平均则为 6。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-90285bf21e40b748">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 Ark 的 KV 保留和 Integral DeltaNet 的积分状态分别保留什么？ Ark 的指数路保留单条键值以供未来单独评分。Integral DeltaNet 积分快速状态的历史，服务较慢的读出时间尺度。 教学例：同一个早期名称，Ark 若保留其键就能指数评分该条目，积分状态则读出其写入在状态历史中的累积影响。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-785f50120d5d1c44">Ark 的 KV 保留和 Integral DeltaNet 的积分状态分别保留什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Ark 的指数路保留单条键值以供未来单独评分。Integral DeltaNet 积分快速状态的历史，服务较慢的读出时间尺度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同一个早期名称，Ark 若保留其键就能指数评分该条目，积分状态则读出其写入在状态历史中的累积影响。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-785f50120d5d1c44">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 为什么要测试普通浮点下溢时线性状态仍能支配输出的情况？ 归一化依赖相对质量。旧线性条目衰减很小，若指数路更小，提前把线性质量置零会让指数路错误获胜。 教学例：两路对数质量分别为 −1200 和 −1800，普通 exp 都可能得到零，使用相对对数尺度仍能判定两路权重。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4a1fe1fb2c36f1b2">为什么要测试普通浮点下溢时线性状态仍能支配输出的情况？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aark-attention">Not Every Token Deserves Softmax</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Carnegie Mellon University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>归一化依赖相对质量。旧线性条目衰减很小，若指数路更小，提前把线性质量置零会让指数路错误获胜。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两路对数质量分别为 −1200 和 −1800，普通 exp 都可能得到零，使用相对对数尺度仍能判定两路权重。</p>
+<p class="ar-learning-sources">依据：核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06276v1">原论文</a> · <a href="../../../../foundation-models/2612.06276-ark-attention/">实现解读</a> · <a href="#qa-4a1fe1fb2c36f1b2">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:unwrite" data-paper-title="Unwrite: Deleting Records from Linear Attention Memory without Replay" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Unwrite: Deleting Records from Linear Attention Memory without Replay 基础模型 New York University 2026-12-02 线性 attention 把历史写进固定矩阵，不能像 softmax KV 那样直接移除一段 token 的独立槽位。只保存纪录结束时的差分，再减去或沿事实路径的转移传播，会漏掉纪录对后续 token 的 key、value 和 gate 的影响。Unwrite 在纪录开始时复制状态，反事实行跳过该纪录，随后用同一模型的完整前向读取每个后缀 token，使它自己的隐状态决定后续写入。删除时读取的是一直推进的差分，不是一次冻结的线性传播。 完整实验成本过高，不复现（审查 DONE）。CPU L1 数学机制：调用者提供的同一递归前向逐 token 推进两条轨迹，周期压缩真实差分。不是预训练语言模型、混合 attention 删除器或遗忘能力实验。完整实验成本过高，不复现（审查 DONE）。RecurrentState 保存各 head/layer 矩阵和未压缩缓存；UnwriteTracker.begin_record/advance/end_record/delete 实际执行跳过、双路逐 token 前向、纪录末/周期截断和全行 rebase；randomized_truncation 保留原文 range-finder 参数。  线性Attention 递归状态删除 基础模型 长上下文：注意力、递归状态与记忆 为什么第二份记忆必须是从未读过纪录的轨迹，而不是旧状态备份？ 旧备份只停在纪录之前，不能包含后缀。Unwrite的反事实行跳过纪录但读取每个后缀token，所以删除时保留后续合法信息。 教学例：先写错日期，再新增地点；恢复纪录前备份会连地点一起丢失，反事实轨迹仍读到地点。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
 <span id="paper-foundation-models-unwrite-f9720b38" class="ar-learning-paper-anchor"></span>

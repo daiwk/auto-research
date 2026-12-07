@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.06029v1#page=7",
+  "source_sha256": "a313b06aa907a4e5120a7c49887001afbcf0131c83169076da33a62cb841fc11",
+  "page": 7,
+  "figure": "Figure 3",
+  "asset_sha256": "f040ddc37eac227668ce649fde1e2daba45a0a1dec8c7a91e845585080bdf051",
+  "extraction": "Direct PDF render with crop in PDF points at 3x scale",
+  "clip_points": [
+    100,
+    92,
+    512,
+    399
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "copyright": "Original paper authors",
+  "visually_verified_on": "2026-12-07",
+  "scientific_edits": false,
+  "image": "paper-figure-03.png",
+  "caption": "Overview of Dep-Bench.",
+  "full_caption_in_image": true
+}

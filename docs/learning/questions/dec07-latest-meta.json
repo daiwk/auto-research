@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:mini-frontier-lab": {
+      "questions": [
+        {
+          "id": "gap-versus-reach",
+          "level": "basics",
+          "question": "为什么 Frontier score 0.8 仍然可能对应零达标率？",
+          "answer": "前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。",
+          "example": "教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。",
+          "source_sections": [
+            "核心公式",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "loss-direction-and-attempts",
+          "level": "mechanism",
+          "question": "怎样处理越低越好的损失和未提交的第二次试验？",
+          "answer": "以基线与前沿的顺序确定方向。低优任务向下逼近前沿，达到或低于前沿才通过；第二次无有效提交则计零分和失败，仍保留在两次试验的分母。",
+          "example": "教学例：基线损失 4、前沿 2。第一次损失为 2、第二次没有有效提交，则分数 0.5、pass@1 为 0.5、pass@2 为 1。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "chain-versus-training",
+          "level": "comparison",
+          "question": "Mini-Frontier-Lab 的跨阶段交接与 RSI-Dojo 的轨迹训练研究有何不同？",
+          "answer": "Mini-Frontier-Lab 把上阶段产出的 checkpoint 与笔记送入下一训练阶段，既考查单项研究也看已有 Agent 的连续产出。RSI-Dojo 筛选真实环境和轨迹，再训练一个更擅长完成后训练任务的 Agent。",
+          "example": "教学例：中训阶段提交的 checkpoint 被下阶段拿来做 SFT，是交接测试；把多条高质量中训操作日志用于更新 Agent 参数，则是轨迹训练。",
+          "source_sections": [
+            "背景与主要改动",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "grader-isolation",
+          "level": "implementation",
+          "question": "实现前沿计分时，为什么不能给受测 Agent 读校准配方？",
+          "answer": "配方用于确定并验证门槛，受测者应从公开目标与初始状态提出方案。隔离评分器产出结果后，计分组件只读标量门槛与试验结果。读取配方会改变可获得的信息，从而破坏评价。",
+          "example": "教学例：Agent 可见目标吞吐和可用训练栈，但隔离评分后只需给汇总模块传入基线、前沿与测得吞吐。无需把参考补丁交给 Agent。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-07"
+        }
+      ]
+    }
+  }
+}

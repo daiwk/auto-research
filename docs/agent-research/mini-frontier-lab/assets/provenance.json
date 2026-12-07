@@ -1,0 +1,20 @@
+{
+  "paper_url": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf#page=1",
+  "pdf_sha256": "f1fad7ea5a0c32efec1e81d99942fa9dc9f3a9c2209c4e0c10d5eb388b4ea07d",
+  "pdf_page": 1,
+  "figure": "Figure 1",
+  "includes_caption": true,
+  "asset": "paper-figure-01.png",
+  "asset_sha256": "c31938fa30ba537fc0a4d5ca13fbee1e4ca5d0ee6c47add0c4a18b91acbc2491",
+  "asset_pixels": [
+    1434,
+    690
+  ],
+  "render_method": "PDFium page render at 3 pixels per point, cropped from the author PDF",
+  "crop_pdf_points_left_bottom_right_top_trim": [
+    67,
+    114,
+    67,
+    448
+  ]
+}
