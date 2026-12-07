@@ -19,9 +19,10 @@ def routed_attention(
 ) -> NDArray[np.float64]:
     """Read both memories with one causal normalizer, given hard route decisions.
 
-    Queries already include the paper's score scaling. Linear inputs are
-    strictly positive feature-map outputs. Decay at t applies to older
-    entries only. This is a sequential CPU reference for the readout.
+    Both exponential queries and linear query features already include the
+    paper's score scaling. Linear features must be strictly positive and
+    exponential logits must fit float64. Decay at t applies to older entries
+    only. This is a sequential CPU reference for the readout.
     """
     eq, ek, lq, lk, value = (
         np.asarray(matrix, dtype=np.float64)
@@ -47,36 +48,43 @@ def routed_attention(
 
     log_decay = np.log(decay)
     cumulative_decay = np.cumsum(log_decay)
+    log_lq = np.log(lq)
+    log_lk = np.log(lk)
     cached_positions = []
-    state = np.zeros((lk.shape[1], value_dim))
-    key_sum = np.zeros(lk.shape[1])
-    log_scale = -np.inf
+    # Each feature channel stores its log z and the corresponding row of S/z.
+    # This keeps a fixed-size recurrence without forming extreme products.
+    log_key_sum = np.full(lk.shape[1], -np.inf)
+    state_mean = np.zeros((lk.shape[1], value_dim))
+    has_linear = False
     outputs = np.empty_like(value)
     for t in range(length):
-        log_scale += log_decay[t]
+        log_key_sum += log_decay[t]
         if retain[t]:
             cached_positions.append(t)
         else:
-            new_scale = np.logaddexp(log_scale, 0.0)
-            carried = np.exp(log_scale - new_scale)
-            added = np.exp(-new_scale)
-            state = carried * state + added * np.outer(lk[t], value[t])
-            key_sum = carried * key_sum + added * lk[t]
-            log_scale = new_scale
+            new_key_sum = np.logaddexp(log_key_sum, log_lk[t])
+            carried = np.exp(log_key_sum - new_key_sum)
+            added = np.exp(log_lk[t] - new_key_sum)
+            state_mean = carried[:, None] * state_mean + added[:, None] * value[t]
+            log_key_sum = new_key_sum
+            has_linear = True
 
         log_linear_mass = -np.inf
         linear_mean = np.zeros(value_dim)
-        if np.isfinite(log_scale):
-            linear_mass = lq[t] @ key_sum
-            log_linear_mass = np.log(linear_mass) + log_scale
-            linear_mean = (lq[t] @ state) / linear_mass
+        if has_linear:
+            channel_weights = log_lq[t] + log_key_sum
+            log_linear_mass = np.logaddexp.reduce(channel_weights)
+            linear_mean = np.exp(channel_weights - log_linear_mass) @ state_mean
 
         log_exp_mass = -np.inf
         exp_mean = np.zeros(value_dim)
         if cached_positions:
-            scores = ek[cached_positions] @ eq[t] + (
-                cumulative_decay[t] - cumulative_decay[cached_positions]
-            )
+            with np.errstate(over="ignore", invalid="ignore"):
+                scores = ek[cached_positions] @ eq[t] + (
+                    cumulative_decay[t] - cumulative_decay[cached_positions]
+                )
+            if not np.isfinite(scores).all():
+                raise ValueError("exponential logits must be representable as finite float64")
             shift = scores.max()
             weights = np.exp(scores - shift)
             mass = weights.sum()
