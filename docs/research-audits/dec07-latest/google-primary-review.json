@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "scope": "Bounded primary-source scan of the Google Research blog and publications indexes, DeepMind blog and repository landing pages, and fixed paper sources for one historical backfill.",
+  "window": {
+    "metadata_overlap_start_utc": "2026-11-27T00:00:00Z",
+    "incremental_focus": "Dec 3–7",
+    "review_watermark_unchanged": "2026-11-15"
+  },
+  "sources": [
+    {
+      "url": "https://www.research.google/blog/2026/12/",
+      "result": "Visible Dec 4 commitment tuning and Dec 3 MedGemma 2 posts. Blog dates are source events."
+    },
+    {
+      "url": "https://research.google/pubs/",
+      "result": "Read listing excerpts. Catalog years and search-engine publication dates do not establish exact publication dates."
+    },
+    {
+      "url": "https://deepmind.google/blog/",
+      "result": "December headlines include Gemini 4 Live, CellGemma and scientific curation. Product and announcement landings do not establish new paper identities."
+    },
+    {
+      "url": "https://github.com/orgs/google-deepmind/repositories",
+      "result": "First page shows Dec 6 updated timestamps including Amplio and maintenance projects. Update timestamps alone do not identify publication, code-release dates or linked papers."
+    },
+    {
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "result": "Dec 4 official paper link resolves to arXiv 2604.25907; the blog is a new source event for the old preprint."
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.25907",
+      "result": "Exact arXiv v1 and v3 submitted timestamps verified."
+    },
+    {
+      "url": "https://arxiv.org/html/2604.25907v3",
+      "result": "Google affiliations and fixed-v3 §2 Eq. (1), §4, Eq. (19), §5 tables, Appendix E.4 and F checked."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2604.25907v3",
+      "sha256": "156f33ad0025157544fec25c73c3bac86efa981a8383f34515b7f2fbf4b2ec93",
+      "result": "Fixed PDF read for page 1 byline and page 2 original Figure 1 and caption."
+    },
+    {
+      "url": "https://developer.android.com/bench/",
+      "result": "Dec 2 leaderboard update; its paper link still resolves to the Google Research abstract, without a dated fixed full-text report."
+    },
+    {
+      "url": "https://android-developers.googleblog.com/2026/09/android-bench-2-long-horizon-tasks.html",
+      "result": "Official Android Bench 2.0 benchmark announcement dated September 17, 2026."
+    },
+    {
+      "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "result": "Official MedGemma 2 model card links the Gemma 4 architecture report and earlier MedGemma paper. These links do not establish a separate fixed MedGemma 2 paper."
+    }
+  ],
+  "decisions": [
+    {
+      "identity": "post-training:commitment-tuning",
+      "classification": "historical_backfill_from_2026_12_04_official_google_blog",
+      "local_component": "cpu_l1",
+      "production_ab": false,
+      "complete_reproduction": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2604.25907v3#A6",
+        "source_location": "§5.1, Appendix F Compute",
+        "basis": "Each run used 8 NVIDIA A100 80GB accelerators. Published step times excluding validation: 2–4.5 minutes (Qwen 3 0.6B), 3–5 minutes (Qwen 3 8B), 5–8 minutes (Gemma 4 E4B). Two epochs at batch size 64, 16 or 32 rollouts per training prompt, rationale caps 2048–4096 tokens plus 128 for the answer. Multi-q, multi-seed, cold/prompted and label-noise matrix.",
+        "model_scale": "Qwen 3 0.6B / 8B and Gemma 4 E4B",
+        "data_scale": "FinQA 6145/872/1132, HotPotQA 9067/342/343, MuSiQue 9985/579/445 train/validation/test",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_and_author_step_time_not_local_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      }
+    },
+    {
+      "title": "MedGemma 2",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "status": "unresolved_as_fixed_paper",
+      "reason": "Dec 3 product/technical companion verified. Its mixed public/private evaluation assets and offline comparisons do not establish a reproduced paper or a production A/B."
+    },
+    {
+      "title": "Android Bench: Measuring Frontier Coding Agents on Long-Horizon Mobile Engineering",
+      "url": "https://research.google/pubs/android-bench-measuring-frontier-coding-agents-on-long-horizon-mobile-engineering/",
+      "status": "unresolved",
+      "reason": "Primary benchmark landing links back to the abstract for the named paper. The September benchmark launch and December leaderboard update do not establish the exact paper date or fixed full-method source.",
+      "benchmark_announcement_on": "2026-09-17",
+      "leaderboard_update_on": "2026-12-02"
+    },
+    {
+      "title": "Amplio",
+      "url": "https://github.com/google-deepmind/amplio",
+      "status": "repository_event_only",
+      "reason": "Official implementation repository inspected, with no arXiv link found on its landing page. Exact release time and distinct fixed paper remain unverified."
+    },
+    {
+      "title": "MARS: Modular Agent with Reflective Search for Automated AI Research",
+      "arxiv_id": "2602.02660",
+      "url": "https://arxiv.org/abs/2602.02660",
+      "status": "already_catalogued",
+      "reason": "Exact title and identity already in the local research manifest."
+    }
+  ],
+  "method_window_closure": false,
+  "all_sources_exhaustive": false
+}

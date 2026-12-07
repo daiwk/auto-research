@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "source_commit": "544a47ffce8e656db68f80992a3973a573196c39",
+      "status": "failed",
+      "raw_output_written": false,
+      "failure": "AttributeError: mini_frontier_lab did not declare REQUIRES_GPU_VALIDATION",
+      "proof": "frozen-sources-attempt1.json"
+    },
+    {
+      "source_commit": "8f4c129eb7b85d5df04a4601329134d1cfbbd136",
+      "status": "failed",
+      "raw_output_written": false,
+      "failure": "ValueError: Ark result omitted diagnostic_only",
+      "proof": "frozen-sources-attempt2.json"
+    },
+    {
+      "source_commit": "1e4b89db97e15ae44563ef3feb3c748b0d5dd42d",
+      "status": "passed",
+      "raw_output_written": true,
+      "proof": "frozen-sources.json",
+      "raw": "raw-cpu.json"
+    }
+  ]
+}

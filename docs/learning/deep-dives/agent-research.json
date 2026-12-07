@@ -2524,6 +2524,16 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:mini-frontier-lab",
+          "position": "用固定预算和按任务/硬件校准的前沿评价既有 Agent；用跨阶段 checkpoint 和笔记交接观察误差传播。",
+          "tradeoff": "跨阶段保留实验依赖，但提高全链路资源要求。RSI-Dojo 则选择可执行、可区分的训练环境，让 Agent 权重内化后训练工作。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2874,6 +2884,14 @@
           "papers": [
             "agent-research:x-harness",
             "agent-research:harnesslens"
+          ]
+        },
+        {
+          "title": "区分基准的阶段交接与训练 Agent 本身",
+          "body": "Mini-Frontier-Lab 的单任务改动多是提交 checkpoint 或训练代码。链路把 checkpoint 和笔记作为下一阶段初始状态，因此后测变化由前序提交和当前训练共同决定。RSI-Dojo 的过滤单元是环境与轨迹，其后对 Agent 本身做 SFT。一个链路取得高分无法定位哪个阶段最有效，一个 SFT Agent 得分提升也无法说明它已训练过完整 LM。本地 Mini-Frontier-Lab 只汇总合成标量；两篇均无本地全链路对照。",
+          "papers": [
+            "agent-research:mini-frontier-lab",
+            "agent-research:rsi-dojo"
           ]
         }
       ],
@@ -3312,9 +3330,19 @@
             "agent-research:x-harness",
             "agent-research:harnesslens"
           ]
+        },
+        {
+          "id": "cross-dec07-mini-frontier-handoff",
+          "question": "换掉中途的 checkpoint 后全链路得分变高，是否说明最后一次 RLHF 的方案更强？",
+          "answer": "不能单独归因。换 checkpoint 已改变最后一阶段的上游输入；需要固定 checkpoint 和相同评分协议再在验证上比较 RLHF 变体，最后用留出的结果验收。",
+          "example": "教学例：两个 RLHF 方案都保持不变，一边拿到质量更好的 SFT checkpoint，最终分数仍可能更高。",
+          "papers": [
+            "agent-research:mini-frontier-lab",
+            "agent-research:rsi-dojo"
+          ]
         }
       ],
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "reviewed_papers": [
         "agent-research:verified-quantum-wiki",
         "agent-research:rsi-opt",
@@ -3402,7 +3430,8 @@
         "agent-research:home",
         "agent-research:habitats",
         "agent-research:apex-prompt",
-        "agent-research:x-harness"
+        "agent-research:x-harness",
+        "agent-research:mini-frontier-lab"
       ],
       "updates": [
         {
@@ -4004,6 +4033,22 @@
             "agent-research:harnesslens": "42c63568b5cfeeee279653b5d8bf53bd154a5c8ddcedc4123919d17cfbfbc66a"
           },
           "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
+        },
+        {
+          "date": "2026-12-07",
+          "papers": [
+            "agent-research:mini-frontier-lab",
+            "agent-research:rsi-dojo"
+          ],
+          "source_revisions": {
+            "agent-research:mini-frontier-lab": "157a3a72bb53f6e59c43fb1982216b70be9362e6f0a24e02ffdb24605842c4cd",
+            "agent-research:rsi-dojo": "c522dbbca9e5276b623466d56bf068784110d238426c6172784e6115d0af58ff"
+          },
+          "english_source_revisions": {
+            "agent-research:mini-frontier-lab": "000232c1e5675455ca1380f4f0626d6844a2c0cc8248750806e5c58a56ba4efd",
+            "agent-research:rsi-dojo": "1c2002f37bff7605daafbba59d4f50739774b81f63deb541620ccd392ce7f5db"
+          },
+          "summary": "新增 Mini-Frontier-Lab，区分跨阶段依赖的既有 Agent 评估与 RSI-Dojo 对轨迹的筛选及 Agent 微调。仅新增 CPU L1 算术核，完整基准成本过高不复现（审查 DONE）。"
         }
       ]
     },

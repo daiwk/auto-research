@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-12-04 · 72 篇主题资料 / 24 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-07 · 73 篇主题资料 / 25 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -49,6 +49,7 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../../../post-training/2611.41417-no-reset/README.md) · [原始来源](https://arxiv.org/abs/2611.41417v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、同主题比较与边界、完整实验与成本决定 | 持久历史状态分布、六场景续段与下游平均奖励；同prefill跨位置token加权中心，无标准差归一化；本轮review-only。 | GRPO同题组内z-score不能直接替代该baseline；prefill-only已恢复大部分准确率，下游信用单独效果只有有限证据。 |
 | [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../../post-training/2611.41862-sampler-replay/README.md) · [原始来源](https://arxiv.org/abs/2611.41862v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 前向重放sampler记录而反向沿trainer图，保留bit与恒等Jacobian，提供真实expert选择重放、全词表SC梯度等价及detach的最大层余弦ATW。 | 只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。 |
 | [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md) · [原始来源](https://arxiv.org/abs/2612.04323v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 对已有SGD样本更新执行真实score梯度的S/W分解，保留独立readout与空类边界。 | RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。 |
+| [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../../post-training/2604.25907-commitment-tuning/README.md) · [原始来源](https://arxiv.org/abs/2604.25907v3)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | GARL 用规范答案概率构造去一基线，在推理轨迹梯度之外保留条件答案路径项。参数 q 调整边缘成功率较低的训练样本相对权重。 | 经典 RLOO 中基线作用于完整回答的 KL 整形奖励。两者都用已有样本构造去一均值，但对轨迹与答案的拆分不同。本地 CPU 核不能比较两种训练方式的最终能力。 |
 
 </div>
 
@@ -167,6 +168,12 @@ Sampler Replay让前向跟随sampler记录、反向沿trainer图；logits-only�
 TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类内奖励变化；独立readout、Nro−1以及逐prompt乘积决定估计对象。RSC则修正behavior下learner score均值并用reverseKL约束漂移。一个是归因分解，另一个是训练估计器；奖励中心化既不替代score center，也不令W消失。本地只实现SGD数学核，不执行LLM训练或检验安全因果效应。
 
 对照来源：[trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
+
+### 去一基线在两种估计器里作用于不同的随机变量
+
+经典 RLOO 把完整响应的 KL 整形奖励作为控制变量的输入，去一基线调整整个响应的 score。GARL 对先验采样的推理轨迹做基线校正，从其条件规范答案概率同时获得轨迹系数和可微的答案项。两轨迹的权重相同会让轨迹优势归零，但答案路径项可以保留。有限样本下对成功率的估计还会引入 q 依赖的偏差。降低方差、加快冷启动和发现真实任务的能力提升是三种需要分别验证的效果。
+
+对照来源：[commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md) · [rloo](../../../post-training/2402.14740-rloo/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -372,9 +379,23 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 
     对照来源：[trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md) · [regularized-score-centering](../../../post-training/2611.21791-regularized-score-centering/README.md)
 
+### 经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？ {#cross-cross-dec07-commitment-tuning}
+
+??? note "展开答案与例子"
+
+    **答案：** 经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。
+
+    **教学例子：** 教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。
+
+    对照来源：[commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md) · [rloo](../../../post-training/2402.14740-rloo/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-07** · 补入 Google 官方 12 月博客发现的历史论文，记录 GARL 的逐样本放大、去一基线与答案路径项，区分经典 RLOO。定值合成梯度上的 CPU 核验证数值行为，作者的多模型冷启动矩阵按成本结案。
+
+涉及：[commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md) · [rloo](../../../post-training/2402.14740-rloo/README.md)
 
 **2026-12-04** · 解释更新压力不同于修正训练梯度；CPU局部机制或固定artifact重析不作模型能力证据。
 
@@ -452,7 +473,7 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 72 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 73 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -528,6 +549,7 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 - [No Reset: Evaluating and Training Persistent Agents on Task Sequences](../../../post-training/2611.41417-no-reset/README.md)
 - [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../../post-training/2611.41862-sampler-replay/README.md)
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
+- [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../../post-training/2604.25907-commitment-tuning/README.md)
 
 </details>
 

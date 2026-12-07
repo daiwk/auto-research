@@ -7,7 +7,7 @@ hide:
 
 # 生成路径：草稿验证、并行去噪与少步迭代
 
-[基础模型](index.md) / 76 个问题 · 19 篇论文
+[基础模型](index.md) / 80 个问题 · 20 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">76 个问题 · 19 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">80 个问题 · 20 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？ 两处经其他掩码位置仍可能存在正权路径。GRID 聚合去噪图上的路径，以有限有效电阻的倒数形成耦合。低置信度阶段只允许耦合不超过阈值的组合。 教学例：A—B—C 等权链的两个端点没有直接边，但本地解析耦合为 0.375。阈值 0.3 时，先选中的 A 会阻止 C 同轮进入低置信集合。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<span id="paper-foundation-models-grid-masked-decoding-9ea47ac2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-f383ff6d2fa0b981">两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两处经其他掩码位置仍可能存在正权路径。GRID 聚合去噪图上的路径，以有限有效电阻的倒数形成耦合。低置信度阶段只允许耦合不超过阈值的组合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：A—B—C 等权链的两个端点没有直接边，但本地解析耦合为 0.375。阈值 0.3 时，先选中的 A 会阻止 C 同轮进入低置信集合。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与选位规则、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-f383ff6d2fa0b981">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 GRID 怎样兼顾分量断开和整幅 attention 同比缩放？ 分量断开时，跨分量的电阻视为无穷，耦合为零。分量内部的电阻倒数再除以整个去噪图的平均加权度。统一缩放同时放大电导和平均度，归一化后的耦合保持原值。 教学例：有两条互不相连、权重不同的边。每条边只在自己的分量内计算电阻，但两条边共用一个平均度，因而较重边的耦合较大。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-31de09883999eb96">GRID 怎样兼顾分量断开和整幅 attention 同比缩放？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>分量断开时，跨分量的电阻视为无穷，耦合为零。分量内部的电阻倒数再除以整个去噪图的平均加权度。统一缩放同时放大电导和平均度，归一化后的耦合保持原值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：有两条互不相连、权重不同的边。每条边只在自己的分量内计算电阻，但两条边共用一个平均度，因而较重边的耦合较大。</p>
+<p class="ar-learning-sources">依据：核心公式与选位规则、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-31de09883999eb96">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？ dQwen3.5 改混合骨干并做掩码去噪训练，决定每处的预测如何产生。GRID 读取现有模型的边缘概率和注意力，决定哪些预测在这轮提交。 教学例：骨干一次给出两个填空的词表概率，GRID 根据两处的耦合决定本轮提交一处或两处。测试一个掩码图只覆盖后一个选择步骤。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-4cde82c4de270de9">dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>dQwen3.5 改混合骨干并做掩码去噪训练，决定每处的预测如何产生。GRID 读取现有模型的边缘概率和注意力，决定哪些预测在这轮提交。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：骨干一次给出两个填空的词表概率，GRID 根据两处的耦合决定本轮提交一处或两处。测试一个掩码图只覆盖后一个选择步骤。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-4cde82c4de270de9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:grid-masked-decoding" data-paper-title="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs 基础模型 Technion – Israel Institute of Technology 2026-12-03 掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。 完整模型实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。CPU L1 核心机制诊断，执行固定 v1 §4 单步的图去噪、有效电阻耦合与位置选择。完整模型实验成本过高，不复现（审查 DONE）。grid_coupling 接收调用者已平均末四层和各头、过滤 sink、限制到掩码位置后的实数方阵。它清除自环、对称化、按式 (2) 去噪。每个连通分量用接地图拉普拉斯的 Cholesky 解算等价的电阻，跨分量和空边图返回零耦合。select_grid_positions 接收每处的最大边缘概率，执行式 (4) 与算法 1，输出矩阵行索引。  扩散语言模型 扩散语言模型解码 基础模型 生成路径：草稿验证、并行去噪与少步迭代 高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？ 返回 A 和 B。A 从高置信阶段直接提交，B 只对第二阶段已选者检查冲突，此处集合为空。若两者都低于置信门槛，则提交最大置信位置。 教学例：高低置信门槛为 0.9、0.5，A 和 B 分别为 0.95、0.65，即使耦合为 0.8 且阈值为 0.3，也都会进入结果。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a30726f31ec7aaff">高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agrid-masked-decoding">Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Technion – Israel Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>返回 A 和 B。A 从高置信阶段直接提交，B 只对第二阶段已选者检查冲突，此处集合为空。若两者都低于置信门槛，则提交最大置信位置。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：高低置信门槛为 0.9、0.5，A 和 B 分别为 0.95、0.65，即使耦合为 0.8 且阈值为 0.3，也都会进入结果。</p>
+<p class="ar-learning-sources">依据：核心公式与选位规则、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06029v1">原论文</a> · <a href="../../../../foundation-models/2612.06029-grid-masked-decoding/">实现解读</a> · <a href="#qa-a30726f31ec7aaff">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:serf" data-paper-title="Simple Endpoint Reward Finetuning" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/generation-paths" data-search="Simple Endpoint Reward Finetuning 基础模型 University of Oxford / AITHYRA 2026-11-26 奖励在生成干净样本后才可计算，模型却要在中间噪声状态学到更新。SERF不对完整采样轨迹BPTT：先从当前停止梯度的ODE模型生成端点，再计算一次可微奖励梯度，独立按预训练corruption kernel重噪多次。每次将当前velocity回归到“冻结reference velocity＋端点reward gradient”。 完整实验成本过高，不复现（审查 DONE）。本地未运行作者训练器。component_only / L1 CPU解析flow与损失核；这是图像/连续flow后训练主题，不是LLM算法、SD3.5模型或图像质量复现。完整实验成本过高，不复现（审查 DONE）。sample_times执行inverse CDF；renoise计算条件高斯样本并detach所有采样输入；serf_loss回归detached reference+gradient。独立性、端点确实来自当前模型和reward gradient确实正确，仍由可信调用方负责；数值形状检查不能验证它们。  图像生成 Flow奖励后训练 独立重噪与端点梯度 基础模型 生成路径：草稿验证、并行去噪与少步迭代 奖励只在干净样本上算，为什么还要独立重噪？ 生成端点后有可微reward gradient，但待更新velocity的输入是中间噪声状态。SERF用预训练corruption kernel独立构造这些状态，让同一端点梯度监督多个训练目标，不保存或反传完整rollout。 教学例：固定端点x1=2、t=0.5，两份独立noise为0和2，则xt=1和2；同一端点奖励导数可配两次不同状态回归。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 生成路径：草稿验证、并行去噪与少步迭代</a></p>
 <span id="paper-foundation-models-serf-2e60d5d4" class="ar-learning-paper-anchor"></span>

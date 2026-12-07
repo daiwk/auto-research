@@ -685,6 +685,7 @@
 
 ### 证据定位与科学评测
 
+- [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../mini-frontier-lab/README.md)（`mini-frontier-lab`）：基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。
 - [Checking Scientific Citations with Antigravity](../google-deepmind-20261130-citation-antigravity/README.md)（`citation-antigravity`）：书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。
 
 ### 安全与权限边界

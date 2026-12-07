@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "agent-research:mini-frontier-lab",
+      "target_card": "agent-research/harness-and-self-improvement",
+      "source_revisions": {
+        "agent-research:mini-frontier-lab": "157a3a72bb53f6e59c43fb1982216b70be9362e6f0a24e02ffdb24605842c4cd",
+        "agent-research:rsi-dojo": "c522dbbca9e5276b623466d56bf068784110d238426c6172784e6115d0af58ff"
+      },
+      "english_source_revisions": {
+        "agent-research:mini-frontier-lab": "000232c1e5675455ca1380f4f0626d6844a2c0cc8248750806e5c58a56ba4efd",
+        "agent-research:rsi-dojo": "1c2002f37bff7605daafbba59d4f50739774b81f63deb541620ccd392ce7f5db"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "peer_review": "Read both RSI-Dojo write-ups for environment validation, trajectory filtering, agent fine-tuning, and the full benchmark cost and evidence boundaries.",
+      "comparison": {
+        "position": "用固定预算和按任务/硬件校准的前沿评价既有 Agent；用跨阶段 checkpoint 和笔记交接观察误差传播。",
+        "tradeoff": "跨阶段保留实验依赖，但提高全链路资源要求。RSI-Dojo 则选择可执行、可区分的训练环境，让 Agent 权重内化后训练工作。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "区分基准的阶段交接与训练 Agent 本身",
+        "body": "Mini-Frontier-Lab 的单任务改动多是提交 checkpoint 或训练代码。链路把 checkpoint 和笔记作为下一阶段初始状态，因此后测变化由前序提交和当前训练共同决定。RSI-Dojo 的过滤单元是环境与轨迹，其后对 Agent 本身做 SFT。一个链路取得高分无法定位哪个阶段最有效，一个 SFT Agent 得分提升也无法说明它已训练过完整 LM。本地 Mini-Frontier-Lab 只汇总合成标量；两篇均无本地全链路对照。",
+        "papers": [
+          "agent-research:mini-frontier-lab",
+          "agent-research:rsi-dojo"
+        ]
+      },
+      "question": {
+        "id": "cross-dec07-mini-frontier-handoff",
+        "question": "换掉中途的 checkpoint 后全链路得分变高，是否说明最后一次 RLHF 的方案更强？",
+        "answer": "不能单独归因。换 checkpoint 已改变最后一阶段的上游输入；需要固定 checkpoint 和相同评分协议再在验证上比较 RLHF 变体，最后用留出的结果验收。",
+        "example": "教学例：两个 RLHF 方案都保持不变，一边拿到质量更好的 SFT checkpoint，最终分数仍可能更高。",
+        "papers": [
+          "agent-research:mini-frontier-lab",
+          "agent-research:rsi-dojo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-07",
+        "papers": [
+          "agent-research:mini-frontier-lab",
+          "agent-research:rsi-dojo"
+        ],
+        "source_revisions": {
+          "agent-research:mini-frontier-lab": "157a3a72bb53f6e59c43fb1982216b70be9362e6f0a24e02ffdb24605842c4cd",
+          "agent-research:rsi-dojo": "c522dbbca9e5276b623466d56bf068784110d238426c6172784e6115d0af58ff"
+        },
+        "english_source_revisions": {
+          "agent-research:mini-frontier-lab": "000232c1e5675455ca1380f4f0626d6844a2c0cc8248750806e5c58a56ba4efd",
+          "agent-research:rsi-dojo": "1c2002f37bff7605daafbba59d4f50739774b81f63deb541620ccd392ce7f5db"
+        },
+        "summary": "新增 Mini-Frontier-Lab，区分跨阶段依赖的既有 Agent 评估与 RSI-Dojo 对轨迹的筛选及 Agent 微调。仅新增 CPU L1 算术核，完整基准成本过高不复现（审查 DONE）。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Evaluates existing agents against task- and hardware-calibrated frontiers under fixed budgets. Checkpoint and note handoffs expose cross-stage effects.",
+          "tradeoff": "Stage dependencies raise full-loop cost. RSI-Dojo instead selects executable, discriminative environments to teach post-training work through updates to the agent weights."
+        },
+        "analysis": {
+          "title": "Separate benchmark handoffs from training the agent itself",
+          "body": "Single tasks in Mini-Frontier-Lab often produce a checkpoint or training code. Passing checkpoints and notes changes the next stage’s starting state, so later evaluations reflect previous deliverables as well as current training. RSI-Dojo filters environments and trajectories and then fine-tunes the agent itself. A high end-to-end score does not identify the most effective stage, and a better fine-tuned agent has not necessarily trained a full LM. The local Mini-Frontier-Lab component summarizes synthetic scalars. Neither entry has a local full-loop comparison."
+        },
+        "question": {
+          "question": "Does a higher full-loop score after changing an intermediate checkpoint establish a stronger final RLHF procedure?",
+          "answer": "The different checkpoint changes the inputs to the final stage. Hold the checkpoint and grading protocol fixed to compare RLHF candidates on validation, then confirm the selected procedure on held-out results.",
+          "example": "Teaching example. With both RLHF procedures unchanged, the run that receives a better SFT checkpoint can still score higher."
+        },
+        "update": "Added Mini-Frontier-Lab to distinguish cross-stage evaluation of existing agents from RSI-Dojo’s filtered trajectories and agent fine-tuning. Only the local CPU L1 scoring arithmetic is implemented. The complete benchmark was not reproduced because of cost. Review DONE."
+      }
+    }
+  ]
+}

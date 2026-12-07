@@ -10,6 +10,8 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 推理与系统效率 | [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](2612.06029-grid-masked-decoding/README.md) | Technion – Israel Institute of Technology，2026-12-03 | 未发现官方代码 | `grid-masked-decoding`：仅低成本组件，完整实验不复现 |
+| 注意力与长上下文 | [Not Every Token Deserves Softmax](2612.06276-ark-attention/README.md) | Carnegie Mellon University，2026-12-03 | 未发现官方代码 | `ark-attention`：仅低成本组件，完整实验不复现 |
 | 注意力与长上下文 | [Unwrite: Deleting Records from Linear Attention Memory without Replay](2612.04321-unwrite/README.md) | New York University，2026-12-02 | [原作者入口](https://github.com/yihao-qiao/Unwrite)；Released MIT author source; observed revision 7690c408844eb132aae460dfd0c65280f2156b21. Weights/data not downloaded. | `unwrite`：仅低成本组件，完整实验不复现 |
 | 网络架构 | [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](2611.41556-spanner/README.md) | No institutional affiliation stated on fixed-v1 first page; name/email only，2026-11-30 | [原作者入口](https://github.com/matthew-ritch/spanner)；作者仓库MIT；模型权重另有许可证，本轮未下载。 | `spanner`：仅低成本组件，完整实验不复现 |
 | 网络架构 | [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models](2611.40377-step-jepa/README.md) | MBZUAI / NICT, Japan，2026-11-30 | 未发现官方代码 | 计划键 `step-jepa`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |

@@ -7,7 +7,7 @@ hide:
 
 # 运行流程与自进化：改的是哪一层
 
-[Agent](index.md) / 348 个问题 · 87 篇论文
+[Agent](index.md) / 352 个问题 · 88 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">348 个问题 · 87 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">352 个问题 · 88 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 为什么 Frontier score 0.8 仍然可能对应零达标率？ 前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。 教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-mini-frontier-lab-2c7028ec" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2c34a71ce5cfd3ac">为什么 Frontier score 0.8 仍然可能对应零达标率？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。</p>
+<p class="ar-learning-sources">依据：核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-2c34a71ce5cfd3ac">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 怎样处理越低越好的损失和未提交的第二次试验？ 以基线与前沿的顺序确定方向。低优任务向下逼近前沿，达到或低于前沿才通过；第二次无有效提交则计零分和失败，仍保留在两次试验的分母。 教学例：基线损失 4、前沿 2。第一次损失为 2、第二次没有有效提交，则分数 0.5、pass@1 为 0.5、pass@2 为 1。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-d43639c578a8b514">怎样处理越低越好的损失和未提交的第二次试验？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>以基线与前沿的顺序确定方向。低优任务向下逼近前沿，达到或低于前沿才通过；第二次无有效提交则计零分和失败，仍保留在两次试验的分母。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：基线损失 4、前沿 2。第一次损失为 2、第二次没有有效提交，则分数 0.5、pass@1 为 0.5、pass@2 为 1。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-d43639c578a8b514">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 Mini-Frontier-Lab 的跨阶段交接与 RSI-Dojo 的轨迹训练研究有何不同？ Mini-Frontier-Lab 把上阶段产出的 checkpoint 与笔记送入下一训练阶段，既考查单项研究也看已有 Agent 的连续产出。RSI-Dojo 筛选真实环境和轨迹，再训练一个更擅长完成后训练任务的 Agent。 教学例：中训阶段提交的 checkpoint 被下阶段拿来做 SFT，是交接测试；把多条高质量中训操作日志用于更新 Agent 参数，则是轨迹训练。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c734434fa6ffa508">Mini-Frontier-Lab 的跨阶段交接与 RSI-Dojo 的轨迹训练研究有何不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Mini-Frontier-Lab 把上阶段产出的 checkpoint 与笔记送入下一训练阶段，既考查单项研究也看已有 Agent 的连续产出。RSI-Dojo 筛选真实环境和轨迹，再训练一个更擅长完成后训练任务的 Agent。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：中训阶段提交的 checkpoint 被下阶段拿来做 SFT，是交接测试；把多条高质量中训操作日志用于更新 Agent 参数，则是轨迹训练。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-c734434fa6ffa508">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 实现前沿计分时，为什么不能给受测 Agent 读校准配方？ 配方用于确定并验证门槛，受测者应从公开目标与初始状态提出方案。隔离评分器产出结果后，计分组件只读标量门槛与试验结果。读取配方会改变可获得的信息，从而破坏评价。 教学例：Agent 可见目标吞吐和可用训练栈，但隔离评分后只需给汇总模块传入基线、前沿与测得吞吐。无需把参考补丁交给 Agent。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5877d5d6b31f0280">实现前沿计分时，为什么不能给受测 Agent 读校准配方？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Amini-frontier-lab">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Meta FAIR</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>配方用于确定并验证门槛，受测者应从公开目标与初始状态提出方案。隔离评分器产出结果后，计分组件只读标量门槛与试验结果。读取配方会改变可获得的信息，从而破坏评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：Agent 可见目标吞吐和可用训练栈，但隔离评分后只需给汇总模块传入基线、前沿与测得吞吐。无需把参考补丁交给 Agent。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf">原论文</a> · <a href="../../../../agent-research/mini-frontier-lab/">实现解读</a> · <a href="#qa-5877d5d6b31f0280">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:home" data-paper-title="HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants Agent Shanghai Jiao Tong University 2026-11-25 HoMe让代码agent从此前任意已评估harness派生新候选，以逐session记忆版本和执行trace追溯信息丢失，再跨case归纳共同失败机制。早期门控拒绝只有prompt/参数变化的候选，后期放开细调；评价前先smoke。自适应采样减少case/query数；若构建未变，则以0.6概率重用最近兼容祖先的已构建记忆，仅重跑检索、回答和评分。模型固定，变化的是代码、prompt和配置，不是模型权重。 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，仅CPU采样与复用协议诊断；component_only / l1_mechanism，仅CPU采样与复用协议诊断；不是LLM诊断、harness优化或Agent能力复现。完整实验成本过高，不复现（审查 DONE）；不接入Evolve晋级。纯标准库实现observe/probabilities/sample/mark_selected，保留公式、无放回、真实uniform混合和选择时间戳。输入只有case/query ID与host验证侧标量；没有gold答案或完整任务表进入被测policy。  Harness 与自改进 记忆harness评价 CPU机制组件 Agent 运行流程与自进化：改的是哪一层 为什么自适应子集均分不能直接给候选排名？ 不同轮次覆盖和难度不同，采样又偏向旧失败。它用于找到可修复错误，不是无偏全量性能估计；选择须看共同case/query、覆盖与回归。 教学例：A被抽到三道难题得0.6，B抽到三道易题得0.9，不能由此断言B更强。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
 <span id="paper-agent-research-home-6afb1ec0" class="ar-learning-paper-anchor"></span>

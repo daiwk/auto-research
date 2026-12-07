@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "foundation-models:ark-attention": {
+      "questions": [
+        {
+          "id": "write-time-kernel",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-07",
+          "question": "一个 token 的分支何时确定，后续查询还能改变它吗？",
+          "answer": "在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。",
+          "example": "教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。"
+        },
+        {
+          "id": "common-decayed-normalizer",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-07",
+          "question": "为什么合并两路输出时要保留各自的未归一化质量？",
+          "answer": "式（5）用两路分子之和除以分母之和。分支质量决定每个局部均值在全局加权平均中的权重。",
+          "example": "教学例：指数路质量 3、值 10，线性路质量 1、值 2，输出为 8，等权平均则为 6。"
+        },
+        {
+          "id": "archive-entries-or-state-history",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-07",
+          "question": "Ark 的 KV 保留和 Integral DeltaNet 的积分状态分别保留什么？",
+          "answer": "Ark 的指数路保留单条键值以供未来单独评分。Integral DeltaNet 积分快速状态的历史，服务较慢的读出时间尺度。",
+          "example": "教学例：同一个早期名称，Ark 若保留其键就能指数评分该条目，积分状态则读出其写入在状态历史中的累积影响。"
+        },
+        {
+          "id": "stable-decayed-memory",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-07",
+          "question": "为什么要测试普通浮点下溢时线性状态仍能支配输出的情况？",
+          "answer": "归一化依赖相对质量。旧线性条目衰减很小，若指数路更小，提前把线性质量置零会让指数路错误获胜。",
+          "example": "教学例：两路对数质量分别为 −1200 和 −1800，普通 exp 都可能得到零，使用相对对数尺度仍能判定两路权重。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "proposals": [
+    {
+      "paper": "foundation-models:ark-attention",
+      "target_card": "foundation-models/context-and-state",
+      "source_revisions": {
+        "foundation-models:ark-attention": "ca4e1fbbe16ccfd548a3cc34d200fc1100166dbdf9f21da0c651a7af9190699f",
+        "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
+      },
+      "english_source_revisions": {
+        "foundation-models:ark-attention": "cfdc7749447fd0f89e365b5dfad8989a69a8e260619781adf0f603c60ff2a6cd",
+        "foundation-models:integral-deltanet": "a804f277b432eb432accc481769f08c211ac2f6e13b7d6fd193106f33d57d5f7"
+      },
+      "comparison": {
+        "position": "Ark在写入时按层和KV组将条目送入指数缓存或共享线性状态，查询按两路的原始质量合并。",
+        "tradeoff": "Integral DeltaNet用积分保留同一路快速状态的过去，门控引入慢时间尺度。Ark的指数路线用显式存储换来单条评分。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "区分条目路由与双时间尺度",
+        "body": "Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条目之后仍可经递归统计量影响输出，且与保留条目共享分母。Integral DeltaNet保留同一历史的慢状态，有独立读出门。仅知道两个模型都持有多个记忆对象，无法判断哪种模型更适合对特定条目做精确检索。",
+        "papers": [
+          "foundation-models:ark-attention",
+          "foundation-models:integral-deltanet"
+        ]
+      },
+      "question": {
+        "id": "dec07-ark-routing",
+        "question": "一个查询在 Ark 读到线性分支的信号，能否把其中某条旧记录临时送回指数路？",
+        "answer": "本论文机制没有这种重路由。压缩条目已累计进状态，指数路只能逐条处理写入时被保留的键值。",
+        "example": "教学例：把人名和地点都折入状态后，查询可以读到聚合向量，保留分支无法再调用压缩前的人名键。",
+        "papers": [
+          "foundation-models:ark-attention",
+          "foundation-models:integral-deltanet"
+        ]
+      },
+      "update": {
+        "date": "2026-12-07",
+        "papers": [
+          "foundation-models:ark-attention",
+          "foundation-models:integral-deltanet"
+        ],
+        "summary": "加入 Ark 的逐条目硬路由和共享分母，对照 Integral DeltaNet 的历史状态积分，注明训练和吞吐未复现。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Ark routes each entry per layer and KV group at write time. Queries merge exponential-cache and recurrent-state readouts by their original masses.",
+          "tradeoff": "Integral DeltaNet integrates the history of the same fast state into a slower readout timescale. Ark's exponential branch spends explicit storage to score individual entries."
+        },
+        "analysis": {
+          "title": "Entry routing and two readout timescales serve different purposes",
+          "body": "Ark commits at write time to whether an old entry remains individually accessible. A compressed entry can still affect readout through statistics that share a normalizer with retained entries. Integral DeltaNet maintains a slow state over the same history with its own readout gate. Merely counting the memory objects does not establish retrieval performance."
+        },
+        "question": {
+          "question": "Can an Ark query move a single old entry back from the linear state into the exponential cache?",
+          "answer": "The described mechanism does not reroute entries. A compressed entry is already folded into state, and the exponential branch scores only the key–value entries retained at write time.",
+          "example": "After a name and a place have been folded into state, the query may read the aggregate vector. The original name key is unavailable for individual exponential scoring."
+        },
+        "update": "Add Ark's entry routing and shared denominator, contrasting Integral DeltaNet's integral of fast states. Record the boundary of the CPU tests."
+      }
+    }
+  ]
+}

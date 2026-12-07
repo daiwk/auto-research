@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:grid-masked-decoding",
+      "target_card": "foundation-models/generation-paths",
+      "source_revisions": {
+        "foundation-models:grid-masked-decoding": "6b23808c94f0508f61d24fef8bdc373a05a5f959ecd6ae549e1e405d390d444a",
+        "foundation-models:dqwen35": "1f25909a5a37a42548bbb72c3aa6526027be675a8796f710388ca65244c26f3f"
+      },
+      "english_source_revisions": {
+        "foundation-models:grid-masked-decoding": "d755a6cf53a03ff4d32ab96bc8421f7707a28b4a9f148cd8ea595653c0285ce3",
+        "foundation-models:dqwen35": "ab61f413cceebb63a6230ff86bcabdd197b006f57fd02dda673d0347ebd3e086"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/foundation-models.json",
+      "comparison": {
+        "position": "GRID 对既有掩码扩散模型的 attention 图估计多跳耦合，决定哪些位置在本轮解掩，保持原模型的预测接口。",
+        "tradeoff": "dQwen3.5 改造双向混合骨干并重新训练。GRID 的电阻计算增加每步工作，减少步数能否抵消这一成本要在完整模型上另测。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式与选位规则",
+          "论文离线与线上效果",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "模型前向与去噪位置提交分别影响生成轨迹",
+        "body": "dQwen3.5 通过双向状态传播和掩码目标改变边缘预测的来源。GRID 利用预先给出的注意力构造掩码诱导子图，以超过阈值的多跳耦合限制低置信位置共同提交。能从三个节点的路径验证两跳冲突，但不能据此推导模型调用量、吞吐、质量或与 dQwen3.5 组合后的实际收益。",
+        "papers": [
+          "foundation-models:grid-masked-decoding",
+          "foundation-models:dqwen35"
+        ]
+      },
+      "question": {
+        "id": "cross-dec07-grid-masked-decoding",
+        "question": "同一掩码模型只替换提交策略，哪些量需要重新测量？",
+        "answer": "需要测解掩步数、模型前向次数和耗时、图计算开销与最终文本质量。每轮提交集合变化后，后续前向读到的上下文也会变化。",
+        "example": "教学例：一次提交两个相互依赖的填空可能省一步，却使次轮上下文包含错误词。只检查图耦合和掩码计数无法估计错误传播。",
+        "papers": [
+          "foundation-models:grid-masked-decoding",
+          "foundation-models:dqwen35"
+        ]
+      },
+      "update": {
+        "date": "2026-12-07",
+        "papers": [
+          "foundation-models:grid-masked-decoding",
+          "foundation-models:dqwen35"
+        ],
+        "source_revisions": {
+          "foundation-models:grid-masked-decoding": "6b23808c94f0508f61d24fef8bdc373a05a5f959ecd6ae549e1e405d390d444a",
+          "foundation-models:dqwen35": "1f25909a5a37a42548bbb72c3aa6526027be675a8796f710388ca65244c26f3f"
+        },
+        "english_source_revisions": {
+          "foundation-models:grid-masked-decoding": "d755a6cf53a03ff4d32ab96bc8421f7707a28b4a9f148cd8ea595653c0285ce3",
+          "foundation-models:dqwen35": "ab61f413cceebb63a6230ff86bcabdd197b006f57fd02dda673d0347ebd3e086"
+        },
+        "summary": "补入 GRID 的分量有效电阻与单步掩码提交诊断，区分已有扩散模型的选位规则与 dQwen3.5 的骨干转换及训练。"
+      },
+      "english": {
+        "comparison": {
+          "position": "GRID estimates multi-hop coupling on the attention graph of an existing masked diffusion model to choose which positions to unmask while keeping that model's prediction interface.",
+          "tradeoff": "dQwen3.5 converts a hybrid backbone to bidirectional propagation and retrains it. GRID adds resistance computation within each step. A complete-model benchmark is needed to see whether fewer steps offset this cost."
+        },
+        "analysis": {
+          "title": "Model forward passes and masked-position commitment shape the generation trajectory",
+          "body": "dQwen3.5 changes the source of marginals via bidirectional state propagation and a masked objective. GRID builds a graph on the masked positions from supplied attention and uses above-threshold multi-hop coupling to limit joint commitment in the lower-confidence stage. A three-node path verifies a two-hop conflict. It does not establish model call counts, throughput, quality or gains from pairing GRID with dQwen3.5."
+        },
+        "question": {
+          "question": "Which quantities must be measured again when only a masked model's commitment policy changes?",
+          "answer": "Measure unmasking steps, model forwards and their elapsed time, graph-computation overhead and final text quality. Changing the positions committed in a step changes the context seen by later forwards.",
+          "example": "Teaching example: committing two dependent blanks at once can save a step but introduce a wrong word into the next round's context. Checking graph coupling and mask counts does not estimate that error cascade."
+        },
+        "update": "Add GRID's per-component effective-resistance and one-step masked-commitment diagnostic, distinguishing an existing diffusion model's position policy from dQwen3.5's backbone conversion and training."
+      }
+    }
+  ]
+}

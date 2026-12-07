@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 288 个问题 · 72 篇论文
+[LLM 后训练](index.md) / 292 个问题 · 73 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">288 个问题 · 72 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">292 个问题 · 73 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:trait-selection-decomposition" data-paper-title="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition LLM 后训练 Apollo Research 2026-12-02 行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。共享参数和条件混杂都可能进入后者；selection 不是已证明的行为因果效应。 完整 RL 矩阵成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。完整 RL 矩阵成本过高，不复现（审查 DONE）；不接 Evolve、不自动重试。decompose 接收真实 per-completion log-policy 梯度、标签、奖励和独立 readout 梯度；不生成、猜测或用奖励替代梯度。拒绝训练/readout 数组共享存储，但采样独立性仍由调用方保证。  RL动力学 类间选择与类内变化 独立readout梯度 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么行为的平均奖励更高，仍不能预测它下一步一定更常见？ 奖励差距只描述类间相关性；还要乘训练到readout的梯度迁移，并加入类内奖励变化项。共享参数或条件混杂能使W抵消甚至超过S，selection也不等于行为的因果效应。 教学例：正奖励gap为0.4，但训练与readout梯度点积为负，则S为负；即使gap为零，类内不同完成项仍可产生非零W。 2026-12-04">
@@ -2783,6 +2783,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如当前模型已更新，拿它重算旧样本会改写历史参照而非恢复原记录。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2605.12070">原论文</a> · <a href="../../../../post-training/2605.12070-missing-old-logits/">实现解读</a> · <a href="#qa-19100a5769e4bc47">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 Commitment 参数为 0 和 1 时各优化什么？有轨迹标注的 SFT 与哪一端有关？ 零端点最小化 1 减去规范答案的边缘成功概率，对应精确匹配的期望奖励。一端点最小化负边缘对数似然。有轨迹标注的 SFT 优化同一边缘似然的证据下界。 教学例：两条轨迹分别以 0.8 和 0.2 的概率被抽到，条件正确率为 0.1 和 0.6。边缘成功率是 0.20，两端损失分别为 0.80 和约 1.61。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-commitment-tuning-65cb7d40" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-72e5708021ffc778">Commitment 参数为 0 和 1 时各优化什么？有轨迹标注的 SFT 与哪一端有关？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>零端点最小化 1 减去规范答案的边缘成功概率，对应精确匹配的期望奖励。一端点最小化负边缘对数似然。有轨迹标注的 SFT 优化同一边缘似然的证据下界。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条轨迹分别以 0.8 和 0.2 的概率被抽到，条件正确率为 0.1 和 0.6。边缘成功率是 0.20，两端损失分别为 0.80 和约 1.61。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-72e5708021ffc778">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 增大 q 为什么能缓解冷启动，却会加快拟合错误监督？ 对同一个训练样本和参数，精确梯度相对 q=0 乘以边缘成功率 P 的负 q 次方。模型给规范答案的概率越低，同一个 q 带来的放大越强。这一规则也会放大低概率的错标答案，无法区分标签对错。 教学例：P 分别为 0.01 和 0.5 时，q=1 对两个梯度分别乘 100 和 2。如果第一个目标是错误标签，它也会被放大 100 倍。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ae7e4a81ae423665">增大 q 为什么能缓解冷启动，却会加快拟合错误监督？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对同一个训练样本和参数，精确梯度相对 q=0 乘以边缘成功率 P 的负 q 次方。模型给规范答案的概率越低，同一个 q 带来的放大越强。这一规则也会放大低概率的错标答案，无法区分标签对错。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：P 分别为 0.01 和 0.5 时，q=1 对两个梯度分别乘 100 和 2。如果第一个目标是错误标签，它也会被放大 100 倍。</p>
+<p class="ar-learning-sources">依据：核心公式、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-ae7e4a81ae423665">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？ 经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。 教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-e78e0430dfc4cc32">经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。</p>
+<p class="ar-learning-sources">依据：核心公式、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-e78e0430dfc4cc32">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:commitment-tuning" data-paper-title="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum LLM 后训练 Google 2026-04-28 模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。论文用参数改变每个训练样本上的梯度大小。越大，模型当前越难答对的样本越能推动更新，错误训练标签也会更快被拟合。GARL 从当前模型采样推理轨迹，固定轨迹后计算规范答案的 teacher-forced 概率。PAFT 则在这些轨迹上进行后验重要性重采样，使用衰减后的联合对数概率梯度。 完整训练矩阵成本过高，不复现（审查 DONE）。CPU L1 机制诊断。CPU L1 机制诊断。实现固定 v3 的损失及 GARL 单样本梯度估计。完整训练矩阵成本过高，不复现（审查 DONE）。commitment_loss 接收已经边缘化的有限非正 log_success，用 expm1 计算损失。garl_gradient 接收同一题目下至少两条采样轨迹的规范答案 log-likelihood，以及对齐的两组真实 score 数组。路径项采用 log 空间权重，去一基线由前缀和后缀 log-sum-exp 合成，避免从总和减去主导权重时丢失稀有轨迹。组件不生成推理轨迹或答案，不执行 PAFT 或优化器更新。  策略优化 RLVR 冷启动梯度放大 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么先将 rollout 的 log-likelihood 转为线性概率、再从总和减去当前样本会破坏 GARL？ 规范答案跨多个 token，相乘后可能下溢。即使总和可表示，减掉主导权重时也可能丢掉其余样本。局部核用 log 空间计算路径权重，用前缀和后缀的 log-sum-exp 直接构造去一均值。 教学例：log-likelihood 是 0 和 −800，排除第一条以后，第二条的 log 均值仍是 −800。用线性总和 1 减 1 得到 0，会丢掉 q 接近 1 时本可表示的基线。 2026-12-07">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-206ce74377908232">为什么先将 rollout 的 log-likelihood 转为线性概率、再从总和减去当前样本会破坏 GARL？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acommitment-tuning">How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-07 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>规范答案跨多个 token，相乘后可能下溢。即使总和可表示，减掉主导权重时也可能丢掉其余样本。局部核用 log 空间计算路径权重，用前缀和后缀的 log-sum-exp 直接构造去一均值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：log-likelihood 是 0 和 −800，排除第一条以后，第二条的 log 均值仍是 −800。用线性总和 1 减 1 得到 0，会丢掉 q 接近 1 时本可表示的基线。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.25907v3">原论文</a> · <a href="../../../../post-training/2604.25907-commitment-tuning/">实现解读</a> · <a href="#qa-206ce74377908232">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:luspo" data-paper-title="LUSPO" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="LUSPO LLM 后训练 Meituan 2026-02-05 论文从目标函数分解解释不同 RLVR 算法为何产生不同的响应长度轨迹，并指出 GSPO 的 sequence ratio 仍含长度偏置。LUSPO 对 sequence log-probability 作长度无偏归一化，避免训练中的长度坍塌。 Length-Unbiased Sequence Policy Optimization：校正 sequence policy objective 的响应长度偏差。已实现真实自由生成、sequence-level ratio 和长度无偏归一化；本地短算术响应无法覆盖论文长 CoT 的长度动力学，结论仅用于代码路径与指标口径验证。本地从 policy 自由采样完整响应，用 exact-answer verifier 评分，以长度归一化的 sequence ratio 和 group advantage 更新；同时记录 response length 与 reward 相关性。  长度无偏 RL LLM 后训练 策略优化：谁在采样，谁在被更新 LUSPO为什么把响应长度轨迹当成优化目标的一部分审查？ 不同RLVR目标对序列长度的隐含加权不同，可能导致响应逐渐坍塌或偏移。对序列logp作规定归一化，试图区分奖励学习与长度尺度效应。 例如准确率暂时不变但回答越来越短，仍需检查是否丢掉长推理覆盖。 2026-10-27">

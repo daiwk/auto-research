@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "foundation-models:grid-masked-decoding": {
+      "questions": [
+        {
+          "id": "two-hop-masked-position",
+          "level": "basics",
+          "question": "两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？",
+          "answer": "两处经其他掩码位置仍可能存在正权路径。GRID 聚合去噪图上的路径，以有限有效电阻的倒数形成耦合。低置信度阶段只允许耦合不超过阈值的组合。",
+          "example": "教学例：A—B—C 等权链的两个端点没有直接边，但本地解析耦合为 0.375。阈值 0.3 时，先选中的 A 会阻止 C 同轮进入低置信集合。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与选位规则",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "normalize-by-all-degrees",
+          "level": "mechanism",
+          "question": "GRID 怎样兼顾分量断开和整幅 attention 同比缩放？",
+          "answer": "分量断开时，跨分量的电阻视为无穷，耦合为零。分量内部的电阻倒数再除以整个去噪图的平均加权度。统一缩放同时放大电导和平均度，归一化后的耦合保持原值。",
+          "example": "教学例：有两条互不相连、权重不同的边。每条边只在自己的分量内计算电阻，但两条边共用一个平均度，因而较重边的耦合较大。",
+          "source_sections": [
+            "核心公式与选位规则",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "backbone-versus-position-commitment",
+          "level": "comparison",
+          "question": "dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？",
+          "answer": "dQwen3.5 改混合骨干并做掩码去噪训练，决定每处的预测如何产生。GRID 读取现有模型的边缘概率和注意力，决定哪些预测在这轮提交。",
+          "example": "教学例：骨干一次给出两个填空的词表概率，GRID 根据两处的耦合决定本轮提交一处或两处。测试一个掩码图只覆盖后一个选择步骤。",
+          "source_sections": [
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "high-stage-bypasses-conflict",
+          "level": "implementation",
+          "question": "高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？",
+          "answer": "返回 A 和 B。A 从高置信阶段直接提交，B 只对第二阶段已选者检查冲突，此处集合为空。若两者都低于置信门槛，则提交最大置信位置。",
+          "example": "教学例：高低置信门槛为 0.9、0.5，A 和 B 分别为 0.95、0.65，即使耦合为 0.8 且阈值为 0.3，也都会进入结果。",
+          "source_sections": [
+            "核心公式与选位规则",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-07"
+        }
+      ]
+    }
+  }
+}

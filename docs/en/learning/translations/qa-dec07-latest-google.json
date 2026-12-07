@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:commitment-tuning/two-loss-endpoints": {
+      "source_sha256": "1274ae09e735388152516bdefc86a9f50dc54ae7b46c4410bf7b13776fc6b011",
+      "reviewed": true,
+      "fields": {
+        "question": "What do the q=0 and q=1 endpoints optimize, and how does SFT with labeled rationales fit in?",
+        "answer": "The zero endpoint minimizes one minus the marginal success probability of the canonical answer, equivalent to maximizing expected exact-match reward. The one endpoint minimizes the negative log marginal likelihood. SFT with labeled rationales optimizes an evidence lower bound on that same marginal likelihood.",
+        "example": "Teaching example: two rationales are drawn with probabilities 0.8 and 0.2 and have conditional success rates 0.1 and 0.6. The marginal success probability is 0.20, giving endpoint losses of 0.80 and about 1.61."
+      }
+    },
+    "qa/post-training:commitment-tuning/per-example-amplification-and-noise": {
+      "source_sha256": "6ce7d17cac51030d26af865cbef53fa341b0a440fc4cf7fc6ae7fc36435a1301",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can increasing q help escape cold start while making wrong supervision easier to fit?",
+        "answer": "At a fixed example and parameter value, the exact gradient is multiplied by the marginal success probability P to the negative q power relative to q=0. Lower probability means stronger amplification at the same q. The rule amplifies low-probability wrong targets as well.",
+        "example": "Teaching example: for P values of 0.01 and 0.5, q=1 multiplies the gradients by 100 and 2. A mislabeled first target still gets the factor of 100."
+      }
+    },
+    "qa/post-training:commitment-tuning/rloo-vs-garl-conditional-answer": {
+      "source_sha256": "8e2c2eb6bb345527d5389dff79d5b8833b17465014ccff3980d6389b9ed50afe",
+      "reviewed": true,
+      "fields": {
+        "question": "Classic RLOO and GARL both use a leave-one-out baseline. What goes into each gradient?",
+        "answer": "Classic RLOO multiplies the difference in KL-shaped response rewards by the complete-response score. GARL constructs a rationale advantage from conditional canonical-answer likelihoods and retains a pathwise term that differentiates answer log likelihood with the rationale fixed. That term remains in GARL at q=0.",
+        "example": "Teaching example: if two rationales both assign probability 0.2 to the canonical answer, their GARL rationale advantages cancel. The answer term can still be nonzero when the conditional answer probability depends on the parameters."
+      }
+    },
+    "qa/post-training:commitment-tuning/leave-one-out-numerical-contract": {
+      "source_sha256": "00fb9f3571eb2c0f924a11ca3a5d4b7dc2dee4841eaee19d802d45a9b5e32e25",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can converting rollout log likelihoods to linear weights and subtracting a weight from the total break GARL?",
+        "answer": "Multiplying the canonical answer token probabilities can underflow. Even if the total is representable, subtracting a dominant weight can erase the other samples. The local kernel computes pathwise weights in log space and uses prefix and suffix log-sum-exp to construct the leave-one-out mean directly.",
+        "example": "Teaching example: with log likelihoods 0 and −800, excluding the first leaves a log mean of −800. Subtracting one from the rounded linear total of one loses a baseline that is representable for q close to one."
+      }
+    }
+  }
+}

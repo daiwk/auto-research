@@ -7,7 +7,7 @@ hide:
 
 # 少做串行步骤：验证草稿与学习迭代不是同一条路
 
-[基础模型](../index.md) · 更新 2026-11-30 · 19 篇主题资料 / 10 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-07 · 20 篇主题资料 / 11 篇重点对照
 
 推测解码用便宜提案换昂贵验证批次，精确校正可保持原 target 分布；扩散语言和数据空间迭代则改变生成轨迹或训练目标。比较时先问谁决定最终分布，再问每步做什么、跨步保留什么，以及 NFE 或接受长度能否转成真实时间收益。
 
@@ -35,6 +35,7 @@ hide:
 | [REAL Loss: Optimizing Real Expected Acceptance Length for Speculative Decoding](../../../foundation-models/2611.14399-real-loss/README.md) · [原始来源](https://arxiv.org/abs/2611.14399)<br>章节：核心公式、数据协议与代码映射、结果、负控与边界 | 从target采样轨迹以q/p构造真实接受分支质量，末步边缘化得到可微EAL训练目标；补充draft训练，不替代拒绝校正verifier。 | 原始投机解码关注保持target分布的推理正确性，REAL关注固定验证过程下如何训练draft；本地只测小张量期望与梯度，不训练35Btarget/完整drafter。 |
 | [NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding](../../../foundation-models/2611.23835-narrow-spec/README.md) · [原始来源](https://arxiv.org/abs/2611.23835v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 把DFlash/EAGLE-3的整个残差宽度设为目标的二分之一或四分之一，并从头训练窄草稿；边界adapter连接目标hidden和共享词表。DFlash输出adapter可与目标head相乘，EAGLE-3输入adapter可折进embedding。head数量和head维度保持不变，因此KV cache不因残差流变窄而自动缩小。 | LoopSpec改变looped模型的推测/验证流水线；NarrowSpec改变草稿网络的残差宽度，并保持目标verify不变。一个降低等待，一个减少草稿计算，不能用折叠等价证明任一方法的接受率。 |
 | [Simple Endpoint Reward Finetuning](../../../foundation-models/2611.36026-serf/README.md) · [原始来源](https://arxiv.org/abs/2611.36026v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 独立重噪当前端点，以一次端点奖励梯度加冻结reference形成velocity回归目标；CPU只验解析常速度flow与梯度隔离。 | Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。 |
+| [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../../foundation-models/2612.06029-grid-masked-decoding/README.md) · [原始来源](https://arxiv.org/abs/2612.06029v1)<br>章节：背景与主要改动、核心公式与选位规则、论文离线与线上效果、同主题比较与边界 | GRID 对既有掩码扩散模型的 attention 图估计多跳耦合，决定哪些位置在本轮解掩，保持原模型的预测接口。 | dQwen3.5 改造双向混合骨干并重新训练。GRID 的电阻计算增加每步工作，减少步数能否抵消这一成本要在完整模型上另测。 |
 
 </div>
 
@@ -75,6 +76,12 @@ LoopSpec改变looped模型的推测/验证流水线；NarrowSpec改变草稿网�
 Data-Space Iteration把步号用于固定噪声下的数据预测精炼，只优化选定最后一步并用teacher–fake做DMD；SERF步内从当前ODE端点独立重噪，reference velocity加端点reward gradient构成固定target。前者学习分布匹配生成，后者做奖励后训练且用identity近似gradient transport。共享detach不会消除目标和条件分布差异。已有Data-Space A100缩比训练含负结果，不是本轮SERF的对照；SERF解析loss下降也不证明图像reward或SOC最优性，完整四GH200多臂评估高成本不复现。
 
 对照来源：[serf](../../../foundation-models/2611.36026-serf/README.md) · [data-space-iteration](../../../foundation-models/2610.12102-data-space-iteration/README.md)
+
+### 模型前向与去噪位置提交分别影响生成轨迹
+
+dQwen3.5 通过双向状态传播和掩码目标改变边缘预测的来源。GRID 利用预先给出的注意力构造掩码诱导子图，以超过阈值的多跳耦合限制低置信位置共同提交。能从三个节点的路径验证两跳冲突，但不能据此推导模型调用量、吞吐、质量或与 dQwen3.5 组合后的实际收益。
+
+对照来源：[grid-masked-decoding](../../../foundation-models/2612.06029-grid-masked-decoding/README.md) · [dqwen35](../../../foundation-models/2609.20751-dqwen35/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -150,9 +157,23 @@ Data-Space Iteration把步号用于固定噪声下的数据预测精炼，只优
 
     对照来源：[serf](../../../foundation-models/2611.36026-serf/README.md) · [data-space-iteration](../../../foundation-models/2610.12102-data-space-iteration/README.md)
 
+### 同一掩码模型只替换提交策略，哪些量需要重新测量？ {#cross-cross-dec07-grid-masked-decoding}
+
+??? note "展开答案与例子"
+
+    **答案：** 需要测解掩步数、模型前向次数和耗时、图计算开销与最终文本质量。每轮提交集合变化后，后续前向读到的上下文也会变化。
+
+    **教学例子：** 教学例：一次提交两个相互依赖的填空可能省一步，却使次轮上下文包含错误词。只检查图耦合和掩码计数无法估计错误传播。
+
+    对照来源：[grid-masked-decoding](../../../foundation-models/2612.06029-grid-masked-decoding/README.md) · [dqwen35](../../../foundation-models/2609.20751-dqwen35/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-07** · 补入 GRID 的分量有效电阻与单步掩码提交诊断，区分已有扩散模型的选位规则与 dQwen3.5 的骨干转换及训练。
+
+涉及：[grid-masked-decoding](../../../foundation-models/2612.06029-grid-masked-decoding/README.md) · [dqwen35](../../../foundation-models/2609.20751-dqwen35/README.md)
 
 **2026-11-30** · Data-Space Iteration用固定原始噪声的数据预测精炼和teacher–fake DMD；SERF用fresh corruption与reward endpoint，不可仅因不反传前缀就互换。 本轮仅CPU L1机制核；完整实验高成本终态不复现，不作能力/Evolve证据。
 
@@ -174,7 +195,7 @@ Data-Space Iteration把步号用于固定噪声下的数据预测精炼，只优
 
 覆盖 15 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 19 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 20 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -197,6 +218,7 @@ Data-Space Iteration把步号用于固定噪声下的数据预测精炼，只优
 - [REAL Loss: Optimizing Real Expected Acceptance Length for Speculative Decoding](../../../foundation-models/2611.14399-real-loss/README.md)
 - [NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding](../../../foundation-models/2611.23835-narrow-spec/README.md)
 - [Simple Endpoint Reward Finetuning](../../../foundation-models/2611.36026-serf/README.md)
+- [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../../foundation-models/2612.06029-grid-masked-decoding/README.md)
 
 </details>
 

@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "method": "commitment-tuning",
+  "manifest_ref": "post-training:commitment-tuning",
+  "dataset": {
+    "id": "synthetic:dec07-commitment-tuning-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:51827f616ee39788ef5ead7e835c621907e24e704dd45c68df9d60beb5d5e567",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "checks": {
+        "sample_estimator_matches_direct_formula": true,
+        "both_score_terms_are_active": true,
+        "linear_weight_underflow_recovers_nonzero_gradient": true,
+        "loss_endpoints": true
+      },
+      "metrics": {
+        "maximum_sample_estimator_error": 3.469446951953614e-18,
+        "garl_gradient_l2": 0.031265667511382274,
+        "rare_answer_gradient_sum_q1": -0.5,
+        "loss_q0": 0.649,
+        "loss_q1": 1.0469690555162714
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "checks": {
+        "sample_estimator_matches_direct_formula": true,
+        "both_score_terms_are_active": true,
+        "linear_weight_underflow_recovers_nonzero_gradient": true,
+        "loss_endpoints": true
+      },
+      "metrics": {
+        "maximum_sample_estimator_error": 1.734723475976807e-17,
+        "garl_gradient_l2": 0.0324569978294129,
+        "rare_answer_gradient_sum_q1": -0.5,
+        "loss_q0": 0.649,
+        "loss_q1": 1.0469690555162714
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "checks": {
+        "sample_estimator_matches_direct_formula": true,
+        "both_score_terms_are_active": true,
+        "linear_weight_underflow_recovers_nonzero_gradient": true,
+        "loss_endpoints": true
+      },
+      "metrics": {
+        "maximum_sample_estimator_error": 6.938893903907228e-18,
+        "garl_gradient_l2": 0.03331182597285756,
+        "rare_answer_gradient_sum_q1": -0.5,
+        "loss_q0": 0.649,
+        "loss_q1": 1.0469690555162714
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "garl_gradient_l2": 0.03234483043788425,
+    "loss_q0": 0.649,
+    "loss_q1": 1.0469690555162714,
+    "maximum_sample_estimator_error": 9.25185853854297e-18,
+    "rare_answer_gradient_sum_q1": -0.5
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "1e4b89db97e15ae44563ef3feb3c748b0d5dd42d",
+    "accelerator": "CPU",
+    "artifact_path": "docs/post-training/2604.25907-commitment-tuning/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec07_latest_components.py": "2d57799c8f4c90172feafe43efdbd860e5aa182a4ede5651a93cab1ee87b0407",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec07-latest/preflight.json": "9c11a6809caf60f1d57b58dbac89b31664883015cf0032b040bb70cf8b9c763e",
+      "src/auto_research/post_training/commitment_tuning.py": "51827f616ee39788ef5ead7e835c621907e24e704dd45c68df9d60beb5d5e567",
+      "src/auto_research/agent_research/mini_frontier_lab.py": "6c61dfbe12fba15274f7e740c19794b81c6dba598c65250edef0f2970c2d66f3",
+      "src/auto_research/foundation_models/grid_masked_decoding.py": "40e1c3f2f8c911cfc9d8db84fb7c4c9c51cb87a7c6b44985b61695bbe3ebc433",
+      "src/auto_research/foundation_models/ark_attention.py": "a1953c00771687aff4396d6f98711e236b02d9cddd8fc37cb10181c3a1093cbe"
+    },
+    "dataset_fingerprint": "sha256:fec9b21c3c18a40f61cc2a35cf8d31b812fe214fcd15ac68fe8ea84762b6d3c2",
+    "raw_runner_artifact_sha256": "2b6b5f227b1f7b9dd097ae78136d87c02f9d95820c147c4c160c5ed29f42c410"
+  }
+}

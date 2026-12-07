@@ -315,7 +315,8 @@
         "agent-research:home",
         "agent-research:habitats",
         "agent-research:apex-prompt",
-        "agent-research:x-harness"
+        "agent-research:x-harness",
+        "agent-research:mini-frontier-lab"
       ]
     },
     {

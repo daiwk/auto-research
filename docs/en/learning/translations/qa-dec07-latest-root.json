@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:ark-attention/write-time-kernel": {
+      "source_sha256": "d7eb92ab6100100c140658979cb7d4541d904ca8ab348662558d4fe6ba2ef354",
+      "reviewed": true,
+      "fields": {
+        "question": "When is a token's branch set, and can a later query change it?",
+        "answer": "It is set when the entry is written in each layer and KV group. Later queries associated with the group read it through that branch.",
+        "example": "If token two entered the state, query five can read the state but has no cached entry to score token two separately."
+      }
+    },
+    "qa/foundation-models:ark-attention/common-decayed-normalizer": {
+      "source_sha256": "f934292138358df48c825ae4442850eddd01fd0516014270ebed13aa3922757d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain the unnormalized mass of each branch when merging the outputs?",
+        "answer": "Equation (5) divides the sum of the numerators by the sum of the denominators. The branch masses set the weights of their local means.",
+        "example": "With exponential mass 3 and mean 10, and linear mass 1 and mean 2, the output is 8. Equal mixing gives 6."
+      }
+    },
+    "qa/foundation-models:ark-attention/archive-entries-or-state-history": {
+      "source_sha256": "3ad2d72afdea7a66d7eec703d30a1bcbf00ad305052d0936936784170afd069d",
+      "reviewed": true,
+      "fields": {
+        "question": "What do Ark's retained KV entries and Integral DeltaNet's integral state preserve?",
+        "answer": "Ark's exponential branch preserves individual key–value entries. Integral DeltaNet integrates the history of the fast state to support a slower readout timescale.",
+        "example": "If Ark retains an early name's key, it can score that entry separately. The integral state instead reads its accumulated effect in the state history."
+      }
+    },
+    "qa/foundation-models:ark-attention/stable-decayed-memory": {
+      "source_sha256": "fb282229d15a808ae513ee3f384388c6a77b4eb1cff2b78340e289e08f398a3c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why test a case where an underflowing linear mass should still dominate?",
+        "answer": "Normalization depends on relative mass. Zeroing a very small linear contribution prematurely can hand the readout to an even smaller exponential branch.",
+        "example": "Log masses of −1200 and −1800 can both underflow in an ordinary exponential. Relative log scales preserve their ordering and mixing weights."
+      }
+    }
+  }
+}

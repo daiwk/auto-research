@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-04",
+      "updated": "2026-12-07",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -707,7 +707,8 @@
         "post-training:fade",
         "post-training:no-reset",
         "post-training:sampler-replay",
-        "post-training:trait-selection-decomposition"
+        "post-training:trait-selection-decomposition",
+        "post-training:commitment-tuning"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -965,6 +966,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "post-training:commitment-tuning",
+          "position": "GARL 用规范答案概率构造去一基线，在推理轨迹梯度之外保留条件答案路径项。参数 q 调整边缘成功率较低的训练样本相对权重。",
+          "tradeoff": "经典 RLOO 中基线作用于完整回答的 KL 整形奖励。两者都用已有样本构造去一均值，但对轨迹与答案的拆分不同。本地 CPU 核不能比较两种训练方式的最终能力。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界",
+            "完整实验与成本决定"
+          ]
         }
       ],
       "analysis": [
@@ -1121,6 +1133,14 @@
           "papers": [
             "post-training:trait-selection-decomposition",
             "post-training:regularized-score-centering"
+          ]
+        },
+        {
+          "title": "去一基线在两种估计器里作用于不同的随机变量",
+          "body": "经典 RLOO 把完整响应的 KL 整形奖励作为控制变量的输入，去一基线调整整个响应的 score。GARL 对先验采样的推理轨迹做基线校正，从其条件规范答案概率同时获得轨迹系数和可微的答案项。两轨迹的权重相同会让轨迹优势归零，但答案路径项可以保留。有限样本下对成功率的估计还会引入 q 依赖的偏差。降低方差、加快冷启动和发现真实任务的能力提升是三种需要分别验证的效果。",
+          "papers": [
+            "post-training:commitment-tuning",
+            "post-training:rloo"
           ]
         }
       ],
@@ -1326,6 +1346,16 @@
           "papers": [
             "post-training:trait-selection-decomposition",
             "post-training:regularized-score-centering"
+          ]
+        },
+        {
+          "id": "cross-dec07-commitment-tuning",
+          "question": "经典 RLOO 和 GARL 都用去一基线，两者的梯度由什么构成？",
+          "answer": "经典 RLOO 用完整响应的 KL 整形奖励差乘响应 score。GARL 用规范答案的条件概率构造推理轨迹优势，并保留固定轨迹后对答案 log-likelihood 求导的路径项。q=0 的 GARL 仍有后者。",
+          "example": "教学例：两条推理轨迹对同一规范答案的条件概率都为 0.2。GARL 的轨迹优势相消，但只要条件概率可随模型参数变化，答案路径项仍可非零。",
+          "papers": [
+            "post-training:commitment-tuning",
+            "post-training:rloo"
           ]
         }
       ],
@@ -1661,6 +1691,22 @@
             "post-training:trait-selection-decomposition": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83",
             "post-training:regularized-score-centering": "c3ccb41a948276e21c00f212e3f747d88a978575ce9e6a2a27accb8d2f62de02"
           }
+        },
+        {
+          "date": "2026-12-07",
+          "papers": [
+            "post-training:commitment-tuning",
+            "post-training:rloo"
+          ],
+          "source_revisions": {
+            "post-training:commitment-tuning": "376d1f5b2fe9af68eff8ff45a8f773a61e472ea298ab57cfdb5b9ef7d093af69",
+            "post-training:rloo": "07ebf63638eb93c804d3122a7c60995c0a29db5eb1ab2023b10546f87a50a0a1"
+          },
+          "english_source_revisions": {
+            "post-training:commitment-tuning": "9c82fea3743ee82b0968eb4501df4165ae098b21d62c2312decd254720089673",
+            "post-training:rloo": "8520ae9abfc90fce7429b2f2da0124443c15584327f6c065edd5292e275926cd"
+          },
+          "summary": "补入 Google 官方 12 月博客发现的历史论文，记录 GARL 的逐样本放大、去一基线与答案路径项，区分经典 RLOO。定值合成梯度上的 CPU 核验证数值行为，作者的多模型冷启动矩阵按成本结案。"
         }
       ]
     },

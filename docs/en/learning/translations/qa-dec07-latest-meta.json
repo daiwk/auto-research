@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:mini-frontier-lab/gap-versus-reach": {
+      "source_sha256": "368357bc18856a337ccfeae79f1c2dd3fc761fa208c5690e2e983333aa40e695",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a Frontier score of 0.8 coexist with a zero reach rate?",
+        "answer": "Frontier score measures progress from the task baseline to its frontier. Reaching the frontier requires meeting the threshold calibrated for that task and hardware. Progress can occur without any trial crossing the threshold.",
+        "example": "Teaching example. Higher is better with a baseline of 10 and a frontier of 20. Two outcomes of 18 score 0.8 but pass@1 remains zero."
+      }
+    },
+    "qa/agent-research:mini-frontier-lab/loss-direction-and-attempts": {
+      "source_sha256": "bb98c874328359fb21532260007f5be903091c8b98e3336e568e6ffb042b0c9a",
+      "reviewed": true,
+      "fields": {
+        "question": "How do we score a lower-is-better loss and a missing second deliverable?",
+        "answer": "Infer direction from the ordering of baseline and frontier. Lower loss is better, so the trial passes at or below the frontier. An invalid second deliverable scores zero and counts as a failure in the two-trial denominator.",
+        "example": "Teaching example. Baseline loss is 4 and the frontier is 2. A loss of 2 followed by an invalid deliverable yields Frontier score 0.5, pass@1 of 0.5 and pass@2 of 1."
+      }
+    },
+    "qa/agent-research:mini-frontier-lab/chain-versus-training": {
+      "source_sha256": "613832f722744002db924d774a1dec7136ff9748e3d08a1ea8ff80942debac91",
+      "reviewed": true,
+      "fields": {
+        "question": "How does a Mini-Frontier-Lab stage handoff differ from RSI-Dojo trajectory training?",
+        "answer": "Mini-Frontier-Lab passes the previous checkpoint and notes to the next training stage and evaluates an existing agent. RSI-Dojo filters real environments and trajectories, then trains an agent for post-training tasks.",
+        "example": "Teaching example. Using a mid-training checkpoint for the next SFT stage tests a handoff. Using several good mid-training traces to update the agent itself is trajectory training."
+      }
+    },
+    "qa/agent-research:mini-frontier-lab/grader-isolation": {
+      "source_sha256": "3c4f727747a0bc63debea9fd13552528ccdc2a71b4252a65a92e2640eb334dae",
+      "reviewed": true,
+      "fields": {
+        "question": "Why keep frontier-calibration recipes away from the evaluated agent?",
+        "answer": "A recipe calibrates and validates the target. An evaluated agent starts with the public goal and initial state. After isolated grading, the scoring component consumes scalar thresholds and results. Recipe access changes the information available to the agent and invalidates that evaluation.",
+        "example": "Teaching example. An agent gets the throughput goal and training stack. After grading, the summarizer needs baseline, frontier and measured throughput. The agent never receives the reference patch."
+      }
+    }
+  }
+}

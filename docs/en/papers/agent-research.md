@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](<https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf>) | 2026-12-06 | [English](../../agent-research/mini-frontier-lab/README-en.md) · [Chinese](../../agent-research/mini-frontier-lab/README.md) |
 | [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](<https://arxiv.org/abs/2612.04061v1>) | 2026-12-02 | [English](../../agent-research/2612.04061-rankcert/README-en.md) · [Chinese](../../agent-research/2612.04061-rankcert/README.md) |
 | [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](<https://arxiv.org/abs/2612.04148v1>) | 2026-12-02 | [English](../../agent-research/2612.04148-crossirt/README-en.md) · [Chinese](../../agent-research/2612.04148-crossirt/README.md) |
 | [Accurate Scientific Dataset Curation with Gemini](<https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf>) | 2026-12-01 | [English](../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README-en.md) · [Chinese](../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md) |

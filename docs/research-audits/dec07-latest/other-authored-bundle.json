@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "papers": {
+    "foundation-models:grid-masked-decoding": {
+      "questions": [
+        {
+          "id": "two-hop-masked-position",
+          "level": "basics",
+          "question": "两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？",
+          "answer": "两处经其他掩码位置仍可能存在正权路径。GRID 聚合去噪图上的路径，以有限有效电阻的倒数形成耦合。低置信度阶段只允许耦合不超过阈值的组合。",
+          "example": "教学例：A—B—C 等权链的两个端点没有直接边，但本地解析耦合为 0.375。阈值 0.3 时，先选中的 A 会阻止 C 同轮进入低置信集合。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与选位规则",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "normalize-by-all-degrees",
+          "level": "mechanism",
+          "question": "GRID 怎样兼顾分量断开和整幅 attention 同比缩放？",
+          "answer": "分量断开时，跨分量的电阻视为无穷，耦合为零。分量内部的电阻倒数再除以整个去噪图的平均加权度。统一缩放同时放大电导和平均度，归一化后的耦合保持原值。",
+          "example": "教学例：有两条互不相连、权重不同的边。每条边只在自己的分量内计算电阻，但两条边共用一个平均度，因而较重边的耦合较大。",
+          "source_sections": [
+            "核心公式与选位规则",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "backbone-versus-position-commitment",
+          "level": "comparison",
+          "question": "dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？",
+          "answer": "dQwen3.5 改混合骨干并做掩码去噪训练，决定每处的预测如何产生。GRID 读取现有模型的边缘概率和注意力，决定哪些预测在这轮提交。",
+          "example": "教学例：骨干一次给出两个填空的词表概率，GRID 根据两处的耦合决定本轮提交一处或两处。测试一个掩码图只覆盖后一个选择步骤。",
+          "source_sections": [
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-07"
+        },
+        {
+          "id": "high-stage-bypasses-conflict",
+          "level": "implementation",
+          "question": "高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？",
+          "answer": "返回 A 和 B。A 从高置信阶段直接提交，B 只对第二阶段已选者检查冲突，此处集合为空。若两者都低于置信门槛，则提交最大置信位置。",
+          "example": "教学例：高低置信门槛为 0.9、0.5，A 和 B 分别为 0.95、0.65，即使耦合为 0.8 且阈值为 0.3，也都会进入结果。",
+          "source_sections": [
+            "核心公式与选位规则",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-07"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/foundation-models:grid-masked-decoding/two-hop-masked-position": {
+      "source_sha256": "8fdd41ef90810300e4f80aad8d0582779890837891824f3d4b838196f998f841",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can GRID put two masked positions in different steps when there is no direct attention edge between them?",
+        "answer": "A positive-weight path can still connect them through other masked positions. GRID combines paths over the denoised graph and converts finite effective resistance to coupling. The lower-confidence stage permits only pairs whose coupling is at or below the threshold.",
+        "example": "Teaching example: A and C in an equal-weight A–B–C path have no direct edge, but their analytic coupling is 0.375. At threshold 0.3, choosing A first prevents C from joining the lower-confidence set in that step."
+      }
+    },
+    "qa/foundation-models:grid-masked-decoding/normalize-by-all-degrees": {
+      "source_sha256": "3b9582775af262bef0d79164661fa87504103482b48a618947cbc51c0d8eddaf",
+      "reviewed": true,
+      "fields": {
+        "question": "How does GRID handle disconnected components and a common scale change across the attention map?",
+        "answer": "Inter-component resistance is treated as infinite, giving zero coupling. Within a component, inverse resistance is divided by the denoised graph's global mean weighted degree. A common rescaling multiplies conductance and mean degree by the same factor, leaving their ratio unchanged.",
+        "example": "Teaching example: two disconnected edges of unequal weight use separate resistance solves but the same mean degree. The heavier edge has the larger coupling."
+      }
+    },
+    "qa/foundation-models:grid-masked-decoding/backbone-versus-position-commitment": {
+      "source_sha256": "e86f8c9ca2bbb3b315bb8101f5ccf2bbca6c9aa0a77180a35b1ac72ca9519b09",
+      "reviewed": true,
+      "fields": {
+        "question": "Where do dQwen3.5's bidirectional propagation and GRID's multi-hop coupling enter the generation process?",
+        "answer": "dQwen3.5 changes the hybrid backbone and trains for masked denoising, determining how predictions are produced. GRID reads marginals and attention from an existing model and decides which predictions to commit during a step.",
+        "example": "Teaching example: a backbone returns vocabulary probabilities for two blanks. GRID uses their coupling to commit one or both this step. A test on a masked graph covers the latter choice."
+      }
+    },
+    "qa/foundation-models:grid-masked-decoding/high-stage-bypasses-conflict": {
+      "source_sha256": "07248c5a40185d31ce6cd2dffd19c13d95882d407b51f9dbb2aa33f74f44dea9",
+      "reviewed": true,
+      "fields": {
+        "question": "Which positions are returned when high-confidence A conflicts with lower-confidence B, the sole candidate in the second stage?",
+        "answer": "Both A and B are returned. A commits directly in the high-confidence stage. B is only checked against already selected positions in the second stage, which is empty. If both are below the floor, the most confident position is committed.",
+        "example": "Teaching example: with high and low confidence thresholds of 0.9 and 0.5, positions A (0.95) and B (0.65) are both selected even at coupling 0.8 and a conflict threshold of 0.3."
+      }
+    }
+  }
+}

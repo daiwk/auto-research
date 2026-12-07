@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.06276v1",
+  "source_sha256": "3b6fc8c7a5a58e79aabae309f50ccb0624eec91e2140d7486f596ae9dfeecb42",
+  "page": 6,
+  "figure": "Figure 2 and caption, full-page raster",
+  "caption": "Conceptual routed value readout.",
+  "image": "paper-figure-06.png",
+  "image_sha256": "153da0bed4e9609966e0f56b47fac67537bc5879070f470b8e6469a7c1d049b8",
+  "render": "pypdfium2 page 6, scale 2, no crop",
+  "visually_verified_on": "2026-12-07",
+  "scientific_edits": false,
+  "copyright": "Original paper authors, CC BY 4.0"
+}
