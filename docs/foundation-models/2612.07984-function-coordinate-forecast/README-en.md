@@ -1,9 +1,9 @@
 # Function-coordinate endpoint forecasting
 
-<!-- source-sha256: 3cc91b621a3ec43f7cb6d541f891a7bb184fc929a7e6208fd9303e37baa87eea -->
+<!-- source-sha256: 5d721e2716b78c095923f18c19c7c6ee1e6b0dcc6ac4b51bf7bd796817ef018d -->
 [简体中文](README.md)
 
-This CPU L1 component implements Equations (1)–(3). Given aligned logits from completed training runs, it forecasts the remaining change of a partially observed model. The full experiment is too costly for this intake, and cost review is complete.
+> This CPU L1 component implements Equations (1)–(3). Given aligned logits from completed training runs, it forecasts the remaining change of a partially observed model. The full experiment is too costly for this intake, and cost review is complete.
 
 ## Paper information
 

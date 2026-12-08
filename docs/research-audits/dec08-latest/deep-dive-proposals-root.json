@@ -6,11 +6,11 @@
       "paper": "foundation-models:function-coordinate-forecast",
       "target_card": "foundation-models/training-budget",
       "source_revisions": {
-        "foundation-models:function-coordinate-forecast": "3cc91b621a3ec43f7cb6d541f891a7bb184fc929a7e6208fd9303e37baa87eea",
+        "foundation-models:function-coordinate-forecast": "5d721e2716b78c095923f18c19c7c6ee1e6b0dcc6ac4b51bf7bd796817ef018d",
         "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b"
       },
       "english_source_revisions": {
-        "foundation-models:function-coordinate-forecast": "6a35d73d1bcb54bef901ee730d332fc82c458e8fa55824ddc5be736c7bbd75cb",
+        "foundation-models:function-coordinate-forecast": "c4538f282eafc724b6a67fa7f2625f39b250170300b9734d4ef725181fd95de5",
         "foundation-models:universal-scaling": "6bdddcd0dbc584549d137bda3cb0834fb812318713e0ac3667535e9f1c3ee305"
       },
       "comparison": {

@@ -123,7 +123,7 @@
       }
     },
     "dive/foundation-models/training-budget/update/2026-12-08/13": {
-      "source_sha256": "358d77cc2568cbb6ec292703b22a5fb166bc3d004e21befb1bea1af64c8b349b",
+      "source_sha256": "aa7ddf06317ab5cca25411249a7dc8545b8894daa870cc8bd5c56141afc675df",
       "reviewed": true,
       "fields": {
         "summary": "Add function-coordinate displacement forecasting and compare it with scalar curve extrapolation. Preserve the several-TB logit burden and the local CPU arithmetic boundary."

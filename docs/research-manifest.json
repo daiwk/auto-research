@@ -15258,8 +15258,8 @@
         }
       },
       "method_source_sha256": "4a87c7d6e35025ab658f5b11b94dcc551b0518add864bf9fe8e02a37973a4b9c",
-      "readme_sha256": "3cc91b621a3ec43f7cb6d541f891a7bb184fc929a7e6208fd9303e37baa87eea",
-      "english_readme_sha256": "6a35d73d1bcb54bef901ee730d332fc82c458e8fa55824ddc5be736c7bbd75cb",
+      "readme_sha256": "5d721e2716b78c095923f18c19c7c6ee1e6b0dcc6ac4b51bf7bd796817ef018d",
+      "english_readme_sha256": "c4538f282eafc724b6a67fa7f2625f39b250170300b9734d4ef725181fd95de5",
       "summary": "对齐函数坐标的整矩阵距离定历史权重，固定困惑度后从当前目标位移外推每个样本终点分布。本地只执行式(1)–(3)，无探针、真实模型或池内选参。"
     },
     {

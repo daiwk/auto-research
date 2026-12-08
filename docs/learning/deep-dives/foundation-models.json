@@ -2212,7 +2212,7 @@
           ],
           "summary": "补入函数坐标剩余位移估计，与标量训练曲线外推对照。保留数 TB历史 logits 负担与 CPU 算术边界。",
           "source_revisions": {
-            "foundation-models:function-coordinate-forecast": "3cc91b621a3ec43f7cb6d541f891a7bb184fc929a7e6208fd9303e37baa87eea",
+            "foundation-models:function-coordinate-forecast": "5d721e2716b78c095923f18c19c7c6ee1e6b0dcc6ac4b51bf7bd796817ef018d",
             "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b"
           }
         }
