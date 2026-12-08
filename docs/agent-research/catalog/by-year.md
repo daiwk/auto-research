@@ -5,6 +5,7 @@
 ## 2026
 
 - 2026-12 · [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../mini-frontier-lab/README.md)（`mini-frontier-lab`）：基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。
+- 2026-12 · [AI Agents Can Self-Govern](../2612.07908-peer-governance/README.md)（`peer-governance`）：论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。
 - 2026-12 · [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../2612.04148-crossirt/README.md)（`crossirt`）：异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。
 - 2026-12 · [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../2612.04061-rankcert/README.md)（`rankcert`）：排行榜中的“通过测试”不一定是语义正确，公开任务还可能受训练污染。给原始通过率加普通误差条，只处理抽样误差，没有处理两个偏差通道。
 - 2026-12 · [Accurate Scientific Dataset Curation with Gemini](../google-deepmind-20261201-scientific-dataset-curation/README.md)（`scientific-dataset-curation`）：科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

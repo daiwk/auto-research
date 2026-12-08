@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-08-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-08",
+  "base_commit": "868eba8a8a1875b3e97746b3dd1310911c04f5e1",
+  "accepted_papers": [
+    "agent-research:peer-governance",
+    "recommendation:shopee-odt",
+    "post-training:react-opsd",
+    "foundation-models:function-coordinate-forecast"
+  ],
+  "review_only_papers": [],
+  "documentation_corrections": [],
+  "groups": [
+    "google",
+    "meta",
+    "other",
+    "root"
+  ],
+  "group_semantics": "Work ownership, separate from fixed author affiliations.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Three December 4 submissions in the December 7 bulletin plus one December 2 industrial submission carried forward from the prior source audit."
+}

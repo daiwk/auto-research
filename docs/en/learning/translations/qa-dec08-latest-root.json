@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:function-coordinate-forecast/endpoint-distribution": {
+      "source_sha256": "424cfccb21cb62ee7556228f09be579c0224db151aee4a90fed76556ab3c178f",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the paper predict beyond a single accuracy value?",
+        "answer": "It predicts the final class distribution for each fixed example. Models with the same accuracy can fail on different examples.",
+        "example": "Getting either of two images right gives 50% accuracy. Per-example distributions distinguish which image is reliably classified."
+      }
+    },
+    "qa/foundation-models:function-coordinate-forecast/transfer-remaining-displacement": {
+      "source_sha256": "a1949cc75432a60c69a9fd5893a9f7ed51acf4e457ce8de119538e6ce293ee87",
+      "reviewed": true,
+      "fields": {
+        "question": "Why average remaining displacements instead of averaging historical endpoints?",
+        "answer": "The displacement estimates what similar runs change after the same stage, while the target keeps its own current coordinate. All examples share one set of weights.",
+        "example": "If the target already favors class A more strongly, adding a displacement preserves the starting difference. Averaging historical endpoints can erase it."
+      }
+    },
+    "qa/foundation-models:function-coordinate-forecast/curve-or-endpoint-distribution": {
+      "source_sha256": "dcfecc62e861c25b01549eda171f7979858dc86c96e4ee6f915808aa9d250953",
+      "reviewed": true,
+      "fields": {
+        "question": "What prediction units do Universal Scaling and function-coordinate forecasting use?",
+        "answer": "Universal Scaling extrapolates scalar curves in a fixed scaling family. Function coordinates forecast an endpoint matrix aligned by examples and classes.",
+        "example": "The first can ask for a 7B run's loss at 60% progress. The second can ask for the tenth image's class distribution at the end."
+      }
+    },
+    "qa/foundation-models:function-coordinate-forecast/perplexity-floor-and-isolation": {
+      "source_sha256": "d88b6c2406f6929f0392179e24965f7cf2f258a8be879230e7084a0893f91bc3",
+      "reviewed": true,
+      "fields": {
+        "question": "What perplexities are feasible with nearest ties, and can the target endpoint choose one?",
+        "answer": "With $k$ nearest ties the minimum is $k$, and the pool size is the maximum. Choose settings using completed runs and hold out the target endpoint.",
+        "example": "For distances 0, 0 and 3, the zero-temperature limit gives equal half weights to the two nearest runs. P=1 is infeasible."
+      }
+    }
+  }
+}

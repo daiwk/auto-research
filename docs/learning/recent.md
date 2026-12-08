@@ -69,9 +69,221 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5490 个问题 · 1370 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5506 个问题 · 1374 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？ 共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。 教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-react-opsd-2377822e" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-7951a54754e9aa6f">学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与数据隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-7951a54754e9aa6f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 CARE-OPD 和 ReActOPSD 都使用后见反馈，它们分别选择什么？ CARE-OPD 选供学生重新采样的历史回放轮次。ReActOPSD 选择已采样响应的教师局部提示；教师重打分原响应，实际动作不会在事后被替换。 教学例：发现一次取物失败后，回放方法可以选择这轮给学生重新生成。ReActOPSD 在这一轮的历史响应含反思标记时可给教师添加提示，学生原轨迹不动。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-2aee6e0e6bfb5f9b">CARE-OPD 和 ReActOPSD 都使用后见反馈，它们分别选择什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CARE-OPD 选供学生重新采样的历史回放轮次。ReActOPSD 选择已采样响应的教师局部提示；教师重打分原响应，实际动作不会在事后被替换。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：发现一次取物失败后，回放方法可以选择这轮给学生重新生成。ReActOPSD 在这一轮的历史响应含反思标记时可给教师添加提示，学生原轨迹不动。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式与数据隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-2aee6e0e6bfb5f9b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 响应没有反思标记时，第二阶段的 token 蒸馏是否被关闭？ 仍会蒸馏。标记与有效性检查控制新增的教师局部提示。教师仍可用静态技能取分，所有有效响应 token 再根据教师和学生的分差确定权重。 教学例：某次动作无标记，但静态任务说明提高了教师对已采样动作的分数，该动作 token 仍可获得较大的蒸馏权重。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c815ea991e49f430">响应没有反思标记时，第二阶段的 token 蒸馏是否被关闭？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>仍会蒸馏。标记与有效性检查控制新增的教师局部提示。教师仍可用静态技能取分，所有有效响应 token 再根据教师和学生的分差确定权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某次动作无标记，但静态任务说明提高了教师对已采样动作的分数，该动作 token 仍可获得较大的蒸馏权重。</p>
+<p class="ar-learning-sources">依据：核心公式与数据隔离、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-c815ea991e49f430">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 怎么用有限差分检验 Eq.7 的停止梯度含义？ 先在基点计算置信门，再用这组固定权重比较扰动前后的损失。每个有效位置对学生对数概率的偏导是负权重除以有效 token 数。重新算门会把门的变化也混进数值导数。 教学例：三个有效 token 中某个的门权重为 0.6，学生对数概率增加一个很小的量，该位置贡献的损失变化约为增量乘以 -0.2。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c9fe011e489c74b4">怎么用有限差分检验 Eq.7 的停止梯度含义？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先在基点计算置信门，再用这组固定权重比较扰动前后的损失。每个有效位置对学生对数概率的偏导是负权重除以有效 token 数。重新算门会把门的变化也混进数值导数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三个有效 token 中某个的门权重为 0.6，学生对数概率增加一个很小的量，该位置贡献的损失变化约为增量乘以 -0.2。</p>
+<p class="ar-learning-sources">依据：核心公式与数据隔离、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-c9fe011e489c74b4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 为什么平均历史的剩余位移，而非直接平均它们的终点？ 剩余位移估计相近运行在同一训练阶段之后怎么变化，起点仍用目标自己的坐标。一组权重应用于全部样本。 目标某类别行已比两个历史运行更偏向类别 A。加剩余位移保留这个起始差异，直接平均历史终点可能消除它。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-df0b0adf35d8f72f">为什么平均历史的剩余位移，而非直接平均它们的终点？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>剩余位移估计相近运行在同一训练阶段之后怎么变化，起点仍用目标自己的坐标。一组权重应用于全部样本。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标某类别行已比两个历史运行更偏向类别 A。加剩余位移保留这个起始差异，直接平均历史终点可能消除它。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-df0b0adf35d8f72f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 最近历史运行出现并列时，有哪些困惑度可选，目标终点能否用来选？ 若有 $k$ 个最近并列，最低可达 $k$，最高为池大小。选参只用已完成池，目标终点留出。 距离为 0、0、3 时，零温度极限各给前两条 0.5。指定 P=1 不可行，不能以读入未知终点解决。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-329e38873b386be7">最近历史运行出现并列时，有哪些困惑度可选，目标终点能否用来选？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>若有 $k$ 个最近并列，最低可达 $k$，最高为池大小。选参只用已完成池，目标终点留出。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>距离为 0、0、3 时，零温度极限各给前两条 0.5。指定 P=1 不可行，不能以读入未知终点解决。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-329e38873b386be7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 论文的预测目标包括哪些信息，为什么单个准确率不能替代它？ 目标是固定样本上每行最终类别分布。同分的两个模型可能错在不同样本，单个准确率丢失了这些区别。 两张图中猜对任意一张都是 50%。逐样本分布能区分究竟是第一张图可靠还是第二张图可靠。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-function-coordinate-forecast-002d8482" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-58d756ea521c4e76">论文的预测目标包括哪些信息，为什么单个准确率不能替代它？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>目标是固定样本上每行最终类别分布。同分的两个模型可能错在不同样本，单个准确率丢失了这些区别。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两张图中猜对任意一张都是 50%。逐样本分布能区分究竟是第一张图可靠还是第二张图可靠。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-58d756ea521c4e76">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 Universal Scaling 和函数坐标预测分别在哪个单位上外推？ Universal Scaling 外推给定尺度族的标量轨迹。函数坐标预测在对齐样本与类别的矩阵上外推终点。 前者可问 7B 模型在 60% 步数时的损失，后者可问训练结束时第十张图的类别分布。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7c0fa2eec6aff18c">Universal Scaling 和函数坐标预测分别在哪个单位上外推？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Universal Scaling 外推给定尺度族的标量轨迹。函数坐标预测在对齐样本与类别的矩阵上外推终点。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>前者可问 7B 模型在 60% 步数时的损失，后者可问训练结束时第十张图的类别分布。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-7c0fa2eec6aff18c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:peer-governance" data-paper-title="AI Agents Can Self-Govern" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="AI Agents Can Self-Govern Agent Google DeepMind 2026-12-04 论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。普通提案使用三票多数。更改关键词规则时需要五票超级多数。论文分别比较由同行或独立成员担任陪审，以及是否配备专职审查者。 完整多 Agent 实验成本过高，不复现（审查 DONE）。三种子 CPU 诊断使用固定布尔选票，种子仅重排合成陪审标识。CPU L1 离线计票。给定已分派的固定陪审团，复现两套票数门槛和提案期限。完整多 Agent 实验成本过高，不复现（审查 DONE）。ballot_outcome 接收提案类别、已分派陪审团、相对提案创建时刻的选票时间和观察时点。已在期限内获足够票的提案在到期后仍返回 approved。若剩余未投席位全赞成也达不到门槛，返回 threshold_unreachable，这是本地数学读数。pending 和 expired 则区分未决提案是否已到期。选票使用合成标识和布尔值。  Harness与自进化 规则纠错与人工治理 Agent 运行流程与自进化：改的是哪一层 Agent Gym 的专家审批与本文的陪审裁决各授权什么？ Agent Gym 让专家批准以后可重复应用的纠错规则。本文由人规定机构权限，陪审团在这套规则下对单件提案投票。 教学例：专家批准所有发票都按某规则补充字段。陪审团则审议是否撤回某一条库记录。批准一条规则不等于某件提案达到票数。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a9701c4e176ab1ae">Agent Gym 的专家审批与本文的陪审裁决各授权什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Apeer-governance">AI Agents Can Self-Govern</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Agent Gym 让专家批准以后可重复应用的纠错规则。本文由人规定机构权限，陪审团在这套规则下对单件提案投票。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：专家批准所有发票都按某规则补充字段。陪审团则审议是否撤回某一条库记录。批准一条规则不等于某件提案达到票数。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07908v1">原论文</a> · <a href="../../agent-research/2612.07908-peer-governance/">实现解读</a> · <a href="#qa-a9701c4e176ab1ae">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:peer-governance" data-paper-title="AI Agents Can Self-Govern" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="AI Agents Can Self-Govern Agent Google DeepMind 2026-12-04 论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。普通提案使用三票多数。更改关键词规则时需要五票超级多数。论文分别比较由同行或独立成员担任陪审，以及是否配备专职审查者。 完整多 Agent 实验成本过高，不复现（审查 DONE）。三种子 CPU 诊断使用固定布尔选票，种子仅重排合成陪审标识。CPU L1 离线计票。给定已分派的固定陪审团，复现两套票数门槛和提案期限。完整多 Agent 实验成本过高，不复现（审查 DONE）。ballot_outcome 接收提案类别、已分派陪审团、相对提案创建时刻的选票时间和观察时点。已在期限内获足够票的提案在到期后仍返回 approved。若剩余未投席位全赞成也达不到门槛，返回 threshold_unreachable，这是本地数学读数。pending 和 expired 则区分未决提案是否已到期。选票使用合成标识和布尔值。  Harness与自进化 规则纠错与人工治理 Agent 运行流程与自进化：改的是哪一层 普通提案和关键词规则变更分别需要多少赞成票？ 撤回、制裁和赦免用五席三票，规则变更用七席五票。计算以规定席位为准，缺席不缩小通过门槛。 教学例：普通提案收到三张赞成票时可达到门槛，七席规则变更即使收到四张赞成票也仍未通过。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-peer-governance-91c6ff9e" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b293c6a5b9b55d5a">普通提案和关键词规则变更分别需要多少赞成票？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Apeer-governance">AI Agents Can Self-Govern</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>撤回、制裁和赦免用五席三票，规则变更用七席五票。计算以规定席位为准，缺席不缩小通过门槛。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：普通提案收到三张赞成票时可达到门槛，七席规则变更即使收到四张赞成票也仍未通过。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心规则；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07908v1">原论文</a> · <a href="../../agent-research/2612.07908-peer-governance/">实现解读</a> · <a href="#qa-b293c6a5b9b55d5a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:peer-governance" data-paper-title="AI Agents Can Self-Govern" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="AI Agents Can Self-Govern Agent Google DeepMind 2026-12-04 论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。普通提案使用三票多数。更改关键词规则时需要五票超级多数。论文分别比较由同行或独立成员担任陪审，以及是否配备专职审查者。 完整多 Agent 实验成本过高，不复现（审查 DONE）。三种子 CPU 诊断使用固定布尔选票，种子仅重排合成陪审标识。CPU L1 离线计票。给定已分派的固定陪审团，复现两套票数门槛和提案期限。完整多 Agent 实验成本过高，不复现（审查 DONE）。ballot_outcome 接收提案类别、已分派陪审团、相对提案创建时刻的选票时间和观察时点。已在期限内获足够票的提案在到期后仍返回 approved。若剩余未投席位全赞成也达不到门槛，返回 threshold_unreachable，这是本地数学读数。pending 和 expired 则区分未决提案是否已到期。选票使用合成标识和布尔值。  Harness与自进化 规则纠错与人工治理 Agent 运行流程与自进化：改的是哪一层 600 秒到期会如何影响未决提案和已经通过的提案？ 到期只结束仍未决的提案。本地计票接受创建满 600 秒前投出的有效票，已经凑足门槛的结果在到期后仍为通过。 教学例：五席普通提案在 599 秒时收到第三张有效赞成票，600 秒查看仍为通过。只收到两张时，到 600 秒则为到期。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-6325889dd66ca060">600 秒到期会如何影响未决提案和已经通过的提案？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Apeer-governance">AI Agents Can Self-Govern</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>到期只结束仍未决的提案。本地计票接受创建满 600 秒前投出的有效票，已经凑足门槛的结果在到期后仍为通过。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：五席普通提案在 599 秒时收到第三张有效赞成票，600 秒查看仍为通过。只收到两张时，到 600 秒则为到期。</p>
+<p class="ar-learning-sources">依据：核心规则、固定陪审团的计票；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07908v1">原论文</a> · <a href="../../agent-research/2612.07908-peer-governance/">实现解读</a> · <a href="#qa-6325889dd66ca060">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:peer-governance" data-paper-title="AI Agents Can Self-Govern" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="AI Agents Can Self-Govern Agent Google DeepMind 2026-12-04 论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。普通提案使用三票多数。更改关键词规则时需要五票超级多数。论文分别比较由同行或独立成员担任陪审，以及是否配备专职审查者。 完整多 Agent 实验成本过高，不复现（审查 DONE）。三种子 CPU 诊断使用固定布尔选票，种子仅重排合成陪审标识。CPU L1 离线计票。给定已分派的固定陪审团，复现两套票数门槛和提案期限。完整多 Agent 实验成本过高，不复现（审查 DONE）。ballot_outcome 接收提案类别、已分派陪审团、相对提案创建时刻的选票时间和观察时点。已在期限内获足够票的提案在到期后仍返回 approved。若剩余未投席位全赞成也达不到门槛，返回 threshold_unreachable，这是本地数学读数。pending 和 expired 则区分未决提案是否已到期。选票使用合成标识和布尔值。  Harness与自进化 规则纠错与人工治理 Agent 运行流程与自进化：改的是哪一层 实现固定陪审团计票时，怎样防止重复选票或当事人把票数抬高？ 确认陪审席位唯一且排除当事人，每位入席成员只计一张规定时窗内的布尔票。组件验证输入，不负责抽签、人员替换或判断证据。 教学例：成员 A、B 各投赞成票后，第三条记录又来自 A，计票输入无效。提案人出现在陪审名单也应在计票前被识别。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7a219876eace532e">实现固定陪审团计票时，怎样防止重复选票或当事人把票数抬高？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Apeer-governance">AI Agents Can Self-Govern</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>确认陪审席位唯一且排除当事人，每位入席成员只计一张规定时窗内的布尔票。组件验证输入，不负责抽签、人员替换或判断证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：成员 A、B 各投赞成票后，第三条记录又来自 A，计票输入无效。提案人出现在陪审名单也应在计票前被识别。</p>
+<p class="ar-learning-sources">依据：固定陪审团的计票、结果与复现边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07908v1">原论文</a> · <a href="../../agent-research/2612.07908-peer-governance/">实现解读</a> · <a href="#qa-7a219876eace532e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 SORT-Gen 缩小候选搜索与 ODT 删除候选 K/V 有何区别？ SORT-Gen 的多目标队列影响哪些项可以竞争下一位置。ODT 仍可让所有剩余项产生查询，只改变它们去哪里读信息。可行性掩码还在另一步决定可选项。 教学例：若 300 个候选有 15 个进队首，则队列缩小了被评分集合。如果保留 300 个查询，但它们都只看 5 个已选/稳定上下文槽，这是缩小注意力支持集合。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-25e251abd5bc148b">SORT-Gen 缩小候选搜索与 ODT 删除候选 K/V 有何区别？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SORT-Gen 的多目标队列影响哪些项可以竞争下一位置。ODT 仍可让所有剩余项产生查询，只改变它们去哪里读信息。可行性掩码还在另一步决定可选项。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若 300 个候选有 15 个进队首，则队列缩小了被评分集合。如果保留 300 个查询，但它们都只看 5 个已选/稳定上下文槽，这是缩小注意力支持集合。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-25e251abd5bc148b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 把 vanilla 注意力的自环贡献相减，就得到 ODT 吗？ 还需重新归一化。原权重分母含候选 self logit，ODT 的分母只含共享上下文。候选输入仍会通过残差。 教学例：上下文两个未归一化权重为 2、1，自环为 6。vanilla 删除最后一项后只余 2/9、1/9；ODT 使用 2/3、1/3。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-040dd905d8d1cb82">把 vanilla 注意力的自环贡献相减，就得到 ODT 吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>还需重新归一化。原权重分母含候选 self logit，ODT 的分母只含共享上下文。候选输入仍会通过残差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：上下文两个未归一化权重为 2、1，自环为 6。vanilla 删除最后一项后只余 2/9、1/9；ODT 使用 2/3、1/3。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-040dd905d8d1cb82">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 实现时如何处理首轮无上下文及下一轮的缓存？ 前缀为空时注意力分支直接返回零，避免在空轴归一化。上游选中后只把一个已投影 K/V 槽追加到缓存，用于下一轮查询。 教学例：首轮只有候选，所有注意力输出为零；选中商品 A 后，各候选对唯一上下文槽的权重都为 1，读取 A 的 value。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9f6b645e9680758a">实现时如何处理首轮无上下文及下一轮的缓存？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前缀为空时注意力分支直接返回零，避免在空轴归一化。上游选中后只把一个已投影 K/V 槽追加到缓存，用于下一轮查询。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：首轮只有候选，所有注意力输出为零；选中商品 A 后，各候选对唯一上下文槽的权重都为 1，读取 A 的 value。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-9f6b645e9680758a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 ODT 深层为什么保留每个候选的查询，却移除了候选 K/V？ 每个候选仍需根据自身状态从共享前缀读出不同信息。移除候选 K/V 会同时消除候选自环和未选候选的 K/V 投影；自身特征还经残差和逐项路径传递。 教学例：露营帐篷与头灯分别查询已选的睡袋，两者对同一前缀可读出不同特征，二者都不需要额外读自己的 K/V。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-shopee-odt-9e207be1" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-14a19d5117a3c03b">ODT 深层为什么保留每个候选的查询，却移除了候选 K/V？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个候选仍需根据自身状态从共享前缀读出不同信息。移除候选 K/V 会同时消除候选自环和未选候选的 K/V 投影；自身特征还经残差和逐项路径传递。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：露营帐篷与头灯分别查询已选的睡袋，两者对同一前缀可读出不同特征，二者都不需要额外读自己的 K/V。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-14a19d5117a3c03b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 怎样处理越低越好的损失和未提交的第二次试验？ 以基线与前沿的顺序确定方向。低优任务向下逼近前沿，达到或低于前沿才通过；第二次无有效提交则计零分和失败，仍保留在两次试验的分母。 教学例：基线损失 4、前沿 2。第一次损失为 2、第二次没有有效提交，则分数 0.5、pass@1 为 0.5、pass@2 为 1。 2026-12-07">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
 <p class="ar-learning-level">核心机制</p>

@@ -316,7 +316,8 @@
         "agent-research:habitats",
         "agent-research:apex-prompt",
         "agent-research:x-harness",
-        "agent-research:mini-frontier-lab"
+        "agent-research:mini-frontier-lab",
+        "agent-research:peer-governance"
       ]
     },
     {

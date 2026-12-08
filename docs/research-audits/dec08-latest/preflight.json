@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-08-latest-and-official-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "peer-governance": {
+      "domain": "agent-research",
+      "module": "agent_research/peer_governance.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "shopee-odt": {
+      "domain": "recommendation",
+      "module": "reproductions/shopee_odt_components.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "react-opsd": {
+      "domain": "post-training",
+      "module": "post_training/react_opsd.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "function-coordinate-forecast": {
+      "domain": "foundation-models",
+      "module": "foundation_models/function_coordinate_forecast.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    }
+  },
+  "scope": "Four local CPU controls: authorized-participant vote tally, cached-context attention, fixed-token distillation arithmetic, and function-coordinate endpoint transfer."
+}

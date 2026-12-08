@@ -2534,6 +2534,17 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:peer-governance",
+          "position": "把共享库个案分给固定陪审团，普通提案与关键词规则各有明确通过门槛和期限。",
+          "tradeoff": "Agent Gym 将可复用规则的批准交给领域专家，再由纠错层执行。陪审机制只裁决当前提案，票数合同的正确性不说明证据或判断可靠。",
+          "sections": [
+            "背景与主要改动",
+            "核心规则",
+            "固定陪审团的计票",
+            "同主题比较"
+          ]
         }
       ],
       "analysis": [
@@ -2892,6 +2903,14 @@
           "papers": [
             "agent-research:mini-frontier-lab",
             "agent-research:rsi-dojo"
+          ]
+        },
+        {
+          "title": "授权可复用规则与裁决单个提案",
+          "body": "Agent Gym 把条件规则的数据核验和人工准入放在纠错层更新之前。本文让人预置权限与治理规则，由排除当事人的陪审团决定一次提案。个案到期不撤销已经通过的裁决。本地不能用计票替代人员分派、证据核验或审计；作者观察的群体行为需要另一类实验。",
+          "papers": [
+            "agent-research:peer-governance",
+            "agent-research:agent-gym"
           ]
         }
       ],
@@ -3340,9 +3359,19 @@
             "agent-research:mini-frontier-lab",
             "agent-research:rsi-dojo"
           ]
+        },
+        {
+          "id": "cross-dec08-peer-governance",
+          "question": "Agent Gym 的专家审批与本文的陪审裁决各授权什么？",
+          "answer": "Agent Gym 让专家批准以后可重复应用的纠错规则。本文由人规定机构权限，陪审团在这套规则下对单件提案投票。",
+          "example": "教学例：专家批准所有发票都按某规则补充字段。陪审团则审议是否撤回某一条库记录。批准一条规则不等于某件提案达到票数。",
+          "papers": [
+            "agent-research:peer-governance",
+            "agent-research:agent-gym"
+          ]
         }
       ],
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "reviewed_papers": [
         "agent-research:verified-quantum-wiki",
         "agent-research:rsi-opt",
@@ -3431,7 +3460,8 @@
         "agent-research:habitats",
         "agent-research:apex-prompt",
         "agent-research:x-harness",
-        "agent-research:mini-frontier-lab"
+        "agent-research:mini-frontier-lab",
+        "agent-research:peer-governance"
       ],
       "updates": [
         {
@@ -4049,6 +4079,22 @@
             "agent-research:rsi-dojo": "1c2002f37bff7605daafbba59d4f50739774b81f63deb541620ccd392ce7f5db"
           },
           "summary": "新增 Mini-Frontier-Lab，区分跨阶段依赖的既有 Agent 评估与 RSI-Dojo 对轨迹的筛选及 Agent 微调。仅新增 CPU L1 算术核，完整基准成本过高不复现（审查 DONE）。"
+        },
+        {
+          "date": "2026-12-08",
+          "papers": [
+            "agent-research:peer-governance",
+            "agent-research:agent-gym"
+          ],
+          "source_revisions": {
+            "agent-research:peer-governance": "72f6f7293ca9bf71a476e58ee8e7be67ba85ee6747055cf509e8664a077707a0",
+            "agent-research:agent-gym": "f41a43a7de90bce7407709824b193c929bb3e7d33064e60c8187aac852974de3"
+          },
+          "english_source_revisions": {
+            "agent-research:peer-governance": "56ffdf91251f53b0ecde3d59d85fd7120b2c561fd189d866f88e540510f474c7",
+            "agent-research:agent-gym": "d7139e94405a6fb2e9fb49970d6f2153bf919f6864ab320f37d56963c36a6aef"
+          },
+          "summary": "补入共享库投票的固定门槛及期限，与 Agent Gym 的可复用规则人工准入对照。局部 CPU 计票和完整多 Agent 治理证据分开。"
         }
       ]
     },

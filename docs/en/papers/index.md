@@ -4,20 +4,23 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1370 entries from the shared research manifest. English write-ups available: 1370.
+The catalog lists 1374 entries from the shared research manifest. English write-ups available: 1374.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 359 catalog entries, 359 English write-ups
-- [Foundation models](foundation-models.md): 291 catalog entries, 291 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 360 catalog entries, 360 English write-ups
+- [Foundation models](foundation-models.md): 292 catalog entries, 292 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
-- [LLM post-training](post-training.md): 314 catalog entries, 314 English write-ups
-- [Agents](agent-research.md): 353 catalog entries, 353 English write-ups
+- [LLM post-training](post-training.md): 315 catalog entries, 315 English write-ups
+- [Agents](agent-research.md): 354 catalog entries, 354 English write-ups
 
 ## Read in English
 
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../agent-research/mini-frontier-lab/README-en.md)
+- [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../post-training/2612.07712-react-opsd/README-en.md)
+- [Predicting Final Model Behavior with Function Coordinates is Feasible](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md)
+- [AI Agents Can Self-Govern](../../agent-research/2612.07908-peer-governance/README-en.md)
 - [Not Every Token Deserves Softmax](../../foundation-models/2612.06276-ark-attention/README-en.md)
 - [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README-en.md)
 - [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../foundation-models/2612.04321-unwrite/README-en.md)
@@ -26,6 +29,7 @@ The catalog lists 1370 entries from the shared research manifest. English write-
 - [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../recommendation-components/2612.03806-real-labeling/README-en.md)
 - [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../recommendation-components/2612.04106-job-person-multitask/README-en.md)
 - [Gemini 4 Audio (Live, Live Translate)](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README-en.md)
+- [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](../../recommendation-components/2612.04447-shopee-odt/README-en.md)
 - [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../agent-research/2612.04148-crossirt/README-en.md)
 - [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../recommendation-components/2612.00834-moira/README-en.md)
 - [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../recommendation-components/2612.01571-rada/README-en.md)

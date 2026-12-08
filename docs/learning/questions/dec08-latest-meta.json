@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:shopee-odt": {
+      "questions": [
+        {
+          "id": "deep-kv-versus-query",
+          "level": "basics",
+          "question": "ODT 深层为什么保留每个候选的查询，却移除了候选 K/V？",
+          "answer": "每个候选仍需根据自身状态从共享前缀读出不同信息。移除候选 K/V 会同时消除候选自环和未选候选的 K/V 投影；自身特征还经残差和逐项路径传递。",
+          "example": "教学例：露营帐篷与头灯分别查询已选的睡袋，两者对同一前缀可读出不同特征，二者都不需要额外读自己的 K/V。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "normalize-after-self-loop",
+          "level": "mechanism",
+          "question": "把 vanilla 注意力的自环贡献相减，就得到 ODT 吗？",
+          "answer": "还需重新归一化。原权重分母含候选 self logit，ODT 的分母只含共享上下文。候选输入仍会通过残差。",
+          "example": "教学例：上下文两个未归一化权重为 2、1，自环为 6。vanilla 删除最后一项后只余 2/9、1/9；ODT 使用 2/3、1/3。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "search-and-support",
+          "level": "comparison",
+          "question": "SORT-Gen 缩小候选搜索与 ODT 删除候选 K/V 有何区别？",
+          "answer": "SORT-Gen 的多目标队列影响哪些项可以竞争下一位置。ODT 仍可让所有剩余项产生查询，只改变它们去哪里读信息。可行性掩码还在另一步决定可选项。",
+          "example": "教学例：若 300 个候选有 15 个进队首，则队列缩小了被评分集合。如果保留 300 个查询，但它们都只看 5 个已选/稳定上下文槽，这是缩小注意力支持集合。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "empty-prefix-cache",
+          "level": "implementation",
+          "question": "实现时如何处理首轮无上下文及下一轮的缓存？",
+          "answer": "前缀为空时注意力分支直接返回零，避免在空轴归一化。上游选中后只把一个已投影 K/V 槽追加到缓存，用于下一轮查询。",
+          "example": "教学例：首轮只有候选，所有注意力输出为零；选中商品 A 后，各候选对唯一上下文槽的权重都为 1，读取 A 的 value。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-08"
+        }
+      ]
+    }
+  }
+}

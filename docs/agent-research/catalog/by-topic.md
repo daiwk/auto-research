@@ -690,6 +690,7 @@
 
 ### 安全与权限边界
 
+- [AI Agents Can Self-Govern](../2612.07908-peer-governance/README.md)（`peer-governance`）：论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。
 - [LLM Agent Authorization Across Context Compaction](../2611.32194-compaction-authorization/README.md)（`compaction-authorization`）：request-derived authorizer假定request slot是用户所说，压缩却可能把模型对用户、工具和注入文本的转述放回user角色。更强的摘要器不能凭字面区分格式一致的真/伪记录。
 
 ### 主动评测与性能估计

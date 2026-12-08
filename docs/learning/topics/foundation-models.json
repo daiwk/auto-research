@@ -181,7 +181,8 @@
         "foundation-models:stablekl",
         "foundation-models:udvr",
         "foundation-models:universal-scaling",
-        "foundation-models:mobilellm-r2"
+        "foundation-models:mobilellm-r2",
+        "foundation-models:function-coordinate-forecast"
       ]
     },
     {

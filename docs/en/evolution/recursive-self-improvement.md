@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: 341e44775f257b4d1a516287e2955f15b53b037e013c2c35aebff80faf4e8304 -->
+<!-- source-sha256: 43b90332825849fd2dfeddf11eabc7ef96f78b812c87952a7f8870c91464e548 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 

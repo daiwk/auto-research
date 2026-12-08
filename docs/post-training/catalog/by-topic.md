@@ -58,6 +58,7 @@
 
 ### on-policy / context 蒸馏
 
+- [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../2612.07712-react-opsd/README.md)（`react-opsd`）：学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。
 - [Decoupled Visual On-Policy Self-Distillation](../2611.40583-add-opd/README.md)（`add-opd`）：视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。
 - [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](../2611.36016-abstention-opsd/README.md)（`abstention-opsd`）：推理模型可能已经在思维链里发现缺失前提，却继续编造假设并给确定答案。本文不新增事实，而让学生在自身实际访问的prefix上，向一份冻结、加了对称“可答就答、不可答就弃答”提示的自身教师做反向KL。
 - [The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop](../2611.32452-elpsd/README.md)（`elpsd`）：最后一轮向自己的冻结拷贝蒸馏，在初始化时loss和梯度都为0。ELPSD不换成外部教师或给参考答案，而把冻结初始模型的第一轮和最后一轮读数沿差异方向外推，形成高于最后一轮的target。

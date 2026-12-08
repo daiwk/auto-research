@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 预训练与数据 | [Predicting Final Model Behavior with Function Coordinates is Feasible](2612.07984-function-coordinate-forecast/README.md) | Georgia Institute of Technology，2026-12-04 | [原作者入口](https://github.com/gstoica27/PredictingModelBehavior/tree/bcc98a490cdac1a74c5b03e11994745d3f06da9e)；Public author repository with estimator notebook, probe code, and fixed run list. The MIT code license excludes external checkpoints and ImageNet data. | `function-coordinate-forecast`：仅低成本组件，完整实验不复现 |
 | 推理与系统效率 | [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](2612.06029-grid-masked-decoding/README.md) | Technion – Israel Institute of Technology，2026-12-03 | 未发现官方代码 | `grid-masked-decoding`：仅低成本组件，完整实验不复现 |
 | 注意力与长上下文 | [Not Every Token Deserves Softmax](2612.06276-ark-attention/README.md) | Carnegie Mellon University，2026-12-03 | 未发现官方代码 | `ark-attention`：仅低成本组件，完整实验不复现 |
 | 注意力与长上下文 | [Unwrite: Deleting Records from Linear Attention Memory without Replay](2612.04321-unwrite/README.md) | New York University，2026-12-02 | [原作者入口](https://github.com/yihao-qiao/Unwrite)；Released MIT author source; observed revision 7690c408844eb132aae460dfd0c65280f2156b21. Weights/data not downloaded. | `unwrite`：仅低成本组件，完整实验不复现 |

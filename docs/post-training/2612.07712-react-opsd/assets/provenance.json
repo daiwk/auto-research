@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.07712v1#page=4",
+  "reviewed_version": "v1",
+  "page": 4,
+  "figure": "Figure 3",
+  "caption": "Overview of ReActOPSD.",
+  "full_caption_in_image": true,
+  "image": "paper-figure-01.png",
+  "crop_box_pdf_points": [
+    54,
+    68,
+    558,
+    347
+  ],
+  "render_scale": 3,
+  "source_pdf_sha256": "4d78f59b67e22bc9379dffe636f1aace3fd2480212bf72686e296cb4f166ca3d",
+  "asset_sha256": "6e00a700063ad2bbb9b8cad31e404bb2a787402c9f49afb34b734a5bf8654314",
+  "extraction": "Direct PDF crop with the original figure and complete caption",
+  "visually_verified_on": "2026-12-08",
+  "copyright": "Original authors",
+  "scientific_edits": false
+}

@@ -21,31 +21,31 @@ hide:
 
 <!-- learning-topics:start -->
 
-6 个主题 · 32 个子主题 · 5490 个问题 / 1370 篇论文
+6 个主题 · 32 个子主题 · 5506 个问题 / 1374 篇论文
 
 <div class="ar-learning-topics">
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/recommendation/">搜广推</a></h2>
 <p>从找候选走到排序与展示：学习语义表征、用户知识、长历史、生成式推荐、反馈与服务。</p>
-<p class="ar-learning-topic-meta">7 个子主题 · 1443 问 / 359 篇</p>
+<p class="ar-learning-topic-meta">7 个子主题 · 1447 问 / 360 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/recommendation/retrieval-matching/">候选生成与搜索匹配</a><span>176 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/retrieval-matching/">精读对比</a></span></li>
 <li><a href="paths/recommendation/content-semantic-ids/">语义表征、用户知识与冷启动</a><span>240 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/content-semantic-ids/">精读对比</a></span></li>
 <li><a href="paths/recommendation/history-ranking-backbones/">用户历史与排序骨干</a><span>331 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/history-ranking-backbones/">精读对比</a></span></li>
 <li><a href="paths/recommendation/generative-retrieval-reasoning/">生成式召回与推理推荐</a><span>272 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/generative-retrieval-reasoning/">精读对比</a></span></li>
 <li><a href="paths/recommendation/feedback-multitask-causality/">学习信号、多任务与反馈偏差</a><span>164 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/feedback-multitask-causality/">精读对比</a></span></li>
-<li><a href="paths/recommendation/slates-business-value/">列表与业务控制：重排、出价和长期价值</a><span>164 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/slates-business-value/">精读对比</a></span></li>
+<li><a href="paths/recommendation/slates-business-value/">列表与业务控制：重排、出价和长期价值</a><span>168 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/slates-business-value/">精读对比</a></span></li>
 <li><a href="paths/recommendation/research-serving-loop/">自动研究与高效上线</a><span>96 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/research-serving-loop/">精读对比</a></span></li>
 </ul></details>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/foundation-models/">基础模型</a></h2>
 <p>理解模型怎样读取上下文、分配计算和训练预算，以及压缩、生成与能力评测的取舍。</p>
-<p class="ar-learning-topic-meta">6 个子主题 · 892 问 / 223 篇</p>
+<p class="ar-learning-topic-meta">6 个子主题 · 896 问 / 224 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/foundation-models/context-and-state/">长上下文：注意力、递归状态与记忆</a><span>216 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/context-and-state/">精读对比</a></span></li>
 <li><a href="paths/foundation-models/conditional-compute/">按需计算：专家、弹性深宽与查表记忆</a><span>116 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/conditional-compute/">精读对比</a></span></li>
-<li><a href="paths/foundation-models/training-budget/">训练预算：数据配比、目标与优化器</a><span>164 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/training-budget/">精读对比</a></span></li>
+<li><a href="paths/foundation-models/training-budget/">训练预算：数据配比、目标与优化器</a><span>168 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/training-budget/">精读对比</a></span></li>
 <li><a href="paths/foundation-models/compression-and-cache/">推理压缩：权重、KV 缓存与服务带宽</a><span>180 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/compression-and-cache/">精读对比</a></span></li>
 <li><a href="paths/foundation-models/generation-paths/">生成路径：草稿验证、并行去噪与少步迭代</a><span>80 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/generation-paths/">精读对比</a></span></li>
 <li><a href="paths/foundation-models/evaluation-and-evidence/">能力证据：评测采样、读出与可靠性</a><span>136 问<a class="ar-learning-deep-link" href="deep-dives/foundation-models/evaluation-and-evidence/">精读对比</a></span></li>
@@ -75,25 +75,25 @@ hide:
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/post-training/">LLM 后训练</a></h2>
 <p>先分清反馈来自哪里，再看策略更新、步骤信用、教师监督，以及数据和算力如何分配。</p>
-<p class="ar-learning-topic-meta">6 个子主题 · 1248 问 / 312 篇</p>
+<p class="ar-learning-topic-meta">6 个子主题 · 1252 问 / 313 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/post-training/preference-and-alignment/">偏好与对齐：先看反馈长什么样</a><span>140 问<a class="ar-learning-deep-link" href="deep-dives/post-training/preference-and-alignment/">精读对比</a></span></li>
 <li><a href="paths/post-training/policy-optimization/">策略优化：谁在采样，谁在被更新</a><span>292 问<a class="ar-learning-deep-link" href="deep-dives/post-training/policy-optimization/">精读对比</a></span></li>
 <li><a href="paths/post-training/reward-and-credit/">奖励与信用：正确结果该奖励哪些步骤</a><span>200 问<a class="ar-learning-deep-link" href="deep-dives/post-training/reward-and-credit/">精读对比</a></span></li>
 <li><a href="paths/post-training/student-trajectory-distillation/">轨迹蒸馏：学生、提案与前缀分布</a><span>204 问<a class="ar-learning-deep-link" href="deep-dives/post-training/student-trajectory-distillation/">精读对比</a></span></li>
-<li><a href="paths/post-training/teacher-and-context/">教师与纠错：额外信息何时能帮到学生</a><span>236 问<a class="ar-learning-deep-link" href="deep-dives/post-training/teacher-and-context/">精读对比</a></span></li>
+<li><a href="paths/post-training/teacher-and-context/">教师与纠错：额外信息何时能帮到学生</a><span>240 问<a class="ar-learning-deep-link" href="deep-dives/post-training/teacher-and-context/">精读对比</a></span></li>
 <li><a href="paths/post-training/data-and-budget/">数据与预算：下一份算力花在哪里</a><span>176 问<a class="ar-learning-deep-link" href="deep-dives/post-training/data-and-budget/">精读对比</a></span></li>
 </ul></details>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/agent-research/">Agent</a></h2>
 <p>从下一步行动到完整执行流程：依次学习规划、记忆、工具协作、自进化、训练与独立评测。</p>
-<p class="ar-learning-topic-meta">6 个子主题 · 1421 问 / 355 篇</p>
+<p class="ar-learning-topic-meta">6 个子主题 · 1425 问 / 356 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/agent-research/planning-and-search/">规划与搜索：下一步该做什么</a><span>96 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/planning-and-search/">精读对比</a></span></li>
 <li><a href="paths/agent-research/memory-and-skills/">记忆与技能：让经验可取回、可失效</a><span>276 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/memory-and-skills/">精读对比</a></span></li>
 <li><a href="paths/agent-research/tools-and-collaboration/">工具与协作执行：把计划变成可检查的动作</a><span>221 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/tools-and-collaboration/">精读对比</a></span></li>
-<li><a href="paths/agent-research/harness-and-self-improvement/">运行流程与自进化：改的是哪一层</a><span>352 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/harness-and-self-improvement/">精读对比</a></span></li>
+<li><a href="paths/agent-research/harness-and-self-improvement/">运行流程与自进化：改的是哪一层</a><span>356 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/harness-and-self-improvement/">精读对比</a></span></li>
 <li><a href="paths/agent-research/agent-policy-learning/">交互策略学习：把轨迹反馈变成更新</a><span>236 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/agent-policy-learning/">精读对比</a></span></li>
 <li><a href="paths/agent-research/evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a><span>240 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/evaluation-and-reliability/">精读对比</a></span></li>
 </ul></details>
@@ -109,14 +109,14 @@ hide:
 <!-- learning-recent:start -->
 
 <div class="ar-learning-recent"><ul>
-<li><a href="all/#qa-d43639c578a8b514">怎样处理越低越好的损失和未提交的第二次试验？</a><span>2026-12-07 · mini-frontier-lab</span></li>
-<li><a href="all/#qa-5877d5d6b31f0280">实现前沿计分时，为什么不能给受测 Agent 读校准配方？</a><span>2026-12-07 · mini-frontier-lab</span></li>
-<li><a href="all/#qa-2c34a71ce5cfd3ac">为什么 Frontier score 0.8 仍然可能对应零达标率？</a><span>2026-12-07 · mini-frontier-lab</span></li>
-<li><a href="all/#qa-c734434fa6ffa508">Mini-Frontier-Lab 的跨阶段交接与 RSI-Dojo 的轨迹训练研究有何不同？</a><span>2026-12-07 · mini-frontier-lab</span></li>
-<li><a href="all/#qa-f383ff6d2fa0b981">两个掩码位置之间没有直接注意力边，为什么 GRID 仍可能把它们分到不同轮？</a><span>2026-12-07 · grid-masked-decoding</span></li>
-<li><a href="all/#qa-31de09883999eb96">GRID 怎样兼顾分量断开和整幅 attention 同比缩放？</a><span>2026-12-07 · grid-masked-decoding</span></li>
-<li><a href="all/#qa-a30726f31ec7aaff">高置信 A 与较低置信 B 的耦合超阈值，且 B 是第二阶段唯一候选，代码应返回哪些位置？</a><span>2026-12-07 · grid-masked-decoding</span></li>
-<li><a href="all/#qa-4cde82c4de270de9">dQwen3.5 的双向传播和 GRID 的多跳耦合分别作用于哪个步骤？</a><span>2026-12-07 · grid-masked-decoding</span></li>
+<li><a href="all/#qa-7951a54754e9aa6f">学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？</a><span>2026-12-08 · react-opsd</span></li>
+<li><a href="all/#qa-2aee6e0e6bfb5f9b">CARE-OPD 和 ReActOPSD 都使用后见反馈，它们分别选择什么？</a><span>2026-12-08 · react-opsd</span></li>
+<li><a href="all/#qa-c815ea991e49f430">响应没有反思标记时，第二阶段的 token 蒸馏是否被关闭？</a><span>2026-12-08 · react-opsd</span></li>
+<li><a href="all/#qa-c9fe011e489c74b4">怎么用有限差分检验 Eq.7 的停止梯度含义？</a><span>2026-12-08 · react-opsd</span></li>
+<li><a href="all/#qa-df0b0adf35d8f72f">为什么平均历史的剩余位移，而非直接平均它们的终点？</a><span>2026-12-08 · function-coordinate-forecast</span></li>
+<li><a href="all/#qa-329e38873b386be7">最近历史运行出现并列时，有哪些困惑度可选，目标终点能否用来选？</a><span>2026-12-08 · function-coordinate-forecast</span></li>
+<li><a href="all/#qa-58d756ea521c4e76">论文的预测目标包括哪些信息，为什么单个准确率不能替代它？</a><span>2026-12-08 · function-coordinate-forecast</span></li>
+<li><a href="all/#qa-7c0fa2eec6aff18c">Universal Scaling 和函数坐标预测分别在哪个单位上外推？</a><span>2026-12-08 · function-coordinate-forecast</span></li>
 </ul></div>
 
 <!-- learning-recent:end -->

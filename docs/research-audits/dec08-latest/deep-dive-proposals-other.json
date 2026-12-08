@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:react-opsd",
+      "target_card": "post-training/teacher-and-context",
+      "source_revisions": {
+        "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238",
+        "post-training:care-opd": "206dc50df086fbcd2fe05faf0aee6e046f5f1f64dc81ed226b158e6a78edcc27"
+      },
+      "english_source_revisions": {
+        "post-training:react-opsd": "c66d6baafea190c6b19238ec65f291d8f3abb1a661dedb7eef699f0be3598d59",
+        "post-training:care-opd": "025f44f8e77f36515a2a5f4ecb169317620ff0ef64bd525fea136846c2a7f8f5"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "ReActOPSD 保留已经收集的响应，只有自主标记且检查通过时才给教师添加局部提示，Eq.7 按有效 token 的分差固定门权重。",
+        "tradeoff": "CARE-OPD 让后见教师选回放轮次并对新采样响应蒸馏。ReActOPSD 留住在线交互成本，但通过原轨迹中的标记有条件地改变教师取分。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式与数据隔离",
+          "结果、负控与边界",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "后见反馈可以作用于样本选择或教师条件",
+        "body": "CARE-OPD 用后见执行证据挑哪些历史 turn 应重新交给当前学生，未来证据不能出现在回放前缀。ReActOPSD 的后见证据用于改教师评分条件，学生必须已经独立产生待评分响应；合法提示不替换该动作，未触发决策仍保留静态指导。两者都维持学生视角隔离，但保留不同的互动成本和数值目标。",
+        "papers": [
+          "post-training:react-opsd",
+          "post-training:care-opd"
+        ]
+      },
+      "question": {
+        "id": "cross-dec08-react-opsd",
+        "question": "把教师的后见提示交给学生用来回放同一轮，会保留这两种方法的因果顺序吗？",
+        "answer": "会破坏两种隔离。CARE-OPD 的学生只有保留的原前缀；ReActOPSD 的学生先独立收集轨迹，后见提示只用于教师重打分。",
+        "example": "教学例：一次开门失败后才获知备用路径。训练时可用失败信息选回放轮次或给教师评分参考，不能把备用路径作为当时学生的观察。",
+        "papers": [
+          "post-training:react-opsd",
+          "post-training:care-opd"
+        ]
+      },
+      "update": {
+        "date": "2026-12-08",
+        "papers": [
+          "post-training:react-opsd",
+          "post-training:care-opd"
+        ],
+        "source_revisions": {
+          "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238",
+          "post-training:care-opd": "206dc50df086fbcd2fe05faf0aee6e046f5f1f64dc81ed226b158e6a78edcc27"
+        },
+        "english_source_revisions": {
+          "post-training:react-opsd": "c66d6baafea190c6b19238ec65f291d8f3abb1a661dedb7eef699f0be3598d59",
+          "post-training:care-opd": "025f44f8e77f36515a2a5f4ecb169317620ff0ef64bd525fea136846c2a7f8f5"
+        },
+        "summary": "补入 ReActOPSD 的反思标记提示路由与 Eq.7 数值诊断，对照 CARE-OPD 的后见回放与当前学生重采样。"
+      },
+      "english": {
+        "comparison": {
+          "position": "ReActOPSD retains collected responses. Only an autonomous marker and a valid hint augment the teacher context. Equation 7 weights valid tokens by a detached gate derived from their score gap.",
+          "tradeoff": "CARE-OPD uses a hindsight teacher to select replay turns and distills newly sampled responses. ReActOPSD keeps on-policy interaction and modifies teacher scoring when eligible markers occur."
+        },
+        "analysis": {
+          "title": "Hindsight can select samples or condition the teacher",
+          "body": "CARE-OPD uses later execution evidence to choose historical turns for the current student, keeping that evidence out of the replayed prefix. ReActOPSD uses hindsight to change the teacher's scoring context after the student has produced the response independently. A legal hint does not replace the action, and untriggered decisions still get static guidance. Both isolate the student view, with different interaction costs and numeric objectives."
+        },
+        "question": {
+          "question": "Would giving the teacher's hindsight hint to the student before replay preserve the causal ordering of either method?",
+          "answer": "It would break both isolation rules. The CARE-OPD student receives the retained original prefix. The ReActOPSD student first collects its own trajectory and hindsight hints are used only for teacher rescoring.",
+          "example": "Teaching example: a route is learned only after a failed attempt to open a door. Training can use that information to select a replay turn or guide teacher scoring. It was unavailable as part of the student's original observation."
+        },
+        "update": "Add ReActOPSD's marker-conditioned local teacher hint and Eq. 7 diagnostic, contrasting these with CARE-OPD's hindsight replay and resampling by the current student."
+      }
+    }
+  ]
+}

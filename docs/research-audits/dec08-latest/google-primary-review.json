@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "base_commit": "868eba8a8a1875b3e97746b3dd1310911c04f5e1",
+  "scope": "Bounded Google official Google Research blog, NeurIPS program, DeepMind research site and official arXiv sources. Selected one defensive method with terminal full-campaign cost assessment.",
+  "window": {
+    "metadata_overlap_start_utc": "2026-11-27T00:00:00Z",
+    "incremental_focus": "December 7–8, 2026",
+    "review_watermark_unchanged": "2026-11-15"
+  },
+  "sources": [
+    {
+      "url": "https://research.google/blog/2026/12/",
+      "result": "Visible dated posts are December 4 Commitment Tuning (already cataloged) and December 3 MedGemma 2 (release track)."
+    },
+    {
+      "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/",
+      "result": "Booth and spotlight program linked topics; scheduling timestamps are not paper publication dates."
+    },
+    {
+      "url": "https://deepmind.google/research/",
+      "result": "Visible December entries highlight previously observed announcements, not a comprehensive dated paper census."
+    },
+    {
+      "url": "https://arxiv.org/list/cs.AI/new",
+      "result": "Root shared official capture identifies 2612.07908v1 as new in the December 7 bulletin."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.07908v1",
+      "result": "arXiv confirms v1 timestamp 2026-12-04 18:11:45 UTC."
+    },
+    {
+      "url": "https://arxiv.org/html/2612.07908v1",
+      "result": "Fixed-v1 author affiliations, §2, the offline results and Appendix A.3 threshold/deadline rules checked."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.07908v1",
+      "sha256": "a11df091710eba8573a640b46c1024a8d22c393befa9bcd51cca2e33eee8902d",
+      "result": "Fixed bytes preserved locally. Figure 2 and its full caption were extracted from page 5 and visually checked."
+    }
+  ],
+  "decisions": [
+    {
+      "identity": "agent-research:peer-governance",
+      "status": "cpu_l1_bounded_component_and_full_campaign_terminal",
+      "production_ab": false,
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.07908v1#S2",
+        "source_location": "§2 and §§3–5; Appendix A.3, D–F",
+        "basis": "Two Gemini 4 model variants (Hydrogen and Argon), 100 provers, four hours per session, three seeds per main condition, shared state and formal proof checking across multiple operational-rule and jury conditions. No full local timing was measured.",
+        "model_scale": "Gemini 4 Hydrogen and Gemini 4 Argon; closed model parameters not disclosed",
+        "data_scale": "Shared formal mathematics benchmark with multiple controlled role and governance settings",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_no_local_full_timing",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      }
+    },
+    {
+      "identity": "post-training:commitment-tuning",
+      "status": "already_catalogued",
+      "source_event": "December 4 Google Research blog"
+    },
+    {
+      "identity": "agent-research:scientist-two",
+      "status": "already_catalogued",
+      "source_event": "December 8 Google NeurIPS demo schedule"
+    },
+    {
+      "identity": "agent-research:agent-gym",
+      "status": "already_catalogued",
+      "source_event": "Google Research publications listing"
+    },
+    {
+      "title": "MedGemma 2",
+      "status": "prior_release_observation_fixed_new_paper_unverified",
+      "reason": "December 3 model launch and model card were recorded in Dec07 review. No distinct fixed report verified in this bounded follow-up."
+    },
+    {
+      "title": "SIGMA: Scalable Spectral Insights for LLM Collapse",
+      "arxiv_id": "2601.03385",
+      "status": "older_catalog_lead_without_recent_source_event",
+      "reason": "A Google Research directory result surfaced the January 6 arXiv submission. No Dec7–8 paper or release event was verified for it."
+    }
+  ],
+  "method_window_closure": false,
+  "all_sources_exhaustive": false
+}

@@ -7,7 +7,7 @@ hide:
 
 # 教师与纠错：额外信息何时能帮到学生
 
-[LLM 后训练](index.md) / 236 个问题 · 59 篇论文
+[LLM 后训练](index.md) / 240 个问题 · 60 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">236 个问题 · 59 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？ 共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。 教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-react-opsd-2377822e" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-7951a54754e9aa6f">学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与数据隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-7951a54754e9aa6f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 响应没有反思标记时，第二阶段的 token 蒸馏是否被关闭？ 仍会蒸馏。标记与有效性检查控制新增的教师局部提示。教师仍可用静态技能取分，所有有效响应 token 再根据教师和学生的分差确定权重。 教学例：某次动作无标记，但静态任务说明提高了教师对已采样动作的分数，该动作 token 仍可获得较大的蒸馏权重。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c815ea991e49f430">响应没有反思标记时，第二阶段的 token 蒸馏是否被关闭？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>仍会蒸馏。标记与有效性检查控制新增的教师局部提示。教师仍可用静态技能取分，所有有效响应 token 再根据教师和学生的分差确定权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某次动作无标记，但静态任务说明提高了教师对已采样动作的分数，该动作 token 仍可获得较大的蒸馏权重。</p>
+<p class="ar-learning-sources">依据：核心公式与数据隔离、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-c815ea991e49f430">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 CARE-OPD 和 ReActOPSD 都使用后见反馈，它们分别选择什么？ CARE-OPD 选供学生重新采样的历史回放轮次。ReActOPSD 选择已采样响应的教师局部提示；教师重打分原响应，实际动作不会在事后被替换。 教学例：发现一次取物失败后，回放方法可以选择这轮给学生重新生成。ReActOPSD 在这一轮的历史响应含反思标记时可给教师添加提示，学生原轨迹不动。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-2aee6e0e6bfb5f9b">CARE-OPD 和 ReActOPSD 都使用后见反馈，它们分别选择什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CARE-OPD 选供学生重新采样的历史回放轮次。ReActOPSD 选择已采样响应的教师局部提示；教师重打分原响应，实际动作不会在事后被替换。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：发现一次取物失败后，回放方法可以选择这轮给学生重新生成。ReActOPSD 在这一轮的历史响应含反思标记时可给教师添加提示，学生原轨迹不动。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式与数据隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-2aee6e0e6bfb5f9b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 怎么用有限差分检验 Eq.7 的停止梯度含义？ 先在基点计算置信门，再用这组固定权重比较扰动前后的损失。每个有效位置对学生对数概率的偏导是负权重除以有效 token 数。重新算门会把门的变化也混进数值导数。 教学例：三个有效 token 中某个的门权重为 0.6，学生对数概率增加一个很小的量，该位置贡献的损失变化约为增量乘以 -0.2。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c9fe011e489c74b4">怎么用有限差分检验 Eq.7 的停止梯度含义？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Areact-opsd">When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Beijing University of Posts and Telecommunications</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先在基点计算置信门，再用这组固定权重比较扰动前后的损失。每个有效位置对学生对数概率的偏导是负权重除以有效 token 数。重新算门会把门的变化也混进数值导数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：三个有效 token 中某个的门权重为 0.6，学生对数概率增加一个很小的量，该位置贡献的损失变化约为增量乘以 -0.2。</p>
+<p class="ar-learning-sources">依据：核心公式与数据隔离、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07712v1">原论文</a> · <a href="../../../../post-training/2612.07712-react-opsd/">实现解读</a> · <a href="#qa-c9fe011e489c74b4">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:care-opd" data-paper-title="Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents LLM 后训练 Shanghai Jiao Tong University 2026-11-25 prefix replay让当前学生从已保存历史生成一轮响应，再由教师监督，从训练关键路径中移走长环境交互；但教师独有历史可能漏掉学生造成的状态，且固定早轮偏好会漏掉晚期诊断。CARE-OPD以少量学生roll-in再由教师完成来扩历史，用教师在新学生响应上的置信门过滤更新，并让已完成轨迹中的执行反馈支持回放turn选择。 完整实验成本过高，不复现（审查 DONE）；Review-only。完整实验成本过高，不复现（审查 DONE）；无本地实现、metrics或GPU回执，不自动重试，不接Evolve。无本地实现、运行命令或数据下载；不建立paper metrics或GPU回执。后见反馈仅可供训练时selector，绝不成为被评测Agent输入；若未来实现，应对学生prefix白名单及未来信息移除建立隔离测试。  teacher-and-context 轨迹回放 LLM 后训练 教师与纠错：额外信息何时能帮到学生 prefix replay中的on-policy到底在哪一层成立？ 当前学生从保存prefix生成新响应，所以响应层是on-policy；prefix来自过去固定policy轨迹，因此历史层off-policy。CARE-OPD用学生roll-in扩历史，但不把保存历史变成每次更新的新环境轨迹。 教学例：今天的学生从昨天记录的第20轮观察继续回答；新回答来自今天policy，但前19轮并未按今天policy重新执行。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
 <span id="paper-post-training-care-opd-a90c534c" class="ar-learning-paper-anchor"></span>

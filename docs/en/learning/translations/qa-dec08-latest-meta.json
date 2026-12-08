@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:shopee-odt/deep-kv-versus-query": {
+      "source_sha256": "8734e9c80a66417c6c13508f97cb9eb581de95bed3a090645da8dabab73123f0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does ODT keep each candidate query while removing candidate KV in deeper layers?",
+        "answer": "Every candidate still looks up different information in the shared prefix based on its state. Removing candidate KV eliminates the self-loop and unselected-candidate KV projection. Candidate features still pass through the residual and pointwise paths.",
+        "example": "Teaching example. A tent and a headlamp can read different features from a prefix containing a sleeping bag. Neither query needs its own KV."
+      }
+    },
+    "qa/recommendation:shopee-odt/normalize-after-self-loop": {
+      "source_sha256": "696271820e2ce2c49cf2f98e690cb715c168444d4df1b386df4eed00300deae8",
+      "reviewed": true,
+      "fields": {
+        "question": "Does subtracting the vanilla self-loop contribution produce ODT?",
+        "answer": "The attention weights also need renormalization. The vanilla denominator includes the candidate self logit. The ODT denominator contains only the shared context. The residual still carries the candidate input.",
+        "example": "Teaching example. With unnormalized context weights 2 and 1 and self weight 6, dropping the self output leaves 2/9 and 1/9. ODT uses 2/3 and 1/3."
+      }
+    },
+    "qa/recommendation:shopee-odt/search-and-support": {
+      "source_sha256": "1e7de46f98b6b13cb90bf5a048043564a703c2b6775550c2e10e4602b24fb1b0",
+      "reviewed": true,
+      "fields": {
+        "question": "How does shrinking the SORT-Gen search set differ from removing candidate KV in ODT?",
+        "answer": "SORT-Gen queues affect which items can compete for the next slot. ODT may keep a query for every remaining item while restricting where it reads from. A separate feasibility mask determines which items may be selected.",
+        "example": "Teaching example. Evaluating 15 queue heads from 300 candidates shrinks the search set. Keeping 300 queries but letting each read five context slots shrinks attention support."
+      }
+    },
+    "qa/recommendation:shopee-odt/empty-prefix-cache": {
+      "source_sha256": "758a29c35afdc760bbaf89515cfffa2d8840fff78b9fe0d9bbe9842971d52179",
+      "reviewed": true,
+      "fields": {
+        "question": "How should the implementation handle an empty first-round context and the next cache?",
+        "answer": "The empty context returns a zero attention branch before normalization. After upstream selection, append exactly one projected KV slot to the cache for the next round.",
+        "example": "Teaching example. With only candidates in the first round, every attention output is zero. After selecting A, each candidate gives the sole context slot weight one and reads A’s value."
+      }
+    }
+  }
+}

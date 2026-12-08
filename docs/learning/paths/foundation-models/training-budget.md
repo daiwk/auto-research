@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：数据配比、目标与优化器
 
-[基础模型](index.md) / 164 个问题 · 41 篇论文
+[基础模型](index.md) / 168 个问题 · 42 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">164 个问题 · 41 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">168 个问题 · 42 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 论文的预测目标包括哪些信息，为什么单个准确率不能替代它？ 目标是固定样本上每行最终类别分布。同分的两个模型可能错在不同样本，单个准确率丢失了这些区别。 两张图中猜对任意一张都是 50%。逐样本分布能区分究竟是第一张图可靠还是第二张图可靠。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-function-coordinate-forecast-002d8482" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-58d756ea521c4e76">论文的预测目标包括哪些信息，为什么单个准确率不能替代它？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>目标是固定样本上每行最终类别分布。同分的两个模型可能错在不同样本，单个准确率丢失了这些区别。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两张图中猜对任意一张都是 50%。逐样本分布能区分究竟是第一张图可靠还是第二张图可靠。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-58d756ea521c4e76">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 为什么平均历史的剩余位移，而非直接平均它们的终点？ 剩余位移估计相近运行在同一训练阶段之后怎么变化，起点仍用目标自己的坐标。一组权重应用于全部样本。 目标某类别行已比两个历史运行更偏向类别 A。加剩余位移保留这个起始差异，直接平均历史终点可能消除它。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-df0b0adf35d8f72f">为什么平均历史的剩余位移，而非直接平均它们的终点？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>剩余位移估计相近运行在同一训练阶段之后怎么变化，起点仍用目标自己的坐标。一组权重应用于全部样本。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标某类别行已比两个历史运行更偏向类别 A。加剩余位移保留这个起始差异，直接平均历史终点可能消除它。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-df0b0adf35d8f72f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 Universal Scaling 和函数坐标预测分别在哪个单位上外推？ Universal Scaling 外推给定尺度族的标量轨迹。函数坐标预测在对齐样本与类别的矩阵上外推终点。 前者可问 7B 模型在 60% 步数时的损失，后者可问训练结束时第十张图的类别分布。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7c0fa2eec6aff18c">Universal Scaling 和函数坐标预测分别在哪个单位上外推？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Universal Scaling 外推给定尺度族的标量轨迹。函数坐标预测在对齐样本与类别的矩阵上外推终点。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>前者可问 7B 模型在 60% 步数时的损失，后者可问训练结束时第十张图的类别分布。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-7c0fa2eec6aff18c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 最近历史运行出现并列时，有哪些困惑度可选，目标终点能否用来选？ 若有 $k$ 个最近并列，最低可达 $k$，最高为池大小。选参只用已完成池，目标终点留出。 距离为 0、0、3 时，零温度极限各给前两条 0.5。指定 P=1 不可行，不能以读入未知终点解决。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-329e38873b386be7">最近历史运行出现并列时，有哪些困惑度可选，目标终点能否用来选？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Afunction-coordinate-forecast">Predicting Final Model Behavior with Function Coordinates is Feasible</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>若有 $k$ 个最近并列，最低可达 $k$，最高为池大小。选参只用已完成池，目标终点留出。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>距离为 0、0、3 时，零温度极限各给前两条 0.5。指定 P=1 不可行，不能以读入未知终点解决。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07984v1">原论文</a> · <a href="../../../../foundation-models/2612.07984-function-coordinate-forecast/">实现解读</a> · <a href="#qa-329e38873b386be7">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mobilellm-r2" data-paper-title="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents 基础模型 Meta AI 2026-11-29 小模型的 Agent 潜力不只由末端 SFT/RL 决定。本文递归选择预训练/中训练数据配比，加入跨域 bridge data 缓解能力竞争；用 sampling lift 及早期 checkpoint 的固定后训练结果拟合 readiness predictor；随后联合长推理与多轮 Agent SFT，再做教师 KL 蒸馏。教师从学生实际访问的中间状态继续至终局的 Till-End 数据仍归 SFT 的交叉熵阶段，不等同于最终 per-token KL 阶段。 完整实验成本过高，不复现（审查 DONE）；review_only。完整实验成本过高，不复现（审查 DONE）；没有本地模型、损失夹具、能力指标或 Evolve 算子。只读固定论文、项目页、作者 README 和模型 metadata，未接受 gated 权重、下载 checkpoint/数据或运行代码。没有用一个 KL/回归核替代完整小模型构建。  training-budget mobilellm-r2 基础模型 训练预算：数据配比、目标与优化器 MobileLLM-R2为什么不把Agent能力只归因于末端蒸馏？ 预训练决定哪些行为和解法可被采样，后训练主要锐化已有支持；论文把数据配比、bridge数据、SFT协议和OPD连成链路，不能只用最后一个loss解释全部差异。 教学例：若base从来采不出可用工具调用，增加教师KL可能只修正格式，无法证明已经获得可靠多步行动。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
 <span id="paper-foundation-models-mobilellm-r2-5ea1c819" class="ar-learning-paper-anchor"></span>

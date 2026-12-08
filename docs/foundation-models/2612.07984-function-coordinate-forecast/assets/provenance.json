@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.07984v1#page=6",
+  "source_sha256": "4a87c7d6e35025ab658f5b11b94dcc551b0518add864bf9fe8e02a37973a4b9c",
+  "figure": "Figure 2 with its full caption, full-page raster",
+  "page": 6,
+  "image": "paper-figure-01.png",
+  "image_sha256": "8518f801f69b8fd4c7d53a73d3208d336c8945482d436fd25c62224a5d7f8561",
+  "render": "PDFium scale=2, page 6",
+  "visually_verified_on": "2026-12-08",
+  "scientific_edits": false,
+  "copyright": "Original authors, CC BY 4.0"
+}

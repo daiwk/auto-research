@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "papers": {
+    "agent-research:peer-governance": {
+      "questions": [
+        {
+          "id": "two-jury-thresholds",
+          "level": "basics",
+          "question": "普通提案和关键词规则变更分别需要多少赞成票？",
+          "answer": "撤回、制裁和赦免用五席三票，规则变更用七席五票。计算以规定席位为准，缺席不缩小通过门槛。",
+          "example": "教学例：普通提案收到三张赞成票时可达到门槛，七席规则变更即使收到四张赞成票也仍未通过。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心规则"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "open-window-and-prior-approval",
+          "level": "mechanism",
+          "question": "600 秒到期会如何影响未决提案和已经通过的提案？",
+          "answer": "到期只结束仍未决的提案。本地计票接受创建满 600 秒前投出的有效票，已经凑足门槛的结果在到期后仍为通过。",
+          "example": "教学例：五席普通提案在 599 秒时收到第三张有效赞成票，600 秒查看仍为通过。只收到两张时，到 600 秒则为到期。",
+          "source_sections": [
+            "核心规则",
+            "固定陪审团的计票"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "who-approves-rules-or-cases",
+          "level": "comparison",
+          "question": "Agent Gym 的专家审批与本文的陪审裁决各授权什么？",
+          "answer": "Agent Gym 让专家批准以后可重复应用的纠错规则。本文由人规定机构权限，陪审团在这套规则下对单件提案投票。",
+          "example": "教学例：专家批准所有发票都按某规则补充字段。陪审团则审议是否撤回某一条库记录。批准一条规则不等于某件提案达到票数。",
+          "source_sections": [
+            "背景与主要改动",
+            "同主题比较"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "fixed-jury-is-a-local-snapshot",
+          "level": "implementation",
+          "question": "实现固定陪审团计票时，怎样防止重复选票或当事人把票数抬高？",
+          "answer": "确认陪审席位唯一且排除当事人，每位入席成员只计一张规定时窗内的布尔票。组件验证输入，不负责抽签、人员替换或判断证据。",
+          "example": "教学例：成员 A、B 各投赞成票后，第三条记录又来自 A，计票输入无效。提案人出现在陪审名单也应在计票前被识别。",
+          "source_sections": [
+            "固定陪审团的计票",
+            "结果与复现边界"
+          ],
+          "added": "2026-12-08"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/agent-research:peer-governance/two-jury-thresholds": {
+      "source_sha256": "6d299e85ca4ce6a95bfc76fb7ca17093a849ee76daf25f96c601e5d77264f482",
+      "reviewed": true,
+      "fields": {
+        "question": "How many yes votes do ordinary proposals and keyword-policy changes require?",
+        "answer": "Retraction, sanction and pardon require three votes on a five-seat jury. A policy change requires five on a seven-seat jury. Absent votes do not lower a fixed threshold.",
+        "example": "Teaching example: three yes votes can pass an ordinary proposal. Four yes votes on a seven-seat policy jury are still insufficient."
+      }
+    },
+    "qa/agent-research:peer-governance/open-window-and-prior-approval": {
+      "source_sha256": "63ab83f089586ba6fd6bb54222fa69df5618ba1ca8d5b7e56d077a3b80fc45b6",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the 600-second deadline affect pending and already-approved proposals?",
+        "answer": "Expiry ends proposals that are still unresolved. The local tally accepts valid votes cast before 600 seconds and preserves approval once enough valid votes were cast.",
+        "example": "Teaching example: if the third valid yes vote arrives at 599 seconds, the ordinary proposal remains approved at 600. With only two, it expires at 600."
+      }
+    },
+    "qa/agent-research:peer-governance/who-approves-rules-or-cases": {
+      "source_sha256": "eaf9993f0d372a4c2212aff2cf3a13702fc971914a07fd099d5791e86233caeb",
+      "reviewed": true,
+      "fields": {
+        "question": "What authority do Agent Gym experts and the paper's juries exercise?",
+        "answer": "Agent Gym experts approve correction rules that can be applied repeatedly. In the paper, humans set institutional permissions and a jury votes on an individual proposal within those rules.",
+        "example": "Teaching example: experts approve a rule to fill in a field whenever it is missing on an invoice. A jury considers whether to retract one library record. Passing a rule does not tally any individual case."
+      }
+    },
+    "qa/agent-research:peer-governance/fixed-jury-is-a-local-snapshot": {
+      "source_sha256": "e5a17cce4469162475e2677497c5585f302d2dcfa4ac2c8d2ce515e151ecf69c",
+      "reviewed": true,
+      "fields": {
+        "question": "How does a fixed-jury tally prevent repeated votes or parties to the proposal from inflating the count?",
+        "answer": "Require unique seats and exclude the parties. Count one Boolean vote per seated member within the time window. The component validates these inputs and leaves jury assignment, replacement and the merits of evidence to the caller.",
+        "example": "Teaching example: after A and B vote yes, a third record from A makes the snapshot invalid. A roster that includes the proposer is invalid before any votes are counted."
+      }
+    }
+  }
+}
