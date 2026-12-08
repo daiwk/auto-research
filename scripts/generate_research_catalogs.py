@@ -61,6 +61,7 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "react-opsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "commitment-tuning": ("在线强化学习与稳定性", "步骤奖励与信用分配"),
         "trait-selection-decomposition": ("奖励、信用与课程", "优势估计与多目标优化"),
         "sampler-replay": ("在线强化学习与稳定性", "训练推理一致性"),
@@ -192,6 +193,7 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "peer-governance": ("评测、安全与可靠性", "安全与权限边界"),
         "mini-frontier-lab": ("评测、安全与可靠性", "证据定位与科学评测"),
         "rankcert": ("评测、安全与可靠性", "独立校验与部署门"),
         "crossirt": ("评测、安全与可靠性", "主动评测与性能估计"),
@@ -374,6 +376,7 @@ POST_TRAINING_REPRODUCTION_KEYS = {
     "sis",
 }
 FOUNDATION_TOPIC_HIERARCHY = {
+    "function-coordinate-forecast": ("预训练与数据", "训练预算与扩展规律"),
     "ark-attention": ("注意力与长上下文", "线性注意力与状态空间"),
     "grid-masked-decoding": ("推理与系统效率", "扩散解码与缓存"),
     "unwrite": ("注意力与长上下文", "线性注意力与状态空间"),
@@ -990,6 +993,7 @@ def foundation_rows() -> list[dict[str, str]]:
             }
         )
     extra = manifest_domain_rows("foundation-models", {
+        "function-coordinate-forecast": FOUNDATION_TOPIC_HIERARCHY["function-coordinate-forecast"],
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("ark-attention", "grid-masked-decoding")},
         "unwrite": FOUNDATION_TOPIC_HIERARCHY["unwrite"],
         "spanner": FOUNDATION_TOPIC_HIERARCHY["spanner"],

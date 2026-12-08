@@ -30,7 +30,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="teacher-and-context/">教师与纠错：额外信息何时能帮到学生</a></h2>
 <p>教师看到了答案、图像证据或专长提示，怎样把帮助传给没有这些信息的学生？</p>
-<p class="ar-learning-topic-meta">236 个问题 · 59 篇论文</p>
+<p class="ar-learning-topic-meta">240 个问题 · 60 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="data-and-budget/">数据与预算：下一份算力花在哪里</a></h2>

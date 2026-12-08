@@ -102,6 +102,10 @@
 - 2026-11-24 · 一作：Hui Zhang · [Scoring What Matters: Exact Feedback Reduction for Language Model Comparison](../2611.31931-cafa/README.md)（`cafa`）：比较checkpoint常只需要分数差，而不需要每个绝对分数。相同回答的共同分数会在contrast中抵消，普通缓存仍可能多买一次不需要的反馈。
 - 2026-05-13 · 一作：Feng Zhang · [ConSPO](../2605.12969-conspo/README.md)（`conspo`）：将同组序列的优劣关系写成长度归一化 InfoNCE，避免 token 求和造成长度和组内尺度偏差。
 
+## Beijing University of Posts and Telecommunications
+
+- 2026-12-04 · 一作：Lei Ye · [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../2612.07712-react-opsd/README.md)（`react-opsd`）：学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。
+
 ## ByteDance Seed
 
 - 2025-04-07 · 一作：Yu Yue · [VAPO](../2504.05118-vapo/README.md)（`vapo`）：长 CoT 的 value-based PPO 易受 critic bias、异质 response 长度和稀疏奖励影响。VAPO 预训练 value model，并依 response 长度调节 actor 的 GAE/更新策略，以更稳定地进行 value-based 推理 RL。

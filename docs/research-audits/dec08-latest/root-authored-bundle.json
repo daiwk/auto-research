@@ -1,0 +1,91 @@
+{
+  "papers": {
+    "foundation-models:function-coordinate-forecast": {
+      "questions": [
+        {
+          "id": "endpoint-distribution",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-08",
+          "question": "论文的预测目标包括哪些信息，为什么单个准确率不能替代它？",
+          "answer": "目标是固定样本上每行最终类别分布。同分的两个模型可能错在不同样本，单个准确率丢失了这些区别。",
+          "example": "两张图中猜对任意一张都是 50%。逐样本分布能区分究竟是第一张图可靠还是第二张图可靠。"
+        },
+        {
+          "id": "transfer-remaining-displacement",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-08",
+          "question": "为什么平均历史的剩余位移，而非直接平均它们的终点？",
+          "answer": "剩余位移估计相近运行在同一训练阶段之后怎么变化，起点仍用目标自己的坐标。一组权重应用于全部样本。",
+          "example": "目标某类别行已比两个历史运行更偏向类别 A。加剩余位移保留这个起始差异，直接平均历史终点可能消除它。"
+        },
+        {
+          "id": "curve-or-endpoint-distribution",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-08",
+          "question": "Universal Scaling 和函数坐标预测分别在哪个单位上外推？",
+          "answer": "Universal Scaling 外推给定尺度族的标量轨迹。函数坐标预测在对齐样本与类别的矩阵上外推终点。",
+          "example": "前者可问 7B 模型在 60% 步数时的损失，后者可问训练结束时第十张图的类别分布。"
+        },
+        {
+          "id": "perplexity-floor-and-isolation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-08",
+          "question": "最近历史运行出现并列时，有哪些困惑度可选，目标终点能否用来选？",
+          "answer": "若有 $k$ 个最近并列，最低可达 $k$，最高为池大小。选参只用已完成池，目标终点留出。",
+          "example": "距离为 0、0、3 时，零温度极限各给前两条 0.5。指定 P=1 不可行，不能以读入未知终点解决。"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/foundation-models:function-coordinate-forecast/endpoint-distribution": {
+      "source_sha256": "424cfccb21cb62ee7556228f09be579c0224db151aee4a90fed76556ab3c178f",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the paper predict beyond a single accuracy value?",
+        "answer": "It predicts the final class distribution for each fixed example. Models with the same accuracy can fail on different examples.",
+        "example": "Getting either of two images right gives 50% accuracy. Per-example distributions distinguish which image is reliably classified."
+      }
+    },
+    "qa/foundation-models:function-coordinate-forecast/transfer-remaining-displacement": {
+      "source_sha256": "a1949cc75432a60c69a9fd5893a9f7ed51acf4e457ce8de119538e6ce293ee87",
+      "reviewed": true,
+      "fields": {
+        "question": "Why average remaining displacements instead of averaging historical endpoints?",
+        "answer": "The displacement estimates what similar runs change after the same stage, while the target keeps its own current coordinate. All examples share one set of weights.",
+        "example": "If the target already favors class A more strongly, adding a displacement preserves the starting difference. Averaging historical endpoints can erase it."
+      }
+    },
+    "qa/foundation-models:function-coordinate-forecast/curve-or-endpoint-distribution": {
+      "source_sha256": "dcfecc62e861c25b01549eda171f7979858dc86c96e4ee6f915808aa9d250953",
+      "reviewed": true,
+      "fields": {
+        "question": "What prediction units do Universal Scaling and function-coordinate forecasting use?",
+        "answer": "Universal Scaling extrapolates scalar curves in a fixed scaling family. Function coordinates forecast an endpoint matrix aligned by examples and classes.",
+        "example": "The first can ask for a 7B run's loss at 60% progress. The second can ask for the tenth image's class distribution at the end."
+      }
+    },
+    "qa/foundation-models:function-coordinate-forecast/perplexity-floor-and-isolation": {
+      "source_sha256": "d88b6c2406f6929f0392179e24965f7cf2f258a8be879230e7084a0893f91bc3",
+      "reviewed": true,
+      "fields": {
+        "question": "What perplexities are feasible with nearest ties, and can the target endpoint choose one?",
+        "answer": "With $k$ nearest ties the minimum is $k$, and the pool size is the maximum. Choose settings using completed runs and hold out the target endpoint.",
+        "example": "For distances 0, 0 and 3, the zero-temperature limit gives equal half weights to the two nearest runs. P=1 is infeasible."
+      }
+    }
+  }
+}

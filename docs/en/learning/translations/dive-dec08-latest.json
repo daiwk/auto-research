@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/agent-research/harness-and-self-improvement/comparison/agent-research:peer-governance": {
+      "source_sha256": "583969c093abb3b5d6dd6b11568efa822e0524ba474227e1e56534e6de7c4940",
+      "reviewed": true,
+      "fields": {
+        "position": "Assign a case about a shared library to a jury. Ordinary and keyword-policy proposals have different fixed thresholds and share a deadline.",
+        "tradeoff": "Agent Gym routes approval of reusable rules through experts and then applies corrections. A jury decides one proposal. Accurate tallying does not verify the evidence or the judgment."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/43": {
+      "source_sha256": "03acd7c3ad2ba4e6296fc16fe1ddc9eb3e8550b28890bd9f4cf466b6ab716626",
+      "reviewed": true,
+      "fields": {
+        "title": "Approving reusable rules and adjudicating individual cases",
+        "body": "Agent Gym validates conditional rules and obtains human approval before changing the correction layer. Here humans set permissions and governance rules, and a jury excluding both parties decides an individual proposal. Expiry does not undo an earlier approval. The offline tally does not replace jury assignment, evidence verification or auditing. Measuring the authors’ reported swarm outcomes would require a different experiment."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-dec08-peer-governance": {
+      "source_sha256": "4086abe20173fdc46c1a656097e31a8defa822c0d6d3160b3abb305e827cbc6b",
+      "reviewed": true,
+      "fields": {
+        "question": "What authority do Agent Gym experts and the paper's juries exercise?",
+        "answer": "Agent Gym experts approve correction rules that can be applied repeatedly. In the paper, humans set institutional permissions and a jury votes on an individual proposal within those rules.",
+        "example": "Teaching example: experts approve a rule to fill in a field whenever it is missing on an invoice. A jury considers whether to retract one library record. Passing a rule does not tally any individual case."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-12-08/43": {
+      "source_sha256": "4d4dd94d746dfcc3acb97d8618fd3e7cb74c783a0e47345cecfd965fb96ea557",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the fixed thresholds and deadline for shared-library proposals and compare them with Agent Gym’s human approval of reusable rules. Separate local CPU tally evidence from the full multi-agent governance study."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:shopee-odt": {
+      "source_sha256": "0ea0993e08763534f7d35eea3d62f63e7df16067326a6b462e1140fbcbd00e66",
+      "reviewed": true,
+      "fields": {
+        "position": "Reduces deep-layer KV projection on unselected items by querying the shared stable and selected prefix. Business scores and feasibility still affect candidate decisions.",
+        "tradeoff": "SORT-Gen queues shrink the scoring set. ODT shrinks attention support. Weak history can fall back on stable context, and the empty case needs explicit handling."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/7": {
+      "source_sha256": "30c6476fb23ffcd45deb9e684abf75bc88b97039c1574899a6e8c654350a40d0",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate candidate search, prefix attention and business feasibility",
+        "body": "SORT-Gen ordered regression and queues estimate marginal list value and select which candidates to score. Deeper Shopee ODT layers retain every remaining query while removing candidate KV. Equation 8 normalizes on stable and selected context. Interchanging the queue mask and ODT support changes both search size and accessible context. The whole-system PDP A/B, the separate PH switching test and the small CPU attention checks answer different questions."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/cross-dec08-odt-search-support": {
+      "source_sha256": "8953c1e20a7a5fcb8ae8c8d7af700324bac868c93531e540bd18718c1cadca75",
+      "reviewed": true,
+      "fields": {
+        "question": "Does pruning the candidate set to 15 reproduce the same mechanism as removing ODT candidate KV?",
+        "answer": "Pruning changes which items are selectable even with a fixed predictor. Removing candidate KV can retain every query while changing its normalization support. Compare each change independently with the same candidate set and data where possible.",
+        "example": "Teaching example. Forbidding video candidates ensures no video can appear. Dropping candidate self-loops can still select one while changing how its query reads selected content."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-08/6": {
+      "source_sha256": "3caa81c425ba366ed7c157c54add6196fefbf70d5e899fc531f15ce022edea4e",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added Shopee ODT to distinguish deep-layer attention support, SORT-Gen candidate search and business feasibility. Separate evidence boundaries for the complete PDP A/B, the PH model switch and the CPU diagnostic."
+      }
+    },
+    "dive/post-training/teacher-and-context/comparison/post-training:react-opsd": {
+      "source_sha256": "f2bfdcd7dcb2e6e214b5873e37095e0243bce77e327950c5515b543d5ffe7220",
+      "reviewed": true,
+      "fields": {
+        "position": "ReActOPSD retains collected responses. Only an autonomous marker and a valid hint augment the teacher context. Equation 7 weights valid tokens by a detached gate derived from their score gap.",
+        "tradeoff": "CARE-OPD uses a hindsight teacher to select replay turns and distills newly sampled responses. ReActOPSD keeps on-policy interaction and modifies teacher scoring when eligible markers occur."
+      }
+    },
+    "dive/post-training/teacher-and-context/analysis/14": {
+      "source_sha256": "57fc19d537049617607fc94b1d81fe0a5bca6e92cfe1da1569056e642594699d",
+      "reviewed": true,
+      "fields": {
+        "title": "Hindsight can select samples or condition the teacher",
+        "body": "CARE-OPD uses later execution evidence to choose historical turns for the current student, keeping that evidence out of the replayed prefix. ReActOPSD uses hindsight to change the teacher's scoring context after the student has produced the response independently. A legal hint does not replace the action, and untriggered decisions still get static guidance. Both isolate the student view, with different interaction costs and numeric objectives."
+      }
+    },
+    "dive/post-training/teacher-and-context/question/cross-dec08-react-opsd": {
+      "source_sha256": "c0630711d27109fe12413032580fce3dede984f9aab20214ae9ac333b018fa9a",
+      "reviewed": true,
+      "fields": {
+        "question": "Would giving the teacher's hindsight hint to the student before replay preserve the causal ordering of either method?",
+        "answer": "It would break both isolation rules. The CARE-OPD student receives the retained original prefix. The ReActOPSD student first collects its own trajectory and hindsight hints are used only for teacher rescoring.",
+        "example": "Teaching example: a route is learned only after a failed attempt to open a door. Training can use that information to select a replay turn or guide teacher scoring. It was unavailable as part of the student's original observation."
+      }
+    },
+    "dive/post-training/teacher-and-context/update/2026-12-08/12": {
+      "source_sha256": "fff8ac1fba5ef7074c4173de2a1bf3a2d0ec5f3c5bd3ce9b4d7aabcbaae45924",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add ReActOPSD's marker-conditioned local teacher hint and Eq. 7 diagnostic, contrasting these with CARE-OPD's hindsight replay and resampling by the current student."
+      }
+    },
+    "dive/foundation-models/training-budget/comparison/foundation-models:function-coordinate-forecast": {
+      "source_sha256": "1e0d78351cf34bcbf4172237e7b5cb295eba7f588fbd01b18418d71e7359c5b6",
+      "reviewed": true,
+      "fields": {
+        "position": "Function-coordinate forecasting computes a similarity weight per completed run on aligned examples and classes, then transfers remaining changes from the observed target coordinate.",
+        "tradeoff": "Universal Scaling fits curve shape across progress and scale. Function coordinates require per-example historical logits and support several metrics derived from endpoint distributions. Both isolate the target run."
+      }
+    },
+    "dive/foundation-models/training-budget/analysis/14": {
+      "source_sha256": "12238bad715c93e9d907d4188b36e4f56b0c3cfd7754c267888c8761f58b569f",
+      "reviewed": true,
+      "fields": {
+        "title": "Prediction targets in training-budget decisions",
+        "body": "Budget decisions can require either loss at a future time or a view of which examples a model will miss at the end. Shared curves map scale and time to scalar observables. Function coordinates align class distributions in the same matrix and rely on historical similarity with global run weights. Instance-level forecasts support multiple derived metrics and increase the cost of acquiring and storing historical logits."
+      }
+    },
+    "dive/foundation-models/training-budget/question/dec08-function-coordinate-forecast": {
+      "source_sha256": "cb0b82f483e6df35e45b2de86e63479d90a68b2d9b9675ae87022c4ddb2b4816",
+      "reviewed": true,
+      "fields": {
+        "question": "Can Universal Scaling's final average loss identify which examples a model misclassifies?",
+        "answer": "An average loss cannot identify individual examples. Function-coordinate forecasts estimate class distributions for each aligned example and can aggregate their errors.",
+        "example": "Two models can reach the same loss while one misses a cat and the other misses a dog. Their endpoint distributions differ."
+      }
+    },
+    "dive/foundation-models/training-budget/update/2026-12-08/13": {
+      "source_sha256": "358d77cc2568cbb6ec292703b22a5fb166bc3d004e21befb1bea1af64c8b349b",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add function-coordinate displacement forecasting and compare it with scalar curve extrapolation. Preserve the several-TB logit burden and the local CPU arithmetic boundary."
+      }
+    }
+  }
+}

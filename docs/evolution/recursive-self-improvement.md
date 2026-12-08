@@ -28,6 +28,10 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-08：陪审规则与自动改进的验收
+
+[AI Agents Can Self-Govern](../agent-research/2612.07908-peer-governance/README.md)为不同提案配置固定席位、票数阈值与期限。论文在模拟社会中检验这种治理机制，本地组件只计算离线票据是否达标。研究系统如果用类似规则验收改动，仍需要单独记录证据、改动继承和后续验证。[本轮证据](../research-audits/dec08-latest/README.md)
+
 ### 2026-12-07：单任务计分与跨阶段交接
 
 [Mini-Frontier-Lab](../agent-research/mini-frontier-lab/README.md)用隔离评分器比较固定预算下的研究提交。单任务的前沿分数按任务与硬件校准，五阶段实验另外评估 checkpoint 和笔记能否支持下一阶段。本地只汇总已批阅的合成分数，未执行 Agent 或跨阶段训练。[本轮证据](../research-audits/dec07-latest/README.md)

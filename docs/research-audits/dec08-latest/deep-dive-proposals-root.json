@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "proposals": [
+    {
+      "paper": "foundation-models:function-coordinate-forecast",
+      "target_card": "foundation-models/training-budget",
+      "source_revisions": {
+        "foundation-models:function-coordinate-forecast": "3cc91b621a3ec43f7cb6d541f891a7bb184fc929a7e6208fd9303e37baa87eea",
+        "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b"
+      },
+      "english_source_revisions": {
+        "foundation-models:function-coordinate-forecast": "6a35d73d1bcb54bef901ee730d332fc82c458e8fa55824ddc5be736c7bbd75cb",
+        "foundation-models:universal-scaling": "6bdddcd0dbc584549d137bda3cb0834fb812318713e0ac3667535e9f1c3ee305"
+      },
+      "comparison": {
+        "position": "函数坐标预测在固定样本与类别坐标上计算每条历史运行的相似度，从已观察目标坐标加权转移剩余变化。",
+        "tradeoff": "Universal Scaling 拟合进度和尺度到曲线形状。函数坐标需要逐样本历史 logits，换来终点分布及多个派生指标。两种方法都隔离目标运行。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "训练成本预测的输出尺度",
+        "body": "训练预算决策既可能关注未来某时刻的损失，也可能需要知道最终错在哪些样本上。共同曲线将尺度与时间映射到标量观测。函数坐标把随训练变化的类别分布对齐到同一矩阵，依赖历史相关性与单一全局权重。实例级预测能支持多指标计算，但增加历史 logits 的获得和存储成本。",
+        "papers": [
+          "foundation-models:function-coordinate-forecast",
+          "foundation-models:universal-scaling"
+        ]
+      },
+      "question": {
+        "id": "dec08-function-coordinate-forecast",
+        "question": "能否用 Universal Scaling 的最终平均损失推算发生错误的样本？",
+        "answer": "平均损失不能定位具体样本。函数坐标明确估计每个对齐样本在终点的类别分布，还可从分布汇总错误。",
+        "example": "两条运行损失相同但分别错在猫图和狗图，曲线不能区分这两个终点分布。",
+        "papers": [
+          "foundation-models:function-coordinate-forecast",
+          "foundation-models:universal-scaling"
+        ]
+      },
+      "update": {
+        "date": "2026-12-08",
+        "papers": [
+          "foundation-models:function-coordinate-forecast",
+          "foundation-models:universal-scaling"
+        ],
+        "summary": "补入函数坐标剩余位移估计，与标量训练曲线外推对照。保留数 TB历史 logits 负担与 CPU 算术边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Function-coordinate forecasting computes a similarity weight per completed run on aligned examples and classes, then transfers remaining changes from the observed target coordinate.",
+          "tradeoff": "Universal Scaling fits curve shape across progress and scale. Function coordinates require per-example historical logits and support several metrics derived from endpoint distributions. Both isolate the target run."
+        },
+        "analysis": {
+          "title": "Prediction targets in training-budget decisions",
+          "body": "Budget decisions can require either loss at a future time or a view of which examples a model will miss at the end. Shared curves map scale and time to scalar observables. Function coordinates align class distributions in the same matrix and rely on historical similarity with global run weights. Instance-level forecasts support multiple derived metrics and increase the cost of acquiring and storing historical logits."
+        },
+        "question": {
+          "question": "Can Universal Scaling's final average loss identify which examples a model misclassifies?",
+          "answer": "An average loss cannot identify individual examples. Function-coordinate forecasts estimate class distributions for each aligned example and can aggregate their errors.",
+          "example": "Two models can reach the same loss while one misses a cat and the other misses a dog. Their endpoint distributions differ."
+        },
+        "update": "Add function-coordinate displacement forecasting and compare it with scalar curve extrapolation. Preserve the several-TB logit burden and the local CPU arithmetic boundary."
+      }
+    }
+  ]
+}

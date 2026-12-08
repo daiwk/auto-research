@@ -1,0 +1,296 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-08-latest-and-official-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_dec08_latest_components.py": "9c6009b7c737bd0a765e2c70ef74af95dd002658538797fc5754fd3d1744f066",
+    "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+    "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+    "docs/research-audits/dec08-latest/preflight.json": "919b108607d3e1eb3e5f6066d4923020599feb9d1a040eb67b87084e149e3d66",
+    "src/auto_research/agent_research/peer_governance.py": "00d66f4bec7d82bbdf37b4701b1c952aacced808b57783918484bc75ccf6901a",
+    "src/auto_research/reproductions/shopee_odt_components.py": "c633fcd6a2858263a5d819c68ab0978e822b1ff769f31a380bb1325d3b177b2e",
+    "src/auto_research/post_training/react_opsd.py": "d9c59a31f69a6d7034ed5dc8f3f180cfb22fc37f0088fd6a5320ce0c4a9e92be",
+    "src/auto_research/foundation_models/function_coordinate_forecast.py": "cf61702c92addc8d03143738a8008a4c418df7afb53f499f32dd61e310297d08"
+  },
+  "code_commit": "3bcf99ce349f565872bf23ad7901ca571a29660a",
+  "components": {
+    "peer-governance": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "status": "passed",
+          "checks": {
+            "retraction_requires_three_yes": true,
+            "four_yes_is_insufficient_for_policy_change": true,
+            "unresolved_ballot_expires_at_600_seconds": true,
+            "five_timely_yes_votes_survive_expiry": true
+          },
+          "metrics": {
+            "checks_passed": 4,
+            "proposals_checked": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "status": "passed",
+          "checks": {
+            "retraction_requires_three_yes": true,
+            "four_yes_is_insufficient_for_policy_change": true,
+            "unresolved_ballot_expires_at_600_seconds": true,
+            "five_timely_yes_votes_survive_expiry": true
+          },
+          "metrics": {
+            "checks_passed": 4,
+            "proposals_checked": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "status": "passed",
+          "checks": {
+            "retraction_requires_three_yes": true,
+            "four_yes_is_insufficient_for_policy_change": true,
+            "unresolved_ballot_expires_at_600_seconds": true,
+            "five_timely_yes_votes_survive_expiry": true
+          },
+          "metrics": {
+            "checks_passed": 4,
+            "proposals_checked": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "shopee-odt": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "matches_equation_8": true,
+            "empty_context_returns_zero": true,
+            "no_candidate_side_interaction": true,
+            "only_one_selected_token_appended": true
+          },
+          "metrics": {
+            "max_abs_attention_reference_error": 2.220446049250313e-16,
+            "empty_context_nonzero_outputs": 0,
+            "context_slots_after_append": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "matches_equation_8": true,
+            "empty_context_returns_zero": true,
+            "no_candidate_side_interaction": true,
+            "only_one_selected_token_appended": true
+          },
+          "metrics": {
+            "max_abs_attention_reference_error": 2.220446049250313e-16,
+            "empty_context_nonzero_outputs": 0,
+            "context_slots_after_append": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "matches_equation_8": true,
+            "empty_context_returns_zero": true,
+            "no_candidate_side_interaction": true,
+            "only_one_selected_token_appended": true
+          },
+          "metrics": {
+            "max_abs_attention_reference_error": 1.3877787807814457e-16,
+            "empty_context_nonzero_outputs": 0,
+            "context_slots_after_append": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "react-opsd": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "hint_requires_marker_and_prevalidation": true,
+            "larger_teacher_student_gap_means_larger_weight": true,
+            "masked_tokens_have_zero_weight_and_gradient": true,
+            "detached_gradient_equals_weighted_negative_log_likelihood": true
+          },
+          "metrics": {
+            "signed_loss": 0.4105978084834118,
+            "positive_gap_weight": 0.8807970779778824,
+            "negative_gap_weight": 0.11920292202211753,
+            "routed_local_hints": 1,
+            "valid_response_tokens": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "hint_requires_marker_and_prevalidation": true,
+            "larger_teacher_student_gap_means_larger_weight": true,
+            "masked_tokens_have_zero_weight_and_gradient": true,
+            "detached_gradient_equals_weighted_negative_log_likelihood": true
+          },
+          "metrics": {
+            "signed_loss": 0.4105978084834118,
+            "positive_gap_weight": 0.8807970779778824,
+            "negative_gap_weight": 0.11920292202211753,
+            "routed_local_hints": 1,
+            "valid_response_tokens": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "hint_requires_marker_and_prevalidation": true,
+            "larger_teacher_student_gap_means_larger_weight": true,
+            "masked_tokens_have_zero_weight_and_gradient": true,
+            "detached_gradient_equals_weighted_negative_log_likelihood": true
+          },
+          "metrics": {
+            "signed_loss": 0.4105978084834119,
+            "positive_gap_weight": 0.8807970779778825,
+            "negative_gap_weight": 0.11920292202211753,
+            "routed_local_hints": 1,
+            "valid_response_tokens": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "function-coordinate-forecast": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "shared_displacement": true,
+            "weight_perplexity": true
+          },
+          "metrics": {
+            "shared_displacement_max_abs_error": 1.1102230246251565e-16,
+            "perplexity_abs_error": 4.440892098500626e-16,
+            "historical_runs": 4,
+            "example_count": 5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "shared_displacement": true,
+            "weight_perplexity": true
+          },
+          "metrics": {
+            "shared_displacement_max_abs_error": 1.1102230246251565e-16,
+            "perplexity_abs_error": 0.0,
+            "historical_runs": 4,
+            "example_count": 5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "shared_displacement": true,
+            "weight_perplexity": true
+          },
+          "metrics": {
+            "shared_displacement_max_abs_error": 1.1102230246251565e-16,
+            "perplexity_abs_error": 0.0,
+            "historical_runs": 4,
+            "example_count": 5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    }
+  },
+  "elapsed_seconds": 0.06218791613355279,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

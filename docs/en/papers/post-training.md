@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](<https://arxiv.org/abs/2612.07712v1>) | 2026-12-04 | [English](../../post-training/2612.07712-react-opsd/README-en.md) · [Chinese](../../post-training/2612.07712-react-opsd/README.md) |
 | [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](<https://arxiv.org/abs/2612.04323v1>) | 2026-12-02 | [English](../../post-training/2612.04323-trait-selection-decomposition/README-en.md) · [Chinese](../../post-training/2612.04323-trait-selection-decomposition/README.md) |
 | [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](<https://arxiv.org/abs/2611.41071v1>) | 2026-11-30 | [English](../../post-training/2611.41071-hybrid-certified/README-en.md) · [Chinese](../../post-training/2611.41071-hybrid-certified/README.md) |
 | [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](<https://arxiv.org/abs/2611.41420v1>) | 2026-11-30 | [English](../../post-training/2611.41420-suffice/README-en.md) · [Chinese](../../post-training/2611.41420-suffice/README.md) |

@@ -1,0 +1,20 @@
+{
+  "paper_url": "https://arxiv.org/pdf/2612.04447v1#page=8",
+  "figure": "Figure 6",
+  "pdf_page": 8,
+  "pdf_sha256": "f33e246d36e6adc0c6ad580a82b5e93645e00d395bf0040eb5931fd7de8358b9",
+  "asset": "paper-figure-01.png",
+  "asset_sha256": "855e7f1f5bf9ebecb29365ee0885bfc4c6795f78bb712d28f098f856b76c7b75",
+  "asset_pixels": [
+    1798,
+    962
+  ],
+  "includes_caption": true,
+  "render_method": "PDFium rasterization of the author PDF at 3.5 pixels per point",
+  "crop_pdf_points_left_bottom_right_top_trim": [
+    49,
+    107,
+    49,
+    410
+  ]
+}

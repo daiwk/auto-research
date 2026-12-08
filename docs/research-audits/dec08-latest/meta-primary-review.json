@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "scope": {
+    "priority": "Meta and Meta FAIR source events, then qualifying industrial recommendation studies",
+    "metadata_overlap_floor_utc": "2026-11-27T00:00:00Z",
+    "capture_boundary": "Bounded live observations through Dec8 Asia/Shanghai. These checks do not cover all of Dec8 UTC.",
+    "all_sources_exhaustive": false,
+    "watermark_advanced": false
+  },
+  "sources": [
+    {
+      "url": "https://engineering.fb.com/category/ml-applications/",
+      "status": "official_archive_and_linked_report_read",
+      "finding": "The Dec7 ASEA engineering report is a new event, separate from the Dec4 Long Memory report and the Nov18 technique-propagation write-up."
+    },
+    {
+      "url": "https://ai.meta.com/results/",
+      "status": "read_unavailable_in_this_transport",
+      "finding": "The web reader returned an inaccessible source for the current directory request. No inference about new publications."
+    },
+    {
+      "url": "https://github.com/facebookresearch",
+      "status": "official_org_created_window_search_succeeded",
+      "query": "org:facebookresearch created:2026-12-07..2026-12-08",
+      "results": ["facebookresearch/compression_bench"],
+      "limitation": "Created-window repository matching is not exhaustive paper, existing repo change or release coverage."
+    },
+    {
+      "url": "https://arxiv.org/list/cs.IR/new",
+      "status": "official_latest_bulletin_read",
+      "latest_visible_date": "2026-12-07",
+      "visible_entries": 22,
+      "limitation": "A category bulletin has its own announcement dates. It neither changes Shopee's earlier Dec4 announcement nor supplies production evidence for any entry."
+    }
+  ],
+  "candidates": [
+    {
+      "identity": "recommendation:shopee-odt",
+      "title": "Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation",
+      "arxiv_v1": "2612.04447v1",
+      "submitted_at": "2026-12-02T13:11:32Z",
+      "announced_on": "2026-12-04",
+      "first_author": "Lele Chang",
+      "organization": "Shopee Pte. Ltd.",
+      "author_code": null,
+      "source": "https://arxiv.org/html/2612.04447v1",
+      "pdf": "https://arxiv.org/pdf/2612.04447v1",
+      "html_sha256": "a4ae0fdbb42d5c6ed8f7397bbd0285b25ad7ae2f1bee3586f92eb25bf19a024e",
+      "pdf_sha256": "f33e246d36e6adc0c6ad580a82b5e93645e00d395bf0040eb5931fd7de8358b9",
+      "prior_evidence": "docs/research-audits/dec07-latest/meta-primary-review.json",
+      "locations": ["Section 3.5, Eq. 8 and Figure 6", "Section 4.1, production control", "Section 4.4, Tables 4 and 5"],
+      "production_evidence": {
+        "table4_design": "One week per PDP region, 3% real production traffic in treatment versus two pooled baseline groups. Section 4.1 identifies the existing single-layer autoregressive Transformer production baseline. Allocation details for each pooled group, assignment unit, sample sizes, numerical intervals and p-values are undisclosed.",
+        "table4_lifts": {
+          "PH": {"order_percent": 4.00, "gmv_percent": 4.14, "revenue_percent": 0.95},
+          "TH": {"order_percent": 2.68, "gmv_percent": 2.89, "revenue_percent": 1.72},
+          "ID": {"order_percent": 2.58, "gmv_percent": 5.80, "revenue_percent": 2.76},
+          "TW": {"order_percent": 3.87, "gmv_percent": 2.38, "revenue_percent": 2.04},
+          "SG": {"order_percent": 4.66, "gmv_percent": 3.54, "revenue_percent": 1.47},
+          "MY": {"order_percent": 2.73, "gmv_percent": 2.51, "revenue_percent": 1.22}
+        },
+        "table4_scope": "The complete package later served 100% of PDP traffic. All six user-clustered 95% intervals for Order are author-reported above zero. The Table 4 lifts cannot be attributed to ODT alone.",
+        "table5_scope": "Separate PH ODT model-switching experiment reports +0.87% order/UU, +2.98% GMV and +3.48% revenue vs baseline without a separate published duration, allocation or uncertainty. The Indonesia Daily Discover report is a different surface."
+      },
+      "selection": "accepted_cpu_l1_component",
+      "local_scope": "Exact multihead context-only attention in Eq. 8 and the zero-empty-context branch, plus single selected projected KV append. No first-layer cache, production score fusion, full model, public dataset training, GPU, A/B or Evolve.",
+      "full_experiment_decision": "成本过高，不复现（审查 DONE）",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "meta-ads-serving-efficiency-agent",
+      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+      "source": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "published_on": "2026-12-07",
+      "first_author": "Bikash Sharma",
+      "organization": "Meta",
+      "arxiv_identity": null,
+      "author_code": null,
+      "author_code_status": "No attributable public ASEA code link in the article or targeted official org/title search.",
+      "evidence": "Shared fleet telemetry and domain skills support subagents (autoscaling, routing, retirement and regression checks). Agents draft changes and engineers authorize monitored canaries. The Introduction reports contributing about two-thirds of an internal capacity efficiency target over four months, not a two-thirds cost reduction. The production case in Figure 5 reports about 2× compute/request at a footprint roughly equal to the predecessor after batching and model-specific autoscaling, about half an unoptimized deployment estimate. Its bars are illustrative. No production-control comparison, assignment or statistical uncertainty is disclosed; the automatic staged plan in Figure 6 is future work.",
+      "cost": "Proprietary model fleet, telemetry, rules and production canary access are material dependencies, with no portable workload or numeric algorithm for a faithful CPU replacement. No campaign run or GPU-hour estimate.",
+      "disposition": "verified_engineering_source_audit_only_no_production_ab_admission",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "meta-compression-bench",
+      "title": "compression_bench",
+      "organization": "Meta Research",
+      "initial_source_release_at": "2026-12-07T20:15:49Z",
+      "initial_release": "https://github.com/facebookresearch/compression_bench/commit/fcc0e38007bfdab91ace3924be9830426c0f93aa",
+      "pinned_readme": "https://github.com/facebookresearch/compression_bench/blob/4e2bf4f8b3c5d4d2715d2c60b1b4b74a950d4f9c/README.md",
+      "license": "MIT code; corpus licensing depends on source",
+      "paper": null,
+      "evidence": "Public benchmark repository. A submission is a WASM module that emits exact corpus bytes within bounded memory and instruction fuel. Reward divides reference bytes by valid module bytes. The pinned README describes reference outcomes and six-hour example agent runs. No manuscript or paper byline was verified.",
+      "disposition": "verified_source_release_paper_identity_unresolved",
+      "action_boundary": "A simple score arithmetic fixture would bypass the defining independent WASM evaluator. No corpus, module, recipe, agent call or live container was downloaded or run.",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "netflix-live-auction-ghost-ads",
+      "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
+      "source": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d",
+      "observed_on": "2026-12-08",
+      "official_date_precision": "The accessible article labels December 2026; no exact source first-publication timestamp recorded here.",
+      "organization": "Netflix",
+      "byline": ["Colin Gray", "Qianwei Shen", "Yan Yang"],
+      "evidence": "Official engineering article describes stable campaign-member randomization and withholding a winning focal ad for controls at the live auction's end, serving the runner-up and recording a ghost impression. Reported launch in Q4 2025 is a deployment date, distinct from article discovery. Live randomized controls support campaign exposure measurement, but the accessible source does not provide measured comparisons of the ghost-ad method against a production control system. No numeric lift for a documented campaign is inferred. Table 1 quality metrics are in a third-party embed and were not recoverable in the text read.",
+      "disposition": "bounded_industrial_measurement_lead_not_a_qualifying_model_comparison",
+      "automatic_implementation_queue": false
+    }
+  ],
+  "preserved_prior_decisions": ["Meta Long Memory production-control evidence remains undisclosed", "Directed Upstream Learning remains offline-only", "SARA remains a December code event for a July first submission"],
+  "accepted_in_this_scope": ["recommendation:shopee-odt"]
+}

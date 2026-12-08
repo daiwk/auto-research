@@ -550,3 +550,6 @@
 
 ## Taobao & Tmall Group of Alibaba
 - [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../recommendation-components/2612.01571-rada/README.md)：外部pCTCVR与机会成本上的折扣guardrail/影子调分、postbatch逐坐标AMSGrad和raw履约欠账/time-to-go校正；不是完整流量系统。
+
+## Shopee Pte. Ltd.
+- [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](../../recommendation-components/2612.04447-shopee-odt/README.md)：为工业重排保留显式逐项分数、在线业务控制与可行性掩码。深层 ODT 只查询共享历史 K/V，选中项的 K/V 才进入下一轮。

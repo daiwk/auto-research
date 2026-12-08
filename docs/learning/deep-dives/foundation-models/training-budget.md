@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：改数据、改更新方向，还是改比较口径
 
-[基础模型](../index.md) · 更新 2026-12-01 · 41 篇主题资料 / 19 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-08 · 42 篇主题资料 / 20 篇重点对照
 
 同一预算内训练得更好，可能来自更合适的数据、逐样本处理、更有效更新或更低状态开销。DoReMi、Mixing Laws、DataOrchestra、Muon 和 ECO 改动不同环节；Muon Paired Budget 则提醒先冻结选参规则，再分别回答等数据和等时间问题。ProLand改变LoRA乘积空间的更新几何，GAVAGAI则给captioning增加显式词区域对齐目标，二者不能仅因都改善训练就混为一类。
 
@@ -44,6 +44,7 @@ hide:
 | [Weight Scale Rebalancing: Transferable Training Recipes for Transformers](../../../foundation-models/2611.32866-udvr/README.md) · [原始来源](https://arxiv.org/abs/2611.32866v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | UDVR固定U列/V行的长度，把尺度移入不参与优化的D；attention双侧吸收，FFN仅吸收U侧。它通过不同分支正则与形状规则设置更新尺度，不是训练一个独立幅值参数。 | ProLand协调LoRA乘积空间谱方向，并独立恢复B的Stiefel约束；UDVR不要求正交，只固定长度。长度相等不保证方向独立，QR与单独Muon不是替代实现；两个L1诊断都不支持跨模型训练效果比较。 |
 | [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md) · [原始来源](https://arxiv.org/abs/2611.35517v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 用偏移后的跨规模共同轨迹补足终点幂律，投影全部checkpoint后拟合系数；本地只做外部曲线与合成隔离尺度算术。 | Data Mixing Laws改变域mixture并预测域终点；Universal scaling预测固定scale family内的训练进度。前者的配比干预与后者的轨迹外推不共用系数，pilot成本、family假设和验证隔离都不能省略。 |
 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [原始来源](https://arxiv.org/abs/2611.39870v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 将数据混合、bridge数据、早期readiness校准和协议/轨迹对齐后训练联结；只作文献审查。 | Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 |
+| [Predicting Final Model Behavior with Function Coordinates is Feasible](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [原始来源](https://arxiv.org/abs/2612.07984v1)<br>章节：同主题比较与边界 | 函数坐标预测在固定样本与类别坐标上计算每条历史运行的相似度，从已观察目标坐标加权转移剩余变化。 | Universal Scaling 拟合进度和尺度到曲线形状。函数坐标需要逐样本历史 logits，换来终点分布及多个派生指标。两种方法都隔离目标运行。 |
 
 </div>
 
@@ -132,6 +133,12 @@ Data Mixing Laws用pilot mixture拟合域比例与规模到终点损失的关系
 Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候选，另用早期checkpoint的posttraining BFCL拟合冻结ridge。后者包括多次后训练校准成本，sampling lift也只是可触达额外正确率而非直接多样性指标。模板和学生状态教师改写与末端KL共同决定训练，不能用一个回归核或公开推理checkpoint冒充1.2T端到端链。完整128–256GPU campaign成本终态不复现。
 
 对照来源：[mobilellm-r2](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
+
+### 训练成本预测的输出尺度
+
+训练预算决策既可能关注未来某时刻的损失，也可能需要知道最终错在哪些样本上。共同曲线将尺度与时间映射到标量观测。函数坐标把随训练变化的类别分布对齐到同一矩阵，依赖历史相关性与单一全局权重。实例级预测能支持多指标计算，但增加历史 logits 的获得和存储成本。
+
+对照来源：[function-coordinate-forecast](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -287,9 +294,23 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 
     对照来源：[mobilellm-r2](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [data-mixing-laws](../../../reproductions/2403.16952-data-mixing-laws/README.md)
 
+### 能否用 Universal Scaling 的最终平均损失推算发生错误的样本？ {#cross-dec08-function-coordinate-forecast}
+
+??? note "展开答案与例子"
+
+    **答案：** 平均损失不能定位具体样本。函数坐标明确估计每个对齐样本在终点的类别分布，还可从分布汇总错误。
+
+    **教学例子：** 两条运行损失相同但分别错在猫图和狗图，曲线不能区分这两个终点分布。
+
+    对照来源：[function-coordinate-forecast](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-08** · 补入函数坐标剩余位移估计，与标量训练曲线外推对照。保留数 TB历史 logits 负担与 CPU 算术边界。
+
+涉及：[function-coordinate-forecast](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md)
 
 **2026-12-01** · Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
 
@@ -343,7 +364,7 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 
 覆盖 28 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 41 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 42 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -388,6 +409,7 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 - [Weight Scale Rebalancing: Transferable Training Recipes for Transformers](../../../foundation-models/2611.32866-udvr/README.md)
 - [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md)
 - [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../../foundation-models/2611.39870-mobilellm-r2/README.md)
+- [Predicting Final Model Behavior with Function Coordinates is Feasible](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md)
 
 </details>
 

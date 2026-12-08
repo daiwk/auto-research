@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [Predicting Final Model Behavior with Function Coordinates is Feasible](../../foundation-models/2612.07984-function-coordinate-forecast/README.md)（`function-coordinate-forecast`）：论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。
 - 2026-12 · [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README.md)（`grid-masked-decoding`）：掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。
 - 2026-12 · [Not Every Token Deserves Softmax](../../foundation-models/2612.06276-ark-attention/README.md)（`ark-attention`）：Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。
 - 2026-12 · [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../foundation-models/2612.04321-unwrite/README.md)（`unwrite`）：线性 attention 把历史写进固定矩阵，不能像 softmax KV 那样直接移除一段 token 的独立槽位。只保存纪录结束时的差分，再减去或沿事实路径的转移传播，会漏掉纪录对后续 token 的 key、value 和 gate 的影响。Unwrite 在纪录开始时复制状态，反事实行跳过该纪录，随后用**同一模型的完整前向**读取每个后缀 token，使它自己的隐状态决定后续写入。删除时读取的是一直推进的差分，不是一次冻结的线性传播。

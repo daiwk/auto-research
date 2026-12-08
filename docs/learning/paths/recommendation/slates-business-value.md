@@ -7,7 +7,7 @@ hide:
 
 # 列表与业务控制：重排、出价和长期价值
 
-[搜广推](index.md) / 164 个问题 · 41 篇论文
+[搜广推](index.md) / 168 个问题 · 42 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">164 个问题 · 41 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">168 个问题 · 42 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 ODT 深层为什么保留每个候选的查询，却移除了候选 K/V？ 每个候选仍需根据自身状态从共享前缀读出不同信息。移除候选 K/V 会同时消除候选自环和未选候选的 K/V 投影；自身特征还经残差和逐项路径传递。 教学例：露营帐篷与头灯分别查询已选的睡袋，两者对同一前缀可读出不同特征，二者都不需要额外读自己的 K/V。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-shopee-odt-9e207be1" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-14a19d5117a3c03b">ODT 深层为什么保留每个候选的查询，却移除了候选 K/V？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个候选仍需根据自身状态从共享前缀读出不同信息。移除候选 K/V 会同时消除候选自环和未选候选的 K/V 投影；自身特征还经残差和逐项路径传递。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：露营帐篷与头灯分别查询已选的睡袋，两者对同一前缀可读出不同特征，二者都不需要额外读自己的 K/V。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-14a19d5117a3c03b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 把 vanilla 注意力的自环贡献相减，就得到 ODT 吗？ 还需重新归一化。原权重分母含候选 self logit，ODT 的分母只含共享上下文。候选输入仍会通过残差。 教学例：上下文两个未归一化权重为 2、1，自环为 6。vanilla 删除最后一项后只余 2/9、1/9；ODT 使用 2/3、1/3。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-040dd905d8d1cb82">把 vanilla 注意力的自环贡献相减，就得到 ODT 吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>还需重新归一化。原权重分母含候选 self logit，ODT 的分母只含共享上下文。候选输入仍会通过残差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：上下文两个未归一化权重为 2、1，自环为 6。vanilla 删除最后一项后只余 2/9、1/9；ODT 使用 2/3、1/3。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-040dd905d8d1cb82">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 SORT-Gen 缩小候选搜索与 ODT 删除候选 K/V 有何区别？ SORT-Gen 的多目标队列影响哪些项可以竞争下一位置。ODT 仍可让所有剩余项产生查询，只改变它们去哪里读信息。可行性掩码还在另一步决定可选项。 教学例：若 300 个候选有 15 个进队首，则队列缩小了被评分集合。如果保留 300 个查询，但它们都只看 5 个已选/稳定上下文槽，这是缩小注意力支持集合。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-25e251abd5bc148b">SORT-Gen 缩小候选搜索与 ODT 删除候选 K/V 有何区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SORT-Gen 的多目标队列影响哪些项可以竞争下一位置。ODT 仍可让所有剩余项产生查询，只改变它们去哪里读信息。可行性掩码还在另一步决定可选项。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：若 300 个候选有 15 个进队首，则队列缩小了被评分集合。如果保留 300 个查询，但它们都只看 5 个已选/稳定上下文槽，这是缩小注意力支持集合。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-25e251abd5bc148b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 实现时如何处理首轮无上下文及下一轮的缓存？ 前缀为空时注意力分支直接返回零，避免在空轴归一化。上游选中后只把一个已投影 K/V 槽追加到缓存，用于下一轮查询。 教学例：首轮只有候选，所有注意力输出为零；选中商品 A 后，各候选对唯一上下文槽的权重都为 1，读取 A 的 value。 2026-12-08">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9f6b645e9680758a">实现时如何处理首轮无上下文及下一轮的缓存？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ashopee-odt">Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-08 · Shopee Pte. Ltd.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前缀为空时注意力分支直接返回零，避免在空轴归一化。上游选中后只把一个已投影 K/V 槽追加到缓存，用于下一轮查询。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：首轮只有候选，所有注意力输出为零；选中商品 A 后，各候选对唯一上下文槽的权重都为 1，读取 A 的 value。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04447v1">原论文</a> · <a href="../../../../recommendation-components/2612.04447-shopee-odt/">实现解读</a> · <a href="#qa-9f6b645e9680758a">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rada" data-paper-title="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce 搜广推与 LLM 应用 Taobao &amp; Tmall Group of Alibaba 2026-12-01 逐请求提高目标供给分数不保证整周期达标；只响应最新 batch 残差，也可能忽略前面欠下的履约量。RADA 在请求时用已冻结的影子价格调分，在 batch 完成后更新各约束的 AMSGrad 风格对偶状态，并仅给主履约残差增加历史 raw debt / time-to-go 修正。它不预测未来流量，也不是每个请求调用 LP solver。 生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 约束与对偶更新数学核；不是完整流量分配系统。生产 replay / A/B 完整实验成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。discount_guardrails、shadow_scores、update_duals 只实现 Eq.7–20 的数学组件：外部给定 pCTCVR/机会成本/参考桶/超参及 batch 原始残差。保留逐坐标 AMSGrad、post-batch 更新与 raw debt。  周期履约 对偶影子价格 流量分配 搜广推 列表与业务控制：重排、出价和长期价值 为什么最新batch的残差接近零，仍可能没有完成整周期目标？ 当前batch可能刚好满足自身目标，但前面累积的raw履约欠账还在。RADA把此前欠账除剩余时间、裁剪并加到主残差；请求时用冻结价格，batch完成后更新下一batch，既不预知未来流量也不逐请求求解LP。 教学例：前两批少履约10单位，第三批供给与目标相等；最新g=0不消除10单位欠账，剩余批次仍需补足。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-rada-2300324c" class="ar-learning-paper-anchor"></span>

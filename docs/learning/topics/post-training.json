@@ -368,7 +368,8 @@
         "post-training:hint-wam",
         "post-training:visalloc",
         "post-training:care-opd",
-        "post-training:elpsd"
+        "post-training:elpsd",
+        "post-training:react-opsd"
       ]
     },
     {

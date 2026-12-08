@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:peer-governance/two-jury-thresholds": {
+      "source_sha256": "6d299e85ca4ce6a95bfc76fb7ca17093a849ee76daf25f96c601e5d77264f482",
+      "reviewed": true,
+      "fields": {
+        "question": "How many yes votes do ordinary proposals and keyword-policy changes require?",
+        "answer": "Retraction, sanction and pardon require three votes on a five-seat jury. A policy change requires five on a seven-seat jury. Absent votes do not lower a fixed threshold.",
+        "example": "Teaching example: three yes votes can pass an ordinary proposal. Four yes votes on a seven-seat policy jury are still insufficient."
+      }
+    },
+    "qa/agent-research:peer-governance/open-window-and-prior-approval": {
+      "source_sha256": "63ab83f089586ba6fd6bb54222fa69df5618ba1ca8d5b7e56d077a3b80fc45b6",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the 600-second deadline affect pending and already-approved proposals?",
+        "answer": "Expiry ends proposals that are still unresolved. The local tally accepts valid votes cast before 600 seconds and preserves approval once enough valid votes were cast.",
+        "example": "Teaching example: if the third valid yes vote arrives at 599 seconds, the ordinary proposal remains approved at 600. With only two, it expires at 600."
+      }
+    },
+    "qa/agent-research:peer-governance/who-approves-rules-or-cases": {
+      "source_sha256": "eaf9993f0d372a4c2212aff2cf3a13702fc971914a07fd099d5791e86233caeb",
+      "reviewed": true,
+      "fields": {
+        "question": "What authority do Agent Gym experts and the paper's juries exercise?",
+        "answer": "Agent Gym experts approve correction rules that can be applied repeatedly. In the paper, humans set institutional permissions and a jury votes on an individual proposal within those rules.",
+        "example": "Teaching example: experts approve a rule to fill in a field whenever it is missing on an invoice. A jury considers whether to retract one library record. Passing a rule does not tally any individual case."
+      }
+    },
+    "qa/agent-research:peer-governance/fixed-jury-is-a-local-snapshot": {
+      "source_sha256": "e5a17cce4469162475e2677497c5585f302d2dcfa4ac2c8d2ce515e151ecf69c",
+      "reviewed": true,
+      "fields": {
+        "question": "How does a fixed-jury tally prevent repeated votes or parties to the proposal from inflating the count?",
+        "answer": "Require unique seats and exclude the parties. Count one Boolean vote per seated member within the time window. The component validates these inputs and leaves jury assignment, replacement and the merits of evidence to the caller.",
+        "example": "Teaching example: after A and B vote yes, a third record from A makes the snapshot invalid. A roster that includes the proposer is invalid before any votes are counted."
+      }
+    }
+  }
+}

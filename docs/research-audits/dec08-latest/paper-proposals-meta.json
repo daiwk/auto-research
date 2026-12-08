@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "papers": {
+    "recommendation:shopee-odt": {
+      "domain": "recommendation",
+      "key": "shopee-odt",
+      "title": "Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation",
+      "paper_url": "https://arxiv.org/abs/2612.04447v1",
+      "reviewed_version_url": "https://arxiv.org/html/2612.04447v1",
+      "reviewed_version": "v1",
+      "reviewed_arxiv_id": "2612.04447v1",
+      "detail_path": "recommendation-components/2612.04447-shopee-odt/README.md",
+      "first_author": "Lele Chang",
+      "first_author_affiliation": "Shopee Pte. Ltd.",
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2612.04447v1#page=1",
+      "organizations": [
+        "Shopee"
+      ],
+      "verified_priority_organizations": [],
+      "published": "2026-12-02",
+      "published_at": "2026-12-02T13:11:32Z",
+      "updated_at": "2026-12-02T13:11:32Z",
+      "announced_on": "2026-12-04",
+      "discovered_on": "2026-12-07",
+      "reviewed_on": "2026-12-08",
+      "code": null,
+      "code_status": "No public author implementation found in the fixed version or targeted title/author search.",
+      "adapter": null,
+      "topic": [
+        "slates-business-value",
+        "off-diagonal-transformer"
+      ],
+      "browse_topic": [
+        "多阶段排序与混排",
+        "重排、混排与多目标页面决策"
+      ],
+      "priority": "P0",
+      "intake_class": "verified_industrial_ab_carryover_from_dec07",
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "local_operator": "auto_research.reproductions.shopee_odt_components.diagnostic",
+      "local_code_dir": "src/auto_research/reproductions/shopee_odt_components.py",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.shopee_odt_components import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "deferral_reason": "完整私有三层模型训练、L40S分布式生产服务环境、压测和六地区真实流量矩阵成本过高，不复现（审查 DONE）。",
+      "summary": "为工业重排保留显式逐项分数、在线业务控制与可行性掩码。深层 ODT 只查询共享历史 K/V，选中项的 K/V 才进入下一轮。",
+      "fidelity_note": "Eq. 8 multi-head scaled context-only attention, exact empty-context zero, and §3.5 single selected projected KV append. No first-layer cache, candidate projection, residual/FFN, compensation sink, training, ranking or serving. Synthetic CPU controls do not measure deployed latency or gains.",
+      "method_source_sha256": "f33e246d36e6adc0c6ad580a82b5e93645e00d395bf0040eb5931fd7de8358b9",
+      "readme_sha256": "093bd024bda1f4498f0e384d6ed8241a6cec7d7101bd2cc17c059c1187acafce",
+      "english_readme_sha256": "2530462b791a337061ae964baeebf43829c483c3882f039bc4cd37c2c8ae6fdc",
+      "online_ab": [
+        {
+          "product": "Shopee PDP Singapore",
+          "metric": "Order",
+          "lift_percent": 4.66,
+          "p_value": null,
+          "traffic": "One week of real Shopee PDP traffic per region; treatment received 3% and was compared against two pooled baseline groups. Reference is the single-layer production AR Transformer described in §4.1. Sample counts and assignment unit are undisclosed; all regional Order intervals are reported as user-clustered 95% CIs above zero. The complete three-layer package was deployed to 100% of PDP traffic after the test.",
+          "source_url": "https://arxiv.org/html/2612.04447v1#S4.SS4",
+          "source_location": "Sections 4.1 and 4.4, Table 4, SG"
+        },
+        {
+          "product": "Shopee PDP Indonesia",
+          "metric": "GMV",
+          "lift_percent": 5.8,
+          "p_value": null,
+          "traffic": "One week of real Shopee PDP traffic per region; treatment received 3% and was compared against two pooled baseline groups. Reference is the single-layer production AR Transformer described in §4.1. Sample counts and assignment unit are undisclosed; all regional Order intervals are reported as user-clustered 95% CIs above zero. The complete three-layer package was deployed to 100% of PDP traffic after the test.",
+          "source_url": "https://arxiv.org/html/2612.04447v1#S4.SS4",
+          "source_location": "Sections 4.1 and 4.4, Table 4, ID"
+        },
+        {
+          "product": "Shopee PDP Philippines",
+          "metric": "order/UU",
+          "lift_percent": 0.87,
+          "p_value": null,
+          "traffic": "Separate online PH ODT model-switching experiment versus the Table 5 baseline, without disclosed allocation, duration, sample size or uncertainty. This is distinct from the complete system Table 4 A/B.",
+          "source_url": "https://arxiv.org/html/2612.04447v1#S4.SS4",
+          "source_location": "Section 4.4, Table 5, separate ODT scope"
+        }
+      ],
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.04447v1",
+        "source_location": "Sections 4.1–4.5, Tables 2–5, Appendix A",
+        "basis": "Private logs/training labels and features, TensorFlow static production graph, L40S PressTest and six-region live traffic are required for the complete matrix. The paper does not quantify total GPU-hours or dataset bytes.",
+        "model_scale": "Three-layer Transformer D=128 vs. single-layer production baseline, top 16 from 300 mixed candidates.",
+        "data_scale": "Private Shopee PDP click/order labels and serving events, six online regions, separate PH switch, and a separate Indonesia Daily Discover rollout. Public offline subsets exist but were not used locally.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_and_unavailable_production_assets_not_local_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_component_seconds_per_seed_cap": 30
+        }
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Predicting Final Model Behavior with Function Coordinates is Feasible](<https://arxiv.org/abs/2612.07984v1>) | 2026-12-04 | [English](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md) · [Chinese](../../foundation-models/2612.07984-function-coordinate-forecast/README.md) |
 | [Not Every Token Deserves Softmax](<https://arxiv.org/abs/2612.06276v1>) | 2026-12-03 | [English](../../foundation-models/2612.06276-ark-attention/README-en.md) · [Chinese](../../foundation-models/2612.06276-ark-attention/README.md) |
 | [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](<https://arxiv.org/abs/2612.06029v1>) | 2026-12-03 | [English](../../foundation-models/2612.06029-grid-masked-decoding/README-en.md) · [Chinese](../../foundation-models/2612.06029-grid-masked-decoding/README.md) |
 | [Unwrite: Deleting Records from Linear Attention Memory without Replay](<https://arxiv.org/abs/2612.04321v1>) | 2026-12-02 | [English](../../foundation-models/2612.04321-unwrite/README-en.md) · [Chinese](../../foundation-models/2612.04321-unwrite/README.md) |

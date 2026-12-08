@@ -35,7 +35,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="slates-business-value/">列表与业务控制：重排、出价和长期价值</a></h2>
 <p>把单个物品按分数排好，为什么还不等于一张好列表？</p>
-<p class="ar-learning-topic-meta">164 个问题 · 41 篇论文</p>
+<p class="ar-learning-topic-meta">168 个问题 · 42 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="research-serving-loop/">自动研究与高效上线</a></h2>

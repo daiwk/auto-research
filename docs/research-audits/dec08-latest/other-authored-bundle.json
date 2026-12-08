@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "papers": {
+    "post-training:react-opsd": {
+      "questions": [
+        {
+          "id": "unchanged-reasoning",
+          "level": "basics",
+          "question": "学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？",
+          "answer": "共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。",
+          "example": "教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与数据隔离"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "hints-and-token-gates",
+          "level": "mechanism",
+          "question": "响应没有反思标记时，第二阶段的 token 蒸馏是否被关闭？",
+          "answer": "仍会蒸馏。标记与有效性检查控制新增的教师局部提示。教师仍可用静态技能取分，所有有效响应 token 再根据教师和学生的分差确定权重。",
+          "example": "教学例：某次动作无标记，但静态任务说明提高了教师对已采样动作的分数，该动作 token 仍可获得较大的蒸馏权重。",
+          "source_sections": [
+            "核心公式与数据隔离",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "replay-versus-rescoring",
+          "level": "comparison",
+          "question": "CARE-OPD 和 ReActOPSD 都使用后见反馈，它们分别选择什么？",
+          "answer": "CARE-OPD 选供学生重新采样的历史回放轮次。ReActOPSD 选择已采样响应的教师局部提示；教师重打分原响应，实际动作不会在事后被替换。",
+          "example": "教学例：发现一次取物失败后，回放方法可以选择这轮给学生重新生成。ReActOPSD 在这一轮的历史响应含反思标记时可给教师添加提示，学生原轨迹不动。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式与数据隔离"
+          ],
+          "added": "2026-12-08"
+        },
+        {
+          "id": "frozen-gate-gradient",
+          "level": "implementation",
+          "question": "怎么用有限差分检验 Eq.7 的停止梯度含义？",
+          "answer": "先在基点计算置信门，再用这组固定权重比较扰动前后的损失。每个有效位置对学生对数概率的偏导是负权重除以有效 token 数。重新算门会把门的变化也混进数值导数。",
+          "example": "教学例：三个有效 token 中某个的门权重为 0.6，学生对数概率增加一个很小的量，该位置贡献的损失变化约为增量乘以 -0.2。",
+          "source_sections": [
+            "核心公式与数据隔离",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-08"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/post-training:react-opsd/unchanged-reasoning": {
+      "source_sha256": "61539e11ead894860582ae7a80adec88911437abe000552d3ca05bde9a2279fa",
+      "reviewed": true,
+      "fields": {
+        "question": "Why might the teacher fail to correct the next action when it sees the same erroneous reasoning as the student?",
+        "answer": "The shared generated prefix can push both toward the same wrong action, leaving similar confidence in that action. ReActOPSD learns to emit a reconsideration marker with a corrective continuation while keeping the original reasoning, and adds a teacher hint where eligible.",
+        "example": "Teaching example: A robot mistakenly thinks it should find a key first. It can retain that reasoning text but mark reconsideration and try opening the cupboard."
+      }
+    },
+    "qa/post-training:react-opsd/hints-and-token-gates": {
+      "source_sha256": "a0cd4f44108ef37c73721fb345731072ec2fe3c670b67493a19b8f3172190591",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a response without a reconsideration marker skip second-stage token distillation?",
+        "answer": "It still receives distillation. The marker and validity check govern the added local teacher hint. The teacher can score with static skills, and all valid response tokens get weights according to the teacher–student score gap.",
+        "example": "Teaching example: An unmarked decision receives a higher teacher score from static instructions, so its sampled action token can still receive a sizable distillation weight."
+      }
+    },
+    "qa/post-training:react-opsd/replay-versus-rescoring": {
+      "source_sha256": "b365aab2becb5b8a92a74244673b2b686c8f59f92a5a6e0fd7b94ddab3b5fc17",
+      "reviewed": true,
+      "fields": {
+        "question": "Both methods use hindsight. What do CARE-OPD and ReActOPSD each choose?",
+        "answer": "CARE-OPD selects historical turns from which the student will sample again. ReActOPSD selects teacher hints for an already sampled response. The teacher rescores that response without replacing the executed action.",
+        "example": "Teaching example: After a failed pickup, replay can select that turn for another student sample. ReActOPSD can add a teacher hint if the historical response contained the marker, preserving the collected trajectory."
+      }
+    },
+    "qa/post-training:react-opsd/frozen-gate-gradient": {
+      "source_sha256": "95affb73303b7e885b16e1e010aeb060daf571c97f555ed0d426a2ebd52d0ed3",
+      "reviewed": true,
+      "fields": {
+        "question": "How can finite differences check the stop-gradient semantics of Eq. 7?",
+        "answer": "Compute the gate at the reference point and keep those weights fixed when perturbing the scores. Each valid student log probability has derivative equal to its negative weight divided by the number of valid tokens. Recomputing the gate includes its derivative.",
+        "example": "Teaching example: If an active token's weight is 0.6 and there are three active tokens, a small increase in that log probability changes the loss by about minus 0.2 times that increase."
+      }
+    }
+  }
+}

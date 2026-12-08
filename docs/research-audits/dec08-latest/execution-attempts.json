@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "source_commit": "3bcf99ce349f565872bf23ad7901ca571a29660a",
+      "status": "passed_superseded",
+      "proof": "frozen-sources-initial.json",
+      "raw": "raw-cpu-initial.json",
+      "reason": "Independent review found an overflow edge case when centering constant extreme logits."
+    },
+    {
+      "source_commit": "e8f9acf11cf17be0ba7f9444bae1facaa2ed36e1",
+      "status": "passed",
+      "proof": "frozen-sources.json",
+      "raw": "raw-cpu.json"
+    }
+  ]
+}

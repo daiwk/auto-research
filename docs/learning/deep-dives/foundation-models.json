@@ -1653,6 +1653,14 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:function-coordinate-forecast",
+          "position": "函数坐标预测在固定样本与类别坐标上计算每条历史运行的相似度，从已观察目标坐标加权转移剩余变化。",
+          "tradeoff": "Universal Scaling 拟合进度和尺度到曲线形状。函数坐标需要逐样本历史 logits，换来终点分布及多个派生指标。两种方法都隔离目标运行。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1768,6 +1776,14 @@
           "papers": [
             "foundation-models:mobilellm-r2",
             "foundation-models:data-mixing-laws"
+          ]
+        },
+        {
+          "title": "训练成本预测的输出尺度",
+          "body": "训练预算决策既可能关注未来某时刻的损失，也可能需要知道最终错在哪些样本上。共同曲线将尺度与时间映射到标量观测。函数坐标把随训练变化的类别分布对齐到同一矩阵，依赖历史相关性与单一全局权重。实例级预测能支持多指标计算，但增加历史 logits 的获得和存储成本。",
+          "papers": [
+            "foundation-models:function-coordinate-forecast",
+            "foundation-models:universal-scaling"
           ]
         }
       ],
@@ -1922,9 +1938,19 @@
             "foundation-models:mobilellm-r2",
             "foundation-models:data-mixing-laws"
           ]
+        },
+        {
+          "id": "dec08-function-coordinate-forecast",
+          "question": "能否用 Universal Scaling 的最终平均损失推算发生错误的样本？",
+          "answer": "平均损失不能定位具体样本。函数坐标明确估计每个对齐样本在终点的类别分布，还可从分布汇总错误。",
+          "example": "两条运行损失相同但分别错在猫图和狗图，曲线不能区分这两个终点分布。",
+          "papers": [
+            "foundation-models:function-coordinate-forecast",
+            "foundation-models:universal-scaling"
+          ]
         }
       ],
-      "updated": "2026-12-01",
+      "updated": "2026-12-08",
       "reviewed_papers": [
         "foundation-models:adamw4bit",
         "foundation-models:af-muon",
@@ -1966,7 +1992,8 @@
         "foundation-models:stablekl",
         "foundation-models:udvr",
         "foundation-models:universal-scaling",
-        "foundation-models:mobilellm-r2"
+        "foundation-models:mobilellm-r2",
+        "foundation-models:function-coordinate-forecast"
       ],
       "updates": [
         {
@@ -2176,6 +2203,18 @@
             "foundation-models:data-mixing-laws": "71c42d6af6dca0a2b11e5d2899b54695a5514a0b08de1d4fe694aa96b9fa42aa"
           },
           "summary": "Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+        },
+        {
+          "date": "2026-12-08",
+          "papers": [
+            "foundation-models:function-coordinate-forecast",
+            "foundation-models:universal-scaling"
+          ],
+          "summary": "补入函数坐标剩余位移估计，与标量训练曲线外推对照。保留数 TB历史 logits 负担与 CPU 算术边界。",
+          "source_revisions": {
+            "foundation-models:function-coordinate-forecast": "3cc91b621a3ec43f7cb6d541f891a7bb184fc929a7e6208fd9303e37baa87eea",
+            "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b"
+          }
         }
       ]
     },
