@@ -50,6 +50,12 @@ def perplexity_weights(distances: ArrayLike, perplexity: float) -> NDArray[np.fl
     return weights
 
 
+def _clr_from_logits(logits):
+    scale = np.max(np.abs(logits), axis=-1, keepdims=True)
+    scaled = np.divide(logits, scale, out=np.zeros_like(logits), where=scale != 0)
+    return logits - scaled.mean(axis=-1, keepdims=True) * scale
+
+
 def forecast_endpoint(
     observed_logits: ArrayLike,
     historical_prefix_logits: ArrayLike,
@@ -74,8 +80,7 @@ def forecast_endpoint(
     with np.errstate(over="ignore", invalid="ignore", under="ignore"):
         # CLR(softmax(logits)) = logits minus the row mean, even when softmax
         # would round some class probabilities to zero.
-        current, pool, final = (x - (x / x.shape[-1]).sum(axis=-1, keepdims=True)
-                                for x in (observed, prefixes, endpoints))
+        current, pool, final = (_clr_from_logits(x) for x in (observed, prefixes, endpoints))
         distances = np.hypot.reduce((pool - current).reshape(len(pool), -1), axis=1)
         weights = perplexity_weights(distances, perplexity)
         delta = final - pool

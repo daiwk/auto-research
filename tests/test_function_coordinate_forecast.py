@@ -54,3 +54,11 @@ def test_row_offsets_cancel_even_for_saturated_model_predictions():
 def test_rejects_invalid_or_misaligned_target(bad):
     with pytest.raises(ValueError, match="aligned"):
         forecast_endpoint(bad, [[[0, 0]]], [[[0, 0]]], perplexity=1)
+
+
+def test_clr_of_constant_float64_limit_is_uniform_without_overflow():
+    constant = np.full((1, 3), np.finfo(np.float64).max)
+    expected = np.full((1, 3), 1 / 3)
+    actual, weights = forecast_endpoint(constant, constant[None, ...], constant[None, ...], perplexity=1)
+    np.testing.assert_array_equal(actual, expected)
+    np.testing.assert_array_equal(weights, [1])
