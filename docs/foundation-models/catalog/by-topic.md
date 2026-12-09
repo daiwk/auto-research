@@ -317,17 +317,9 @@
 
 ## 多模态基础模型
 
-### 渐进视觉记忆与证据预算
-
-- [Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs](../../foundation-models/2611.35551-four-token-waldo/README.md)（`four-token-waldo`）：高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，**四token指参数数量，不是只做四token计算**。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
-- [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](../../foundation-models/2611.35456-memryoshka/README.md)（`memryoshka`）：流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。
-
-### 度量四维感知与几何重建
-
-- [Metric 4D Modeling for Embodied Perception](../../foundation-models/2611.35119-scale4d/README.md)（`scale4d`）：模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
-
 ### 世界模型与具身控制
 
+- [GazeWAM: Intent-Aware Egocentric World Action Models](../../foundation-models/2612.06653-gazewam/README.md)（`gazewam`）：过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。[§3、图 2](https://arxiv.org/html/2612.06653v1#S3)
 - [Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models](../../foundation-models/2611.34830-jepa-eu/README.md)（`jepa-eu`）：冻结LeWM与DreamerV3后，在预测头最后线性层前的特征上拟合last-layer Laplace，并用五头ensemble对照。对物理状态做标准差尺度扰动再由模拟器重渲染，追踪各层相对位移；延长扰动持续K帧可分离GRU平均效应，按实体重建梯度与像素面积分析小物体效应。此处是实证诊断，不是已完成移除重建项/改变gate的因果消融，也不证明所有RSSM或JEPA都如此。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [Persistent Planar Memory for Video World Models](../../foundation-models/2610.23795-ppmem/README.md)（`ppmem`）：长视频生成若只保存少量历史帧，跨视角回访容易遗忘场景；持续保存全部像素点云又非常大。PPMem把场景记忆压成可光栅化的平面primitive，在视频生成过程中由同一骨干联合预测，再通过持久pool向后续chunk反馈深度。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [Gen4P: Video Generators are 4D Perceivers](../../foundation-models/2610.22371-gen4p/README.md)（`gen4p`）：视频生成预训练包含运动与几何先验。Gen4P不通过多次去噪恢复几何，而是在干净视频潜变量上运行一次DiT编码，用按需cross-attention查询输出3D轨迹、点云、深度和相机参数。连续时间查询适配不同视频长度，冻结depth-LoRA提供额外几何先验，独立4D-LoRA学习新任务。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -336,6 +328,15 @@
 - [SmolWAM: A Latent World-Action Model for Robotic Manipulation on Edge Devices](../../reproductions/2610.13740-smolwam/README.md)（`smolwam`）：Cosmos Policy 将机器人状态、两路相机、动作和未来状态编码为九个 latent frame，沿用视频生成接口：33 帧 VAE、T5-XXL、28-block 2B DiT、1764 tokens 和五步去噪。SmolWAM 并非只换一个轻量 action head，而是在保留预训练 trunk、token 原位置与 rectified-flow readout 的同时，逐项恢复接口改变造成的分布偏移。
 - [LeWAM: End-to-End World and Action Modeling with JEPAs](../../reproductions/2610.12818-lewam/README.md)（`lewam`）：传统 JEPA 学习“给定动作会到什么状态”，之后另训逆动力学或在线搜索动作。两阶段会使控制监督无法塑造视觉表征，宽高斯动作搜索也较昂贵。
 - [V-JEPA Policy: Building Effective World-Action Models on Predictive Visual Latents](../../foundation-models/2609.37250-vjepa-policy/README.md)（`vjepa-policy`）：冻结 V-JEPA 2.1 视觉编码器，在预测视觉潜空间中联合训练 instruction-conditioned future-latent predictor 和 flow-matching action expert；动作生成读取 predictor 的未来信息上下文。
+
+### 渐进视觉记忆与证据预算
+
+- [Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs](../../foundation-models/2611.35551-four-token-waldo/README.md)（`four-token-waldo`）：高分辨率图像被压成有限视觉token，小目标会丢失。本文不让VLM无限顺序探索，而是固定三轮：Propose一次提出全部候选crop及各自zoom；Inspect并行分析各patch；Aggregate联合局部发现给最终答案。四个连续可训练prefix token通过监督微调引导冻结VLM，**四token指参数数量，不是只做四token计算**。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- [Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs](../../foundation-models/2611.35456-memryoshka/README.md)（`memryoshka`）：流式视频中，未来问题未知，存储预算与问答读出预算也不同。Memryoshka先把视觉token投影到固定PCA基，做可截断的嵌套编码；共享bit价格同时决定保留哪些帧、哪些token及其精度。涨价只截断或删除旧码，不回看旧帧重新编码。问答时再由文本检索选择已保留证据。
+
+### 度量四维感知与几何重建
+
+- [Metric 4D Modeling for Embodied Perception](../../foundation-models/2611.35119-scale4d/README.md)（`scale4d`）：模型共享编码器交替执行单视角时空attention与同时刻跨视角attention，point–time query复用场景特征，输出米制3D位置、轨迹及辅助量。相机可有可无，同一权重支持1–3训练视角，并在测试扩到10视角；这不是动作策略或JEPA latent预测。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ### JEPA与物理态监督
 

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "papers": {
+    "post-training:rtr-davpo": {
+      "schema_version": 1,
+      "domain": "post-training",
+      "key": "rtr-davpo",
+      "title": "Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction",
+      "paper_url": "https://arxiv.org/abs/2612.09450v1",
+      "reviewed_version_url": "https://arxiv.org/html/2612.09450v1",
+      "reviewed_version": "v1",
+      "detail_path": "post-training/2612.09450-rtr-davpo/README.md",
+      "first_author": "Chuyang Ke",
+      "first_author_affiliation": "Decart.ai",
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2612.09450v1#page=1",
+      "affiliation_evidence": "Fixed v1 links Chuyang Ke to Decart.ai; a Google DeepMind coauthor participated in work done at Decart.",
+      "organizations": [
+        "Decart.ai",
+        "Massachusetts Institute of Technology",
+        "Ben-Gurion University of the Negev",
+        "Google DeepMind"
+      ],
+      "verified_priority_organizations": [
+        "Google DeepMind"
+      ],
+      "published": "2026-12-06",
+      "published_at": "2026-12-06T06:39:36Z",
+      "updated_at": "2026-12-06T06:39:36Z",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "announced_on": "2026-12-08",
+      "discovered_on": "2026-12-09",
+      "reviewed_on": "2026-12-09",
+      "code": null,
+      "code_status": "Fixed v1 and author demo page expose no public RTR/DAVPO source found in the bounded review.",
+      "topic": [
+        "奖励与信用分配"
+      ],
+      "browse_topic": [
+        "奖励、信用与课程",
+        "步骤奖励与信用分配"
+      ],
+      "intake_class": "new_arxiv_first_publication_dec06_dec08_bulletin",
+      "priority": "P1",
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "adapter": null,
+      "local_operator": "auto_research.post_training.davpo_credit.diagnostic",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.post_training.davpo_credit import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "deferral_reason": "成本过高，不复现（审查 DONE）。CPU 仅计算双视野的信用；全参教师、学生强化与视频评测矩阵超出本地预算。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.09450v1",
+        "source_location": "§5.1/Table 1 and Appendix A.2",
+        "basis": "Teacher full-parameter SFT followed by rank-256 LoRA RL, 600 steps, 16 continuations per group and 8 chunks per window in the ball study. Table 1 evaluates 50 held-out clips on 10 seeds and uses SAM 3.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published configuration, no local full timing",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "method_source_sha256": "7a7405aedc4e9bd66199cd58a9ee289f22b0cb397e3224e899bb460623789e66",
+      "readme_sha256": "c044e42154f7a2011167f070ef634c39bf53b6d6b450ab4bff63d03d7e75ccd0",
+      "english_readme_sha256": "f9ebbb6f86ac92c7051bad9f6e2b8ad10713bc5839a0d6be6ae7da63f7a8279b",
+      "summary": "按给定延续奖励构造长视野均值及逐块折扣后缀，分分量做噪声门控组归一化，混合后裁剪。仅复现式（6）–（10）的信用核。"
+    }
+  }
+}

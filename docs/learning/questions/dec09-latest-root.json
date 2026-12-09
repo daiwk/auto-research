@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:rtr-davpo": {
+      "questions": [
+        {
+          "id": "credited-window",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-09",
+          "question": "为什么评分看到窗外，优势只输出窗内？",
+          "answer": "训练窗口标定本次更新的位置，窗外后果能改变窗内决策的回报。",
+          "example": "如果窗口为前两块，延续有四块，最后一块的高奖励可以改变前两块信用，输出仍只有两个位置。"
+        },
+        {
+          "id": "discount-reliable-suffix",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-09",
+          "question": "可靠度与折扣如何一起决定第二种视野？",
+          "answer": "从当前位置起同时乘可靠度与指数折扣，再除以这段后缀的总权重。",
+          "example": "两块的奖励为 2、8，可靠度为 1、1，折扣为 0.5，短视野均值为 4，全段均值为 5。"
+        },
+        {
+          "id": "distance-versus-rewards",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-09",
+          "question": "T2SPO 与 DAVPO 局部步骤信用的输入有何不同？",
+          "answer": "T2SPO 使用预测的离成功终止距离变化，DAVPO 对同组视频延续显式奖励的完整与折扣回报做组内比较。",
+          "example": "以接近成功的步数改善为输入可做 T2SPO 势能差；以逐块视觉跟踪分数为输入可对 DAVPO 后缀求均值。"
+        },
+        {
+          "id": "gate-and-final-clip",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-09",
+          "question": "同组回报全相等时优势是什么，裁剪在哪一步执行？",
+          "answer": "总体标准差与中心化回报均为零，门控优势为零。按分量和视野混合后统一裁剪。",
+          "example": "一个分量各 rollout 都为 3，不传播该分量的组内相对信用。其他分量仍可贡献，最终才裁剪。"
+        }
+      ]
+    }
+  }
+}

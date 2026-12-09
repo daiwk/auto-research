@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "papers": {
+    "foundation-models:gazewam": {
+      "questions": [
+        {
+          "id": "what-and-where-gaze",
+          "level": "basics",
+          "question": "GazeWAM 的两条注视路径分别告诉模型什么？",
+          "answer": "注视裁剪帧经冻结推理器提供视觉语义，空间注视 token 用被注视 patch 的三维位置告诉生成器在哪里。二者都基于过去信息。",
+          "example": "教学例：裁剪可显示“白色柜门”，空间 token 标出画面左侧那扇柜门，避免把多个白色柜门当成同一个位置。",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "reach-choose-false-reach",
+          "level": "mechanism",
+          "question": "为什么达到阈值的目标框仍可能拿不到 R&C@25？",
+          "answer": "正例先检查距离阈值，再要求目标是最近候选之一，近并列才平分。look-only 对被注视框只看阈值，因此同一组距离下可得到不同判分。",
+          "example": "教学例：目标框最近距离 0.23 米，另一框是 0.12 米。正例选错，R&C@25 为零。若这段是 look-only，靠近被注视框仍算 false reach。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "egojepa-controller-versus-grader",
+          "level": "comparison",
+          "question": "GazeWAM 的离线腕部评分能否作为 EgoJEPA 闭环操控的验收？",
+          "answer": "几何评分只检查预测腕部是否接近正确框。EgoJEPA 的具身适配还要实际执行动作，受抓握、碰撞和后续观测影响。评估对象与失败条件不同。",
+          "example": "教学例：预测腕部靠近杯子可得几何分。机器人若抓不稳、杯子滑落，闭环任务仍失败。",
+          "source_sections": [
+            "同主题比较与边界",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "future-rows-and-label-isolation",
+          "level": "implementation",
+          "question": "复用判分时，怎样处理 0.5 秒边界并隔离目标标签？",
+          "answer": "对 16 fps 的 32 个未来帧只取零基第 7 至 31 行。输入是对齐后的左右腕坐标，距离达到 0.25 米边界也计 reach。预测完成后才将目标索引交给评分器。",
+          "example": "教学例：第 6 行触碰目标而第 7 行以后都离目标 0.3 米，reach 计零。把目标标签先提供给预测者会改变本应未知的对象选择。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-09"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/foundation-models:gazewam/what-and-where-gaze": {
+      "source_sha256": "277d2ae1fdae5b54dc71076707395d13b252e9647ce673d1fed611ec91235116",
+      "reviewed": true,
+      "fields": {
+        "question": "What does each gaze path tell GazeWAM?",
+        "answer": "Gaze crops provide visual semantics through a frozen reasoner. Spatial tokens use the gazed patch’s 3D position to tell the generator where it is. Both paths use past information.",
+        "example": "Teaching example. A crop can show a white cabinet door while the token points to the particular door at the left of the frame."
+      }
+    },
+    "qa/foundation-models:gazewam/reach-choose-false-reach": {
+      "source_sha256": "f1735cd52d583bdaa70ef27e3c61546984beb43b48ce8ed55a269004f1b9e934",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a target within the reach threshold get zero R&C@25?",
+        "answer": "The positive rule also requires that the target be one of the nearest candidates, with ties sharing credit. Look-only false reach applies the threshold to the looked-at box without checking the nearest choice.",
+        "example": "Teaching example. If the target is at 0.23 m and another box at 0.12 m, the positive score is zero. On a look-only clip, approaching the looked-at box still counts as false reach."
+      }
+    },
+    "qa/foundation-models:gazewam/egojepa-controller-versus-grader": {
+      "source_sha256": "415b1e50d8108f96bb8bd99b0d6a4b0488ab095966057526d6fe7150441a393b",
+      "reviewed": true,
+      "fields": {
+        "question": "Can GazeWAM’s offline wrist score validate EgoJEPA’s closed-loop control?",
+        "answer": "The geometric scorer only checks whether a predicted wrist approaches the intended box. Embodiment-adapted control must execute actions with effects from grasping, collisions and subsequent observations. These evaluations have different failure criteria.",
+        "example": "Teaching example. A forecast that approaches a cup can score geometrically, while the robot fails if the cup slips during the grasp."
+      }
+    },
+    "qa/foundation-models:gazewam/future-rows-and-label-isolation": {
+      "source_sha256": "764937c907e8447aab608aa4357547584894a277e7d9fe4362e7c05c3d402db8",
+      "reviewed": true,
+      "fields": {
+        "question": "How should the scorer handle the 0.5-second boundary and isolate the target label?",
+        "answer": "Of the 32 future frames at 16 fps, use zero-based rows 7 through 31. Inputs are aligned left and right wrists. The 0.25 m boundary counts as a reach. Supply the target index to the scorer after prediction.",
+        "example": "Teaching example. A touch in row 6 followed by distances of 0.3 m in rows 7 onward does not reach. Giving the target label to the predictor would reveal the object choice it is meant to infer."
+      }
+    }
+  }
+}

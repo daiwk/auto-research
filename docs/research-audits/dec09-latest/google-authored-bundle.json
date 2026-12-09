@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "papers": {
+    "post-training:self-training-efficiency": {
+      "questions": [
+        {
+          "id": "questions-vs-output-tokens",
+          "level": "basics",
+          "question": "为什么单看筛掉的题目比例会高估节约的生成预算？",
+          "answer": "输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。",
+          "example": "教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "split-half-prevents-reusing-selection-noise",
+          "level": "mechanism",
+          "question": "为何用 A 半通过率分箱，再到 B 半测奖励方差？",
+          "answer": "每题的 16 个记录由独立划分得到两个不重叠的半组。A 半决定通过率箱，B 半独立于分箱操作来估计方差，避免利用同一小样本的偶然结果同时挑箱和衡量信号。",
+          "example": "教学例：某题 A 半恰巧八条都对，B 半只对四条。它属于 A 半的全对箱，但 B 半的无偏方差是 2/7。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "variance-proxy-vs-dapo-training",
+          "level": "comparison",
+          "question": "这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？",
+          "answer": "DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。",
+          "example": "教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。",
+          "source_sections": [
+            "背景与主要改动",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "bin-ratio-is-not-mean-of-ratios",
+          "level": "implementation",
+          "question": "为什么按箱先算均值，再以平均方差除以平均长度？",
+          "answer": "作者指标比较的是全箱平均信号和生成预算。逐题先除以长度再平均，会让短题对最终比值有不同权重。长度也必须来自 B 半。",
+          "example": "教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-09"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/post-training:self-training-efficiency/questions-vs-output-tokens": {
+      "source_sha256": "85fd47db84a38a2cf792b02738eb54451c86a1663b323ecbcef682c4bcd2ead8",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can the share of skipped problems overstate the generation budget saved?",
+        "answer": "Rollout lengths vary by problem and generator. All-pass groups are shorter than mixed groups in the study, so the share of skipped problems and that of skipped tokens can differ.",
+        "example": "Teaching example: an all-pass group produces 500 tokens and a mixed group produces 1,500. Dropping the first removes half the problems but only one quarter of the output tokens."
+      }
+    },
+    "qa/post-training:self-training-efficiency/split-half-prevents-reusing-selection-noise": {
+      "source_sha256": "bb1add01c656f07a03d6dde6b23c8750e7058faee1b070242e5f6574ca44188c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why bin by Half A pass rates and measure reward variance on Half B?",
+        "answer": "An independently chosen partition creates two disjoint groups. Half A determines the bin. Using Half B for variance keeps the same small-sample fluctuation from serving as both the binning criterion and the measured outcome.",
+        "example": "Teaching example: a problem can get all eight answers correct in Half A and only four in Half B. It belongs in the all-pass bin under Half A, with unbiased Half B variance of 2/7."
+      }
+    },
+    "qa/post-training:self-training-efficiency/variance-proxy-vs-dapo-training": {
+      "source_sha256": "ffc0e83e531ba18ddc88944b6ba58b535d01abf0e45bac8d5c435328dcffce7c",
+      "reviewed": true,
+      "fields": {
+        "question": "Where do the split-half estimator and DAPO Dynamic Sampling intervene?",
+        "answer": "DAPO filters generated zero-variance groups during online training so retained groups can update the policy. The local component only estimates a signal proxy across difficulty bins using fixed records, and selects no training tasks.",
+        "example": "Teaching example: with both outcomes in Half B, the local estimator adds variance and token cost to the bin. DAPO still needs to compute advantages and policy loss for retained rollouts."
+      }
+    },
+    "qa/post-training:self-training-efficiency/bin-ratio-is-not-mean-of-ratios": {
+      "source_sha256": "4fcb1d92fee965692fc7805ea855b4d70e59bc0e2b0c809a82f8e9dca5457670",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the estimator divide mean variance by mean output length within a bin?",
+        "answer": "The metric compares average signal with average generation cost for the bin. Computing a ratio per problem and averaging would weight short problems differently. The lengths must also come from Half B.",
+        "example": "Teaching example: with Half B variances of 12/56 and 16/56 and lengths 100 and 900 in the same bin, the ratio of the means gives 0.5 per thousand tokens."
+      }
+    }
+  }
+}

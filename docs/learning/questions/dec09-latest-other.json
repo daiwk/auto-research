@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:oscp": {
+      "questions": [
+        {
+          "id": "preserve-reversed-state-change",
+          "level": "basics",
+          "question": "任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？",
+          "answer": "标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。",
+          "example": "教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与信息隔离"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "weight-groups-by-trajectory-not-prefix",
+          "level": "mechanism",
+          "question": "怎样避免一条长成功轨迹的多个前缀被误计成多个组成功？",
+          "answer": "先在合格候选池内按组对父轨迹 ID 去重，得到 Eq.9 的每组成功轨迹数。组倒数权重再按所有合格候选前缀的平均值归一。",
+          "example": "教学例：同组的三个前缀来自轨迹 x、x、y，组成功数是 2。另一组一个前缀来自 z，组成功数是 1，候选权重分别为 0.8 和 1.6。",
+          "source_sections": [
+            "核心公式与信息隔离",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "state-goal-versus-state-change",
+          "level": "comparison",
+          "question": "State2State 与 OSCP 各自用环境状态监督什么？",
+          "answer": "State2State 从探索样本得到起始与目标状态，用终态匹配验证派生任务。OSCP 从已完成的成功轨迹预测后续按步状态变化，目标序列可以保留最终状态相互抵消的变化。",
+          "example": "教学例：终态匹配只确认杯子在咖啡机中。OSCP 的有序标签可保留拿起、清洗、放下杯子的各步变化。",
+          "source_sections": [
+            "同主题比较与边界",
+            "核心公式与信息隔离"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "masked-denominator-and-held-weights",
+          "level": "implementation",
+          "question": "如何检验 Eq.10 的分母没有误用权重，而且抽样后没有重归一化？",
+          "answer": "选入全池权重不同的候选，按词元数不等的目标掩码直接手算分子加权和，再除有效目标词元数。只抽中一条非单位权重候选时，其权重仍保留原值。",
+          "example": "教学例：权重 0.8 的两枚目标词元各有负对数概率 1，权重 1.6 的一枚为 2。正确损失是 4.8 除以 3，提示和 padding 均不进分母。",
+          "source_sections": [
+            "核心公式与信息隔离",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-09"
+        }
+      ]
+    }
+  }
+}

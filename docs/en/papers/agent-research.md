@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](<https://arxiv.org/abs/2612.13675v1>) | 2026-12-08 | [English](../../agent-research/2612.13675-oscp/README-en.md) · [Chinese](../../agent-research/2612.13675-oscp/README.md) |
 | [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](<https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf>) | 2026-12-06 | [English](../../agent-research/mini-frontier-lab/README-en.md) · [Chinese](../../agent-research/mini-frontier-lab/README.md) |
 | [AI Agents Can Self-Govern](<https://arxiv.org/abs/2612.07908v1>) | 2026-12-04 | [English](../../agent-research/2612.07908-peer-governance/README-en.md) · [Chinese](../../agent-research/2612.07908-peer-governance/README.md) |
 | [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](<https://arxiv.org/abs/2612.04061v1>) | 2026-12-02 | [English](../../agent-research/2612.04061-rankcert/README-en.md) · [Chinese](../../agent-research/2612.04061-rankcert/README.md) |

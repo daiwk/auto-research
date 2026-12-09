@@ -15,12 +15,12 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="policy-optimization/">策略优化：谁在采样，谁在被更新</a></h2>
 <p>在线采样、旧策略概率与当前策略更新之间，哪些量必须分开？</p>
-<p class="ar-learning-topic-meta">292 个问题 · 73 篇论文</p>
+<p class="ar-learning-topic-meta">296 个问题 · 74 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="reward-and-credit/">奖励与信用：正确结果该奖励哪些步骤</a></h2>
 <p>一个最终分数，怎样转成不会奖励错误步骤的训练信号？</p>
-<p class="ar-learning-topic-meta">200 个问题 · 50 篇论文</p>
+<p class="ar-learning-topic-meta">204 个问题 · 51 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="student-trajectory-distillation/">轨迹蒸馏：学生、提案与前缀分布</a></h2>

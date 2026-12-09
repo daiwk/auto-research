@@ -50,6 +50,10 @@
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../2612.04323-trait-selection-decomposition/README.md)（`trait-selection-decomposition`）：行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。
 - [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../2512.24551-phygdpo/README.md)（`phygdpo`）：生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+### 步骤奖励与信用分配
+
+- [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../2612.09450-rtr-davpo/README.md)（`rtr-davpo`）：RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。
+
 ### 多模态与结构化 reward
 
 - [V-Rubrics: Visual Faithfulness via Rubric-Based Reinforcement Learning](../2608.25580-v-rubrics/README.md)（`v-rubrics`）：把参考回答拆成视觉忠实度（VF）、推理一致性（RC）和指令遵循（IF）原子 rubric，并把可定位证据的信用分配到前缀，避免终局标量奖励掩盖局部幻觉。
@@ -571,3 +575,9 @@
 
 - [Optimizing What Policies Learn From: Recoverability-Aware Rollout Intervention Learning](../2608.05080-rail/README.md)（`rail`）：**主题：rollout 预算分配。** 均匀 rollout 浪费预算，静态启发式又跟不上策略变化。
 - [SpecRoll: Fast-Slow Verifier-Feedback Adaptation for Speculative Reinforcement Learning Rollouts](../2608.04962-specroll/README.md)（`specroll`）：**主题：RL rollout 加速。** RL 中 target policy 持续变化，静态 drafter 很快过时。
+
+## 策略优化
+
+### rollout 预算分配
+
+- [Sample-Efficient Self-Training and Self-Play for Large Language Models](../2612.10086-self-training-efficiency/README.md)（`self-training-efficiency`）：同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。

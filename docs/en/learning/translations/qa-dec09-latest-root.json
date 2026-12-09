@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:rtr-davpo/credited-window": {
+      "source_sha256": "91ad219dc8bcef2ff5f221a9b62a4d3f4ca1785217405f1d6cc95159199cc9cb",
+      "reviewed": true,
+      "fields": {
+        "question": "Why score beyond the training window and emit advantages only inside it?",
+        "answer": "The training window identifies positions being updated while later consequences still inform their returns.",
+        "example": "For two training chunks and a four-chunk continuation, a high reward in the fourth chunk can change the first two advantages. There are still two outputs."
+      }
+    },
+    "qa/post-training:rtr-davpo/discount-reliable-suffix": {
+      "source_sha256": "15b07bafb01c8e35f8371a4f1e6f0132852416ac49c0fec8ee822791092da1ff",
+      "reviewed": true,
+      "fields": {
+        "question": "How do reliability and discount interact in the short horizon?",
+        "answer": "Multiply reliability by the exponential discount from the current chunk, then divide by the sum of those suffix weights.",
+        "example": "For rewards 2 and 8 with unit reliability and discount 0.5, the short-horizon mean is 4 and the full return is 5."
+      }
+    },
+    "qa/post-training:rtr-davpo/distance-versus-rewards": {
+      "source_sha256": "78e911349629f524a5131e348d4ad8552e71500e45990589e91ee81277ccd822",
+      "reviewed": true,
+      "fields": {
+        "question": "What signals drive local credit in T2SPO and DAVPO?",
+        "answer": "T2SPO uses the predicted change in distance to success. DAVPO compares full and discounted returns of explicit rewards within a continuation group.",
+        "example": "Improvements in predicted steps to success can inform T2SPO potential change. Per-chunk tracking scores can feed a DAVPO suffix mean."
+      }
+    },
+    "qa/post-training:rtr-davpo/gate-and-final-clip": {
+      "source_sha256": "216e0be33d0d0fa195aba09904fa864163d091a69317ef338f52772130c33559",
+      "reviewed": true,
+      "fields": {
+        "question": "What happens to tied group returns, and when is clipping applied?",
+        "answer": "The population standard deviation and centered return are both zero, giving zero gated advantage. Clip once after mixing components and horizons.",
+        "example": "If every rollout scores 3 on one component, it contributes zero relative credit. Other components can contribute before final clipping."
+      }
+    }
+  }
+}

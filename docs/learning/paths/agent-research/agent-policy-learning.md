@@ -7,7 +7,7 @@ hide:
 
 # 交互策略学习：把轨迹反馈变成更新
 
-[Agent](index.md) / 236 个问题 · 59 篇论文
+[Agent](index.md) / 240 个问题 · 60 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">236 个问题 · 59 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？ 标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。 教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-oscp-dbe6e586" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fb6346500d0abf69">任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与信息隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-fb6346500d0abf69">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 怎样避免一条长成功轨迹的多个前缀被误计成多个组成功？ 先在合格候选池内按组对父轨迹 ID 去重，得到 Eq.9 的每组成功轨迹数。组倒数权重再按所有合格候选前缀的平均值归一。 教学例：同组的三个前缀来自轨迹 x、x、y，组成功数是 2。另一组一个前缀来自 z，组成功数是 1，候选权重分别为 0.8 和 1.6。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e8a541730984f414">怎样避免一条长成功轨迹的多个前缀被误计成多个组成功？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先在合格候选池内按组对父轨迹 ID 去重，得到 Eq.9 的每组成功轨迹数。组倒数权重再按所有合格候选前缀的平均值归一。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同组的三个前缀来自轨迹 x、x、y，组成功数是 2。另一组一个前缀来自 z，组成功数是 1，候选权重分别为 0.8 和 1.6。</p>
+<p class="ar-learning-sources">依据：核心公式与信息隔离、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-e8a541730984f414">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 State2State 与 OSCP 各自用环境状态监督什么？ State2State 从探索样本得到起始与目标状态，用终态匹配验证派生任务。OSCP 从已完成的成功轨迹预测后续按步状态变化，目标序列可以保留最终状态相互抵消的变化。 教学例：终态匹配只确认杯子在咖啡机中。OSCP 的有序标签可保留拿起、清洗、放下杯子的各步变化。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-72393f9956e56459">State2State 与 OSCP 各自用环境状态监督什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>State2State 从探索样本得到起始与目标状态，用终态匹配验证派生任务。OSCP 从已完成的成功轨迹预测后续按步状态变化，目标序列可以保留最终状态相互抵消的变化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：终态匹配只确认杯子在咖啡机中。OSCP 的有序标签可保留拿起、清洗、放下杯子的各步变化。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式与信息隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-72393f9956e56459">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 如何检验 Eq.10 的分母没有误用权重，而且抽样后没有重归一化？ 选入全池权重不同的候选，按词元数不等的目标掩码直接手算分子加权和，再除有效目标词元数。只抽中一条非单位权重候选时，其权重仍保留原值。 教学例：权重 0.8 的两枚目标词元各有负对数概率 1，权重 1.6 的一枚为 2。正确损失是 4.8 除以 3，提示和 padding 均不进分母。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e2851e2b598ed897">如何检验 Eq.10 的分母没有误用权重，而且抽样后没有重归一化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>选入全池权重不同的候选，按词元数不等的目标掩码直接手算分子加权和，再除有效目标词元数。只抽中一条非单位权重候选时，其权重仍保留原值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：权重 0.8 的两枚目标词元各有负对数概率 1，权重 1.6 的一枚为 2。正确损失是 4.8 除以 3，提示和 padding 均不进分母。</p>
+<p class="ar-learning-sources">依据：核心公式与信息隔离、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-e2851e2b598ed897">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:budgeted-submapl" data-paper-title="Compute-Aware Submodular Online Learning in Open Multi-Agent Systems" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Compute-Aware Submodular Online Learning in Open Multi-Agent Systems Agent East China University of Science and Technology 2026-11-25 协作覆盖的重叠贡献具有边际递减性，但更新每个agent每个action的收益可能超在线预算。论文在看当前收益之前，只用当前分类策略与查询预算分配包含概率，再用固定基数依赖舍入精确选个agent-action。查询选择与联合action采样独立，对所查反事实边际收益做逆概率校正，再KL mirror-ascent。未被查询的估计为0，不等于真实边际为0。 没有依据标为成本过高。本轮只承接小型CPU数学核，完整模拟/迁移未执行，标not_run_scope_limited、full_experiment_review_done=false；component_only / L1 CPU多智能体协调数学内核；不是LLM Agent或RSI能力复现。完整便宜模拟未承接，不虚构高成本终态：not_run_scope_limited / full_experiment_review_done=false；无Evolve晋级。标准库执行clipped平方根分配、成对依赖舍入、仅Q次oracle查询、IPW与log-space KL更新。两个随机流分别驱动舍入/联合action；  Agent策略学习 预算化多智能体协调数学核 Agent 交互策略学习：把轨迹反馈变成更新 查询预算Q限制的是执行动作还是梯度反馈？ 限制当前轮可评估的agent-action反事实边际数量；所有active agent仍各采样一个执行action。未查询坐标估计为0不是实际收益为0，也不是停止该agent。 教学例：两agent各两action共4坐标，Q=2只问2个边际，但两agent仍各执行一个动作。 2026-11-27">
 <p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <span id="paper-agent-research-budgeted-submapl-d51fdd99" class="ar-learning-paper-anchor"></span>

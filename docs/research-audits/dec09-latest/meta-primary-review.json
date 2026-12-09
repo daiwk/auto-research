@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "scope": {
+    "priority": "Meta and Meta FAIR official publications and repository events; separate verification of industrial A/B leads",
+    "metadata_overlap_floor_utc": "2026-11-27T00:00:00Z",
+    "capture_boundary": "Bounded discovery through the visible Dec9 arXiv bulletin and Meta repository state, during Dec9 Asia/Shanghai.",
+    "exhaustive_method_review": false,
+    "watermark_advanced": false
+  },
+  "source_observations": [
+    {
+      "source": "https://github.com/facebookresearch",
+      "status": "official_org_and_readonly_api_checks",
+      "created_window_query": "org:facebookresearch created:2026-12-08..2026-12-09",
+      "created_window_result_count": 0,
+      "finding": "A dated created-window search misses releases in existing repositories. An organization-directory lead and pinned commit history verified GazeWAM's Dec8 asset update."
+    },
+    {
+      "source": "https://engineering.fb.com/2026/",
+      "status": "unavailable_to_current_web_reader",
+      "finding": "This transport could not read the archive. Bounded official search results did not change earlier ASEA or Long Memory control-evidence decisions."
+    },
+    {
+      "source": "https://arxiv.org/list/cs.IR/new",
+      "status": "official_bulletin_read",
+      "announced_on": "2026-12-09",
+      "visible_entries": 30,
+      "finding": "OPERA and GRAM-RR appear as new submissions. Shopee ODT appears as a replacement; follow-up on the official version pages verified that versions 2 and 3 are withdrawn."
+    },
+    {
+      "source": "https://arxiv.org/list/cs.CV/recent?show=2000",
+      "status": "official_listing_and_preserved_announcement_capture",
+      "finding": "The Dec8 capture contains GazeWAM in the Dec7 cs.CV section of 227 visible entries. Its v1 first submission is Dec4."
+    }
+  ],
+  "meta_candidates": [
+    {
+      "identity": "foundation-models:gazewam",
+      "title": "GazeWAM: Intent-Aware Egocentric World Action Models",
+      "source": "https://arxiv.org/html/2612.06653v1",
+      "source_sha256": "bede316450a50f71b5868b22f1701623372fb6ea5ae48d0effc13888dca190f1",
+      "first_submission_at": "2026-12-04T00:10:03Z",
+      "announced_on": "2026-12-07",
+      "first_author": "Dongze Wu",
+      "first_author_affiliation": "Meta and Georgia Institute of Technology; work done during a Meta internship",
+      "initial_code_commit": {
+        "at": "2026-12-04T00:23:44Z",
+        "url": "https://github.com/facebookresearch/GazeWAM/commit/7e5372b9afac8abdeb7b079d72f4b9cae974c796"
+      },
+      "asset_update_commit": {
+        "at": "2026-12-08T02:56:52Z",
+        "url": "https://github.com/facebookresearch/GazeWAM/commit/6a6820bf68f31ec9c6e1848bc05047b8fc5871e4"
+      },
+      "pinned_author_code": "https://github.com/facebookresearch/GazeWAM/tree/29f7b1455e6598997f88da54c4662e08c18f4dd3",
+      "license": "CC BY-NC 4.0",
+      "released_scope": "Pinned December asset update includes evaluation labels/index and motion metric encoder; the pinned README says generator checkpoint coming soon. This audit did not download weights or data.",
+      "source_exception": "Initial fixed PDF transfer stopped at the configured 25 MB cap. Fixed HTML and the publisher's unchanged Figure 2 asset were obtained separately. No complete PDF capture claimed.",
+      "evidence": "Appendices A and B.1 define 0.5–2 s minimum distance across both wrists and 3D oriented boxes; R&C@25 needs reach and choose, while false reach only checks the looked-at object. Pinned build_cache.py uses future rows 7 through 31, and decision.py uses inclusive 0.25 m with a 1e-9 m closest-tie band. Table 1 evaluates sampled offline predictions; no production A/B or physical control trial was used to support the CPU component.",
+      "cost": "Paper Appendix D reports 16 H100s for about 5.6 days. Pinned upstream expects 2.3 TB test data, 80 GB GPU and around 150 GB models/restored files for evaluation and 14 TB raw data for training.",
+      "disposition": "accepted_passive_cpu_l1_evaluator",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.08461v1",
+      "title": "Causally De-duplicated On-Policy Distillation",
+      "source": "https://arxiv.org/html/2612.08461v1",
+      "first_submission_at": "2026-12-05T00:56:16Z",
+      "first_author_affiliation": "Rutgers University",
+      "priority_attribution": "The numbered fixed v1 affiliations include a Facebook coauthor and a Google coauthor. The first-author institution and exact affiliation strings are retained.",
+      "evidence": "Section 3 and Algorithm 1 estimate a step's effect with paired teacher-repair rollouts, learn a minimum-norm linear predictor, and apply reverse-KL only to the selected original student state. The full evaluation involves training and teacher rollouts across reasoning/code tasks and multiple model families. This was a bounded method triage only.",
+      "disposition": "priority_collaboration_lead_not_in_fixed_intake",
+      "automatic_implementation_queue": false
+    }
+  ],
+  "industrial_candidates": [
+    {
+      "identity": "2612.12810v1",
+      "title": "OPERA Technical Report",
+      "source": "https://arxiv.org/html/2612.12810v1",
+      "first_submission_at": "2026-12-08T09:32:33Z",
+      "announced_on": "2026-12-09",
+      "byline": "Fixed report title page says OPERA Team. arXiv and Appendix A list Ge Fan and 20 coauthors.",
+      "affiliation_status": "No explicit company affiliation in the title-page and Appendix A byline; related authors' earlier Taobao papers do not settle the report's fixed attribution.",
+      "evidence": "Section 6.4.1/Table 15 tests configurable channels, type pinning and a larger re-ranking pool jointly on the production video feed. Control is the unified pipeline after the earlier serving and late-intervention changes, not the original legacy stack. Effective consumption PV +13.36%, IPV +12.01%, Order +3.59%. The +26.12 pp diversity result is a subset against legacy, with +25.84 pp already present at original pool size; the extra pool added +0.28 pp. Table 16 independently varies pool size with the new policies fixed.",
+      "limits": "The reviewed joint experiment does not disclose exact test dates, split, sample sizes or uncertainty. Published 2025–2026 deployment period is not the experiment duration.",
+      "disposition": "production_control_verified_affiliation_unresolved_for_later_intake",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.12974v1",
+      "title": "GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search",
+      "source": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+      "first_submission_at": "2026-12-08T11:29:55Z",
+      "announced_on": "2026-12-09",
+      "first_author": "Chunyuan Yuan",
+      "organization": "JD.COM",
+      "evidence": "Section 4.6/Table 6 reports a nine-day request-randomized A/B on a total 5% of live search traffic. Control is keyword plus dense retrieval and optimized DIN. Complete retrieval/ranking replacement: impressions +0.32%, CTR +0.30%, CPC +0.51%, ads revenue +1.15%. Separate w/o ICR arm has CTR −0.17% and revenue +0.61%. Significance is reported as p<0.05 from paired t tests across nine daily observations; no exact p-value or arm split is inferred.",
+      "cost": "Section 4.1/Table 1 uses 10M reasoning interaction records and 119M search interaction records. Section 4.4 uses Qwen3-32B teacher and separate Qwen3-0.6B models for rationale, end-to-end and item encoding. No full training trial started.",
+      "disposition": "production_control_verified_for_later_intake",
+      "automatic_implementation_queue": false
+    }
+  ],
+  "prior_decisions_preserved": [
+    "Dec8 ASEA remains an official operational before/after case without a published production-control experiment.",
+    "Meta Long Memory still lacks a publicly documented production control.",
+    "Dec8’s Shopee implementation and experiment remain tied to fixed v1 and retain historical provenance. See the observed withdrawal event for the current source status."
+  ],
+  "accepted_scope": [
+    "foundation-models:gazewam"
+  ],
+  "prior_identity_source_events": [
+    {
+      "identity": "recommendation:shopee-odt",
+      "observed_on": "2026-12-09",
+      "source": "https://arxiv.org/abs/2612.04447v3",
+      "version_2_source": "https://arxiv.org/abs/2612.04447v2",
+      "version_history": [
+        {
+          "version": "v1",
+          "submitted_at": "2026-12-02T13:11:32Z",
+          "status": "historical_fulltext_version_reviewed_previously",
+          "source": "https://arxiv.org/abs/2612.04447v1"
+        },
+        {
+          "version": "v2",
+          "submitted_at": "2026-12-07T02:23:41Z",
+          "status": "withdrawn"
+        },
+        {
+          "version": "v3",
+          "submitted_at": "2026-12-08T05:19:20Z",
+          "status": "withdrawn"
+        }
+      ],
+      "current_finding": "The official latest version identifies the paper as withdrawn by Lele Chang. Author comment states that further company review is needed. v2/v3 provide no PDF and report no license for those withdrawn versions.",
+      "research_boundary": "The current withdrawal is directly observed and differs from a missing API entry. It does not establish invalidity of the historical results or provide current corporate approval. Keep Dec8 code, fixture results and prior v1 review as historical records. No new acceptance or method run.",
+      "disposition": "verified_withdrawal_source_status_change_preserve_history",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

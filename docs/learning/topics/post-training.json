@@ -148,7 +148,8 @@
         "post-training:no-reset",
         "post-training:sampler-replay",
         "post-training:trait-selection-decomposition",
-        "post-training:commitment-tuning"
+        "post-training:commitment-tuning",
+        "post-training:self-training-efficiency"
       ]
     },
     {
@@ -218,7 +219,8 @@
         "post-training:gprm",
         "post-training:eca-credit",
         "post-training:dcc-aggregation",
-        "post-training:briar"
+        "post-training:briar",
+        "post-training:rtr-davpo"
       ]
     },
     {

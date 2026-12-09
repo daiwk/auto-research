@@ -1172,7 +1172,7 @@
     "world-state-actions": {
       "title": "会预测下一幕，还不等于会行动或保持同一个世界",
       "thesis": "世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。",
-      "updated": "2026-12-04",
+      "updated": "2026-12-09",
       "reviewed_papers": [
         "foundation-models:alps",
         "multimodal-models:aw0",
@@ -1215,7 +1215,8 @@
         "multimodal-models:agentic-longlive",
         "foundation-models:scale4d",
         "multimodal-models:frozen-forecasting",
-        "multimodal-models:gemini-4-audio"
+        "multimodal-models:gemini-4-audio",
+        "foundation-models:gazewam"
       ],
       "axes": [
         "学习对象：未来latent、动作分布、视觉转移、持久几何",
@@ -1484,6 +1485,16 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:gazewam",
+          "position": "GazeWAM 用过去眼动预测可能的未来，再用外部标注对腕部轨迹做离线选择判分。",
+          "tradeoff": "EgoJEPA 学习动作效果并适配真实机器人的动作接口。GazeWAM 的几何意图分数无法验证闭环控制，EgoJEPA 的控制成功率也不能替代 look-only 误触率。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1663,6 +1674,14 @@
           "papers": [
             "multimodal-models:gemini-4-audio",
             "multimodal-models:rslivebench-uav-protocol"
+          ]
+        },
+        {
+          "title": "区分预测未来的意图与执行后的任务结果",
+          "body": "GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题。预测完成后，离线 R&C@25 用框和目标标注判断接近与选择，look-only 另外考查是否抑制误触。EgoJEPA 的动作条件潜预测进入真实机器人动作接口，下一状态会受执行影响。看似相同的手部坐标在前者是评分输入，在后者参与闭环。CPU 核只消费合成腕部和框，既不生成轨迹也不调用控制器。",
+          "papers": [
+            "foundation-models:gazewam",
+            "foundation-models:egojepa"
           ]
         }
       ],
@@ -1896,6 +1915,16 @@
           "papers": [
             "multimodal-models:gemini-4-audio",
             "multimodal-models:rslivebench-uav-protocol"
+          ]
+        },
+        {
+          "id": "cross-dec09-gazewam-forecast-versus-control",
+          "question": "腕部最接近正确框是否能证明具身适配后的机器人会完成任务？",
+          "answer": "只能证明几何 reach/choose 达标。真实任务还依赖动作适配、接触动力学与闭环反馈，必须用独立任务验收。",
+          "example": "教学例：预测能接近抽屉把手，但真实拉动时滑脱。几何正例通过与最终开抽屉失败可以同时成立。",
+          "papers": [
+            "foundation-models:gazewam",
+            "foundation-models:egojepa"
           ]
         }
       ],
@@ -2195,6 +2224,22 @@
             "multimodal-models:rslivebench-uav-protocol": "f40ef2abcdbf1903bd52c81eaf7c8396dd9242cbec5993ce0e83b23467b8ce5d"
           },
           "summary": "补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。"
+        },
+        {
+          "date": "2026-12-09",
+          "papers": [
+            "foundation-models:gazewam",
+            "foundation-models:egojepa"
+          ],
+          "source_revisions": {
+            "foundation-models:gazewam": "41a2e1a0bf8c8749247064fd8b8953dcd1ae2993b67964880e6a9334abcd0fa9",
+            "foundation-models:egojepa": "f07af70d6f125bdc0b5d34d4fea57c7b3c54fc8618ffca42441b2757f9364d45"
+          },
+          "english_source_revisions": {
+            "foundation-models:gazewam": "36f9e19e19e54b60d07f0e4ee44ebaab688b6ee0a5432b8f01604d44dc979458",
+            "foundation-models:egojepa": "c352c015d4e6df11b8bf95f40857fb47ae51815453d7335e4f631b1f9962df55"
+          },
+          "summary": "新增 GazeWAM，区分离线注视意图评分与 EgoJEPA 具身适配和真实闭环。仅 CPU L1 腕部框几何，完整模型实验成本过高不复现（审查 DONE）。"
         }
       ]
     },

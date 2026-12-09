@@ -4237,6 +4237,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:oscp",
+          "position": "OSCP 在同一在线策略上加入训练辅助目标，从成功轨迹生成顺序变化，只对状态变化词元及 EOS 计算辅助损失。",
+          "tradeoff": "State2State 用探索派生和验证的目标构造中训练任务。OSCP 依赖成功轨迹及环境状态记录的完备性，目标超预算会丢弃。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与信息隔离",
+            "结果、负控与边界",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -4304,6 +4315,14 @@
           "papers": [
             "agent-research:budgeted-submapl",
             "agent-research:ooas"
+          ]
+        },
+        {
+          "title": "可达终态与训练中的有序状态信号",
+          "body": "State2State 通过起始和目标状态定义一个可验证任务；其终态规则判断任务结果。OSCP 只在辅助训练时用已采集的成功轨迹预测之后如何变化。关闭一次后来重新打开的门，会影响 OSCP 标签但可能对终态验证无影响。OSCP 的未来状态留在标签构造端，不能在动作推理时传给 Agent；目标损失的数值诊断也无法估计学习后成功率。",
+          "papers": [
+            "agent-research:oscp",
+            "agent-research:state2state"
           ]
         }
       ],
@@ -4399,9 +4418,19 @@
             "agent-research:budgeted-submapl",
             "agent-research:ooas"
           ]
+        },
+        {
+          "id": "cross-dec09-oscp",
+          "question": "若两个成功执行有同一终态，各自的 OSCP 辅助标签能不同吗？",
+          "answer": "可以。OSCP 的标签随实际经历的非空变化、顺序与撤销而变化。目标准备阶段仍要以环境成功和合格状态记录筛选。",
+          "example": "教学例：两次把杯子放入同一台咖啡机，一次先暂放在架上再取出。两次终态检查同样通过，但暂放与取出的两次变化只出现在后者标签。",
+          "papers": [
+            "agent-research:oscp",
+            "agent-research:state2state"
+          ]
         }
       ],
-      "updated": "2026-11-27",
+      "updated": "2026-12-09",
       "reviewed_papers": [
         "agent-research:frontier-opd",
         "agent-research:asteroid",
@@ -4461,7 +4490,8 @@
         "agent-research:acting-to-learning",
         "agent-research:r2-tool-redundancy",
         "agent-research:ooas",
-        "agent-research:budgeted-submapl"
+        "agent-research:budgeted-submapl",
+        "agent-research:oscp"
       ],
       "updates": [
         {
@@ -4649,6 +4679,22 @@
             "agent-research:ooas": "e1581613218eb76d573c188ec4f32cbc699cc76915ce56e442e9d71639c4e193"
           },
           "summary": "固定active-domain的clipped sqrt包含分配、精确Q依赖舍入、独立joint-action采样、仅所选坐标oracle查询、IPW与log-space KL更新；真归一化子模coverage小函数与评估侧期望控制。无LLM Agent、动态迁移M、完整环境/观察策略表，未伪造高成本终态。 组件范围完成；完整便宜模拟/迁移未承接，not_run_scope_limited，非高成本延期。"
+        },
+        {
+          "date": "2026-12-09",
+          "papers": [
+            "agent-research:oscp",
+            "agent-research:state2state"
+          ],
+          "source_revisions": {
+            "agent-research:oscp": "f2896c6ed63180d1d23b1962d287b842e7ade5e45e7a705efeea8a2503b85814",
+            "agent-research:state2state": "d97652bcf5c4a609fa1e35c17d3fc867b87cf26c1cd2f5cdc3917bfcdc565d4c"
+          },
+          "english_source_revisions": {
+            "agent-research:oscp": "3dceaae63ddd377370e50e0312c063fba6e287d5e064bd1dd01c73efab6c5b81",
+            "agent-research:state2state": "e39e2233292bbb861db69c3f68e537281629a6083458583a5e3e2f4386ac5b73"
+          },
+          "summary": "补入 OSCP 的有序训练变化与辅助目标算术，说明其保留中间逆转，与 State2State 的终态验证在训练信号上有何差别。"
         }
       ]
     },

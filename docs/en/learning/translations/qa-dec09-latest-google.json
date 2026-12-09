@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:self-training-efficiency/questions-vs-output-tokens": {
+      "source_sha256": "85fd47db84a38a2cf792b02738eb54451c86a1663b323ecbcef682c4bcd2ead8",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can the share of skipped problems overstate the generation budget saved?",
+        "answer": "Rollout lengths vary by problem and generator. All-pass groups are shorter than mixed groups in the study, so the share of skipped problems and that of skipped tokens can differ.",
+        "example": "Teaching example: an all-pass group produces 500 tokens and a mixed group produces 1,500. Dropping the first removes half the problems but only one quarter of the output tokens."
+      }
+    },
+    "qa/post-training:self-training-efficiency/split-half-prevents-reusing-selection-noise": {
+      "source_sha256": "bb1add01c656f07a03d6dde6b23c8750e7058faee1b070242e5f6574ca44188c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why bin by Half A pass rates and measure reward variance on Half B?",
+        "answer": "An independently chosen partition creates two disjoint groups. Half A determines the bin. Using Half B for variance keeps the same small-sample fluctuation from serving as both the binning criterion and the measured outcome.",
+        "example": "Teaching example: a problem can get all eight answers correct in Half A and only four in Half B. It belongs in the all-pass bin under Half A, with unbiased Half B variance of 2/7."
+      }
+    },
+    "qa/post-training:self-training-efficiency/variance-proxy-vs-dapo-training": {
+      "source_sha256": "ffc0e83e531ba18ddc88944b6ba58b535d01abf0e45bac8d5c435328dcffce7c",
+      "reviewed": true,
+      "fields": {
+        "question": "Where do the split-half estimator and DAPO Dynamic Sampling intervene?",
+        "answer": "DAPO filters generated zero-variance groups during online training so retained groups can update the policy. The local component only estimates a signal proxy across difficulty bins using fixed records, and selects no training tasks.",
+        "example": "Teaching example: with both outcomes in Half B, the local estimator adds variance and token cost to the bin. DAPO still needs to compute advantages and policy loss for retained rollouts."
+      }
+    },
+    "qa/post-training:self-training-efficiency/bin-ratio-is-not-mean-of-ratios": {
+      "source_sha256": "4fcb1d92fee965692fc7805ea855b4d70e59bc0e2b0c809a82f8e9dca5457670",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the estimator divide mean variance by mean output length within a bin?",
+        "answer": "The metric compares average signal with average generation cost for the bin. Computing a ratio per problem and averaging would weight short problems differently. The lengths must also come from Half B.",
+        "example": "Teaching example: with Half B variances of 12/56 and 16/56 and lengths 100 and 900 in the same bin, the ratio of the means gives 0.5 per thousand tokens."
+      }
+    }
+  }
+}

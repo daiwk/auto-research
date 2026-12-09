@@ -28,6 +28,10 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-09：区分训练监督与持续改进
+
+[OSCP](../agent-research/2612.13675-oscp/README.md)从成功轨迹构造有顺序的未来状态变化，作为策略训练的辅助监督。[Google 自训练样本效率](../post-training/2612.10086-self-training-efficiency/README.md)用独立分半估计每千生成 token 的奖励方差。前者的本地执行限于给定变更与掩码损失，后者限于给定采样结果的统计。判断后继系统是否持续改善还需要真实训练、后继版本继承与独立评测。[本轮证据](../research-audits/dec09-latest/README.md)
+
 ### 2026-12-08：陪审规则与自动改进的验收
 
 [AI Agents Can Self-Govern](../agent-research/2612.07908-peer-governance/README.md)为不同提案配置固定席位、票数阈值与期限。论文在模拟社会中检验这种治理机制，本地组件只计算离线票据是否达标。研究系统如果用类似规则验收改动，仍需要单独记录证据、改动继承和后续验证。[本轮证据](../research-audits/dec08-latest/README.md)

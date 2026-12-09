@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/post-training/policy-optimization/comparison/post-training:self-training-efficiency": {
+      "source_sha256": "8929e9aa08031698f92dac2a0d9ca58560f76dd438f3d86927dabc84e7ef5fc8",
+      "reviewed": true,
+      "fields": {
+        "position": "Half A bins the difficulty of static records while Half B measures reward variance per generated token. The two counts distinguish problem budgets from token budgets.",
+        "tradeoff": "DAPO filters zero-variance groups during training and computes loss over retained tokens. The split-half analysis measures generation cost on existing records and cannot stand in for a training update."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/20": {
+      "source_sha256": "eab767681c1eec3b3a54666eb5df8c0f9ec05fe4e9d8794aff7b132924230366",
+      "reviewed": true,
+      "fields": {
+        "title": "Generation efficiency from split halves and token normalization in a training loss",
+        "body": "DAPO uses nonzero-variance groups to update a policy and aggregates loss over retained tokens. This paper partitions a fixed rollout bank before binning, then divides mean Half B variance by mean Half B output length in each bin. The denominators cover different stages. Offline observations may expose a mismatch between prompt and generation budgets, while training capability remains a separate question."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-dec09-self-training-efficiency": {
+      "source_sha256": "6a658ea40f3ceceaec90ce6dcafa0b6e1b5a332a6baa55ff4af65b01c1856fcf",
+      "reviewed": true,
+      "fields": {
+        "question": "Where do the split-half estimator and DAPO Dynamic Sampling intervene?",
+        "answer": "DAPO filters generated zero-variance groups during online training so retained groups can update the policy. The local component only estimates a signal proxy across difficulty bins using fixed records, and selects no training tasks.",
+        "example": "Teaching example: with both outcomes in Half B, the local estimator adds variance and token cost to the bin. DAPO still needs to compute advantages and policy loss for retained rollouts."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-09/20": {
+      "source_sha256": "bc87b775e73474b7ee40c8130b3ae894847734cd77dc25fcd1fcf658a59386c8",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the generated-token cost dimension from Google’s 8/8 split-half analysis and distinguish it from DAPO’s dynamic group filtering and loss normalization."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/comparison/foundation-models:gazewam": {
+      "source_sha256": "3ea4af01ce7697829228dcb5e3ce3d1fa55f12849233286a2b3821dce0508cca",
+      "reviewed": true,
+      "fields": {
+        "position": "GazeWAM forecasts possible futures from past gaze and scores wrists offline using external labels.",
+        "tradeoff": "EgoJEPA learns action effects and adapts an action interface for a real body. Geometric intent scores and closed-loop success evaluate different outcomes, and neither substitutes for look-only false reach."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/analysis/22": {
+      "source_sha256": "f47a61988156fa572b3d1f000b6eee5a239f70cdc2ccb53eb334169b39787d83",
+      "reviewed": true,
+      "fields": {
+        "title": "Separate forecasted intent from executed task outcomes",
+        "body": "GazeWAM’s two gaze paths help distinguish several futures compatible with one observed past. After the forecast, R&C@25 uses object boxes and labels to score approach and selection, with a separate look-only check. EgoJEPA’s action-conditioned latent forecasts feed an embodied action interface, where execution affects the next state. Hand coordinates can be scoring inputs in one setup and part of a feedback loop in the other. The CPU component only consumes synthetic wrists and boxes."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/question/cross-dec09-gazewam-forecast-versus-control": {
+      "source_sha256": "2f5e7f6dc1e0885b6da54775ae3ef8562e46e4f272add8c14bf4ab655acaf4f5",
+      "reviewed": true,
+      "fields": {
+        "question": "Does coming closest to the correct box establish that an adapted robot will complete the task?",
+        "answer": "It establishes a geometric reach-and-choose condition only. Executed tasks depend on action adaptation, contacts and feedback, and need separate evaluation.",
+        "example": "Teaching example. A forecast approaches a drawer handle, but the robot slips when pulling it. The geometric trial passes and the drawer remains closed."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/update/2026-12-09/21": {
+      "source_sha256": "6d4b39c9ad5cbdbae342292a7a73af83537ea0738c8d782dc95e14866b61f550",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added GazeWAM to distinguish offline gaze-intent scoring from EgoJEPA embodiment adaptation and closed-loop execution. The CPU L1 wrist-box scorer is the only implementation. Full-model experiments were not reproduced because of cost. Review DONE."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/comparison/agent-research:oscp": {
+      "source_sha256": "93879946136b9847bfe2ed9682a7ac935a93cc6844f07368c77b895bc41e8a48",
+      "reviewed": true,
+      "fields": {
+        "position": "OSCP adds an auxiliary training objective to the online policy. Successful rollouts yield ordered changes, and the auxiliary loss covers only change tokens and EOS.",
+        "tradeoff": "State2State constructs mid-training tasks from goals derived and verified during exploration. OSCP depends on successful rollouts and complete state records, with over-budget examples discarded."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/analysis/8": {
+      "source_sha256": "d714bf5f4beefe1adfd1c520c7b40923ea8765a13a3dd168908833758b5cc07f",
+      "reviewed": true,
+      "fields": {
+        "title": "Verifiable terminal states and ordered state supervision",
+        "body": "State2State specifies a verifiable task using start and goal states, and its terminal rule judges the outcome. OSCP predicts later changes as auxiliary training supervision from already collected successes. Closing and later reopening a door changes OSCP targets even when terminal verification is unaffected. Future states stay on the label side and cannot reach the policy at inference. A numerical target-loss diagnostic does not estimate success after learning."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/question/cross-dec09-oscp": {
+      "source_sha256": "4b784e6bb4c2cd91394789a4c3cb82d66d3a792cb189f1af8482d9458bc24c7f",
+      "reviewed": true,
+      "fields": {
+        "question": "Can two successful executions with the same terminal state have different OSCP labels?",
+        "answer": "Yes. The label depends on the realized nonempty changes, their ordering and reversals. Training examples still require success and eligible state records.",
+        "example": "Teaching example: Two executions put a cup into the same coffee machine, but one first puts it on a shelf and takes it back. Both reach the same terminal goal. Only one OSCP label includes the shelf transitions."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/update/2026-12-09/7": {
+      "source_sha256": "8418658d069c8dfaa605d5ccb09bd893ee344c9b955f5652dfeb1a56e186b5a4",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add OSCP's ordered training changes and auxiliary-loss arithmetic, and contrast preserved reversals with State2State's terminal verification."
+      }
+    },
+    "dive/post-training/reward-and-credit/comparison/post-training:rtr-davpo": {
+      "source_sha256": "e720147f47e7d329076d5b88035b2cae5da66fcc8461910198943acca198116d",
+      "reviewed": true,
+      "fields": {
+        "position": "DAVPO uses reliability-weighted whole-continuation means and discounted per-chunk suffixes within each group.",
+        "tradeoff": "T2SPO relies on distance-to-success prediction and distinct termination and truncation rules. DAVPO needs explicit continuation rewards, reliability and between-rollout dispersion."
+      }
+    },
+    "dive/post-training/reward-and-credit/analysis/15": {
+      "source_sha256": "5a835fa8ca79aabeb618f8f35c8d4ff0be273128bb2075816f61b8571122c6ed",
+      "reviewed": true,
+      "fields": {
+        "title": "How long-range outcomes influence per-step updates",
+        "body": "T2SPO derives a step signal from changes in the predicted steps to success. DAVPO computes a full return beyond the training window and adds a discounted suffix from each update position. Identical windows can receive different credit when later outcomes differ. The methods require different scoring signals and boundary rules."
+      }
+    },
+    "dive/post-training/reward-and-credit/question/dec09-davpo-and-distance": {
+      "source_sha256": "cc2b0a95042b4cedf2e928ff21c8839a424bdc9f987fbb4a4b0565844c8ae3f1",
+      "reviewed": true,
+      "fields": {
+        "question": "Which credit calculation can run using explicit per-chunk rewards?",
+        "answer": "DAVPO can use group continuation rewards and reliability. T2SPO also needs distance-to-success estimates for the states.",
+        "example": "Six chunk-level tracking scores can form a DAVPO full return and discounted window-position returns without success-distance estimates."
+      }
+    },
+    "dive/post-training/reward-and-credit/update/2026-12-09/14": {
+      "source_sha256": "7e8686676ca6f5e80369482e6ed17c8d116581b9d28cd04d2502bb760c3f6fc0",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add gated group credit over two horizons and compare it with per-step rewards based on distance to success."
+      }
+    }
+  }
+}

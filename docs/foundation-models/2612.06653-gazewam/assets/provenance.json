@@ -1,0 +1,14 @@
+{
+  "paper_url": "https://arxiv.org/html/2612.06653v1#S2.F2",
+  "html_sha256": "bede316450a50f71b5868b22f1701623372fb6ea5ae48d0effc13888dca190f1",
+  "figure": "Figure 2",
+  "source_image_url": "https://arxiv.org/html/2612.06653v1/method.png",
+  "asset": "paper-figure-01.png",
+  "asset_sha256": "19c0b818666543c85394cc4cb32b150f701515c0b1bcc7599c46083b3d437568",
+  "asset_pixels": [
+    1194,
+    635
+  ],
+  "includes_caption": false,
+  "render_method": "Unchanged PNG from fixed arXiv HTML; the paper page holds the caption."
+}

@@ -7,7 +7,7 @@ hide:
 
 # 交互学习：统一轨迹之后，信用和教师信息怎样分配
 
-[Agent](../index.md) · 更新 2026-11-27 · 59 篇主题资料 / 12 篇重点对照
+[Agent](../index.md) · 更新 2026-12-09 · 60 篇主题资料 / 13 篇重点对照
 
 Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepGPO分别利用重复状态、回报方差与命令依赖分配信用；Frontier-OPD和ASTEROID则改变教师数据怎样进入学生学习。记录成轨迹只是入口，训练目标和可见信息才定义算法。
 
@@ -37,6 +37,7 @@ Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepG
 | [$R^2$: Recognizing and Reducing Redundant Visual Tool Use](../../../agent-research/2611.27070-r2-tool-redundancy/README.md) · [原始来源](https://arxiv.org/abs/2611.27070v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、高成本完整实验 | R²把三个问题分开：CAT描述题目是否可能从工具获益；VFD描述一次返回观察对后续同一段推理文本提供多少额外似然支持；RA-GRPO在答对的轨迹之间比较工具效率，而不是奖励所有少调用的轨迹。CAT标签来自训练侧tool/no-tool rollouts的多次正确性和实际调用，不是根据问题长度或关键词猜测；VFD也不是gold-answer概率或“这次工具有用”的因果证明。 | AdaStep看同锚状态下动作间回报方差相对动作内噪声，调节局部信用可靠性；R²看当前视觉反馈对同一后续推理的依赖，并把成本只在correct集合内相对化。它们都补充终局奖励，但方差解释率不是观察必要性，VFD也不衡量动作内随机回报噪声。不能把AdaStep的权重直接当VFD，或把R²效率项施加给失败轨迹。本地两者都是统计/数值组件，不能比较其Agent能力。 |
 | [Optimistic Online Learning for Coding Agents with Aggregate Feedback](../../../agent-research/2611.30405-ooas/README.md) · [原始来源](https://arxiv.org/abs/2611.30405v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | OOAS把activation steering候选选择建模为逐turn多臂bandit。每轮先见所有候选的reward hint，选一个策略；任务结束只见已选序列的加和reward，不见逐轮贡献。它不是猜哪条编辑会通过隐藏测试，而是在聚合反馈粒度下修正累计hint误差。论文理论要求reward向量、hint和任务划分预先固定、独立于学习者随机数；真实编码Agent的状态依赖轨迹不自动满足该假设。 | From Acting to Learning在固定历史池里选SFT action记录，选择后冷启动学生；OOAS在任务执行中选steering臂，并在任务结束后修正hint。前者的梯度相关性不是后者的reward预测，后者的共享noise也不是经验重放的shuffle。两者都必须分开选择信息与最终评测；本地均没有真实Agent能力比较。 |
 | [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../../../agent-research/2611.34211-budgeted-submapl/README.md) · [原始来源](https://arxiv.org/abs/2611.34211v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 固定域多agent分类策略在收益未知前分配rho，依赖舍入精确Q后只问所选边际，IPW与KL更新保留实际预算化策略学习。 | OOAS只见aggregate任务回报与逐turn hint，使用共享Exp噪声和整任务同臂概率；本篇可查询反事实坐标。重要性分母、反馈粒度与FTRL/KL更新不可替换。 |
+| [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md) · [原始来源](https://arxiv.org/abs/2612.13675v1)<br>章节：背景与主要改动、核心公式与信息隔离、结果、负控与边界、同主题比较与边界 | OSCP 在同一在线策略上加入训练辅助目标，从成功轨迹生成顺序变化，只对状态变化词元及 EOS 计算辅助损失。 | State2State 用探索派生和验证的目标构造中训练任务。OSCP 依赖成功轨迹及环境状态记录的完备性，目标超预算会丢弃。 |
 
 </div>
 
@@ -89,6 +90,12 @@ VFD仅替换当前调用的视觉反馈，保留原图、其他历史与待评�
 SubMAPL的rho是边缘包含概率，固定基数依赖舍入须保E[Z]=rho，query选择不能偷看当前gain或联合action。IPW后在每agent simplex做KL mirror-ascent，sqrt分配最小化二阶矩上界而非保证胜率。OOAS全任务共享noise使同臂事件概率不等于边缘概率乘积，切臂时不归因残差。两者本地都是有限数学核，非LLM Agent。SubMAPL迁移/环境尚未承接且无证据高成本，完整状态保留scope-limited/false full-review，不能制造高成本DONE。
 
 对照来源：[budgeted-submapl](../../../agent-research/2611.34211-budgeted-submapl/README.md) · [ooas](../../../agent-research/2611.30405-ooas/README.md)
+
+### 可达终态与训练中的有序状态信号
+
+State2State 通过起始和目标状态定义一个可验证任务；其终态规则判断任务结果。OSCP 只在辅助训练时用已采集的成功轨迹预测之后如何变化。关闭一次后来重新打开的门，会影响 OSCP 标签但可能对终态验证无影响。OSCP 的未来状态留在标签构造端，不能在动作推理时传给 Agent；目标损失的数值诊断也无法估计学习后成功率。
+
+对照来源：[oscp](../../../agent-research/2612.13675-oscp/README.md) · [state2state](../../../agent-research/2608.04934-state2state/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -184,9 +191,23 @@ SubMAPL的rho是边缘包含概率，固定基数依赖舍入须保E[Z]=rho，qu
 
     对照来源：[budgeted-submapl](../../../agent-research/2611.34211-budgeted-submapl/README.md) · [ooas](../../../agent-research/2611.30405-ooas/README.md)
 
+### 若两个成功执行有同一终态，各自的 OSCP 辅助标签能不同吗？ {#cross-cross-dec09-oscp}
+
+??? note "展开答案与例子"
+
+    **答案：** 可以。OSCP 的标签随实际经历的非空变化、顺序与撤销而变化。目标准备阶段仍要以环境成功和合格状态记录筛选。
+
+    **教学例子：** 教学例：两次把杯子放入同一台咖啡机，一次先暂放在架上再取出。两次终态检查同样通过，但暂放与取出的两次变化只出现在后者标签。
+
+    对照来源：[oscp](../../../agent-research/2612.13675-oscp/README.md) · [state2state](../../../agent-research/2608.04934-state2state/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-09** · 补入 OSCP 的有序训练变化与辅助目标算术，说明其保留中间逆转，与 State2State 的终态验证在训练信号上有何差别。
+
+涉及：[oscp](../../../agent-research/2612.13675-oscp/README.md) · [state2state](../../../agent-research/2608.04934-state2state/README.md)
 
 **2026-11-27** · 固定active-domain的clipped sqrt包含分配、精确Q依赖舍入、独立joint-action采样、仅所选坐标oracle查询、IPW与log-space KL更新；真归一化子模coverage小函数与评估侧期望控制。无LLM Agent、动态迁移M、完整环境/观察策略表，未伪造高成本终态。 组件范围完成；完整便宜模拟/迁移未承接，not_run_scope_limited，非高成本延期。
 
@@ -216,7 +237,7 @@ SubMAPL的rho是边缘包含概率，固定基数依赖舍入须保E[Z]=rho，qu
 
 覆盖 53 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 59 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 60 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -279,6 +300,7 @@ SubMAPL的rho是边缘包含概率，固定基数依赖舍入须保E[Z]=rho，qu
 - [$R^2$: Recognizing and Reducing Redundant Visual Tool Use](../../../agent-research/2611.27070-r2-tool-redundancy/README.md)
 - [Optimistic Online Learning for Coding Agents with Aggregate Feedback](../../../agent-research/2611.30405-ooas/README.md)
 - [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../../../agent-research/2611.34211-budgeted-submapl/README.md)
+- [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md)
 
 </details>
 

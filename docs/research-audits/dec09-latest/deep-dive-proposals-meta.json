@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:gazewam",
+      "target_card": "multimodal-models/world-state-actions",
+      "source_revisions": {
+        "foundation-models:gazewam": "41a2e1a0bf8c8749247064fd8b8953dcd1ae2993b67964880e6a9334abcd0fa9",
+        "foundation-models:egojepa": "f07af70d6f125bdc0b5d34d4fea57c7b3c54fc8618ffca42441b2757f9364d45"
+      },
+      "english_source_revisions": {
+        "foundation-models:gazewam": "36f9e19e19e54b60d07f0e4ee44ebaab688b6ee0a5432b8f01604d44dc979458",
+        "foundation-models:egojepa": "c352c015d4e6df11b8bf95f40857fb47ae51815453d7335e4f631b1f9962df55"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "peer_review": "Verified both EgoJEPA write-ups on action-conditioned JEPA, joint latent-action modeling, embodiment adapters, robot tasks and deferred full results.",
+      "comparison": {
+        "position": "GazeWAM 用过去眼动预测可能的未来，再用外部标注对腕部轨迹做离线选择判分。",
+        "tradeoff": "EgoJEPA 学习动作效果并适配真实机器人的动作接口。GazeWAM 的几何意图分数无法验证闭环控制，EgoJEPA 的控制成功率也不能替代 look-only 误触率。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "区分预测未来的意图与执行后的任务结果",
+        "body": "GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题。预测完成后，离线 R&C@25 用框和目标标注判断接近与选择，look-only 另外考查是否抑制误触。EgoJEPA 的动作条件潜预测进入真实机器人动作接口，下一状态会受执行影响。看似相同的手部坐标在前者是评分输入，在后者参与闭环。CPU 核只消费合成腕部和框，既不生成轨迹也不调用控制器。",
+        "papers": [
+          "foundation-models:gazewam",
+          "foundation-models:egojepa"
+        ]
+      },
+      "question": {
+        "id": "cross-dec09-gazewam-forecast-versus-control",
+        "question": "腕部最接近正确框是否能证明具身适配后的机器人会完成任务？",
+        "answer": "只能证明几何 reach/choose 达标。真实任务还依赖动作适配、接触动力学与闭环反馈，必须用独立任务验收。",
+        "example": "教学例：预测能接近抽屉把手，但真实拉动时滑脱。几何正例通过与最终开抽屉失败可以同时成立。",
+        "papers": [
+          "foundation-models:gazewam",
+          "foundation-models:egojepa"
+        ]
+      },
+      "update": {
+        "date": "2026-12-09",
+        "papers": [
+          "foundation-models:gazewam",
+          "foundation-models:egojepa"
+        ],
+        "source_revisions": {
+          "foundation-models:gazewam": "41a2e1a0bf8c8749247064fd8b8953dcd1ae2993b67964880e6a9334abcd0fa9",
+          "foundation-models:egojepa": "f07af70d6f125bdc0b5d34d4fea57c7b3c54fc8618ffca42441b2757f9364d45"
+        },
+        "english_source_revisions": {
+          "foundation-models:gazewam": "36f9e19e19e54b60d07f0e4ee44ebaab688b6ee0a5432b8f01604d44dc979458",
+          "foundation-models:egojepa": "c352c015d4e6df11b8bf95f40857fb47ae51815453d7335e4f631b1f9962df55"
+        },
+        "summary": "新增 GazeWAM，区分离线注视意图评分与 EgoJEPA 具身适配和真实闭环。仅 CPU L1 腕部框几何，完整模型实验成本过高不复现（审查 DONE）。"
+      },
+      "english": {
+        "comparison": {
+          "position": "GazeWAM forecasts possible futures from past gaze and scores wrists offline using external labels.",
+          "tradeoff": "EgoJEPA learns action effects and adapts an action interface for a real body. Geometric intent scores and closed-loop success evaluate different outcomes, and neither substitutes for look-only false reach."
+        },
+        "analysis": {
+          "title": "Separate forecasted intent from executed task outcomes",
+          "body": "GazeWAM’s two gaze paths help distinguish several futures compatible with one observed past. After the forecast, R&C@25 uses object boxes and labels to score approach and selection, with a separate look-only check. EgoJEPA’s action-conditioned latent forecasts feed an embodied action interface, where execution affects the next state. Hand coordinates can be scoring inputs in one setup and part of a feedback loop in the other. The CPU component only consumes synthetic wrists and boxes."
+        },
+        "question": {
+          "question": "Does coming closest to the correct box establish that an adapted robot will complete the task?",
+          "answer": "It establishes a geometric reach-and-choose condition only. Executed tasks depend on action adaptation, contacts and feedback, and need separate evaluation.",
+          "example": "Teaching example. A forecast approaches a drawer handle, but the robot slips when pulling it. The geometric trial passes and the drawer remains closed."
+        },
+        "update": "Added GazeWAM to distinguish offline gaze-intent scoring from EgoJEPA embodiment adaptation and closed-loop execution. The CPU L1 wrist-box scorer is the only implementation. Full-model experiments were not reproduced because of cost. Review DONE."
+      }
+    }
+  ]
+}

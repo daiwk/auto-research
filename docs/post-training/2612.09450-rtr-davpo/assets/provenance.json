@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.09450v1#page=7",
+  "source_sha256": "7a7405aedc4e9bd66199cd58a9ee289f22b0cb397e3224e899bb460623789e66",
+  "figure": "Figure 4 with complete original caption",
+  "page": 7,
+  "image": "paper-figure-01.png",
+  "image_sha256": "0b34ea6302659e336b51d40cd8db3d326cf5c91f87a4a81ffdfa57e82a1a569c",
+  "render": "PDFium scale=2, page 7, crop [120, 130, 1104, 434]",
+  "visually_verified_on": "2026-12-09",
+  "scientific_edits": false,
+  "copyright": "Original authors"
+}

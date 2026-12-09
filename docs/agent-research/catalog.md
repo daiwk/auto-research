@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| Agent RL | [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](2612.13675-oscp/README.md) | StepFun / Fudan University，2026-12-08 | [原作者入口](https://github.com/zyy182/OSCP)；Public author Apache-2.0 repository for original code. README specifies Qwen2.5-7B ALFWorld/WebShop training/evaluation; Git ref verified at the stated SHA. GitHub unauthenticated API returned 403. | `oscp`：仅低成本组件，完整实验不复现 |
 | harness-and-self-improvement | [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](mini-frontier-lab/README.md) | Meta FAIR，2026-12-06 | [原作者入口](https://github.com/facebookresearch/Mini-Frontier-Lab)；Public author MIT repository pinned; no task recipe, oracle, or agent was run or imported. | `mini-frontier-lab`：仅低成本组件，完整实验不复现 |
 | Harness与自进化 | [AI Agents Can Self-Govern](2612.07908-peer-governance/README.md) | Google DeepMind，2026-12-04 | 未发现官方代码 | `peer-governance`：仅低成本组件，完整实验不复现 |
 | 跨benchmark测量 | [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](2612.04148-crossirt/README.md) | MaiNLP, LMU Munich; Tencent internship contribution，2026-12-02 | [原作者入口](https://github.com/Mckysse/CrossIRT)；作者仓库Apache-2.0；固定commitc0bc16ca1c056a29c2b7b1b9a2394a9c8e9d30db，保存小型作者score/modelpanel，独立NumPy协议实现。 | `crossirt`：仅低成本组件，完整实验不复现 |

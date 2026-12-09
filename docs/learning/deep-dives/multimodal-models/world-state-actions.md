@@ -7,7 +7,7 @@ hide:
 
 # 会预测下一幕，还不等于会行动或保持同一个世界
 
-[多模态](../index.md) · 更新 2026-12-04 · 42 篇主题资料 / 26 篇重点对照
+[多模态](../index.md) · 更新 2026-12-09 · 43 篇主题资料 / 27 篇重点对照
 
 世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。
 
@@ -51,6 +51,7 @@ hide:
 | [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md) · [原始来源](https://arxiv.org/abs/2611.35119v1)<br>章节：背景与主要改动、同主题比较与边界、完整实验与成本决定 | 可选标定相机的显式米制4D感知，MCPE保留尺度、双帧ray联合归一，camera-on教师向camera-off学生传递几何监督；无本地模型。 | MV-JEPA预测held-out摄像头latent且目标视觉不入student/predictor；SCALE4D输出显式米制几何，非对称teacher多看标定相机，student看同RGB。跨视角一致、物理尺度与行动能力是不同证据。 |
 | [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [原始来源](https://arxiv.org/abs/2507.13942v2)<br>章节：论文离线与线上效果、同主题比较与边界 | CPU统计核执行原任务输出空间unbiased Gaussian FD²、每例恰10sample统计、temporal variance及完整12帧轨迹过滤；无视觉模型或diffusion采样。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
 | [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [原始来源](https://deepmind.google/models/model-cards/gemini-4-audio/)<br>章节：同主题比较与边界 | Gemini4Audio正式报告量化production流式语音/翻译与主动视频；明确pass@1、WEB/EGO子集、外部对手分数，以及开始和持续延迟的不同口径。 | RSLiveBench的live是新采场景与答案禁运，Audio的live是连续输入和及时响应。新鲜度不能替代时延，部分协议scorer不能替代闭源语音模型评测；本篇review-only。 |
+| [GazeWAM: Intent-Aware Egocentric World Action Models](../../../foundation-models/2612.06653-gazewam/README.md) · [原始来源](https://arxiv.org/abs/2612.06653v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | GazeWAM 用过去眼动预测可能的未来，再用外部标注对腕部轨迹做离线选择判分。 | EgoJEPA 学习动作效果并适配真实机器人的动作接口。GazeWAM 的几何意图分数无法验证闭环控制，EgoJEPA 的控制成功率也不能替代 look-only 误触率。 |
 
 </div>
 
@@ -187,6 +188,12 @@ SCALE4D强调多视角原生米制几何与相机非对称训练，Frozen Foreca
 RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场景FIFO与四日历月禁运控制答案污染。Audio报告测系统首音、对应词滞后和音质/语义翻译；Translate的开始更快但YAAL比前代更高，体现同一系统也有不同延迟轴。Audio的ProactiveVideoQA只覆盖82.7%turns，不能拿它与不同覆盖的外部成绩作统一重跑结论。两者都需来源/缺失合同，但没有共同能力分母。
 
 对照来源：[gemini-4-audio](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [rslivebench-uav-protocol](../../../multimodal-models/2611.14953-rslivebench-uav-protocol/README.md)
+
+### 区分预测未来的意图与执行后的任务结果
+
+GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题。预测完成后，离线 R&C@25 用框和目标标注判断接近与选择，look-only 另外考查是否抑制误触。EgoJEPA 的动作条件潜预测进入真实机器人动作接口，下一状态会受执行影响。看似相同的手部坐标在前者是评分输入，在后者参与闭环。CPU 核只消费合成腕部和框，既不生成轨迹也不调用控制器。
+
+对照来源：[gazewam](../../../foundation-models/2612.06653-gazewam/README.md) · [egojepa](../../../foundation-models/2610.20904-egojepa/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -422,9 +429,23 @@ RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场�
 
     对照来源：[gemini-4-audio](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [rslivebench-uav-protocol](../../../multimodal-models/2611.14953-rslivebench-uav-protocol/README.md)
 
+### 腕部最接近正确框是否能证明具身适配后的机器人会完成任务？ {#cross-cross-dec09-gazewam-forecast-versus-control}
+
+??? note "展开答案与例子"
+
+    **答案：** 只能证明几何 reach/choose 达标。真实任务还依赖动作适配、接触动力学与闭环反馈，必须用独立任务验收。
+
+    **教学例子：** 教学例：预测能接近抽屉把手，但真实拉动时滑脱。几何正例通过与最终开抽屉失败可以同时成立。
+
+    对照来源：[gazewam](../../../foundation-models/2612.06653-gazewam/README.md) · [egojepa](../../../foundation-models/2610.20904-egojepa/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-09** · 新增 GazeWAM，区分离线注视意图评分与 EgoJEPA 具身适配和真实闭环。仅 CPU L1 腕部框几何，完整模型实验成本过高不复现（审查 DONE）。
+
+涉及：[gazewam](../../../foundation-models/2612.06653-gazewam/README.md) · [egojepa](../../../foundation-models/2610.20904-egojepa/README.md)
 
 **2026-12-04** · 补入本轮固定原文审查，区分状态语义、评估时钟与选择阶段；保留高成本完整实验终态，不把局部数值核或mock当模型能力。
 
@@ -510,7 +531,7 @@ RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场�
 
 覆盖 22 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 42 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 43 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -556,6 +577,7 @@ RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场�
 - [Metric 4D Modeling for Embodied Perception](../../../foundation-models/2611.35119-scale4d/README.md)
 - [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md)
 - [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md)
+- [GazeWAM: Intent-Aware Egocentric World Action Models](../../../foundation-models/2612.06653-gazewam/README.md)
 
 </details>
 

@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../2612.13675-oscp/README.md)（`oscp`）：轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。
 - 2026-12 · [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../mini-frontier-lab/README.md)（`mini-frontier-lab`）：基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。
 - 2026-12 · [AI Agents Can Self-Govern](../2612.07908-peer-governance/README.md)（`peer-governance`）：论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。
 - 2026-12 · [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../2612.04148-crossirt/README.md)（`crossirt`）：异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。

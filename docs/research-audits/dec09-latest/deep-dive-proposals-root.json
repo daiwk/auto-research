@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "proposals": [
+    {
+      "paper": "post-training:rtr-davpo",
+      "target_card": "post-training/reward-and-credit",
+      "source_revisions": {
+        "post-training:rtr-davpo": "c044e42154f7a2011167f070ef634c39bf53b6d6b450ab4bff63d03d7e75ccd0",
+        "post-training:t2spo": "3825d2cec7357aac252c6a87a9f620b11b1a87c31a9b1d32af0286fedb40542d"
+      },
+      "english_source_revisions": {
+        "post-training:rtr-davpo": "f9ebbb6f86ac92c7051bad9f6e2b8ad10713bc5839a0d6be6ae7da63f7a8279b",
+        "post-training:t2spo": "08fca9eff330e349dd5425a0d59b807912211c42872708b6860429fd2b2f86a0"
+      },
+      "comparison": {
+        "position": "DAVPO 从同组视频延续构造整段可靠度加权均值与逐块折扣后缀。",
+        "tradeoff": "T2SPO 依赖离成功的距离预测并区分终止与截断。DAVPO 依赖显式延续奖励、可靠度和组内离散程度。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "长程结果怎样影响逐步更新",
+        "body": "T2SPO 的步骤信号基于到达成功状态的预测步数变化。DAVPO 对跨越训练窗口的奖励计算完整回报，再从每个更新位置补入短视野折扣回报。训练窗口相同也可能因窗外结果不同而获不同信用。两个方法对自动奖励输入与边界条件的要求不同。",
+        "papers": [
+          "post-training:rtr-davpo",
+          "post-training:t2spo"
+        ]
+      },
+      "question": {
+        "id": "dec09-davpo-and-distance",
+        "question": "只有逐块显式奖励时，能执行哪种信用计算？",
+        "answer": "给定同组延续奖励和可靠度可计算 DAVPO。T2SPO 还需要各状态的到成功距离预测。",
+        "example": "有六块跟踪得分而无成功距离预测，可构造 DAVPO 的长回报和各窗内位置的折扣回报。",
+        "papers": [
+          "post-training:rtr-davpo",
+          "post-training:t2spo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-09",
+        "papers": [
+          "post-training:rtr-davpo",
+          "post-training:t2spo"
+        ],
+        "summary": "增加长、短视野门控组信用，并与按成功距离构造的步骤奖励比较。"
+      },
+      "english": {
+        "comparison": {
+          "position": "DAVPO uses reliability-weighted whole-continuation means and discounted per-chunk suffixes within each group.",
+          "tradeoff": "T2SPO relies on distance-to-success prediction and distinct termination and truncation rules. DAVPO needs explicit continuation rewards, reliability and between-rollout dispersion."
+        },
+        "analysis": {
+          "title": "How long-range outcomes influence per-step updates",
+          "body": "T2SPO derives a step signal from changes in the predicted steps to success. DAVPO computes a full return beyond the training window and adds a discounted suffix from each update position. Identical windows can receive different credit when later outcomes differ. The methods require different scoring signals and boundary rules."
+        },
+        "question": {
+          "question": "Which credit calculation can run using explicit per-chunk rewards?",
+          "answer": "DAVPO can use group continuation rewards and reliability. T2SPO also needs distance-to-success estimates for the states.",
+          "example": "Six chunk-level tracking scores can form a DAVPO full return and discounted window-position returns without success-distance estimates."
+        },
+        "update": "Add gated group credit over two horizons and compare it with per-step rewards based on distance to success."
+      }
+    }
+  ]
+}

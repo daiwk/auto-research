@@ -1,0 +1,296 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-09-latest-and-official-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_dec09_latest_components.py": "0958f65798ad1d16bc069c45ad5eac6234cc920d36225facf037031fca124658",
+    "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+    "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+    "docs/research-audits/dec09-latest/preflight.json": "9b0fe6ab8819945df0c65e7c08cb03a1b218f25df2becaf68c17f6b3bb563675",
+    "src/auto_research/post_training/self_training_efficiency.py": "a0d35f67a9f9a5be474feef1c0963b07085e158a94a0c5cd76114cf58e857602",
+    "src/auto_research/foundation_models/gazewam_decision.py": "fdaf16234e50f7d5fbaba84609c3d9095b1a39b534020882d51d8920cbd50c27",
+    "src/auto_research/agent_research/oscp.py": "6a7b2c7a84f75f853959af0fbf7deb41fbc0a009c6dd2145869d8fcdece9771d",
+    "src/auto_research/post_training/davpo_credit.py": "53aac89c6e161775a7344f24bb182f614ed77adc753863344290133a4fd27fc1"
+  },
+  "code_commit": "5ef824e0d7bec79392c89fc22a757178ee746882",
+  "components": {
+    "self-training-efficiency": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "status": "passed",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "disjoint_split_bins": true,
+            "variance_and_token_means_before_division": true,
+            "constant_rewards_have_zero_variance": true,
+            "iid_mixed_group_anchor": true
+          },
+          "metrics": {
+            "mixed_bin_variance_per_1000_tokens": 0.5,
+            "mixed_bin_problem_count": 2,
+            "iid_mixed_group_probability_p50": 0.9921875
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "status": "passed",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "disjoint_split_bins": true,
+            "variance_and_token_means_before_division": true,
+            "constant_rewards_have_zero_variance": true,
+            "iid_mixed_group_anchor": true
+          },
+          "metrics": {
+            "mixed_bin_variance_per_1000_tokens": 0.5,
+            "mixed_bin_problem_count": 2,
+            "iid_mixed_group_probability_p50": 0.9921875
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "status": "passed",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "disjoint_split_bins": true,
+            "variance_and_token_means_before_division": true,
+            "constant_rewards_have_zero_variance": true,
+            "iid_mixed_group_anchor": true
+          },
+          "metrics": {
+            "mixed_bin_variance_per_1000_tokens": 0.5,
+            "mixed_bin_problem_count": 2,
+            "iid_mixed_group_probability_p50": 0.9921875
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "gazewam": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "early_future_ignored": true,
+            "closest_tie_splits_credit": true,
+            "positive_requires_closest": true,
+            "false_reach_uses_threshold_only": true
+          },
+          "metrics": {
+            "synthetic_reach_and_choose": 0.5,
+            "synthetic_false_reach": 1.0,
+            "synthetic_forecasts": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "early_future_ignored": true,
+            "closest_tie_splits_credit": true,
+            "positive_requires_closest": true,
+            "false_reach_uses_threshold_only": true
+          },
+          "metrics": {
+            "synthetic_reach_and_choose": 0.5,
+            "synthetic_false_reach": 1.0,
+            "synthetic_forecasts": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "checks": {
+            "early_future_ignored": true,
+            "closest_tie_splits_credit": true,
+            "positive_requires_closest": true,
+            "false_reach_uses_threshold_only": true
+          },
+          "metrics": {
+            "synthetic_reach_and_choose": 0.5,
+            "synthetic_false_reach": 1.0,
+            "synthetic_forecasts": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "oscp": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "ordered_target_retains_reversed_change": true,
+            "suffix_and_success_gates_match_label_boundary": true,
+            "group_weight_counts_unique_trajectories": true,
+            "masked_nll_uses_an_unweighted_token_denominator": true
+          },
+          "metrics": {
+            "ordered_transition_count": 2,
+            "candidate_rows": 4,
+            "low_success_group_weight": 1.6,
+            "auxiliary_batch_nll": 1.328747258267156,
+            "supervised_tokens": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "ordered_target_retains_reversed_change": true,
+            "suffix_and_success_gates_match_label_boundary": true,
+            "group_weight_counts_unique_trajectories": true,
+            "masked_nll_uses_an_unweighted_token_denominator": true
+          },
+          "metrics": {
+            "ordered_transition_count": 2,
+            "candidate_rows": 4,
+            "low_success_group_weight": 1.6,
+            "auxiliary_batch_nll": 1.182759115241093,
+            "supervised_tokens": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "evaluation_tier": "l1_mechanism",
+          "diagnostic_only": true,
+          "formal_comparison": false,
+          "promotion_eligible": false,
+          "checks": {
+            "ordered_target_retains_reversed_change": true,
+            "suffix_and_success_gates_match_label_boundary": true,
+            "group_weight_counts_unique_trajectories": true,
+            "masked_nll_uses_an_unweighted_token_denominator": true
+          },
+          "metrics": {
+            "ordered_transition_count": 2,
+            "candidate_rows": 4,
+            "low_success_group_weight": 1.6,
+            "auxiliary_batch_nll": 0.5470786116086459,
+            "supervised_tokens": 3
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "rtr-davpo": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "equations_match_explicit_horizons": true,
+            "all_tied_rollouts_have_zero_credit": true
+          },
+          "metrics": {
+            "max_absolute_error": 1.6653345369377348e-16,
+            "max_abs_advantage": 0.8,
+            "clipped_entries": 4
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "equations_match_explicit_horizons": true,
+            "all_tied_rollouts_have_zero_credit": true
+          },
+          "metrics": {
+            "max_absolute_error": 4.718447854656915e-16,
+            "max_abs_advantage": 0.8,
+            "clipped_entries": 2
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "equations_match_explicit_horizons": true,
+            "all_tied_rollouts_have_zero_credit": true
+          },
+          "metrics": {
+            "max_absolute_error": 3.3306690738754696e-16,
+            "max_abs_advantage": 0.8,
+            "clipped_entries": 5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    }
+  },
+  "elapsed_seconds": 0.060154750011861324,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

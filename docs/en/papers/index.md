@@ -4,22 +4,26 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1374 entries from the shared research manifest. English write-ups available: 1374.
+The catalog lists 1378 entries from the shared research manifest. English write-ups available: 1378.
 
 ## Browse by domain
 
 - [Search, ads, recommendation, and LLM applications](recommendation.md): 360 catalog entries, 360 English write-ups
-- [Foundation models](foundation-models.md): 292 catalog entries, 292 English write-ups
+- [Foundation models](foundation-models.md): 293 catalog entries, 293 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
-- [LLM post-training](post-training.md): 315 catalog entries, 315 English write-ups
-- [Agents](agent-research.md): 354 catalog entries, 354 English write-ups
+- [LLM post-training](post-training.md): 317 catalog entries, 317 English write-ups
+- [Agents](agent-research.md): 355 catalog entries, 355 English write-ups
 
 ## Read in English
 
+- [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../agent-research/2612.13675-oscp/README-en.md)
+- [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../post-training/2612.10086-self-training-efficiency/README-en.md)
+- [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../../post-training/2612.09450-rtr-davpo/README-en.md)
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../agent-research/mini-frontier-lab/README-en.md)
 - [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../post-training/2612.07712-react-opsd/README-en.md)
 - [Predicting Final Model Behavior with Function Coordinates is Feasible](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md)
+- [GazeWAM: Intent-Aware Egocentric World Action Models](../../foundation-models/2612.06653-gazewam/README-en.md)
 - [AI Agents Can Self-Govern](../../agent-research/2612.07908-peer-governance/README-en.md)
 - [Not Every Token Deserves Softmax](../../foundation-models/2612.06276-ark-attention/README-en.md)
 - [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README-en.md)

@@ -7,7 +7,7 @@ hide:
 
 # 世界建模：状态、生成与动作条件
 
-[多模态](index.md) / 169 个问题 · 42 篇论文
+[多模态](index.md) / 173 个问题 · 43 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">169 个问题 · 42 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">173 个问题 · 43 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 GazeWAM 的两条注视路径分别告诉模型什么？ 注视裁剪帧经冻结推理器提供视觉语义，空间注视 token 用被注视 patch 的三维位置告诉生成器在哪里。二者都基于过去信息。 教学例：裁剪可显示“白色柜门”，空间 token 标出画面左侧那扇柜门，避免把多个白色柜门当成同一个位置。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-foundation-models-gazewam-91196239" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d9a9574d93f3b389">GazeWAM 的两条注视路径分别告诉模型什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>注视裁剪帧经冻结推理器提供视觉语义，空间注视 token 用被注视 patch 的三维位置告诉生成器在哪里。二者都基于过去信息。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：裁剪可显示“白色柜门”，空间 token 标出画面左侧那扇柜门，避免把多个白色柜门当成同一个位置。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-d9a9574d93f3b389">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 为什么达到阈值的目标框仍可能拿不到 R&amp;C@25？ 正例先检查距离阈值，再要求目标是最近候选之一，近并列才平分。look-only 对被注视框只看阈值，因此同一组距离下可得到不同判分。 教学例：目标框最近距离 0.23 米，另一框是 0.12 米。正例选错，R&amp;C@25 为零。若这段是 look-only，靠近被注视框仍算 false reach。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3a19cfc47667f186">为什么达到阈值的目标框仍可能拿不到 R&amp;C@25？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>正例先检查距离阈值，再要求目标是最近候选之一，近并列才平分。look-only 对被注视框只看阈值，因此同一组距离下可得到不同判分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：目标框最近距离 0.23 米，另一框是 0.12 米。正例选错，R&amp;C@25 为零。若这段是 look-only，靠近被注视框仍算 false reach。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-3a19cfc47667f186">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 GazeWAM 的离线腕部评分能否作为 EgoJEPA 闭环操控的验收？ 几何评分只检查预测腕部是否接近正确框。EgoJEPA 的具身适配还要实际执行动作，受抓握、碰撞和后续观测影响。评估对象与失败条件不同。 教学例：预测腕部靠近杯子可得几何分。机器人若抓不稳、杯子滑落，闭环任务仍失败。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1e45461c17fd224e">GazeWAM 的离线腕部评分能否作为 EgoJEPA 闭环操控的验收？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>几何评分只检查预测腕部是否接近正确框。EgoJEPA 的具身适配还要实际执行动作，受抓握、碰撞和后续观测影响。评估对象与失败条件不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预测腕部靠近杯子可得几何分。机器人若抓不稳、杯子滑落，闭环任务仍失败。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-1e45461c17fd224e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 复用判分时，怎样处理 0.5 秒边界并隔离目标标签？ 对 16 fps 的 32 个未来帧只取零基第 7 至 31 行。输入是对齐后的左右腕坐标，距离达到 0.25 米边界也计 reach。预测完成后才将目标索引交给评分器。 教学例：第 6 行触碰目标而第 7 行以后都离目标 0.3 米，reach 计零。把目标标签先提供给预测者会改变本应未知的对象选择。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-52e6c7d8a7b25082">复用判分时，怎样处理 0.5 秒边界并隔离目标标签？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对 16 fps 的 32 个未来帧只取零基第 7 至 31 行。输入是对齐后的左右腕坐标，距离达到 0.25 米边界也计 reach。预测完成后才将目标索引交给评分器。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：第 6 行触碰目标而第 7 行以后都离目标 0.3 米，reach 计零。把目标标签先提供给预测者会改变本应未知的对象选择。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-52e6c7d8a7b25082">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:gemini-4-audio" data-paper-title="Gemini 4 Audio (Live, Live Translate)" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="Gemini 4 Audio (Live, Live Translate) 多模态大模型 Google DeepMind 2026-12-02 材料描述 Gemini 4 Live 的实时多模态对话、思考档位与主动视频，以及 Live Translate 的流式语音翻译。模型卡声明主要基于 Gemini 3 Pro 并扩展 Gemini 4 Hydrogen 能力，训练数据/硬件细节引用既有卡片，不能据这些材料重构新训练算法。它是新正式评测材料，而不是本地可复现的通用注意力或优化器方法。 完整实验成本过高，不复现（审查 DONE）。正式模型卡及两份评测报告的 review-only 收录。无本地模型、API、通用 scorer 或能力实现；完整实验成本过高，不复现（审查 DONE）。无实现、无付费 API、无音频/视频或权重下载。公开材料未完整指定 AutoMQM 内部实现、音频切块/对齐与全部原始输出，故不按名字拼装一个通用 scorer 并称复现。也不以无语音模型的时间戳减法代替实时语音能力。  流式多模态 评测协议 多模态 世界建模：状态、生成与动作条件 实时语音的live与RSLiveBench的live是一回事吗？ 不是。前者指连续输入和及时输出；后者指新采场景、滚动窗与答案禁运。响应快不能证明数据新鲜，数据新鲜也不能证明响应快。 教学例：旧视频可被毫秒级处理；刚拍的UAV照片也可被慢速离线批处理。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
 <span id="paper-multimodal-models-gemini-4-audio-b78b2607" class="ar-learning-paper-anchor"></span>

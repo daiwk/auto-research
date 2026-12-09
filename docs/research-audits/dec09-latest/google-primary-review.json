@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "scope": "Bounded Google Research December blog, DeepMind research leads and official arXiv December 8 bulletin screening. One Google-authored CPU mechanism was selected after fixed-v1 and cost review.",
+  "window": {
+    "metadata_overlap_start_utc": "2026-11-27T00:00:00Z",
+    "incremental_focus": "December 8–9, 2026",
+    "review_watermark_unchanged": "2026-11-15"
+  },
+  "sources": [
+    {
+      "url": "https://research.google/blog/2026/",
+      "result": "The December 8 WMO flood-forecasting pilot is a new source event. Earlier Commitment Tuning is already cataloged."
+    },
+    {
+      "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+      "result": "Official four-country hydrologic pilot with 279 shared gauging records, held-out years/reaches, and comparison alongside an existing operating Czech model. National agencies kept warning authority."
+    },
+    {
+      "url": "https://library.wmo.int/idurl/4/70047",
+      "result": "Authoritative report landing exposed a library shell during direct web read. Underlying method and exact report-publication date remain unresolved."
+    },
+    {
+      "url": "https://arxiv.org/list/cs.LG/recent",
+      "result": "Shared official listing capture includes 2612.10086v1 in the December 8 bulletin."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.10086v1",
+      "result": "Exact first arXiv submission timestamp and fixed title verified."
+    },
+    {
+      "url": "https://arxiv.org/html/2612.10086v1",
+      "result": "Google byline, §II-C IID rationale and §VIII-A/B/D primary estimator, offline evidence and source limitations inspected."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.10086v1",
+      "sha256": "f815384a2639baea26c0a7e990703c7ddc8f5438e1da30ae9143086586090f74",
+      "result": "Fixed bytes retained privately. Figure 1 and full caption extracted from page 8 and inspected."
+    }
+  ],
+  "decisions": [
+    {
+      "identity": "post-training:self-training-efficiency",
+      "status": "cpu_l1_bounded_component_and_full_campaign_terminal",
+      "production_ab": false,
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.10086v1#S8",
+        "source_location": "§VIII-A/D, Figure 1 and Tables III/IV",
+        "basis": "Three thinking-disabled generators, three judges, 22,605 valid rollouts each sampled with an 8,192-token cap, and three judge protocols on 704 frozen traces. Exact evaluation used Gemini API preview or internal endpoints and a promised artifact collection that was not located in this bounded review.",
+        "model_scale": "Gemini 3.1 Flash-Lite, Gemini 3.5 Flash, Gemma 4 31B for generators; Gemini 3.8 Flash and Gemini 4 Hydrogen / Carbon for judges",
+        "data_scale": "592 cleaned Omni-MATH and LiveCodeBench problems, 229 clean in the Gemma subset, frozen 704-trace judge pool",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_sampling_configuration_no_local_campaign_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      }
+    },
+    {
+      "title": "WMO/Google Flood Forecasting Pilot Study Report",
+      "status": "operational_pilot_lead_full_report_unresolved_outside_current_focus",
+      "observed_google_blog_date": "2026-12-08",
+      "reason": "Genuine field partnership. The official blog describes evaluation on held-out gauges and years and comparison to a national operating forecast, without an A/B allocation or warning deployment claim for the tested model. The industry evidence remains a lead, and hydrology is outside the current model/post-training intake."
+    },
+    {
+      "arxiv_id": "2612.09450",
+      "title": "Recover, Then Reinforce",
+      "status": "handed_to_root_as_separate_candidate",
+      "reason": "Fixed-v1 author affiliations include a Google DeepMind coauthor; first author is Decart.ai. Root owns the paper review."
+    },
+    {
+      "identity": "agent-research:peer-governance",
+      "status": "already_catalogued",
+      "reason": "December 7 bulletin item closed in Dec08 delivery."
+    }
+  ],
+  "method_window_closure": false,
+  "all_sources_exhaustive": false
+}
