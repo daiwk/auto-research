@@ -707,6 +707,10 @@
 
 - 2026-10-15 · 一作：Giancarlo Maldonado Cárdenas · [SSR: Structural Signal Retriever for Scalable Agent Discovery in LLM-Orchestrated Multi-Agent Systems](../2610.21113-structural-signal-retriever/README.md)（`structural-signal-retriever`）：多 Agent 注册表扩大后，把全部 Agent Card 塞给 LLM 会增加输入和选择成本。SSR §III 不训练额外模型，而是从明确的能力字段提取可解释词法信号，以倒排表预先缩小候选池。
 
+## StepFun / Fudan University
+
+- 2026-12-08 · 一作：Yaoyin Zhang · [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../2612.13675-oscp/README.md)（`oscp`）：轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。
+
 ## Sun Yat-sen University
 
 - 2026-08-27 · 一作：Dewu Zheng · [SWE-Prime: Fewer Trajectories, Better Performance](../2608.27449-swe-prime/README.md)（`swe-prime`）：成功轨迹仍可能冗余、危险或不可学习。SWE-Prime 先按过程、结果和代表性选轨迹，再按贡献、可学习性和风险选语义段；上下文完整保留，但只对选中段计算 SFT loss。

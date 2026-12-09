@@ -153,7 +153,8 @@
         "multimodal-models:agentic-longlive",
         "foundation-models:scale4d",
         "multimodal-models:frozen-forecasting",
-        "multimodal-models:gemini-4-audio"
+        "multimodal-models:gemini-4-audio",
+        "foundation-models:gazewam"
       ]
     },
     {

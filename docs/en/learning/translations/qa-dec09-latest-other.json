@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:oscp/preserve-reversed-state-change": {
+      "source_sha256": "47cfaa0b812cc660979e378f8b8e4e7cf007c1c97e20fa427de36eede884eabb",
+      "reviewed": true,
+      "fields": {
+        "question": "Why might the OSCP label keep two door changes when the cupboard ends closed?",
+        "answer": "The label records realized per-step changes across the suffix. Opening and later closing belong to different steps, so both survive even when the terminal state matches the start.",
+        "example": "Teaching example: A cupboard is opened to retrieve a mug and then closed. The door ends unchanged, but the label retains both transitions in their observed positions."
+      }
+    },
+    "qa/agent-research:oscp/weight-groups-by-trajectory-not-prefix": {
+      "source_sha256": "d94953b22a67d1549ea5901db1b4a76c81ddf5950918c5d89a47bbbf6c1d470b",
+      "reviewed": true,
+      "fields": {
+        "question": "How does OSCP avoid counting multiple prefixes of one long successful rollout as multiple group successes?",
+        "answer": "Count unique parent trajectory IDs in each group over the eligible pool. Then normalize the inverse group count by its mean over all eligible candidate prefixes, as in Eq. 9.",
+        "example": "Teaching example: Three prefixes in a group come from x, x and y. Their group count is two. A second group has one prefix from z and a count of one. Their candidate weights are 0.8 and 1.6, respectively."
+      }
+    },
+    "qa/agent-research:oscp/state-goal-versus-state-change": {
+      "source_sha256": "ce9b6d807f54accafeeac164230a1c582b1455ab4848f278238ff080db145ea6",
+      "reviewed": true,
+      "fields": {
+        "question": "What does environment state supervise in State2State and OSCP, respectively?",
+        "answer": "State2State derives start and goal states during exploration and validates the resulting tasks with terminal-state matching. OSCP predicts ordered changes from successful rollouts, preserving intermediate changes that may cancel by the end.",
+        "example": "Teaching example: Terminal matching checks that the mug ends in the coffee machine. An OSCP label can keep the changes caused by picking up, cleaning and putting down the mug."
+      }
+    },
+    "qa/agent-research:oscp/masked-denominator-and-held-weights": {
+      "source_sha256": "a04e8ffddfb5a8c10e5e32bf844e1b834f65cf8a3fb9c955efd5f941f01527c7",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a test detect a weighted denominator or inadvertent renormalization after sampling in Eq. 10?",
+        "answer": "Select candidates with different full-pool weights and unequal target lengths. Compute the weighted numerator and divide by the number of valid targets. A single selected candidate whose weight differs from one keeps that pool weight.",
+        "example": "Teaching example: Two targets of weight 0.8 each have negative log probability 1. One target of weight 1.6 has negative log probability 2. The loss is 4.8 divided by 3. Prompt and padding tokens are excluded."
+      }
+    }
+  }
+}

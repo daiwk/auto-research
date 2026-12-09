@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "post-training:self-training-efficiency",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:self-training-efficiency": "6b144378fa5339aa4c4a225714911493e0a4a771cd8f4d0d3b67e138509660bb",
+        "post-training:dapo": "26eaf39347f63a41ff3363249e60b764650e19d150089ccf7543b8084602083f"
+      },
+      "english_source_revisions": {
+        "post-training:self-training-efficiency": "21960759fe65367bd4953faca4eb1ef7a47ac26816badd6bc20d9bf13b7eaf07",
+        "post-training:dapo": "ef284ba49f4a2d69df1344e5e711824c9f960880ae072584040e69bf744334b2"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/post-training.json",
+      "comparison": {
+        "position": "静态库以 A 半推断难度、B 半估计奖励方差每生成 token，识别题数与 token 成本口径差异。",
+        "tradeoff": "DAPO 训练时动态剔除零方差组并按保留 token 求损失。分半估计在生成后衡量生成成本，读数不能替代训练更新。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式",
+          "结果、负控与边界",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "用分半统计测量生成效率与用 token 归一训练损失",
+        "body": "DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本文先在固定历史记录中独立分半，再在通过率相同的难度箱内将 B 半样本方差均值除以输出 token 均值。两者的 token 分母涵盖不同步骤。离线观察可提示题数预算与生成预算不一致，但训练结果还要单独验证。",
+        "papers": [
+          "post-training:self-training-efficiency",
+          "post-training:dapo"
+        ]
+      },
+      "question": {
+        "id": "cross-dec09-self-training-efficiency",
+        "question": "这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？",
+        "answer": "DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。",
+        "example": "教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。",
+        "papers": [
+          "post-training:self-training-efficiency",
+          "post-training:dapo"
+        ]
+      },
+      "update": {
+        "date": "2026-12-09",
+        "papers": [
+          "post-training:self-training-efficiency",
+          "post-training:dapo"
+        ],
+        "source_revisions": {
+          "post-training:self-training-efficiency": "6b144378fa5339aa4c4a225714911493e0a4a771cd8f4d0d3b67e138509660bb",
+          "post-training:dapo": "26eaf39347f63a41ff3363249e60b764650e19d150089ccf7543b8084602083f"
+        },
+        "english_source_revisions": {
+          "post-training:self-training-efficiency": "21960759fe65367bd4953faca4eb1ef7a47ac26816badd6bc20d9bf13b7eaf07",
+          "post-training:dapo": "ef284ba49f4a2d69df1344e5e711824c9f960880ae072584040e69bf744334b2"
+        },
+        "summary": "用 Google 的 8/8 分半分析补入生成 token 成本维度，与 DAPO 的训练损失 token 归一及动态筛组区分。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Half A bins the difficulty of static records while Half B measures reward variance per generated token. The two counts distinguish problem budgets from token budgets.",
+          "tradeoff": "DAPO filters zero-variance groups during training and computes loss over retained tokens. The split-half analysis measures generation cost on existing records and cannot stand in for a training update."
+        },
+        "analysis": {
+          "title": "Generation efficiency from split halves and token normalization in a training loss",
+          "body": "DAPO uses nonzero-variance groups to update a policy and aggregates loss over retained tokens. This paper partitions a fixed rollout bank before binning, then divides mean Half B variance by mean Half B output length in each bin. The denominators cover different stages. Offline observations may expose a mismatch between prompt and generation budgets, while training capability remains a separate question."
+        },
+        "question": {
+          "question": "Where do the split-half estimator and DAPO Dynamic Sampling intervene?",
+          "answer": "DAPO filters generated zero-variance groups during online training so retained groups can update the policy. The local component only estimates a signal proxy across difficulty bins using fixed records, and selects no training tasks.",
+          "example": "Teaching example: with both outcomes in Half B, the local estimator adds variance and token cost to the bin. DAPO still needs to compute advantages and policy loss for retained rollouts."
+        },
+        "update": "Add the generated-token cost dimension from Google’s 8/8 split-half analysis and distinguish it from DAPO’s dynamic group filtering and loss normalization."
+      }
+    }
+  ]
+}

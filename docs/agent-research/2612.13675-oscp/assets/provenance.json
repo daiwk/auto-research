@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.13675v1#page=5",
+  "reviewed_version": "v1",
+  "page": 5,
+  "figure": "Figure 3",
+  "caption": "Training Pipelines of GRPO, GRPO + PaW, and GRPO + OSCP.",
+  "full_caption_in_image": true,
+  "image": "paper-figure-01.png",
+  "crop_box_pdf_points": [
+    53,
+    68,
+    559,
+    324
+  ],
+  "render_scale": 3,
+  "source_pdf_sha256": "a2626ce23103f500b7a71dd468d5355746a2f64442f4436b23b8f4cba8f9e3cb",
+  "asset_sha256": "8b4bb454a5128b4278e91b50c97b7dc6272ca97ec41941897c5e2b9f8daa1c8c",
+  "extraction": "Direct PDF crop with original figure and complete caption",
+  "visually_verified_on": "2026-12-09",
+  "copyright": "Original authors",
+  "scientific_edits": false
+}

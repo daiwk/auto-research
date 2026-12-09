@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -708,7 +708,8 @@
         "post-training:no-reset",
         "post-training:sampler-replay",
         "post-training:trait-selection-decomposition",
-        "post-training:commitment-tuning"
+        "post-training:commitment-tuning",
+        "post-training:self-training-efficiency"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -977,6 +978,17 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "post-training:self-training-efficiency",
+          "position": "静态库以 A 半推断难度、B 半估计奖励方差每生成 token，识别题数与 token 成本口径差异。",
+          "tradeoff": "DAPO 训练时动态剔除零方差组并按保留 token 求损失。分半估计在生成后衡量生成成本，读数不能替代训练更新。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "结果、负控与边界",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1141,6 +1153,14 @@
           "papers": [
             "post-training:commitment-tuning",
             "post-training:rloo"
+          ]
+        },
+        {
+          "title": "用分半统计测量生成效率与用 token 归一训练损失",
+          "body": "DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本文先在固定历史记录中独立分半，再在通过率相同的难度箱内将 B 半样本方差均值除以输出 token 均值。两者的 token 分母涵盖不同步骤。离线观察可提示题数预算与生成预算不一致，但训练结果还要单独验证。",
+          "papers": [
+            "post-training:self-training-efficiency",
+            "post-training:dapo"
           ]
         }
       ],
@@ -1356,6 +1376,16 @@
           "papers": [
             "post-training:commitment-tuning",
             "post-training:rloo"
+          ]
+        },
+        {
+          "id": "cross-dec09-self-training-efficiency",
+          "question": "这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？",
+          "answer": "DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。",
+          "example": "教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。",
+          "papers": [
+            "post-training:self-training-efficiency",
+            "post-training:dapo"
           ]
         }
       ],
@@ -1707,13 +1737,29 @@
             "post-training:rloo": "8520ae9abfc90fce7429b2f2da0124443c15584327f6c065edd5292e275926cd"
           },
           "summary": "补入 Google 官方 12 月博客发现的历史论文，记录 GARL 的逐样本放大、去一基线与答案路径项，区分经典 RLOO。定值合成梯度上的 CPU 核验证数值行为，作者的多模型冷启动矩阵按成本结案。"
+        },
+        {
+          "date": "2026-12-09",
+          "papers": [
+            "post-training:self-training-efficiency",
+            "post-training:dapo"
+          ],
+          "source_revisions": {
+            "post-training:self-training-efficiency": "6b144378fa5339aa4c4a225714911493e0a4a771cd8f4d0d3b67e138509660bb",
+            "post-training:dapo": "26eaf39347f63a41ff3363249e60b764650e19d150089ccf7543b8084602083f"
+          },
+          "english_source_revisions": {
+            "post-training:self-training-efficiency": "21960759fe65367bd4953faca4eb1ef7a47ac26816badd6bc20d9bf13b7eaf07",
+            "post-training:dapo": "ef284ba49f4a2d69df1344e5e711824c9f960880ae072584040e69bf744334b2"
+          },
+          "summary": "用 Google 的 8/8 分半分析补入生成 token 成本维度，与 DAPO 的训练损失 token 归一及动态筛组区分。"
         }
       ]
     },
     "reward-and-credit": {
       "title": "奖励从哪里来，信用才该分到哪里",
       "thesis": "过程标签、最终结果、模型自置信与回溯归因是不同证据。逐步PRM、MRTPO、TACO和MART-GRPO分别做标签获取、奖励定位、正信用降权和失败后缀过滤；INTUITOR则改用内在分布信号，不能把它当外部正确性验证器。 CONCUR另处理奖励维度之间的优先级，把门控辅助优势投影到主奖励保序锥；这不是沿时间轴分配token信用。",
-      "updated": "2026-11-26",
+      "updated": "2026-12-09",
       "reviewed_papers": [
         "post-training:emoreward",
         "post-training:dars-density",
@@ -1764,7 +1810,8 @@
         "post-training:gprm",
         "post-training:eca-credit",
         "post-training:dcc-aggregation",
-        "post-training:briar"
+        "post-training:briar",
+        "post-training:rtr-davpo"
       ],
       "axes": [
         "证据来源：人工步骤、正确续写比例、verifier、内在分布",
@@ -1973,6 +2020,14 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "post-training:rtr-davpo",
+          "position": "DAVPO 从同组视频延续构造整段可靠度加权均值与逐块折扣后缀。",
+          "tradeoff": "T2SPO 依赖离成功的距离预测并区分终止与截断。DAVPO 依赖显式延续奖励、可靠度和组内离散程度。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2097,6 +2152,14 @@
           "papers": [
             "post-training:briar",
             "post-training:opcredit"
+          ]
+        },
+        {
+          "title": "长程结果怎样影响逐步更新",
+          "body": "T2SPO 的步骤信号基于到达成功状态的预测步数变化。DAVPO 对跨越训练窗口的奖励计算完整回报，再从每个更新位置补入短视野折扣回报。训练窗口相同也可能因窗外结果不同而获不同信用。两个方法对自动奖励输入与边界条件的要求不同。",
+          "papers": [
+            "post-training:rtr-davpo",
+            "post-training:t2spo"
           ]
         }
       ],
@@ -2261,6 +2324,16 @@
           "papers": [
             "post-training:briar",
             "post-training:opcredit"
+          ]
+        },
+        {
+          "id": "dec09-davpo-and-distance",
+          "question": "只有逐块显式奖励时，能执行哪种信用计算？",
+          "answer": "给定同组延续奖励和可靠度可计算 DAVPO。T2SPO 还需要各状态的到成功距离预测。",
+          "example": "有六块跟踪得分而无成功距离预测，可构造 DAVPO 的长回报和各窗内位置的折扣回报。",
+          "papers": [
+            "post-training:rtr-davpo",
+            "post-training:t2spo"
           ]
         }
       ],
@@ -2501,6 +2574,18 @@
           "source_revisions": {
             "post-training:briar": "32ea31e03dbd2dd78cc9260628c2a89cd8b64559b506b2ff0cf8e17c2cd16d2a",
             "post-training:opcredit": "68850a49841d1702552ad4020e63204a73b9860466f8f33e47c304390cc5f4f0"
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "papers": [
+            "post-training:rtr-davpo",
+            "post-training:t2spo"
+          ],
+          "summary": "增加长、短视野门控组信用，并与按成功距离构造的步骤奖励比较。",
+          "source_revisions": {
+            "post-training:rtr-davpo": "c044e42154f7a2011167f070ef634c39bf53b6d6b450ab4bff63d03d7e75ccd0",
+            "post-training:t2spo": "3825d2cec7357aac252c6a87a9f620b11b1a87c31a9b1d32af0286fedb40542d"
           }
         }
       ]

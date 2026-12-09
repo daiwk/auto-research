@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "coverage": "Fixed v1 primary review for selected RTR implementation.",
+  "papers": [
+    {
+      "arxiv_id": "2612.09450",
+      "fixed_version": "https://arxiv.org/pdf/2612.09450v1",
+      "code": null,
+      "code_checks": [
+        "https://arxiv.org/abs/2612.09450v1",
+        "https://chuyangke.github.io/recover-then-reinforce/"
+      ],
+      "evidence": "§5 Tables 1–3 are offline controlled evaluations; §5.4 and Appendix F describe live qualitative user-driven demos. A production randomized comparison was not observed.",
+      "disposition": "component_only",
+      "limit": "Equations 6–10 on given scores; full experiments closed high cost."
+    }
+  ]
+}

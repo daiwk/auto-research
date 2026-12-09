@@ -4,6 +4,8 @@
 
 ## 2026
 
+- 2026-12 · [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../2612.09450-rtr-davpo/README.md)（`rtr-davpo`）：RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。
+- 2026-12 · [Sample-Efficient Self-Training and Self-Play for Large Language Models](../2612.10086-self-training-efficiency/README.md)（`self-training-efficiency`）：同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。
 - 2026-12 · [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../2612.07712-react-opsd/README.md)（`react-opsd`）：学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。
 - 2026-12 · [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../2612.04323-trait-selection-decomposition/README.md)（`trait-selection-decomposition`）：行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。
 - 2026-11 · [Decoupled Visual On-Policy Self-Distillation](../2611.40583-add-opd/README.md)（`add-opd`）：视觉自蒸馏让看局部裁图的教师监督看整图的学生，但reverse KL把区域内部的条件对齐loss乘上学生分给该区域的概率质量。学生对某区域分配质量很小时，重要的区域内差异也可能被压低；还存在通过降低外层权重而不是修正条件分布来减loss的梯度路径。

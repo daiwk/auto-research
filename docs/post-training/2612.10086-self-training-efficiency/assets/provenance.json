@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.10086v1",
+  "source_sha256": "f815384a2639baea26c0a7e990703c7ddc8f5438e1da30ae9143086586090f74",
+  "page": 8,
+  "figure": "Figure 1 and its full caption",
+  "image": "paper-figure-01.png",
+  "image_sha256": "d770a2a2130b895238142367caf3e59625b051cf88dded308e21cec0d6ed8db0",
+  "render": "PyMuPDF 3x raster, page 8 clip in PDF points (42, 47, 570, 291)",
+  "visually_verified_on": "2026-12-09",
+  "scientific_edits": false,
+  "license": "CC BY 4.0",
+  "copyright": "Original paper authors"
+}

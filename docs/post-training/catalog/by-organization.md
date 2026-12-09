@@ -153,6 +153,10 @@
 
 - 2026-09-29 · 一作：Youling Huang · [Guide, Then Let Go: Gap-Adaptive Teacher Scheduling for Sparse-Reward Agentic RL](../2609.37898-gats/README.md)（`gats`）：用教师训练尾部成功率作为固定参考，以学生滞后一拍的移动平均估计能力差距；OPD 权重随差距线性下降，学生达到教师参考后永久关闭教师分支，继续只做 GRPO。
 
+## Decart.ai
+
+- 2026-12-06 · 一作：Chuyang Ke · [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../2612.09450-rtr-davpo/README.md)（`rtr-davpo`）：RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。
+
 ## DeepSeek-AI
 
 - 2024-02-05 · 一作：Zhihong Shao · [DeepSeekMath / GRPO](../2402.03300-grpo/README.md)（`grpo`）：PPO 的 value model 与 policy 同规模，数学推理 RL 训练显存昂贵。GRPO 对同一问题采样一组 response，以组内 reward 均值和标准差构造 advantage，删除 critic；策略部分仍使用 old policy ratio、clipping 与 reference KL。
@@ -193,6 +197,7 @@
 
 ## Google
 
+- 2026-12-06 · 一作：Deep Shah · [Sample-Efficient Self-Training and Self-Play for Large Language Models](../2612.10086-self-training-efficiency/README.md)（`self-training-efficiency`）：同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。
 - 2026-10-23 · 一作：Leon Sick · [On-Policy Self-Training: Data-Free Self-Improvement in Large Language Models](../2610.32770-opst/README.md)（`opst`）：通常的 on-policy self-distillation 仍需要人工问题集。OPST 按主题自生成问题和特权解题线索，经独立重答、改写与学生难度门过滤，再由额外看到线索的 EMA 教师在学生实际生成的前缀上提供分布监督，而不是要求学生直接模仿生成器表述。
 - 2026-04-28 · 一作：Chu-Cheng Lin · [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../2604.25907-commitment-tuning/README.md)（`commitment-tuning`）：模型先采样潜在推理轨迹，再生成答案。当正确答案的边缘概率很小时，以精确匹配为奖励的强化学习容易冷启动停滞。
 - 2026-04-24 · 一作：Chaoran Chen · [Behavioral Canaries: Auditing Private Retrieved Context Usage in RL Fine-Tuning](../2604.22191-behavioral-canaries/README.md)（`behavioral-canaries`）：RL 更新可能留下风格偏好而不是逐字记忆，因此只测训练句复现不一定能判断检索文档是否被用于后训练。本文把文档 trigger 与弱风格 canary 的偏好反馈相关联，再以未参与训练的成对文档测量目标风格概率是否放大。

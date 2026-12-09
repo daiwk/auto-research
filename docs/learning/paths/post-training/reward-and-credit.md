@@ -7,7 +7,7 @@ hide:
 
 # 奖励与信用：正确结果该奖励哪些步骤
 
-[LLM 后训练](index.md) / 200 个问题 · 50 篇论文
+[LLM 后训练](index.md) / 204 个问题 · 51 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">200 个问题 · 50 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">204 个问题 · 51 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 为什么评分看到窗外，优势只输出窗内？ 训练窗口标定本次更新的位置，窗外后果能改变窗内决策的回报。 如果窗口为前两块，延续有四块，最后一块的高奖励可以改变前两块信用，输出仍只有两个位置。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<span id="paper-post-training-rtr-davpo-ed3ee166" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c602d96b59e83788">为什么评分看到窗外，优势只输出窗内？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>训练窗口标定本次更新的位置，窗外后果能改变窗内决策的回报。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>如果窗口为前两块，延续有四块，最后一块的高奖励可以改变前两块信用，输出仍只有两个位置。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-c602d96b59e83788">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 可靠度与折扣如何一起决定第二种视野？ 从当前位置起同时乘可靠度与指数折扣，再除以这段后缀的总权重。 两块的奖励为 2、8，可靠度为 1、1，折扣为 0.5，短视野均值为 4，全段均值为 5。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-74a9d4fadfbe7844">可靠度与折扣如何一起决定第二种视野？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>从当前位置起同时乘可靠度与指数折扣，再除以这段后缀的总权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两块的奖励为 2、8，可靠度为 1、1，折扣为 0.5，短视野均值为 4，全段均值为 5。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-74a9d4fadfbe7844">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 T2SPO 与 DAVPO 局部步骤信用的输入有何不同？ T2SPO 使用预测的离成功终止距离变化，DAVPO 对同组视频延续显式奖励的完整与折扣回报做组内比较。 以接近成功的步数改善为输入可做 T2SPO 势能差；以逐块视觉跟踪分数为输入可对 DAVPO 后缀求均值。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3e19b328497a97cf">T2SPO 与 DAVPO 局部步骤信用的输入有何不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>T2SPO 使用预测的离成功终止距离变化，DAVPO 对同组视频延续显式奖励的完整与折扣回报做组内比较。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>以接近成功的步数改善为输入可做 T2SPO 势能差；以逐块视觉跟踪分数为输入可对 DAVPO 后缀求均值。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-3e19b328497a97cf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 同组回报全相等时优势是什么，裁剪在哪一步执行？ 总体标准差与中心化回报均为零，门控优势为零。按分量和视野混合后统一裁剪。 一个分量各 rollout 都为 3，不传播该分量的组内相对信用。其他分量仍可贡献，最终才裁剪。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-964d802e13684ae7">同组回报全相等时优势是什么，裁剪在哪一步执行？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>总体标准差与中心化回报均为零，门控优势为零。按分量和视野混合后统一裁剪。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个分量各 rollout 都为 3，不传播该分量的组内相对信用。其他分量仍可贡献，最终才裁剪。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-964d802e13684ae7">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:briar" data-paper-title="BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees LLM 后训练 Jilin University 2026-11-25 终局正确率不能告诉训练器哪一步值得继续分支，也不能区分必要推导和答案确定后的反复检查。BRIAR以prefix成功概率的martingale结构连接三个组件：用结果分歧和置信奖励选探索前沿；以边界调制方差做树上全局LMMSE信用；仅在吸收前沿之后对正确续写的长度做零和比较。 完整实验成本过高，不复现（审查 DONE）；L1 CPU树信用组件，diagnostic only；不是数学推理/RL能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接Evolve。frontier_scores执行Eq.3；smooth_tree执行Eq.5–9；dense_reference独立建立共享路径协方差核对均值与方差；absorbed_suffixes执行最小吸收前沿和Eq.10。输入是调用方已采样树、二值verifier叶奖励、edge token长度；内部节点奖励必须NaN。节点按父先于子排序，root parent为-1。  reward-and-credit CPU机制组件 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 为什么token entropy高不代表这个前缀值得继续分支？ 词汇表述仍可多样，但后续答案可能已经确定。BRIAR按二值结果的分歧与估计不确定性选前沿，而非把措辞变化直接当作可学习信用。全对或全错的采样节点不可探索。 教学例：六条续写都答对，但分别用不同自检措辞；token entropy可高，结果却无分歧，该节点不因措辞丰富而进入frontier。 2026-11-26">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
 <span id="paper-post-training-briar-f08fc90a" class="ar-learning-paper-anchor"></span>

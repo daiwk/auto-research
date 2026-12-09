@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "papers": {
+    "post-training:self-training-efficiency": {
+      "schema_version": 1,
+      "domain": "post-training",
+      "key": "self-training-efficiency",
+      "title": "Sample-Efficient Self-Training and Self-Play for Large Language Models",
+      "paper_url": "https://arxiv.org/abs/2612.10086v1",
+      "reviewed_version_url": "https://arxiv.org/html/2612.10086v1",
+      "reviewed_version": "v1",
+      "reviewed_arxiv_id": "2612.10086v1",
+      "detail_path": "post-training/2612.10086-self-training-efficiency/README.md",
+      "first_author": "Deep Shah",
+      "first_author_affiliation": "Google",
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2612.10086v1#page=1",
+      "affiliation_evidence": "Both Deep Shah and Nehal Kathrotia are affiliated with Google, Mountain View, in the fixed-v1 byline.",
+      "organizations": [
+        "Google"
+      ],
+      "verified_priority_organizations": [
+        "Google"
+      ],
+      "published": "2026-12-06",
+      "published_at": "2026-12-06T23:01:15Z",
+      "updated_at": "2026-12-06T23:01:15Z",
+      "announced_on": "2026-12-08",
+      "discovered_on": "2026-12-09",
+      "reviewed_on": "2026-12-09",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "code": null,
+      "code_status": "Public author implementation not found after checking fixed v1 and targeted title and author repository searches. Appendix section VIII-D promises rollout and audit artifacts. No performance claims rely on an assumed release.",
+      "topic": [
+        "策略优化",
+        "rollout 预算分配"
+      ],
+      "browse_topic": [
+        "策略优化",
+        "rollout 预算分配"
+      ],
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "local_operator": "auto_research.post_training.self_training_efficiency.diagnostic",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.post_training.self_training_efficiency import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "local_code_dir": "src/auto_research/post_training/self_training_efficiency.py",
+      "evaluation_tier": "l1_mechanism",
+      "method_source_sha256": "f815384a2639baea26c0a7e990703c7ddc8f5438e1da30ae9143086586090f74",
+      "method_source_kind": "fixed_v1_pdf",
+      "readme_sha256": "6b144378fa5339aa4c4a225714911493e0a4a771cd8f4d0d3b67e138509660bb",
+      "english_readme_sha256": "21960759fe65367bd4953faca4eb1ef7a47ac26816badd6bc20d9bf13b7eaf07",
+      "summary": "每题拆分 8/8，A 半通过率分箱，B 半无偏奖励方差均值除生成 token 均值，并单独计算 IID 混合组概率。仅验证离线统计合同。",
+      "fidelity_note": "Section VIII-B Figure 1a single fixed 8/8 split and ratio of means, plus IID Mix-8 probability. Inputs are synthetic binary flags/token counts. No rollout generation or grading, model calls or training, judge behavior or problem-cluster bootstrap.",
+      "intake_class": "new_arxiv_first_publication_dec06_dec08_bulletin",
+      "adapter": null,
+      "priority": "P1",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "deferral_reason": "完整采样与判分依赖两万余条 rollout、预览或内部模型端点及未核到的作者制品，成本过高，不复现（审查 DONE）。本地仅 CPU 分半估计。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.10086v1#S8",
+        "source_location": "§VIII-A/D, Figure 1 and Tables III/IV",
+        "basis": "Three thinking-disabled generators, three judges, 22,605 valid rollouts each sampled with an 8,192-token cap, and three judge protocols on 704 frozen traces. Exact evaluation used Gemini API preview or internal endpoints and a promised artifact collection that was not located in this bounded review.",
+        "model_scale": "Gemini 3.1 Flash-Lite, Gemini 3.5 Flash, Gemma 4 31B for generators; Gemini 3.8 Flash and Gemini 4 Hydrogen / Carbon for judges",
+        "data_scale": "592 cleaned Omni-MATH and LiveCodeBench problems, 229 clean in the Gemma subset, frozen 704-trace judge pool",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_sampling_configuration_no_local_campaign_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      },
+      "online_ab": []
+    }
+  }
+}

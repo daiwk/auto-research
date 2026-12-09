@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-09",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "agent-research:oscp",
+      "target_card": "agent-research/agent-policy-learning",
+      "source_revisions": {
+        "agent-research:oscp": "f2896c6ed63180d1d23b1962d287b842e7ade5e45e7a705efeea8a2503b85814",
+        "agent-research:state2state": "d97652bcf5c4a609fa1e35c17d3fc867b87cf26c1cd2f5cdc3917bfcdc565d4c"
+      },
+      "english_source_revisions": {
+        "agent-research:oscp": "3dceaae63ddd377370e50e0312c063fba6e287d5e064bd1dd01c73efab6c5b81",
+        "agent-research:state2state": "e39e2233292bbb861db69c3f68e537281629a6083458583a5e3e2f4386ac5b73"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/agent-research.json",
+      "comparison": {
+        "position": "OSCP 在同一在线策略上加入训练辅助目标，从成功轨迹生成顺序变化，只对状态变化词元及 EOS 计算辅助损失。",
+        "tradeoff": "State2State 用探索派生和验证的目标构造中训练任务。OSCP 依赖成功轨迹及环境状态记录的完备性，目标超预算会丢弃。",
+        "sections": [
+          "背景与主要改动",
+          "核心公式与信息隔离",
+          "结果、负控与边界",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "可达终态与训练中的有序状态信号",
+        "body": "State2State 通过起始和目标状态定义一个可验证任务；其终态规则判断任务结果。OSCP 只在辅助训练时用已采集的成功轨迹预测之后如何变化。关闭一次后来重新打开的门，会影响 OSCP 标签但可能对终态验证无影响。OSCP 的未来状态留在标签构造端，不能在动作推理时传给 Agent；目标损失的数值诊断也无法估计学习后成功率。",
+        "papers": [
+          "agent-research:oscp",
+          "agent-research:state2state"
+        ]
+      },
+      "question": {
+        "id": "cross-dec09-oscp",
+        "question": "若两个成功执行有同一终态，各自的 OSCP 辅助标签能不同吗？",
+        "answer": "可以。OSCP 的标签随实际经历的非空变化、顺序与撤销而变化。目标准备阶段仍要以环境成功和合格状态记录筛选。",
+        "example": "教学例：两次把杯子放入同一台咖啡机，一次先暂放在架上再取出。两次终态检查同样通过，但暂放与取出的两次变化只出现在后者标签。",
+        "papers": [
+          "agent-research:oscp",
+          "agent-research:state2state"
+        ]
+      },
+      "update": {
+        "date": "2026-12-09",
+        "papers": [
+          "agent-research:oscp",
+          "agent-research:state2state"
+        ],
+        "source_revisions": {
+          "agent-research:oscp": "f2896c6ed63180d1d23b1962d287b842e7ade5e45e7a705efeea8a2503b85814",
+          "agent-research:state2state": "d97652bcf5c4a609fa1e35c17d3fc867b87cf26c1cd2f5cdc3917bfcdc565d4c"
+        },
+        "english_source_revisions": {
+          "agent-research:oscp": "3dceaae63ddd377370e50e0312c063fba6e287d5e064bd1dd01c73efab6c5b81",
+          "agent-research:state2state": "e39e2233292bbb861db69c3f68e537281629a6083458583a5e3e2f4386ac5b73"
+        },
+        "summary": "补入 OSCP 的有序训练变化与辅助目标算术，说明其保留中间逆转，与 State2State 的终态验证在训练信号上有何差别。"
+      },
+      "english": {
+        "comparison": {
+          "position": "OSCP adds an auxiliary training objective to the online policy. Successful rollouts yield ordered changes, and the auxiliary loss covers only change tokens and EOS.",
+          "tradeoff": "State2State constructs mid-training tasks from goals derived and verified during exploration. OSCP depends on successful rollouts and complete state records, with over-budget examples discarded."
+        },
+        "analysis": {
+          "title": "Verifiable terminal states and ordered state supervision",
+          "body": "State2State specifies a verifiable task using start and goal states, and its terminal rule judges the outcome. OSCP predicts later changes as auxiliary training supervision from already collected successes. Closing and later reopening a door changes OSCP targets even when terminal verification is unaffected. Future states stay on the label side and cannot reach the policy at inference. A numerical target-loss diagnostic does not estimate success after learning."
+        },
+        "question": {
+          "question": "Can two successful executions with the same terminal state have different OSCP labels?",
+          "answer": "Yes. The label depends on the realized nonempty changes, their ordering and reversals. Training examples still require success and eligible state records.",
+          "example": "Teaching example: Two executions put a cup into the same coffee machine, but one first puts it on a shelf and takes it back. Both reach the same terminal goal. Only one OSCP label includes the shelf transitions."
+        },
+        "update": "Add OSCP's ordered training changes and auxiliary-loss arithmetic, and contrast preserved reversals with State2State's terminal verification."
+      }
+    }
+  ]
+}

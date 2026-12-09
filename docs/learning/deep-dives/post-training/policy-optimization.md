@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-12-07 · 73 篇主题资料 / 25 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-09 · 74 篇主题资料 / 26 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -50,6 +50,7 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../../post-training/2611.41862-sampler-replay/README.md) · [原始来源](https://arxiv.org/abs/2611.41862v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 前向重放sampler记录而反向沿trainer图，保留bit与恒等Jacobian，提供真实expert选择重放、全词表SC梯度等价及detach的最大层余弦ATW。 | 只在全词表冻结q下梯度相同，损失值可不同。RSC另有TIS权重、独立辅助采样和reverse-KL正则；hidden/router replay与ATW也超出logit特例，不能把完整算法混为一谈。 |
 | [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md) · [原始来源](https://arxiv.org/abs/2612.04323v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 对已有SGD样本更新执行真实score梯度的S/W分解，保留独立readout与空类边界。 | RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。 |
 | [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../../post-training/2604.25907-commitment-tuning/README.md) · [原始来源](https://arxiv.org/abs/2604.25907v3)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | GARL 用规范答案概率构造去一基线，在推理轨迹梯度之外保留条件答案路径项。参数 q 调整边缘成功率较低的训练样本相对权重。 | 经典 RLOO 中基线作用于完整回答的 KL 整形奖励。两者都用已有样本构造去一均值，但对轨迹与答案的拆分不同。本地 CPU 核不能比较两种训练方式的最终能力。 |
+| [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../../post-training/2612.10086-self-training-efficiency/README.md) · [原始来源](https://arxiv.org/abs/2612.10086v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、同主题比较与边界 | 静态库以 A 半推断难度、B 半估计奖励方差每生成 token，识别题数与 token 成本口径差异。 | DAPO 训练时动态剔除零方差组并按保留 token 求损失。分半估计在生成后衡量生成成本，读数不能替代训练更新。 |
 
 </div>
 
@@ -174,6 +175,12 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 经典 RLOO 把完整响应的 KL 整形奖励作为控制变量的输入，去一基线调整整个响应的 score。GARL 对先验采样的推理轨迹做基线校正，从其条件规范答案概率同时获得轨迹系数和可微的答案项。两轨迹的权重相同会让轨迹优势归零，但答案路径项可以保留。有限样本下对成功率的估计还会引入 q 依赖的偏差。降低方差、加快冷启动和发现真实任务的能力提升是三种需要分别验证的效果。
 
 对照来源：[commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md) · [rloo](../../../post-training/2402.14740-rloo/README.md)
+
+### 用分半统计测量生成效率与用 token 归一训练损失
+
+DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本文先在固定历史记录中独立分半，再在通过率相同的难度箱内将 B 半样本方差均值除以输出 token 均值。两者的 token 分母涵盖不同步骤。离线观察可提示题数预算与生成预算不一致，但训练结果还要单独验证。
+
+对照来源：[self-training-efficiency](../../../post-training/2612.10086-self-training-efficiency/README.md) · [dapo](../../../post-training/2503.14476-dapo/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -389,9 +396,23 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 
     对照来源：[commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md) · [rloo](../../../post-training/2402.14740-rloo/README.md)
 
+### 这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？ {#cross-cross-dec09-self-training-efficiency}
+
+??? note "展开答案与例子"
+
+    **答案：** DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。
+
+    **教学例子：** 教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。
+
+    对照来源：[self-training-efficiency](../../../post-training/2612.10086-self-training-efficiency/README.md) · [dapo](../../../post-training/2503.14476-dapo/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-09** · 用 Google 的 8/8 分半分析补入生成 token 成本维度，与 DAPO 的训练损失 token 归一及动态筛组区分。
+
+涉及：[self-training-efficiency](../../../post-training/2612.10086-self-training-efficiency/README.md) · [dapo](../../../post-training/2503.14476-dapo/README.md)
 
 **2026-12-07** · 补入 Google 官方 12 月博客发现的历史论文，记录 GARL 的逐样本放大、去一基线与答案路径项，区分经典 RLOO。定值合成梯度上的 CPU 核验证数值行为，作者的多模型冷启动矩阵按成本结案。
 
@@ -473,7 +494,7 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 73 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 74 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -550,6 +571,7 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 - [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../../../post-training/2611.41862-sampler-replay/README.md)
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
 - [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../../post-training/2604.25907-commitment-tuning/README.md)
+- [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../../post-training/2612.10086-self-training-efficiency/README.md)
 
 </details>
 

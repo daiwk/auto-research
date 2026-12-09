@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:self-training-efficiency": {
+      "questions": [
+        {
+          "id": "questions-vs-output-tokens",
+          "level": "basics",
+          "question": "为什么单看筛掉的题目比例会高估节约的生成预算？",
+          "answer": "输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。",
+          "example": "教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "split-half-prevents-reusing-selection-noise",
+          "level": "mechanism",
+          "question": "为何用 A 半通过率分箱，再到 B 半测奖励方差？",
+          "answer": "每题的 16 个记录由独立划分得到两个不重叠的半组。A 半决定通过率箱，B 半独立于分箱操作来估计方差，避免利用同一小样本的偶然结果同时挑箱和衡量信号。",
+          "example": "教学例：某题 A 半恰巧八条都对，B 半只对四条。它属于 A 半的全对箱，但 B 半的无偏方差是 2/7。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "variance-proxy-vs-dapo-training",
+          "level": "comparison",
+          "question": "这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？",
+          "answer": "DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。",
+          "example": "教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。",
+          "source_sections": [
+            "背景与主要改动",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-09"
+        },
+        {
+          "id": "bin-ratio-is-not-mean-of-ratios",
+          "level": "implementation",
+          "question": "为什么按箱先算均值，再以平均方差除以平均长度？",
+          "answer": "作者指标比较的是全箱平均信号和生成预算。逐题先除以长度再平均，会让短题对最终比值有不同权重。长度也必须来自 B 半。",
+          "example": "教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-09"
+        }
+      ]
+    }
+  }
+}

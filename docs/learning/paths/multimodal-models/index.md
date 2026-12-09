@@ -20,7 +20,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="world-state-actions/">世界建模：状态、生成与动作条件</a></h2>
 <p>模型只描述观察，还是能判断动作怎样改变后续状态？</p>
-<p class="ar-learning-topic-meta">169 个问题 · 42 篇论文</p>
+<p class="ar-learning-topic-meta">173 个问题 · 43 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="generative-visual-task-solving/">生成式视觉任务求解：零样本、提示与上下文学习</a></h2>

@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 292 个问题 · 73 篇论文
+[LLM 后训练](index.md) / 296 个问题 · 74 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">292 个问题 · 73 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">296 个问题 · 74 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么单看筛掉的题目比例会高估节约的生成预算？ 输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。 教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-self-training-efficiency-c3b8c927" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-791f702987e24707">为什么单看筛掉的题目比例会高估节约的生成预算？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-791f702987e24707">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为何用 A 半通过率分箱，再到 B 半测奖励方差？ 每题的 16 个记录由独立划分得到两个不重叠的半组。A 半决定通过率箱，B 半独立于分箱操作来估计方差，避免利用同一小样本的偶然结果同时挑箱和衡量信号。 教学例：某题 A 半恰巧八条都对，B 半只对四条。它属于 A 半的全对箱，但 B 半的无偏方差是 2/7。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-adb48d977a4d3413">为何用 A 半通过率分箱，再到 B 半测奖励方差？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每题的 16 个记录由独立划分得到两个不重叠的半组。A 半决定通过率箱，B 半独立于分箱操作来估计方差，避免利用同一小样本的偶然结果同时挑箱和衡量信号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某题 A 半恰巧八条都对，B 半只对四条。它属于 A 半的全对箱，但 B 半的无偏方差是 2/7。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-adb48d977a4d3413">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？ DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。 教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-e67861284b58df15">这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-e67861284b58df15">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么按箱先算均值，再以平均方差除以平均长度？ 作者指标比较的是全箱平均信号和生成预算。逐题先除以长度再平均，会让短题对最终比值有不同权重。长度也必须来自 B 半。 教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4086d94c71718a83">为什么按箱先算均值，再以平均方差除以平均长度？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>作者指标比较的是全箱平均信号和生成预算。逐题先除以长度再平均，会让短题对最终比值有不同权重。长度也必须来自 B 半。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-4086d94c71718a83">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:trait-selection-decomposition" data-paper-title="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition LLM 后训练 Apollo Research 2026-12-02 行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。共享参数和条件混杂都可能进入后者；selection 不是已证明的行为因果效应。 完整 RL 矩阵成本过高，不复现（审查 DONE）；component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。component_only / l1_mechanism，CPU 数学诊断，不是模型能力复现。完整 RL 矩阵成本过高，不复现（审查 DONE）；不接 Evolve、不自动重试。decompose 接收真实 per-completion log-policy 梯度、标签、奖励和独立 readout 梯度；不生成、猜测或用奖励替代梯度。拒绝训练/readout 数组共享存储，但采样独立性仍由调用方保证。  RL动力学 类间选择与类内变化 独立readout梯度 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么行为的平均奖励更高，仍不能预测它下一步一定更常见？ 奖励差距只描述类间相关性；还要乘训练到readout的梯度迁移，并加入类内奖励变化项。共享参数或条件混杂能使W抵消甚至超过S，selection也不等于行为的因果效应。 教学例：正奖励gap为0.4，但训练与readout梯度点积为负，则S为负；即使gap为零，类内不同完成项仍可产生非零W。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-trait-selection-decomposition-62cdc300" class="ar-learning-paper-anchor"></span>

@@ -10,6 +10,8 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 奖励与信用分配 | [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](2612.09450-rtr-davpo/README.md) | Decart.ai，2026-12-06 | 未发现官方代码 | `rtr-davpo`：仅低成本组件，完整实验不复现 |
+| 策略优化 | [Sample-Efficient Self-Training and Self-Play for Large Language Models](2612.10086-self-training-efficiency/README.md) | Google，2026-12-06 | 未发现官方代码 | `self-training-efficiency`：仅低成本组件，完整实验不复现 |
 | 教师与上下文 | [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](2612.07712-react-opsd/README.md) | Beijing University of Posts and Telecommunications，2026-12-04 | 未发现官方代码 | `react-opsd`：仅低成本组件，完整实验不复现 |
 | RL动力学 | [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](2612.04323-trait-selection-decomposition/README.md) | Apollo Research，2026-12-02 | [原作者入口](https://github.com/ApolloResearch/rl-dynamics)；作者仓库可访问，MIT与第三方许可；固定commit52f5aaf2b2b4080501f7f15cc1ea65ecb3613dae，独立公式实现。 | `trait-selection-decomposition`：仅低成本组件，完整实验不复现 |
 | 视觉on-policy自蒸馏 | [Decoupled Visual On-Policy Self-Distillation](2611.40583-add-opd/README.md) | Tianjin University，2026-11-30 | 未发现官方代码 | `add-opd`：仅低成本组件，完整实验不复现 |

@@ -61,6 +61,8 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "rtr-davpo": ("奖励、信用与课程", "步骤奖励与信用分配"),
+        "self-training-efficiency": ("策略优化", "rollout 预算分配"),
         "react-opsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "commitment-tuning": ("在线强化学习与稳定性", "步骤奖励与信用分配"),
         "trait-selection-decomposition": ("奖励、信用与课程", "优势估计与多目标优化"),
@@ -193,6 +195,7 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "oscp": ("Agentic RL 与后训练", "通用轨迹与 credit assignment"),
         "peer-governance": ("评测、安全与可靠性", "安全与权限边界"),
         "mini-frontier-lab": ("评测、安全与可靠性", "证据定位与科学评测"),
         "rankcert": ("评测、安全与可靠性", "独立校验与部署门"),
@@ -1136,6 +1139,7 @@ def foundation_rows() -> list[dict[str, str]]:
         "adaloop-vision": ("多模态基础模型", "循环视觉编码与自适应计算"),
         "rr-vlm": ("多模态基础模型", "循环视觉编码与自适应计算"),
         "softcache": ("推理与系统效率", "扩散解码与缓存"),
+        "gazewam": ("多模态基础模型", "世界模型与具身控制"),
         "egojepa": ("多模态基础模型", "世界模型与具身控制"),
         "remote-kv-tiers": ("推理与系统效率", "并行服务与 KV cache"),
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in (

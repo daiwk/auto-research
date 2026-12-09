@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:gazewam/what-and-where-gaze": {
+      "source_sha256": "277d2ae1fdae5b54dc71076707395d13b252e9647ce673d1fed611ec91235116",
+      "reviewed": true,
+      "fields": {
+        "question": "What does each gaze path tell GazeWAM?",
+        "answer": "Gaze crops provide visual semantics through a frozen reasoner. Spatial tokens use the gazed patch’s 3D position to tell the generator where it is. Both paths use past information.",
+        "example": "Teaching example. A crop can show a white cabinet door while the token points to the particular door at the left of the frame."
+      }
+    },
+    "qa/foundation-models:gazewam/reach-choose-false-reach": {
+      "source_sha256": "f1735cd52d583bdaa70ef27e3c61546984beb43b48ce8ed55a269004f1b9e934",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a target within the reach threshold get zero R&C@25?",
+        "answer": "The positive rule also requires that the target be one of the nearest candidates, with ties sharing credit. Look-only false reach applies the threshold to the looked-at box without checking the nearest choice.",
+        "example": "Teaching example. If the target is at 0.23 m and another box at 0.12 m, the positive score is zero. On a look-only clip, approaching the looked-at box still counts as false reach."
+      }
+    },
+    "qa/foundation-models:gazewam/egojepa-controller-versus-grader": {
+      "source_sha256": "415b1e50d8108f96bb8bd99b0d6a4b0488ab095966057526d6fe7150441a393b",
+      "reviewed": true,
+      "fields": {
+        "question": "Can GazeWAM’s offline wrist score validate EgoJEPA’s closed-loop control?",
+        "answer": "The geometric scorer only checks whether a predicted wrist approaches the intended box. Embodiment-adapted control must execute actions with effects from grasping, collisions and subsequent observations. These evaluations have different failure criteria.",
+        "example": "Teaching example. A forecast that approaches a cup can score geometrically, while the robot fails if the cup slips during the grasp."
+      }
+    },
+    "qa/foundation-models:gazewam/future-rows-and-label-isolation": {
+      "source_sha256": "764937c907e8447aab608aa4357547584894a277e7d9fe4362e7c05c3d402db8",
+      "reviewed": true,
+      "fields": {
+        "question": "How should the scorer handle the 0.5-second boundary and isolate the target label?",
+        "answer": "Of the 32 future frames at 16 fps, use zero-based rows 7 through 31. Inputs are aligned left and right wrists. The 0.25 m boundary counts as a reach. Supply the target index to the scorer after prediction.",
+        "example": "Teaching example. A touch in row 6 followed by distances of 0.3 m in rows 7 onward does not reach. Giving the target label to the predictor would reveal the object choice it is meant to infer."
+      }
+    }
+  }
+}

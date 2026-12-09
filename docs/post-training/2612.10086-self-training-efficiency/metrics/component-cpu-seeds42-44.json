@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "method": "self-training-efficiency",
+  "manifest_ref": "post-training:self-training-efficiency",
+  "dataset": {
+    "id": "synthetic:dec09-self-training-efficiency-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:a0d35f67a9f9a5be474feef1c0963b07085e158a94a0c5cd76114cf58e857602",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "status": "passed",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "checks": {
+        "disjoint_split_bins": true,
+        "variance_and_token_means_before_division": true,
+        "constant_rewards_have_zero_variance": true,
+        "iid_mixed_group_anchor": true
+      },
+      "metrics": {
+        "mixed_bin_variance_per_1000_tokens": 0.5,
+        "mixed_bin_problem_count": 2,
+        "iid_mixed_group_probability_p50": 0.9921875
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "status": "passed",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "checks": {
+        "disjoint_split_bins": true,
+        "variance_and_token_means_before_division": true,
+        "constant_rewards_have_zero_variance": true,
+        "iid_mixed_group_anchor": true
+      },
+      "metrics": {
+        "mixed_bin_variance_per_1000_tokens": 0.5,
+        "mixed_bin_problem_count": 2,
+        "iid_mixed_group_probability_p50": 0.9921875
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "status": "passed",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "checks": {
+        "disjoint_split_bins": true,
+        "variance_and_token_means_before_division": true,
+        "constant_rewards_have_zero_variance": true,
+        "iid_mixed_group_anchor": true
+      },
+      "metrics": {
+        "mixed_bin_variance_per_1000_tokens": 0.5,
+        "mixed_bin_problem_count": 2,
+        "iid_mixed_group_probability_p50": 0.9921875
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "iid_mixed_group_probability_p50": 0.9921875,
+    "mixed_bin_problem_count": 2.0,
+    "mixed_bin_variance_per_1000_tokens": 0.5
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "5ef824e0d7bec79392c89fc22a757178ee746882",
+    "accelerator": "CPU",
+    "artifact_path": "docs/post-training/2612.10086-self-training-efficiency/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec09_latest_components.py": "0958f65798ad1d16bc069c45ad5eac6234cc920d36225facf037031fca124658",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec09-latest/preflight.json": "9b0fe6ab8819945df0c65e7c08cb03a1b218f25df2becaf68c17f6b3bb563675",
+      "src/auto_research/post_training/self_training_efficiency.py": "a0d35f67a9f9a5be474feef1c0963b07085e158a94a0c5cd76114cf58e857602",
+      "src/auto_research/foundation_models/gazewam_decision.py": "fdaf16234e50f7d5fbaba84609c3d9095b1a39b534020882d51d8920cbd50c27",
+      "src/auto_research/agent_research/oscp.py": "6a7b2c7a84f75f853959af0fbf7deb41fbc0a009c6dd2145869d8fcdece9771d",
+      "src/auto_research/post_training/davpo_credit.py": "53aac89c6e161775a7344f24bb182f614ed77adc753863344290133a4fd27fc1"
+    },
+    "dataset_fingerprint": "sha256:070aed5223da2ced0d65e4d53b0ee27d1ad6a3aecf4aa00f9fe1ef805f1a04dc",
+    "raw_runner_artifact_sha256": "8e237277514a7f609eff2164884378533137d3f1282ad7fc0fa78f6102d6f111"
+  }
+}

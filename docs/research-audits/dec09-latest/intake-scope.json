@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-09-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-09",
+  "base_commit": "8a597506c24e420d01c2f18513075b2497e2562d",
+  "accepted_papers": [
+    "post-training:self-training-efficiency",
+    "foundation-models:gazewam",
+    "agent-research:oscp",
+    "post-training:rtr-davpo"
+  ],
+  "review_only_papers": [],
+  "documentation_corrections": [],
+  "groups": [
+    "google",
+    "meta",
+    "other",
+    "root"
+  ],
+  "group_semantics": "Work ownership, separate from fixed author affiliations.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Four fixed first versions from the December 7–9 bulletins. GazeWAM author code was checked at the December 8 release. The production A/B leads are recorded in primary review without an executable intake."
+}

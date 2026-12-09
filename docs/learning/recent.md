@@ -69,9 +69,221 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5506 个问题 · 1374 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5522 个问题 · 1378 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 怎样避免一条长成功轨迹的多个前缀被误计成多个组成功？ 先在合格候选池内按组对父轨迹 ID 去重，得到 Eq.9 的每组成功轨迹数。组倒数权重再按所有合格候选前缀的平均值归一。 教学例：同组的三个前缀来自轨迹 x、x、y，组成功数是 2。另一组一个前缀来自 z，组成功数是 1，候选权重分别为 0.8 和 1.6。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e8a541730984f414">怎样避免一条长成功轨迹的多个前缀被误计成多个组成功？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先在合格候选池内按组对父轨迹 ID 去重，得到 Eq.9 的每组成功轨迹数。组倒数权重再按所有合格候选前缀的平均值归一。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同组的三个前缀来自轨迹 x、x、y，组成功数是 2。另一组一个前缀来自 z，组成功数是 1，候选权重分别为 0.8 和 1.6。</p>
+<p class="ar-learning-sources">依据：核心公式与信息隔离、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-e8a541730984f414">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 State2State 与 OSCP 各自用环境状态监督什么？ State2State 从探索样本得到起始与目标状态，用终态匹配验证派生任务。OSCP 从已完成的成功轨迹预测后续按步状态变化，目标序列可以保留最终状态相互抵消的变化。 教学例：终态匹配只确认杯子在咖啡机中。OSCP 的有序标签可保留拿起、清洗、放下杯子的各步变化。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-72393f9956e56459">State2State 与 OSCP 各自用环境状态监督什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>State2State 从探索样本得到起始与目标状态，用终态匹配验证派生任务。OSCP 从已完成的成功轨迹预测后续按步状态变化，目标序列可以保留最终状态相互抵消的变化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：终态匹配只确认杯子在咖啡机中。OSCP 的有序标签可保留拿起、清洗、放下杯子的各步变化。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、核心公式与信息隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-72393f9956e56459">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？ 标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。 教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-oscp-dbe6e586" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fb6346500d0abf69">任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与信息隔离；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-fb6346500d0abf69">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 如何检验 Eq.10 的分母没有误用权重，而且抽样后没有重归一化？ 选入全池权重不同的候选，按词元数不等的目标掩码直接手算分子加权和，再除有效目标词元数。只抽中一条非单位权重候选时，其权重仍保留原值。 教学例：权重 0.8 的两枚目标词元各有负对数概率 1，权重 1.6 的一枚为 2。正确损失是 4.8 除以 3，提示和 padding 均不进分母。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e2851e2b598ed897">如何检验 Eq.10 的分母没有误用权重，而且抽样后没有重归一化？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aoscp">OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · StepFun / Fudan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>选入全池权重不同的候选，按词元数不等的目标掩码直接手算分子加权和，再除有效目标词元数。只抽中一条非单位权重候选时，其权重仍保留原值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：权重 0.8 的两枚目标词元各有负对数概率 1，权重 1.6 的一枚为 2。正确损失是 4.8 除以 3，提示和 padding 均不进分母。</p>
+<p class="ar-learning-sources">依据：核心公式与信息隔离、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.13675v1">原论文</a> · <a href="../../agent-research/2612.13675-oscp/">实现解读</a> · <a href="#qa-e2851e2b598ed897">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？ DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。 教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-e67861284b58df15">这个分半统计核与 DAPO 的 Dynamic Sampling 分别作用在哪一步？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>DAPO 在在线训练里过滤已生成的零方差小组，让保留组进入策略更新。本地核只用固定记录估计不同难度箱的信号代理，不选择训练题或更新模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：B 半虽含对错两类，本地只累计该箱的方差和生成成本。DAPO 的保留组还要计算优势与策略损失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-e67861284b58df15">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为何用 A 半通过率分箱，再到 B 半测奖励方差？ 每题的 16 个记录由独立划分得到两个不重叠的半组。A 半决定通过率箱，B 半独立于分箱操作来估计方差，避免利用同一小样本的偶然结果同时挑箱和衡量信号。 教学例：某题 A 半恰巧八条都对，B 半只对四条。它属于 A 半的全对箱，但 B 半的无偏方差是 2/7。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-adb48d977a4d3413">为何用 A 半通过率分箱，再到 B 半测奖励方差？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每题的 16 个记录由独立划分得到两个不重叠的半组。A 半决定通过率箱，B 半独立于分箱操作来估计方差，避免利用同一小样本的偶然结果同时挑箱和衡量信号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：某题 A 半恰巧八条都对，B 半只对四条。它属于 A 半的全对箱，但 B 半的无偏方差是 2/7。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-adb48d977a4d3413">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么单看筛掉的题目比例会高估节约的生成预算？ 输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。 教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-self-training-efficiency-c3b8c927" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-791f702987e24707">为什么单看筛掉的题目比例会高估节约的生成预算？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-791f702987e24707">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么按箱先算均值，再以平均方差除以平均长度？ 作者指标比较的是全箱平均信号和生成预算。逐题先除以长度再平均，会让短题对最终比值有不同权重。长度也必须来自 B 半。 教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-4086d94c71718a83">为什么按箱先算均值，再以平均方差除以平均长度？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aself-training-efficiency">Sample-Efficient Self-Training and Self-Play for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>作者指标比较的是全箱平均信号和生成预算。逐题先除以长度再平均，会让短题对最终比值有不同权重。长度也必须来自 B 半。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-4086d94c71718a83">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 同组回报全相等时优势是什么，裁剪在哪一步执行？ 总体标准差与中心化回报均为零，门控优势为零。按分量和视野混合后统一裁剪。 一个分量各 rollout 都为 3，不传播该分量的组内相对信用。其他分量仍可贡献，最终才裁剪。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/reward-and-credit/">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-964d802e13684ae7">同组回报全相等时优势是什么，裁剪在哪一步执行？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>总体标准差与中心化回报均为零，门控优势为零。按分量和视野混合后统一裁剪。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个分量各 rollout 都为 3，不传播该分量的组内相对信用。其他分量仍可贡献，最终才裁剪。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-964d802e13684ae7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 T2SPO 与 DAVPO 局部步骤信用的输入有何不同？ T2SPO 使用预测的离成功终止距离变化，DAVPO 对同组视频延续显式奖励的完整与折扣回报做组内比较。 以接近成功的步数改善为输入可做 T2SPO 势能差；以逐块视觉跟踪分数为输入可对 DAVPO 后缀求均值。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/reward-and-credit/">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3e19b328497a97cf">T2SPO 与 DAVPO 局部步骤信用的输入有何不同？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>T2SPO 使用预测的离成功终止距离变化，DAVPO 对同组视频延续显式奖励的完整与折扣回报做组内比较。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>以接近成功的步数改善为输入可做 T2SPO 势能差；以逐块视觉跟踪分数为输入可对 DAVPO 后缀求均值。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-3e19b328497a97cf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 可靠度与折扣如何一起决定第二种视野？ 从当前位置起同时乘可靠度与指数折扣，再除以这段后缀的总权重。 两块的奖励为 2、8，可靠度为 1、1，折扣为 0.5，短视野均值为 4，全段均值为 5。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/reward-and-credit/">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-74a9d4fadfbe7844">可靠度与折扣如何一起决定第二种视野？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>从当前位置起同时乘可靠度与指数折扣，再除以这段后缀的总权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两块的奖励为 2、8，可靠度为 1、1，折扣为 0.5，短视野均值为 4，全段均值为 5。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-74a9d4fadfbe7844">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:rtr-davpo" data-paper-title="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/reward-and-credit" data-search="Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction LLM 后训练 Decart.ai 2026-12-06 RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。在同一前缀之后采样一组视频延续，训练窗口内每条延续用独立噪声，窗口后各条延续使用匹配噪声，但历史状态仍可不同。评分读到延续终点，每条训练块同时获得整段表现和从当前块起折扣的两种信用。论文再把信用映射到流匹配训练目标。 完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定奖励下的双视野信用。完整视频模型的恢复、强化训练与评测成本过高，不复现（审查 DONE）。dual_horizon_advantages 接收调用方已算出的 rollout×块×分量奖励，以及跨 rollout 共享的块×分量可靠度。第一个块就是窗口起点，输入包含窗后到延续终点的数据。返回的优势仅覆盖窗口。实现按式（6）–（10）计算，不依赖模型或奖励抽取器。返回分母为零时显式拒绝该输入，并列回报的门控优势置零。对数权重避免短视野极端折扣下先把所有可靠度舍为零。  奖励与信用分配 LLM 后训练 奖励与信用：正确结果该奖励哪些步骤 为什么评分看到窗外，优势只输出窗内？ 训练窗口标定本次更新的位置，窗外后果能改变窗内决策的回报。 如果窗口为前两块，延续有四块，最后一块的高奖励可以改变前两块信用，输出仍只有两个位置。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/reward-and-credit/">LLM 后训练 / 奖励与信用：正确结果该奖励哪些步骤</a></p>
+<span id="paper-post-training-rtr-davpo-ed3ee166" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c602d96b59e83788">为什么评分看到窗外，优势只输出窗内？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Artr-davpo">Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Decart.ai</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>训练窗口标定本次更新的位置，窗外后果能改变窗内决策的回报。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>如果窗口为前两块，延续有四块，最后一块的高奖励可以改变前两块信用，输出仍只有两个位置。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09450v1">原论文</a> · <a href="../../post-training/2612.09450-rtr-davpo/">实现解读</a> · <a href="#qa-c602d96b59e83788">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 GazeWAM 的两条注视路径分别告诉模型什么？ 注视裁剪帧经冻结推理器提供视觉语义，空间注视 token 用被注视 patch 的三维位置告诉生成器在哪里。二者都基于过去信息。 教学例：裁剪可显示“白色柜门”，空间 token 标出画面左侧那扇柜门，避免把多个白色柜门当成同一个位置。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-foundation-models-gazewam-91196239" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d9a9574d93f3b389">GazeWAM 的两条注视路径分别告诉模型什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>注视裁剪帧经冻结推理器提供视觉语义，空间注视 token 用被注视 patch 的三维位置告诉生成器在哪里。二者都基于过去信息。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：裁剪可显示“白色柜门”，空间 token 标出画面左侧那扇柜门，避免把多个白色柜门当成同一个位置。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-d9a9574d93f3b389">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 为什么达到阈值的目标框仍可能拿不到 R&amp;C@25？ 正例先检查距离阈值，再要求目标是最近候选之一，近并列才平分。look-only 对被注视框只看阈值，因此同一组距离下可得到不同判分。 教学例：目标框最近距离 0.23 米，另一框是 0.12 米。正例选错，R&amp;C@25 为零。若这段是 look-only，靠近被注视框仍算 false reach。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3a19cfc47667f186">为什么达到阈值的目标框仍可能拿不到 R&amp;C@25？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>正例先检查距离阈值，再要求目标是最近候选之一，近并列才平分。look-only 对被注视框只看阈值，因此同一组距离下可得到不同判分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：目标框最近距离 0.23 米，另一框是 0.12 米。正例选错，R&amp;C@25 为零。若这段是 look-only，靠近被注视框仍算 false reach。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-3a19cfc47667f186">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 复用判分时，怎样处理 0.5 秒边界并隔离目标标签？ 对 16 fps 的 32 个未来帧只取零基第 7 至 31 行。输入是对齐后的左右腕坐标，距离达到 0.25 米边界也计 reach。预测完成后才将目标索引交给评分器。 教学例：第 6 行触碰目标而第 7 行以后都离目标 0.3 米，reach 计零。把目标标签先提供给预测者会改变本应未知的对象选择。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-52e6c7d8a7b25082">复用判分时，怎样处理 0.5 秒边界并隔离目标标签？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对 16 fps 的 32 个未来帧只取零基第 7 至 31 行。输入是对齐后的左右腕坐标，距离达到 0.25 米边界也计 reach。预测完成后才将目标索引交给评分器。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：第 6 行触碰目标而第 7 行以后都离目标 0.3 米，reach 计零。把目标标签先提供给预测者会改变本应未知的对象选择。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-52e6c7d8a7b25082">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 GazeWAM 的离线腕部评分能否作为 EgoJEPA 闭环操控的验收？ 几何评分只检查预测腕部是否接近正确框。EgoJEPA 的具身适配还要实际执行动作，受抓握、碰撞和后续观测影响。评估对象与失败条件不同。 教学例：预测腕部靠近杯子可得几何分。机器人若抓不稳、杯子滑落，闭环任务仍失败。 2026-12-09">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1e45461c17fd224e">GazeWAM 的离线腕部评分能否作为 EgoJEPA 闭环操控的验收？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Agazewam">GazeWAM: Intent-Aware Egocentric World Action Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-09 · Meta; Georgia Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>几何评分只检查预测腕部是否接近正确框。EgoJEPA 的具身适配还要实际执行动作，受抓握、碰撞和后续观测影响。评估对象与失败条件不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：预测腕部靠近杯子可得几何分。机器人若抓不稳、杯子滑落，闭环任务仍失败。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06653v1">原论文</a> · <a href="../../foundation-models/2612.06653-gazewam/">实现解读</a> · <a href="#qa-1e45461c17fd224e">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？ 共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。 教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。 2026-12-08">
 <p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
 <span id="paper-post-training-react-opsd-2377822e" class="ar-learning-paper-anchor"></span>

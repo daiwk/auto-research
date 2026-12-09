@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: 43b90332825849fd2dfeddf11eabc7ef96f78b812c87952a7f8870c91464e548 -->
+<!-- source-sha256: a85ff4c0aef6650d86787c6506574f228720ebaa625e65dff776cb6a8c8ed3d9 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,10 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### December 9: training supervision and persistent improvement
+
+[OSCP](../../agent-research/2612.13675-oscp/README-en.md) derives ordered future state changes from successful trajectories as policy-training supervision. [Google self-training sample efficiency](../../post-training/2612.10086-self-training-efficiency/README-en.md) estimates reward variance per thousand generated tokens with an independent half split. The local executions use supplied changes and masked loss for OSCP and supplied sample outcomes for the statistical estimator. Persistent improvement still requires training, inheritance by a successor and independent evaluation. [Batch evidence](../research-audits/dec09-latest/README.md)
 
 ### December 4: rule improvement, runtime improvement and capability certification differ
 
