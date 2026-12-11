@@ -7,7 +7,7 @@ hide:
 
 # 交互策略学习：把轨迹反馈变成更新
 
-[Agent](index.md) / 240 个问题 · 60 篇论文
+[Agent](index.md) / 244 个问题 · 61 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 切换时为什么给 O 和 F 相同的迟到提示？ O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。 教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-in-context-continual-learning-d2d68d23" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-dac318e3e05308b8">切换时为什么给 O 和 F 相同的迟到提示？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-dac318e3e05308b8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 逐轮最大收益和分段贝叶斯参考 $B^*$ 在分解中各做什么？ 逐轮最大值用真实期望收益定义每个动作的伪遗憾。$B^*$ 按当前段已观测信息决策，其累计遗憾是待减的基准。三个相邻差分保留符号后正好相加成总差。 教学例：四个遗憾 $R_S,R_O,R_F,R_{B^*}$ 为 3、2、2.5、1。三项为 1、−0.5、1.5，总差为 2。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-0cf854afc160685c">逐轮最大收益和分段贝叶斯参考 $B^*$ 在分解中各做什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>逐轮最大值用真实期望收益定义每个动作的伪遗憾。$B^*$ 按当前段已观测信息决策，其累计遗憾是待减的基准。三个相邻差分保留符号后正好相加成总差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：四个遗憾 $R_S,R_O,R_F,R_{B^*}$ 为 3、2、2.5、1。三项为 1、−0.5、1.5，总差为 2。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-0cf854afc160685c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？ HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。 教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0a358ecacc846424">HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-0a358ecacc846424">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 为何先在整数十分位筛配置，再用移位后的对数似然归一化？ 整数收益差保留恰好等于 0.2 的配置。观测很多时直接相乘会下溢，减掉最大对数似然只去掉公共因子，保持后验比值。 教学例：概率 $(0.1,0.3,0.6)$ 对应收益 $(0.3,-0.5,0.2)$，最高与次高只差 0.1，须排除。先验支持剩下 27 个配置。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-27936b2915cbceca">为何先在整数十分位筛配置，再用移位后的对数似然归一化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>整数收益差保留恰好等于 0.2 的配置。观测很多时直接相乘会下溢，减掉最大对数似然只去掉公共因子，保持后验比值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：概率 $(0.1,0.3,0.6)$ 对应收益 $(0.3,-0.5,0.2)$，最高与次高只差 0.1，须排除。先验支持剩下 27 个配置。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-27936b2915cbceca">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？ 标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。 教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。 2026-12-09">
 <p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <span id="paper-agent-research-oscp-dbe6e586" class="ar-learning-paper-anchor"></span>

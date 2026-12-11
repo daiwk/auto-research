@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "papers": {
+    "post-training:cox-opd": {
+      "schema_version": 1,
+      "domain": "post-training",
+      "key": "cox-opd",
+      "title": "Match While Alive: A Survival View of On-Policy Trajectory Distillation",
+      "paper_url": "https://arxiv.org/abs/2612.12553v2",
+      "reviewed_version_url": "https://arxiv.org/html/2612.12553v2",
+      "reviewed_version": "v2",
+      "detail_path": "post-training/2612.12553-cox-opd/README.md",
+      "first_author": "Xinyang Liu",
+      "first_author_affiliation": "University of Texas at Austin",
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2612.12553v2#page=1",
+      "affiliation_evidence": "Fixed v2 marks Xinyang Liu 1,3, University of Texas at Austin and Microsoft in that order.",
+      "organizations": [
+        "University of Texas at Austin",
+        "Georgia Institute of Technology",
+        "Microsoft"
+      ],
+      "verified_priority_organizations": [],
+      "published": "2026-12-08",
+      "published_at": "2026-12-08T06:29:59Z",
+      "updated_at": "2026-12-09T19:15:14Z",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "announced_on": "2026-12-09",
+      "reviewed_revision_announced_on": "2026-12-11",
+      "discovered_on": "2026-12-11",
+      "reviewed_on": "2026-12-11",
+      "code": "https://github.com/xinyangATK/TrajMatchingAlive/tree/7a9bdf89aeb6a7b81918e4c96617a1082184dea4",
+      "code_license": "MIT",
+      "upstream_revision": "7a9bdf89aeb6a7b81918e4c96617a1082184dea4",
+      "code_status": "The linked MIT author repository has rollout, survival-weighted training and evaluation entry points.",
+      "topic": [
+        "On-policy distillation"
+      ],
+      "browse_topic": [
+        "蒸馏与训练闭环",
+        "on-policy / context 蒸馏"
+      ],
+      "intake_class": "dec09_first_bulletin_dec11_revision",
+      "priority": "P1",
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "adapter": null,
+      "local_operator": "auto_research.post_training.cox_opd.diagnostic",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.post_training.cox_opd import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "deferral_reason": "成本过高，不复现（审查 DONE）。CPU 仅使用给定词元分差核算信用与裁剪目标，完整多模型、多教师采样超出单卡预算。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.12553v2#S5.SS1",
+        "upstream_cost_source": "https://github.com/xinyangATK/TrajMatchingAlive/tree/7a9bdf89aeb6a7b81918e4c96617a1082184dea4#training",
+        "basis": "Qwen3 students 0.6B/1.7B/4B, up to 30B-A3B teachers, 57K math + 25K code problems, 1,024 prompts per rollout batch, up to 16,384 generated tokens, two epochs. Upstream defaults to rollout tensor parallel size 4.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published configuration and upstream default, no local full timing",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "method_source_sha256": "8fac4d9042eaf8837ced7a2a6afaa10bd8a4e33a4f168c056750d14d8fd41c55",
+      "readme_sha256": "0e4a763d49448aaa81c1ef412859b7d59b71cda0b7e1926d2199ce517ca81e0d",
+      "english_readme_sha256": "0f6ec09a1e53f33d7d1c38289c434a0b8db64b33cf94623c69c42022d6ebc767",
+      "summary": "固定 rollout 从缓存分差计算单侧拒绝分数，按实际长度建立基线，累计当前位置之前的风险；以固定生存权重缩放优势并求裁剪目标。"
+    }
+  }
+}

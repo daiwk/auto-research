@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:in-context-continual-learning": {
+      "questions": [
+        {
+          "id": "delay-cue-and-retain-turn",
+          "level": "basics",
+          "question": "切换时为什么给 O 和 F 相同的迟到提示？",
+          "answer": "O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。",
+          "example": "教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。",
+          "source_sections": [
+            "背景与主要改动",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "clairvoyant-reference-and-signed-regret",
+          "level": "mechanism",
+          "question": "逐轮最大收益和分段贝叶斯参考 $B^*$ 在分解中各做什么？",
+          "answer": "逐轮最大值用真实期望收益定义每个动作的伪遗憾。$B^*$ 按当前段已观测信息决策，其累计遗憾是待减的基准。三个相邻差分保留符号后正好相加成总差。",
+          "example": "教学例：四个遗憾 $R_S,R_O,R_F,R_{B^*}$ 为 3、2、2.5、1。三项为 1、−0.5、1.5，总差为 2。",
+          "source_sections": [
+            "核心公式",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "training-scheduler-vs-regret-protocol",
+          "level": "comparison",
+          "question": "HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？",
+          "answer": "HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。",
+          "example": "教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。",
+          "source_sections": [
+            "背景与主要改动",
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "integer-profile-grid-log-posterior",
+          "level": "implementation",
+          "question": "为何先在整数十分位筛配置，再用移位后的对数似然归一化？",
+          "answer": "整数收益差保留恰好等于 0.2 的配置。观测很多时直接相乘会下溢，减掉最大对数似然只去掉公共因子，保持后验比值。",
+          "example": "教学例：概率 $(0.1,0.3,0.6)$ 对应收益 $(0.3,-0.5,0.2)$，最高与次高只差 0.1，须排除。先验支持剩下 27 个配置。",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-11"
+        }
+      ]
+    }
+  }
+}

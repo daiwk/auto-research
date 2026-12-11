@@ -317,6 +317,16 @@
 
 ## 多模态基础模型
 
+### 视觉 token 与跨模态检索
+
+- [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../foundation-models/2612.11604-anycontrast/README.md)（`anycontrast`）：AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。[§3、图 2](https://arxiv.org/html/2612.11604v1#S3)
+- [Omni-Embed-Mini: Binding Modalities Without Forgetting via Dense Distillation](../../foundation-models/2610.02148-omni-embed-mini/README.md)（`omni-embed-mini`）：冻结文本骨干，把每个媒体样本的稠密级联描述经同一文本骨干得到 teacher target，再训练轻量投影器和分阶段 LoRA 对齐六种模态。
+- [PACE: A Unified Condense-and-Extract Paradigm for Fast VLM Inference](../../reproductions/2608.27206-pace-vlm/README.md)（`pace-vlm`）：VLM 的视觉 token 一方面在 prefill 阶段带来大量计算，另一方面在抽取阶段仍会保留大量与问题无关的内容。PACE 将两个阶段拆开处理：APC 用浅层 ViT preview 同时估计全局语义密度和局部细节，按图像难度自适应缩放；DDAE 再融合 LLM 与视觉编码器的注意力，以置信度决定两种证据各占多少权重，而不是固定只信一种注意力图。
+- [MLLMCLIP: Feature-Level Distillation of MLLM for Robust Vision-Language Representations](../../reproductions/2608.25575-mllmclip/README.md)（`mllmclip`）：MLLM 的丰富视觉语义难以直接迁移到轻量 CLIP。论文从 teacher 各层按 attention 自适应选 token，以 CKA 对齐 student 图像/文本特征，保留部署时的双塔效率。
+- [ReToken: One Token to Improve Vision–Language Models for Visual Retrieval](../../reproductions/2607.28627-retoken/README.md)（`retoken`）：常规 VLM 检索需要先用外部 retriever 找图，再把入选图重新编码，无法直接复用预填充的视觉 KV cache。ReToken 在输入中增加一个可学习 token，让它在最后一层 value projection 空间与每张图的平均 value 向量打分；只训练该 token 和一张投影矩阵，以 class-balanced BCE 监督相关/无关图，VLM 默认冻结。
+- [Visual Instruction Tuning](../../reproductions/2304.08485-llava/README.md)（`llava`）：冻结视觉 encoder，用可训练 projector 把视觉特征映射到 LLM token 空间，再在 GPT-4 生成的多模态指令数据上做端到端 instruction tuning。
+- [Learning Transferable Visual Models From Natural Language Supervision](../../reproductions/2103.00020-clip/README.md)（`clip`）：用独立图像/文本 encoder 将配对样本映射到同一单位球面，通过双向 batch contrastive objective 学习可迁移零样本表示。
+
 ### 世界模型与具身控制
 
 - [GazeWAM: Intent-Aware Egocentric World Action Models](../../foundation-models/2612.06653-gazewam/README.md)（`gazewam`）：过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。[§3、图 2](https://arxiv.org/html/2612.06653v1#S3)
@@ -392,15 +402,6 @@
 - [Video Encoders Built on Image Representations](../../foundation-models/2610.06616-video-encoder-selection/README.md)（`video-encoder-selection`）：逐帧图像编码保留可寻址的单帧证据，却产生很长的视觉序列。论文先逐帧冻结编码，再结合问题相关性、帧内多样性和跨帧对应，在固定预算内选择原始 token；可选 learned refiner 在选择完成后读取额外邻帧上下文，只更新已保留的锚点，不增加输出长度。
 - [VETO: Video Efficient Token Optimization for Vision Language Models](../../foundation-models/2610.01785-veto/README.md)（`veto`）：先在帧内合并语义近邻 token，再对压缩后的 frame representation 做跨帧去冗余；空间先行显著降低全局时间匹配成本。
 - [Caption-once, Frames-on-Demand: Visual-Need Routing for Budget-Aware Agentic Long Video Understanding](../../foundation-models/2609.11899-frames-on-demand/README.md)（`frames-on-demand`）：视频只做一次 caption memory；visual-need router 判断文本证据不足时，才在固定预算内读取相关帧。
-
-### 视觉 token 与跨模态检索
-
-- [Omni-Embed-Mini: Binding Modalities Without Forgetting via Dense Distillation](../../foundation-models/2610.02148-omni-embed-mini/README.md)（`omni-embed-mini`）：冻结文本骨干，把每个媒体样本的稠密级联描述经同一文本骨干得到 teacher target，再训练轻量投影器和分阶段 LoRA 对齐六种模态。
-- [PACE: A Unified Condense-and-Extract Paradigm for Fast VLM Inference](../../reproductions/2608.27206-pace-vlm/README.md)（`pace-vlm`）：VLM 的视觉 token 一方面在 prefill 阶段带来大量计算，另一方面在抽取阶段仍会保留大量与问题无关的内容。PACE 将两个阶段拆开处理：APC 用浅层 ViT preview 同时估计全局语义密度和局部细节，按图像难度自适应缩放；DDAE 再融合 LLM 与视觉编码器的注意力，以置信度决定两种证据各占多少权重，而不是固定只信一种注意力图。
-- [MLLMCLIP: Feature-Level Distillation of MLLM for Robust Vision-Language Representations](../../reproductions/2608.25575-mllmclip/README.md)（`mllmclip`）：MLLM 的丰富视觉语义难以直接迁移到轻量 CLIP。论文从 teacher 各层按 attention 自适应选 token，以 CKA 对齐 student 图像/文本特征，保留部署时的双塔效率。
-- [ReToken: One Token to Improve Vision–Language Models for Visual Retrieval](../../reproductions/2607.28627-retoken/README.md)（`retoken`）：常规 VLM 检索需要先用外部 retriever 找图，再把入选图重新编码，无法直接复用预填充的视觉 KV cache。ReToken 在输入中增加一个可学习 token，让它在最后一层 value projection 空间与每张图的平均 value 向量打分；只训练该 token 和一张投影矩阵，以 class-balanced BCE 监督相关/无关图，VLM 默认冻结。
-- [Visual Instruction Tuning](../../reproductions/2304.08485-llava/README.md)（`llava`）：冻结视觉 encoder，用可训练 projector 把视觉特征映射到 LLM token 空间，再在 GPT-4 生成的多模态指令数据上做端到端 instruction tuning。
-- [Learning Transferable Visual Models From Natural Language Supervision](../../reproductions/2103.00020-clip/README.md)（`clip`）：用独立图像/文本 encoder 将配对样本映射到同一单位球面，通过双向 batch contrastive objective 学习可迁移零样本表示。
 
 ### 视觉生成与理解
 

@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| On-policy distillation | [Match While Alive: A Survival View of On-Policy Trajectory Distillation](2612.12553-cox-opd/README.md) | University of Texas at Austin，2026-12-08 | [原作者入口](https://github.com/xinyangATK/TrajMatchingAlive/tree/7a9bdf89aeb6a7b81918e4c96617a1082184dea4)；The linked MIT author repository has rollout, survival-weighted training and evaluation entry points. | `cox-opd`：仅低成本组件，完整实验不复现 |
 | 奖励与信用分配 | [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](2612.09450-rtr-davpo/README.md) | Decart.ai，2026-12-06 | 未发现官方代码 | `rtr-davpo`：仅低成本组件，完整实验不复现 |
 | 策略优化 | [Sample-Efficient Self-Training and Self-Play for Large Language Models](2612.10086-self-training-efficiency/README.md) | Google，2026-12-06 | 未发现官方代码 | `self-training-efficiency`：仅低成本组件，完整实验不复现 |
 | 教师与上下文 | [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](2612.07712-react-opsd/README.md) | Beijing University of Posts and Telecommunications，2026-12-04 | 未发现官方代码 | `react-opsd`：仅低成本组件，完整实验不复现 |

@@ -333,7 +333,8 @@
         "recommendation:resid",
         "recommendation:trigen",
         "recommendation:kuairec-v2-protocol",
-        "recommendation:mt-star"
+        "recommendation:mt-star",
+        "recommendation:gram-rr"
       ]
     },
     {

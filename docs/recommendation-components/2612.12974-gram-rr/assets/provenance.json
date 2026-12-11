@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.12974v1#page=4",
+  "reviewed_version": "v1",
+  "page": 4,
+  "figure": "Figure 2",
+  "caption": "Overview of GRAM-RR.",
+  "full_caption_in_image": true,
+  "image": "paper-figure-01.png",
+  "asset_sha256": "1acc4c9c28ccc7904211885a03da89e0b72582bc2ad8ae6a60a6ba7d673f1bdc",
+  "source_pdf_sha256": "67585912dea2f979f389c5834bf8916fc048fa3905be2669153b5bad4df975f3",
+  "crop_box_pdf_points": [
+    47,
+    77,
+    564,
+    460
+  ],
+  "render_scale": 3,
+  "extraction": "Direct PDF crop of original figure and full caption",
+  "visually_verified_on": "2026-12-11",
+  "copyright": "Original authors",
+  "scientific_edits": false
+}

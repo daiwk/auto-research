@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "scope": "Bounded Google Research and DeepMind official publication/repository screening and Dec 9–11 official arXiv bulletins with overlap. Selected one CPU-only L1 component following full fixed-v1 review.",
+  "window": {
+    "metadata_overlap_start_utc": "2026-11-27T00:00:00Z",
+    "incremental_focus": "December 9–11, 2026",
+    "review_watermark_unchanged": "2026-11-15"
+  },
+  "sources": [
+    {
+      "url": "https://research.google/blog/2026/12/",
+      "result": "Dec 8 WMO pilot and Dec 4 Commitment Tuning were already reviewed. No additional new selected computational item from this bounded blog read."
+    },
+    {
+      "url": "https://research.google/conferences-and-events/google-at-neurips-2026-atlanta/",
+      "result": "Official session listings are event evidence. Individual first-publication dates require fixed-version checks."
+    },
+    {
+      "url": "https://research.google/conferences-and-events/google-at-neurips-2026-paris/",
+      "result": "Official session listings include a security spotlight outside this implementation scope."
+    },
+    {
+      "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/",
+      "result": "Official session listings are event evidence. Individual first-publication dates need separate verification."
+    },
+    {
+      "url": "https://deepmind.google/research/publications/",
+      "result": "Official rolling listing sampled. The bounded rendered listing does not close the release window."
+    },
+    {
+      "url": "https://github.com/orgs/google-deepmind/repositories",
+      "result": "Official visible organization repository index sampled. No verified author repository for 2612.16519v1 under the targeted searches. Organization coverage remains incomplete."
+    },
+    {
+      "url": "https://arxiv.org/list/cs.LG/recent",
+      "result": "Shared official new/recent capture contains the Dec 11 event for 2612.16519v1. Submission time was checked directly against arXiv history."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.16519v1",
+      "result": "Exact v1 title, authors and Dec 10 10:43:08 UTC original submission verified. PDF cover date and bulletin date are Dec 11."
+    },
+    {
+      "url": "https://arxiv.org/html/2612.16519v1",
+      "result": "Inspected §2–§4, Appendix B Eq. (4), Appendix D references and the Appendix A/F experiment setup. The article is CC BY 4.0."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.16519v1",
+      "sha256": "1486319dbd8c543a4b058dec1a937598e93c3f5cf6b8f2534cda32c2aa07e168",
+      "result": "Fixed PDF confirms Google DeepMind byline, University of Virginia affiliation, and internship note. Figure 2 and its full caption extracted from PDF page 4."
+    },
+    {
+      "url": "https://arxiv.org/html/2612.14603v1",
+      "result": "Bowen Deng, Google DeepMind, weighted MAX-SAT theory and 150,992 exact certificates. The verification package is described as forthcoming. No model or production evaluation in the fixed paper."
+    },
+    {
+      "url": "https://arxiv.org/html/2612.17342v1",
+      "result": "MAGE fixed v1, first author Guangzhao He (Google DeepMind and Cornell University). §5/§6 describe data curation and offline monocular metric-depth benchmarks. First submission 2026-12-10 18:59:54 UTC."
+    },
+    {
+      "url": "https://guangzhaohe.com/mage",
+      "result": "Official author project link from arXiv could not be opened by the browser tool. Public release status at this project page remains unverified."
+    }
+  ],
+  "decisions": [
+    {
+      "identity": "agent-research:in-context-continual-learning",
+      "status": "cpu_l1_bounded_component_and_full_campaign_terminal",
+      "production_ab": false,
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.16519v1#A1",
+        "source_location": "§2–§3, Appendix A Table 2, Appendix B, Appendix F.2 Figure 10",
+        "basis": "Twenty LLMs queried through Google Cloud Vertex AI and other provider APIs in default reasoning mode, three passive LLM conditions with supplied prompts and matched game sets, plus model-dependent endogenous experiments and K=1/3/10 batch ablation. The paper lists preview, fixed-setting and closed endpoints, and some endogenous cells timed out. Total expenditure was not disclosed.",
+        "model_scale": "20 models, including Gemini 4, Claude Opus 5.5, GPT-6 Astra and Muse Wonder 1.0 closed endpoints, with open-weight models also accessed by APIs.",
+        "data_scale": "100 bandit games and 50 exogenous RPS games of 15 segments, mean 505 and 516 rounds respectively. Appendix F.2 uses 10 games × 500 rounds for each fully completed model-and-K cell.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_api_evaluation_configuration_no_local_campaign_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      }
+    },
+    {
+      "arxiv_id": "2612.17342v1",
+      "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
+      "status": "reviewed_unselected_vision_lead_release_unresolved",
+      "production_ab": false,
+      "reason": "100,000 metric-depth frames from 2.3 million clips plus depth-model training and benchmark evaluation. Direct author project page failed to load. Code and data release status are unresolved; no full-study implementation was selected."
+    },
+    {
+      "arxiv_id": "2612.14603v1",
+      "title": "A 5/6-Approximation Algorithm for General Weighted MAX-SAT",
+      "status": "reviewed_unselected_theory_lead_source_pending",
+      "production_ab": false,
+      "reason": "The theoretical results and exact certificates sit outside this model/agent batch. The paper indicates a verification-package release is forthcoming."
+    }
+  ],
+  "method_window_closure": false,
+  "all_sources_exhaustive": false
+}

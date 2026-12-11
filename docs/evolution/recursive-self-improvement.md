@@ -28,6 +28,10 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-11：环境适应与后继版本验证
+
+[上下文持续学习](../agent-research/2612.16519-in-context-continual-learning/README.md)用有无变点提示、上下文保留以及贝叶斯参考的轨迹对照，分析模型面对分布变化时的伪遗憾。局部指标可以定位旧上下文带来的损失，也可出现带符号的反向差异。要把现象解释为递归改进，需要记录下一版本继承了什么持久改动，并用独立任务验证其贡献。[本轮证据](../research-audits/dec11-latest/README.md)
+
 ### 2026-12-09：区分训练监督与持续改进
 
 [OSCP](../agent-research/2612.13675-oscp/README.md)从成功轨迹构造有顺序的未来状态变化，作为策略训练的辅助监督。[Google 自训练样本效率](../post-training/2612.10086-self-training-efficiency/README.md)用独立分半估计每千生成 token 的奖励方差。前者的本地执行限于给定变更与掩码损失，后者限于给定采样结果的统计。判断后继系统是否持续改善还需要真实训练、后继版本继承与独立评测。[本轮证据](../research-audits/dec09-latest/README.md)

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "papers": [
+    {
+      "arxiv_id": "2612.12553",
+      "fixed_version": "https://arxiv.org/pdf/2612.12553v2",
+      "first_submission_at": "2026-12-08T06:29:59Z",
+      "reviewed_revision_at": "2026-12-09T19:15:14Z",
+      "announcements": {
+        "v1": "2026-12-09",
+        "v2": "2026-12-11"
+      },
+      "author_code": "https://github.com/xinyangATK/TrajMatchingAlive/tree/7a9bdf89aeb6a7b81918e4c96617a1082184dea4",
+      "evidence": "Fixed v2 §5, Tables 1–3 and Appendix C are offline controlled evaluations. Appendix B.3–B.4 gives the credit kernel. No production A/B was found.",
+      "disposition": "component_only",
+      "full_experiment_status": "not_reproduced_high_cost"
+    },
+    {
+      "arxiv_id": "2612.16518",
+      "source": "https://arxiv.org/html/2612.16518v1#S4.SS5",
+      "evidence": "NetEase Cloud Music OneModel §4.5/Table 6 reports 14 days. Main Search allocates 10% experiment traffic against the deployed BERT stack; CTR +0.32% and CVR +0.35%. MusicMind allocates 50% against a fixed legacy chain; effective consumption 28.37% to 33.81%. These are separate deployment arms.",
+      "disposition": "production_control_verified_for_later_intake",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

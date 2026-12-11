@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-11-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-11",
+  "base_commit": "2440d361a2fa7e9fb5fb9ca5c6734ff0228ba65c",
+  "accepted_papers": [
+    "agent-research:in-context-continual-learning",
+    "foundation-models:anycontrast",
+    "recommendation:gram-rr",
+    "post-training:cox-opd"
+  ],
+  "review_only_papers": [],
+  "documentation_corrections": [],
+  "groups": [
+    "google",
+    "meta",
+    "other",
+    "root"
+  ],
+  "group_semantics": "Work ownership, separate from fixed author affiliations.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Four selected sources through the Dec 11 bulletin, comprising three fixed v1 papers and Cox-OPD v2. GRAM-RR is carried forward from a verified Dec 9 industry lead; metadata recall is bounded and does not advance the review watermark."
+}

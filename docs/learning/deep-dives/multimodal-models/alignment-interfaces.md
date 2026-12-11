@@ -7,7 +7,7 @@ hide:
 
 # 多模态对齐到底对齐什么：向量、视觉接口还是证据依赖
 
-[多模态](../index.md) · 更新 2026-12-01 · 34 篇主题资料 / 20 篇重点对照
+[多模态](../index.md) · 更新 2026-12-11 · 35 篇主题资料 / 21 篇重点对照
 
 CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。
 
@@ -45,6 +45,7 @@ CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条�
 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../../multimodal-models/2611.36074-sears/README.md) · [原始来源](https://arxiv.org/abs/2611.36074v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在已有VLM上保留任务原型、共享projector-LoRA root，并用有效权重幅度/变化置信度与SVD控制复用后的LoRA状态；本地只有外部feature/矩阵核。 | LLaVA连接视觉到语言生成并用指令训练接口；SEARS管理持续适配的访问与保留。新projector仍直接保留，因此LoRA位移收缩不能单独证明旧响应保持；混合projector输出也不等于混合参数。 |
 | [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [原始来源](https://arxiv.org/abs/2601.04339v4)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与成本决定 | 离线RWR以视觉reward重加权BAGEL文本/图像目标，并学习image-start；本地只审固定v4，不执行训练。 | CV-OPD约束同前缀正负crop的分布关系，本篇依赖scalarreward区分自产样本。文本/图像分母不一致带来loss-scale混杂，reward高与证据归因正确不能互证。 |
 | [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../../multimodal-models/2305.14725-ameli/README.md) · [原始来源](https://arxiv.org/abs/2305.14725v3)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 检索后用属性NLI、视觉适配和开发集融合做细粒度实体消歧；只作文献审查。 | CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 |
+| [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../../foundation-models/2612.11604-anycontrast/README.md) · [原始来源](https://arxiv.org/abs/2612.11604v1)<br>章节：核心公式、同主题比较与边界 | AnyContrast 在同一编码器上按任务监督候选排序。Omni-Embed-Mini 用稠密描述确定媒体在冻结文本几何里的目标。 | 教师蒸馏的核查依赖描述覆盖和教师表示。对比损失的核查依赖候选定义、屏蔽规则和比较任务。两种机制都需独立的跨模态评测才能判断迁移。 |
 
 </div>
 
@@ -151,6 +152,12 @@ CV-OPD通过同一前缀下正负crop教师的JSD和margin教学生依赖视觉�
 CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选，再用评论与商品属性的NLI、视觉残差适配和检索三路融合区分细型号。候选里没有gold时再强的消歧器也无法恢复。系统抽取属性与人工Gold Attribute对应不同可用信息；不能用测试实体清理属性后把oracle F1宣称部署能力。1A40十小时检索与4A40七小时消歧只是单run，超参/基线矩阵成本终态不复现，不造词项代理。
 
 对照来源：[ameli](../../../multimodal-models/2305.14725-ameli/README.md) · [clip](../../../reproductions/2103.00020-clip/README.md)
+
+### 把教师几何与候选监督作为两项检查
+
+Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述会移动目标位置。AnyContrast 的前向对比项在向量保持不变时仍随候选集合变化。固定向量改变候选可检验分母，固定候选更换教师描述可检验目标对齐。两种干预回答不同问题，需要各自的离线任务来验证收益。
+
+对照来源：[anycontrast](../../../foundation-models/2612.11604-anycontrast/README.md) · [omni-embed-mini](../../../foundation-models/2610.02148-omni-embed-mini/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -336,9 +343,23 @@ CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选�
 
     对照来源：[ameli](../../../multimodal-models/2305.14725-ameli/README.md) · [clip](../../../reproductions/2103.00020-clip/README.md)
 
+### 分类损失变小，是否说明媒体更贴近文本教师？ {#cross-cross-dec11-anycontrast-candidate-versus-teacher}
+
+??? note "展开答案与例子"
+
+    **答案：** 分类损失还受候选数量影响。检查保留索引并在固定分母下比较相似度。教师对齐单独测媒体到描述教师的距离。
+
+    **教学例子：** 教学例：保留一个而非两个“犬”类候选就可能降低分类损失；所有媒体和描述向量仍可完全相同。
+
+    对照来源：[anycontrast](../../../foundation-models/2612.11604-anycontrast/README.md) · [omni-embed-mini](../../../foundation-models/2610.02148-omni-embed-mini/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-11** · 加入 AnyContrast，比较任务候选分母与 Omni-Embed-Mini 的描述教师。固定向量前向和 CoSENT 已做 CPU L1 诊断，完整实验成本过高不复现。
+
+涉及：[anycontrast](../../../foundation-models/2612.11604-anycontrast/README.md) · [omni-embed-mini](../../../foundation-models/2610.02148-omni-embed-mini/README.md)
 
 **2026-12-01** · CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。
 
@@ -404,7 +425,7 @@ CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选�
 
 覆盖 20 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 34 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 35 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -442,6 +463,7 @@ CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选�
 - [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../../../multimodal-models/2611.36074-sears/README.md)
 - [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md)
 - [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../../multimodal-models/2305.14725-ameli/README.md)
+- [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../../foundation-models/2612.11604-anycontrast/README.md)
 
 </details>
 

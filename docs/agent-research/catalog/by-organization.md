@@ -296,6 +296,10 @@
 
 - 2026-11-27 · 一作：Sohee Yang · [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../2611.37957-multiverse-scoring/README.md)（`multiverse-scoring`）：MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。
 
+## Google DeepMind; University of Virginia
+
+- 2026-12-10 · 一作：Jiuqi Wang · [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../2612.16519-in-context-continual-learning/README.md)（`in-context-continual-learning`）：环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。
+
 ## Google Inc.
 
 - 2026-04-27 · 一作：Yale Song · [Co-Director: Agentic Generative Video Storytelling](../2604.24842-co-director/README.md)（`co-director`）：Co-Director 将生成式视频拆为全局创意方向与局部多模态修正。创意方向有策略 3 类、叙事 3 类、美学 4 类；一次完整视频产生三个战略效果分，各自更新所属轴，而最终视频用独立质量分选择。

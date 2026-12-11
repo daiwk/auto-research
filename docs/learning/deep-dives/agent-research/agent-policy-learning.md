@@ -7,7 +7,7 @@ hide:
 
 # 交互学习：统一轨迹之后，信用和教师信息怎样分配
 
-[Agent](../index.md) · 更新 2026-12-09 · 60 篇主题资料 / 13 篇重点对照
+[Agent](../index.md) · 更新 2026-12-11 · 61 篇主题资料 / 14 篇重点对照
 
 Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepGPO分别利用重复状态、回报方差与命令依赖分配信用；Frontier-OPD和ASTEROID则改变教师数据怎样进入学生学习。记录成轨迹只是入口，训练目标和可见信息才定义算法。
 
@@ -38,6 +38,7 @@ Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepG
 | [Optimistic Online Learning for Coding Agents with Aggregate Feedback](../../../agent-research/2611.30405-ooas/README.md) · [原始来源](https://arxiv.org/abs/2611.30405v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | OOAS把activation steering候选选择建模为逐turn多臂bandit。每轮先见所有候选的reward hint，选一个策略；任务结束只见已选序列的加和reward，不见逐轮贡献。它不是猜哪条编辑会通过隐藏测试，而是在聚合反馈粒度下修正累计hint误差。论文理论要求reward向量、hint和任务划分预先固定、独立于学习者随机数；真实编码Agent的状态依赖轨迹不自动满足该假设。 | From Acting to Learning在固定历史池里选SFT action记录，选择后冷启动学生；OOAS在任务执行中选steering臂，并在任务结束后修正hint。前者的梯度相关性不是后者的reward预测，后者的共享noise也不是经验重放的shuffle。两者都必须分开选择信息与最终评测；本地均没有真实Agent能力比较。 |
 | [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../../../agent-research/2611.34211-budgeted-submapl/README.md) · [原始来源](https://arxiv.org/abs/2611.34211v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 固定域多agent分类策略在收益未知前分配rho，依赖舍入精确Q后只问所选边际，IPW与KL更新保留实际预算化策略学习。 | OOAS只见aggregate任务回报与逐turn hint，使用共享Exp噪声和整任务同臂概率；本篇可查询反事实坐标。重要性分母、反馈粒度与FTRL/KL更新不可替换。 |
 | [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md) · [原始来源](https://arxiv.org/abs/2612.13675v1)<br>章节：背景与主要改动、核心公式与信息隔离、结果、负控与边界、同主题比较与边界 | OSCP 在同一在线策略上加入训练辅助目标，从成功轨迹生成顺序变化，只对状态变化词元及 EOS 计算辅助损失。 | State2State 用探索派生和验证的目标构造中训练任务。OSCP 依赖成功轨迹及环境状态记录的完备性，目标超预算会丢弃。 |
+| [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [原始来源](https://arxiv.org/abs/2612.16519v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、同主题比较与边界 | 通过同局四条动作轨迹比较提示质量、切换前历史及段内学习差距，参考策略与 F 共享迟一轮的真实提示。 | HarnessBandit 决定哪个 harness 得到下一笔训练预算。配对遗憾用匹配条件测已发生的决策，训练调度仍需要进度和迁移信号。 |
 
 </div>
 
@@ -96,6 +97,12 @@ SubMAPL的rho是边缘包含概率，固定基数依赖舍入须保E[Z]=rho，qu
 State2State 通过起始和目标状态定义一个可验证任务；其终态规则判断任务结果。OSCP 只在辅助训练时用已采集的成功轨迹预测之后如何变化。关闭一次后来重新打开的门，会影响 OSCP 标签但可能对终态验证无影响。OSCP 的未来状态留在标签构造端，不能在动作推理时传给 Agent；目标损失的数值诊断也无法估计学习后成功率。
 
 对照来源：[oscp](../../../agent-research/2612.13675-oscp/README.md) · [state2state](../../../agent-research/2608.04934-state2state/README.md)
+
+### 诊断适应误差与选择训练 harness
+
+O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期望遗憾的变化。HarnessBandit 的干预在更外层。它选择一个训练臂，观察进度和迁移，再据此分配后续算力。配对评测中的历史干预可以帮助定位待查问题，单次训练的收益需用训练反馈验证。
+
+对照来源：[in-context-continual-learning](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [harness-bandit](../../../agent-research/2609.13739-harness-bandit/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -201,9 +208,23 @@ State2State 通过起始和目标状态定义一个可验证任务；其终态�
 
     对照来源：[oscp](../../../agent-research/2612.13675-oscp/README.md) · [state2state](../../../agent-research/2608.04934-state2state/README.md)
 
+### HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？ {#cross-cross-dec11-in-context-continual-learning}
+
+??? note "展开答案与例子"
+
+    **答案：** HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。
+
+    **教学例子：** 教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。
+
+    对照来源：[in-context-continual-learning](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [harness-bandit](../../../agent-research/2609.13739-harness-bandit/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-11** · 补入迟到提示下的配对遗憾分解，并区分该评测协议与 harness 训练预算分配所需的信号。
+
+涉及：[in-context-continual-learning](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [harness-bandit](../../../agent-research/2609.13739-harness-bandit/README.md)
 
 **2026-12-09** · 补入 OSCP 的有序训练变化与辅助目标算术，说明其保留中间逆转，与 State2State 的终态验证在训练信号上有何差别。
 
@@ -237,7 +258,7 @@ State2State 通过起始和目标状态定义一个可验证任务；其终态�
 
 覆盖 53 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 60 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -301,6 +322,7 @@ State2State 通过起始和目标状态定义一个可验证任务；其终态�
 - [Optimistic Online Learning for Coding Agents with Aggregate Feedback](../../../agent-research/2611.30405-ooas/README.md)
 - [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../../../agent-research/2611.34211-budgeted-submapl/README.md)
 - [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md)
+- [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../../agent-research/2612.16519-in-context-continual-learning/README.md)
 
 </details>
 

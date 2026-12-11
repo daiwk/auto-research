@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:gram-rr": {
+      "questions": [
+        {
+          "id": "unretained-click-still-excluded",
+          "level": "basics",
+          "question": "超过保留上限的一次有效点击为什么也不能进当前请求负例？",
+          "answer": "保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。",
+          "example": "教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与负例合同"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "separate-positive-denominators-and-temperature",
+          "level": "mechanism",
+          "question": "同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？",
+          "answer": "每个商品与同一分支及同一负例池独立算对比项，分母含它自己与负例。RPA 也逐商品比较负例，但直接用未经温度缩放的余弦差。",
+          "example": "教学例：两件夹克共用衣服分支。较难匹配的夹克仍有自己的损失，不能被另一件夹克的高分抵消。",
+          "source_sections": [
+            "核心公式与负例合同",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "egr-versus-category-branches",
+          "level": "comparison",
+          "question": "EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？",
+          "answer": "EGR 用共享编码骨干联合学习商品表征与下一商品预测。GRAM-RR 根据当前请求多个保留点击学习类别分支，并给排序器传递实际召回该商品的分支状态。",
+          "example": "教学例：搜索户外装备时，某件外套主要由外套分支召回。GRAM-RR 可以把该分支的状态输入该候选的排序。",
+          "source_sections": [
+            "同主题比较与边界",
+            "背景与主要改动"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "negative-gap-check-and-empty-exposure",
+          "level": "implementation",
+          "question": "怎样用极小输入同时检验对比温度和纯曝光请求？",
+          "answer": "固定一个目标和负例的余弦差，改变温度应仅改变对比项。另传一个有曝光但无点击的请求，即使向量映射为空也应得到零检索损失。",
+          "example": "教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-11"
+        }
+      ]
+    }
+  }
+}

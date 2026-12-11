@@ -30,7 +30,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="agent-policy-learning/">交互策略学习：把轨迹反馈变成更新</a></h2>
 <p>一次长任务只有最终成功或失败，如何知道应该强化哪轮动作？</p>
-<p class="ar-learning-topic-meta">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-topic-meta">244 个问题 · 61 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a></h2>

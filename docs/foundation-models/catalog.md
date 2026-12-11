@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 多模态嵌入 | [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](2612.11604-anycontrast/README.md) | University of Central Florida，2026-12-07 | 未发现官方代码 | `anycontrast`：仅低成本组件，完整实验不复现 |
 | JEPA与世界模型 | [GazeWAM: Intent-Aware Egocentric World Action Models](2612.06653-gazewam/README.md) | Meta; Georgia Institute of Technology，2026-12-04 | [原作者入口](https://github.com/facebookresearch/GazeWAM)；Author code CC BY-NC 4.0. Initial repository commit Dec4. Dec8 pinned update includes frozen indexes and the motion metric encoder; generator checkpoint is marked coming soon. | `gazewam`：仅低成本组件，完整实验不复现 |
 | 预训练与数据 | [Predicting Final Model Behavior with Function Coordinates is Feasible](2612.07984-function-coordinate-forecast/README.md) | Georgia Institute of Technology，2026-12-04 | [原作者入口](https://github.com/gstoica27/PredictingModelBehavior/tree/bcc98a490cdac1a74c5b03e11994745d3f06da9e)；Public author repository with estimator notebook, probe code, and fixed run list. The MIT code license excludes external checkpoints and ImageNet data. | `function-coordinate-forecast`：仅低成本组件，完整实验不复现 |
 | 推理与系统效率 | [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](2612.06029-grid-masked-decoding/README.md) | Technion – Israel Institute of Technology，2026-12-03 | 未发现官方代码 | `grid-masked-decoding`：仅低成本组件，完整实验不复现 |

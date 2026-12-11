@@ -53,7 +53,8 @@
         "foundation-models:cascadejepa",
         "multimodal-models:sears",
         "multimodal-models:weakness-targeted-rwr",
-        "multimodal-models:ameli"
+        "multimodal-models:ameli",
+        "foundation-models:anycontrast"
       ]
     },
     {

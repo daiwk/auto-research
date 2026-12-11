@@ -7,7 +7,7 @@ hide:
 
 # 跨模态对齐：表征、连接器与监督
 
-[多模态](index.md) / 137 个问题 · 34 篇论文
+[多模态](index.md) / 141 个问题 · 35 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">137 个问题 · 34 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">141 个问题 · 35 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 为什么 AnyContrast 一次只从一个任务取样？ 每个批次共用一种标签结构和分母规则。开放检索使用过滤后的批内和显式负例，分类按类别去重，列出选项的题目只使用本题选项。 教学例：两道分类题都以“猫”为答案，另一行的“猫”不应被当成错项。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-foundation-models-anycontrast-0b97da72" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c49f8ba44ffba8cd">为什么 AnyContrast 一次只从一个任务取样？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个批次共用一种标签结构和分母规则。开放检索使用过滤后的批内和显式负例，分类按类别去重，列出选项的题目只使用本题选项。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两道分类题都以“猫”为答案，另一行的“猫”不应被当成错项。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-c49f8ba44ffba8cd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 开放检索的 margin 与等级任务的 CoSENT 各看什么？ margin 将过强的潜在假负例移出分母，数据集明确标错的显式候选可保留。CoSENT 比较严格有序的等级对，低等级样本得分越高，罚得越多。 教学例：正例余弦 0.6，挖掘项为 0.8，开放检索可屏蔽该项。等级监督中若低等级分数为 0.8、高等级仅 0.6，这一对恰好会令损失增大。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-59f1e1626da930cf">开放检索的 margin 与等级任务的 CoSENT 各看什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>margin 将过强的潜在假负例移出分母，数据集明确标错的显式候选可保留。CoSENT 比较严格有序的等级对，低等级样本得分越高，罚得越多。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：正例余弦 0.6，挖掘项为 0.8，开放检索可屏蔽该项。等级监督中若低等级分数为 0.8、高等级仅 0.6，这一对恰好会令损失增大。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-59f1e1626da930cf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 AnyContrast 和 Omni-Embed-Mini 的教学对照分别要观察什么？ AnyContrast 要观察分母保留了哪些候选以及目标排序。Omni-Embed-Mini 要观察媒体向量是否接近冻结文本编码器生成的描述向量。 教学例：图片向量紧贴教师描述，加入同类标签复制项却会改变未去重的分类分母。两项检查可以得出不同结果。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b1dbf1c97a6315b6">AnyContrast 和 Omni-Embed-Mini 的教学对照分别要观察什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>AnyContrast 要观察分母保留了哪些候选以及目标排序。Omni-Embed-Mini 要观察媒体向量是否接近冻结文本编码器生成的描述向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：图片向量紧贴教师描述，加入同类标签复制项却会改变未去重的分类分母。两项检查可以得出不同结果。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-b1dbf1c97a6315b6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 实现开放池时怎样自查近重复候选和人工标错项？ 输入预归一化向量、任务 ID 规则和训练步数，读取保留索引。比较第 999 步与 1,000 步，并检查数据集明确标错的显式候选是否穿过近重复和 margin 过滤。 教学例：把一个余弦超过阈值的候选提交两次，使用不同 ID。只有标为已知错项的版本应在激活近重复过滤后保留。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-77277b6b9826ff92">实现开放池时怎样自查近重复候选和人工标错项？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>输入预归一化向量、任务 ID 规则和训练步数，读取保留索引。比较第 999 步与 1,000 步，并检查数据集明确标错的显式候选是否穿过近重复和 margin 过滤。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把一个余弦超过阈值的候选提交两次，使用不同 ID。只有标为已知错项的版本应在激活近重复过滤后保留。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-77277b6b9826ff92">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:sears" data-paper-title="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning 多模态大模型 Xidian University 2026-11-26 多模态持续指令微调既要保留视觉知识，也要保留任务与回答格式。一个任务一个 expert 时，相似指令可能路由错 expert。SEARS 为每个任务保留独立指令原型，但相似任务共享 projector–LoRA logical root；复用后只对有效 LoRA 矩阵做 Adaptive Retention Synthesis（ARS），新 projector 直接保留。 成本过高，不复现（审查 DONE）：not_reproduced_high_cost，full_experiment_review_done=true，不自动重试。CPU L1 原型/root 路由与 ARS 矩阵核，diagnostic_only=true。输入是外部特征及 LoRA 因子，不包含指令编码器、VLM 或持续训练能力。prototype、allocate、root_probabilities 对应外部 feature 的原型和 root 组织。effective_lora 显式处理 scale；synthesize 对应模块校准、幅度/置信度、dense target 与 SVD；  跨模态对齐 持续指令适配 LoRA专家合成 多模态 跨模态对齐：表征、连接器与监督 SEARS为什么保留每个任务原型，却不为每个任务保留一个expert？ 任务原型描述指令语义，logical root保存可执行projector和LoRA状态。相似指令任务可以共享root而保留各自原型，以减少相似任务间的expert访问歧义；不意味着两个任务标签或数据完全相同。 教学例：任务2和任务4都要求简短caption，可映射到root2。推理仍产生两个identity概率，但把它们相加后只执行同一个root。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
 <span id="paper-multimodal-models-sears-a981c27d" class="ar-learning-paper-anchor"></span>

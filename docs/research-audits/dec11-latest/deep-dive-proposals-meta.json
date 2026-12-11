@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "integration_owner": "root",
+  "proposals": [
+    {
+      "paper": "foundation-models:anycontrast",
+      "target_card": "multimodal-models/alignment-interfaces",
+      "source_revisions": {
+        "foundation-models:anycontrast": "bd611dd92dca31b1095727046ea3758a5e0bc26e2a37ca7539d426dc1ed1de06",
+        "foundation-models:omni-embed-mini": "ec1120aa41f9a5220e1c81153293a81793cfdbd0f9865bf3763acde7f5dffe7e"
+      },
+      "english_source_revisions": {
+        "foundation-models:anycontrast": "b8ea6f43fa6f76042c289c3eea01602cf9acce2c467dadc2fa11e4cf36925ec1",
+        "foundation-models:omni-embed-mini": "043798018d72e0f8649103bf48812105215f56d57b9f6685d3078dc7f64a4102"
+      },
+      "peer_membership_verified_in": "docs/learning/topics/multimodal-models.json",
+      "peer_review": "Locked both Omni-Embed-Mini write-ups. They describe the frozen text backbone, dense caption teacher, cosine alignment, staged adapters and synthetic-only local evidence.",
+      "comparison": {
+        "position": "AnyContrast 在同一编码器上按任务监督候选排序。Omni-Embed-Mini 用稠密描述确定媒体在冻结文本几何里的目标。",
+        "tradeoff": "教师蒸馏的核查依赖描述覆盖和教师表示。对比损失的核查依赖候选定义、屏蔽规则和比较任务。两种机制都需独立的跨模态评测才能判断迁移。",
+        "sections": [
+          "核心公式",
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "把教师几何与候选监督作为两项检查",
+        "body": "Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述会移动目标位置。AnyContrast 的前向对比项在向量保持不变时仍随候选集合变化。固定向量改变候选可检验分母，固定候选更换教师描述可检验目标对齐。两种干预回答不同问题，需要各自的离线任务来验证收益。",
+        "papers": [
+          "foundation-models:anycontrast",
+          "foundation-models:omni-embed-mini"
+        ]
+      },
+      "question": {
+        "id": "cross-dec11-anycontrast-candidate-versus-teacher",
+        "question": "分类损失变小，是否说明媒体更贴近文本教师？",
+        "answer": "分类损失还受候选数量影响。检查保留索引并在固定分母下比较相似度。教师对齐单独测媒体到描述教师的距离。",
+        "example": "教学例：保留一个而非两个“犬”类候选就可能降低分类损失；所有媒体和描述向量仍可完全相同。",
+        "papers": [
+          "foundation-models:anycontrast",
+          "foundation-models:omni-embed-mini"
+        ]
+      },
+      "update": {
+        "date": "2026-12-11",
+        "papers": [
+          "foundation-models:anycontrast",
+          "foundation-models:omni-embed-mini"
+        ],
+        "source_revisions": {
+          "foundation-models:anycontrast": "98fa6a2ed637e08ca90218527efc1a638222d5da93f707fb21beb75c908bde7f",
+          "foundation-models:omni-embed-mini": "ec1120aa41f9a5220e1c81153293a81793cfdbd0f9865bf3763acde7f5dffe7e"
+        },
+        "english_source_revisions": {
+          "foundation-models:anycontrast": "514a18f69ff4821cb9854d441edd67847d60fd72160a0d00394243fb85d5636c",
+          "foundation-models:omni-embed-mini": "043798018d72e0f8649103bf48812105215f56d57b9f6685d3078dc7f64a4102"
+        },
+        "summary": "加入 AnyContrast，比较任务候选分母与 Omni-Embed-Mini 的描述教师。固定向量前向和 CoSENT 已做 CPU L1 诊断，完整实验成本过高不复现。"
+      },
+      "english": {
+        "comparison": {
+          "position": "AnyContrast supervises task-specific candidate rankings with one encoder. Omni-Embed-Mini uses dense descriptions to set target locations in a frozen text geometry.",
+          "tradeoff": "Distillation depends on description coverage and teacher representations. The contrastive objective depends on candidate eligibility, masks and the comparison task. Each needs independent multimodal evaluation to establish transfer."
+        },
+        "analysis": {
+          "title": "Test teacher geometry and candidate supervision independently",
+          "body": "Omni-Embed-Mini uses dense description embeddings as cosine-distillation targets, so changing a description can move its target. AnyContrast's forward objective changes with its denominator even if every embedding stays fixed. Changing candidates while holding embeddings fixed tests denominator logic. Changing teacher descriptions while holding candidates fixed can test target alignment. These interventions answer different questions and need separate offline tasks to establish gains."
+        },
+        "question": {
+          "question": "Does a lower classification loss establish closer alignment to the teacher?",
+          "answer": "Candidate multiplicity can change the classification loss. Inspect retained indices and compare similarities with a fixed denominator. Measure media-to-teacher distance separately.",
+          "example": "Teaching example. Keeping one dog-class candidate instead of two can lower the loss while every media and description embedding stays identical."
+        },
+        "update": "Added AnyContrast to compare task-specific candidate denominators with Omni-Embed-Mini's description teacher. The CPU L1 diagnostic covers fixed-embedding forward objectives and CoSENT. Complete experiments were deferred for cost."
+      }
+    }
+  ]
+}

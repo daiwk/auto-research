@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "papers": {
+    "recommendation:gram-rr": {
+      "questions": [
+        {
+          "id": "unretained-click-still-excluded",
+          "level": "basics",
+          "question": "超过保留上限的一次有效点击为什么也不能进当前请求负例？",
+          "answer": "保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。",
+          "example": "教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式与负例合同"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "separate-positive-denominators-and-temperature",
+          "level": "mechanism",
+          "question": "同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？",
+          "answer": "每个商品与同一分支及同一负例池独立算对比项，分母含它自己与负例。RPA 也逐商品比较负例，但直接用未经温度缩放的余弦差。",
+          "example": "教学例：两件夹克共用衣服分支。较难匹配的夹克仍有自己的损失，不能被另一件夹克的高分抵消。",
+          "source_sections": [
+            "核心公式与负例合同",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "egr-versus-category-branches",
+          "level": "comparison",
+          "question": "EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？",
+          "answer": "EGR 用共享编码骨干联合学习商品表征与下一商品预测。GRAM-RR 根据当前请求多个保留点击学习类别分支，并给排序器传递实际召回该商品的分支状态。",
+          "example": "教学例：搜索户外装备时，某件外套主要由外套分支召回。GRAM-RR 可以把该分支的状态输入该候选的排序。",
+          "source_sections": [
+            "同主题比较与边界",
+            "背景与主要改动"
+          ],
+          "added": "2026-12-11"
+        },
+        {
+          "id": "negative-gap-check-and-empty-exposure",
+          "level": "implementation",
+          "question": "怎样用极小输入同时检验对比温度和纯曝光请求？",
+          "answer": "固定一个目标和负例的余弦差，改变温度应仅改变对比项。另传一个有曝光但无点击的请求，即使向量映射为空也应得到零检索损失。",
+          "example": "教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。",
+          "source_sections": [
+            "数据协议与代码映射",
+            "结果、负控与边界"
+          ],
+          "added": "2026-12-11"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/recommendation:gram-rr/unretained-click-still-excluded": {
+      "source_sha256": "909cefe94d96d87badce9fee5d24d03a7397f7bd901c00279556ba1dad17663d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why must a valid click outside the retention limit stay out of the current request's negatives?",
+        "answer": "The cap controls which clicks contribute alignment terms. The negative union removes every current click, including one that appears in another request but fell outside the retention cap here.",
+        "example": "Teaching example: A user clicked shoes, a jacket and socks, but only the first two are retained. Socks are still excluded from this request's negatives when another request contributed them."
+      }
+    },
+    "qa/recommendation:gram-rr/separate-positive-denominators-and-temperature": {
+      "source_sha256": "a5f7aa3311396a893dd313e2adb5c28298ee35b63d3a788c13fd54642a0526d6",
+      "reviewed": true,
+      "fields": {
+        "question": "How do alignment and RPA use two retained items in one leaf category?",
+        "answer": "Each item gets its own contrastive denominator containing itself and the shared negatives. RPA also compares each item against those negatives, using untempered cosine gaps.",
+        "example": "Teaching example: Two jackets share one branch. The harder jacket still contributes a separate term even when the easier jacket receives a high score."
+      }
+    },
+    "qa/recommendation:gram-rr/egr-versus-category-branches": {
+      "source_sha256": "4af7a0cfe0d6c601c75c38eee115fe8681ce834725d7f8859f0f07c57ba370b4",
+      "reviewed": true,
+      "fields": {
+        "question": "Both systems use continuous vectors. How do EGR and GRAM-RR differ in supervision and ranking?",
+        "answer": "EGR jointly learns item representations and next-item prediction through a shared encoder. GRAM-RR supervises category branches from retained clicks and gives the ranker the state tied to the candidate's retrieving branch.",
+        "example": "Teaching example: A jacket in an outdoor-equipment search is retrieved primarily by the jacket branch. GRAM-RR can pass that branch's state into ranking of that candidate."
+      }
+    },
+    "qa/recommendation:gram-rr/negative-gap-check-and-empty-exposure": {
+      "source_sha256": "c033e04a29d7059f3fe71fd3209c32591d1affdaba928db7e017c74b82400e23",
+      "reviewed": true,
+      "fields": {
+        "question": "How can small inputs check the contrastive temperature and impression-only requests?",
+        "answer": "Fix one positive and negative cosine gap and change temperature. Only the contrastive term should change. For a no-click request, pass empty embedding maps and verify the retrieval loss is zero.",
+        "example": "Teaching example: Positive cosine is 1 and negative cosine is 0. Lowering temperature from 1 to 0.5 changes alignment from log(1+exp(-1)) to log(1+exp(-2)); RPA stays log(1+exp(-1))."
+      }
+    }
+  }
+}

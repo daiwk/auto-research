@@ -3309,7 +3309,7 @@
     "teacher-and-context": {
       "title": "教师更强仍可能教错：信息、兼容性与成功行为保护",
       "thesis": "教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。",
-      "updated": "2026-12-08",
+      "updated": "2026-12-11",
       "reviewed_papers": [
         "post-training:p2-mopd",
         "post-training:targeted-guidance",
@@ -3370,7 +3370,8 @@
         "post-training:visalloc",
         "post-training:care-opd",
         "post-training:elpsd",
-        "post-training:react-opsd"
+        "post-training:react-opsd",
+        "post-training:cox-opd"
       ],
       "axes": [
         "教师来源：同参数特权视图或独立领域专家",
@@ -3569,6 +3570,14 @@
             "结果、负控与边界",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "post-training:cox-opd",
+          "position": "Cox-OPD 按此前分差累计风险，缩放已采样轨迹的后续词元优势。",
+          "tradeoff": "ReActOPSD 的提示影响教师取分，依赖标记和校验层。Cox-OPD 重用缓存分差，依赖实际长度和显式风险模型。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -3694,6 +3703,14 @@
           "papers": [
             "post-training:react-opsd",
             "post-training:care-opd"
+          ]
+        },
+        {
+          "title": "教师上下文与轨迹信用的改动位置",
+          "body": "ReActOPSD 有条件地重取带局部提示的教师分数。Cox-OPD 保留取分协议，从给定分差和实际长度计算每个更新位置的生存权重。即使同一位置原始分差相同，也可能因前缀不同获得不同信用。对照应该控制教师上下文、采样和训练预算，才能定位具体改动。",
+          "papers": [
+            "post-training:cox-opd",
+            "post-training:react-opsd"
           ]
         }
       ],
@@ -3868,6 +3885,16 @@
           "papers": [
             "post-training:react-opsd",
             "post-training:care-opd"
+          ]
+        },
+        {
+          "id": "dec11-cox-opd-credit-timing",
+          "question": "当前分差相同的两个轨迹，在哪种方法下可因之前分差不同而出现不同信用？",
+          "answer": "Cox-OPD 的当前权重包含此前的风险。ReActOPSD 的条件提示由标记与校验的协议决定。",
+          "example": "两条长度 4 的轨迹在第三个词元分差相同，提高其中一条第二词元的偏差即可降低其第三词元权重。",
+          "papers": [
+            "post-training:cox-opd",
+            "post-training:react-opsd"
           ]
         }
       ],
@@ -4123,6 +4150,18 @@
             "post-training:care-opd": "025f44f8e77f36515a2a5f4ecb169317620ff0ef64bd525fea136846c2a7f8f5"
           },
           "summary": "补入 ReActOPSD 的反思标记提示路由与 Eq.7 数值诊断，对照 CARE-OPD 的后见回放与当前学生重采样。"
+        },
+        {
+          "date": "2026-12-11",
+          "papers": [
+            "post-training:cox-opd",
+            "post-training:react-opsd"
+          ],
+          "summary": "补入已有教师分数的前缀风险加权，对照提示介入教师取分。",
+          "source_revisions": {
+            "post-training:cox-opd": "0e4a763d49448aaa81c1ef412859b7d59b71cda0b7e1926d2199ce517ca81e0d",
+            "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238"
+          }
         }
       ]
     },

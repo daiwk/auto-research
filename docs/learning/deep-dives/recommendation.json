@@ -1560,7 +1560,7 @@
     "generative-retrieval-reasoning": {
       "title": "生成一个物品，先后跨过码本、模型分布与合法目录三道关",
       "thesis": "TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。",
-      "updated": "2026-12-01",
+      "updated": "2026-12-11",
       "axes": [
         "物品表示：离散码、稀疏—稠密级联与LLM继续预训练",
         "学习分布与推理搜索分别改变什么",
@@ -1700,6 +1700,17 @@
             "数据协议与代码映射",
             "结果与负控"
           ]
+        },
+        {
+          "paper": "recommendation:gram-rr",
+          "position": "GRAM-RR 从同一请求的多个点击监督类别锚定状态，检索逐目标对齐和排序复用分支向量。",
+          "tradeoff": "EGR 以共享编码器联合学习原生向量和下一商品预测。GRAM-RR 要处理全目录分支重叠及训练、在线分支来源的不同；RPA 诊断只覆盖检索目标。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式与负例合同",
+            "论文离线与线上效果",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1778,6 +1789,14 @@
           "papers": [
             "recommendation:mt-star",
             "recommendation:tiger"
+          ]
+        },
+        {
+          "title": "连续向量共有，点击目标和分支来源各有约束",
+          "body": "EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围内使用共享骨干。GRAM-RR 的多个类别向量各自对全索引查询，同一 SKU 可被多分支召回，排序读取真正召回该 SKU 的最强分支。每个点击只和共享负例池比较，当前请求的未保留点击也排除。两篇的生产系统级试验回答各自业务问题，不能凭一方收入与另一方 CVR 对连续向量机制排名。",
+          "papers": [
+            "recommendation:gram-rr",
+            "recommendation:egr"
           ]
         }
       ],
@@ -1883,6 +1902,16 @@
             "recommendation:mt-star",
             "recommendation:tiger"
           ]
+        },
+        {
+          "id": "cross-dec11-gram-rr",
+          "question": "类别 token 会把 GRAM-RR 每个分支限制到自己类别的现售商品吗？",
+          "answer": "不会。类别锚点决定不同查询状态，分支各自搜索同一完整索引，重合商品保留最大召回分数和对应分支。类别监督与检索空间约束是不同操作。",
+          "example": "教学例：一捆带外套与徒步配件的商品可由两条意图分支召回。最终保留分数更高的分支，并把该分支状态传给排序。",
+          "papers": [
+            "recommendation:gram-rr",
+            "recommendation:egr"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1953,7 +1982,8 @@
         "recommendation:resid",
         "recommendation:trigen",
         "recommendation:kuairec-v2-protocol",
-        "recommendation:mt-star"
+        "recommendation:mt-star",
+        "recommendation:gram-rr"
       ],
       "updates": [
         {
@@ -2171,6 +2201,22 @@
             "recommendation:mt-star": "53055955411750b37dd8550a25eb92e9d9a379e26a7ca45de161a4fe5db24347",
             "recommendation:tiger": "8baf748cca80fb5364e9dd7280b98de93249f38e0f8f6930149c1c64afee63d5"
           }
+        },
+        {
+          "date": "2026-12-11",
+          "papers": [
+            "recommendation:gram-rr",
+            "recommendation:egr"
+          ],
+          "source_revisions": {
+            "recommendation:gram-rr": "014d8a890da84037f6ff9704448a10a96f8577c26cb659f94246dd49d4c18c89",
+            "recommendation:egr": "7f94902dd3769b73bb0f977937acfdf5e0b523cabd0261d16392bc7ad60d0880"
+          },
+          "english_source_revisions": {
+            "recommendation:gram-rr": "569d649d63f893f8dc3d87d5e46eb9764e9c233a9bd39ccb60ed008452a398e7",
+            "recommendation:egr": "9c9514ced3f14128178eeafde349bb44463bb4240801831e0287ccb8bb3ec614"
+          },
+          "summary": "补入 GRAM-RR 的逐点击双目标损失和真实流量证据，对照 EGR 的共享骨干及下一商品预测，保留业务范围与本地诊断边界。"
         }
       ]
     },

@@ -397,7 +397,8 @@
         "agent-research:r2-tool-redundancy",
         "agent-research:ooas",
         "agent-research:budgeted-submapl",
-        "agent-research:oscp"
+        "agent-research:oscp",
+        "agent-research:in-context-continual-learning"
       ]
     },
     {

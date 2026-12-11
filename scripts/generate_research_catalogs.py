@@ -61,6 +61,7 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "cox-opd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "rtr-davpo": ("奖励、信用与课程", "步骤奖励与信用分配"),
         "self-training-efficiency": ("策略优化", "rollout 预算分配"),
         "react-opsd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
@@ -195,6 +196,7 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "in-context-continual-learning": ("记忆、技能与持续学习", "上下文、状态与分支管理"),
         "oscp": ("Agentic RL 与后训练", "通用轨迹与 credit assignment"),
         "peer-governance": ("评测、安全与可靠性", "安全与权限边界"),
         "mini-frontier-lab": ("评测、安全与可靠性", "证据定位与科学评测"),
@@ -1110,6 +1112,7 @@ def foundation_rows() -> list[dict[str, str]]:
         "musec": ("预训练与数据", "优化器与训练稳定性"),
         "mwop": ("多模态基础模型", "视觉语言适配与高效推理"),
         "oda": ("注意力与长上下文", "KV cache 与上下文压缩"),
+        "anycontrast": ("多模态基础模型", "视觉 token 与跨模态检索"),
         "omni-embed-mini": ("多模态基础模型", "视觉 token 与跨模态检索"),
         "omnikvquant": ("推理与系统效率", "量化"),
         "r4t": ("推理与系统效率", "生成式检索与结构化决策"),

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/agent-research/agent-policy-learning/comparison/agent-research:in-context-continual-learning": {
+      "source_sha256": "53ee677f4988ec4f4819ecb33c5d96bc4817d2eb1da7ce09e7be0bc44b8f45de",
+      "reviewed": true,
+      "fields": {
+        "position": "Paired passive-game action traces isolate cue quality, pre-change history, and segment learning against a change-informed Bayes reference.",
+        "tradeoff": "HarnessBandit changes which harness receives training budget. The regret calculation measures already-seen decisions under matched conditions. Scheduling needs training progress and transfer signals."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/analysis/9": {
+      "source_sha256": "88474f413e904865b523bf2fb808a698bddb2dc35f825c0edc6431a038f84acd",
+      "reviewed": true,
+      "fields": {
+        "title": "Diagnosing adaptation errors and selecting a training harness",
+        "body": "Holding the game and cue timing fixed lets Oracle and Fresh isolate the effect of pre-change history on expected regret. HarnessBandit faces a different intervention point: choose an outer-loop training arm, observe progress and transfer, and allocate future compute from that feedback. Editing the context in a paired evaluation can suggest an adaptation issue to investigate, but it provides no estimate of what a training batch will fix."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/question/cross-dec11-in-context-continual-learning": {
+      "source_sha256": "3e6dd99054ee89462ae732a6c01d44ca094e0c21617ca94eeeb22720a91f93ac",
+      "reviewed": true,
+      "fields": {
+        "question": "What questions do HarnessBandit scheduling and paired-trace regret decomposition answer?",
+        "answer": "HarnessBandit uses feedback to allocate training budget among harnesses. Paired-trace decomposition localizes adaptation errors on a shared environment using different history conditions.",
+        "example": "Teaching example: comparing Oracle with Fresh while keeping the cue fixed probes the effect of old history. Allocating the next training batch still requires training progress and transfer evidence."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/update/2026-12-11/8": {
+      "source_sha256": "616673bf3778b676ce1369dc1a483180764bfcc9eb12cb70bfb2c585d3998be8",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the delayed-cue paired-trace decomposition and distinguish it from the evidence needed to allocate training across harnesses."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/comparison/foundation-models:anycontrast": {
+      "source_sha256": "c50ae4f364cf8dc01179435db96102212c6766e7080288bf65461d462e962235",
+      "reviewed": true,
+      "fields": {
+        "position": "AnyContrast supervises task-specific candidate rankings with one encoder. Omni-Embed-Mini uses dense descriptions to set target locations in a frozen text geometry.",
+        "tradeoff": "Distillation depends on description coverage and teacher representations. The contrastive objective depends on candidate eligibility, masks and the comparison task. Each needs independent multimodal evaluation to establish transfer."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/analysis/17": {
+      "source_sha256": "7ffc4c352b60515a80faa566f59acc12d11a450a4acee6be37940bf2f1d714ef",
+      "reviewed": true,
+      "fields": {
+        "title": "Test teacher geometry and candidate supervision independently",
+        "body": "Omni-Embed-Mini uses dense description embeddings as cosine-distillation targets, so changing a description can move its target. AnyContrast's forward objective changes with its denominator even if every embedding stays fixed. Changing candidates while holding embeddings fixed tests denominator logic. Changing teacher descriptions while holding candidates fixed can test target alignment. These interventions answer different questions and need separate offline tasks to establish gains."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/question/cross-dec11-anycontrast-candidate-versus-teacher": {
+      "source_sha256": "b958932630ea92a9a114dea3ebf6dc57aa6bb7ff91d903cf457bf72c82d796da",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a lower classification loss establish closer alignment to the teacher?",
+        "answer": "Candidate multiplicity can change the classification loss. Inspect retained indices and compare similarities with a fixed denominator. Measure media-to-teacher distance separately.",
+        "example": "Teaching example. Keeping one dog-class candidate instead of two can lower the loss while every media and description embedding stays identical."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/update/2026-12-11/16": {
+      "source_sha256": "ddcf75a4e81ea3343e5de8a091cead1bc98817a37f85dcb12a38323975c708bd",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added AnyContrast to compare task-specific candidate denominators with Omni-Embed-Mini's description teacher. The CPU L1 diagnostic covers fixed-embedding forward objectives and CoSENT. Complete experiments were deferred for cost."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/comparison/recommendation:gram-rr": {
+      "source_sha256": "b2d0ae36656f5a9c9b6b1be3652d2c9ed229d4344fab9c8a9d84c8c54551c002",
+      "reviewed": true,
+      "fields": {
+        "position": "GRAM-RR supervises category-anchored states from multiple clicks in one request. Per-target retrieval alignment and candidate ranking consume branch vectors.",
+        "tradeoff": "EGR uses a shared encoder and jointly learns native vectors and next-item prediction. GRAM-RR handles overlapping retrieval and differing training versus serving branch provenance. RPA diagnostics cover the retrieval objective alone."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/analysis/9": {
+      "source_sha256": "ac1a928339f1fa5efff7bc38cbf45a6d8054a2e727c0bb349682b97cc1648647",
+      "reviewed": true,
+      "fields": {
+        "title": "Continuous vectors with different click supervision and branch provenance",
+        "body": "EGR jointly learns item vectors and next-item prediction using a shared encoder within its Snap DPA evaluation. Each GRAM-RR category vector searches the full index. An SKU may appear in several branches, and ranking reads the strongest branch that actually retrieved it. Each retained click competes against shared negatives, excluding even unretained current clicks. Production trials answer separate business questions. Cross-study revenue and CVR changes do not rank the continuous-vector mechanisms."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/question/cross-dec11-gram-rr": {
+      "source_sha256": "b6e1661c82047794f856c7acb0327e664b88a70681f40499a85a0069748d5f6d",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a category token restrict a GRAM-RR branch to selling items from its own category?",
+        "answer": "No. The category anchor sets a query state. Every branch searches the same full index, and overlapping items keep their highest retrieval score and corresponding branch. Category supervision and catalog filtering are different operations.",
+        "example": "Teaching example: A jacket and hiking-accessory bundle might be retrieved by two branches. The higher-scoring branch is retained and its state is sent to the ranker."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/update/2026-12-11/8": {
+      "source_sha256": "5bd2f5e9966b52b58bd905956e0c70ee071b587bfdf11a37a199703bf103ae23",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add GRAM-RR's per-click two-part retrieval loss and production evidence, contrasting EGR's shared encoder and next-item objective while preserving business scope and diagnostic limits."
+      }
+    },
+    "dive/post-training/teacher-and-context/comparison/post-training:cox-opd": {
+      "source_sha256": "77db7d57459afe4875238ab8144739203a095d5fb759bef552ecbbaa939f3cba",
+      "reviewed": true,
+      "fields": {
+        "position": "Cox-OPD accumulates risk from earlier log ratios and scales later advantages on a sampled rollout.",
+        "tradeoff": "ReActOPSD changes teacher scoring through hints that depend on marker validation. Cox-OPD reuses cached scores with the realized length and an explicit hazard model."
+      }
+    },
+    "dive/post-training/teacher-and-context/analysis/15": {
+      "source_sha256": "04e72ed355a0683a7e307efe0776f3d22f5cd7f691a2b56cfae174aee0fd4454",
+      "reviewed": true,
+      "fields": {
+        "title": "Where teacher context and trajectory credit enter",
+        "body": "ReActOPSD conditionally scores with a local hint. Cox-OPD keeps the scoring protocol and computes per-position survival from supplied log ratios and realized lengths. Identical log ratios at the current token can yield different credit when the prefixes differ. Control teacher context, sampling and training budget in comparisons to isolate the change."
+      }
+    },
+    "dive/post-training/teacher-and-context/question/dec11-cox-opd-credit-timing": {
+      "source_sha256": "1a53f7d993237122f5ad299e2151a0060a1de61d5d722663343e3857982675d2",
+      "reviewed": true,
+      "fields": {
+        "question": "Which method can assign different credit to identical current scores when earlier scores differ?",
+        "answer": "Cox-OPD's current weight includes earlier risk. In ReActOPSD the marker and validation protocol determines whether hint conditioning applies.",
+        "example": "Two four-token rollouts share the same third-token score. A larger second-token deviation can lower the weight on the third token in one rollout."
+      }
+    },
+    "dive/post-training/teacher-and-context/update/2026-12-11/13": {
+      "source_sha256": "76b9d05c0617e4244658f26c6e5a06596fa7d0a340f2977d5573a8b6c5eae681",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add historical hazard weighting of cached teacher scores and compare it with hint-based teacher scoring."
+      }
+    }
+  }
+}
