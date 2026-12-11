@@ -1,0 +1,91 @@
+{
+  "papers": {
+    "post-training:cox-opd": {
+      "questions": [
+        {
+          "id": "latent-matching-life",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-11",
+          "question": "教师每步都能取分，为什么还建模匹配寿命？",
+          "answer": "后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。",
+          "example": "两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。"
+        },
+        {
+          "id": "exclusive-prefix-hazard",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-11",
+          "question": "当前位置偏差改变哪个词元的权重？",
+          "answer": "它只进入以后位置的累计风险，因为前缀和使用严格小于当前位置的索引。",
+          "example": "三词元轨迹中提高第二个词元的分差，第二个权重相同，第三个权重可下降。改末词元不改任何权重。"
+        },
+        {
+          "id": "context-versus-hazard",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-11",
+          "question": "ReActOPSD 何时需要不同的教师取分，Cox-OPD 何时重分配现有信用？",
+          "answer": "ReActOPSD 在自生成标记经检查后给教师增加提示。Cox-OPD 根据既有缓存分差调节同一轨迹后续词元的信用。",
+          "example": "一个标记后的局部提示能改变教师对当前动作的概率。提高上一词元的偏差则可降低 Cox-OPD 当前权重。"
+        },
+        {
+          "id": "zero-beta-is-prior",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-11",
+          "question": "把 beta 设为零会恢复单位权重吗？",
+          "answer": "beta 为零消去内容增幅，保留深度基线。只有人为令全部风险为零才得到单位权重。",
+          "example": "实际长度 2、形状 2 时，两个权重是 1 和 3/4。长度 1 时该和为空，权重为 1。"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/post-training:cox-opd/latent-matching-life": {
+      "source_sha256": "c8107f5619c4064381d870458c15dcbf8c39c06e3976320cbc338197d6941dfc",
+      "reviewed": true,
+      "fields": {
+        "question": "Why model a matching lifetime if teacher scores remain available at each step?",
+        "answer": "Scores remain available after a deviation, but their usefulness may change. A lifetime model expresses that uncertainty as continuous weights.",
+        "example": "Two trajectories of the same length can have different deviations at step 2 and therefore different weights at step 3. Both trajectories are still generated fully."
+      }
+    },
+    "qa/post-training:cox-opd/exclusive-prefix-hazard": {
+      "source_sha256": "6d9459755f1f18174d32a08434fe7fa24905c0b694d1c8928b3a36706f3f14df",
+      "reviewed": true,
+      "fields": {
+        "question": "Which weights are affected by the current token's deviation?",
+        "answer": "It enters cumulative hazard only at subsequent positions because the prefix sum uses strictly earlier indices.",
+        "example": "For three tokens, increasing the second deviation can lower weight three while leaving weight two fixed. Changing the final deviation leaves every weight fixed."
+      }
+    },
+    "qa/post-training:cox-opd/context-versus-hazard": {
+      "source_sha256": "8b037466b05d4e8a5fddeff8e838faf307e75753a5d3e7b677a10fea9b95b838",
+      "reviewed": true,
+      "fields": {
+        "question": "When does ReActOPSD change teacher scoring, and when does Cox-OPD reallocate credit?",
+        "answer": "ReActOPSD adds a hint after a generated marker passes validation. Cox-OPD uses cached log ratios to adjust credit at later tokens of the same rollout.",
+        "example": "A validated hint can change the teacher probability on the current action. A higher deviation on the previous token can lower the current Cox-OPD weight."
+      }
+    },
+    "qa/post-training:cox-opd/zero-beta-is-prior": {
+      "source_sha256": "e102618e388d510a061b71a4d383744eb1357edc6cb5e38d15b022637fab06ce",
+      "reviewed": true,
+      "fields": {
+        "question": "Does setting beta to zero recover unit weights?",
+        "answer": "Zero beta removes deviation scaling and retains the depth prior. Unit weights require setting all hazards to zero.",
+        "example": "For realized length 2 and shape 2 the weights are 1 and 3/4. For length 1 the sum is empty and the only weight is 1."
+      }
+    }
+  }
+}

@@ -4,20 +4,24 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1378 entries from the shared research manifest. English write-ups available: 1378.
+The catalog lists 1382 entries from the shared research manifest. English write-ups available: 1382.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 360 catalog entries, 360 English write-ups
-- [Foundation models](foundation-models.md): 293 catalog entries, 293 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 361 catalog entries, 361 English write-ups
+- [Foundation models](foundation-models.md): 294 catalog entries, 294 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
-- [LLM post-training](post-training.md): 317 catalog entries, 317 English write-ups
-- [Agents](agent-research.md): 355 catalog entries, 355 English write-ups
+- [LLM post-training](post-training.md): 318 catalog entries, 318 English write-ups
+- [Agents](agent-research.md): 356 catalog entries, 356 English write-ups
 
 ## Read in English
 
+- [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../agent-research/2612.16519-in-context-continual-learning/README-en.md)
 - [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../agent-research/2612.13675-oscp/README-en.md)
+- [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../post-training/2612.12553-cox-opd/README-en.md)
+- [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../recommendation-components/2612.12974-gram-rr/README-en.md)
+- [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../foundation-models/2612.11604-anycontrast/README-en.md)
 - [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../post-training/2612.10086-self-training-efficiency/README-en.md)
 - [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../../post-training/2612.09450-rtr-davpo/README-en.md)
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../agent-research/mini-frontier-lab/README-en.md)

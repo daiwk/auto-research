@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../foundation-models/2612.11604-anycontrast/README.md)（`anycontrast`）：AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。[§3、图 2](https://arxiv.org/html/2612.11604v1#S3)
 - 2026-12 · [GazeWAM: Intent-Aware Egocentric World Action Models](../../foundation-models/2612.06653-gazewam/README.md)（`gazewam`）：过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。[§3、图 2](https://arxiv.org/html/2612.06653v1#S3)
 - 2026-12 · [Predicting Final Model Behavior with Function Coordinates is Feasible](../../foundation-models/2612.07984-function-coordinate-forecast/README.md)（`function-coordinate-forecast`）：论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。
 - 2026-12 · [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README.md)（`grid-masked-decoding`）：掩码扩散语言模型可以在一轮中提交多个位置。两处即使没有 direct attention 边，也可能通过其他未提交位置彼此依赖。GRID 沿用 DAWN 的末四层与多头注意力汇总、attention sink 过滤和按置信度贪心选位，用去噪图的有效电阻衡量多跳联系。原文图只保留当前掩码位置，提示词和已提交 token 只在模型前向时影响边权。

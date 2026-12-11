@@ -5,7 +5,7 @@
     "alignment-interfaces": {
       "title": "多模态对齐到底对齐什么：向量、视觉接口还是证据依赖",
       "thesis": "CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。",
-      "updated": "2026-12-01",
+      "updated": "2026-12-11",
       "reviewed_papers": [
         "foundation-models:blip2",
         "foundation-models:clip",
@@ -40,7 +40,8 @@
         "foundation-models:cascadejepa",
         "multimodal-models:sears",
         "multimodal-models:weakness-targeted-rwr",
-        "multimodal-models:ameli"
+        "multimodal-models:ameli",
+        "foundation-models:anycontrast"
       ],
       "axes": [
         "输出对象：检索向量、视觉token、生成回答、reward",
@@ -262,6 +263,15 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:anycontrast",
+          "position": "AnyContrast 在同一编码器上按任务监督候选排序。Omni-Embed-Mini 用稠密描述确定媒体在冻结文本几何里的目标。",
+          "tradeoff": "教师蒸馏的核查依赖描述覆盖和教师表示。对比损失的核查依赖候选定义、屏蔽规则和比较任务。两种机制都需独立的跨模态评测才能判断迁移。",
+          "sections": [
+            "核心公式",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -403,6 +413,14 @@
           "papers": [
             "multimodal-models:ameli",
             "foundation-models:clip"
+          ]
+        },
+        {
+          "title": "把教师几何与候选监督作为两项检查",
+          "body": "Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述会移动目标位置。AnyContrast 的前向对比项在向量保持不变时仍随候选集合变化。固定向量改变候选可检验分母，固定候选更换教师描述可检验目标对齐。两种干预回答不同问题，需要各自的离线任务来验证收益。",
+          "papers": [
+            "foundation-models:anycontrast",
+            "foundation-models:omni-embed-mini"
           ]
         }
       ],
@@ -587,6 +605,16 @@
           "papers": [
             "multimodal-models:ameli",
             "foundation-models:clip"
+          ]
+        },
+        {
+          "id": "cross-dec11-anycontrast-candidate-versus-teacher",
+          "question": "分类损失变小，是否说明媒体更贴近文本教师？",
+          "answer": "分类损失还受候选数量影响。检查保留索引并在固定分母下比较相似度。教师对齐单独测媒体到描述教师的距离。",
+          "example": "教学例：保留一个而非两个“犬”类候选就可能降低分类损失；所有媒体和描述向量仍可完全相同。",
+          "papers": [
+            "foundation-models:anycontrast",
+            "foundation-models:omni-embed-mini"
           ]
         }
       ],
@@ -814,6 +842,22 @@
             "foundation-models:clip": "9a8c03405713d34f4c7af432f78e05830369fa6b5e331a67a6d540983a205fa1"
           },
           "summary": "CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 本轮仅固定版本文献审查，无执行代码。完整实验高成本终态不复现（审查 DONE），不自动重试。"
+        },
+        {
+          "date": "2026-12-11",
+          "papers": [
+            "foundation-models:anycontrast",
+            "foundation-models:omni-embed-mini"
+          ],
+          "source_revisions": {
+            "foundation-models:anycontrast": "bd611dd92dca31b1095727046ea3758a5e0bc26e2a37ca7539d426dc1ed1de06",
+            "foundation-models:omni-embed-mini": "ec1120aa41f9a5220e1c81153293a81793cfdbd0f9865bf3763acde7f5dffe7e"
+          },
+          "english_source_revisions": {
+            "foundation-models:anycontrast": "b8ea6f43fa6f76042c289c3eea01602cf9acce2c467dadc2fa11e4cf36925ec1",
+            "foundation-models:omni-embed-mini": "043798018d72e0f8649103bf48812105215f56d57b9f6685d3078dc7f64a4102"
+          },
+          "summary": "加入 AnyContrast，比较任务候选分母与 Omni-Embed-Mini 的描述教师。固定向量前向和 CoSENT 已做 CPU L1 诊断，完整实验成本过高不复现。"
         }
       ]
     },

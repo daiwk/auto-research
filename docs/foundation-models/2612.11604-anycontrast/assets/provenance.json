@@ -1,0 +1,16 @@
+{
+  "paper_url": "https://arxiv.org/html/2612.11604v1#S3.F3",
+  "html_sha256": "735ee11a2f850d458f16d77741b720743e05cab535c5da7de50d21bee8bec88b",
+  "figure": "Figure 3",
+  "source_image_url": "https://arxiv.org/html/2612.11604v1/fig_taskdep.svg",
+  "source_image_sha256": "4e832d2225391126305067f5736fc0d8601df85ca0b42d9e9f534b1eaa7635b9",
+  "asset": "paper-figure-01.png",
+  "asset_sha256": "7694e22236a97dfbfba80ca1f5111d76f492beb243631bbe4f01817844a8eef3",
+  "asset_pixels": [
+    1200,
+    626
+  ],
+  "includes_caption": false,
+  "render_method": "Rasterized the author's SVG at 1,200 px wide with rsvg-convert, preserving its aspect ratio.",
+  "license": "CC BY 4.0"
+}

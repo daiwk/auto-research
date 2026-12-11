@@ -69,9 +69,221 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5522 个问题 · 1378 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5538 个问题 · 1382 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？ HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。 教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0a358ecacc846424">HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-0a358ecacc846424">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 为何先在整数十分位筛配置，再用移位后的对数似然归一化？ 整数收益差保留恰好等于 0.2 的配置。观测很多时直接相乘会下溢，减掉最大对数似然只去掉公共因子，保持后验比值。 教学例：概率 $(0.1,0.3,0.6)$ 对应收益 $(0.3,-0.5,0.2)$，最高与次高只差 0.1，须排除。先验支持剩下 27 个配置。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-27936b2915cbceca">为何先在整数十分位筛配置，再用移位后的对数似然归一化？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>整数收益差保留恰好等于 0.2 的配置。观测很多时直接相乘会下溢，减掉最大对数似然只去掉公共因子，保持后验比值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：概率 $(0.1,0.3,0.6)$ 对应收益 $(0.3,-0.5,0.2)$，最高与次高只差 0.1，须排除。先验支持剩下 27 个配置。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-27936b2915cbceca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 切换时为什么给 O 和 F 相同的迟到提示？ O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。 教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-in-context-continual-learning-d2d68d23" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-dac318e3e05308b8">切换时为什么给 O 和 F 相同的迟到提示？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-dac318e3e05308b8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 逐轮最大收益和分段贝叶斯参考 $B^*$ 在分解中各做什么？ 逐轮最大值用真实期望收益定义每个动作的伪遗憾。$B^*$ 按当前段已观测信息决策，其累计遗憾是待减的基准。三个相邻差分保留符号后正好相加成总差。 教学例：四个遗憾 $R_S,R_O,R_F,R_{B^*}$ 为 3、2、2.5、1。三项为 1、−0.5、1.5，总差为 2。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-0cf854afc160685c">逐轮最大收益和分段贝叶斯参考 $B^*$ 在分解中各做什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Ain-context-continual-learning">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · Google DeepMind; University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>逐轮最大值用真实期望收益定义每个动作的伪遗憾。$B^*$ 按当前段已观测信息决策，其累计遗憾是待减的基准。三个相邻差分保留符号后正好相加成总差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：四个遗憾 $R_S,R_O,R_F,R_{B^*}$ 为 3、2、2.5、1。三项为 1、−0.5、1.5，总差为 2。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-0cf854afc160685c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 超过保留上限的一次有效点击为什么也不能进当前请求负例？ 保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。 教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<span id="paper-recommendation-gram-rr-7dcc4515" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ae3b0ea66eb02846">超过保留上限的一次有效点击为什么也不能进当前请求负例？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与负例合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-ae3b0ea66eb02846">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？ 每个商品与同一分支及同一负例池独立算对比项，分母含它自己与负例。RPA 也逐商品比较负例，但直接用未经温度缩放的余弦差。 教学例：两件夹克共用衣服分支。较难匹配的夹克仍有自己的损失，不能被另一件夹克的高分抵消。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a568c716dcc0b615">同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个商品与同一分支及同一负例池独立算对比项，分母含它自己与负例。RPA 也逐商品比较负例，但直接用未经温度缩放的余弦差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两件夹克共用衣服分支。较难匹配的夹克仍有自己的损失，不能被另一件夹克的高分抵消。</p>
+<p class="ar-learning-sources">依据：核心公式与负例合同、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-a568c716dcc0b615">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 怎样用极小输入同时检验对比温度和纯曝光请求？ 固定一个目标和负例的余弦差，改变温度应仅改变对比项。另传一个有曝光但无点击的请求，即使向量映射为空也应得到零检索损失。 教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-37eb654626db4700">怎样用极小输入同时检验对比温度和纯曝光请求？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定一个目标和负例的余弦差，改变温度应仅改变对比项。另传一个有曝光但无点击的请求，即使向量映射为空也应得到零检索损失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-37eb654626db4700">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？ EGR 用共享编码骨干联合学习商品表征与下一商品预测。GRAM-RR 根据当前请求多个保留点击学习类别分支，并给排序器传递实际召回该商品的分支状态。 教学例：搜索户外装备时，某件外套主要由外套分支召回。GRAM-RR 可以把该分支的状态输入该候选的排序。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-9895de41bb2ff578">EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>EGR 用共享编码骨干联合学习商品表征与下一商品预测。GRAM-RR 根据当前请求多个保留点击学习类别分支，并给排序器传递实际召回该商品的分支状态。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：搜索户外装备时，某件外套主要由外套分支召回。GRAM-RR 可以把该分支的状态输入该候选的排序。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-9895de41bb2ff578">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 把 beta 设为零会恢复单位权重吗？ beta 为零消去内容增幅，保留深度基线。只有人为令全部风险为零才得到单位权重。 实际长度 2、形状 2 时，两个权重是 1 和 3/4。长度 1 时该和为空，权重为 1。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b8a718c8844bed58">把 beta 设为零会恢复单位权重吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>beta 为零消去内容增幅，保留深度基线。只有人为令全部风险为零才得到单位权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>实际长度 2、形状 2 时，两个权重是 1 和 3/4。长度 1 时该和为空，权重为 1。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-b8a718c8844bed58">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 教师每步都能取分，为什么还建模匹配寿命？ 后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。 两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-cox-opd-3751c55d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8185d96424f09822">教师每步都能取分，为什么还建模匹配寿命？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-8185d96424f09822">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 当前位置偏差改变哪个词元的权重？ 它只进入以后位置的累计风险，因为前缀和使用严格小于当前位置的索引。 三词元轨迹中提高第二个词元的分差，第二个权重相同，第三个权重可下降。改末词元不改任何权重。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-febd5a5e48c8d3e0">当前位置偏差改变哪个词元的权重？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它只进入以后位置的累计风险，因为前缀和使用严格小于当前位置的索引。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三词元轨迹中提高第二个词元的分差，第二个权重相同，第三个权重可下降。改末词元不改任何权重。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-febd5a5e48c8d3e0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 ReActOPSD 何时需要不同的教师取分，Cox-OPD 何时重分配现有信用？ ReActOPSD 在自生成标记经检查后给教师增加提示。Cox-OPD 根据既有缓存分差调节同一轨迹后续词元的信用。 一个标记后的局部提示能改变教师对当前动作的概率。提高上一词元的偏差则可降低 Cox-OPD 当前权重。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0510506f499f98b5">ReActOPSD 何时需要不同的教师取分，Cox-OPD 何时重分配现有信用？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ReActOPSD 在自生成标记经检查后给教师增加提示。Cox-OPD 根据既有缓存分差调节同一轨迹后续词元的信用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个标记后的局部提示能改变教师对当前动作的概率。提高上一词元的偏差则可降低 Cox-OPD 当前权重。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-0510506f499f98b5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 为什么 AnyContrast 一次只从一个任务取样？ 每个批次共用一种标签结构和分母规则。开放检索使用过滤后的批内和显式负例，分类按类别去重，列出选项的题目只使用本题选项。 教学例：两道分类题都以“猫”为答案，另一行的“猫”不应被当成错项。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-foundation-models-anycontrast-0b97da72" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c49f8ba44ffba8cd">为什么 AnyContrast 一次只从一个任务取样？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个批次共用一种标签结构和分母规则。开放检索使用过滤后的批内和显式负例，分类按类别去重，列出选项的题目只使用本题选项。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两道分类题都以“猫”为答案，另一行的“猫”不应被当成错项。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-c49f8ba44ffba8cd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 开放检索的 margin 与等级任务的 CoSENT 各看什么？ margin 将过强的潜在假负例移出分母，数据集明确标错的显式候选可保留。CoSENT 比较严格有序的等级对，低等级样本得分越高，罚得越多。 教学例：正例余弦 0.6，挖掘项为 0.8，开放检索可屏蔽该项。等级监督中若低等级分数为 0.8、高等级仅 0.6，这一对恰好会令损失增大。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-59f1e1626da930cf">开放检索的 margin 与等级任务的 CoSENT 各看什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>margin 将过强的潜在假负例移出分母，数据集明确标错的显式候选可保留。CoSENT 比较严格有序的等级对，低等级样本得分越高，罚得越多。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：正例余弦 0.6，挖掘项为 0.8，开放检索可屏蔽该项。等级监督中若低等级分数为 0.8、高等级仅 0.6，这一对恰好会令损失增大。</p>
+<p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-59f1e1626da930cf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 实现开放池时怎样自查近重复候选和人工标错项？ 输入预归一化向量、任务 ID 规则和训练步数，读取保留索引。比较第 999 步与 1,000 步，并检查数据集明确标错的显式候选是否穿过近重复和 margin 过滤。 教学例：把一个余弦超过阈值的候选提交两次，使用不同 ID。只有标为已知错项的版本应在激活近重复过滤后保留。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-77277b6b9826ff92">实现开放池时怎样自查近重复候选和人工标错项？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>输入预归一化向量、任务 ID 规则和训练步数，读取保留索引。比较第 999 步与 1,000 步，并检查数据集明确标错的显式候选是否穿过近重复和 margin 过滤。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：把一个余弦超过阈值的候选提交两次，使用不同 ID。只有标为已知错项的版本应在激活近重复过滤后保留。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-77277b6b9826ff92">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 AnyContrast 和 Omni-Embed-Mini 的教学对照分别要观察什么？ AnyContrast 要观察分母保留了哪些候选以及目标排序。Omni-Embed-Mini 要观察媒体向量是否接近冻结文本编码器生成的描述向量。 教学例：图片向量紧贴教师描述，加入同类标签复制项却会改变未去重的分类分母。两项检查可以得出不同结果。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b1dbf1c97a6315b6">AnyContrast 和 Omni-Embed-Mini 的教学对照分别要观察什么？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Aanycontrast">AnyContrast: Representing Anything with General-Purpose Contrastive Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Central Florida</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>AnyContrast 要观察分母保留了哪些候选以及目标排序。Omni-Embed-Mini 要观察媒体向量是否接近冻结文本编码器生成的描述向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：图片向量紧贴教师描述，加入同类标签复制项却会改变未去重的分类分母。两项检查可以得出不同结果。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.11604v1">原论文</a> · <a href="../../foundation-models/2612.11604-anycontrast/">实现解读</a> · <a href="#qa-b1dbf1c97a6315b6">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 怎样避免一条长成功轨迹的多个前缀被误计成多个组成功？ 先在合格候选池内按组对父轨迹 ID 去重，得到 Eq.9 的每组成功轨迹数。组倒数权重再按所有合格候选前缀的平均值归一。 教学例：同组的三个前缀来自轨迹 x、x、y，组成功数是 2。另一组一个前缀来自 z，组成功数是 1，候选权重分别为 0.8 和 1.6。 2026-12-09">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <p class="ar-learning-level">核心机制</p>

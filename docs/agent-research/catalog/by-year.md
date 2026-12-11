@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../2612.16519-in-context-continual-learning/README.md)（`in-context-continual-learning`）：环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。
 - 2026-12 · [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../2612.13675-oscp/README.md)（`oscp`）：轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。
 - 2026-12 · [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../mini-frontier-lab/README.md)（`mini-frontier-lab`）：基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。
 - 2026-12 · [AI Agents Can Self-Govern](../2612.07908-peer-governance/README.md)（`peer-governance`）：论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。

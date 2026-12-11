@@ -7,7 +7,7 @@ hide:
 
 # 教师与纠错：额外信息何时能帮到学生
 
-[LLM 后训练](index.md) / 240 个问题 · 60 篇论文
+[LLM 后训练](index.md) / 244 个问题 · 61 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 教师每步都能取分，为什么还建模匹配寿命？ 后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。 两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-cox-opd-3751c55d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8185d96424f09822">教师每步都能取分，为什么还建模匹配寿命？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-8185d96424f09822">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 当前位置偏差改变哪个词元的权重？ 它只进入以后位置的累计风险，因为前缀和使用严格小于当前位置的索引。 三词元轨迹中提高第二个词元的分差，第二个权重相同，第三个权重可下降。改末词元不改任何权重。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-febd5a5e48c8d3e0">当前位置偏差改变哪个词元的权重？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它只进入以后位置的累计风险，因为前缀和使用严格小于当前位置的索引。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三词元轨迹中提高第二个词元的分差，第二个权重相同，第三个权重可下降。改末词元不改任何权重。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-febd5a5e48c8d3e0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 ReActOPSD 何时需要不同的教师取分，Cox-OPD 何时重分配现有信用？ ReActOPSD 在自生成标记经检查后给教师增加提示。Cox-OPD 根据既有缓存分差调节同一轨迹后续词元的信用。 一个标记后的局部提示能改变教师对当前动作的概率。提高上一词元的偏差则可降低 Cox-OPD 当前权重。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0510506f499f98b5">ReActOPSD 何时需要不同的教师取分，Cox-OPD 何时重分配现有信用？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ReActOPSD 在自生成标记经检查后给教师增加提示。Cox-OPD 根据既有缓存分差调节同一轨迹后续词元的信用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个标记后的局部提示能改变教师对当前动作的概率。提高上一词元的偏差则可降低 Cox-OPD 当前权重。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-0510506f499f98b5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 把 beta 设为零会恢复单位权重吗？ beta 为零消去内容增幅，保留深度基线。只有人为令全部风险为零才得到单位权重。 实际长度 2、形状 2 时，两个权重是 1 和 3/4。长度 1 时该和为空，权重为 1。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b8a718c8844bed58">把 beta 设为零会恢复单位权重吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acox-opd">Match While Alive: A Survival View of On-Policy Trajectory Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · University of Texas at Austin</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>beta 为零消去内容增幅，保留深度基线。只有人为令全部风险为零才得到单位权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>实际长度 2、形状 2 时，两个权重是 1 和 3/4。长度 1 时该和为空，权重为 1。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12553v2">原论文</a> · <a href="../../../../post-training/2612.12553-cox-opd/">实现解读</a> · <a href="#qa-b8a718c8844bed58">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:react-opsd" data-paper-title="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation LLM 后训练 Beijing University of Posts and Telecommunications 2026-12-04 学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。ReActOPSD 保留已经生成的推理，先用带标签的动作后缀训练模型选择何时生成并学习后续动作。第二阶段由学生自主完成互动。事后，仅当该响应已生成反思标记且提示通过格式和命令合法性检查时，才把局部后见提示加入教师上下文。静态技能一直可供教师使用。学生采样与测试均从原互动上下文出发。 完整模型训练成本过高，不复现（审查 DONE）。本地复现为 CPU L1。执行互动后的教师提示路由，以及在给定对齐 token 分数上的置信门损失。完整模型训练成本过高，不复现（审查 DONE）。route_local_hints 接收已采样的响应 token ID 与调用方完成合法性检查的提示，未生成或无效提示记为 None。输出仅表示是否给教师加入局部提示，原动作和学生上下文由调用方保留。sampled_token_distillation 接收同形状的教师分数、学生分数和布尔面罩，执行 Eq. (7)。返回有符号损失、置信门权重和对学生对数概率的显式梯度。  教师与上下文 教师上下文与输入变换 LLM 后训练 教师与纠错：额外信息何时能帮到学生 学生和教师都看到同一段错误推理时，教师为什么可能无法纠正下一步动作？ 共享的已生成前缀可以同时把双方推向同一个错误动作，使教师对已采样动作的置信度和学生很接近。ReActOPSD 学习在保留推理时发出反思标记，由后续动作和提示补充纠错信号。 教学例：机器人误以为要先找钥匙。它可以保留原推理文本，但以反思标记改为直接尝试打开柜门。 2026-12-08">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
 <span id="paper-post-training-react-opsd-2377822e" class="ar-learning-paper-anchor"></span>

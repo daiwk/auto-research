@@ -4248,6 +4248,17 @@
             "结果、负控与边界",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:in-context-continual-learning",
+          "position": "通过同局四条动作轨迹比较提示质量、切换前历史及段内学习差距，参考策略与 F 共享迟一轮的真实提示。",
+          "tradeoff": "HarnessBandit 决定哪个 harness 得到下一笔训练预算。配对遗憾用匹配条件测已发生的决策，训练调度仍需要进度和迁移信号。",
+          "sections": [
+            "背景与主要改动",
+            "核心公式",
+            "结果、负控与边界",
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -4323,6 +4334,14 @@
           "papers": [
             "agent-research:oscp",
             "agent-research:state2state"
+          ]
+        },
+        {
+          "title": "诊断适应误差与选择训练 harness",
+          "body": "O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期望遗憾的变化。HarnessBandit 的干预在更外层。它选择一个训练臂，观察进度和迁移，再据此分配后续算力。配对评测中的历史干预可以帮助定位待查问题，单次训练的收益需用训练反馈验证。",
+          "papers": [
+            "agent-research:in-context-continual-learning",
+            "agent-research:harness-bandit"
           ]
         }
       ],
@@ -4428,9 +4447,19 @@
             "agent-research:oscp",
             "agent-research:state2state"
           ]
+        },
+        {
+          "id": "cross-dec11-in-context-continual-learning",
+          "question": "HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？",
+          "answer": "HarnessBandit 用训练反馈决定给哪个 harness 更多预算。配对轨迹分解用共同的环境收益和不同历史条件定位当前的适应误差。",
+          "example": "教学例：在 O 与 F 条件下保留同一个切换提示可以测旧历史影响。若要据此决定扩哪条训练管线，还需要该管线的训练收益与迁移数据。",
+          "papers": [
+            "agent-research:in-context-continual-learning",
+            "agent-research:harness-bandit"
+          ]
         }
       ],
-      "updated": "2026-12-09",
+      "updated": "2026-12-11",
       "reviewed_papers": [
         "agent-research:frontier-opd",
         "agent-research:asteroid",
@@ -4491,7 +4520,8 @@
         "agent-research:r2-tool-redundancy",
         "agent-research:ooas",
         "agent-research:budgeted-submapl",
-        "agent-research:oscp"
+        "agent-research:oscp",
+        "agent-research:in-context-continual-learning"
       ],
       "updates": [
         {
@@ -4695,6 +4725,22 @@
             "agent-research:state2state": "e39e2233292bbb861db69c3f68e537281629a6083458583a5e3e2f4386ac5b73"
           },
           "summary": "补入 OSCP 的有序训练变化与辅助目标算术，说明其保留中间逆转，与 State2State 的终态验证在训练信号上有何差别。"
+        },
+        {
+          "date": "2026-12-11",
+          "papers": [
+            "agent-research:in-context-continual-learning",
+            "agent-research:harness-bandit"
+          ],
+          "source_revisions": {
+            "agent-research:in-context-continual-learning": "bb0f4de3aae82489250a938491fa9547ea92e6cffbbcb1e8d0eff4dbb5af37d3",
+            "agent-research:harness-bandit": "e79d825a83fef831d78335941a056c13d2abcb9cfdc27c94012a366b7ca6773b"
+          },
+          "english_source_revisions": {
+            "agent-research:in-context-continual-learning": "4665c99c304494c288034d8c7227f065cfbf3f4f73714b5fb70b9b106d85b5dd",
+            "agent-research:harness-bandit": "f43f1b2f86d427b28fc0ed93b30e647e8f4d2df792d597a762489f155d889432"
+          },
+          "summary": "补入迟到提示下的配对遗憾分解，并区分该评测协议与 harness 训练预算分配所需的信号。"
         }
       ]
     },

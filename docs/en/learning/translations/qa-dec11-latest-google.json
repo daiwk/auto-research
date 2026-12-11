@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:in-context-continual-learning/delay-cue-and-retain-turn": {
+      "source_sha256": "eeaad025e8e5be6069b64b6ca7e67ba01348478e330642c589ed17c0004b3ac2",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do Oracle and Fresh receive the same delayed change cue?",
+        "answer": "Oracle corrects the replayed change label, and Fresh starts the new context with Oracle’s change-round turn. Both get the cue on the next decision, so their comparison varies retained pre-change history.",
+        "example": "Teaching example: a shift at round 38 is visible to both conditions at round 39. Only Oracle can still read round 37."
+      }
+    },
+    "qa/agent-research:in-context-continual-learning/clairvoyant-reference-and-signed-regret": {
+      "source_sha256": "b384afb0a05663f6e1b093c35676df5ae2116f67182eb4d559368944538e265c",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the per-round payoff maximum and segment-only Bayes reference enter the decomposition?",
+        "answer": "The maximum under the true payoff distribution defines pseudo-regret for each action. Bayes acts on available segment observations, and its cumulative regret serves as the subtracted baseline. The signed adjacent differences sum to the total gap.",
+        "example": "Teaching example: regrets of 3, 2, 2.5, and 1 for Self, Oracle, Fresh, and Bayes yield 1, −0.5, and 1.5. These sum to 2."
+      }
+    },
+    "qa/agent-research:in-context-continual-learning/training-scheduler-vs-regret-protocol": {
+      "source_sha256": "dd4cea665ad7bac9c0410d55519f6c316c2cf1b8da1e3b64c6028538f1b2b8d0",
+      "reviewed": true,
+      "fields": {
+        "question": "What questions do HarnessBandit scheduling and paired-trace regret decomposition answer?",
+        "answer": "HarnessBandit uses feedback to allocate training budget among harnesses. Paired-trace decomposition localizes adaptation errors on a shared environment using different history conditions.",
+        "example": "Teaching example: comparing Oracle with Fresh while keeping the cue fixed probes the effect of old history. Allocating the next training batch still requires training progress and transfer evidence."
+      }
+    },
+    "qa/agent-research:in-context-continual-learning/integer-profile-grid-log-posterior": {
+      "source_sha256": "401ef4a4ac34b001100ae63e2c8ebb0a01b7ec9e966a9f97b0d43264f05ab425",
+      "reviewed": true,
+      "fields": {
+        "question": "Why filter in integer tenths and then normalize shifted log-likelihoods?",
+        "answer": "The integer margin preserves profiles exactly on the 0.2 cutoff. Direct products can underflow on long histories. Subtracting the largest log-likelihood removes a common factor and keeps posterior ratios.",
+        "example": "Teaching example: probabilities (0.1, 0.3, 0.6) give payoffs (0.3, −0.5, 0.2). The 0.1 margin excludes this profile. The prior has 27 supported profiles."
+      }
+    }
+  }
+}

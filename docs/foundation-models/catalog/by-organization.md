@@ -704,6 +704,7 @@
 
 ## University of Central Florida
 
+- 2026-12-07 · [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../foundation-models/2612.11604-anycontrast/README.md)（`anycontrast`）：AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。[§3、图 2](https://arxiv.org/html/2612.11604v1#S3)
 - 2026-10-01 · [TACO: Ternary Absolute-max Column-wise One-sparse Optimizer for LLM Fine-Tuning](../../foundation-models/2610.02199-taco-optimizer/README.md)（`taco-optimizer`）：每个二维权重列只保留绝对值最大的梯度分量及符号，形成 column-wise one-sparse steepest direction；低精度列状态替代逐参数 dense optimizer state。
 
 ## University of Electronic Science and Technology of China

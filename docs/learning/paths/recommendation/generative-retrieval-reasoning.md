@@ -7,7 +7,7 @@ hide:
 
 # 生成式召回与推理推荐
 
-[搜广推](index.md) / 272 个问题 · 68 篇论文
+[搜广推](index.md) / 276 个问题 · 69 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">272 个问题 · 68 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">276 个问题 · 69 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 超过保留上限的一次有效点击为什么也不能进当前请求负例？ 保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。 教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<span id="paper-recommendation-gram-rr-7dcc4515" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ae3b0ea66eb02846">超过保留上限的一次有效点击为什么也不能进当前请求负例？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式与负例合同；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-ae3b0ea66eb02846">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？ 每个商品与同一分支及同一负例池独立算对比项，分母含它自己与负例。RPA 也逐商品比较负例，但直接用未经温度缩放的余弦差。 教学例：两件夹克共用衣服分支。较难匹配的夹克仍有自己的损失，不能被另一件夹克的高分抵消。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a568c716dcc0b615">同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个商品与同一分支及同一负例池独立算对比项，分母含它自己与负例。RPA 也逐商品比较负例，但直接用未经温度缩放的余弦差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：两件夹克共用衣服分支。较难匹配的夹克仍有自己的损失，不能被另一件夹克的高分抵消。</p>
+<p class="ar-learning-sources">依据：核心公式与负例合同、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-a568c716dcc0b615">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？ EGR 用共享编码骨干联合学习商品表征与下一商品预测。GRAM-RR 根据当前请求多个保留点击学习类别分支，并给排序器传递实际召回该商品的分支状态。 教学例：搜索户外装备时，某件外套主要由外套分支召回。GRAM-RR 可以把该分支的状态输入该候选的排序。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-9895de41bb2ff578">EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>EGR 用共享编码骨干联合学习商品表征与下一商品预测。GRAM-RR 根据当前请求多个保留点击学习类别分支，并给排序器传递实际召回该商品的分支状态。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：搜索户外装备时，某件外套主要由外套分支召回。GRAM-RR 可以把该分支的状态输入该候选的排序。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界、背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-9895de41bb2ff578">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 怎样用极小输入同时检验对比温度和纯曝光请求？ 固定一个目标和负例的余弦差，改变温度应仅改变对比项。另传一个有曝光但无点击的请求，即使向量映射为空也应得到零检索损失。 教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。 2026-12-11">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-37eb654626db4700">怎样用极小输入同时检验对比温度和纯曝光请求？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agram-rr">GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-11 · JD.COM</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定一个目标和负例的余弦差，改变温度应仅改变对比项。另传一个有曝光但无点击的请求，即使向量映射为空也应得到零检索损失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-37eb654626db4700">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:mt-star" data-paper-title="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services 搜广推与 LLM 应用 Meituan 2026-11-27 本地生活商品能否推荐与当前时间、位置及服务半径相关，语义相近不保证可以履约。MT-STAR先构建时空语义ID和课程训练，再用BGPO处理生成树上负路径：路径级信用影响整条序列，token级信用只归给首次离开合法正前缀的位置，地理损失约束远距离负候选。 完整实验成本过高，不复现（审查DONE）。诊断用共享因果prefix-logit参数，使相同前缀有相同策略分布，再实际反向，不把每条路径的独立自由数值冒充同一个actor。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。positive_prefixes/first_divergences建立合法前缀和首个错误选择；preference_credits只用旧策略得到detached信用；bgpo_loss执行clipped ratio、正NLL与GA。诊断用共享因果prefix-logit参数，使相同前缀有相同策略分布，再实际反向，不把每条路径的独立自由数值冒充同一个actor。  生成、排序与冷启动 生成式推荐 搜广推 生成式召回与推理推荐 为什么本地生活生成推荐还需要地理约束？ 语义ID相近的商户可能超出用户当前履约范围。MT-STAR同时建模语义和时空信息，并以地理负项约束不合适候选；不能只靠语义相似度保证服务可达。 教学例：两家相同菜系餐厅相距很远，远处餐厅语义匹配但可能不能配送。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
 <span id="paper-recommendation-mt-star-c92feea8" class="ar-learning-paper-anchor"></span>

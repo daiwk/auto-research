@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: a85ff4c0aef6650d86787c6506574f228720ebaa625e65dff776cb6a8c8ed3d9 -->
+<!-- source-sha256: 8970801a102d0dbc1cdff63e508fd7b767b317ee80b58693ef97c447ee88b2dd -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,10 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### December 11: adaptation and successor validation
+
+[In-context continual learning](../../agent-research/2612.16519-in-context-continual-learning/README-en.md) contrasts traces with and without change-point information, retained context and a Bayesian reference to decompose pseudo-regret under changing distributions. The local scores can reveal a cost of stale context or an advantage with the opposite sign. A claim of recursive improvement also requires a persistent change inherited by the successor and validated on independent tasks. [Batch evidence](../research-audits/dec11-latest/README.md)
 
 ### December 9: training supervision and persistent improvement
 

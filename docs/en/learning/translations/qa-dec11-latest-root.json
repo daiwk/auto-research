@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:cox-opd/latent-matching-life": {
+      "source_sha256": "c8107f5619c4064381d870458c15dcbf8c39c06e3976320cbc338197d6941dfc",
+      "reviewed": true,
+      "fields": {
+        "question": "Why model a matching lifetime if teacher scores remain available at each step?",
+        "answer": "Scores remain available after a deviation, but their usefulness may change. A lifetime model expresses that uncertainty as continuous weights.",
+        "example": "Two trajectories of the same length can have different deviations at step 2 and therefore different weights at step 3. Both trajectories are still generated fully."
+      }
+    },
+    "qa/post-training:cox-opd/exclusive-prefix-hazard": {
+      "source_sha256": "6d9459755f1f18174d32a08434fe7fa24905c0b694d1c8928b3a36706f3f14df",
+      "reviewed": true,
+      "fields": {
+        "question": "Which weights are affected by the current token's deviation?",
+        "answer": "It enters cumulative hazard only at subsequent positions because the prefix sum uses strictly earlier indices.",
+        "example": "For three tokens, increasing the second deviation can lower weight three while leaving weight two fixed. Changing the final deviation leaves every weight fixed."
+      }
+    },
+    "qa/post-training:cox-opd/context-versus-hazard": {
+      "source_sha256": "8b037466b05d4e8a5fddeff8e838faf307e75753a5d3e7b677a10fea9b95b838",
+      "reviewed": true,
+      "fields": {
+        "question": "When does ReActOPSD change teacher scoring, and when does Cox-OPD reallocate credit?",
+        "answer": "ReActOPSD adds a hint after a generated marker passes validation. Cox-OPD uses cached log ratios to adjust credit at later tokens of the same rollout.",
+        "example": "A validated hint can change the teacher probability on the current action. A higher deviation on the previous token can lower the current Cox-OPD weight."
+      }
+    },
+    "qa/post-training:cox-opd/zero-beta-is-prior": {
+      "source_sha256": "e102618e388d510a061b71a4d383744eb1357edc6cb5e38d15b022637fab06ce",
+      "reviewed": true,
+      "fields": {
+        "question": "Does setting beta to zero recover unit weights?",
+        "answer": "Zero beta removes deviation scaling and retains the depth prior. Unit weights require setting all hazards to zero.",
+        "example": "For realized length 2 and shape 2 the weights are 1 and 3/4. For length 1 the sum is empty and the only weight is 1."
+      }
+    }
+  }
+}

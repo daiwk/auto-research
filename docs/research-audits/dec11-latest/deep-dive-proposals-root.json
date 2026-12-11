@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "proposals": [
+    {
+      "paper": "post-training:cox-opd",
+      "target_card": "post-training/teacher-and-context",
+      "source_revisions": {
+        "post-training:cox-opd": "0e4a763d49448aaa81c1ef412859b7d59b71cda0b7e1926d2199ce517ca81e0d",
+        "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238"
+      },
+      "english_source_revisions": {
+        "post-training:cox-opd": "0f6ec09a1e53f33d7d1c38289c434a0b8db64b33cf94623c69c42022d6ebc767",
+        "post-training:react-opsd": "c66d6baafea190c6b19238ec65f291d8f3abb1a661dedb7eef699f0be3598d59"
+      },
+      "comparison": {
+        "position": "Cox-OPD 按此前分差累计风险，缩放已采样轨迹的后续词元优势。",
+        "tradeoff": "ReActOPSD 的提示影响教师取分，依赖标记和校验层。Cox-OPD 重用缓存分差，依赖实际长度和显式风险模型。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "教师上下文与轨迹信用的改动位置",
+        "body": "ReActOPSD 有条件地重取带局部提示的教师分数。Cox-OPD 保留取分协议，从给定分差和实际长度计算每个更新位置的生存权重。即使同一位置原始分差相同，也可能因前缀不同获得不同信用。对照应该控制教师上下文、采样和训练预算，才能定位具体改动。",
+        "papers": [
+          "post-training:cox-opd",
+          "post-training:react-opsd"
+        ]
+      },
+      "question": {
+        "id": "dec11-cox-opd-credit-timing",
+        "question": "当前分差相同的两个轨迹，在哪种方法下可因之前分差不同而出现不同信用？",
+        "answer": "Cox-OPD 的当前权重包含此前的风险。ReActOPSD 的条件提示由标记与校验的协议决定。",
+        "example": "两条长度 4 的轨迹在第三个词元分差相同，提高其中一条第二词元的偏差即可降低其第三词元权重。",
+        "papers": [
+          "post-training:cox-opd",
+          "post-training:react-opsd"
+        ]
+      },
+      "update": {
+        "date": "2026-12-11",
+        "papers": [
+          "post-training:cox-opd",
+          "post-training:react-opsd"
+        ],
+        "summary": "补入已有教师分数的前缀风险加权，对照提示介入教师取分。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Cox-OPD accumulates risk from earlier log ratios and scales later advantages on a sampled rollout.",
+          "tradeoff": "ReActOPSD changes teacher scoring through hints that depend on marker validation. Cox-OPD reuses cached scores with the realized length and an explicit hazard model."
+        },
+        "analysis": {
+          "title": "Where teacher context and trajectory credit enter",
+          "body": "ReActOPSD conditionally scores with a local hint. Cox-OPD keeps the scoring protocol and computes per-position survival from supplied log ratios and realized lengths. Identical log ratios at the current token can yield different credit when the prefixes differ. Control teacher context, sampling and training budget in comparisons to isolate the change."
+        },
+        "question": {
+          "question": "Which method can assign different credit to identical current scores when earlier scores differ?",
+          "answer": "Cox-OPD's current weight includes earlier risk. In ReActOPSD the marker and validation protocol determines whether hint conditioning applies.",
+          "example": "Two four-token rollouts share the same third-token score. A larger second-token deviation can lower the weight on the third token in one rollout."
+        },
+        "update": "Add historical hazard weighting of cached teacher scores and compare it with hint-based teacher scoring."
+      }
+    }
+  ]
+}

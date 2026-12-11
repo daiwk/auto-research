@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](<https://arxiv.org/abs/2612.12974v1>) | 2026-12-08 | [English](../../recommendation-components/2612.12974-gram-rr/README-en.md) · [Chinese](../../recommendation-components/2612.12974-gram-rr/README.md) |
 | [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](<https://arxiv.org/abs/2612.03806v1>) | 2026-12-02 | [English](../../recommendation-components/2612.03806-real-labeling/README-en.md) · [Chinese](../../recommendation-components/2612.03806-real-labeling/README.md) |
 | [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](<https://arxiv.org/abs/2612.04106v1>) | 2026-12-02 | [English](../../recommendation-components/2612.04106-job-person-multitask/README-en.md) · [Chinese](../../recommendation-components/2612.04106-job-person-multitask/README.md) |
 | [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](<https://arxiv.org/abs/2612.04447v1>) | 2026-12-02 | [English](../../recommendation-components/2612.04447-shopee-odt/README-en.md) · [Chinese](../../recommendation-components/2612.04447-shopee-odt/README.md) |

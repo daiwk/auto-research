@@ -1,0 +1,1293 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "requested_overlap_utc": [
+    "2026-11-27",
+    "2026-12-11"
+  ],
+  "listing_categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.LG",
+    "cs.CV",
+    "cs.RO",
+    "cs.IR",
+    "cs.MA",
+    "cs.MM",
+    "stat.ML",
+    "cs.SE",
+    "cs.SD",
+    "cs.DC"
+  ],
+  "listing_receipts": [
+    {
+      "name": "cs.AI-recent.html",
+      "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:50.434363+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "c508f8197ae51a2e6ec8d8fedafc281fe337cb03207f7e33afaa1adb54970943",
+      "bytes": 2728142,
+      "category": "cs.AI",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 260,
+          "expected": 260,
+          "parsed": 260,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 255,
+          "expected": 255,
+          "parsed": 255,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 315,
+          "expected": 315,
+          "parsed": 315,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 551,
+          "expected": 551,
+          "parsed": 551,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 219,
+          "expected": 219,
+          "parsed": 219,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.AI-new.html",
+      "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:50.217366+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "736a3cd62e91a3bf897b51009bde54268f56c16ad95e81575543e08a307b19c9",
+      "bytes": 1324344,
+      "category": "cs.AI",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 403,
+      "parsed_entries": 403,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 89,
+          "expected": 89
+        },
+        {
+          "kind": "cross-list",
+          "shown": 171,
+          "expected": 171
+        },
+        {
+          "kind": "replacement",
+          "shown": 143,
+          "expected": 143
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.CL-recent.html",
+      "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:50.289015+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "003bbdf2368901e06151fe741d6c004047eda5921706c37fa0f8447a93f313f5",
+      "bytes": 1083027,
+      "category": "cs.CL",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 101,
+          "expected": 101,
+          "parsed": 101,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 97,
+          "expected": 97,
+          "parsed": 97,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 133,
+          "expected": 133,
+          "parsed": 133,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 225,
+          "expected": 225,
+          "parsed": 225,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 95,
+          "expected": 95,
+          "parsed": 95,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.CL-new.html",
+      "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:50.947957+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "6639b18c122e6c8948ac0e2cc6e5954e035fd5213b2ef562541f28622ed59489",
+      "bytes": 504319,
+      "category": "cs.CL",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 155,
+      "parsed_entries": 155,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 64,
+          "expected": 64
+        },
+        {
+          "kind": "cross-list",
+          "shown": 37,
+          "expected": 37
+        },
+        {
+          "kind": "replacement",
+          "shown": 54,
+          "expected": 54
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.LG-recent.html",
+      "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:52.008304+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "82dd71663425c476c9da9db126a1a75d2de89aedc7fdc01f36291d83ba6c327a",
+      "bytes": 2489482,
+      "category": "cs.LG",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 235,
+          "expected": 235,
+          "parsed": 235,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 229,
+          "expected": 229,
+          "parsed": 229,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 285,
+          "expected": 285,
+          "parsed": 285,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 562,
+          "expected": 562,
+          "parsed": 562,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 236,
+          "expected": 236,
+          "parsed": 236,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.LG-new.html",
+      "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:51.312746+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "d9c365bd591c6bc514c8a58f2329ed8e504f79f7ae9f89398b0f2145f98304f9",
+      "bytes": 1151987,
+      "category": "cs.LG",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 363,
+      "parsed_entries": 363,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 116,
+          "expected": 116
+        },
+        {
+          "kind": "cross-list",
+          "shown": 119,
+          "expected": 119
+        },
+        {
+          "kind": "replacement",
+          "shown": 128,
+          "expected": 128
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.CV-recent.html",
+      "url": "https://arxiv.org/list/cs.CV/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:52.573818+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "e372d13ae65bb8ae09e668664e50916af3fedaa7503d7e802e631b8e25305b9c",
+      "bytes": 2497835,
+      "category": "cs.CV",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 208,
+          "expected": 208,
+          "parsed": 208,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 243,
+          "expected": 243,
+          "parsed": 243,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 221,
+          "expected": 221,
+          "parsed": 221,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 540,
+          "expected": 540,
+          "parsed": 540,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 227,
+          "expected": 227,
+          "parsed": 227,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.CV-new.html",
+      "url": "https://arxiv.org/list/cs.CV/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:51.917192+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "a414ba7596066a489d52017acc53b53d37564d488e5b808b5a3e3aa2f60b1929",
+      "bytes": 1024364,
+      "category": "cs.CV",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 308,
+      "parsed_entries": 308,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 186,
+          "expected": 186
+        },
+        {
+          "kind": "cross-list",
+          "shown": 22,
+          "expected": 22
+        },
+        {
+          "kind": "replacement",
+          "shown": 100,
+          "expected": 100
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.RO-recent.html",
+      "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:52.573713+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "6a0cf99592b58f23026238b8e8cde82a56edbea7f5537aa4b3ec83e6f0c6de81",
+      "bytes": 1135968,
+      "category": "cs.RO",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 94,
+          "expected": 94,
+          "parsed": 94,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 107,
+          "expected": 107,
+          "parsed": 107,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 124,
+          "expected": 124,
+          "parsed": 124,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 253,
+          "expected": 253,
+          "parsed": 253,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 74,
+          "expected": 74,
+          "parsed": 74,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.RO-new.html",
+      "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:52.755974+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "dbe8c44b0399bb204adb81a23366720250529f784958590756e72bfbae762596",
+      "bytes": 501060,
+      "category": "cs.RO",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 150,
+      "parsed_entries": 150,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 83,
+          "expected": 83
+        },
+        {
+          "kind": "cross-list",
+          "shown": 11,
+          "expected": 11
+        },
+        {
+          "kind": "replacement",
+          "shown": 56,
+          "expected": 56
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.IR-recent.html",
+      "url": "https://arxiv.org/list/cs.IR/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:53.922364+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "fcbb2d44c9dc818fe0c3564028906b2719f360046ca4a95e739fd208ce66abef",
+      "bytes": 213115,
+      "category": "cs.IR",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 18,
+          "expected": 18,
+          "parsed": 18,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 22,
+          "expected": 22,
+          "parsed": 22,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 19,
+          "expected": 19,
+          "parsed": 19,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 48,
+          "expected": 48,
+          "parsed": 48,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 15,
+          "expected": 15,
+          "parsed": 15,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.IR-new.html",
+      "url": "https://arxiv.org/list/cs.IR/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:53.156296+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "f1543deade2ce66e7e3f16789459954dcfe60f28366ebdd8e4b07885b3594f45",
+      "bytes": 107813,
+      "category": "cs.IR",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 30,
+      "parsed_entries": 30,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 8,
+          "expected": 8
+        },
+        {
+          "kind": "cross-list",
+          "shown": 10,
+          "expected": 10
+        },
+        {
+          "kind": "replacement",
+          "shown": 12,
+          "expected": 12
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.MA-recent.html",
+      "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:53.786750+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "1fec24322a3d1f1bb4cacc6aef542e6da68b871a570031c7831f0b3efbff226b",
+      "bytes": 143989,
+      "category": "cs.MA",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 16,
+          "expected": 16,
+          "parsed": 16,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 13,
+          "expected": 13,
+          "parsed": 13,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 11,
+          "expected": 11,
+          "parsed": 11,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 24,
+          "expected": 24,
+          "parsed": 24,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 15,
+          "expected": 15,
+          "parsed": 15,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.MA-new.html",
+      "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:53.448220+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "9c911940e190fe21770fb3ea6b1c7a9c572659c27220178cfa7c056751d05bf1",
+      "bytes": 83973,
+      "category": "cs.MA",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 24,
+      "parsed_entries": 24,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 3,
+          "expected": 3
+        },
+        {
+          "kind": "cross-list",
+          "shown": 13,
+          "expected": 13
+        },
+        {
+          "kind": "replacement",
+          "shown": 8,
+          "expected": 8
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.MM-recent.html",
+      "url": "https://arxiv.org/list/cs.MM/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:53.893498+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "878fcc952d3754c3e4f7793c38d72cf8fe06e2dee6bce95294315679f8f74901",
+      "bytes": 79892,
+      "category": "cs.MM",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 3,
+          "expected": 3,
+          "parsed": 3,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 9,
+          "expected": 9,
+          "parsed": 9,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 9,
+          "expected": 9,
+          "parsed": 9,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 17,
+          "expected": 17,
+          "parsed": 17,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 4,
+          "expected": 4,
+          "parsed": 4,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.MM-new.html",
+      "url": "https://arxiv.org/list/cs.MM/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:54.198663+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "fcd62176dfa1e6dbcca499b6d64701b85ad18fec386596f7a773bffb86a6f0c2",
+      "bytes": 38171,
+      "category": "cs.MM",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 9,
+      "parsed_entries": 9,
+      "sections": [
+        {
+          "kind": "cross-list",
+          "shown": 3,
+          "expected": 3
+        },
+        {
+          "kind": "replacement",
+          "shown": 6,
+          "expected": 6
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "stat.ML-recent.html",
+      "url": "https://arxiv.org/list/stat.ML/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:54.314041+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "63c3846ad4165fc1e9422a55ed4851e998be16f059fc6d971899d9d02a9ec0e4",
+      "bytes": 289006,
+      "category": "stat.ML",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 30,
+          "expected": 30,
+          "parsed": 30,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 24,
+          "expected": 24,
+          "parsed": 24,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 38,
+          "expected": 38,
+          "parsed": 38,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 74,
+          "expected": 74,
+          "parsed": 74,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 28,
+          "expected": 28,
+          "parsed": 28,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "stat.ML-new.html",
+      "url": "https://arxiv.org/list/stat.ML/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:54.302538+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "f8ef480c85662dbccea9279404f0560a6abc3dd285e82fc4490a66af702ce118",
+      "bytes": 183612,
+      "category": "stat.ML",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 59,
+      "parsed_entries": 59,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 11,
+          "expected": 11
+        },
+        {
+          "kind": "cross-list",
+          "shown": 19,
+          "expected": 19
+        },
+        {
+          "kind": "replacement",
+          "shown": 29,
+          "expected": 29
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.SE-recent.html",
+      "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:54.719524+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "3b81eb4e0a24655e6134e955124d78abd5d2fd5c5e36ee0d5e4550373e019556",
+      "bytes": 257085,
+      "category": "cs.SE",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 14,
+          "expected": 14,
+          "parsed": 14,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 18,
+          "expected": 18,
+          "parsed": 18,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 29,
+          "expected": 29,
+          "parsed": 29,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 68,
+          "expected": 68,
+          "parsed": 68,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 19,
+          "expected": 19,
+          "parsed": 19,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.SE-new.html",
+      "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:54.589608+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "ada859a824ea6340e64e5a92faa6c40ee6153d1889da800261e41c97d6698679",
+      "bytes": 80123,
+      "category": "cs.SE",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 21,
+      "parsed_entries": 21,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 7,
+          "expected": 7
+        },
+        {
+          "kind": "cross-list",
+          "shown": 7,
+          "expected": 7
+        },
+        {
+          "kind": "replacement",
+          "shown": 7,
+          "expected": 7
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.SD-recent.html",
+      "url": "https://arxiv.org/list/cs.SD/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:55.359879+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "786d7bfe64aaf944359a5f3b4489ec6b7b8a0ba33bd0460bcac28786e1f0e20b",
+      "bytes": 201672,
+      "category": "cs.SD",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 15,
+          "expected": 15,
+          "parsed": 15,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 22,
+          "expected": 22,
+          "parsed": 22,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 27,
+          "expected": 27,
+          "parsed": 27,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 35,
+          "expected": 35,
+          "parsed": 35,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 11,
+          "expected": 11,
+          "parsed": 11,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.SD-new.html",
+      "url": "https://arxiv.org/list/cs.SD/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:55.030701+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "d82ed312e4bb3d986cda24b8ce344dc8c3c4bb43c094b2d9c932233162079722",
+      "bytes": 81334,
+      "category": "cs.SD",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 23,
+      "parsed_entries": 23,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 7,
+          "expected": 7
+        },
+        {
+          "kind": "cross-list",
+          "shown": 8,
+          "expected": 8
+        },
+        {
+          "kind": "replacement",
+          "shown": 8,
+          "expected": 8
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.DC-recent.html",
+      "url": "https://arxiv.org/list/cs.DC/recent?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:55.126159+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "a5b24049f4d902e9dffd84b4c45f72d092e97fbc1a1fe30b7879f34a315c7bb8",
+      "bytes": 317356,
+      "category": "cs.DC",
+      "mode": "recent",
+      "sections": [
+        {
+          "announced_on": "2026-12-11",
+          "shown": 46,
+          "expected": 46,
+          "parsed": 46,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-10",
+          "shown": 44,
+          "expected": 44,
+          "parsed": 44,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-09",
+          "shown": 23,
+          "expected": 23,
+          "parsed": 23,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-08",
+          "shown": 48,
+          "expected": 48,
+          "parsed": 48,
+          "parse_complete": true
+        },
+        {
+          "announced_on": "2026-12-07",
+          "shown": 21,
+          "expected": 21,
+          "parsed": 21,
+          "parse_complete": true
+        }
+      ],
+      "parse_complete": true
+    },
+    {
+      "name": "cs.DC-new.html",
+      "url": "https://arxiv.org/list/cs.DC/new?show=2000",
+      "retrieved_at_utc": "2026-12-11T06:32:55.541845+00:00",
+      "automatic_retry": false,
+      "status": "captured",
+      "sha256": "55e7468ef47fb8188b6f7d148db793c6de1b63d066ac3b52074b9441f13b4b9f",
+      "bytes": 199353,
+      "category": "cs.DC",
+      "mode": "new",
+      "announced_on": "2026-12-11",
+      "expected_entries": 59,
+      "parsed_entries": 59,
+      "sections": [
+        {
+          "kind": "new",
+          "shown": 37,
+          "expected": 37
+        },
+        {
+          "kind": "cross-list",
+          "shown": 9,
+          "expected": 9
+        },
+        {
+          "kind": "replacement",
+          "shown": 13,
+          "expected": 13
+        }
+      ],
+      "parse_complete": true
+    }
+  ],
+  "listing_identity_count": 4936,
+  "listing_event_count_by_announcement_day": {
+    "2026-12-07": 964,
+    "2026-12-08": 2445,
+    "2026-12-09": 1234,
+    "2026-12-10": 1083,
+    "2026-12-11": 2644
+  },
+  "atom_queries": [
+    {
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG",
+        "cs.CV",
+        "cs.RO",
+        "cs.IR",
+        "cs.MA",
+        "cs.MM",
+        "stat.ML"
+      ],
+      "pagination_to_eof": true,
+      "receipts": [
+        {
+          "name": "atom-main-00.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=0&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:32:52.523739+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "ad3ab9157a4695fb7d7a86e812aec13be0b7d71348c9c0c20eb4398406ab02c0",
+          "bytes": 1247496,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=0&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-01.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:32:57.017451+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "6c1ba22f182a6b62ed725d08634c8333df385f96356fccc717d821a87708ae26",
+          "bytes": 1243896,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-02.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=1000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:01.484261+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "6b5f08b3b4330d89c60bb80cb3b5c3137f813877be179fc1e9aa4fc0f5297037",
+          "bytes": 1233475,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=1000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-03.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=1500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:06.478964+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "57d69c37739c89f9d4dfc960ce9f35f8c9b7270514b7f8f7c0681961eb462b11",
+          "bytes": 1253042,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=1500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-04.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=2000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:11.291500+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "3146c94932e2a9a915555442de25b15b2770abe7467d6c08c0c37f93ae146470",
+          "bytes": 1265027,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=2000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-05.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=2500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:15.761397+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "776b287c02ac570e65722f16e0f0c1b9d61d1edd8ff784af6a7f45fe85bbd4d3",
+          "bytes": 1238554,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=2500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-06.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=3000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:20.377215+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "06acb96ecb87269e4e1bd56e9b746f8779cd8ea8e52c5bc3d5529cb22b15402a",
+          "bytes": 1221088,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=3000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-07.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=3500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:25.346716+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "3a6d8630e84d77ae6c692684721b626fde040e343b771c402c9d26c9cfc54daf",
+          "bytes": 1233221,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=3500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-08.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=4000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:29.825099+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "f74955a6f18e58010b5ab1dc87d6615bd3594131b06e4d634d4ca1da40285dde",
+          "bytes": 1237504,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=4000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-09.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=4500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:34.487429+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "4ba45d99c42e2e894b4afba9bb027167d1ac7300a5e64eb1913e4c799497a690",
+          "bytes": 1225696,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=4500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-10.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=5000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:39.178932+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "f767521c54bfe82e8ad16f527b8cdf14f4d7fce0533e24a3accdf674301ee57c",
+          "bytes": 1271854,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=5000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-11.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=5500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:44.259679+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "b384c02708601020a43826bd6de86739ca2696879cec5196d7779f0a67e783b2",
+          "bytes": 1250436,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=5500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-12.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=6000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:49.392700+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "931ae7f522a2ffd271193891e84ca398792c15c646f32e019c716bde51857be2",
+          "bytes": 1238813,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=6000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-13.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=6500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:54.109698+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "56b1cf12a6921d3504126462a60207b48701043234981c437a6227b714ca588c",
+          "bytes": 1219885,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=6500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-14.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=7000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:33:59.106599+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "c4173ac9c0273f38970a99695e22b0ab34bb5fba7b4e20c12760df1dc0ed1d1b",
+          "bytes": 1261469,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=7000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-15.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=7500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:34:04.813336+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "8f1206d906fdf30f085e619de6c19330243d63bdd862ce974438c8a410794d78",
+          "bytes": 1236621,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=7500&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-16.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=8000&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:34:09.806089+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "658b70441e7479b8a7687fab2e831e6aab2b9fead5958ec224d1d6ca13614478",
+          "bytes": 1222824,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=8000&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-main-17.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG+OR+cat%3Acs.CV+OR+cat%3Acs.RO+OR+cat%3Acs.IR+OR+cat%3Acs.MA+OR+cat%3Acs.MM+OR+cat%3Astat.ML%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=8500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:34:15.066200+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "434cc03e269f647f2144f0d8db589a945f4bc3b493e46f20df6dce22bfd675f8",
+          "bytes": 484663,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.CV OR cat:cs.RO OR cat:cs.IR OR cat:cs.MA OR cat:cs.MM OR cat:stat.ML) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=8500&max_results=500",
+          "parsed_entries": 194
+        }
+      ],
+      "current_identity_count": 8694
+    },
+    {
+      "categories": [
+        "cs.SE",
+        "cs.SD",
+        "cs.DC"
+      ],
+      "pagination_to_eof": true,
+      "receipts": [
+        {
+          "name": "atom-supplement-00.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.SE+OR+cat%3Acs.SD+OR+cat%3Acs.DC%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=0&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:34:16.625257+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "ca994723f041e0bb0ca85d7bf9a0f8f8ac92d13c0bac930c6a969fbf71cdd897",
+          "bytes": 1270239,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.SE OR cat:cs.SD OR cat:cs.DC) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=0&max_results=500",
+          "parsed_entries": 500
+        },
+        {
+          "name": "atom-supplement-01.xml",
+          "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.SE+OR+cat%3Acs.SD+OR+cat%3Acs.DC%29+AND+lastUpdatedDate%3A%5B202611270000+TO+202612112359%5D&start=500&max_results=500&sortBy=lastUpdatedDate&sortOrder=descending",
+          "retrieved_at_utc": "2026-12-11T06:34:20.822761+00:00",
+          "automatic_retry": false,
+          "status": "captured",
+          "sha256": "943b403d80f12eb0ac40044034188b5f40101de8fcd99155cacd5b13d3a0b36c",
+          "bytes": 749451,
+          "feed_query_title": "arXiv Query: search_query=(cat:cs.SE OR cat:cs.SD OR cat:cs.DC) AND submittedDate:\"202611270000 TO 202612112359\"&id_list=&start=500&max_results=500",
+          "parsed_entries": 300
+        }
+      ],
+      "current_identity_count": 800
+    }
+  ],
+  "observed_atom_identity_count": 9081,
+  "atom_cross_query_fact_conflicts": [],
+  "previous_successful_metadata_inventory": "../dec09-latest/metadata-index.json",
+  "listing_identities_not_in_previous_metadata": 1887,
+  "observed_atom_identities_not_in_previous_metadata": 1395,
+  "revision_window_coverage_verified": false,
+  "all_sources_exhaustive": false,
+  "all_methods_reviewed": false,
+  "watermark_advanced": false,
+  "semantics": "Listing events are announcements, not original publication dates. Both views may repeat a category/date. Partial retrieval is not a successful empty pool, and observed IDs are not an implementation queue.",
+  "requested_date_filter": "lastUpdatedDate",
+  "feed_echo_date_filter": "submittedDate",
+  "atom_published_day_counts": {
+    "2026-11-27": 636,
+    "2026-11-28": 352,
+    "2026-11-29": 437,
+    "2026-11-30": 890,
+    "2026-12-01": 992,
+    "2026-12-02": 707,
+    "2026-12-03": 824,
+    "2026-12-04": 674,
+    "2026-12-05": 387,
+    "2026-12-06": 360,
+    "2026-12-07": 844,
+    "2026-12-08": 705,
+    "2026-12-09": 695,
+    "2026-12-10": 578
+  },
+  "latest_observed_atom_first_publication": "2026-12-10T18:59:59Z",
+  "latest_observed_atom_updated": "2026-12-10T18:59:59Z",
+  "shared_atom_identities_with_changed_facts": 189,
+  "previous_atom_identities_not_observed_in_current_atom": 0,
+  "latest_observed_announcement": "2026-12-11",
+  "missing_identities_interpretation": "Observation changes do not establish withdrawals.",
+  "distinct_catalog_intakes": 4,
+  "selected_arxiv_ids": [
+    "2612.11604",
+    "2612.12553",
+    "2612.12974",
+    "2612.16519"
+  ],
+  "next_overlap_floor_utc": "2026-11-27",
+  "review_watermark": "2026-11-15",
+  "recall_counts_are_not_first_publications_or_backlog": true
+}

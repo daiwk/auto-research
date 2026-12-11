@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| Agent 训练与策略优化 | [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](2612.16519-in-context-continual-learning/README.md) | Google DeepMind; University of Virginia，2026-12-10 | 未发现官方代码 | `in-context-continual-learning`：仅低成本组件，完整实验不复现 |
 | Agent RL | [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](2612.13675-oscp/README.md) | StepFun / Fudan University，2026-12-08 | [原作者入口](https://github.com/zyy182/OSCP)；Public author Apache-2.0 repository for original code. README specifies Qwen2.5-7B ALFWorld/WebShop training/evaluation; Git ref verified at the stated SHA. GitHub unauthenticated API returned 403. | `oscp`：仅低成本组件，完整实验不复现 |
 | harness-and-self-improvement | [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](mini-frontier-lab/README.md) | Meta FAIR，2026-12-06 | [原作者入口](https://github.com/facebookresearch/Mini-Frontier-Lab)；Public author MIT repository pinned; no task recipe, oracle, or agent was run or imported. | `mini-frontier-lab`：仅低成本组件，完整实验不复现 |
 | Harness与自进化 | [AI Agents Can Self-Govern](2612.07908-peer-governance/README.md) | Google DeepMind，2026-12-04 | 未发现官方代码 | `peer-governance`：仅低成本组件，完整实验不复现 |

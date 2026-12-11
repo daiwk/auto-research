@@ -7,7 +7,7 @@ hide:
 
 # 教师更强仍可能教错：信息、兼容性与成功行为保护
 
-[LLM 后训练](../index.md) · 更新 2026-12-08 · 60 篇主题资料 / 19 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-11 · 61 篇主题资料 / 20 篇重点对照
 
 教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。
 
@@ -44,6 +44,7 @@ hide:
 | [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](../../../post-training/2611.34756-care-opd/README.md) · [原始来源](https://arxiv.org/abs/2611.34756v1)<br>章节：核心公式、与已有方法的关系、结果、负控与边界 | 学生roll-in扩历史，teacher continuation验证、后见证据选turn与新响应confidence gate联合决定prefix replay；仍采用教师token reverse KL。仅review-only。 | TreeOPSD将共享树信用映射为冻结有界Bernoulli target以限制重复更新；CARE-OPD改变历史支持、回放turn和更新资格，不规定相同有限target。完成轨迹可用于训练selector，但未来结果不得暴露给学生。 |
 | [The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop](../../../post-training/2611.32452-elpsd/README.md) · [原始来源](https://arxiv.org/abs/2611.32452v1)<br>章节：核心公式、与已有方法的关系、结果、负控与边界 | 冻结原生looped模型初始第一/最后轮分布并外推，直接以标准最后轮为学生，精确全词表reverse KL，不用参考答案/外部teacher；本地只给定logits数学核。 | LoOPSD在普通模型中搜索重复层route，经validation挑teacher并交替刷新；ELPSD无route搜索，外推teacher不刷新。论文另名LoopOPD不能与已有LoOPSD混同；共同KL形式不代表teacher机制和采样路径相同。 |
 | [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../../post-training/2612.07712-react-opsd/README.md) · [原始来源](https://arxiv.org/abs/2612.07712v1)<br>章节：背景与主要改动、核心公式与数据隔离、结果、负控与边界、同主题比较与边界 | ReActOPSD 保留已经收集的响应，只有自主标记且检查通过时才给教师添加局部提示，Eq.7 按有效 token 的分差固定门权重。 | CARE-OPD 让后见教师选回放轮次并对新采样响应蒸馏。ReActOPSD 留住在线交互成本，但通过原轨迹中的标记有条件地改变教师取分。 |
+| [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../../post-training/2612.12553-cox-opd/README.md) · [原始来源](https://arxiv.org/abs/2612.12553v2)<br>章节：同主题比较与边界 | Cox-OPD 按此前分差累计风险，缩放已采样轨迹的后续词元优势。 | ReActOPSD 的提示影响教师取分，依赖标记和校验层。Cox-OPD 重用缓存分差，依赖实际长度和显式风险模型。 |
 
 </div>
 
@@ -138,6 +139,12 @@ Video-OPSD用人工证据帧为文本token提供特权自教师监督；HINT-WAM
 CARE-OPD 用后见执行证据挑哪些历史 turn 应重新交给当前学生，未来证据不能出现在回放前缀。ReActOPSD 的后见证据用于改教师评分条件，学生必须已经独立产生待评分响应；合法提示不替换该动作，未触发决策仍保留静态指导。两者都维持学生视角隔离，但保留不同的互动成本和数值目标。
 
 对照来源：[react-opsd](../../../post-training/2612.07712-react-opsd/README.md) · [care-opd](../../../post-training/2611.34756-care-opd/README.md)
+
+### 教师上下文与轨迹信用的改动位置
+
+ReActOPSD 有条件地重取带局部提示的教师分数。Cox-OPD 保留取分协议，从给定分差和实际长度计算每个更新位置的生存权重。即使同一位置原始分差相同，也可能因前缀不同获得不同信用。对照应该控制教师上下文、采样和训练预算，才能定位具体改动。
+
+对照来源：[cox-opd](../../../post-training/2612.12553-cox-opd/README.md) · [react-opsd](../../../post-training/2612.07712-react-opsd/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -313,9 +320,23 @@ CARE-OPD 用后见执行证据挑哪些历史 turn 应重新交给当前学生�
 
     对照来源：[react-opsd](../../../post-training/2612.07712-react-opsd/README.md) · [care-opd](../../../post-training/2611.34756-care-opd/README.md)
 
+### 当前分差相同的两个轨迹，在哪种方法下可因之前分差不同而出现不同信用？ {#cross-dec11-cox-opd-credit-timing}
+
+??? note "展开答案与例子"
+
+    **答案：** Cox-OPD 的当前权重包含此前的风险。ReActOPSD 的条件提示由标记与校验的协议决定。
+
+    **教学例子：** 两条长度 4 的轨迹在第三个词元分差相同，提高其中一条第二词元的偏差即可降低其第三词元权重。
+
+    对照来源：[cox-opd](../../../post-training/2612.12553-cox-opd/README.md) · [react-opsd](../../../post-training/2612.07712-react-opsd/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-11** · 补入已有教师分数的前缀风险加权，对照提示介入教师取分。
+
+涉及：[cox-opd](../../../post-training/2612.12553-cox-opd/README.md) · [react-opsd](../../../post-training/2612.07712-react-opsd/README.md)
 
 **2026-12-08** · 补入 ReActOPSD 的反思标记提示路由与 Eq.7 数值诊断，对照 CARE-OPD 的后见回放与当前学生重采样。
 
@@ -369,7 +390,7 @@ CARE-OPD 用后见执行证据挑哪些历史 turn 应重新交给当前学生�
 
 覆盖 47 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 60 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -433,6 +454,7 @@ CARE-OPD 用后见执行证据挑哪些历史 turn 应重新交给当前学生�
 - [Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents](../../../post-training/2611.34756-care-opd/README.md)
 - [The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop](../../../post-training/2611.32452-elpsd/README.md)
 - [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../../post-training/2612.07712-react-opsd/README.md)
+- [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../../post-training/2612.12553-cox-opd/README.md)
 
 </details>
 

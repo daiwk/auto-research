@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "scope": {
+    "priority": "Meta and Meta FAIR official publications, repository creation events, and industrial experiment leads.",
+    "metadata_overlap_floor_utc": "2026-11-27T00:00:00Z",
+    "repository_creation_window_utc": [
+      "2026-12-09",
+      "2026-12-11"
+    ],
+    "capture_boundary": "Dec 11 Asia/Shanghai. The arXiv overlap includes the Dec 8 cs.AI bulletin. Full-text review was bounded to selected candidates.",
+    "exhaustive_method_review": false,
+    "watermark_advanced": false
+  },
+  "source_observations": [
+    {
+      "source": "https://arxiv.org/list/cs.AI/recent?show=2000",
+      "status": "official_bulletin_captured",
+      "capture_sha256": "c508f8197ae51a2e6ec8d8fedafc281fe337cb03207f7e33afaa1adb54970943",
+      "finding": "The official Dec 8 section lists 2612.11604. The Dec 11 scan used the original date printed in the listing and verified the different exact v1 submission time on arXiv."
+    },
+    {
+      "source": "https://github.com/facebookresearch",
+      "status": "official_org_repository_metadata_and_public_readmes",
+      "created_window_query": "org:facebookresearch created:2026-12-09..2026-12-11",
+      "created_window_result_count": 5,
+      "finding": "Five publicly indexed creation events. Long-lived repository updates, package releases, and every commit are outside this creation-query coverage."
+    },
+    {
+      "source": "https://research.meta.ai/",
+      "status": "official_research_home_read",
+      "finding": "The most recent featured story displayed was Muse Ember 1.1, dated Dec 8. The linked Meta AI publications page returned an unavailable message. This is bounded website coverage."
+    },
+    {
+      "source": "https://engineering.fb.com/2026/",
+      "status": "official_engineering_archive_read",
+      "finding": "The visible December archive included the Dec 9 battery-life engineering article. The adjoining search did not change the Long Memory production comparison evidence from the earlier audit."
+    }
+  ],
+  "meta_candidates": [
+    {
+      "identity": "foundation-models:anycontrast",
+      "title": "AnyContrast: Representing Anything with General-Purpose Contrastive Supervision",
+      "source": "https://arxiv.org/html/2612.11604v1",
+      "source_sha256": "735ee11a2f850d458f16d77741b720743e05cab535c5da7de50d21bee8bec88b",
+      "paper_pdf_sha256": "94970ad05be820eb89302cc3dab11f89988b460d79f09d9d6dd9f8b5225fa89b",
+      "first_author": "Xuanming Cui",
+      "first_author_affiliation": "University of Central Florida",
+      "affiliation_evidence": "The fixed v1 byline marks Xuanming Cui's work done at Meta and names seven AI at Meta coauthors.",
+      "first_submission_at": "2026-12-07T18:10:42Z",
+      "announced_on": "2026-12-08",
+      "release_checks": {
+        "fixed_paper": "Fixed HTML's repository and model links refer to comparison work and evaluation datasets. No AnyContrast training repository or release link was found.",
+        "github_repository_name_query": "AnyContrast in:name",
+        "github_repository_name_hits": 0,
+        "huggingface_model_search": "https://huggingface.co/api/models?search=AnyContrast&limit=10",
+        "huggingface_model_hits": 0,
+        "huggingface_space_search": "https://huggingface.co/api/spaces?search=AnyContrast&limit=10",
+        "huggingface_space_hits": 0
+      },
+      "experiment_evidence": "Section 5 and Appendix C report offline measurements. Table 2 lists 78.17 over 78 MMEB-V2 tasks; the video retrieval subset is 60.29. Table 5 uses listed-options decision accuracy and Table 7 trains separate Qwen3.5-2B ablations. No production online A/B was found in the fixed report.",
+      "cost": "Appendix A Table 8: 64 H200 on eight nodes, 74,559 steps, 512 samples per global batch, 38.17M training samples. Elapsed wall time is unpublished. The local test uses fixed synthetic arrays.",
+      "disposition": "accepted_forward_and_graded_cpu_l1_objectives",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.09674v1",
+      "title": "Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation",
+      "source": "https://arxiv.org/html/2612.09674v1",
+      "source_repository": "https://github.com/facebookresearch/fuxi",
+      "first_submission_at": "2026-12-06T12:23:24Z",
+      "first_author": "Yatai Ji",
+      "first_author_affiliation": "The University of Hong Kong",
+      "finding": "The Dec 2/4 source-only observation now has a fixed v1 manuscript. It describes role-queried depth residuals, role-pooled expert width and a jointly trained VAE. The title and arXiv identifier differ from FuXi-α 2502.03036. Training and visual-generation benchmarks were outside this bounded implementation.",
+      "disposition": "new_manuscript_for_previously_observed_repository",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/universal-brain",
+      "source": "https://github.com/facebookresearch/universal-brain",
+      "project": "https://aidemos.atmeta.com/universal-brain/",
+      "created_at": "2026-12-09T09:17:43Z",
+      "finding": "Official MIT source and the README's Hub links describe four released weight sizes. The models and the paper's human neural-recording benchmark suite were not executed.",
+      "disposition": "official_release_evidence_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/brain-perception-decoder",
+      "source": "https://github.com/facebookresearch/brain-perception-decoder",
+      "created_at": "2026-12-10T07:58:15Z",
+      "finding": "The Meta project is distinct from Universal Brain Model. It includes a manuscript directory and public demo; the README schedules executable source for acceptance.",
+      "disposition": "official_project_and_manuscript_code_pending",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/ProvenChance",
+      "source": "https://github.com/facebookresearch/ProvenChance",
+      "created_at": "2026-12-09T21:00:24Z",
+      "finding": "The public Lean repository describes checked runtime guarantees for randomized algorithms and calls itself an unreleased candidate. A Python sampling fixture would miss the native proof contract.",
+      "disposition": "source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/ART_RL",
+      "source": "https://github.com/facebookresearch/ART_RL",
+      "paper": "https://yichuan-w.github.io/asset/data_rl_paper.pdf",
+      "created_at": "2026-12-11T01:39:15Z",
+      "finding": "The BSD-3-Clause README links an author preprint and describes online task rewriting coupled to agent RL. The repository's 9B Terminal-Bench scores are benchmark results. The rewrite/training loop was not executed.",
+      "disposition": "official_source_and_author_preprint_review_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/surround",
+      "source": "https://github.com/facebookresearch/surround",
+      "project": "https://facebookresearch.github.io/surround/",
+      "created_at": "2026-12-09T02:43:21Z",
+      "finding": "The Meta Reality Labs and Carnegie Mellon project links its manuscript. The repository says the model code and weights are under final legal review.",
+      "disposition": "paper_and_project_code_pending",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "meta-muse-ember-1.1",
+      "source": "https://research.meta.ai/blog/muse-ember-1-1",
+      "announced_on": "2026-12-08",
+      "finding": "An official product/model release on the overlap boundary. The public article did not supply an exact low-cost training objective to run for this intake.",
+      "disposition": "official_announcement_only",
+      "automatic_implementation_queue": false
+    }
+  ],
+  "industrial_online_evidence": [
+    {
+      "identity": "meta-long-memory-search",
+      "source": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "finding": "The previously audited Dec 4 engineering report describes production ads outcomes. This scan found no new official control-allocation or holdout details to change its earlier intake decision.",
+      "disposition": "previous_audit_status_unchanged"
+    },
+    {
+      "identity": "foundation-models:anycontrast",
+      "source": "https://arxiv.org/html/2612.11604v1#S5",
+      "finding": "Offline public and held-out research benchmarks. No online randomized production-control comparison in the reviewed v1.",
+      "disposition": "foundation_model_research_not_industrial_ab"
+    }
+  ]
+}

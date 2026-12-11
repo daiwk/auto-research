@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.12553v2#page=5",
+  "source_sha256": "8fac4d9042eaf8837ced7a2a6afaa10bd8a4e33a4f168c056750d14d8fd41c55",
+  "figure": "Figure 2 including the complete printed caption",
+  "page": 5,
+  "image": "paper-figure-01.png",
+  "image_sha256": "0001112f179a232d66512eb10db89e3c03f15a6c3a37f3cc276c99d23ab6b045",
+  "render": "PDFium scale=2, page 5, crop (134, 124, 1090, 454)",
+  "visually_verified_on": "2026-12-11",
+  "scientific_edits": false,
+  "copyright": "Original authors, CC BY 4.0"
+}

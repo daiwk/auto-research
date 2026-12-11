@@ -7,7 +7,7 @@ hide:
 
 # 生成一个物品，先后跨过码本、模型分布与合法目录三道关
 
-[搜广推](../index.md) · 更新 2026-12-01 · 68 篇主题资料 / 13 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-11 · 69 篇主题资料 / 14 篇重点对照
 
 TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。
 
@@ -38,6 +38,7 @@ TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补�
 | [TriGen: A Generative Paradigm for Trigger-Induced Recommendation](../../../recommendation-components/2611.16395-trigen/README.md) · [原始来源](https://arxiv.org/abs/2611.16395v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界 | 固定窗口tail注入trigger，pristine history上的trigger/default双路径经pooled router和独立level PFFN持续调制生成。 | TIGER定义内容量化和自回归ID检索；TriGen处理即时trigger与历史偏好的条件冲突。局部可微条件不含完整encoder/decoder，随机梯度不能当Recall。 |
 | [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md) · [原始来源](https://arxiv.org/abs/2611.16795v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界 | 以逐用户/日validation、实例加权FullMonth和一次召回多行为评测定义持续学习协议；本地仅有限split/HR/NDCG接口。 | TIGER是生成检索模型，KuaiRecV2是可评不同模型的动态item-pool benchmark。官方链接API404，L0接口不代表已下载官方数据或完成能力排名。 |
 | [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md) · [原始来源](https://arxiv.org/abs/2611.36946v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
+| [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../../recommendation-components/2612.12974-gram-rr/README.md) · [原始来源](https://arxiv.org/abs/2612.12974v1)<br>章节：背景与主要改动、核心公式与负例合同、论文离线与线上效果、同主题比较与边界 | GRAM-RR 从同一请求的多个点击监督类别锚定状态，检索逐目标对齐和排序复用分支向量。 | EGR 以共享编码器联合学习原生向量和下一商品预测。GRAM-RR 要处理全目录分支重叠及训练、在线分支来源的不同；RPA 诊断只覆盖检索目标。 |
 
 </div>
 
@@ -96,6 +97,12 @@ TIGER原文静态数据下的生成检索与KuaiRecV2的动态候选池回答不
 TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空构造与课程，再在生成树上区分路径级和首分叉token级偏好信用；GA处理履约范围，不取代语义模型。若负路径每个错误token都反复罚，会改变论文责任归因；若GA只除越界数，会改变候选数量变化下的权重。共享prefix的同一策略约束也必须保持。本地只实现旧策略信用和loss反向，没有RQ-VAE/生成模型训练，不能把loss下降或三seed检查与TIGER召回数字混排。
 
 对照来源：[mt-star](../../../recommendation-components/2611.36946-mt-star/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
+
+### 连续向量共有，点击目标和分支来源各有约束
+
+EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围内使用共享骨干。GRAM-RR 的多个类别向量各自对全索引查询，同一 SKU 可被多分支召回，排序读取真正召回该 SKU 的最强分支。每个点击只和共享负例池比较，当前请求的未保留点击也排除。两篇的生产系统级试验回答各自业务问题，不能凭一方收入与另一方 CVR 对连续向量机制排名。
+
+对照来源：[gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md) · [egr](../../../reproductions/2607.23038-egr/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -201,9 +208,23 @@ TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空
 
     对照来源：[mt-star](../../../recommendation-components/2611.36946-mt-star/README.md) · [tiger](../../../reproductions/2305.05065-tiger/README.md)
 
+### 类别 token 会把 GRAM-RR 每个分支限制到自己类别的现售商品吗？ {#cross-cross-dec11-gram-rr}
+
+??? note "展开答案与例子"
+
+    **答案：** 不会。类别锚点决定不同查询状态，分支各自搜索同一完整索引，重合商品保留最大召回分数和对应分支。类别监督与检索空间约束是不同操作。
+
+    **教学例子：** 教学例：一捆带外套与徒步配件的商品可由两条意图分支召回。最终保留分数更高的分支，并把该分支状态传给排序。
+
+    对照来源：[gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md) · [egr](../../../reproductions/2607.23038-egr/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-11** · 补入 GRAM-RR 的逐点击双目标损失和真实流量证据，对照 EGR 的共享骨干及下一商品预测，保留业务范围与本地诊断边界。
+
+涉及：[gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md) · [egr](../../../reproductions/2607.23038-egr/README.md)
 
 **2026-12-01** · 补入mt-star原文、CPU边界与成本终态，明确同主题方法的操作层次与不可比口径。
 
@@ -237,7 +258,7 @@ TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空
 
 覆盖 60 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 68 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 69 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -309,6 +330,7 @@ TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空
 - [TriGen: A Generative Paradigm for Trigger-Induced Recommendation](../../../recommendation-components/2611.16395-trigen/README.md)
 - [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md)
 - [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md)
+- [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../../recommendation-components/2612.12974-gram-rr/README.md)
 
 </details>
 

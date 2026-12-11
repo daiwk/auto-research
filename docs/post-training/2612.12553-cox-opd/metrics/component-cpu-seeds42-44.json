@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "method": "cox-opd",
+  "manifest_ref": "post-training:cox-opd",
+  "dataset": {
+    "id": "synthetic:dec11-cox-opd-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:b8df41365759f5d315ed143ff7e94630d9d425170f1b12672b96ba4663ff47ed",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "weights_match_explicit_prior_prefix": true,
+        "last_deviation_cannot_change_any_weight": true,
+        "unit_first_weight_and_positive_tail": true,
+        "clipped_surrogate_matches_direct_products": true
+      },
+      "metrics": {
+        "max_weight_error": 1.1102230246251565e-16,
+        "last_weight": 0.06002117911256503,
+        "clipped_rollout_loss": 0.4329405032511638
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "weights_match_explicit_prior_prefix": true,
+        "last_deviation_cannot_change_any_weight": true,
+        "unit_first_weight_and_positive_tail": true,
+        "clipped_surrogate_matches_direct_products": true
+      },
+      "metrics": {
+        "max_weight_error": 1.1102230246251565e-16,
+        "last_weight": 0.007391375303673609,
+        "clipped_rollout_loss": -1.2780434017062814
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "weights_match_explicit_prior_prefix": true,
+        "last_deviation_cannot_change_any_weight": true,
+        "unit_first_weight_and_positive_tail": true,
+        "clipped_surrogate_matches_direct_products": true
+      },
+      "metrics": {
+        "max_weight_error": 2.220446049250313e-16,
+        "last_weight": 0.0023683013660538536,
+        "clipped_rollout_loss": 2.798253491317678
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "clipped_rollout_loss": 0.6510501976208535,
+    "last_weight": 0.023260285260764162,
+    "max_weight_error": 1.4802973661668753e-16
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "76429780a488980f98b39281ba0fb8610143a846",
+    "accelerator": "CPU",
+    "artifact_path": "docs/post-training/2612.12553-cox-opd/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec11_latest_components.py": "862d44980a17d13fdb0c29abc1fff54135bedd3ca2684ee3d5a0b59805743227",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec11-latest/preflight.json": "61eaeaa242dd5151457b94334121584abbde9cda269d24823109a04d233230f5",
+      "src/auto_research/agent_research/in_context_continual_learning.py": "efb9c960f98375c1d484a9ad932e732373b3758b98fe82c52ffb70fe880db2c4",
+      "src/auto_research/foundation_models/anycontrast_objectives.py": "d063a6933a1c498ab7e61c1270a948161bee296bd7e557fe15901aa6d48a5841",
+      "src/auto_research/reproductions/gram_rr.py": "b45330889bc817dcd396cfa9b8949e1a9f0053ed9fa84f39bb294e9b5cbb5a7b",
+      "src/auto_research/post_training/cox_opd.py": "b8df41365759f5d315ed143ff7e94630d9d425170f1b12672b96ba4663ff47ed"
+    },
+    "dataset_fingerprint": "sha256:4cdee35cb12b14d53944ef64e16279a864df1e16471fb467504384da6d7ebc83",
+    "raw_runner_artifact_sha256": "99000f14c1cff26630d5603aa77fae11da924e4136601e0b859e588796b30ae0"
+  }
+}

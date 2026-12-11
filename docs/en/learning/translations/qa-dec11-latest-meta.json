@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:anycontrast/task-specific-denominators": {
+      "source_sha256": "0da5973b8dd4e979069f849c88a58aa407d35f39588ab28e8f1de853c29024c1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does AnyContrast draw each batch from just one task?",
+        "answer": "A batch shares one label structure and denominator rule. Open retrieval uses filtered in-batch and explicit negatives, classification deduplicates classes, and a listed-options query uses its own options.",
+        "example": "Teaching example. If two classification queries both have the answer cat, the cat from the other row should not become a distractor."
+      }
+    },
+    "qa/foundation-models:anycontrast/mined-negatives-and-cosent": {
+      "source_sha256": "fb93ead8549d2789f7d729c355bee3c78cd3e475305e2b0e16221f463a90f71c",
+      "reviewed": true,
+      "fields": {
+        "question": "What do the retrieval margin and graded CoSENT objective each test?",
+        "answer": "The margin removes a potentially false negative that scores too high. An explicit candidate marked wrong by the dataset can remain. CoSENT compares strictly ordered grade pairs and penalizes a higher score on the lower-grade item.",
+        "example": "Teaching example. A mined candidate scoring 0.8 against a 0.6 positive can be masked. If 0.8 belongs to the lower grade and 0.6 to the higher grade, that pair increases CoSENT loss."
+      }
+    },
+    "qa/foundation-models:anycontrast/candidate-supervision-versus-teacher-geometry": {
+      "source_sha256": "437b6e3e9bbbefd1368393ab301b6174444c843a3c39e4fa0987dd9b2d6a778a",
+      "reviewed": true,
+      "fields": {
+        "question": "What should a teaching comparison of AnyContrast and Omni-Embed-Mini inspect?",
+        "answer": "For AnyContrast, inspect candidate eligibility and the desired ranking. For Omni-Embed-Mini, inspect whether media vectors align with descriptions embedded by a frozen text encoder.",
+        "example": "Teaching example. An image vector can closely match its teacher caption while a duplicate class label changes a denominator that does not deduplicate."
+      }
+    },
+    "qa/foundation-models:anycontrast/fixed-embeddings-and-mask-regression": {
+      "source_sha256": "2a15f5b2bbc72a0addff39bd1eec8ba2a25f96f8326b70edeb5fd03eeef5e56e",
+      "reviewed": true,
+      "fields": {
+        "question": "How can an open-pool implementation test near-duplicates and known-wrong items?",
+        "answer": "Pass pre-normalized vectors, task identity metadata, and the training step. Check the retained indices at steps 999 and 1,000 and verify that explicit dataset-labeled wrong items are exempt from near-duplicate and margin masking.",
+        "example": "Teaching example. Supply two above-threshold candidates with different IDs. The one marked as a known error should survive after near-duplicate masking activates."
+      }
+    }
+  }
+}

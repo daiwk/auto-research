@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "papers": {
+    "recommendation:gram-rr": {
+      "schema_version": 1,
+      "domain": "recommendation",
+      "key": "gram-rr",
+      "title": "GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search",
+      "paper_url": "https://arxiv.org/abs/2612.12974v1",
+      "reviewed_version_url": "https://arxiv.org/pdf/2612.12974v1",
+      "reviewed_version": "v1",
+      "reviewed_arxiv_id": "2612.12974v1",
+      "detail_path": "recommendation-components/2612.12974-gram-rr/README.md",
+      "first_author": "Chunyuan Yuan",
+      "first_author_affiliation": "JD.COM",
+      "first_author_affiliation_source": "https://arxiv.org/pdf/2612.12974v1#page=1",
+      "affiliation_evidence": "All seven authors list JD.COM in the fixed-v1 byline.",
+      "organizations": [
+        "JD.COM"
+      ],
+      "verified_priority_organizations": [],
+      "published": "2026-12-08",
+      "published_at": "2026-12-08T11:29:55Z",
+      "updated_at": "2026-12-08T11:29:55Z",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "announced_on": "2026-12-09",
+      "discovered_on": "2026-12-09",
+      "reviewed_on": "2026-12-11",
+      "code": null,
+      "code_status": "No author source verified in the fixed-v1 abstract/full text or targeted paper/title and first-author searches.",
+      "topic": [
+        "generative-retrieval-reasoning",
+        "multi-intent-retrieval"
+      ],
+      "browse_topic": [
+        "召回与匹配",
+        "生成式召回与意图条件"
+      ],
+      "priority": "P0",
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "adapter": null,
+      "local_code_dir": "src/auto_research/reproductions/gram_rr.py",
+      "local_operator": "auto_research.reproductions.gram_rr.diagnostic",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.gram_rr import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "method_source_sha256": "67585912dea2f979f389c5834bf8916fc048fa3905be2669153b5bad4df975f3",
+      "readme_sha256": "014d8a890da84037f6ff9704448a10a96f8577c26cb659f94246dd49d4c18c89",
+      "english_readme_sha256": "569d649d63f893f8dc3d87d5e46eb9764e9c233a9bd39ccb60ed008452a398e7",
+      "summary": "固定 v1 按请求排除全部点击的负例并集，逐保留商品计算对比对齐和无温度 RPA；作者生产 A/B 单列。",
+      "fidelity_note": "Sections 3.4.1–3.4.2 and Eq. 5. Caller-provided retained target-to-branch mapping and embeddings. Exposed and in-batch negative union excludes every current click. Alignment and untempered pairwise RPA are item-averaged; no-click retrieval returns zero per §3.6. No rationale, learned branch encoding, index, ranker or serving.",
+      "intake_class": "verified_industrial_ab_carryover_from_dec09",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "review_done": true,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "deferral_reason": "成本过高，不复现（审查 DONE）。完整工业训练、索引和在线实验与 CPU 检索目标诊断分开。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.12974v1",
+        "basis": "Sections 4.1 and 4.4: 10M private reasoning interactions and 119M private search impressions, Qwen3-32B frozen teacher, Qwen3-0.6B Student/E2E/item encoder, daily refreshed IVF index and actual production traffic. No published complete GPU-hours. Full matrix exceeds the available resources.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0,
+          "local_full_experiments": 0,
+          "local_component_seconds_per_seed_cap": 5
+        }
+      },
+      "online_ab": [
+        {
+          "product": "JD.COM search advertising",
+          "metric": "Impressions",
+          "lift_percent": 0.32,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Whole retrieval/ranking replacement.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, complete GRAM-RR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "CTR",
+          "lift_percent": 0.3,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Whole retrieval/ranking replacement.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, complete GRAM-RR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "CPC",
+          "lift_percent": 0.51,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Whole retrieval/ranking replacement.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, complete GRAM-RR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "Advertising revenue",
+          "lift_percent": 1.15,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Whole retrieval/ranking replacement.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, complete GRAM-RR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "Impressions",
+          "lift_percent": 0.56,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Separate ablation arm with a different ranking architecture.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, w/o ICR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "CTR",
+          "lift_percent": -0.17,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Separate ablation arm with a different ranking architecture.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, w/o ICR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "CPC",
+          "lift_percent": 0.21,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Separate ablation arm with a different ranking architecture.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, w/o ICR"
+        },
+        {
+          "product": "JD.COM search advertising",
+          "metric": "Advertising revenue",
+          "lift_percent": 0.61,
+          "p_value": null,
+          "traffic": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed. Separate ablation arm with a different ranking architecture.",
+          "source_url": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+          "source_location": "Section 4.6, Table 6, w/o ICR"
+        }
+      ]
+    }
+  }
+}

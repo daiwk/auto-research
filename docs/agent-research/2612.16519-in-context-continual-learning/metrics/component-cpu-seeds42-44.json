@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "method": "in-context-continual-learning",
+  "manifest_ref": "agent-research:in-context-continual-learning",
+  "dataset": {
+    "id": "synthetic:dec11-in-context-continual-learning-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:efb9c960f98375c1d484a9ad932e732373b3758b98fe82c52ffb70fe880db2c4",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "status": "passed",
+      "checks": {
+        "fixed_prior_has_27_profiles": true,
+        "unobserved_prior_is_symmetric": true,
+        "rock_observations_favor_paper": true,
+        "signed_components_sum_to_total": true
+      },
+      "metrics": {
+        "telescoping_error": 0.0,
+        "synthetic_stale_context_component": -0.5,
+        "expected_paper_payoff_after_20_rock_observations": 0.6803861764845103
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "status": "passed",
+      "checks": {
+        "fixed_prior_has_27_profiles": true,
+        "unobserved_prior_is_symmetric": true,
+        "rock_observations_favor_paper": true,
+        "signed_components_sum_to_total": true
+      },
+      "metrics": {
+        "telescoping_error": 0.0,
+        "synthetic_stale_context_component": -0.5,
+        "expected_paper_payoff_after_20_rock_observations": 0.6803861764845103
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "promotion_eligible": false,
+      "status": "passed",
+      "checks": {
+        "fixed_prior_has_27_profiles": true,
+        "unobserved_prior_is_symmetric": true,
+        "rock_observations_favor_paper": true,
+        "signed_components_sum_to_total": true
+      },
+      "metrics": {
+        "telescoping_error": 0.0,
+        "synthetic_stale_context_component": -0.5,
+        "expected_paper_payoff_after_20_rock_observations": 0.6803861764845103
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "expected_paper_payoff_after_20_rock_observations": 0.6803861764845104,
+    "synthetic_stale_context_component": -0.5,
+    "telescoping_error": 0.0
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "76429780a488980f98b39281ba0fb8610143a846",
+    "accelerator": "CPU",
+    "artifact_path": "docs/agent-research/2612.16519-in-context-continual-learning/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec11_latest_components.py": "862d44980a17d13fdb0c29abc1fff54135bedd3ca2684ee3d5a0b59805743227",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec11-latest/preflight.json": "61eaeaa242dd5151457b94334121584abbde9cda269d24823109a04d233230f5",
+      "src/auto_research/agent_research/in_context_continual_learning.py": "efb9c960f98375c1d484a9ad932e732373b3758b98fe82c52ffb70fe880db2c4",
+      "src/auto_research/foundation_models/anycontrast_objectives.py": "d063a6933a1c498ab7e61c1270a948161bee296bd7e557fe15901aa6d48a5841",
+      "src/auto_research/reproductions/gram_rr.py": "b45330889bc817dcd396cfa9b8949e1a9f0053ed9fa84f39bb294e9b5cbb5a7b",
+      "src/auto_research/post_training/cox_opd.py": "b8df41365759f5d315ed143ff7e94630d9d425170f1b12672b96ba4663ff47ed"
+    },
+    "dataset_fingerprint": "sha256:0270a003a91fec3f0f3a6a49e1628b1ffbf52433beff17b7047a2611bf1db502",
+    "raw_runner_artifact_sha256": "99000f14c1cff26630d5603aa77fae11da924e4136601e0b859e588796b30ae0"
+  }
+}

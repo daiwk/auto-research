@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "scope": "bounded verification of industrial ranking/retrieval candidates",
+  "candidate_notice_sources": [
+    "https://arxiv.org/list/cs.IR/recent",
+    "https://arxiv.org/list/cs.LG/recent"
+  ],
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "reviewed": [
+    {
+      "id": "2612.12974v1",
+      "first_submission_at": "2026-12-08T11:29:55Z",
+      "announced_on": "2026-12-09",
+      "first_author": "Chunyuan Yuan",
+      "affiliation": "JD.COM",
+      "previous_review": "docs/research-audits/dec09-latest/meta-primary-review.json",
+      "source": "https://arxiv.org/pdf/2612.12974v1",
+      "source_sha256": "67585912dea2f979f389c5834bf8916fc048fa3905be2669153b5bad4df975f3",
+      "production_evidence": "https://arxiv.org/html/2612.12974v1#S4.SS6",
+      "full_retrieval_ranking_treatment_relative_percent": {
+        "Impressions": 0.32,
+        "CTR": 0.3,
+        "CPC": 0.51,
+        "Advertising revenue": 1.15
+      },
+      "separate_wo_icr_relative_percent": {
+        "Impressions": 0.56,
+        "CTR": -0.17,
+        "CPC": 0.21,
+        "Advertising revenue": 0.61
+      },
+      "production_limits": "Nine days, request-randomized, 5% of all live search traffic in total, versus the existing keyword/dense retrieval and optimized DIN cascade. Significance reported as p<0.05 from paired t tests over nine daily pairs per metric. Exact p values, allocation by arm, confidence intervals, sample counts, and full-traffic rollout are undisclosed.",
+      "disposition": "accepted_cpu_l1_eq5_and_high_cost_full_campaign_closed"
+    },
+    {
+      "id": "2612.16518v1",
+      "first_submission_at": "2026-12-10T10:43:07Z",
+      "announced_on": "2026-12-11",
+      "source": "https://arxiv.org/html/2612.16518v1#S4.SS5",
+      "production_evidence": "§4.5/Table 6 reports a 14-day A/B covering 10% Main Search and 50% MusicMind traffic. Main Search legacy BERT control, +0.32% CTR and +0.35% CVR overall; broad subgroup +3.30% CTR and +1.92% CVR. MusicMind production prompt-chain baseline 28.37% effective consumption, OneModel-GRPO 33.81%. Different product surfaces and controls.",
+      "cost_basis": "Section 4.1, Qwen3.5-4B and 2.73B music-domain continued-pretraining tokens plus retrieval-interactive GRPO.",
+      "disposition": "qualified_industrial_lead_forwarded_for_batch_intake"
+    },
+    {
+      "id": "2612.16666v1",
+      "first_submission_at": "2026-12-10T12:41:09Z",
+      "announced_on": "2026-12-11",
+      "first_author": "Hongjie Zheng",
+      "affiliation": "Shanghai Jiao Tong University; Xiaohongshu coauthors",
+      "source": "https://arxiv.org/html/2612.16666v1",
+      "production_evidence": "No own production A/B identified in fixed-v1 results; published comparisons describe offline relevance benchmarks and mechanism analysis.",
+      "disposition": "outside_selected_industrial_production_scope"
+    }
+  ]
+}

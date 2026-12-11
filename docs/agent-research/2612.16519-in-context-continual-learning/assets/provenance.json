@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_url": "https://arxiv.org/pdf/2612.16519v1",
+  "source_sha256": "1486319dbd8c543a4b058dec1a937598e93c3f5cf6b8f2534cda32c2aa07e168",
+  "page": 4,
+  "figure": "Figure 2 and its full caption",
+  "image": "paper-figure-01.png",
+  "image_sha256": "36562ee7dd767883236d2ba3becb95ab996bae9fe65bc7b1a973ea3cc74b0b96",
+  "render": "PyMuPDF 3x raster, page 4 clip in PDF points (55, 78, 540, 330)",
+  "visually_verified_on": "2026-12-11",
+  "scientific_edits": false,
+  "license": "CC BY 4.0",
+  "copyright": "Original paper authors"
+}

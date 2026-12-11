@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:cox-opd": {
+      "questions": [
+        {
+          "id": "latent-matching-life",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-11",
+          "question": "教师每步都能取分，为什么还建模匹配寿命？",
+          "answer": "后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。",
+          "example": "两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。"
+        },
+        {
+          "id": "exclusive-prefix-hazard",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-11",
+          "question": "当前位置偏差改变哪个词元的权重？",
+          "answer": "它只进入以后位置的累计风险，因为前缀和使用严格小于当前位置的索引。",
+          "example": "三词元轨迹中提高第二个词元的分差，第二个权重相同，第三个权重可下降。改末词元不改任何权重。"
+        },
+        {
+          "id": "context-versus-hazard",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-11",
+          "question": "ReActOPSD 何时需要不同的教师取分，Cox-OPD 何时重分配现有信用？",
+          "answer": "ReActOPSD 在自生成标记经检查后给教师增加提示。Cox-OPD 根据既有缓存分差调节同一轨迹后续词元的信用。",
+          "example": "一个标记后的局部提示能改变教师对当前动作的概率。提高上一词元的偏差则可降低 Cox-OPD 当前权重。"
+        },
+        {
+          "id": "zero-beta-is-prior",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-11",
+          "question": "把 beta 设为零会恢复单位权重吗？",
+          "answer": "beta 为零消去内容增幅，保留深度基线。只有人为令全部风险为零才得到单位权重。",
+          "example": "实际长度 2、形状 2 时，两个权重是 1 和 3/4。长度 1 时该和为空，权重为 1。"
+        }
+      ]
+    }
+  }
+}
