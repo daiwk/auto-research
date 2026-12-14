@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/multimodal-models/world-state-actions/comparison/foundation-models:mage-rulers": {
+      "source_sha256": "0d0b7d5ea41606643d2be69a21534e09292f1d7abada09cfef5dbc129c885573",
+      "reviewed": true,
+      "fields": {
+        "position": "MAGE uses discrete or statistical size priors as likelihoods of relative lengths and searches for one global scale.",
+        "tradeoff": "SCALE4D obtains metric units from cameras and training targets while predicting space-time geometry. MAGE's local estimator depends on relative geometry and object sizes."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/analysis/23": {
+      "source_sha256": "f02ac090e84a4a289a0a924e3cd14581a96dd3655ef5574364d1a5aa6fec7836",
+      "reviewed": true,
+      "fields": {
+        "title": "Where metric evidence enters",
+        "body": "Physical camera translations can enter a geometry model with multi-view rays. Accidental rulers constrain one multiplier after recovering relative geometry. Two biased size priors can still give a sharp likelihood, so the peak and ground-truth calibration are different evidence."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/question/cross-dec14-mage-rulers": {
+      "source_sha256": "7ad59638ffd479d3cd8e776cefcd970e7469d5b9d3af8638e07066e578d40625",
+      "reviewed": true,
+      "fields": {
+        "question": "Can rulers still agree if they all underestimate size by the same factor?",
+        "answer": "Yes. The shared scale can absorb that bias. An additional sensor or a different type of ruler would provide an independent constraint.",
+        "example": "If all three specifications are 90% of the actual sizes, their joint peak can be 90% of the true scale even with correct relative geometry."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/update/2026-12-14/22": {
+      "source_sha256": "cc8e2e9e2c112e73e980c1f3433a08f091de1bcce286aaac4583f8c9183ecc9e",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add object-size likelihood calibration alongside camera-conditioned metric geometry."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/comparison/recommendation:cema": {
+      "source_sha256": "6ee626aa792f1ff1f3b8b92da76a6d235441311dc9fafff1881a5b7cadebede5",
+      "reviewed": true,
+      "fields": {
+        "position": "CEMA maps note, POI and product behavior into one space and controls the four negatives of each group.",
+        "tradeoff": "CAMIE shares a contrastive pool of co-engaged items across a batch. CEMA fixes explicit negatives with POI and category rules and weights the groups by event."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/analysis/2": {
+      "source_sha256": "de5465015e48dd07f7abdba0f3b3a8d8a016fbb1d8c346744c7bd573cad2b133",
+      "reviewed": true,
+      "fields": {
+        "title": "How behavior constrains content neighbors",
+        "body": "Across locations and entity types, deciding which candidates are eligible as negatives directly changes supervision. CEMA defines that set per group, while CAMIE aligns content features with pairings in the batch. The trigger and the candidate pool matter when interpreting either evaluation."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/question/cross-dec14-cema": {
+      "source_sha256": "90ef2657efbe9063a435168c7f5ac3ac76ef43e2abafc9c5a02e2d3e85e09857",
+      "reviewed": true,
+      "fields": {
+        "question": "Does changing a batch alter the negatives for a fixed CEMA anchor?",
+        "answer": "It does not change the group's softmax when its sampled items are fixed. Resampling that group can change its explicit candidates.",
+        "example": "Keep the note pair and its four negatives fixed, then add a navigation pair. The original group loss stays fixed while the batch mean can change."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/update/2026-12-14/1": {
+      "source_sha256": "034c7dc3a6c8ed27913e617e158b123acaa09497acfbbd2dcc1337d6d790efc6",
+      "reviewed": true,
+      "fields": {
+        "summary": "Compare explicit cross-entity negatives and event weights with in-batch co-engagement alignment."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/comparison/recommendation:music-onemodel": {
+      "source_sha256": "a0fa6963c14f9a4109652e6bdc9f35aeda9ec14e7defbb53d552049e97828bd1",
+      "reviewed": true,
+      "fields": {
+        "position": "OneModel combines deduplicated hits, a copy penalty, core drift and expansion masking in a field-isolated objective.",
+        "tradeoff": "GRAM-RR aligns intent and item vectors. OneModel optimizes structured output fields and how they affect retrieval sets."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/analysis/10": {
+      "source_sha256": "df802a65ce5ecbcddebbff8ae1ae4af8ef49e6542ccf389b004826cca1bd39b2",
+      "reviewed": true,
+      "fields": {
+        "title": "Two control points for intents and output fields",
+        "body": "Category-anchored continuous vectors directly score products for embedding retrieval. Generated paths can be optimized from catalog results and deduplicated consumption feedback, with separate protection for the core fields. The two production tests cover broader interventions than these objectives."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/question/cross-dec14-music-onemodel": {
+      "source_sha256": "f362139d0e0fba5bfcda552308c699eb489a1a0e1a8a0f58f32abc15a0520323",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does improving one branch's similarity fail to directly increase OneModel consumption reward?",
+        "answer": "The deduplicated result set must change and contain a different set of consumed items. The similarity score alone does not add credit.",
+        "example": "Two paths already return the same consumed song. A higher retrieval score on one leaves the consumption term unchanged if the set stays fixed."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/update/2026-12-14/9": {
+      "source_sha256": "305e609134f3294706500aba629d841b333b30e3cf21bca13e640368285d4097",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add field-isolated retrieval feedback for query expansion alongside continuous intent alignment."
+      }
+    }
+  }
+}

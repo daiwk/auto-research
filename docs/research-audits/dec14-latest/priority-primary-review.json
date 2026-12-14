@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-14",
+  "scope": "Bounded direct review of Google, Google DeepMind and Meta official sources, followed by targeted arXiv checks. Repository creation searches do not measure all commits or publications.",
+  "official_sources": [
+    {
+      "source": "https://research.google/pubs/",
+      "organization": "Google Research",
+      "status": "readable_publications_landing_page",
+      "finding": "Bounded check of the visible page, without inferring full date coverage."
+    },
+    {
+      "source": "https://deepmind.google/research/publications/",
+      "organization": "Google DeepMind",
+      "status": "readable_publications_landing_page",
+      "finding": "Fixed arXiv identities were used to confirm paper-specific bylines and times."
+    },
+    {
+      "source": "https://engineering.fb.com/category/ai-research/",
+      "organization": "Meta",
+      "status": "readable_ai_research_archive",
+      "finding": "No December item located in the visible archive response. This does not establish no publication."
+    },
+    {
+      "source": "https://api.github.com/search/repositories",
+      "query": "org:google-deepmind created:2026-12-12..2026-12-14",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "source": "https://api.github.com/search/repositories",
+      "query": "org:google-research created:2026-12-12..2026-12-14",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "source": "https://api.github.com/search/repositories",
+      "query": "org:facebookresearch created:2026-12-12..2026-12-14",
+      "total_count": 1,
+      "incomplete_results": false
+    }
+  ],
+  "candidates": [
+    {
+      "identity": "2612.17342v1",
+      "catalog_ref": "foundation-models:mage-rulers",
+      "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
+      "source": "https://arxiv.org/html/2612.17342v1",
+      "previous_source_review": "../dec11-latest/google-primary-review.json",
+      "first_submission_at": "2026-12-10T18:59:54Z",
+      "announced_on": "2026-12-11",
+      "author_project": "https://guangzhaohe.com/mage/",
+      "author_project_status": "Direct HTTPS fetch returned an author page with Code href # and data-todo. The web-reader attempt was unavailable.",
+      "author_code_status": "No public MAGE repository located in the bounded fixed-v1 and direct project review.",
+      "source_transport": "Fixed PDF exceeded the 25 MB cap. The fixed whole HTML and unchanged Figure 2 PNG were captured.",
+      "evidence": "Section 3 and Appendix A.1.4 define log-size families, additive likelihood and a fixed log grid. Sections 6.1 and 6.2 report offline evaluation. The accepted subset is 291/4108 images; comparisons on all inputs include fallback.",
+      "implementation_scope": "CPU L1 fixed retained rulers and likelihood grid only.",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2610.16078v1",
+      "title": "Heterogeneous Agentic Coevolution",
+      "source": "https://arxiv.org/abs/2610.16078v1",
+      "first_submission_at": "2026-10-12T02:34:01Z",
+      "affiliation_evidence": "The author project page gives Meta AI first for Wenqian Ye, with University of Virginia second and work done at Meta.",
+      "author_project": "https://wenqian-ye.github.io/hace/",
+      "source_event": "public_author_repository_created",
+      "repository_created_at": "2026-12-13T09:00:58Z",
+      "repository_observed_pushed_at": "2026-12-14T07:42:43Z",
+      "repository": "https://github.com/facebookresearch/hace/tree/280b98030c9ed3534ec90bdb7e23ae3c117f3dbb",
+      "repository_evidence": "Direct ls-remote verified the pinned HEAD. GitHub's fixed tree lists a Python package, scripts and tests. Repository creation and push timestamps are not manuscript publication or tag release dates.",
+      "prior_ledger_resolution": "historical_first_publication",
+      "disposition": "historical_paper_new_source_event_only",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

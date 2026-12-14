@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](<https://arxiv.org/abs/2612.17342v1>) | 2026-12-10 | [English](../../foundation-models/2612.17342-mage-rulers/README-en.md) · [Chinese](../../foundation-models/2612.17342-mage-rulers/README.md) |
 | [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](<https://arxiv.org/abs/2612.11604v1>) | 2026-12-07 | [English](../../foundation-models/2612.11604-anycontrast/README-en.md) · [Chinese](../../foundation-models/2612.11604-anycontrast/README.md) |
 | [Predicting Final Model Behavior with Function Coordinates is Feasible](<https://arxiv.org/abs/2612.07984v1>) | 2026-12-04 | [English](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md) · [Chinese](../../foundation-models/2612.07984-function-coordinate-forecast/README.md) |
 | [GazeWAM: Intent-Aware Egocentric World Action Models](<https://arxiv.org/abs/2612.06653v1>) | 2026-12-04 | [English](../../foundation-models/2612.06653-gazewam/README-en.md) · [Chinese](../../foundation-models/2612.06653-gazewam/README.md) |

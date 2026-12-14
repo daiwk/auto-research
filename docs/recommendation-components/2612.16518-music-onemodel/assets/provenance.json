@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "figure": "Figure 1",
+  "source_url": "https://arxiv.org/pdf/2612.16518v1#page=3",
+  "source_sha256": "70975fda89dfed0e3e2cbcbbbe5374a3f8d394b714a0bd70dd7cb7e5c1edf7e2",
+  "image": "paper-figure-01.png",
+  "image_sha256": "ebb1afea86efe08c1af970a6bb382acffc137c40cbb2626f8ed5736f3a605d29",
+  "asset_pixels": [
+    1132,
+    611
+  ],
+  "render": "PDFium scale 2.5, page 3, crop (196, 220, 1328, 831), original full figure without the separate caption.",
+  "visually_verified_on": "2026-12-14",
+  "copyright": "Original authors, article CC BY 4.0.",
+  "scientific_edits": false,
+  "page": 3
+}

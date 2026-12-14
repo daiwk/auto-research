@@ -15,7 +15,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="content-semantic-ids/">语义表征、用户知识与冷启动</a></h2>
 <p>一个没有点击记录的新物品，怎样进入依赖行为信号的推荐系统？</p>
-<p class="ar-learning-topic-meta">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-topic-meta">244 个问题 · 61 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="history-ranking-backbones/">用户历史与排序骨干</a></h2>
@@ -25,7 +25,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="generative-retrieval-reasoning/">生成式召回与推理推荐</a></h2>
 <p>把物品改写成token后，推荐究竟改变了哪一步？</p>
-<p class="ar-learning-topic-meta">276 个问题 · 69 篇论文</p>
+<p class="ar-learning-topic-meta">280 个问题 · 70 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="feedback-multitask-causality/">学习信号、多任务与反馈偏差</a></h2>

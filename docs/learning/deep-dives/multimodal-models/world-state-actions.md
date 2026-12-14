@@ -7,7 +7,7 @@ hide:
 
 # 会预测下一幕，还不等于会行动或保持同一个世界
 
-[多模态](../index.md) · 更新 2026-12-09 · 43 篇主题资料 / 27 篇重点对照
+[多模态](../index.md) · 更新 2026-12-14 · 44 篇主题资料 / 28 篇重点对照
 
 世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。
 
@@ -52,6 +52,7 @@ hide:
 | [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md) · [原始来源](https://arxiv.org/abs/2507.13942v2)<br>章节：论文离线与线上效果、同主题比较与边界 | CPU统计核执行原任务输出空间unbiased Gaussian FD²、每例恰10sample统计、temporal variance及完整12帧轨迹过滤；无视觉模型或diffusion采样。 | 完整campaign高成本不复现；本地层级与缺失能力明确，不以不兼容结果排名。 |
 | [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [原始来源](https://deepmind.google/models/model-cards/gemini-4-audio/)<br>章节：同主题比较与边界 | Gemini4Audio正式报告量化production流式语音/翻译与主动视频；明确pass@1、WEB/EGO子集、外部对手分数，以及开始和持续延迟的不同口径。 | RSLiveBench的live是新采场景与答案禁运，Audio的live是连续输入和及时响应。新鲜度不能替代时延，部分协议scorer不能替代闭源语音模型评测；本篇review-only。 |
 | [GazeWAM: Intent-Aware Egocentric World Action Models](../../../foundation-models/2612.06653-gazewam/README.md) · [原始来源](https://arxiv.org/abs/2612.06653v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | GazeWAM 用过去眼动预测可能的未来，再用外部标注对腕部轨迹做离线选择判分。 | EgoJEPA 学习动作效果并适配真实机器人的动作接口。GazeWAM 的几何意图分数无法验证闭环控制，EgoJEPA 的控制成功率也不能替代 look-only 误触率。 |
+| [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [原始来源](https://arxiv.org/abs/2612.17342v1)<br>章节：同主题比较与边界 | MAGE 将尺寸离散选项或统计分布作为相对长度的对数似然，搜索全局尺度。 | SCALE4D 用相机与训练数据建立物理单位并输出时空几何。MAGE 的局部估计依赖相对几何及物体尺寸证据。 |
 
 </div>
 
@@ -194,6 +195,12 @@ RSLiveBench以拍摄时间和发布/退役时间约束持续benchmark，四场�
 GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题。预测完成后，离线 R&C@25 用框和目标标注判断接近与选择，look-only 另外考查是否抑制误触。EgoJEPA 的动作条件潜预测进入真实机器人动作接口，下一状态会受执行影响。看似相同的手部坐标在前者是评分输入，在后者参与闭环。CPU 核只消费合成腕部和框，既不生成轨迹也不调用控制器。
 
 对照来源：[gazewam](../../../foundation-models/2612.06653-gazewam/README.md) · [egojepa](../../../foundation-models/2610.20904-egojepa/README.md)
+
+### 尺度证据的进入时机
+
+相机平移的公制跨度能随多视角射线进入几何模型。偶遇尺子则在相对几何恢复之后约束一个比例。两个尺寸先验都偏小也可能给出尖峰，因此似然峰与标定真值属于不同证据。
+
+对照来源：[mage-rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -439,9 +446,23 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 
     对照来源：[gazewam](../../../foundation-models/2612.06653-gazewam/README.md) · [egojepa](../../../foundation-models/2610.20904-egojepa/README.md)
 
+### 如果多个尺子都以相同倍数低估实际尺寸，似然还能高度一致吗？ {#cross-cross-dec14-mage-rulers}
+
+??? note "展开答案与例子"
+
+    **答案：** 可以。共享尺度会把这些偏差一起吸收，额外传感器或不同类型物体才能提供独立约束。
+
+    **教学例子：** 三把尺子的规格都只是真值的 90%，相对几何恰当时，联合峰值也可能只有真值尺度的 90%。
+
+    对照来源：[mage-rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-14** · 增加物体尺寸似然的尺度标定路径，与相机条件米制几何并列。
+
+涉及：[mage-rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
 **2026-12-09** · 新增 GazeWAM，区分离线注视意图评分与 EgoJEPA 具身适配和真实闭环。仅 CPU L1 腕部框几何，完整模型实验成本过高不复现（审查 DONE）。
 
@@ -531,7 +552,7 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 
 覆盖 22 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 43 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 44 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -578,6 +599,7 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 - [Frozen Forecasting: A Unified Evaluation](../../../multimodal-models/2507.13942-frozen-forecasting/README.md)
 - [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md)
 - [GazeWAM: Intent-Aware Egocentric World Action Models](../../../foundation-models/2612.06653-gazewam/README.md)
+- [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../../foundation-models/2612.17342-mage-rulers/README.md)
 
 </details>
 

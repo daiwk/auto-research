@@ -8,6 +8,8 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](<https://arxiv.org/abs/2612.18101v1>) | 2026-12-11 | [English](../../recommendation-components/2612.18101-cema/README-en.md) · [Chinese](../../recommendation-components/2612.18101-cema/README.md) |
+| [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](<https://arxiv.org/abs/2612.16518v1>) | 2026-12-10 | [English](../../recommendation-components/2612.16518-music-onemodel/README-en.md) · [Chinese](../../recommendation-components/2612.16518-music-onemodel/README.md) |
 | [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](<https://arxiv.org/abs/2612.12974v1>) | 2026-12-08 | [English](../../recommendation-components/2612.12974-gram-rr/README-en.md) · [Chinese](../../recommendation-components/2612.12974-gram-rr/README.md) |
 | [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](<https://arxiv.org/abs/2612.03806v1>) | 2026-12-02 | [English](../../recommendation-components/2612.03806-real-labeling/README-en.md) · [Chinese](../../recommendation-components/2612.03806-real-labeling/README.md) |
 | [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](<https://arxiv.org/abs/2612.04106v1>) | 2026-12-02 | [English](../../recommendation-components/2612.04106-job-person-multitask/README-en.md) · [Chinese](../../recommendation-components/2612.04106-job-person-multitask/README.md) |

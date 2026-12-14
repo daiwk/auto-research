@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:cema/dual-trigger-semantics": {
+      "source_sha256": "1c34690bc307aab01c51ca9463a169409343e511ddb7bb4d7476c950daa6f7bb",
+      "reviewed": true,
+      "fields": {
+        "question": "Why place notes and POIs in a shared space?",
+        "answer": "Discovery can start from a note read by the user or a place they visited. A shared space supports retrieving experience notes from both triggers.",
+        "example": "A camping note and a park visit can each bring back camping experiences from other venues."
+      }
+    },
+    "qa/recommendation:cema/fixed-denominator": {
+      "source_sha256": "4c4f336e0ab0ae54c2e77a0e55780774b181254dd43cb33fd45202eb79ab5a03",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a similar note from another group appear in a five-candidate denominator?",
+        "answer": "The anchor is scored only against its own positive and four explicit negatives. The batch loss averages over groups.",
+        "example": "Duplicating an equally weighted group leaves its mean loss unchanged. Adding another group's targets as negatives can increase the denominator."
+      }
+    },
+    "qa/recommendation:cema/explicit-or-inbatch": {
+      "source_sha256": "46a03a4570a831db2ab1afaedb0709f6e55c73ae5ecf898f6a70d1f52d6f65ea",
+      "reviewed": true,
+      "fields": {
+        "question": "How do CEMA and CAMIE organize contrastive candidates?",
+        "answer": "CAMIE uses symmetric in-batch comparisons of co-engaged items. CEMA draws explicit negatives of the positive's entity type with geographic and category rules.",
+        "example": "A same-city, same-category note can be a CEMA hard negative. A CAMIE negative can come from another co-engagement pair in the batch."
+      }
+    },
+    "qa/recommendation:cema/pool-fallback-and-weights": {
+      "source_sha256": "de4bfe143928ab3fe30611be60b41259e67ad1b487eb6f9aa8505e07a8c74b66",
+      "reviewed": true,
+      "fields": {
+        "question": "How do four negative slots get filled if only one eligible hard candidate exists?",
+        "answer": "Keep that candidate and fill the other three from remaining type-matched, POI-eligible items. Reject pools that cannot provide four.",
+        "example": "A navigation positive scales the entire group loss by 0.5. The batch still divides by group count."
+      }
+    },
+    "qa/recommendation:music-onemodel/two-sets-for-one-query": {
+      "source_sha256": "98dae278e5b78deb8dde2ee4db48c84938b750c60b4f7c5a5c8c7be0417e7374",
+      "reviewed": true,
+      "fields": {
+        "question": "Why maintain both consumption and baseline retrieval sets for one query?",
+        "answer": "Consumption gives positive credit, while the baseline measures whether expansion merely recovers known candidates. Both terms can apply to one track.",
+        "example": "A consumed track that the original query already retrieves can earn credit and incur an overlap penalty."
+      }
+    },
+    "qa/recommendation:music-onemodel/all-path-copy-budget": {
+      "source_sha256": "40d69836cf9cbeaaca8f94727a59331f5652240cc7e1fd59c6d365ee8947a8d0",
+      "reviewed": true,
+      "fields": {
+        "question": "Can a sixth generated path affect reward even when it is not executed?",
+        "answer": "Yes. It counts toward the excess path penalty and is still scored for copying the core constraints.",
+        "example": "Adding a sixth path that exactly copies the core costs 0.2 plus 1 while leaving the first five retrieval sets fixed."
+      }
+    },
+    "qa/recommendation:music-onemodel/different-intent-interventions": {
+      "source_sha256": "e5c7ed527ccc873b210842f429816730d859a8204c25bda214d5c49407a23fe1",
+      "reviewed": true,
+      "fields": {
+        "question": "What differs in the objects optimized by OneModel and GRAM-RR?",
+        "answer": "OneModel uses track consumption to score text expansions. GRAM-RR aligns continuous intent vectors with clicked products and negatives.",
+        "example": "Two paths retrieving the same track earn one consumption credit. A retained clicked product instead gives its category branch an alignment term."
+      }
+    },
+    "qa/recommendation:music-onemodel/exclude-empty-before-std": {
+      "source_sha256": "83c3f003adcfb9aa2bd4403657a8c2a260b498e56d5191fce2c60c64366e4e8c",
+      "reviewed": true,
+      "fields": {
+        "question": "How does an empty-retrieval rollout affect sample deviation and the token objective?",
+        "answer": "It stays out of eligible group moments and has zero advantage. Active expansion positions can still contribute KL if marked by the supplied mask.",
+        "example": "The sample standard deviation of two eligible rewards, -1 and 1, is $\\sqrt{2}$. Adding one empty retrieval leaves that value unchanged."
+      }
+    }
+  }
+}

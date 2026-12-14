@@ -174,6 +174,7 @@
 
 ## Google DeepMind
 
+- 2026-12-10 · [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../foundation-models/2612.17342-mage-rulers/README.md)（`mage-rulers`）：相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。
 - 2026-11-24 · [Humanity’s First Exam: Measuring the Reliability Floor of LLMs](../../foundation-models/hfe/README.md)（`hfe`）：一次成功不能保证反复调用和表面变体都正确。HFE把易于人类解答的任务组织成四题 family：一个 seed 和三个保持子能力、任务逻辑与难度的变体，**不要求答案相同**。最终136个family、544题，含316题图文与228题纯文本，覆盖20个子类别；112题/28个完整family公开，432题/108个family留作私有holdout。
 - 2026-11-20 · [Reliable Behavior Discovery via False Discovery Rate Control](../../foundation-models/2611.27104-disco/README.md)（`disco`）：行为发现寻找的是可重复的输入—输出规律，而不是几条显眼失败案例。不断挑选假设、查询模型、观察结果再换假设会产生选择偏差；即使每个单项检验都控制错误，也不能直接保证最终发现集合的FDR。DISCO通过冻结e-process和限制选择器只能看粗分箱状态，允许最终以实际测试假设数$K_{obs}$运行eBH，而不总以保守的预设上界加权。
 - 2026-07-23 · [Hilbert Operator for Progressive Encoding (HOPE): A Mathematical Framework for Deconstructing Learned Representations in Deep Networks](../../foundation-models/2607.21366-hope-hilbert/README.md)（`hope-hilbert`）：单看输入权重大小，可能把“函数完全相同、只是参数重新缩放”的神经元排出不同重要性。HOPE把一个神经元写成激活函数与输出向量的秩1张量：它在所有输入上的作用方向，比参数坐标本身更接近需要保留的功能。

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/foundation-models:mage-rulers/relative-size-ambiguity": {
+      "source_sha256": "09f01b80fae0ff19aba2182c7fb287786e9a39e8284dfe9c960e93b79d355319",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do you still need rulers when relative depth is correct?",
+        "answer": "Jointly enlarging the scene and camera translations can leave the projection unchanged. Size priors supply metric information.",
+        "example": "A cabinet 0.3 units wide in the reconstruction and about 0.6 m wide in reality supports scale two."
+      }
+    },
+    "qa/foundation-models:mage-rulers/log-density-product": {
+      "source_sha256": "66dc1e05a6bf620751f764ffef74217ad4490992dcb3fd29354f600c795dbb7e",
+      "reviewed": true,
+      "fields": {
+        "question": "How are the measurements from two rulers combined?",
+        "answer": "For each candidate scale, evaluate each ruler's density in log-size space and sum logarithms. The densities can retain multiple sizes and different measurement precision.",
+        "example": "An appliance may have two nominal sizes. Another object with known size can favor the compatible peak."
+      }
+    },
+    "qa/foundation-models:mage-rulers/camera-ruler-scale": {
+      "source_sha256": "27597d9211d77c69c754b7b508cb1da4c4424dab333463d5c2ffea31193e6554",
+      "reviewed": true,
+      "fields": {
+        "question": "Where does metric evidence enter in MAGE and SCALE4D?",
+        "answer": "MAGE applies object-size priors to existing relative geometry. SCALE4D encodes metric translations on its camera-conditioned path and trains geometry predictions.",
+        "example": "A single image and a dimension specification can provide MAGE ruler inputs. SCALE4D's camera path uses known translations."
+      }
+    },
+    "qa/foundation-models:mage-rulers/endpoint-noise": {
+      "source_sha256": "159d7c7b9b79f767f173411ed0818ee8dfb53b702f2f880adcc7ab5ad3df44da",
+      "reviewed": true,
+      "fields": {
+        "question": "How do equal lengths with a tenfold difference in pixel span affect scoring?",
+        "answer": "Endpoint noise is inversely proportional to pixel span. A shorter span widens its prior so its log score falls more slowly away from the peak.",
+        "example": "Spans of five and fifty pixels give terms of about 0.283 and 0.0283, then each is combined in quadrature with the other terms."
+      }
+    }
+  }
+}

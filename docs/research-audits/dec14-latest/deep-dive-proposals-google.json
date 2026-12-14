@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-14",
+  "proposals": [
+    {
+      "paper": "foundation-models:mage-rulers",
+      "target_card": "multimodal-models/world-state-actions",
+      "source_revisions": {
+        "foundation-models:mage-rulers": "490dd634c8c25cfca414ea43397f6718837a1d6e0fa7a66e6a06c11e7c0e5140",
+        "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+      },
+      "english_source_revisions": {
+        "foundation-models:mage-rulers": "d0508e4973c35afd6f58d21eca5c518c2ab07e62148409cd15b82a4fb9107bfc",
+        "foundation-models:scale4d": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
+      },
+      "comparison": {
+        "position": "MAGE 将尺寸离散选项或统计分布作为相对长度的对数似然，搜索全局尺度。",
+        "tradeoff": "SCALE4D 用相机与训练数据建立物理单位并输出时空几何。MAGE 的局部估计依赖相对几何及物体尺寸证据。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "尺度证据的进入时机",
+        "body": "相机平移的公制跨度能随多视角射线进入几何模型。偶遇尺子则在相对几何恢复之后约束一个比例。两个尺寸先验都偏小也可能给出尖峰，因此似然峰与标定真值属于不同证据。",
+        "papers": [
+          "foundation-models:mage-rulers",
+          "foundation-models:scale4d"
+        ]
+      },
+      "question": {
+        "id": "cross-dec14-mage-rulers",
+        "question": "如果多个尺子都以相同倍数低估实际尺寸，似然还能高度一致吗？",
+        "answer": "可以。共享尺度会把这些偏差一起吸收，额外传感器或不同类型物体才能提供独立约束。",
+        "example": "三把尺子的规格都只是真值的 90%，相对几何恰当时，联合峰值也可能只有真值尺度的 90%。",
+        "papers": [
+          "foundation-models:mage-rulers",
+          "foundation-models:scale4d"
+        ]
+      },
+      "update": {
+        "date": "2026-12-14",
+        "papers": [
+          "foundation-models:mage-rulers",
+          "foundation-models:scale4d"
+        ],
+        "summary": "增加物体尺寸似然的尺度标定路径，与相机条件米制几何并列。"
+      },
+      "english": {
+        "comparison": {
+          "position": "MAGE uses discrete or statistical size priors as likelihoods of relative lengths and searches for one global scale.",
+          "tradeoff": "SCALE4D obtains metric units from cameras and training targets while predicting space-time geometry. MAGE's local estimator depends on relative geometry and object sizes."
+        },
+        "analysis": {
+          "title": "Where metric evidence enters",
+          "body": "Physical camera translations can enter a geometry model with multi-view rays. Accidental rulers constrain one multiplier after recovering relative geometry. Two biased size priors can still give a sharp likelihood, so the peak and ground-truth calibration are different evidence."
+        },
+        "question": {
+          "question": "Can rulers still agree if they all underestimate size by the same factor?",
+          "answer": "Yes. The shared scale can absorb that bias. An additional sensor or a different type of ruler would provide an independent constraint.",
+          "example": "If all three specifications are 90% of the actual sizes, their joint peak can be 90% of the true scale even with correct relative geometry."
+        },
+        "update": "Add object-size likelihood calibration alongside camera-conditioned metric geometry."
+      }
+    }
+  ]
+}

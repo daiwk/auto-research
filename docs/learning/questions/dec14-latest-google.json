@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "foundation-models:mage-rulers": {
+      "questions": [
+        {
+          "id": "relative-size-ambiguity",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-14",
+          "question": "为什么相对深度正确时仍需要尺子？",
+          "answer": "把整个场景与相机平移同时放大，成像可保持一致。已知物体的尺寸先验提供米制证据。",
+          "example": "若柜宽的相对长度为 0.3，且物理宽度约 0.6 米，则这个尺子支持尺度约为 2。"
+        },
+        {
+          "id": "log-density-product",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-14",
+          "question": "两把尺子的证据如何结合？",
+          "answer": "对每个候选尺度先到各自对数尺寸密度中取值，再加对数密度。可容许多个可能尺寸或不同的测量精度。",
+          "example": "两个尺寸的小家电可以给出双峰先验。同图另一件已知尺寸的物体可把峰值聚到兼容的一侧。"
+        },
+        {
+          "id": "camera-ruler-scale",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-14",
+          "question": "MAGE 和 SCALE4D 的尺度证据从哪里进入？",
+          "answer": "MAGE 在已有相对几何后应用物体尺寸先验。SCALE4D 在有相机的路径编码米制相机翻译量并训练几何预测。",
+          "example": "若只有一张图和产品规格，可以向 MAGE 尺子核提供相对尺寸与规格。SCALE4D 的相机路径使用已知平移。"
+        },
+        {
+          "id": "endpoint-noise",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-14",
+          "question": "两段尺寸相同但像素跨度相差十倍，如何影响本地得分？",
+          "answer": "端点噪声项和像素跨度成反比。短段的尺寸先验加宽，离开峰值时得分下降更慢。",
+          "example": "5 像素和 50 像素段的端点噪声项约为 0.283 和 0.0283，均再与其余两项按平方和开根号合成。"
+        }
+      ]
+    }
+  }
+}

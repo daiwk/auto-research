@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-14",
+  "scope": "Fixed-source method and production checks on two implemented industry papers plus bounded follow-up triage.",
+  "candidates": [
+    {
+      "identity": "2612.18101v1",
+      "catalog_ref": "recommendation:cema",
+      "source": "https://arxiv.org/html/2612.18101v1#S4.SS5",
+      "first_submission_at": "2026-12-11T07:42:42Z",
+      "announced_on": "2026-12-14",
+      "affiliation": "AMAP, Alibaba Group",
+      "author_code_status": "No public implementation located in the bounded author repository and fixed paper checks.",
+      "source_transport": "Fixed PDF exceeded the 8.5 MB transport cap. Fixed whole HTML and original Figure 2 PNG were captured.",
+      "production_evidence": {
+        "location": "Section IV-E, Table IV",
+        "duration_days": 5,
+        "arm_traffic_percent": {"control": 9, "treatment": 9},
+        "control": "Existing AMAP homepage channels",
+        "treatment": "Existing channels plus CEMA-2B",
+        "relative_lifts_percent": {"card_pv_ctr": 2.94, "card_uv_ctr": 2.25, "card_clicks_per_user": 2.51, "feed_dau": 2.39, "card_impressions_per_user": -0.42},
+        "significance": "The first four are marked significant, impressions per user is marked nonsignificant. No exact p values or randomization unit inferred.",
+        "rollout": "The author reports three months of full production traffic across discovery, same-city and nearby feeds."
+      },
+      "disposition": "implemented_cpu_l1_explicit_negative_groups_and_weighted_infonce"
+    },
+    {
+      "identity": "2612.16518v1",
+      "catalog_ref": "recommendation:music-onemodel",
+      "source": "https://arxiv.org/html/2612.16518v1#S4.SS5",
+      "previous_source_review": "../dec11-latest/other-primary-review.json",
+      "first_submission_at": "2026-12-10T10:43:07Z",
+      "announced_on": "2026-12-11",
+      "affiliation": "NetEase Cloud Music",
+      "author_code_status": "No public implementation located in the bounded author repository and fixed paper checks.",
+      "production_evidence": {
+        "location": "Section 4.5, Table 6",
+        "duration_days": 14,
+        "overall_test_traffic_percent": {"Main Search": 10, "MusicMind": 50},
+        "main_search_control": "Deployed BERT pipeline",
+        "main_search_lifts_percent": {"ctr": 0.32, "cvr": 0.35, "broad_ctr": 3.3, "broad_cvr": 1.92},
+        "musicmind_control": "Previously deployed prompt chain",
+        "musicmind_effective_consumption_percent": {"control": 28.37, "OneModel_SFT": 32.6, "OneModel_GRPO": 33.81},
+        "musicmind_grpo_relative_lift_percent": 19.18,
+        "limits": "Authors report p<0.05. Per-arm allocations and exact p values are undisclosed."
+      },
+      "disposition": "implemented_cpu_l1_retrieval_reward_and_field_isolated_target"
+    },
+    {
+      "identity": "2612.18163v1",
+      "source": "https://arxiv.org/html/2612.18163v1#S5",
+      "evidence": "Sections 5.1 and 5.3 compare controlled engine runs on GPU/NPU clusters from identical base engines. No separate user-traffic split or randomized product A/B was found in the reviewed protocol.",
+      "cost_basis": "Table 2 uses 4–8 GPU or 16 NPU configurations and models up to 685B.",
+      "disposition": "systems_benchmark_verified_no_product_ab_confirmed",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.18476v1",
+      "source": "https://arxiv.org/html/2612.18476v1",
+      "evidence": "The experiment sections evaluate benchmark candidate depth and transfer to LongMemEval-S. No production split or rollout was found in this bounded review.",
+      "author_project_link": "https://github.com/BdLI-group/AGLET",
+      "disposition": "offline_method_lead_outside_selected_intake",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

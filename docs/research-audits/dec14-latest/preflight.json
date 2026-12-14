@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-14-latest-and-official-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "mage-rulers": {
+      "domain": "foundation-models",
+      "module": "foundation_models/mage_rulers.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "cema": {
+      "domain": "recommendation",
+      "module": "reproductions/cema_contrastive.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "music-onemodel": {
+      "domain": "recommendation",
+      "module": "reproductions/music_onemodel_grpo.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    }
+  },
+  "scope": "Three CPU L1 controls: accidental-ruler likelihood, local-life contrastive alignment, and retrieval-aligned field isolation."
+}

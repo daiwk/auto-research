@@ -7,7 +7,7 @@ hide:
 
 # 知识、协同向量与语义码：相同内容怎样进入不同推荐接口？
 
-[搜广推](../index.md) · 更新 2026-10-27 · 60 篇主题资料 / 4 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-14 · 61 篇主题资料 / 5 篇重点对照
 
 KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可检索压缩状态，Dual-purpose SID让短码兼顾身份与内容重建，FineSID则保留细粒度token和完整交互骨干做阶段迁移。它们不只是“都用LLM或SID”：对齐信号、压缩对象与下游继承内容各不相同。
 
@@ -29,6 +29,7 @@ KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可�
 | [NoteLLM: A Retrievable Large Language Model for Note Recommendation](../../../reproductions/2403.01744-notellm/README.md) · [原始来源](https://arxiv.org/abs/2403.01744)<br>章节：背景与主要改动、核心公式、本地复现 | compression prompt把内容压到特殊token状态，GCL用共读关系学习检索空间，CSFT从同一状态生成hashtag/category。 | 协同对比与生成监督共同塑造表示，仍需处理共读关系的曝光偏差；内容相似和行为互补并非天然相同，生成能力也不能只凭检索分数推断。 |
 | [Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in Recommendation Systems](../../../reproductions/2607.24865-dual-sid/README.md) · [原始来源](https://arxiv.org/abs/2607.24865)<br>章节：背景与主要改动、核心公式、复现边界 | 层次SID承载协同身份，并通过SiDec从各层离散码重建内容embedding，供召回、排序和低I/O重建使用。 | 短码与重建降低内容传输需求，也引入量化碰撞和信息瓶颈；重建MSE与最终推荐必须分测。本地genre替代多模态内容，未复刻生产码本与在线重建。 |
 | [Progressive Learning from Content to Relevance to Personalization for CTR Prediction](../../../recommendation-components/2610.29138-finesid/README.md) · [原始来源](https://arxiv.org/abs/2610.29138v1)<br>章节：背景与主要改动、三阶段结构、成本判定：不执行复现 | 保留多尺度视觉/字段文本token，先训练完整query-item相关性预测器，再保留共享dense、embedding与归一化状态并切换CTR头。 | 迁移对象比单个embedding丰富，但要求阶段一致的骨干和状态管理；不等于只接SID lookup。本库仅方法及线上证据收录，成本过高未实现完整训练。 |
+| [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../../recommendation-components/2612.18101-cema/README.md) · [原始来源](https://arxiv.org/abs/2612.18101v1)<br>章节：同主题比较与边界 | CEMA 把笔记、POI 和商品的行为事件引入同一向量空间，控制每组四个负例。 | CAMIE 的同批共同互动商品对共享对比池。CEMA 按显式 POI 与类目规则确定每组的负例，并按事件加权。 |
 
 </div>
 
@@ -45,6 +46,12 @@ KAR传递的是生成知识经adapter得到的特征，NoteLLM传递协同训练
 Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM的GCL则用共读关系调整哪些内容应相近；二者约束的几何不同。FineSID再用相关性软目标和个性化CTR分阶段训练同一骨干。更低重建误差不自动带来更好的点击排序，LLM说得更像也不等于用户更喜欢。
 
 对照来源：[dual-sid](../../../reproductions/2607.24865-dual-sid/README.md) · [notellm](../../../reproductions/2403.01744-notellm/README.md) · [finesid](../../../recommendation-components/2610.29138-finesid/README.md)
+
+### 行为监督怎样约束内容邻居
+
+若正例跨越地点或实体类型，明确何种候选不该当负例直接改变学习信号。CEMA 先固定每组 eligible 集合再对比，CAMIE 在同批配对上对齐内容表征。这两种实验要同时报告候选池和触发定义。
+
+对照来源：[cema](../../../recommendation-components/2612.18101-cema/README.md) · [camie](../../../reproductions/2608.30255-camie/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -80,15 +87,29 @@ Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM
 
     对照来源：[dual-sid](../../../reproductions/2607.24865-dual-sid/README.md) · [notellm](../../../reproductions/2403.01744-notellm/README.md) · [finesid](../../../recommendation-components/2610.29138-finesid/README.md)
 
+### 改变一次 batch 的组成会改变一个固定 CEMA 锚点的负例吗？ {#cross-cross-dec14-cema}
+
+??? note "展开答案与例子"
+
+    **答案：** 给定已采好的组，其他组的变化不进入它的 softmax。若重新抽样该组，显式候选就可能改变。
+
+    **教学例子：** 保持笔记正例和四负例固定，再加一组导航对，原组单独损失不动，整批平均会变。
+
+    对照来源：[cema](../../../recommendation-components/2612.18101-cema/README.md) · [camie](../../../reproductions/2608.30255-camie/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-14** · 加入跨实体显式负例及事件权重，与共同互动批内对齐对照。
+
+涉及：[cema](../../../recommendation-components/2612.18101-cema/README.md) · [camie](../../../reproductions/2608.30255-camie/README.md)
 
 **2026-10-27** · 首版：比较kar、notellm、dual-sid、finesid，围绕输入知识来自生成常识、内容还是交互关系与传递对象是向量、短码还是完整预测器状态建立分析和跨论文问答。
 
 覆盖 60 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 60 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -152,6 +173,7 @@ Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM
 - [SSRLive: Live Streaming Recommendation with Dynamic Semantic ID](../../../reproductions/2606.06970-ssrlive/README.md)
 - [TagLLM: A Fine-Grained Tag Generation Approach for Note Recommendation](../../../reproductions/2603.21481-tagllm/README.md)
 - [TokenMinds: Pretrained User Tokens and Embeddings for User Understanding in Large Recommender Systems](../../../reproductions/2606.25147-tokenminds/README.md)
+- [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../../recommendation-components/2612.18101-cema/README.md)
 
 </details>
 

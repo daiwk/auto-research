@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-14",
+  "papers": {
+    "recommendation:cema": {
+      "schema_version": 1,
+      "domain": "recommendation",
+      "key": "cema",
+      "title": "CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP",
+      "paper_url": "https://arxiv.org/abs/2612.18101v1",
+      "reviewed_version_url": "https://arxiv.org/html/2612.18101v1",
+      "reviewed_version": "v1",
+      "reviewed_arxiv_id": "2612.18101v1",
+      "detail_path": "recommendation-components/2612.18101-cema/README.md",
+      "first_author": "Yi Zou",
+      "first_author_affiliation": "AMAP, Alibaba Group",
+      "first_author_affiliation_source": "https://arxiv.org/html/2612.18101v1",
+      "affiliation_evidence": "The fixed byline gives AMAP, Alibaba Group for the team and marks Yi Zou and Siyuan Wang as equal contributors.",
+      "organizations": [
+        "AMAP",
+        "Alibaba Group"
+      ],
+      "verified_priority_organizations": [],
+      "published": "2026-12-11",
+      "published_at": "2026-12-11T07:42:42Z",
+      "updated_at": "2026-12-11T07:42:42Z",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "announced_on": "2026-12-14",
+      "discovered_on": "2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "code": null,
+      "code_status": "No author implementation found in fixed v1 or targeted title/author repository checks. Open Location Code is a separately cited dependency.",
+      "topic": [
+        "multimodal-retrieval",
+        "behavioral-contrastive-learning"
+      ],
+      "browse_topic": [
+        "召回与匹配",
+        "召回、触发与多通道路由"
+      ],
+      "intake_class": "dec14_new_bulletin_and_production_ab",
+      "priority": "P0",
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "adapter": null,
+      "local_operator": "auto_research.reproductions.cema_contrastive.diagnostic",
+      "local_code_dir": "src/auto_research/reproductions/cema_contrastive.py",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.cema_contrastive import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "deferral_reason": "完整训练与评测超出单 A100/A30 或本地 Mac，成本过高，不复现（审查 DONE）。本地只执行固定输入的 CPU L1 机制。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.18101v1",
+        "source_location": "§IV-A and §IV-E",
+        "basis": "32 H20 141 GB GPUs across four nodes, Qwen3-VL 2B/4B/8B, about 260K instruction examples and 26.7K private behavior groups. Offline tests rank 3.03 million notes and serving uses daily ANN preparation over tens of millions of entities with private traffic.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "method_source_sha256": "4edfa3d8f19411deca58949b0f42ab9d09a6f617a5ad9e5afb6de4badfd99457",
+      "method_source_kind": "fixed_v1_html",
+      "readme_sha256": "8dd9d355b9ef32bf27554835a82871c418cb303b463a44a43675a1bdf17c2f6e",
+      "english_readme_sha256": "75ff56eac75efaf02dac3da136618ac6d7febe1a9e2eb970c3e534d5705aa8bb",
+      "summary": "按正例的同类型与 POI 排除规则选出四负例，然后按事件权重、独立分母和组数计算对比目标。",
+      "fidelity_note": "§III-C fixed arrays and supplied catalog metadata. Scoped local sampling chooses available hard negatives first, then remaining type- and POI-eligible items uniformly without replacement. No behavioral log mining, embedding model, ANN generation or online serving.",
+      "online_ab": [
+        {
+          "product": "AMAP homepage",
+          "metric": "Card impression-level CTR",
+          "lift_percent": 2.94,
+          "p_value": null,
+          "source_location": "Section IV-E, Table IV",
+          "source_url": "https://arxiv.org/html/2612.18101v1#S4.SS5",
+          "traffic": "Five days, 9% of homepage traffic in each arm. Existing retrieval channels in both arms, with CEMA-2B added in treatment. Table marks significance but withholds exact p values and sampling unit. Three months of full serving is a separate author-reported fact."
+        },
+        {
+          "product": "AMAP homepage",
+          "metric": "Card user-level CTR",
+          "lift_percent": 2.25,
+          "p_value": null,
+          "source_location": "Section IV-E, Table IV",
+          "source_url": "https://arxiv.org/html/2612.18101v1#S4.SS5",
+          "traffic": "Five days, 9% of homepage traffic in each arm. Existing retrieval channels in both arms, with CEMA-2B added in treatment. Table marks significance but withholds exact p values and sampling unit. Three months of full serving is a separate author-reported fact."
+        },
+        {
+          "product": "AMAP homepage",
+          "metric": "Card clicks per user",
+          "lift_percent": 2.51,
+          "p_value": null,
+          "source_location": "Section IV-E, Table IV",
+          "source_url": "https://arxiv.org/html/2612.18101v1#S4.SS5",
+          "traffic": "Five days, 9% of homepage traffic in each arm. Existing retrieval channels in both arms, with CEMA-2B added in treatment. Table marks significance but withholds exact p values and sampling unit. Three months of full serving is a separate author-reported fact."
+        },
+        {
+          "product": "AMAP homepage",
+          "metric": "Feed DAU",
+          "lift_percent": 2.39,
+          "p_value": null,
+          "source_location": "Section IV-E, Table IV",
+          "source_url": "https://arxiv.org/html/2612.18101v1#S4.SS5",
+          "traffic": "Five days, 9% of homepage traffic in each arm. Existing retrieval channels in both arms, with CEMA-2B added in treatment. Table marks significance but withholds exact p values and sampling unit. Three months of full serving is a separate author-reported fact."
+        }
+      ]
+    },
+    "recommendation:music-onemodel": {
+      "schema_version": 1,
+      "domain": "recommendation",
+      "key": "music-onemodel",
+      "title": "One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music",
+      "paper_url": "https://arxiv.org/abs/2612.16518v1",
+      "reviewed_version_url": "https://arxiv.org/html/2612.16518v1",
+      "reviewed_version": "v1",
+      "reviewed_arxiv_id": "2612.16518v1",
+      "detail_path": "recommendation-components/2612.16518-music-onemodel/README.md",
+      "first_author": "Huiyun Liu",
+      "first_author_affiliation": "NetEase Cloud Music",
+      "first_author_affiliation_source": "https://arxiv.org/html/2612.16518v1",
+      "affiliation_evidence": "The fixed byline gives NetEase Cloud Music for Huiyun Liu; Zhengzhou University appears for coauthor Zhongtian Hua.",
+      "organizations": [
+        "NetEase Cloud Music",
+        "Zhengzhou University"
+      ],
+      "verified_priority_organizations": [],
+      "published": "2026-12-10",
+      "published_at": "2026-12-10T10:43:07Z",
+      "updated_at": "2026-12-10T10:43:07Z",
+      "publication_date_precision": "second",
+      "date_precision": "second",
+      "announced_on": "2026-12-11",
+      "discovered_on": "2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "code": null,
+      "code_status": "No author implementation found in fixed v1 or targeted title/author repository searches.",
+      "topic": [
+        "generative-retrieval-reasoning",
+        "query-understanding"
+      ],
+      "browse_topic": [
+        "召回与匹配",
+        "生成式召回与意图条件"
+      ],
+      "intake_class": "dec11_verified_production_lead_implemented_dec14",
+      "priority": "P0",
+      "implementation_status": "component_only",
+      "component_implemented": true,
+      "adapter": null,
+      "local_operator": "auto_research.reproductions.music_onemodel_grpo.diagnostic",
+      "local_code_dir": "src/auto_research/reproductions/music_onemodel_grpo.py",
+      "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.music_onemodel_grpo import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+      "evaluation_tier": "l1_mechanism",
+      "diagnostic_only": true,
+      "formal_comparison": false,
+      "requires_gpu_validation": false,
+      "gpu_validation_passed": false,
+      "gpu_validation_artifact": null,
+      "promotion_eligible": false,
+      "evolve_integrated": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "full_experiment_status": "not_reproduced_high_cost",
+      "full_experiment_review_done": true,
+      "review_done": true,
+      "review_resolution": "not_reproduced_high_cost",
+      "deferral_reason": "完整训练与评测超出单 A100/A30 或本地 Mac，成本过高，不复现（审查 DONE）。本地只执行固定输入的 CPU L1 机制。",
+      "cost_assessment": {
+        "source": "https://arxiv.org/html/2612.16518v1",
+        "source_location": "§3.2 and §4.1, Table 6",
+        "basis": "Qwen3.5-4B uses 2.73B music-domain CPT tokens, two SFT epochs, 9,768 broad Main Search queries (1,000 held out), eight rollouts per query and up to five actual retrieval paths against private search and consumption logs. Production uses INT4 vLLM and controlled traffic; no complete GPU-hours reported.",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "method_source_sha256": "70975fda89dfed0e3e2cbcbbbe5374a3f8d394b714a0bd70dd7cb7e5c1edf7e2",
+      "method_source_kind": "fixed_v1_pdf",
+      "readme_sha256": "59c4cd1d8775091a6d73872851b3257a89d6a2230584732af3c6ce21f9285165",
+      "english_readme_sha256": "cf2b9b58557d22affcacf6682270a7042d745ca09814a5b69e70085de1061d87",
+      "summary": "按前五条扩展路径的去重检索并集、真实消费权重和字段护栏给奖励，组优势按有效轨迹求解，裁剪与 KL 只读扩展掩码。",
+      "fidelity_note": "Eqs. (5)–(10) on precomputed retrieval sets, canonicalized pairs, frozen-SFT agreement, policy ratios and KL. No model, query parser, canonicalizer, retrieval service, gradient update, or end-to-end search evaluation.",
+      "online_ab": [
+        {
+          "product": "NetEase Cloud Music Main Search",
+          "metric": "CTR",
+          "lift_percent": 0.32,
+          "p_value": null,
+          "source_location": "Section 4.5, Table 6, all intents",
+          "source_url": "https://arxiv.org/html/2612.16518v1#S4.SS5",
+          "traffic": "14 days covering 10% of Main Search traffic. OneModel INT4 plus T+1 precomputation and cache versus deployed BERT. The paper reports p<0.05 without precise allocation or exact p values."
+        },
+        {
+          "product": "NetEase Cloud Music Main Search",
+          "metric": "CVR",
+          "lift_percent": 0.35,
+          "p_value": null,
+          "source_location": "Section 4.5, Table 6, all intents",
+          "source_url": "https://arxiv.org/html/2612.16518v1#S4.SS5",
+          "traffic": "14 days covering 10% of Main Search traffic. OneModel INT4 plus T+1 precomputation and cache versus deployed BERT. The paper reports p<0.05 without precise allocation or exact p values."
+        },
+        {
+          "product": "NetEase Cloud Music MusicMind",
+          "metric": "Effective Consumption Rate",
+          "lift_percent": 19.18,
+          "p_value": null,
+          "source_location": "Section 4.5, Table 6, OneModel-GRPO whole system",
+          "source_url": "https://arxiv.org/html/2612.16518v1#S4.SS5",
+          "traffic": "14 days covering 50% of MusicMind traffic. Effective Consumption Rate 28.37% for prompt chain and 33.81% for OneModel-GRPO. Per-arm allocation and exact p values are undisclosed."
+        }
+      ]
+    }
+  }
+}

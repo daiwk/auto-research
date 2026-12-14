@@ -7,7 +7,7 @@ hide:
 
 # 生成式召回与推理推荐
 
-[搜广推](index.md) / 276 个问题 · 69 篇论文
+[搜广推](index.md) / 280 个问题 · 70 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">276 个问题 · 69 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">280 个问题 · 70 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 为什么同一个查询需要消费集合与基础检索集合？ 消费集合给正向反馈，基础集合衡量扩展是否只返回已有候选。两种信号可作用于同一首歌。 原查询已经能搜到一首会被听的歌，扩展重复返回它仍有消费权重，同时也承担重合惩罚。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<span id="paper-recommendation-music-onemodel-85a97586" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-140d6a43e2587c4b">为什么同一个查询需要消费集合与基础检索集合？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>消费集合给正向反馈，基础集合衡量扩展是否只返回已有候选。两种信号可作用于同一首歌。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>原查询已经能搜到一首会被听的歌，扩展重复返回它仍有消费权重，同时也承担重合惩罚。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-140d6a43e2587c4b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 第六条生成路径不执行检索时还能影响奖励吗？ 能。它计入超预算项，也要与核心约束计算复制惩罚。 前五条的检索集合不变时，加入一条完全复制核心约束的第六条路径会多扣 0.2 和 1。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1ebf18b30146cbe8">第六条生成路径不执行检索时还能影响奖励吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>能。它计入超预算项，也要与核心约束计算复制惩罚。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>前五条的检索集合不变时，加入一条完全复制核心约束的第六条路径会多扣 0.2 和 1。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-1ebf18b30146cbe8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？ OneModel 从曲目消费评价文本扩展路径。GRAM-RR 用点击商品和负例对齐各意图的连续向量。 两条扩展命中同一歌只记一次消费收益。一件保留的点击商品则在 GRAM-RR 给其类目分支一个对齐项。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-aa5c85c513488dc7">OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>OneModel 从曲目消费评价文本扩展路径。GRAM-RR 用点击商品和负例对齐各意图的连续向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两条扩展命中同一歌只记一次消费收益。一件保留的点击商品则在 GRAM-RR 给其类目分支一个对齐项。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-aa5c85c513488dc7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 空检索轨迹如何参与样本标准差和词元目标？ 它不进入有效组的均值或标准差，优势为零。若调用方仍标记扩展词元为活跃，活跃项的 KL 仍可计入。 两个有效奖励是 -1 和 1 时样本标准差为 $\sqrt{2}$。加入一条空检索轨迹不改变该值。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a82dce06d821f36a">空检索轨迹如何参与样本标准差和词元目标？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它不进入有效组的均值或标准差，优势为零。若调用方仍标记扩展词元为活跃，活跃项的 KL 仍可计入。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个有效奖励是 -1 和 1 时样本标准差为 $\sqrt{2}$。加入一条空检索轨迹不改变该值。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-a82dce06d821f36a">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gram-rr" data-paper-title="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search 搜广推与 LLM 应用 JD.COM 2026-12-08 电商短查询可能同时涉及多个商品意图，单向量容易把不同意图混在一起。GRAM-RR 在离线阶段让冻结教师归纳行为证据，学生只从请求当时可见的历史与查询蒸馏该推理。联合训练把保留点击商品的叶子类目作为检索分支锚点，并随机遮去推理文本。线上从空推理块一次预测多个类别 token，独立编码各分支的连续向量。每条分支搜索同一全商品索引，重合候选保留最强分数且不回填。排序用真正召回该候选的最高相似度分支做上下文；训练日志无当前索引的分支来源，所以训练排序时比较全部预测分支。 完整训练和生产实验成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地核验固定 v1 的负例构造、逐商品对比对齐和相对偏好损失。完整训练和生产实验成本过高，不复现（审查 DONE）。context_negatives 读取当前曝光、全部点击以及其他请求保留的点击 ID，执行并集去重与点击排除。context_retrieval_loss 接收保留商品至类别分支的映射以及双方已编码向量，计算稳定的余弦、逐目标对比损失和成对 RPA。点击请求如果没有任何负例，原式的 RPA 均值无定义，入口会拒绝。无点击请求的检索损失为零，也不读取向量。  generative-retrieval-reasoning multi-intent-retrieval 搜广推 生成式召回与推理推荐 超过保留上限的一次有效点击为什么也不能进当前请求负例？ 保留上限只决定哪些点击进入对齐损失。负例并集减去的是当前请求全部点击，即使被挤出的点击又出现在别的请求里也排除。 教学例：鞋、外套、袜子都点过，只保留鞋和外套。当另一个请求把袜子作正例加入批内候选时，本请求仍不会把袜子当负例。 2026-12-11">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
 <span id="paper-recommendation-gram-rr-7dcc4515" class="ar-learning-paper-anchor"></span>

@@ -21,18 +21,18 @@ hide:
 
 <!-- learning-topics:start -->
 
-6 个主题 · 32 个子主题 · 5538 个问题 / 1382 篇论文
+6 个主题 · 32 个子主题 · 5550 个问题 / 1385 篇论文
 
 <div class="ar-learning-topics">
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/recommendation/">搜广推</a></h2>
 <p>从找候选走到排序与展示：学习语义表征、用户知识、长历史、生成式推荐、反馈与服务。</p>
-<p class="ar-learning-topic-meta">7 个子主题 · 1451 问 / 361 篇</p>
+<p class="ar-learning-topic-meta">7 个子主题 · 1459 问 / 363 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/recommendation/retrieval-matching/">候选生成与搜索匹配</a><span>176 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/retrieval-matching/">精读对比</a></span></li>
-<li><a href="paths/recommendation/content-semantic-ids/">语义表征、用户知识与冷启动</a><span>240 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/content-semantic-ids/">精读对比</a></span></li>
+<li><a href="paths/recommendation/content-semantic-ids/">语义表征、用户知识与冷启动</a><span>244 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/content-semantic-ids/">精读对比</a></span></li>
 <li><a href="paths/recommendation/history-ranking-backbones/">用户历史与排序骨干</a><span>331 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/history-ranking-backbones/">精读对比</a></span></li>
-<li><a href="paths/recommendation/generative-retrieval-reasoning/">生成式召回与推理推荐</a><span>276 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/generative-retrieval-reasoning/">精读对比</a></span></li>
+<li><a href="paths/recommendation/generative-retrieval-reasoning/">生成式召回与推理推荐</a><span>280 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/generative-retrieval-reasoning/">精读对比</a></span></li>
 <li><a href="paths/recommendation/feedback-multitask-causality/">学习信号、多任务与反馈偏差</a><span>164 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/feedback-multitask-causality/">精读对比</a></span></li>
 <li><a href="paths/recommendation/slates-business-value/">列表与业务控制：重排、出价和长期价值</a><span>168 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/slates-business-value/">精读对比</a></span></li>
 <li><a href="paths/recommendation/research-serving-loop/">自动研究与高效上线</a><span>96 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/research-serving-loop/">精读对比</a></span></li>
@@ -64,11 +64,11 @@ hide:
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/multimodal-models/">多模态</a></h2>
 <p>围绕三件事学习：对齐不同模态、分配视觉证据预算、预测状态与动作的后果。</p>
-<p class="ar-learning-topic-meta">4 个子主题 · 410 问 / 102 篇</p>
+<p class="ar-learning-topic-meta">4 个子主题 · 414 问 / 103 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/multimodal-models/alignment-interfaces/">跨模态对齐：表征、连接器与监督</a><span>141 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/alignment-interfaces/">精读对比</a></span></li>
 <li><a href="paths/multimodal-models/visual-evidence-budget/">视觉证据预算：选 Token、选帧与按需回看</a><span>80 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/visual-evidence-budget/">精读对比</a></span></li>
-<li><a href="paths/multimodal-models/world-state-actions/">世界建模：状态、生成与动作条件</a><span>173 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/world-state-actions/">精读对比</a></span></li>
+<li><a href="paths/multimodal-models/world-state-actions/">世界建模：状态、生成与动作条件</a><span>177 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/world-state-actions/">精读对比</a></span></li>
 <li><a href="paths/multimodal-models/generative-visual-task-solving/">生成式视觉任务求解：零样本、提示与上下文学习</a><span>16 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/generative-visual-task-solving/">精读对比</a></span></li>
 </ul></details>
 </article>
@@ -109,14 +109,14 @@ hide:
 <!-- learning-recent:start -->
 
 <div class="ar-learning-recent"><ul>
-<li><a href="all/#qa-0a358ecacc846424">HarnessBandit 的预算选择和配对轨迹的遗憾分解分别回答什么？</a><span>2026-12-11 · in-context-continual-learning</span></li>
-<li><a href="all/#qa-27936b2915cbceca">为何先在整数十分位筛配置，再用移位后的对数似然归一化？</a><span>2026-12-11 · in-context-continual-learning</span></li>
-<li><a href="all/#qa-dac318e3e05308b8">切换时为什么给 O 和 F 相同的迟到提示？</a><span>2026-12-11 · in-context-continual-learning</span></li>
-<li><a href="all/#qa-0cf854afc160685c">逐轮最大收益和分段贝叶斯参考 $B^*$ 在分解中各做什么？</a><span>2026-12-11 · in-context-continual-learning</span></li>
-<li><a href="all/#qa-ae3b0ea66eb02846">超过保留上限的一次有效点击为什么也不能进当前请求负例？</a><span>2026-12-11 · gram-rr</span></li>
-<li><a href="all/#qa-a568c716dcc0b615">同一类目保留两个商品时，对比损失和相对偏好损失怎样使用它们？</a><span>2026-12-11 · gram-rr</span></li>
-<li><a href="all/#qa-37eb654626db4700">怎样用极小输入同时检验对比温度和纯曝光请求？</a><span>2026-12-11 · gram-rr</span></li>
-<li><a href="all/#qa-9895de41bb2ff578">EGR 和 GRAM-RR 都用连续向量，它们的监督和排序路径差在哪里？</a><span>2026-12-11 · gram-rr</span></li>
+<li><a href="all/#qa-6e3e2cffd003ce7c">只有一个合格同城同类候选时，四个负例槽如何填充？</a><span>2026-12-14 · cema</span></li>
+<li><a href="all/#qa-1c95f339142a6fc9">一组五个目标里，另一个 batch 组的相似笔记会进分母吗？</a><span>2026-12-14 · cema</span></li>
+<li><a href="all/#qa-3a0a0da89cd02a48">CEMA 与 CAMIE 如何组织对比候选？</a><span>2026-12-14 · cema</span></li>
+<li><a href="all/#qa-8afaced2fb3e2b97">笔记和 POI 为什么要共享表示空间？</a><span>2026-12-14 · cema</span></li>
+<li><a href="all/#qa-140d6a43e2587c4b">为什么同一个查询需要消费集合与基础检索集合？</a><span>2026-12-14 · music-onemodel</span></li>
+<li><a href="all/#qa-a82dce06d821f36a">空检索轨迹如何参与样本标准差和词元目标？</a><span>2026-12-14 · music-onemodel</span></li>
+<li><a href="all/#qa-aa5c85c513488dc7">OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？</a><span>2026-12-14 · music-onemodel</span></li>
+<li><a href="all/#qa-1ebf18b30146cbe8">第六条生成路径不执行检索时还能影响奖励吗？</a><span>2026-12-14 · music-onemodel</span></li>
 </ul></div>
 
 <!-- learning-recent:end -->
