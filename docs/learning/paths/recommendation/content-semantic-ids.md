@@ -7,7 +7,7 @@ hide:
 
 # 语义表征、用户知识与冷启动
 
-[搜广推](index.md) / 240 个问题 · 60 篇论文
+[搜广推](index.md) / 244 个问题 · 61 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 笔记和 POI 为什么要共享表示空间？ 用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。 用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<span id="paper-recommendation-cema-bca15ea6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8afaced2fb3e2b97">笔记和 POI 为什么要共享表示空间？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-8afaced2fb3e2b97">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 一组五个目标里，另一个 batch 组的相似笔记会进分母吗？ 不会。该锚点只比较自己的正例与四个显式负例，整批按组数聚合。 复制一组同权数据不会改变平均损失。若偷偷加入别组目标当负例，分母则可能增加。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1c95f339142a6fc9">一组五个目标里，另一个 batch 组的相似笔记会进分母吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不会。该锚点只比较自己的正例与四个显式负例，整批按组数聚合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>复制一组同权数据不会改变平均损失。若偷偷加入别组目标当负例，分母则可能增加。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-1c95f339142a6fc9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 CEMA 与 CAMIE 如何组织对比候选？ CAMIE 对共同互动商品做对称批内对比。CEMA 从与正例同类型的目录中控制地理和类目的负例难度。 同城同粗类目笔记可成为 CEMA 困难负例；CAMIE 的负例可来自同一批其他共同互动对。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3a0a0da89cd02a48">CEMA 与 CAMIE 如何组织对比候选？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CAMIE 对共同互动商品做对称批内对比。CEMA 从与正例同类型的目录中控制地理和类目的负例难度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同城同粗类目笔记可成为 CEMA 困难负例；CAMIE 的负例可来自同一批其他共同互动对。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-3a0a0da89cd02a48">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 只有一个合格同城同类候选时，四个负例槽如何填充？ 先保留这一个，其他三项从剩余且同类型、未被 POI 规则排除的目录抽取。总池不足四时拒绝。 若该组的正例来自导航，整组损失乘以 0.5，批平均分母仍是组数，不是权重和。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6e3e2cffd003ce7c">只有一个合格同城同类候选时，四个负例槽如何填充？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先保留这一个，其他三项从剩余且同类型、未被 POI 规则排除的目录抽取。总池不足四时拒绝。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若该组的正例来自导航，整组损失乘以 0.5，批平均分母仍是组数，不是权重和。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-6e3e2cffd003ce7c">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:finesid" data-paper-title="Progressive Learning from Content to Relevance to Personalization for CTR Prediction" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="Progressive Learning from Content to Relevance to Personalization for CTR Prediction 搜广推与 LLM 应用 Alibaba Group 2026-10-21 将内容直接压成一个语义ID会丢失局部视觉细节；只对 embedding 做相关性预训又不能给最终交互网络提供足够初始化。FineSID 用细粒度离散视觉/文本 token，先把完整共享预测器训成 query-item 语义相关性模型，再迁移到个性化 CTR。关键不是单独的 SID lookup，而是三个阶段之间保留同一交互骨干并迁移完整参数/状态。把随机 token 或简单加权器接到现有 CTR 模型，不能替代整篇论文。 因此本轮只完成论文、方法与线上证据收录，成本过高，不复现（审查 DONE）。完整训练使用64张 H20，每卡 batch4096、全局 batch262144。数据包含512亿曝光、2.51亿用户、2亿 query、4.18亿商品，以及4.53亿次测试曝光；相关性教师还依赖大规模专家标注/私有数据。  排序与长序列建模 预训练与参数高效迁移 搜广推 语义表征、用户知识与冷启动 FineSID 为什么保留细粒度视觉与文本 token，而不只生成一个商品摘要码？ 单个码会压掉局部纹理、区域和文本细节，相关性与点击判断却可能恰好依赖这些差别。细粒度离散 token 提供更丰富交互单位，再经相关性预训连接查询与商品。更多 token 也增加训练与服务成本，不能把细粒度直接等同于更好推荐。 示意：两件外套整体相似，用户只关心袖口或口袋设计；单个摘要码可能混淆，局部 token 才有机会保留决定点击的细节。 2026-10-27">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
 <span id="paper-recommendation-finesid-1b73a633" class="ar-learning-paper-anchor"></span>

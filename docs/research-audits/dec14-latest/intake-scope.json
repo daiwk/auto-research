@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-14-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-14",
+  "base_commit": "df9af88f8628a8053528fe4ac6b3a98de74d31a2",
+  "accepted_papers": [
+    "foundation-models:mage-rulers",
+    "recommendation:cema",
+    "recommendation:music-onemodel"
+  ],
+  "review_only_papers": [],
+  "documentation_corrections": [],
+  "groups": [
+    "google",
+    "industry"
+  ],
+  "group_semantics": "Work ownership, separate from fixed author affiliations.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Three fixed v1 papers. CEMA was announced December 14. MAGE and Music OneModel carry forward December 11 review leads. HACE is a source event for a historical manuscript, outside the implemented intake."
+}

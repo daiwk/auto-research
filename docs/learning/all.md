@@ -70,9 +70,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5538 个问题 · 1382 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5550 个问题 · 1385 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 笔记和 POI 为什么要共享表示空间？ 用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。 用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<span id="paper-recommendation-cema-bca15ea6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8afaced2fb3e2b97">笔记和 POI 为什么要共享表示空间？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-8afaced2fb3e2b97">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 一组五个目标里，另一个 batch 组的相似笔记会进分母吗？ 不会。该锚点只比较自己的正例与四个显式负例，整批按组数聚合。 复制一组同权数据不会改变平均损失。若偷偷加入别组目标当负例，分母则可能增加。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1c95f339142a6fc9">一组五个目标里，另一个 batch 组的相似笔记会进分母吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不会。该锚点只比较自己的正例与四个显式负例，整批按组数聚合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>复制一组同权数据不会改变平均损失。若偷偷加入别组目标当负例，分母则可能增加。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-1c95f339142a6fc9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 CEMA 与 CAMIE 如何组织对比候选？ CAMIE 对共同互动商品做对称批内对比。CEMA 从与正例同类型的目录中控制地理和类目的负例难度。 同城同粗类目笔记可成为 CEMA 困难负例；CAMIE 的负例可来自同一批其他共同互动对。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3a0a0da89cd02a48">CEMA 与 CAMIE 如何组织对比候选？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CAMIE 对共同互动商品做对称批内对比。CEMA 从与正例同类型的目录中控制地理和类目的负例难度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同城同粗类目笔记可成为 CEMA 困难负例；CAMIE 的负例可来自同一批其他共同互动对。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-3a0a0da89cd02a48">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 只有一个合格同城同类候选时，四个负例槽如何填充？ 先保留这一个，其他三项从剩余且同类型、未被 POI 规则排除的目录抽取。总池不足四时拒绝。 若该组的正例来自导航，整组损失乘以 0.5，批平均分母仍是组数，不是权重和。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6e3e2cffd003ce7c">只有一个合格同城同类候选时，四个负例槽如何填充？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acema">CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · AMAP, Alibaba Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先保留这一个，其他三项从剩余且同类型、未被 POI 规则排除的目录抽取。总池不足四时拒绝。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若该组的正例来自导航，整组损失乘以 0.5，批平均分母仍是组数，不是权重和。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.18101v1">原论文</a> · <a href="../../recommendation-components/2612.18101-cema/">实现解读</a> · <a href="#qa-6e3e2cffd003ce7c">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 切换时为什么给 O 和 F 相同的迟到提示？ O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。 教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。 2026-12-11">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <span id="paper-agent-research-in-context-continual-learning-d2d68d23" class="ar-learning-paper-anchor"></span>
@@ -124,6 +177,112 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：概率 $(0.1,0.3,0.6)$ 对应收益 $(0.3,-0.5,0.2)$，最高与次高只差 0.1，须排除。先验支持剩下 27 个配置。</p>
 <p class="ar-learning-sources">依据：核心公式、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16519v1">原论文</a> · <a href="../../agent-research/2612.16519-in-context-continual-learning/">实现解读</a> · <a href="#qa-27936b2915cbceca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 为什么相对深度正确时仍需要尺子？ 把整个场景与相机平移同时放大，成像可保持一致。已知物体的尺寸先验提供米制证据。 若柜宽的相对长度为 0.3，且物理宽度约 0.6 米，则这个尺子支持尺度约为 2。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-foundation-models-mage-rulers-bf5bab0a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b254fe5e9f6cf0c8">为什么相对深度正确时仍需要尺子？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>把整个场景与相机平移同时放大，成像可保持一致。已知物体的尺寸先验提供米制证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若柜宽的相对长度为 0.3，且物理宽度约 0.6 米，则这个尺子支持尺度约为 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-b254fe5e9f6cf0c8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 两把尺子的证据如何结合？ 对每个候选尺度先到各自对数尺寸密度中取值，再加对数密度。可容许多个可能尺寸或不同的测量精度。 两个尺寸的小家电可以给出双峰先验。同图另一件已知尺寸的物体可把峰值聚到兼容的一侧。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-5780fceef83056aa">两把尺子的证据如何结合？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对每个候选尺度先到各自对数尺寸密度中取值，再加对数密度。可容许多个可能尺寸或不同的测量精度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个尺寸的小家电可以给出双峰先验。同图另一件已知尺寸的物体可把峰值聚到兼容的一侧。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-5780fceef83056aa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 MAGE 和 SCALE4D 的尺度证据从哪里进入？ MAGE 在已有相对几何后应用物体尺寸先验。SCALE4D 在有相机的路径编码米制相机翻译量并训练几何预测。 若只有一张图和产品规格，可以向 MAGE 尺子核提供相对尺寸与规格。SCALE4D 的相机路径使用已知平移。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8410aeba346a9ba7">MAGE 和 SCALE4D 的尺度证据从哪里进入？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>MAGE 在已有相对几何后应用物体尺寸先验。SCALE4D 在有相机的路径编码米制相机翻译量并训练几何预测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若只有一张图和产品规格，可以向 MAGE 尺子核提供相对尺寸与规格。SCALE4D 的相机路径使用已知平移。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-8410aeba346a9ba7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 两段尺寸相同但像素跨度相差十倍，如何影响本地得分？ 端点噪声项和像素跨度成反比。短段的尺寸先验加宽，离开峰值时得分下降更慢。 5 像素和 50 像素段的端点噪声项约为 0.283 和 0.0283，均再与其余两项按平方和开根号合成。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/world-state-actions/">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-fbc31ba6e9a345c4">两段尺寸相同但像素跨度相差十倍，如何影响本地得分？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>端点噪声项和像素跨度成反比。短段的尺寸先验加宽，离开峰值时得分下降更慢。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>5 像素和 50 像素段的端点噪声项约为 0.283 和 0.0283，均再与其余两项按平方和开根号合成。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-fbc31ba6e9a345c4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 为什么同一个查询需要消费集合与基础检索集合？ 消费集合给正向反馈，基础集合衡量扩展是否只返回已有候选。两种信号可作用于同一首歌。 原查询已经能搜到一首会被听的歌，扩展重复返回它仍有消费权重，同时也承担重合惩罚。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<span id="paper-recommendation-music-onemodel-85a97586" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-140d6a43e2587c4b">为什么同一个查询需要消费集合与基础检索集合？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>消费集合给正向反馈，基础集合衡量扩展是否只返回已有候选。两种信号可作用于同一首歌。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>原查询已经能搜到一首会被听的歌，扩展重复返回它仍有消费权重，同时也承担重合惩罚。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-140d6a43e2587c4b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 第六条生成路径不执行检索时还能影响奖励吗？ 能。它计入超预算项，也要与核心约束计算复制惩罚。 前五条的检索集合不变时，加入一条完全复制核心约束的第六条路径会多扣 0.2 和 1。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1ebf18b30146cbe8">第六条生成路径不执行检索时还能影响奖励吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>能。它计入超预算项，也要与核心约束计算复制惩罚。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>前五条的检索集合不变时，加入一条完全复制核心约束的第六条路径会多扣 0.2 和 1。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-1ebf18b30146cbe8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？ OneModel 从曲目消费评价文本扩展路径。GRAM-RR 用点击商品和负例对齐各意图的连续向量。 两条扩展命中同一歌只记一次消费收益。一件保留的点击商品则在 GRAM-RR 给其类目分支一个对齐项。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-aa5c85c513488dc7">OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>OneModel 从曲目消费评价文本扩展路径。GRAM-RR 用点击商品和负例对齐各意图的连续向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两条扩展命中同一歌只记一次消费收益。一件保留的点击商品则在 GRAM-RR 给其类目分支一个对齐项。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-aa5c85c513488dc7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 空检索轨迹如何参与样本标准差和词元目标？ 它不进入有效组的均值或标准差，优势为零。若调用方仍标记扩展词元为活跃，活跃项的 KL 仍可计入。 两个有效奖励是 -1 和 1 时样本标准差为 $\sqrt{2}$。加入一条空检索轨迹不改变该值。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/generative-retrieval-reasoning/">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a82dce06d821f36a">空检索轨迹如何参与样本标准差和词元目标？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Amusic-onemodel">One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · NetEase Cloud Music</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它不进入有效组的均值或标准差，优势为零。若调用方仍标记扩展词元为活跃，活跃项的 KL 仍可计入。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个有效奖励是 -1 和 1 时样本标准差为 $\sqrt{2}$。加入一条空检索轨迹不改变该值。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.16518v1">原论文</a> · <a href="../../recommendation-components/2612.16518-music-onemodel/">实现解读</a> · <a href="#qa-a82dce06d821f36a">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:oscp" data-paper-title="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents Agent StepFun / Fudan University 2026-12-08 轨迹奖励能评价整段执行结果，但很少说明任务怎样逐步完成。下一条原始观察又可能重复大量不相关文字。OSCP 复用当前策略已经采样的成功轨迹，用环境接口投影任务相关事实，再构造从各观察前缀直到成功终止的变化序列。策略用同一组参数学习动作和状态变化。辅助查询只含实际观察前缀与预测指令，环境结构化状态和未来转移只供训练标签生成。部署时仍用常规动作提示。 完整训练和评测成本过高，不复现（审查 DONE）。CPU L1 核心机制诊断。CPU L1 核心机制诊断。本地从已提取的变化生成有序训练标签，并执行候选组权重与目标 token 损失。完整训练和评测成本过高，不复现（审查 DONE）。serialize_ordered_target 仅接收成功标志以及上游已经验证、提取的 ALFWorld/WebShop 形式变化，从指定非终止位置形成相同结构的 JSON 训练标签。candidate_weights 以候选的组别和父轨迹去重计算 Eq. (9)。  Agent RL Agent 训练与策略优化 Agent 交互策略学习：把轨迹反馈变成更新 任务结束时柜门恢复关闭，为什么 OSCP 训练标签仍可能保留两次门状态变化？ 标签记录各步实际变化，而不仅是起点与终点的差。开门与后来的关门分属两个步骤，即使终态相同也会分别保留。 教学例：为找杯子先打开柜门，取出杯子后再关门。门的终态没变，标签中的开门、关门仍在不同位置。 2026-12-09">

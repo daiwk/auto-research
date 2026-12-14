@@ -144,7 +144,8 @@
         "recommendation:sirf",
         "recommendation:ssrlive",
         "recommendation:tagllm",
-        "recommendation:tokenminds"
+        "recommendation:tokenminds",
+        "recommendation:cema"
       ]
     },
     {
@@ -334,7 +335,8 @@
         "recommendation:trigen",
         "recommendation:kuairec-v2-protocol",
         "recommendation:mt-star",
-        "recommendation:gram-rr"
+        "recommendation:gram-rr",
+        "recommendation:music-onemodel"
       ]
     },
     {

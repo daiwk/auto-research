@@ -19105,5 +19105,50 @@
     "score": 0,
     "error": "",
     "asset_sha256": "0001112f179a232d66512eb10db89e3c03f15a6c3a37f3cc276c99d23ab6b045"
+  },
+  {
+    "page": "docs/foundation-models/2612.17342-mage-rulers/README.md",
+    "paper_url": "https://arxiv.org/abs/2612.17342v1",
+    "arxiv_id": "2612.17342",
+    "figure": "Figure 2",
+    "original_caption": "",
+    "source_url": "https://arxiv.org/html/2612.17342v1#S2.F2",
+    "extraction": "original_source_reviewed",
+    "asset": "docs/foundation-models/2612.17342-mage-rulers/assets/paper-figure-01.png",
+    "width": 2032,
+    "height": 654,
+    "score": 0,
+    "error": "",
+    "asset_sha256": "ee6c511043a9c23b00932a9d8912e769c09884a301dc30f4524131edc05458cb"
+  },
+  {
+    "page": "docs/recommendation-components/2612.18101-cema/README.md",
+    "paper_url": "https://arxiv.org/abs/2612.18101v1",
+    "arxiv_id": "2612.18101",
+    "figure": "Figure 2",
+    "original_caption": "",
+    "source_url": "https://arxiv.org/html/2612.18101v1#S3.F2",
+    "extraction": "original_source_reviewed",
+    "asset": "docs/recommendation-components/2612.18101-cema/assets/paper-figure-01.png",
+    "width": 858,
+    "height": 451,
+    "score": 0,
+    "error": "",
+    "asset_sha256": "4ece192fe9d233a1a86e18335cbc644994565d10ab8648161d876b893fca5991"
+  },
+  {
+    "page": "docs/recommendation-components/2612.16518-music-onemodel/README.md",
+    "paper_url": "https://arxiv.org/abs/2612.16518v1",
+    "arxiv_id": "2612.16518",
+    "figure": "Figure 1",
+    "original_caption": "",
+    "source_url": "https://arxiv.org/pdf/2612.16518v1#page=3",
+    "extraction": "original_source_reviewed",
+    "asset": "docs/recommendation-components/2612.16518-music-onemodel/assets/paper-figure-01.png",
+    "width": 1132,
+    "height": 611,
+    "score": 0,
+    "error": "",
+    "asset_sha256": "ebb1afea86efe08c1af970a6bb382acffc137c40cbb2626f8ed5736f3a605d29"
   }
 ]

@@ -10,6 +10,8 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| multimodal-retrieval | [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../recommendation-components/2612.18101-cema/README.md) | AMAP, Alibaba Group，2026-12-11 | 未发现官方代码 | `cema`：仅低成本组件，完整实验不复现 |
+| generative-retrieval-reasoning | [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README.md) | NetEase Cloud Music，2026-12-10 | 未发现官方代码 | `music-onemodel`：仅低成本组件，完整实验不复现 |
 | generative-retrieval-reasoning | [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../recommendation-components/2612.12974-gram-rr/README.md) | JD.COM，2026-12-08 | 未发现官方代码 | `gram-rr`：仅低成本组件，完整实验不复现 |
 | slates-business-value | [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](../../recommendation-components/2612.04447-shopee-odt/README.md) | Shopee Pte. Ltd.，2026-12-02 | 未发现官方代码 | `shopee-odt`：仅低成本组件，完整实验不复现 |
 | 招聘多任务匹配 | [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../recommendation-components/2612.04106-job-person-multitask/README.md) | 51job, Inc., Shanghai, China，2026-12-02 | 未发现官方代码 | 资料键 `job-person-multitask`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |

@@ -563,7 +563,7 @@
     "content-semantic-ids": {
       "title": "知识、协同向量与语义码：相同内容怎样进入不同推荐接口？",
       "thesis": "KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可检索压缩状态，Dual-purpose SID让短码兼顾身份与内容重建，FineSID则保留细粒度token和完整交互骨干做阶段迁移。它们不只是“都用LLM或SID”：对齐信号、压缩对象与下游继承内容各不相同。",
-      "updated": "2026-10-27",
+      "updated": "2026-12-14",
       "axes": [
         "输入知识来自生成常识、内容还是交互关系",
         "传递对象是向量、短码还是完整预测器状态",
@@ -610,6 +610,14 @@
             "三阶段结构",
             "成本判定：不执行复现"
           ]
+        },
+        {
+          "paper": "recommendation:cema",
+          "position": "CEMA 把笔记、POI 和商品的行为事件引入同一向量空间，控制每组四个负例。",
+          "tradeoff": "CAMIE 的同批共同互动商品对共享对比池。CEMA 按显式 POI 与类目规则确定每组的负例，并按事件加权。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -630,6 +638,14 @@
             "recommendation:dual-sid",
             "recommendation:notellm",
             "recommendation:finesid"
+          ]
+        },
+        {
+          "title": "行为监督怎样约束内容邻居",
+          "body": "若正例跨越地点或实体类型，明确何种候选不该当负例直接改变学习信号。CEMA 先固定每组 eligible 集合再对比，CAMIE 在同批配对上对齐内容表征。这两种实验要同时报告候选池和触发定义。",
+          "papers": [
+            "recommendation:cema",
+            "recommendation:camie"
           ]
         }
       ],
@@ -663,6 +679,16 @@
             "recommendation:dual-sid",
             "recommendation:notellm",
             "recommendation:finesid"
+          ]
+        },
+        {
+          "id": "cross-dec14-cema",
+          "question": "改变一次 batch 的组成会改变一个固定 CEMA 锚点的负例吗？",
+          "answer": "给定已采好的组，其他组的变化不进入它的 softmax。若重新抽样该组，显式候选就可能改变。",
+          "example": "保持笔记正例和四负例固定，再加一组导航对，原组单独损失不动，整批平均会变。",
+          "papers": [
+            "recommendation:cema",
+            "recommendation:camie"
           ]
         }
       ],
@@ -726,7 +752,8 @@
         "recommendation:sirf",
         "recommendation:ssrlive",
         "recommendation:tagllm",
-        "recommendation:tokenminds"
+        "recommendation:tokenminds",
+        "recommendation:cema"
       ],
       "updates": [
         {
@@ -855,6 +882,18 @@
             "recommendation:ssrlive": "8650fd3ac89dec449989e378fd00fc94785158380e2172867d6d7be2d29cfaf4",
             "recommendation:tagllm": "d3d1b2a413c146c841340eec2c9d9d48a3288f06f644333eac127c3e68dc2682",
             "recommendation:tokenminds": "587ed1772c65f28d3ac68d2be0492b3a9615be25b43503bf5aacecda0d92ff8d"
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "papers": [
+            "recommendation:cema",
+            "recommendation:camie"
+          ],
+          "summary": "加入跨实体显式负例及事件权重，与共同互动批内对齐对照。",
+          "source_revisions": {
+            "recommendation:cema": "8dd9d355b9ef32bf27554835a82871c418cb303b463a44a43675a1bdf17c2f6e",
+            "recommendation:camie": "2fbe32c811c71bdce6fc97e75772b43f22bf46ef5527462cf1202871fde6ca7f"
           }
         }
       ]
@@ -1560,7 +1599,7 @@
     "generative-retrieval-reasoning": {
       "title": "生成一个物品，先后跨过码本、模型分布与合法目录三道关",
       "thesis": "TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。",
-      "updated": "2026-12-11",
+      "updated": "2026-12-14",
       "axes": [
         "物品表示：离散码、稀疏—稠密级联与LLM继续预训练",
         "学习分布与推理搜索分别改变什么",
@@ -1711,6 +1750,14 @@
             "论文离线与线上效果",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:music-onemodel",
+          "position": "OneModel 将路径的去重命中、复制惩罚、核心漂移和扩展掩码结合进字段隔离目标。",
+          "tradeoff": "GRAM-RR 优化意图和商品向量。OneModel 优化结构化输出字段及其对检索行为的影响。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1797,6 +1844,14 @@
           "papers": [
             "recommendation:gram-rr",
             "recommendation:egr"
+          ]
+        },
+        {
+          "title": "对意图与输出字段的两个控制点",
+          "body": "类别锚定的连续向量可以直接给商品打分，适合嵌入空间检索。生成路径则可依据曲库返回和消费并集反馈来优化，同时保持核心字段的评估边界。两套生产实验与这两个局部损失的范围不同。",
+          "papers": [
+            "recommendation:music-onemodel",
+            "recommendation:gram-rr"
           ]
         }
       ],
@@ -1912,6 +1967,16 @@
             "recommendation:gram-rr",
             "recommendation:egr"
           ]
+        },
+        {
+          "id": "cross-dec14-music-onemodel",
+          "question": "为什么调高单个检索分支的相似度并不能直接增加 OneModel 的消费奖励？",
+          "answer": "它需要去重后的召回集合发生变化，并取决于成功进入该集合的消费项。分支分数变化本身没有单独加分。",
+          "example": "原有两条路径都返回同一首消费歌曲。提高其中一条的检索分数但集合不变，消费命中项保持不变。",
+          "papers": [
+            "recommendation:music-onemodel",
+            "recommendation:gram-rr"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1983,7 +2048,8 @@
         "recommendation:trigen",
         "recommendation:kuairec-v2-protocol",
         "recommendation:mt-star",
-        "recommendation:gram-rr"
+        "recommendation:gram-rr",
+        "recommendation:music-onemodel"
       ],
       "updates": [
         {
@@ -2217,6 +2283,18 @@
             "recommendation:egr": "9c9514ced3f14128178eeafde349bb44463bb4240801831e0287ccb8bb3ec614"
           },
           "summary": "补入 GRAM-RR 的逐点击双目标损失和真实流量证据，对照 EGR 的共享骨干及下一商品预测，保留业务范围与本地诊断边界。"
+        },
+        {
+          "date": "2026-12-14",
+          "papers": [
+            "recommendation:music-onemodel",
+            "recommendation:gram-rr"
+          ],
+          "summary": "增加查询扩展字段的检索反馈，与连续意图向量对齐比较。",
+          "source_revisions": {
+            "recommendation:music-onemodel": "59c4cd1d8775091a6d73872851b3257a89d6a2230584732af3c6ce21f9285165",
+            "recommendation:gram-rr": "014d8a890da84037f6ff9704448a10a96f8577c26cb659f94246dd49d4c18c89"
+          }
         }
       ]
     },

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "figure": "Figure 2",
+  "source_url": "https://arxiv.org/html/2612.17342v1#S2.F2",
+  "source_sha256": "6ea3c84d9b3b449dae44aefa2d48f797f934a260a3687343b59beb57eca2b491",
+  "image": "paper-figure-01.png",
+  "image_sha256": "ee6c511043a9c23b00932a9d8912e769c09884a301dc30f4524131edc05458cb",
+  "asset_pixels": [
+    2032,
+    654
+  ],
+  "render": "Unmodified PNG linked by the fixed author manuscript HTML, with caption in the original article.",
+  "visually_verified_on": "2026-12-14",
+  "copyright": "Original authors. The arXiv page identifies a perpetual non-exclusive distribution license.",
+  "scientific_edits": false,
+  "source_image_url": "https://arxiv.org/html/2612.17342v1/pipeline_11_17.png"
+}

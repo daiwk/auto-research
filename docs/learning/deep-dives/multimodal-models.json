@@ -1216,7 +1216,7 @@
     "world-state-actions": {
       "title": "会预测下一幕，还不等于会行动或保持同一个世界",
       "thesis": "世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。",
-      "updated": "2026-12-09",
+      "updated": "2026-12-14",
       "reviewed_papers": [
         "foundation-models:alps",
         "multimodal-models:aw0",
@@ -1260,7 +1260,8 @@
         "foundation-models:scale4d",
         "multimodal-models:frozen-forecasting",
         "multimodal-models:gemini-4-audio",
-        "foundation-models:gazewam"
+        "foundation-models:gazewam",
+        "foundation-models:mage-rulers"
       ],
       "axes": [
         "学习对象：未来latent、动作分布、视觉转移、持久几何",
@@ -1539,6 +1540,14 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:mage-rulers",
+          "position": "MAGE 将尺寸离散选项或统计分布作为相对长度的对数似然，搜索全局尺度。",
+          "tradeoff": "SCALE4D 用相机与训练数据建立物理单位并输出时空几何。MAGE 的局部估计依赖相对几何及物体尺寸证据。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1726,6 +1735,14 @@
           "papers": [
             "foundation-models:gazewam",
             "foundation-models:egojepa"
+          ]
+        },
+        {
+          "title": "尺度证据的进入时机",
+          "body": "相机平移的公制跨度能随多视角射线进入几何模型。偶遇尺子则在相对几何恢复之后约束一个比例。两个尺寸先验都偏小也可能给出尖峰，因此似然峰与标定真值属于不同证据。",
+          "papers": [
+            "foundation-models:mage-rulers",
+            "foundation-models:scale4d"
           ]
         }
       ],
@@ -1969,6 +1986,16 @@
           "papers": [
             "foundation-models:gazewam",
             "foundation-models:egojepa"
+          ]
+        },
+        {
+          "id": "cross-dec14-mage-rulers",
+          "question": "如果多个尺子都以相同倍数低估实际尺寸，似然还能高度一致吗？",
+          "answer": "可以。共享尺度会把这些偏差一起吸收，额外传感器或不同类型物体才能提供独立约束。",
+          "example": "三把尺子的规格都只是真值的 90%，相对几何恰当时，联合峰值也可能只有真值尺度的 90%。",
+          "papers": [
+            "foundation-models:mage-rulers",
+            "foundation-models:scale4d"
           ]
         }
       ],
@@ -2284,6 +2311,18 @@
             "foundation-models:egojepa": "c352c015d4e6df11b8bf95f40857fb47ae51815453d7335e4f631b1f9962df55"
           },
           "summary": "新增 GazeWAM，区分离线注视意图评分与 EgoJEPA 具身适配和真实闭环。仅 CPU L1 腕部框几何，完整模型实验成本过高不复现（审查 DONE）。"
+        },
+        {
+          "date": "2026-12-14",
+          "papers": [
+            "foundation-models:mage-rulers",
+            "foundation-models:scale4d"
+          ],
+          "summary": "增加物体尺寸似然的尺度标定路径，与相机条件米制几何并列。",
+          "source_revisions": {
+            "foundation-models:mage-rulers": "490dd634c8c25cfca414ea43397f6718837a1d6e0fa7a66e6a06c11e7c0e5140",
+            "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+          }
         }
       ]
     },

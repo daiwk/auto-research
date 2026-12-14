@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:cema": {
+      "questions": [
+        {
+          "id": "dual-trigger-semantics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动"
+          ],
+          "added": "2026-12-14",
+          "question": "笔记和 POI 为什么要共享表示空间？",
+          "answer": "用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。",
+          "example": "用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。"
+        },
+        {
+          "id": "fixed-denominator",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-14",
+          "question": "一组五个目标里，另一个 batch 组的相似笔记会进分母吗？",
+          "answer": "不会。该锚点只比较自己的正例与四个显式负例，整批按组数聚合。",
+          "example": "复制一组同权数据不会改变平均损失。若偷偷加入别组目标当负例，分母则可能增加。"
+        },
+        {
+          "id": "explicit-or-inbatch",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-14",
+          "question": "CEMA 与 CAMIE 如何组织对比候选？",
+          "answer": "CAMIE 对共同互动商品做对称批内对比。CEMA 从与正例同类型的目录中控制地理和类目的负例难度。",
+          "example": "同城同粗类目笔记可成为 CEMA 困难负例；CAMIE 的负例可来自同一批其他共同互动对。"
+        },
+        {
+          "id": "pool-fallback-and-weights",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-14",
+          "question": "只有一个合格同城同类候选时，四个负例槽如何填充？",
+          "answer": "先保留这一个，其他三项从剩余且同类型、未被 POI 规则排除的目录抽取。总池不足四时拒绝。",
+          "example": "若该组的正例来自导航，整组损失乘以 0.5，批平均分母仍是组数，不是权重和。"
+        }
+      ]
+    },
+    "recommendation:music-onemodel": {
+      "questions": [
+        {
+          "id": "two-sets-for-one-query",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式"
+          ],
+          "added": "2026-12-14",
+          "question": "为什么同一个查询需要消费集合与基础检索集合？",
+          "answer": "消费集合给正向反馈，基础集合衡量扩展是否只返回已有候选。两种信号可作用于同一首歌。",
+          "example": "原查询已经能搜到一首会被听的歌，扩展重复返回它仍有消费权重，同时也承担重合惩罚。"
+        },
+        {
+          "id": "all-path-copy-budget",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-14",
+          "question": "第六条生成路径不执行检索时还能影响奖励吗？",
+          "answer": "能。它计入超预算项，也要与核心约束计算复制惩罚。",
+          "example": "前五条的检索集合不变时，加入一条完全复制核心约束的第六条路径会多扣 0.2 和 1。"
+        },
+        {
+          "id": "different-intent-interventions",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-14",
+          "question": "OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？",
+          "answer": "OneModel 从曲目消费评价文本扩展路径。GRAM-RR 用点击商品和负例对齐各意图的连续向量。",
+          "example": "两条扩展命中同一歌只记一次消费收益。一件保留的点击商品则在 GRAM-RR 给其类目分支一个对齐项。"
+        },
+        {
+          "id": "exclude-empty-before-std",
+          "level": "implementation",
+          "source_sections": [
+            "核心公式",
+            "数据协议与代码映射"
+          ],
+          "added": "2026-12-14",
+          "question": "空检索轨迹如何参与样本标准差和词元目标？",
+          "answer": "它不进入有效组的均值或标准差，优势为零。若调用方仍标记扩展词元为活跃，活跃项的 KL 仍可计入。",
+          "example": "两个有效奖励是 -1 和 1 时样本标准差为 $\\sqrt{2}$。加入一条空检索轨迹不改变该值。"
+        }
+      ]
+    }
+  }
+}

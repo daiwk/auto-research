@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "figure": "Figure 2",
+  "source_url": "https://arxiv.org/html/2612.18101v1#S3.F2",
+  "source_sha256": "4edfa3d8f19411deca58949b0f42ab9d09a6f617a5ad9e5afb6de4badfd99457",
+  "image": "paper-figure-01.png",
+  "image_sha256": "4ece192fe9d233a1a86e18335cbc644994565d10ab8648161d876b893fca5991",
+  "asset_pixels": [
+    858,
+    451
+  ],
+  "render": "Unmodified PNG from the fixed manuscript HTML, with caption in the original article.",
+  "visually_verified_on": "2026-12-14",
+  "copyright": "Original authors, article CC BY 4.0.",
+  "scientific_edits": false,
+  "source_image_url": "https://arxiv.org/html/2612.18101v1/overview.png"
+}

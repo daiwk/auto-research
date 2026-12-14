@@ -4,12 +4,12 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1382 entries from the shared research manifest. English write-ups available: 1382.
+The catalog lists 1385 entries from the shared research manifest. English write-ups available: 1385.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 361 catalog entries, 361 English write-ups
-- [Foundation models](foundation-models.md): 294 catalog entries, 294 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 363 catalog entries, 363 English write-ups
+- [Foundation models](foundation-models.md): 295 catalog entries, 295 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
 - [LLM post-training](post-training.md): 318 catalog entries, 318 English write-ups
@@ -17,6 +17,9 @@ The catalog lists 1382 entries from the shared research manifest. English write-
 
 ## Read in English
 
+- [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../recommendation-components/2612.18101-cema/README-en.md)
+- [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README-en.md)
+- [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../foundation-models/2612.17342-mage-rulers/README-en.md)
 - [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../agent-research/2612.16519-in-context-continual-learning/README-en.md)
 - [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../agent-research/2612.13675-oscp/README-en.md)
 - [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../post-training/2612.12553-cox-opd/README-en.md)

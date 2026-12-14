@@ -7,7 +7,7 @@ hide:
 
 # 生成一个物品，先后跨过码本、模型分布与合法目录三道关
 
-[搜广推](../index.md) · 更新 2026-12-11 · 69 篇主题资料 / 14 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-14 · 70 篇主题资料 / 15 篇重点对照
 
 TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。
 
@@ -39,6 +39,7 @@ TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补�
 | [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md) · [原始来源](https://arxiv.org/abs/2611.16795v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界 | 以逐用户/日validation、实例加权FullMonth和一次召回多行为评测定义持续学习协议；本地仅有限split/HR/NDCG接口。 | TIGER是生成检索模型，KuaiRecV2是可评不同模型的动态item-pool benchmark。官方链接API404，L0接口不代表已下载官方数据或完成能力排名。 |
 | [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md) · [原始来源](https://arxiv.org/abs/2611.36946v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
 | [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../../recommendation-components/2612.12974-gram-rr/README.md) · [原始来源](https://arxiv.org/abs/2612.12974v1)<br>章节：背景与主要改动、核心公式与负例合同、论文离线与线上效果、同主题比较与边界 | GRAM-RR 从同一请求的多个点击监督类别锚定状态，检索逐目标对齐和排序复用分支向量。 | EGR 以共享编码器联合学习原生向量和下一商品预测。GRAM-RR 要处理全目录分支重叠及训练、在线分支来源的不同；RPA 诊断只覆盖检索目标。 |
+| [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [原始来源](https://arxiv.org/abs/2612.16518v1)<br>章节：同主题比较与边界 | OneModel 将路径的去重命中、复制惩罚、核心漂移和扩展掩码结合进字段隔离目标。 | GRAM-RR 优化意图和商品向量。OneModel 优化结构化输出字段及其对检索行为的影响。 |
 
 </div>
 
@@ -103,6 +104,12 @@ TIGER建立内容semantic ID并做生成检索。MT-STAR扩展本地生活时空
 EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围内使用共享骨干。GRAM-RR 的多个类别向量各自对全索引查询，同一 SKU 可被多分支召回，排序读取真正召回该 SKU 的最强分支。每个点击只和共享负例池比较，当前请求的未保留点击也排除。两篇的生产系统级试验回答各自业务问题，不能凭一方收入与另一方 CVR 对连续向量机制排名。
 
 对照来源：[gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md) · [egr](../../../reproductions/2607.23038-egr/README.md)
+
+### 对意图与输出字段的两个控制点
+
+类别锚定的连续向量可以直接给商品打分，适合嵌入空间检索。生成路径则可依据曲库返回和消费并集反馈来优化，同时保持核心字段的评估边界。两套生产实验与这两个局部损失的范围不同。
+
+对照来源：[music-onemodel](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -218,9 +225,23 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 
     对照来源：[gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md) · [egr](../../../reproductions/2607.23038-egr/README.md)
 
+### 为什么调高单个检索分支的相似度并不能直接增加 OneModel 的消费奖励？ {#cross-cross-dec14-music-onemodel}
+
+??? note "展开答案与例子"
+
+    **答案：** 它需要去重后的召回集合发生变化，并取决于成功进入该集合的消费项。分支分数变化本身没有单独加分。
+
+    **教学例子：** 原有两条路径都返回同一首消费歌曲。提高其中一条的检索分数但集合不变，消费命中项保持不变。
+
+    对照来源：[music-onemodel](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-14** · 增加查询扩展字段的检索反馈，与连续意图向量对齐比较。
+
+涉及：[music-onemodel](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
 
 **2026-12-11** · 补入 GRAM-RR 的逐点击双目标损失和真实流量证据，对照 EGR 的共享骨干及下一商品预测，保留业务范围与本地诊断边界。
 
@@ -258,7 +279,7 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 
 覆盖 60 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 69 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 70 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -331,6 +352,7 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 - [KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation](../../../recommendation-components/2611.16795-kuairec-v2-protocol/README.md)
 - [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md)
 - [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../../recommendation-components/2612.12974-gram-rr/README.md)
+- [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../../recommendation-components/2612.16518-music-onemodel/README.md)
 
 </details>
 

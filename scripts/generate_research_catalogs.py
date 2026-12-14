@@ -396,6 +396,7 @@ FOUNDATION_TOPIC_HIERARCHY = {
     "universal-scaling": ("预训练与数据", "训练预算与扩展规律"),
     "serf": ("预训练与数据", "图像Flow模型的奖励后训练"),
     "conformal-unlearning": ("推理与系统效率", "推理时遗忘与验证器可靠性"),
+    "mage-rulers": ("多模态基础模型", "度量四维感知与几何重建"),
     "scale4d": ("多模态基础模型", "度量四维感知与几何重建"),
     "integral-deltanet": ("注意力与长上下文", "线性注意力与状态空间"),
     "deco-attention": ("推理与系统效率", "量化与数值补偿"),
@@ -1007,7 +1008,7 @@ def foundation_rows() -> list[dict[str, str]]:
         )},
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in (
             "memryoshka", "four-token-waldo", "fisher-allocation", "universal-scaling",
-            "serf", "conformal-unlearning", "scale4d",
+            "serf", "conformal-unlearning", "mage-rulers", "scale4d",
         )},
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("integral-deltanet", "deco-attention", "rap", "duomi", "jepa-eu")},
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("udvr", "thresholded-longce", "criticjepa")},

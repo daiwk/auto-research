@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "method": "cema",
+  "manifest_ref": "recommendation:cema",
+  "dataset": {
+    "id": "synthetic:dec14-cema-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:7b77d0b413888aa9d467bc41ba2246c798f5a49c84189e7c461dbd5aff2740cd",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "two_hard_slots_and_distinct_negatives": true,
+        "type_and_poi_exclusions": true,
+        "explicit_denominators_and_group_count_mean": true
+      },
+      "metrics": {
+        "weighted_alignment_loss": 0.20097401423794203,
+        "negative_count": 4,
+        "analytic_absolute_error": 0.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "two_hard_slots_and_distinct_negatives": true,
+        "type_and_poi_exclusions": true,
+        "explicit_denominators_and_group_count_mean": true
+      },
+      "metrics": {
+        "weighted_alignment_loss": 0.20097401423794203,
+        "negative_count": 4,
+        "analytic_absolute_error": 0.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "two_hard_slots_and_distinct_negatives": true,
+        "type_and_poi_exclusions": true,
+        "explicit_denominators_and_group_count_mean": true
+      },
+      "metrics": {
+        "weighted_alignment_loss": 0.20097401423794203,
+        "negative_count": 4,
+        "analytic_absolute_error": 0.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "analytic_absolute_error": 0.0,
+    "negative_count": 4.0,
+    "weighted_alignment_loss": 0.20097401423794203
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "00ba920899a659e3c6d0b7501396b720647a0451",
+    "accelerator": "CPU",
+    "artifact_path": "docs/recommendation-components/2612.18101-cema/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec14_latest_components.py": "7d5ceaf88e091938110dbbc70dd55be318d650492ac889797422b4c956a0a855",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec14-latest/preflight.json": "7e8e54605d71129aa21a8ef9c9fe3a255b6bc73e8e9744bea1d3a0dc841b33c0",
+      "src/auto_research/foundation_models/mage_rulers.py": "038941e99fc3c373902c709d2cd36b0ff0045afa8de6896d61fe85d65ab2693d",
+      "src/auto_research/reproductions/cema_contrastive.py": "7b77d0b413888aa9d467bc41ba2246c798f5a49c84189e7c461dbd5aff2740cd",
+      "src/auto_research/reproductions/music_onemodel_grpo.py": "d0a517f47ecefca1de5cdb77319477cbf5af6d62983645c18999d16743c8c433"
+    },
+    "dataset_fingerprint": "sha256:6a03c616dc2652698f82e49e43877058ac15170ceec6ea11d47962f555169b66",
+    "raw_runner_artifact_sha256": "01721e98622ce9b5962072c46166da86483d41d85be31c8ea0f7436c362380f4"
+  }
+}

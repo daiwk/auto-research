@@ -155,7 +155,8 @@
         "foundation-models:scale4d",
         "multimodal-models:frozen-forecasting",
         "multimodal-models:gemini-4-audio",
-        "foundation-models:gazewam"
+        "foundation-models:gazewam",
+        "foundation-models:mage-rulers"
       ]
     },
     {

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "domain": "foundation-models",
+  "key": "mage-rulers",
+  "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
+  "paper_url": "https://arxiv.org/abs/2612.17342v1",
+  "reviewed_version_url": "https://arxiv.org/html/2612.17342v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.17342v1",
+  "detail_path": "foundation-models/2612.17342-mage-rulers/README.md",
+  "first_author": "Guangzhao He",
+  "first_author_affiliation": "Google DeepMind",
+  "first_author_affiliation_source": "https://arxiv.org/html/2612.17342v1",
+  "affiliation_evidence": "The fixed byline and author project page give Google DeepMind then Cornell University for Guangzhao He.",
+  "organizations": [
+    "Google DeepMind",
+    "Cornell University"
+  ],
+  "verified_priority_organizations": [
+    "Google DeepMind"
+  ],
+  "published": "2026-12-10",
+  "published_at": "2026-12-10T18:59:54Z",
+  "updated_at": "2026-12-10T18:59:54Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-11",
+  "discovered_on": "2026-12-14",
+  "reviewed_on": "2026-12-14",
+  "code": null,
+  "code_status": "Author project page reachable during this review. The Code button has href '#' and data-todo. No public MAGE implementation found in fixed v1 or exact-title repository search.",
+  "topic": [
+    "世界状态与动作"
+  ],
+  "browse_topic": [
+    "多模态基础模型",
+    "度量四维感知与几何重建"
+  ],
+  "intake_class": "dec11_prior_lead_now_reviewed",
+  "priority": "P0",
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "adapter": null,
+  "local_operator": "auto_research.foundation_models.mage_rulers.diagnostic",
+  "local_code_dir": "src/auto_research/foundation_models/mage_rulers.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.foundation_models.mage_rulers import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整训练与评测超出单 A100/A30 或本地 Mac，成本过高，不复现（审查 DONE）。本地只执行固定输入的 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/html/2612.17342v1",
+    "source_location": "§5.1, Appendix A.3 and A.4.1",
+    "basis": "RulerDepth-100K derives 100,000 labeled frames from about 2.3M clips. The MoGe-3 ViT-L scale branch trains on eight B40 GPUs for 1,700 steps (effective batch 192). The principal agent evaluation averages 74 Gemini 3.5 Flash calls per image; Appendix A.4 estimates USD 1.44 per image and reports 4,108 images. These are author figures, not local cost measurements.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "cost_type": "published_configuration_or_explicit_estimate_not_local_full_measurement",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "6ea3c84d9b3b449dae44aefa2d48f797f934a260a3687343b59beb57eca2b491",
+  "method_source_kind": "fixed_v1_html",
+  "readme_sha256": "490dd634c8c25cfca414ea43397f6718837a1d6e0fa7a66e6a06c11e7c0e5140",
+  "english_readme_sha256": "d0508e4973c35afd6f58d21eca5c518c2ab07e62148409cd15b82a4fb9107bfc",
+  "summary": "为保留的物体维度使用等权 Student t、对数空间高斯或样本先验，按测量与像素端点误差加宽后组合似然，搜索固定对数网格。",
+  "fidelity_note": "Section 3 Eqs. (1)–(5) and Appendix A.1.4 Eq. (S2) on supplied retained measurements. Implements the paper grid only. No segmentation, retrieval, RANSAC, continuous refinement, variance gating, geometry model or training."
+}

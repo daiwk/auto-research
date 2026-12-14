@@ -7,7 +7,7 @@ hide:
 
 # 世界建模：状态、生成与动作条件
 
-[多模态](index.md) / 173 个问题 · 43 篇论文
+[多模态](index.md) / 177 个问题 · 44 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">173 个问题 · 43 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">177 个问题 · 44 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 为什么相对深度正确时仍需要尺子？ 把整个场景与相机平移同时放大，成像可保持一致。已知物体的尺寸先验提供米制证据。 若柜宽的相对长度为 0.3，且物理宽度约 0.6 米，则这个尺子支持尺度约为 2。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<span id="paper-foundation-models-mage-rulers-bf5bab0a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b254fe5e9f6cf0c8">为什么相对深度正确时仍需要尺子？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>把整个场景与相机平移同时放大，成像可保持一致。已知物体的尺寸先验提供米制证据。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若柜宽的相对长度为 0.3，且物理宽度约 0.6 米，则这个尺子支持尺度约为 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-b254fe5e9f6cf0c8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 两把尺子的证据如何结合？ 对每个候选尺度先到各自对数尺寸密度中取值，再加对数密度。可容许多个可能尺寸或不同的测量精度。 两个尺寸的小家电可以给出双峰先验。同图另一件已知尺寸的物体可把峰值聚到兼容的一侧。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-5780fceef83056aa">两把尺子的证据如何结合？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对每个候选尺度先到各自对数尺寸密度中取值，再加对数密度。可容许多个可能尺寸或不同的测量精度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个尺寸的小家电可以给出双峰先验。同图另一件已知尺寸的物体可把峰值聚到兼容的一侧。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-5780fceef83056aa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 MAGE 和 SCALE4D 的尺度证据从哪里进入？ MAGE 在已有相对几何后应用物体尺寸先验。SCALE4D 在有相机的路径编码米制相机翻译量并训练几何预测。 若只有一张图和产品规格，可以向 MAGE 尺子核提供相对尺寸与规格。SCALE4D 的相机路径使用已知平移。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8410aeba346a9ba7">MAGE 和 SCALE4D 的尺度证据从哪里进入？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>MAGE 在已有相对几何后应用物体尺寸先验。SCALE4D 在有相机的路径编码米制相机翻译量并训练几何预测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若只有一张图和产品规格，可以向 MAGE 尺子核提供相对尺寸与规格。SCALE4D 的相机路径使用已知平移。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-8410aeba346a9ba7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:mage-rulers" data-paper-title="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers 基础模型 Google DeepMind 2026-12-10 相对三维重建能恢复几何关系，却无法单凭投影判断一个场景的绝对尺寸。论文寻找画面中具有已知尺寸、已知尺寸分布或可采样尺寸的物体，测出其相对长度，再把彼此兼容的物理尺寸作为尺度证据。第一条流水线从图像或视频得到尺度标签，第二条用这些标签训练单目估计器。 完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。本地 CPU L1 计算给定尺寸证据的对数似然与固定网格尺度。完整深度数据生产、训练和评测成本过高，不复现（审查 DONE）。Ruler 表示经过筛选、同一物体重复测量已合并的尺寸。输入相对长度、像素跨度和尺寸先验。scale_log_likelihood 计算逐项加宽的对数密度，再以对数空间的等权混合与加法组合。grid_scale 在原文从到的 6,001 点对数网格上取最大值。上游的检测、先验检索、RANSAC 和下游连续优化均在此接口之外。  世界状态与动作 多模态 世界建模：状态、生成与动作条件 两段尺寸相同但像素跨度相差十倍，如何影响本地得分？ 端点噪声项和像素跨度成反比。短段的尺寸先验加宽，离开峰值时得分下降更慢。 5 像素和 50 像素段的端点噪声项约为 0.283 和 0.0283，均再与其余两项按平方和开根号合成。 2026-12-14">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-fbc31ba6e9a345c4">两段尺寸相同但像素跨度相差十倍，如何影响本地得分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Amage-rulers">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-14 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>端点噪声项和像素跨度成反比。短段的尺寸先验加宽，离开峰值时得分下降更慢。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>5 像素和 50 像素段的端点噪声项约为 0.283 和 0.0283，均再与其余两项按平方和开根号合成。</p>
+<p class="ar-learning-sources">依据：核心公式、数据协议与代码映射；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.17342v1">原论文</a> · <a href="../../../../foundation-models/2612.17342-mage-rulers/">实现解读</a> · <a href="#qa-fbc31ba6e9a345c4">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:gazewam" data-paper-title="GazeWAM: Intent-Aware Egocentric World Action Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/world-state-actions" data-search="GazeWAM: Intent-Aware Egocentric World Action Models 基础模型 Meta; Georgia Institute of Technology 2026-12-04 过去 0.75 秒的第一视角视频和头、腕运动可能无法区分多个后续交互。GazeWAM 把 13 张注视中心裁剪帧和意图问题交给冻结的视觉语言推理器，只将其 K/V 送到生成器的共享注意力。另一条路径把过去眼动的位置、速度和有效性编码成注视 token，使用被注视视频 patch 的三维 RoPE 位置。Cosmos3-Nano 生成端联合预测未来 2 秒的视频与运动。未来动作描述只出现在 TextWAM 对照中，受测 GazeWAM 接收的是过去观测。§3、图 2 完整实验成本过高，不复现（审查 DONE）。本地未执行生成、真实人或物体的轨迹预测和控制、数据下载、API、GPU 或 Evolve。CPU L1 仅实现附录 A、B.1 的离线腕部到物体框与决策计分。完整实验成本过高，不复现（审查 DONE）。minimum_wrist_box_distances 接收 32 帧、双腕、逐样本的世界坐标，以及固定候选旋转框。它逐框求最近点，并对时间窗口及双腕取最小值。score_clip 接收各样本的框距离和外部标注目标索引，返回该片段的平均判分。正例和 look-only 需分别汇总。候选生成、腕带筛选、坐标配准和模型生成在此接口之外；标签仅由离线评分器读取。  JEPA与世界模型 具身多模态 多模态 世界建模：状态、生成与动作条件 GazeWAM 的两条注视路径分别告诉模型什么？ 注视裁剪帧经冻结推理器提供视觉语义，空间注视 token 用被注视 patch 的三维位置告诉生成器在哪里。二者都基于过去信息。 教学例：裁剪可显示“白色柜门”，空间 token 标出画面左侧那扇柜门，避免把多个白色柜门当成同一个位置。 2026-12-09">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 世界建模：状态、生成与动作条件</a></p>
 <span id="paper-foundation-models-gazewam-91196239" class="ar-learning-paper-anchor"></span>
