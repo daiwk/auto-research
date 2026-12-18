@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-18-selection-review-closeout-components",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "flex-failure": {
+      "domain": "post-training",
+      "module": "post_training/flex_failure_guidance.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "ari-reverse": {
+      "domain": "recommendation",
+      "module": "reproductions/approx_reverse_index.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "in-context-shapley": {
+      "domain": "post-training",
+      "module": "post_training/in_context_shapley.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "bad-backtrack": {
+      "domain": "recommendation",
+      "module": "reproductions/bad_backtracking.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "rlef-retrieval": {
+      "domain": "recommendation",
+      "module": "reproductions/rlef_retrieval.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "rolgal-cvr": {
+      "domain": "recommendation",
+      "module": "reproductions/rolgal_labels.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "stagegate-rsi": {
+      "domain": "agent-research",
+      "module": "agent_research/stagegate_rsi.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "tether-policy": {
+      "domain": "agent-research",
+      "module": "agent_research/tether_abstract_policy.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "fuxi-role": {
+      "domain": "multimodal-models",
+      "module": "multimodal_models/fuxi_role_residual.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "loopmap-stop": {
+      "domain": "multimodal-models",
+      "module": "multimodal_models/loopmap_stopping.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "gamehook-reward": {
+      "domain": "recommendation",
+      "module": "reproductions/gamehook_rewards.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "recformer-kd": {
+      "domain": "recommendation",
+      "module": "reproductions/recformer_distillation.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "cure-coupled": {
+      "domain": "recommendation",
+      "module": "reproductions/cure_coupled_rewards.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "figen-cvae": {
+      "domain": "recommendation",
+      "module": "reproductions/figen_cvae.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "gcr-slate": {
+      "domain": "recommendation",
+      "module": "reproductions/gcr_slate_policy.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "cap-track": {
+      "domain": "foundation-models",
+      "module": "foundation_models/cap_track_dispatch.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "cfa-anchors": {
+      "domain": "post-training",
+      "module": "post_training/content_free_anchors.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "bounded-judge-cmle": {
+      "domain": "agent-research",
+      "module": "agent_research/bounded_judge_cmle.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "task-operators": {
+      "domain": "foundation-models",
+      "module": "foundation_models/task_operator_replay.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "kv2-cache": {
+      "domain": "foundation-models",
+      "module": "foundation_models/kv2_reconstruction.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "dric-control": {
+      "domain": "agent-research",
+      "module": "agent_research/dric_repair_control.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "selective-rl-transfer": {
+      "domain": "post-training",
+      "module": "post_training/selective_rl_transfer.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "shibboleth-metrics": {
+      "domain": "agent-research",
+      "module": "agent_research/shibboleth_passive_metrics.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "shared-memory-world": {
+      "domain": "agent-research",
+      "module": "agent_research/shared_memory_world_metrics.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "s1-logit-shap": {
+      "domain": "agent-research",
+      "module": "agent_research/s1_logit_shap.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    }
+  },
+  "scope": "25 bounded CPU mechanisms; seven renewed previously accepted opportunities included; no full model, Agent capability, production reproduction, or Evolve promotion.",
+  "full_campaign_cost_assessments": {
+    "post-training:flex-failure": {
+      "source": "https://arxiv.org/pdf/2612.21487v1",
+      "basis": "Qwen3 4B through 235B-A22B plus Granite and Ministral, paired forward contexts and up to 256 attempts, multiple benchmarks and post-training.",
+      "source_location": "§3–4, Appendix A.1/A.5",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:ari-reverse": {
+      "source": "https://arxiv.org/pdf/2612.00284v1",
+      "basis": "Daily live seed indexes and embeddings, a production KV store, billions-scale request/update imbalance, and tens of millions of YouTube Live daily active users in a 14-day test.",
+      "source_location": "§III–V, especially V-F",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "post-training:in-context-shapley": {
+      "source": "https://arxiv.org/pdf/2607.22766v2",
+      "basis": "HH-RLHF 160,800 rows, 16 forward passes per row with Qwen3.5-9B, 9.69 A100 GPU-hours on four cards plus 8,500 Gemini calls, and downstream DPO retraining.",
+      "source_location": "§3–4, Appendix A.2",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:bad-backtrack": {
+      "source": "https://arxiv.org/pdf/2612.07775v1",
+      "basis": "Frozen generative recommender plus learned backtracking head, four public datasets and private industrial data with 3,057,460 users and 29,953,663 interactions, and live advertising traffic.",
+      "source_location": "§3–4, Table 1 and online experiment",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:rlef-retrieval": {
+      "source": "https://arxiv.org/pdf/2612.03359v1",
+      "basis": "Private attributed conversion and engagement logs, frozen serving encoder/index, 3,000 SFT examples, 8 rollouts per seed with 256 rollouts per optimizer step, five runs and two 14-day production tests.",
+      "source_location": "§5–6, Appendix C",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:rolgal-cvr": {
+      "source": "https://arxiv.org/pdf/2612.15876v1",
+      "basis": "Continual private ads CVR training with production guardrail predictions and global 12-day A/B testing; public offline noise controls do not reproduce the production campaign.",
+      "source_location": "§4–5, §5.5",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:stagegate-rsi": {
+      "source": "https://arxiv.org/pdf/2612.06134v1",
+      "basis": "65+ live evaluation campaigns, approximately 350M tokens and 2,888 internal issue-derived paired code snapshots, with revision-jailed agents and independent replication.",
+      "source_location": "§4.3–5.1, Algorithm 1",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:tether-policy": {
+      "source": "https://arxiv.org/pdf/2611.25599v1",
+      "basis": "Full Lean-verified DSL, transactional OS sandbox, semantic inference and two coding-agent benchmarks spanning 88 Linux containers and 340+ tasks in ten production-like environments, compared with model monitors.",
+      "source_location": "§3–6, §6.1",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "multimodal-models:fuxi-role": {
+      "source": "https://arxiv.org/pdf/2612.09674v1",
+      "basis": "Unified understanding/generation backbone with a Qwen2.5-1.5B ablation base, separate depth/width/VAE interventions, image and text pretraining global batches 3,072 and 1,024, multi-model evaluations.",
+      "source_location": "§4–7, Appendix B",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "multimodal-models:loopmap-stop": {
+      "source": "https://arxiv.org/pdf/2612.10865v1",
+      "basis": "Pretrained VGGT-family backbone, recurrent post-training on large image sets; threshold calibration logs all 32 iterations on 8,400 image sets from an earlier 128-view checkpoint.",
+      "source_location": "§3–5, Appendix B/C",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:gamehook-reward": {
+      "source": "https://arxiv.org/pdf/2612.23903v1",
+      "basis": "14 million private interaction records train the user reward model; multi-agent script optimization, video generation, TTS, and a ten-day live ads trial.",
+      "source_location": "§3–4, Appendix A",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:recformer-kd": {
+      "source": "https://arxiv.org/pdf/2612.26106v1",
+      "basis": "11.5B teacher, 1.1B and 3.5BA1.9B students, 12K behavior sequences, private Weixin Ads and live production upgrades with GPU/FP8 serving.",
+      "source_location": "§3.4, §5.6, Appendix A",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:cure-coupled": {
+      "source": "https://arxiv.org/pdf/2612.04785v1",
+      "basis": "Cross-domain pseudo-sample generation, LLM SFT/GRPO over multiple domains, and an August–December 2025 private pilot with four randomized arms.",
+      "source_location": "§3–5, Appendix G/I",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:figen-cvae": {
+      "source": "https://arxiv.org/pdf/2612.22932v1",
+      "basis": "Industrial LVS corpus contains about 664 million training sessions and over 13 billion query-video pairs, jointly trained towers and generators, and live Kuaishou search traffic.",
+      "source_location": "§4–5, Appendix A/B",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "recommendation:gcr-slate": {
+      "source": "https://arxiv.org/pdf/2612.25623v1",
+      "basis": "Learned contextual predictor and GPU-resident policy graph, private logged slates and full short-video post-ranking A/B, plus compiled serving/throughput tests.",
+      "source_location": "§3–5, §4.5 and Table 2",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "foundation-models:cap-track": {
+      "source": "https://arxiv.org/pdf/2611.24891v1",
+      "basis": "Six production workloads across fleets peaking above 4,000 accelerators plus external provider reservations, live A/B and workload replay.",
+      "source_location": "§2–6 and Appendix B",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "post-training:cfa-anchors": {
+      "source": "https://arxiv.org/pdf/2611.39202v2",
+      "basis": "Qwen3-VL 2B/4B/8B single-domain RL sweeps and held-out capability evaluation; the compute section reports eight H100 and eight B40 GPUs.",
+      "source_location": "§3–5, Appendix G",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:bounded-judge-cmle": {
+      "source": "https://arxiv.org/pdf/2604.03257v2",
+      "basis": "The estimator itself is cheap on counts. Full reported benchmark obtains human and judge-only measurements with multiple Qwen/Llama classifiers and an 8B judge, budget sweeps and stratified repeats.",
+      "source_location": "§4–7, Appendix A.1/A.2",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "foundation-models:task-operators": {
+      "source": "https://arxiv.org/pdf/2610.01054v2",
+      "basis": "Four pretrained LLMs (Qwen3-4B/8B, Llama3.2-3B, Llama3.1-8B), eight tasks, full activation extraction, sparsification and separate held-out evaluation.",
+      "source_location": "§3–4, Appendix H",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "foundation-models:kv2-cache": {
+      "source": "https://arxiv.org/pdf/2610.03198v3",
+      "basis": "Llama-3.1-8B and Qwen3-8B, additional Qwen2.5-7B-1M experiments, long-context prefilled-cache causal reconstruction, multiple RULER/NIAH/LongBench settings.",
+      "source_location": "§3–5, Appendix C/D",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:dric-control": {
+      "source": "https://arxiv.org/pdf/2610.08106v3",
+      "basis": "290 generated diagnostic samples, ten proprietary and five open-source model evaluations, repeated artifact synthesis and human diagnostic review.",
+      "source_location": "§3–4, Table 2",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "post-training:selective-rl-transfer": {
+      "source": "https://arxiv.org/pdf/2610.08659v2",
+      "basis": "Three 8B-class VLM backbones and aligned donor checkpoints, matrix SVD, full held-out generation and separate coefficient search (3.0 GPU-hours for Full and Selective) across variants.",
+      "source_location": "§3–4, Appendix A",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:shibboleth-metrics": {
+      "source": "https://arxiv.org/pdf/2611.12386v2",
+      "basis": "Full research runs controlled live honeypot experiments across fifteen model configurations, harnesses, tasks and repeated agent/API calls; local scope is passive scoring of supplied observations.",
+      "source_location": "§IV–VII, Tables III/IV",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:shared-memory-world": {
+      "source": "https://arxiv.org/pdf/2611.12412v2",
+      "basis": "Nine models from three providers in two independently built implementations; protocol reports 6,910 Phase A calls and 3,301 amendment calls, with locked live reruns.",
+      "source_location": "§3–7, replication protocol",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:s1-logit-shap": {
+      "source": "https://arxiv.org/pdf/2611.12521v2",
+      "basis": "Multiple typed and baseline language-model checkpoints, several datasets, black-box coalition and perturbation queries, model-specific latency and bootstrap evaluations.",
+      "source_location": "§3–5, §4.1–4.4",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    }
+  }
+}
