@@ -7,7 +7,7 @@ hide:
 
 # 运行流程与自进化：改的是哪一层
 
-[Agent](index.md) / 360 个问题 · 90 篇论文
+[Agent](index.md) / 364 个问题 · 91 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">360 个问题 · 90 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">364 个问题 · 91 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 为什么 Frontier score 0.8 仍然可能对应零达标率？ 前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。 教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。 2026-12-07">
@@ -133,6 +133,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：成员 A、B 各投赞成票后，第三条记录又来自 A，计票输入无效。提案人出现在陪审名单也应在计票前被识别。</p>
 <p class="ar-learning-sources">依据：固定陪审团的计票、结果与复现边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07908v1">原论文</a> · <a href="../../../../agent-research/2612.07908-peer-governance/">实现解读</a> · <a href="#qa-7a219876eace532e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:stagegate-rsi" data-paper-title="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery Agent Google 2026-12-03 前后修订的 recall 与 specificity 会被阈值移动混淆；随机轨迹也会让候选在筛选时看起来进步。StageGate 预注册双向约束和确认重复。 完整实验成本过高，不复现（审查 DONE）。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只读外部评估的统计量和预注册阈值，用不同假设样本验证预算、Pareto floor 与确认。没有漏洞识别 Agent、代码执行或金标泄漏。  StageGate-RSI harness-and-self-improvement Agent 运行流程与自进化：改的是哪一层 为什么双 floor 不可省？ 单看准确率可能批准牺牲 recall 的阈值移动。 recall 下降 .07，即使 specificity 上升 .16 也拒绝 floor=0。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-stagegate-rsi-d70306bd" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-4ce088445d427637">为什么双 floor 不可省？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Astagegate-rsi">StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>单看准确率可能批准牺牲 recall 的阈值移动。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>recall 下降 .07，即使 specificity 上升 .16 也拒绝 floor=0。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06134v1">原论文</a> · <a href="../../../../agent-research/2612.06134-stagegate-rsi/">实现解读</a> · <a href="#qa-4ce088445d427637">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:stagegate-rsi" data-paper-title="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery Agent Google 2026-12-03 前后修订的 recall 与 specificity 会被阈值移动混淆；随机轨迹也会让候选在筛选时看起来进步。StageGate 预注册双向约束和确认重复。 完整实验成本过高，不复现（审查 DONE）。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只读外部评估的统计量和预注册阈值，用不同假设样本验证预算、Pareto floor 与确认。没有漏洞识别 Agent、代码执行或金标泄漏。  StageGate-RSI harness-and-self-improvement Agent 运行流程与自进化：改的是哪一层 效应 floor 从何来？ 父策略独立重复得到置信半宽，按 Eq.8 校准 MDE 与阈值。 半宽 .02，floor 约 .0127。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c0af72e9326081a5">效应 floor 从何来？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Astagegate-rsi">StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>父策略独立重复得到置信半宽，按 Eq.8 校准 MDE 与阈值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>半宽 .02，floor 约 .0127。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06134v1">原论文</a> · <a href="../../../../agent-research/2612.06134-stagegate-rsi/">实现解读</a> · <a href="#qa-c0af72e9326081a5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:stagegate-rsi" data-paper-title="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery Agent Google 2026-12-03 前后修订的 recall 与 specificity 会被阈值移动混淆；随机轨迹也会让候选在筛选时看起来进步。StageGate 预注册双向约束和确认重复。 完整实验成本过高，不复现（审查 DONE）。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只读外部评估的统计量和预注册阈值，用不同假设样本验证预算、Pareto floor 与确认。没有漏洞识别 Agent、代码执行或金标泄漏。  StageGate-RSI harness-and-self-improvement Agent 运行流程与自进化：改的是哪一层 与 ProofEvolve 的验收差异？ ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 一次符号证明通过不等于统计提升。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a31696791928f484">与 ProofEvolve 的验收差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Astagegate-rsi">StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一次符号证明通过不等于统计提升。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06134v1">原论文</a> · <a href="../../../../agent-research/2612.06134-stagegate-rsi/">实现解读</a> · <a href="#qa-a31696791928f484">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:stagegate-rsi" data-paper-title="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery Agent Google 2026-12-03 前后修订的 recall 与 specificity 会被阈值移动混淆；随机轨迹也会让候选在筛选时看起来进步。StageGate 预注册双向约束和确认重复。 完整实验成本过高，不复现（审查 DONE）。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。CPU L1，StageGate-RSI：配对评测的六道晋级门的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只读外部评估的统计量和预注册阈值，用不同假设样本验证预算、Pareto floor 与确认。没有漏洞识别 Agent、代码执行或金标泄漏。  StageGate-RSI harness-and-self-improvement Agent 运行流程与自进化：改的是哪一层 首次通过可直接晋级吗？ 还需独立确认重复，确认均值过 G4/G5。 首次 .65、重复 .55 对 .60 baseline 均值无效应。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a06b70dc34a1d812">首次通过可直接晋级吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Astagegate-rsi">StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>还需独立确认重复，确认均值过 G4/G5。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>首次 .65、重复 .55 对 .60 baseline 均值无效应。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.06134v1">原论文</a> · <a href="../../../../agent-research/2612.06134-stagegate-rsi/">实现解读</a> · <a href="#qa-a06b70dc34a1d812">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:home" data-paper-title="HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants Agent Shanghai Jiao Tong University 2026-11-25 HoMe让代码agent从此前任意已评估harness派生新候选，以逐session记忆版本和执行trace追溯信息丢失，再跨case归纳共同失败机制。早期门控拒绝只有prompt/参数变化的候选，后期放开细调；评价前先smoke。自适应采样减少case/query数；若构建未变，则以0.6概率重用最近兼容祖先的已构建记忆，仅重跑检索、回答和评分。模型固定，变化的是代码、prompt和配置，不是模型权重。 完整实验成本过高，不复现（审查 DONE）；component_only / l1_mechanism，仅CPU采样与复用协议诊断；component_only / l1_mechanism，仅CPU采样与复用协议诊断；不是LLM诊断、harness优化或Agent能力复现。完整实验成本过高，不复现（审查 DONE）；不接入Evolve晋级。纯标准库实现observe/probabilities/sample/mark_selected，保留公式、无放回、真实uniform混合和选择时间戳。输入只有case/query ID与host验证侧标量；没有gold答案或完整任务表进入被测policy。  Harness 与自改进 记忆harness评价 CPU机制组件 Agent 运行流程与自进化：改的是哪一层 为什么自适应子集均分不能直接给候选排名？ 不同轮次覆盖和难度不同，采样又偏向旧失败。它用于找到可修复错误，不是无偏全量性能估计；选择须看共同case/query、覆盖与回归。 教学例：A被抽到三道难题得0.6，B抽到三道易题得0.9，不能由此断言B更强。 2026-11-26">

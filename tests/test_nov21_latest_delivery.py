@@ -79,4 +79,4 @@ def test_protected_priority_reviews_and_existing_terminal_status_are_preserved()
     assert "abstract-only" in meta_ranker["review_scope"]
     assert "offline" in meta_ranker["reason"] and "production" in meta_ranker["reason"]
     assert review["existing_terminal_priority_candidates"][0]["decision"].endswith("no_automatic_reproduction_retry")
-    assert load(ROOT / "docs/paper-discovery-watermark.json")["review_watermark"] == "2026-11-15"
+    assert load(ROOT / "docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")["review_watermark"] == "2026-11-15"

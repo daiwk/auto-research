@@ -1,0 +1,4225 @@
+{
+  "schema_version": 1,
+  "organization": "Google DeepMind",
+  "window": {
+    "start": "2026-11-16",
+    "end": "2026-12-18"
+  },
+  "checked_on": "2026-12-18",
+  "scope": "Actual finite official publication-page comparison and repository events; unchanged directory identities retain earlier scope, while new detail pages and selected README sources have explicit decisions.",
+  "all_sources_exhaustive": false,
+  "expected_records": 127,
+  "expected_pages": 13,
+  "directory_inventory": {
+    "baseline": [
+      "https://deepmind.google/research/publications/101479/",
+      "https://deepmind.google/research/publications/102792/",
+      "https://deepmind.google/research/publications/105317/",
+      "https://deepmind.google/research/publications/106025/",
+      "https://deepmind.google/research/publications/106327/",
+      "https://deepmind.google/research/publications/107338/",
+      "https://deepmind.google/research/publications/107741/",
+      "https://deepmind.google/research/publications/108347/",
+      "https://deepmind.google/research/publications/108549/",
+      "https://deepmind.google/research/publications/111579/",
+      "https://deepmind.google/research/publications/112791/",
+      "https://deepmind.google/research/publications/114003/",
+      "https://deepmind.google/research/publications/117639/",
+      "https://deepmind.google/research/publications/118251/",
+      "https://deepmind.google/research/publications/118955/",
+      "https://deepmind.google/research/publications/120972/",
+      "https://deepmind.google/research/publications/121073/",
+      "https://deepmind.google/research/publications/121578/",
+      "https://deepmind.google/research/publications/121982/",
+      "https://deepmind.google/research/publications/121987/",
+      "https://deepmind.google/research/publications/122088/",
+      "https://deepmind.google/research/publications/122089/",
+      "https://deepmind.google/research/publications/122290/",
+      "https://deepmind.google/research/publications/122292/",
+      "https://deepmind.google/research/publications/122391/",
+      "https://deepmind.google/research/publications/122591/",
+      "https://deepmind.google/research/publications/122892/",
+      "https://deepmind.google/research/publications/124002/",
+      "https://deepmind.google/research/publications/126226/",
+      "https://deepmind.google/research/publications/126936/",
+      "https://deepmind.google/research/publications/127036/",
+      "https://deepmind.google/research/publications/130468/",
+      "https://deepmind.google/research/publications/132991/",
+      "https://deepmind.google/research/publications/133302/",
+      "https://deepmind.google/research/publications/134306/",
+      "https://deepmind.google/research/publications/135718/",
+      "https://deepmind.google/research/publications/13609/",
+      "https://deepmind.google/research/publications/137741/",
+      "https://deepmind.google/research/publications/139455/",
+      "https://deepmind.google/research/publications/139779/",
+      "https://deepmind.google/research/publications/141313/",
+      "https://deepmind.google/research/publications/141785/",
+      "https://deepmind.google/research/publications/141788/",
+      "https://deepmind.google/research/publications/145314/",
+      "https://deepmind.google/research/publications/146950/",
+      "https://deepmind.google/research/publications/14720/",
+      "https://deepmind.google/research/publications/147939/",
+      "https://deepmind.google/research/publications/148040/",
+      "https://deepmind.google/research/publications/148243/",
+      "https://deepmind.google/research/publications/148245/",
+      "https://deepmind.google/research/publications/148850/",
+      "https://deepmind.google/research/publications/149262/",
+      "https://deepmind.google/research/publications/149959/",
+      "https://deepmind.google/research/publications/153799/",
+      "https://deepmind.google/research/publications/15530/",
+      "https://deepmind.google/research/publications/155313/",
+      "https://deepmind.google/research/publications/15533/",
+      "https://deepmind.google/research/publications/157741/",
+      "https://deepmind.google/research/publications/157938/",
+      "https://deepmind.google/research/publications/160567/",
+      "https://deepmind.google/research/publications/164806/",
+      "https://deepmind.google/research/publications/166018/",
+      "https://deepmind.google/research/publications/16942/",
+      "https://deepmind.google/research/publications/180362/",
+      "https://deepmind.google/research/publications/181976/",
+      "https://deepmind.google/research/publications/18457/",
+      "https://deepmind.google/research/publications/187733/",
+      "https://deepmind.google/research/publications/192581/",
+      "https://deepmind.google/research/publications/193694/",
+      "https://deepmind.google/research/publications/194199/",
+      "https://deepmind.google/research/publications/203190/",
+      "https://deepmind.google/research/publications/203490/",
+      "https://deepmind.google/research/publications/210560/",
+      "https://deepmind.google/research/publications/21083/",
+      "https://deepmind.google/research/publications/21589/",
+      "https://deepmind.google/research/publications/22295/",
+      "https://deepmind.google/research/publications/224297/",
+      "https://deepmind.google/research/publications/224397/",
+      "https://deepmind.google/research/publications/22497/",
+      "https://deepmind.google/research/publications/225507/",
+      "https://deepmind.google/research/publications/225819/",
+      "https://deepmind.google/research/publications/22598/",
+      "https://deepmind.google/research/publications/231466/",
+      "https://deepmind.google/research/publications/231971/",
+      "https://deepmind.google/research/publications/238239/",
+      "https://deepmind.google/research/publications/239142/",
+      "https://deepmind.google/research/publications/239849/",
+      "https://deepmind.google/research/publications/240658/",
+      "https://deepmind.google/research/publications/24720/",
+      "https://deepmind.google/research/publications/248131/",
+      "https://deepmind.google/research/publications/24820/",
+      "https://deepmind.google/research/publications/24821/",
+      "https://deepmind.google/research/publications/2504/",
+      "https://deepmind.google/research/publications/252981/",
+      "https://deepmind.google/research/publications/253391/",
+      "https://deepmind.google/research/publications/25628/",
+      "https://deepmind.google/research/publications/25830/",
+      "https://deepmind.google/research/publications/260459/",
+      "https://deepmind.google/research/publications/260960/",
+      "https://deepmind.google/research/publications/26234/",
+      "https://deepmind.google/research/publications/26336/",
+      "https://deepmind.google/research/publications/264392/",
+      "https://deepmind.google/research/publications/265605/",
+      "https://deepmind.google/research/publications/270149/",
+      "https://deepmind.google/research/publications/279443/",
+      "https://deepmind.google/research/publications/29062/",
+      "https://deepmind.google/research/publications/30578/",
+      "https://deepmind.google/research/publications/31284/",
+      "https://deepmind.google/research/publications/31486/",
+      "https://deepmind.google/research/publications/32193/",
+      "https://deepmind.google/research/publications/32195/",
+      "https://deepmind.google/research/publications/32698/",
+      "https://deepmind.google/research/publications/33304/",
+      "https://deepmind.google/research/publications/33405/",
+      "https://deepmind.google/research/publications/33708/",
+      "https://deepmind.google/research/publications/33709/",
+      "https://deepmind.google/research/publications/33809/",
+      "https://deepmind.google/research/publications/33910/",
+      "https://deepmind.google/research/publications/34011/",
+      "https://deepmind.google/research/publications/34213/",
+      "https://deepmind.google/research/publications/34416/",
+      "https://deepmind.google/research/publications/34617/",
+      "https://deepmind.google/research/publications/34719/",
+      "https://deepmind.google/research/publications/34920/",
+      "https://deepmind.google/research/publications/34921/",
+      "https://deepmind.google/research/publications/35122/",
+      "https://deepmind.google/research/publications/35223/",
+      "https://deepmind.google/research/publications/35526/",
+      "https://deepmind.google/research/publications/35829/",
+      "https://deepmind.google/research/publications/36940/",
+      "https://deepmind.google/research/publications/37041/",
+      "https://deepmind.google/research/publications/37648/",
+      "https://deepmind.google/research/publications/38759/",
+      "https://deepmind.google/research/publications/39768/",
+      "https://deepmind.google/research/publications/40173/",
+      "https://deepmind.google/research/publications/41182/",
+      "https://deepmind.google/research/publications/41485/",
+      "https://deepmind.google/research/publications/42394/",
+      "https://deepmind.google/research/publications/42395/",
+      "https://deepmind.google/research/publications/42697/",
+      "https://deepmind.google/research/publications/42798/",
+      "https://deepmind.google/research/publications/43202/",
+      "https://deepmind.google/research/publications/44213/",
+      "https://deepmind.google/research/publications/44214/",
+      "https://deepmind.google/research/publications/44717/",
+      "https://deepmind.google/research/publications/45020/",
+      "https://deepmind.google/research/publications/45424/",
+      "https://deepmind.google/research/publications/45425/",
+      "https://deepmind.google/research/publications/46131/",
+      "https://deepmind.google/research/publications/46840/",
+      "https://deepmind.google/research/publications/47444/",
+      "https://deepmind.google/research/publications/47545/",
+      "https://deepmind.google/research/publications/47848/",
+      "https://deepmind.google/research/publications/48050/",
+      "https://deepmind.google/research/publications/48151/",
+      "https://deepmind.google/research/publications/48252/",
+      "https://deepmind.google/research/publications/48253/",
+      "https://deepmind.google/research/publications/48254/",
+      "https://deepmind.google/research/publications/48455/",
+      "https://deepmind.google/research/publications/48555/",
+      "https://deepmind.google/research/publications/48657/",
+      "https://deepmind.google/research/publications/48757/",
+      "https://deepmind.google/research/publications/49061/",
+      "https://deepmind.google/research/publications/49566/",
+      "https://deepmind.google/research/publications/49666/",
+      "https://deepmind.google/research/publications/49667/",
+      "https://deepmind.google/research/publications/49869/",
+      "https://deepmind.google/research/publications/49871/",
+      "https://deepmind.google/research/publications/49969/",
+      "https://deepmind.google/research/publications/50070/",
+      "https://deepmind.google/research/publications/50273/",
+      "https://deepmind.google/research/publications/50274/",
+      "https://deepmind.google/research/publications/50474/",
+      "https://deepmind.google/research/publications/50575/",
+      "https://deepmind.google/research/publications/50878/",
+      "https://deepmind.google/research/publications/50879/",
+      "https://deepmind.google/research/publications/51081/",
+      "https://deepmind.google/research/publications/51282/",
+      "https://deepmind.google/research/publications/51283/",
+      "https://deepmind.google/research/publications/52090/",
+      "https://deepmind.google/research/publications/52797/",
+      "https://deepmind.google/research/publications/53605/",
+      "https://deepmind.google/research/publications/54918/",
+      "https://deepmind.google/research/publications/5630/",
+      "https://deepmind.google/research/publications/5642/",
+      "https://deepmind.google/research/publications/56635/",
+      "https://deepmind.google/research/publications/57039/",
+      "https://deepmind.google/research/publications/57746/",
+      "https://deepmind.google/research/publications/58352/",
+      "https://deepmind.google/research/publications/59160/",
+      "https://deepmind.google/research/publications/60474/",
+      "https://deepmind.google/research/publications/60675/",
+      "https://deepmind.google/research/publications/60877/",
+      "https://deepmind.google/research/publications/61180/",
+      "https://deepmind.google/research/publications/61281/",
+      "https://deepmind.google/research/publications/61382/",
+      "https://deepmind.google/research/publications/62998/",
+      "https://deepmind.google/research/publications/63200/",
+      "https://deepmind.google/research/publications/63604/",
+      "https://deepmind.google/research/publications/63605/",
+      "https://deepmind.google/research/publications/63806/",
+      "https://deepmind.google/research/publications/63907/",
+      "https://deepmind.google/research/publications/64513/",
+      "https://deepmind.google/research/publications/64717/",
+      "https://deepmind.google/research/publications/64816/",
+      "https://deepmind.google/research/publications/65220/",
+      "https://deepmind.google/research/publications/65827/",
+      "https://deepmind.google/research/publications/66535/",
+      "https://deepmind.google/research/publications/66937/",
+      "https://deepmind.google/research/publications/66938/",
+      "https://deepmind.google/research/publications/67342/",
+      "https://deepmind.google/research/publications/67846/",
+      "https://deepmind.google/research/publications/68048/",
+      "https://deepmind.google/research/publications/68149/",
+      "https://deepmind.google/research/publications/68553/",
+      "https://deepmind.google/research/publications/70169/",
+      "https://deepmind.google/research/publications/70372/",
+      "https://deepmind.google/research/publications/70876/",
+      "https://deepmind.google/research/publications/72495/",
+      "https://deepmind.google/research/publications/73001/",
+      "https://deepmind.google/research/publications/73709/",
+      "https://deepmind.google/research/publications/74007/",
+      "https://deepmind.google/research/publications/74310/",
+      "https://deepmind.google/research/publications/74917/",
+      "https://deepmind.google/research/publications/75421/",
+      "https://deepmind.google/research/publications/75635/",
+      "https://deepmind.google/research/publications/77240/",
+      "https://deepmind.google/research/publications/77643/",
+      "https://deepmind.google/research/publications/77946/",
+      "https://deepmind.google/research/publications/78149/",
+      "https://deepmind.google/research/publications/78150/",
+      "https://deepmind.google/research/publications/78451/",
+      "https://deepmind.google/research/publications/78755/",
+      "https://deepmind.google/research/publications/79057/",
+      "https://deepmind.google/research/publications/79663/",
+      "https://deepmind.google/research/publications/81077/",
+      "https://deepmind.google/research/publications/81986/",
+      "https://deepmind.google/research/publications/81988/",
+      "https://deepmind.google/research/publications/82087/",
+      "https://deepmind.google/research/publications/82491/",
+      "https://deepmind.google/research/publications/82492/",
+      "https://deepmind.google/research/publications/82494/",
+      "https://deepmind.google/research/publications/8258/",
+      "https://deepmind.google/research/publications/82693/",
+      "https://deepmind.google/research/publications/82794/",
+      "https://deepmind.google/research/publications/83299/",
+      "https://deepmind.google/research/publications/83400/",
+      "https://deepmind.google/research/publications/83506/",
+      "https://deepmind.google/research/publications/84309/",
+      "https://deepmind.google/research/publications/84915/",
+      "https://deepmind.google/research/publications/85420/",
+      "https://deepmind.google/research/publications/85521/",
+      "https://deepmind.google/research/publications/87645/",
+      "https://deepmind.google/research/publications/88147/",
+      "https://deepmind.google/research/publications/88248/",
+      "https://deepmind.google/research/publications/88349/",
+      "https://deepmind.google/research/publications/88551/",
+      "https://deepmind.google/research/publications/90066/",
+      "https://deepmind.google/research/publications/90369/",
+      "https://deepmind.google/research/publications/90773/",
+      "https://deepmind.google/research/publications/92499/",
+      "https://deepmind.google/research/publications/9266/",
+      "https://deepmind.google/research/publications/92798/",
+      "https://deepmind.google/research/publications/93097/",
+      "https://deepmind.google/research/publications/94006/",
+      "https://deepmind.google/research/publications/98247/"
+    ],
+    "current": [
+      "https://deepmind.google/research/publications/101479/",
+      "https://deepmind.google/research/publications/102792/",
+      "https://deepmind.google/research/publications/105317/",
+      "https://deepmind.google/research/publications/106025/",
+      "https://deepmind.google/research/publications/106327/",
+      "https://deepmind.google/research/publications/107338/",
+      "https://deepmind.google/research/publications/107741/",
+      "https://deepmind.google/research/publications/108347/",
+      "https://deepmind.google/research/publications/108549/",
+      "https://deepmind.google/research/publications/111579/",
+      "https://deepmind.google/research/publications/112791/",
+      "https://deepmind.google/research/publications/114003/",
+      "https://deepmind.google/research/publications/117639/",
+      "https://deepmind.google/research/publications/118251/",
+      "https://deepmind.google/research/publications/118955/",
+      "https://deepmind.google/research/publications/120972/",
+      "https://deepmind.google/research/publications/121073/",
+      "https://deepmind.google/research/publications/121578/",
+      "https://deepmind.google/research/publications/121982/",
+      "https://deepmind.google/research/publications/121987/",
+      "https://deepmind.google/research/publications/122088/",
+      "https://deepmind.google/research/publications/122089/",
+      "https://deepmind.google/research/publications/122290/",
+      "https://deepmind.google/research/publications/122292/",
+      "https://deepmind.google/research/publications/122391/",
+      "https://deepmind.google/research/publications/122591/",
+      "https://deepmind.google/research/publications/122892/",
+      "https://deepmind.google/research/publications/124002/",
+      "https://deepmind.google/research/publications/126226/",
+      "https://deepmind.google/research/publications/126936/",
+      "https://deepmind.google/research/publications/127036/",
+      "https://deepmind.google/research/publications/130468/",
+      "https://deepmind.google/research/publications/132991/",
+      "https://deepmind.google/research/publications/133302/",
+      "https://deepmind.google/research/publications/134306/",
+      "https://deepmind.google/research/publications/135718/",
+      "https://deepmind.google/research/publications/13609/",
+      "https://deepmind.google/research/publications/137741/",
+      "https://deepmind.google/research/publications/139455/",
+      "https://deepmind.google/research/publications/139779/",
+      "https://deepmind.google/research/publications/141313/",
+      "https://deepmind.google/research/publications/141785/",
+      "https://deepmind.google/research/publications/141788/",
+      "https://deepmind.google/research/publications/145314/",
+      "https://deepmind.google/research/publications/146950/",
+      "https://deepmind.google/research/publications/14720/",
+      "https://deepmind.google/research/publications/147939/",
+      "https://deepmind.google/research/publications/148040/",
+      "https://deepmind.google/research/publications/148243/",
+      "https://deepmind.google/research/publications/148245/",
+      "https://deepmind.google/research/publications/148850/",
+      "https://deepmind.google/research/publications/149262/",
+      "https://deepmind.google/research/publications/149959/",
+      "https://deepmind.google/research/publications/153799/",
+      "https://deepmind.google/research/publications/15530/",
+      "https://deepmind.google/research/publications/155313/",
+      "https://deepmind.google/research/publications/15533/",
+      "https://deepmind.google/research/publications/157741/",
+      "https://deepmind.google/research/publications/157938/",
+      "https://deepmind.google/research/publications/160567/",
+      "https://deepmind.google/research/publications/164806/",
+      "https://deepmind.google/research/publications/166018/",
+      "https://deepmind.google/research/publications/16942/",
+      "https://deepmind.google/research/publications/180362/",
+      "https://deepmind.google/research/publications/181976/",
+      "https://deepmind.google/research/publications/18457/",
+      "https://deepmind.google/research/publications/187733/",
+      "https://deepmind.google/research/publications/192581/",
+      "https://deepmind.google/research/publications/193694/",
+      "https://deepmind.google/research/publications/194199/",
+      "https://deepmind.google/research/publications/203190/",
+      "https://deepmind.google/research/publications/203490/",
+      "https://deepmind.google/research/publications/210560/",
+      "https://deepmind.google/research/publications/21083/",
+      "https://deepmind.google/research/publications/21589/",
+      "https://deepmind.google/research/publications/22295/",
+      "https://deepmind.google/research/publications/224297/",
+      "https://deepmind.google/research/publications/224397/",
+      "https://deepmind.google/research/publications/22497/",
+      "https://deepmind.google/research/publications/225507/",
+      "https://deepmind.google/research/publications/225819/",
+      "https://deepmind.google/research/publications/22598/",
+      "https://deepmind.google/research/publications/231466/",
+      "https://deepmind.google/research/publications/231971/",
+      "https://deepmind.google/research/publications/238239/",
+      "https://deepmind.google/research/publications/239142/",
+      "https://deepmind.google/research/publications/239849/",
+      "https://deepmind.google/research/publications/240658/",
+      "https://deepmind.google/research/publications/24720/",
+      "https://deepmind.google/research/publications/248131/",
+      "https://deepmind.google/research/publications/24820/",
+      "https://deepmind.google/research/publications/24821/",
+      "https://deepmind.google/research/publications/249748/",
+      "https://deepmind.google/research/publications/2504/",
+      "https://deepmind.google/research/publications/250558/",
+      "https://deepmind.google/research/publications/252981/",
+      "https://deepmind.google/research/publications/253391/",
+      "https://deepmind.google/research/publications/25628/",
+      "https://deepmind.google/research/publications/25830/",
+      "https://deepmind.google/research/publications/260459/",
+      "https://deepmind.google/research/publications/260960/",
+      "https://deepmind.google/research/publications/26234/",
+      "https://deepmind.google/research/publications/26336/",
+      "https://deepmind.google/research/publications/264392/",
+      "https://deepmind.google/research/publications/265605/",
+      "https://deepmind.google/research/publications/270149/",
+      "https://deepmind.google/research/publications/270151/",
+      "https://deepmind.google/research/publications/275202/",
+      "https://deepmind.google/research/publications/279138/",
+      "https://deepmind.google/research/publications/279443/",
+      "https://deepmind.google/research/publications/285811/",
+      "https://deepmind.google/research/publications/29062/",
+      "https://deepmind.google/research/publications/30578/",
+      "https://deepmind.google/research/publications/31284/",
+      "https://deepmind.google/research/publications/31486/",
+      "https://deepmind.google/research/publications/32193/",
+      "https://deepmind.google/research/publications/32195/",
+      "https://deepmind.google/research/publications/32698/",
+      "https://deepmind.google/research/publications/33304/",
+      "https://deepmind.google/research/publications/33405/",
+      "https://deepmind.google/research/publications/33708/",
+      "https://deepmind.google/research/publications/33709/",
+      "https://deepmind.google/research/publications/33809/",
+      "https://deepmind.google/research/publications/33910/",
+      "https://deepmind.google/research/publications/34011/",
+      "https://deepmind.google/research/publications/34213/",
+      "https://deepmind.google/research/publications/34416/",
+      "https://deepmind.google/research/publications/34617/",
+      "https://deepmind.google/research/publications/34719/",
+      "https://deepmind.google/research/publications/34920/",
+      "https://deepmind.google/research/publications/34921/",
+      "https://deepmind.google/research/publications/35122/",
+      "https://deepmind.google/research/publications/35223/",
+      "https://deepmind.google/research/publications/35526/",
+      "https://deepmind.google/research/publications/35829/",
+      "https://deepmind.google/research/publications/36940/",
+      "https://deepmind.google/research/publications/37041/",
+      "https://deepmind.google/research/publications/37648/",
+      "https://deepmind.google/research/publications/38759/",
+      "https://deepmind.google/research/publications/39768/",
+      "https://deepmind.google/research/publications/40173/",
+      "https://deepmind.google/research/publications/41182/",
+      "https://deepmind.google/research/publications/41485/",
+      "https://deepmind.google/research/publications/42394/",
+      "https://deepmind.google/research/publications/42395/",
+      "https://deepmind.google/research/publications/42697/",
+      "https://deepmind.google/research/publications/43000/",
+      "https://deepmind.google/research/publications/43202/",
+      "https://deepmind.google/research/publications/44213/",
+      "https://deepmind.google/research/publications/44214/",
+      "https://deepmind.google/research/publications/44717/",
+      "https://deepmind.google/research/publications/45020/",
+      "https://deepmind.google/research/publications/45424/",
+      "https://deepmind.google/research/publications/45425/",
+      "https://deepmind.google/research/publications/46131/",
+      "https://deepmind.google/research/publications/46840/",
+      "https://deepmind.google/research/publications/47444/",
+      "https://deepmind.google/research/publications/47545/",
+      "https://deepmind.google/research/publications/47848/",
+      "https://deepmind.google/research/publications/48050/",
+      "https://deepmind.google/research/publications/48151/",
+      "https://deepmind.google/research/publications/48252/",
+      "https://deepmind.google/research/publications/48253/",
+      "https://deepmind.google/research/publications/48254/",
+      "https://deepmind.google/research/publications/48455/",
+      "https://deepmind.google/research/publications/48555/",
+      "https://deepmind.google/research/publications/48657/",
+      "https://deepmind.google/research/publications/48757/",
+      "https://deepmind.google/research/publications/49061/",
+      "https://deepmind.google/research/publications/49566/",
+      "https://deepmind.google/research/publications/49666/",
+      "https://deepmind.google/research/publications/49667/",
+      "https://deepmind.google/research/publications/49869/",
+      "https://deepmind.google/research/publications/49871/",
+      "https://deepmind.google/research/publications/49969/",
+      "https://deepmind.google/research/publications/50070/",
+      "https://deepmind.google/research/publications/50274/",
+      "https://deepmind.google/research/publications/50474/",
+      "https://deepmind.google/research/publications/50575/",
+      "https://deepmind.google/research/publications/50878/",
+      "https://deepmind.google/research/publications/50879/",
+      "https://deepmind.google/research/publications/51081/",
+      "https://deepmind.google/research/publications/51282/",
+      "https://deepmind.google/research/publications/51283/",
+      "https://deepmind.google/research/publications/52090/",
+      "https://deepmind.google/research/publications/52797/",
+      "https://deepmind.google/research/publications/53605/",
+      "https://deepmind.google/research/publications/54918/",
+      "https://deepmind.google/research/publications/5630/",
+      "https://deepmind.google/research/publications/5642/",
+      "https://deepmind.google/research/publications/56635/",
+      "https://deepmind.google/research/publications/57039/",
+      "https://deepmind.google/research/publications/57746/",
+      "https://deepmind.google/research/publications/58352/",
+      "https://deepmind.google/research/publications/59160/",
+      "https://deepmind.google/research/publications/60474/",
+      "https://deepmind.google/research/publications/60675/",
+      "https://deepmind.google/research/publications/60877/",
+      "https://deepmind.google/research/publications/61180/",
+      "https://deepmind.google/research/publications/61281/",
+      "https://deepmind.google/research/publications/61382/",
+      "https://deepmind.google/research/publications/62998/",
+      "https://deepmind.google/research/publications/63200/",
+      "https://deepmind.google/research/publications/63604/",
+      "https://deepmind.google/research/publications/63605/",
+      "https://deepmind.google/research/publications/63806/",
+      "https://deepmind.google/research/publications/63907/",
+      "https://deepmind.google/research/publications/64513/",
+      "https://deepmind.google/research/publications/64717/",
+      "https://deepmind.google/research/publications/64816/",
+      "https://deepmind.google/research/publications/65220/",
+      "https://deepmind.google/research/publications/65827/",
+      "https://deepmind.google/research/publications/66535/",
+      "https://deepmind.google/research/publications/66937/",
+      "https://deepmind.google/research/publications/66938/",
+      "https://deepmind.google/research/publications/67342/",
+      "https://deepmind.google/research/publications/67846/",
+      "https://deepmind.google/research/publications/68048/",
+      "https://deepmind.google/research/publications/68149/",
+      "https://deepmind.google/research/publications/68553/",
+      "https://deepmind.google/research/publications/70169/",
+      "https://deepmind.google/research/publications/70372/",
+      "https://deepmind.google/research/publications/70876/",
+      "https://deepmind.google/research/publications/72495/",
+      "https://deepmind.google/research/publications/73001/",
+      "https://deepmind.google/research/publications/73709/",
+      "https://deepmind.google/research/publications/74007/",
+      "https://deepmind.google/research/publications/74310/",
+      "https://deepmind.google/research/publications/74917/",
+      "https://deepmind.google/research/publications/75421/",
+      "https://deepmind.google/research/publications/75635/",
+      "https://deepmind.google/research/publications/77240/",
+      "https://deepmind.google/research/publications/77643/",
+      "https://deepmind.google/research/publications/77946/",
+      "https://deepmind.google/research/publications/78149/",
+      "https://deepmind.google/research/publications/78150/",
+      "https://deepmind.google/research/publications/78451/",
+      "https://deepmind.google/research/publications/78755/",
+      "https://deepmind.google/research/publications/79057/",
+      "https://deepmind.google/research/publications/79663/",
+      "https://deepmind.google/research/publications/81077/",
+      "https://deepmind.google/research/publications/81986/",
+      "https://deepmind.google/research/publications/81988/",
+      "https://deepmind.google/research/publications/82087/",
+      "https://deepmind.google/research/publications/82491/",
+      "https://deepmind.google/research/publications/82492/",
+      "https://deepmind.google/research/publications/82494/",
+      "https://deepmind.google/research/publications/8258/",
+      "https://deepmind.google/research/publications/82693/",
+      "https://deepmind.google/research/publications/82794/",
+      "https://deepmind.google/research/publications/83299/",
+      "https://deepmind.google/research/publications/83400/",
+      "https://deepmind.google/research/publications/83506/",
+      "https://deepmind.google/research/publications/84309/",
+      "https://deepmind.google/research/publications/84915/",
+      "https://deepmind.google/research/publications/85420/",
+      "https://deepmind.google/research/publications/85521/",
+      "https://deepmind.google/research/publications/87645/",
+      "https://deepmind.google/research/publications/88147/",
+      "https://deepmind.google/research/publications/88248/",
+      "https://deepmind.google/research/publications/88349/",
+      "https://deepmind.google/research/publications/88551/",
+      "https://deepmind.google/research/publications/90066/",
+      "https://deepmind.google/research/publications/90369/",
+      "https://deepmind.google/research/publications/90773/",
+      "https://deepmind.google/research/publications/92499/",
+      "https://deepmind.google/research/publications/9266/",
+      "https://deepmind.google/research/publications/92798/",
+      "https://deepmind.google/research/publications/93097/",
+      "https://deepmind.google/research/publications/94006/",
+      "https://deepmind.google/research/publications/98247/"
+    ],
+    "added": [
+      "https://deepmind.google/research/publications/249748/",
+      "https://deepmind.google/research/publications/250558/",
+      "https://deepmind.google/research/publications/270151/",
+      "https://deepmind.google/research/publications/275202/",
+      "https://deepmind.google/research/publications/279138/",
+      "https://deepmind.google/research/publications/285811/",
+      "https://deepmind.google/research/publications/43000/"
+    ],
+    "unobserved": [
+      "https://deepmind.google/research/publications/42798/",
+      "https://deepmind.google/research/publications/50273/"
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://deepmind.google/research/publications/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T10:08:17.087685+00:00",
+      "sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+      "bytes": 143412,
+      "capture": "6fd8482399ae6f625b52.html",
+      "decoded_sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 117
+    },
+    {
+      "url": "https://deepmind.google/blog/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T10:08:17.579653+00:00",
+      "sha256": "26b57535765d3df125693882dd1094913495cd5562630f9886391ef8b0e4b326",
+      "bytes": 189106,
+      "capture": "dd5d9b8662f33e9fcdfb.html",
+      "decoded_sha256": "26b57535765d3df125693882dd1094913495cd5562630f9886391ef8b0e4b326",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 112
+    },
+    {
+      "url": "https://deepmind.google/research/publications/?page=2",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:26:36.112740+00:00",
+      "sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+      "bytes": 143412,
+      "capture": "504dd80aa39944259041.html",
+      "decoded_sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 117
+    },
+    {
+      "url": "https://deepmind.google/research/publications/?page=10",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:26:37.253839+00:00",
+      "sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+      "bytes": 143412,
+      "capture": "1a0a4e4bf41475859698.html",
+      "decoded_sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 117
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/2/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:00.414549+00:00",
+      "sha256": "37ee86ab8e0b1e4cdbc7ec25eaa2d63f191970d2c946a6ab76918b9a96389c99",
+      "bytes": 143863,
+      "capture": "60329f5a6f400e2ce1e8.html",
+      "decoded_sha256": "37ee86ab8e0b1e4cdbc7ec25eaa2d63f191970d2c946a6ab76918b9a96389c99",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 116
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/3/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:01.346973+00:00",
+      "sha256": "c2fea1b40b0d997f124e90ff0d88e92bdab4aa590b192ca5826a651c024e4840",
+      "bytes": 143466,
+      "capture": "3ce2ccb4abab524c5046.html",
+      "decoded_sha256": "c2fea1b40b0d997f124e90ff0d88e92bdab4aa590b192ca5826a651c024e4840",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 117
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/4/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:01.357226+00:00",
+      "sha256": "e5b75e3470ce182faf949ceb67a9f96238d8466b0bbae0ed850988c02f0aab6c",
+      "bytes": 143684,
+      "capture": "96c578631459325d470e.html",
+      "decoded_sha256": "e5b75e3470ce182faf949ceb67a9f96238d8466b0bbae0ed850988c02f0aab6c",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 118
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/5/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:01.297036+00:00",
+      "sha256": "eed749b71bfad81e9a1a8d200185970ad11b3b95e171eb5ee0c6fe9b26fa9bae",
+      "bytes": 143215,
+      "capture": "9411387bafb1c777b1cb.html",
+      "decoded_sha256": "eed749b71bfad81e9a1a8d200185970ad11b3b95e171eb5ee0c6fe9b26fa9bae",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 118
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/6/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:01.587402+00:00",
+      "sha256": "891a86d3248d969701f532b0636fe0643ff3097e5f4e4ad17775c86b64e946b7",
+      "bytes": 143614,
+      "capture": "f8b3d10b4a2a2ad9d58c.html",
+      "decoded_sha256": "891a86d3248d969701f532b0636fe0643ff3097e5f4e4ad17775c86b64e946b7",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 118
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/7/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:02.411143+00:00",
+      "sha256": "83c3dbc3a1d178eb5bc64702d9bcf4dcea5d7955a0f9c45eed2d27f146c658ba",
+      "bytes": 143581,
+      "capture": "9afe87c7f275a89f5536.html",
+      "decoded_sha256": "83c3dbc3a1d178eb5bc64702d9bcf4dcea5d7955a0f9c45eed2d27f146c658ba",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 118
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/8/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:02.520232+00:00",
+      "sha256": "4ee232bc57825bd530edd6b6d1bc483bcc6ad375bc76aeaebffeae830ee50a55",
+      "bytes": 143461,
+      "capture": "d61173bf2fd8e804eda3.html",
+      "decoded_sha256": "4ee232bc57825bd530edd6b6d1bc483bcc6ad375bc76aeaebffeae830ee50a55",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 117
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/9/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:02.493882+00:00",
+      "sha256": "4c93c196c1c89237353dbb293ec1b991218a37b017b999b25537e11fdb94ae5e",
+      "bytes": 143197,
+      "capture": "4a74a8018eee700cb22c.html",
+      "decoded_sha256": "4c93c196c1c89237353dbb293ec1b991218a37b017b999b25537e11fdb94ae5e",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 116
+    },
+    {
+      "url": "https://deepmind.google/research/publications/page/10/",
+      "http_status": 200,
+      "retrieved_at": "2026-12-18T11:27:02.630863+00:00",
+      "sha256": "24183c681a24a02e7b4bdd8852f58e9c7314f0cdee83a950c4de47b33ea87f86",
+      "bytes": 125109,
+      "capture": "57cf89c6f44e4a5483d4.html",
+      "decoded_sha256": "24183c681a24a02e7b4bdd8852f58e9c7314f0cdee83a950c4de47b33ea87f86",
+      "transport_gzip_decoded": false,
+      "parse_complete": true,
+      "observed_link_count": 89
+    }
+  ],
+  "records": [
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "title": "Finding faster quantum algorithms with agents and formal verification",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:25.134220+00:00",
+        "sha256": "f39ce668c2e6f4c7668e25666e8250dca33ca5a74905bc3dc363df250d91d1a6",
+        "bytes": 149293,
+        "capture": "3ffa5c39e01e3431aafb.html",
+        "decoded_sha256": "f39ce668c2e6f4c7668e25666e8250dca33ca5a74905bc3dc363df250d91d1a6",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 93
+      },
+      "review_status": "known",
+      "reason": "已对照正式目录或历史终态，官方博客不重复计新论文。",
+      "arxiv_ids": [
+        "2611.09822"
+      ],
+      "catalog_or_prior_reference": "verified-quantum-wiki",
+      "fulltext_review_completed": false,
+      "observed_source_published": "2026-11-23"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+      "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:25.228555+00:00",
+        "sha256": "66de91325a044d461fe518b40e724ebac2c1cfffc727ae4fd2de7f626a0ab1b1",
+        "bytes": 193734,
+        "capture": "10ef75306f1db512480f.html",
+        "decoded_sha256": "66de91325a044d461fe518b40e724ebac2c1cfffc727ae4fd2de7f626a0ab1b1",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 101
+      },
+      "review_status": "out_of_scope",
+      "reason": "质谱分子解析 skill 产品工作流，化学专域。",
+      "fulltext_review_completed": false,
+      "observed_source_published": "2026-11-25"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:24.253240+00:00",
+        "sha256": "a447d5fa1619ce9abdd69dfb1477c6935aafbbcc18478447266f5da0fbb7ed2a",
+        "bytes": 176692,
+        "capture": "8865f1872d6a4d13141e.html",
+        "decoded_sha256": "a447d5fa1619ce9abdd69dfb1477c6935aafbbcc18478447266f5da0fbb7ed2a",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 98
+      },
+      "review_status": "known",
+      "reason": "已对照正式目录或历史终态，官方博客不重复计新论文。",
+      "arxiv_ids": [],
+      "catalog_or_prior_reference": "agent-research:scientific-dataset-curation / citation-antigravity",
+      "fulltext_review_completed": false,
+      "observed_source_published": "2026-12-01"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+      "title": "Speeding up planning decisions with AI",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:26.294431+00:00",
+        "sha256": "0d142ca1b67f9ce506fe3fef7ed3c2f676699d0521b46e47796fdb981c5b5e51",
+        "bytes": 146804,
+        "capture": "1b296d8bb115085d301f.html",
+        "decoded_sha256": "0d142ca1b67f9ce506fe3fef7ed3c2f676699d0521b46e47796fdb981c5b5e51",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 91
+      },
+      "review_status": "historical",
+      "reason": "官网详情明示窗口前日期；仅关闭本窗口身份/日期范围。",
+      "arxiv_ids": [],
+      "fulltext_review_completed": false,
+      "date_evidence": [
+        {
+          "date": "2026-10-31",
+          "url": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+          "kind": "dated official source or fixed arXiv metadata"
+        }
+      ],
+      "observed_source_published": "2026-10-31"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/249748/",
+      "title": "AutoHoney: Automating, Deploying and Evaluating Scheming Honeypots Across Production Codebases",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/249748/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:25.571948+00:00",
+        "sha256": "6d65f3bdfc53ba8a4198493623c215d9ebbd937b54c3708269cf177cb4dbe22a",
+        "bytes": 135760,
+        "capture": "186b2bb947994a9041c6.html",
+        "decoded_sha256": "6d65f3bdfc53ba8a4198493623c215d9ebbd937b54c3708269cf177cb4dbe22a",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 88
+      },
+      "review_status": "historical",
+      "reason": "官网详情明示窗口前日期；仅关闭本窗口身份/日期范围。",
+      "arxiv_ids": [],
+      "fulltext_review_completed": false,
+      "date_evidence": [
+        {
+          "date": "2026-11-15",
+          "url": "https://deepmind.google/research/publications/249748/",
+          "kind": "dated official source or fixed arXiv metadata"
+        }
+      ],
+      "observed_source_published": "2026-11-15"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/270151/",
+      "title": "WeatherNext 3: Increasing resolution and performance of global weather models with raw observations",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/270151/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:27.251257+00:00",
+        "sha256": "51471619868d5a5e0825d067d578a4bc666c1df2a4fde120b17dd297b4245960",
+        "bytes": 136393,
+        "capture": "aff8e4f451cbbd6fe5f5.html",
+        "decoded_sha256": "51471619868d5a5e0825d067d578a4bc666c1df2a4fde120b17dd297b4245960",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 89
+      },
+      "review_status": "historical",
+      "reason": "官网详情明示窗口前日期；仅关闭本窗口身份/日期范围。",
+      "arxiv_ids": [
+        "2609.03582"
+      ],
+      "fulltext_review_completed": false,
+      "date_evidence": [
+        {
+          "date": "2026-09-03",
+          "url": "https://deepmind.google/research/publications/270151/",
+          "kind": "dated official source or fixed arXiv metadata"
+        }
+      ],
+      "observed_source_published": "2026-09-03"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/275202/",
+      "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/275202/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:27.380554+00:00",
+        "sha256": "e7e5eefa7e91869f122b0ed0f00780a9869a2a4171238510c16c5c36e0129304",
+        "bytes": 136320,
+        "capture": "7c05352e62963b87690d.html",
+        "decoded_sha256": "e7e5eefa7e91869f122b0ed0f00780a9869a2a4171238510c16c5c36e0129304",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 88
+      },
+      "review_status": "known",
+      "reason": "固定论文身份与同 revision 目录/已审终态对账；此次目录或仓库事件不重复实现。",
+      "arxiv_ids": [
+        "2612.08376"
+      ],
+      "catalog_or_prior_reference": null,
+      "fulltext_review_completed": false,
+      "observed_source_published": "2026-12-04"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/279138/",
+      "title": "PARDIG: Global Precipitation Estimates Learned from1 Sparse Satellite Observations",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/279138/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:26.650857+00:00",
+        "sha256": "db521b2829c1d34d63863d8d871b981bb11c8247693948dc2c77cf6c9908c062",
+        "bytes": 136711,
+        "capture": "31eba577b450ff14d03c.html",
+        "decoded_sha256": "db521b2829c1d34d63863d8d871b981bb11c8247693948dc2c77cf6c9908c062",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 89
+      },
+      "review_status": "historical",
+      "reason": "官网详情明示窗口前日期；仅关闭本窗口身份/日期范围。",
+      "arxiv_ids": [
+        "2611.13941"
+      ],
+      "fulltext_review_completed": false,
+      "date_evidence": [
+        {
+          "date": "2026-11-10",
+          "url": "https://deepmind.google/research/publications/279138/",
+          "kind": "dated official source or fixed arXiv metadata"
+        }
+      ],
+      "observed_source_published": "2026-11-10"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/285811/",
+      "title": "Video models are in-context learners",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/285811/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:13:27.458496+00:00",
+        "sha256": "88b70ed59522acc3d5f3d255b12c03e5b98217f8ed528597eb5e5bfd907efcc9",
+        "bytes": 133358,
+        "capture": "29a5b1823b67ad789be9.html",
+        "decoded_sha256": "88b70ed59522acc3d5f3d255b12c03e5b98217f8ed528597eb5e5bfd907efcc9",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 89
+      },
+      "review_status": "known",
+      "reason": "固定论文身份与同 revision 目录/已审终态对账；此次目录或仓库事件不重复实现。",
+      "arxiv_ids": [
+        "2611.40122"
+      ],
+      "catalog_or_prior_reference": null,
+      "fulltext_review_completed": false,
+      "observed_source_published": "2026-11-29"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/250558/",
+      "title": "Reasoning or Rationalization? Moral Robustness as a Frontier for Non-Verifiable Reasoning in LLMs",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/250558/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T11:29:40.064004+00:00",
+        "sha256": "d9fdbe93f52b044bdb59ead1290915bb583127b29b48b8b5797eeaf614b4c20a",
+        "bytes": 136299,
+        "capture": "77c229b6da12171809b0.html",
+        "decoded_sha256": "d9fdbe93f52b044bdb59ead1290915bb583127b29b48b8b5797eeaf614b4c20a",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 89
+      },
+      "review_status": "reviewed",
+      "id": "2606.12731",
+      "arxiv_ids": [
+        "2606.12731"
+      ],
+      "reason": "§4.4 的十个目标模型和多轮道德推理反方生成（Gemini 等），另有多闭源评判调用；需完整样本及对话测量，不把通用统计代作道德推理。 成本过高，不复现（审查 DONE）。",
+      "fulltext_review_completed": true,
+      "primary_review_artifact": "research-audits/nov16-dec18-review-closure/paper-register.json",
+      "observed_source_published": "2026-06-10"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://deepmind.google/research/publications/43000/",
+      "title": "Teach LLMs to Phish: Stealing Private Information from Language Models",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://deepmind.google/research/publications/43000/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T11:29:39.009064+00:00",
+        "sha256": "b0181c5f82f8fbc5163d4f3f9db61917219109365548625c0f5923c0b75c508c",
+        "bytes": 131585,
+        "capture": "d0b448e9caa67ce26d44.html",
+        "decoded_sha256": "b0181c5f82f8fbc5163d4f3f9db61917219109365548625c0f5923c0b75c508c",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 89
+      },
+      "review_status": "historical",
+      "reason": "官网详情明示窗口前日期；仅关闭本窗口身份/日期范围。",
+      "arxiv_ids": [],
+      "fulltext_review_completed": false,
+      "date_evidence": [
+        {
+          "date": "2024-05-07",
+          "url": "https://deepmind.google/research/publications/43000/",
+          "kind": "dated official source or fixed arXiv metadata"
+        }
+      ],
+      "observed_source_published": "2024-05-07"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/MultiVerse",
+      "title": "google-deepmind/MultiVerse",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/MultiVerse",
+        "description": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+        "created_at": "2026-11-15T18:39:49Z",
+        "pushed_at": "2026-12-01T00:26:37Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/MultiVerse",
+        "url": "https://github.com/google-deepmind/MultiVerse",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-15T18:39:49Z",
+        "pushed_at": "2026-12-01T00:26:37Z",
+        "read_at": "2026-12-18T10:14:53.437325+00:00",
+        "status": "captured",
+        "readme_blob_sha": "7d254ed722406f0b8dc2921b8474724888f7ba30",
+        "source_url": "https://github.com/google-deepmind/MultiVerse/blob/main/README.md",
+        "sha256": "6dd3d49213f254f2b7a93115bc7185512ebff9158867c9b497daa501bb7d03aa",
+        "bytes": 51699,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--MultiVerse.md",
+        "arxiv_id_mentions": [
+          "2611.37957"
+        ]
+      },
+      "review_status": "known",
+      "reason": "固定论文身份与同 revision 目录/已审终态对账；此次目录或仓库事件不重复实现。",
+      "arxiv_ids": [
+        "2611.37957"
+      ],
+      "catalog_or_prior_reference": null,
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/acme",
+      "title": "google-deepmind/acme",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/acme",
+        "description": "A library of reinforcement learning components and agents",
+        "created_at": "2020-05-01T09:18:12Z",
+        "pushed_at": "2026-12-11T20:22:47Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/acme",
+        "url": "https://github.com/google-deepmind/acme",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2020-05-01T09:18:12Z",
+        "pushed_at": "2026-12-11T20:22:47Z",
+        "read_at": "2026-12-18T10:14:53.390768+00:00",
+        "status": "captured",
+        "readme_blob_sha": "fc3cc4aa01ca20a545c96ce973baf4e3f3e233af",
+        "source_url": "https://github.com/google-deepmind/acme/blob/master/README.md",
+        "sha256": "0c9f5a582fa50f3a19777661d6411fea6afc9b42c08cfe3f41ff42180733e3f4",
+        "bytes": 5476,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--acme.md",
+        "arxiv_id_mentions": [
+          "2006.00979"
+        ]
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/agentic_ecology",
+      "title": "google-deepmind/agentic_ecology",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/agentic_ecology",
+        "description": null,
+        "created_at": "2026-08-26T13:16:25Z",
+        "pushed_at": "2026-12-07T20:35:59Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/aloha_sim",
+      "title": "google-deepmind/aloha_sim",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/aloha_sim",
+        "description": "A collection of tabletop tasks in Mujoco",
+        "created_at": "2025-06-14T09:29:05Z",
+        "pushed_at": "2026-12-08T09:04:16Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/alphafold3",
+      "title": "google-deepmind/alphafold3",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/alphafold3",
+        "description": "AlphaFold 3 inference pipeline.",
+        "created_at": "2024-11-11T10:38:11Z",
+        "pushed_at": "2026-12-10T17:07:46Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/alphagenome",
+      "title": "google-deepmind/alphagenome",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/alphagenome",
+        "description": "This API provides programmatic access to the AlphaGenome model developed by Google DeepMind.",
+        "created_at": "2024-10-16T09:33:11Z",
+        "pushed_at": "2026-12-04T14:24:44Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/alphagenome_research",
+      "title": "google-deepmind/alphagenome_research",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/alphagenome_research",
+        "description": "Research code accompanying AlphaGenome ",
+        "created_at": "2025-12-17T12:22:18Z",
+        "pushed_at": "2026-12-09T15:27:36Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/amplio",
+      "title": "google-deepmind/amplio",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/amplio",
+        "description": "Amplio: A Lightweight Agent Harness for Robust and Long-Horizon Runs",
+        "created_at": "2026-07-23T18:38:16Z",
+        "pushed_at": "2026-12-17T23:06:26Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/amplio",
+        "url": "https://github.com/google-deepmind/amplio",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2026-07-23T18:38:16Z",
+        "pushed_at": "2026-12-17T23:06:26Z",
+        "read_at": "2026-12-18T10:14:53.800118+00:00",
+        "status": "captured",
+        "readme_blob_sha": "82f5aa38a3e2e87967023cf7ccc9b0f80a2031f7",
+        "source_url": "https://github.com/google-deepmind/amplio/blob/main/README.md",
+        "sha256": "c8eb4cfcff82cfd8a30115c63daaa1ea425db278a39b38da798efa91502ba373",
+        "bytes": 4260,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--amplio.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/android_env",
+      "title": "google-deepmind/android_env",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/android_env",
+        "description": "ML research on Android devices.",
+        "created_at": "2021-04-21T09:34:44Z",
+        "pushed_at": "2026-12-17T04:46:16Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/arrow",
+      "title": "google-deepmind/arrow",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/arrow",
+        "description": null,
+        "created_at": "2026-11-27T14:05:47Z",
+        "pushed_at": "2026-12-02T09:43:31Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/arrow",
+        "url": "https://github.com/google-deepmind/arrow",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-27T14:05:47Z",
+        "pushed_at": "2026-12-02T09:43:31Z",
+        "read_at": "2026-12-18T10:14:53.928549+00:00",
+        "status": "captured",
+        "readme_blob_sha": "d15e04e9943a454ccbfafeb23d20211673d0c823",
+        "source_url": "https://github.com/google-deepmind/arrow/blob/main/README.md",
+        "sha256": "52e61089dd102de6557ab42df3193f7a1bdf564a6a375589a287bf2f03ea9502",
+        "bytes": 2321,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--arrow.md",
+        "arxiv_id_mentions": [
+          "2612.01686"
+        ]
+      },
+      "review_status": "reviewed",
+      "id": "2612.01686",
+      "arxiv_ids": [
+        "2612.01686"
+      ],
+      "reason": "4RROW（Google DeepMind）§3.4 的 TimeDINO/D4RT 预训练 500k 步（batch64）再 100k 高分辨率及 100k 端到端分割，真实 4D 重建/跟踪/实例识别整套训练超预算。 成本过高，不复现（审查 DONE）。",
+      "fulltext_review_completed": true,
+      "primary_review_artifact": "research-audits/nov16-dec18-review-closure/paper-register.json"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/bagz",
+      "title": "google-deepmind/bagz",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/bagz",
+        "description": "Bagz is a format for storing a sequence of string records. It supports per-record compression and fast index-based lookup.",
+        "created_at": "2025-07-03T09:15:10Z",
+        "pushed_at": "2026-12-14T10:57:36Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/clrs",
+      "title": "google-deepmind/clrs",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/clrs",
+        "description": null,
+        "created_at": "2021-08-26T13:47:37Z",
+        "pushed_at": "2026-12-11T20:22:19Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/code-verification",
+      "title": "google-deepmind/code-verification",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/code-verification",
+        "description": "Verifying Signal's security at the machine-code level",
+        "created_at": "2026-10-26T16:27:08Z",
+        "pushed_at": "2026-12-18T03:29:16Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/concordia",
+      "title": "google-deepmind/concordia",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/concordia",
+        "description": "A library for generative social simulation",
+        "created_at": "2023-11-21T13:34:11Z",
+        "pushed_at": "2026-12-14T22:16:56Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/cryptids",
+      "title": "google-deepmind/cryptids",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/cryptids",
+        "description": "Some Cryptids and Lean proofs",
+        "created_at": "2026-10-09T10:27:36Z",
+        "pushed_at": "2026-12-14T13:14:51Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/datadiver",
+      "title": "google-deepmind/datadiver",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/datadiver",
+        "description": null,
+        "created_at": "2026-07-23T18:28:04Z",
+        "pushed_at": "2026-12-02T15:20:50Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/dialog",
+      "title": "google-deepmind/dialog",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/dialog",
+        "description": null,
+        "created_at": "2026-02-08T16:03:08Z",
+        "pushed_at": "2026-12-11T12:34:01Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/disco",
+      "title": "google-deepmind/disco",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/disco",
+        "description": null,
+        "created_at": "2026-11-16T18:49:09Z",
+        "pushed_at": "2026-12-02T15:04:19Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/disco",
+        "url": "https://github.com/google-deepmind/disco",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-16T18:49:09Z",
+        "pushed_at": "2026-12-02T15:04:19Z",
+        "read_at": "2026-12-18T10:14:54.218966+00:00",
+        "status": "captured",
+        "readme_blob_sha": "131793c748b4919fdff1aab81b1dfa3d56589b0c",
+        "source_url": "https://github.com/google-deepmind/disco/blob/main/README.md",
+        "sha256": "8853463723557e8d194c132ca24ced2c0c1c85c864fe3af266e0e4b8424a9466",
+        "bytes": 13571,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--disco.md",
+        "arxiv_id_mentions": [
+          "2611.27104"
+        ]
+      },
+      "review_status": "known",
+      "reason": "固定论文身份与同 revision 目录/已审终态对账；此次目录或仓库事件不重复实现。",
+      "arxiv_ids": [
+        "2611.27104"
+      ],
+      "catalog_or_prior_reference": null,
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/disentangled_rnns",
+      "title": "google-deepmind/disentangled_rnns",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/disentangled_rnns",
+        "description": "Fit DisRNNs to behavioral and neural data, interpret the fits, and discover new useful cognitive models ",
+        "created_at": "2024-02-29T16:41:51Z",
+        "pushed_at": "2026-11-18T22:18:58Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/distrax",
+      "title": "google-deepmind/distrax",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/distrax",
+        "description": null,
+        "created_at": "2021-04-01T17:03:49Z",
+        "pushed_at": "2026-12-01T12:50:01Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/dm-haiku",
+      "title": "google-deepmind/dm-haiku",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/dm-haiku",
+        "description": "JAX-based neural network library",
+        "created_at": "2020-02-18T07:14:02Z",
+        "pushed_at": "2026-12-10T04:41:25Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/dm_control",
+      "title": "google-deepmind/dm_control",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/dm_control",
+        "description": "Google DeepMind's software stack for physics-based simulation and Reinforcement Learning environments, using MuJoCo.",
+        "created_at": "2017-12-29T18:13:15Z",
+        "pushed_at": "2026-12-16T21:08:36Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/dm_control",
+        "url": "https://github.com/google-deepmind/dm_control",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2017-12-29T18:13:15Z",
+        "pushed_at": "2026-12-16T21:08:36Z",
+        "read_at": "2026-12-18T10:14:54.190935+00:00",
+        "status": "captured",
+        "readme_blob_sha": "b0d3f77b8aede5c41f403c60e60fba771a03b333",
+        "source_url": "https://github.com/google-deepmind/dm_control/blob/main/README.md",
+        "sha256": "e53d82509e4fa008a85a55639a41a2bd941e2377d111b6eb3a05e3630bfffc75",
+        "bytes": 5907,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--dm_control.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/dm_env",
+      "title": "google-deepmind/dm_env",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/dm_env",
+        "description": "A Python interface for reinforcement learning environments",
+        "created_at": "2019-07-08T13:58:50Z",
+        "pushed_at": "2026-11-24T23:19:49Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/dm_env",
+        "url": "https://github.com/google-deepmind/dm_env",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2019-07-08T13:58:50Z",
+        "pushed_at": "2026-11-24T23:19:49Z",
+        "read_at": "2026-12-18T10:14:54.600972+00:00",
+        "status": "captured",
+        "readme_blob_sha": "796e51f867719703c714e49f6fba36231dde4dac",
+        "source_url": "https://github.com/google-deepmind/dm_env/blob/master/README.md",
+        "sha256": "61721574136386608685f5cc7aea0087e239fcd3c95d678d0558199b74a21d4c",
+        "bytes": 2100,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--dm_env.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/dm_env_rpc",
+      "title": "google-deepmind/dm_env_rpc",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/dm_env_rpc",
+        "description": "A networking protocol for agent-environment communication",
+        "created_at": "2019-11-28T12:08:47Z",
+        "pushed_at": "2026-12-10T15:07:41Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/dm_env_rpc",
+        "url": "https://github.com/google-deepmind/dm_env_rpc",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2019-11-28T12:08:47Z",
+        "pushed_at": "2026-12-10T15:07:41Z",
+        "read_at": "2026-12-18T10:14:54.800450+00:00",
+        "status": "captured",
+        "readme_blob_sha": "45d92bb61ec837dc02a04cdec8da83e88f5c5b82",
+        "source_url": "https://github.com/google-deepmind/dm_env_rpc/blob/master/README.md",
+        "sha256": "2dbcb038e91ebd431a540352c999959157e4065130b654f13070193d4eb23c47",
+        "bytes": 3309,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--dm_env_rpc.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/efficient_evals",
+      "title": "google-deepmind/efficient_evals",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/efficient_evals",
+        "description": null,
+        "created_at": "2026-11-16T14:47:11Z",
+        "pushed_at": "2026-11-16T15:06:37Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/efficient_evals",
+        "url": "https://github.com/google-deepmind/efficient_evals",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-16T14:47:11Z",
+        "pushed_at": "2026-11-16T15:06:37Z",
+        "read_at": "2026-12-18T10:14:55.381052+00:00",
+        "status": "captured",
+        "readme_blob_sha": "00e38ba7889384943a7d6cb990c21fcf202f7769",
+        "source_url": "https://github.com/google-deepmind/efficient_evals/blob/main/README.md",
+        "sha256": "302e4198055f51d7c8f58ee0c13c3572e068fbfb39a7004fd3769ca672ec5abe",
+        "bytes": 3510,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--efficient_evals.md",
+        "arxiv_id_mentions": [
+          "2603.02029"
+        ]
+      },
+      "review_status": "reviewed",
+      "id": "2603.02029",
+      "arxiv_ids": [
+        "2603.02029"
+      ],
+      "reason": "Efficient Evals v3 §3–4 用真实 autorater 与 human labels 拟合 ordinal tensor factorization，三个 benchmark 包括 140k Arena 原数据与多种 Gemini、Claude、GPT 等模型评分；新公开 notebook 释码可作已有 v1 组件的作者来源补充，完整多模型评分与校准实验不重复运行。 成本过高，不复现（审查 DONE）。",
+      "fulltext_review_completed": true,
+      "primary_review_artifact": "research-audits/nov16-dec18-review-closure/paper-register.json"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/envlogger",
+      "title": "google-deepmind/envlogger",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/envlogger",
+        "description": "A tool for recording RL trajectories.",
+        "created_at": "2021-07-28T15:35:08Z",
+        "pushed_at": "2026-12-15T21:35:19Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/extract_frag_trees",
+      "title": "google-deepmind/extract_frag_trees",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/extract_frag_trees",
+        "description": null,
+        "created_at": "2026-11-21T20:08:24Z",
+        "pushed_at": "2026-11-21T20:22:00Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/extract_frag_trees",
+        "url": "https://github.com/google-deepmind/extract_frag_trees",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-21T20:08:24Z",
+        "pushed_at": "2026-11-21T20:22:00Z",
+        "read_at": "2026-12-18T10:14:54.992103+00:00",
+        "status": "captured",
+        "readme_blob_sha": "ff62cad38adc9c4483118939ef5ad65fce4f0f20",
+        "source_url": "https://github.com/google-deepmind/extract_frag_trees/blob/main/README.md",
+        "sha256": "d3f8f8562d43e44a800749805ffe3405b3c3c70ebe7929bea660a1ed0a974ab0",
+        "bytes": 4495,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--extract_frag_trees.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "SIRIUS 质谱碎片树导出工具。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "title": "google-deepmind/formal-conjectures",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-conjectures",
+        "description": "A collection of formalized statements of conjectures in Lean.",
+        "created_at": "2025-05-12T08:22:05Z",
+        "pushed_at": "2026-12-18T07:58:04Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "title": "google-deepmind/formal-papers",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers",
+        "description": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
+        "created_at": "2026-12-04T17:14:54Z",
+        "pushed_at": "2026-12-11T15:53:33Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/formal-papers",
+        "url": "https://github.com/google-deepmind/formal-papers",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-04T17:14:54Z",
+        "pushed_at": "2026-12-11T15:53:33Z",
+        "read_at": "2026-12-18T10:14:55.331231+00:00",
+        "status": "captured",
+        "readme_blob_sha": "8b53466c79c788d0c73766850b9fe1ef39d6a7e4",
+        "source_url": "https://github.com/google-deepmind/formal-papers/blob/main/README.md",
+        "sha256": "c8f758e92cd5aaa5a4de5cbf36cb2d54402e8bb582ce6530d624d5df00d6d906",
+        "bytes": 13492,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--formal-papers.md",
+        "arxiv_id_mentions": [
+          "2407.14091"
+        ]
+      },
+      "review_status": "out_of_scope",
+      "reason": "Lean 数学/CS 论文形式化集合基础设施。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1500s",
+      "title": "google-deepmind/formal-papers-1500s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1500s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1500s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:31Z",
+        "pushed_at": "2026-12-11T16:33:00Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1600s",
+      "title": "google-deepmind/formal-papers-1600s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1600s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1600s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:35Z",
+        "pushed_at": "2026-12-11T16:32:59Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1700s",
+      "title": "google-deepmind/formal-papers-1700s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1700s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1700s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:39Z",
+        "pushed_at": "2026-12-11T16:32:56Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1800s",
+      "title": "google-deepmind/formal-papers-1800s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1800s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1800s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:44Z",
+        "pushed_at": "2026-12-11T16:32:40Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1900s",
+      "title": "google-deepmind/formal-papers-1900s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1900s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1900s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:47Z",
+        "pushed_at": "2026-12-11T16:32:35Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1910s",
+      "title": "google-deepmind/formal-papers-1910s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1910s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1910s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:51Z",
+        "pushed_at": "2026-12-11T16:32:28Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1920s",
+      "title": "google-deepmind/formal-papers-1920s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1920s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1920s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:55Z",
+        "pushed_at": "2026-12-11T16:32:29Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1930s",
+      "title": "google-deepmind/formal-papers-1930s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1930s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1930s, built on PaperLib",
+        "created_at": "2026-12-02T18:11:59Z",
+        "pushed_at": "2026-12-11T16:32:27Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1940s",
+      "title": "google-deepmind/formal-papers-1940s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1940s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1940s, built on PaperLib",
+        "created_at": "2026-12-02T18:12:03Z",
+        "pushed_at": "2026-12-11T16:32:23Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1950s",
+      "title": "google-deepmind/formal-papers-1950s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1950s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1950s, built on PaperLib",
+        "created_at": "2026-12-02T18:12:07Z",
+        "pushed_at": "2026-12-11T16:32:09Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1960s",
+      "title": "google-deepmind/formal-papers-1960s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1960s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1960s, built on PaperLib",
+        "created_at": "2026-12-02T18:12:11Z",
+        "pushed_at": "2026-12-11T16:32:03Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1970s",
+      "title": "google-deepmind/formal-papers-1970s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1970s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1970s, built on PaperLib",
+        "created_at": "2026-12-02T18:12:15Z",
+        "pushed_at": "2026-12-11T16:31:58Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1980s",
+      "title": "google-deepmind/formal-papers-1980s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1980s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1980s, built on PaperLib",
+        "created_at": "2026-12-02T18:12:19Z",
+        "pushed_at": "2026-12-11T16:31:56Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-1990s",
+      "title": "google-deepmind/formal-papers-1990s",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-1990s",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from the 1990s, built on PaperLib",
+        "created_at": "2026-12-02T18:12:24Z",
+        "pushed_at": "2026-12-11T16:31:57Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2000",
+      "title": "google-deepmind/formal-papers-2000",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2000",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2000, built on PaperLib",
+        "created_at": "2026-12-02T18:19:53Z",
+        "pushed_at": "2026-12-11T16:31:50Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2001",
+      "title": "google-deepmind/formal-papers-2001",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2001",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2001, built on PaperLib",
+        "created_at": "2026-12-02T18:19:57Z",
+        "pushed_at": "2026-12-11T16:31:36Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2002",
+      "title": "google-deepmind/formal-papers-2002",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2002",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2002, built on PaperLib",
+        "created_at": "2026-12-02T18:20:00Z",
+        "pushed_at": "2026-12-11T16:31:31Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2003",
+      "title": "google-deepmind/formal-papers-2003",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2003",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2003, built on PaperLib",
+        "created_at": "2026-12-02T18:20:05Z",
+        "pushed_at": "2026-12-11T16:31:26Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2004",
+      "title": "google-deepmind/formal-papers-2004",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2004",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2004, built on PaperLib",
+        "created_at": "2026-12-02T18:20:09Z",
+        "pushed_at": "2026-12-11T16:31:23Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2005",
+      "title": "google-deepmind/formal-papers-2005",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2005",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2005, built on PaperLib",
+        "created_at": "2026-12-02T18:20:13Z",
+        "pushed_at": "2026-12-11T16:31:21Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2006",
+      "title": "google-deepmind/formal-papers-2006",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2006",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2006, built on PaperLib",
+        "created_at": "2026-12-02T18:20:17Z",
+        "pushed_at": "2026-12-11T16:30:44Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2007",
+      "title": "google-deepmind/formal-papers-2007",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2007",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2007, built on PaperLib",
+        "created_at": "2026-12-02T18:20:22Z",
+        "pushed_at": "2026-12-11T16:30:37Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2008",
+      "title": "google-deepmind/formal-papers-2008",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2008",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2008, built on PaperLib",
+        "created_at": "2026-12-02T18:20:26Z",
+        "pushed_at": "2026-12-11T16:30:56Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2009",
+      "title": "google-deepmind/formal-papers-2009",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2009",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2009, built on PaperLib",
+        "created_at": "2026-12-02T18:20:30Z",
+        "pushed_at": "2026-12-11T16:31:01Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2010",
+      "title": "google-deepmind/formal-papers-2010",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2010",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2010, built on PaperLib",
+        "created_at": "2026-12-02T18:20:34Z",
+        "pushed_at": "2026-12-11T16:05:11Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2011",
+      "title": "google-deepmind/formal-papers-2011",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2011",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2011, built on PaperLib",
+        "created_at": "2026-12-02T18:20:38Z",
+        "pushed_at": "2026-12-11T16:30:50Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2012",
+      "title": "google-deepmind/formal-papers-2012",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2012",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2012, built on PaperLib",
+        "created_at": "2026-12-02T18:20:42Z",
+        "pushed_at": "2026-12-11T16:29:58Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2013",
+      "title": "google-deepmind/formal-papers-2013",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2013",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2013, built on PaperLib",
+        "created_at": "2026-12-02T18:22:55Z",
+        "pushed_at": "2026-12-11T16:29:59Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2014",
+      "title": "google-deepmind/formal-papers-2014",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2014",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2014, built on PaperLib",
+        "created_at": "2026-12-02T18:22:59Z",
+        "pushed_at": "2026-12-11T16:06:06Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2015",
+      "title": "google-deepmind/formal-papers-2015",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2015",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2015, built on PaperLib",
+        "created_at": "2026-12-02T18:23:02Z",
+        "pushed_at": "2026-12-11T16:30:01Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2016",
+      "title": "google-deepmind/formal-papers-2016",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2016",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2016, built on PaperLib",
+        "created_at": "2026-12-02T18:23:07Z",
+        "pushed_at": "2026-12-11T16:30:00Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2017",
+      "title": "google-deepmind/formal-papers-2017",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2017",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2017, built on PaperLib",
+        "created_at": "2026-12-02T18:23:12Z",
+        "pushed_at": "2026-12-11T16:30:04Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2018",
+      "title": "google-deepmind/formal-papers-2018",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2018",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2018, built on PaperLib",
+        "created_at": "2026-12-02T18:23:15Z",
+        "pushed_at": "2026-12-11T16:07:41Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2019",
+      "title": "google-deepmind/formal-papers-2019",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2019",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2019, built on PaperLib",
+        "created_at": "2026-12-02T18:23:19Z",
+        "pushed_at": "2026-12-11T16:06:34Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2020",
+      "title": "google-deepmind/formal-papers-2020",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2020",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2020, built on PaperLib",
+        "created_at": "2026-12-02T18:23:23Z",
+        "pushed_at": "2026-12-11T16:31:15Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2021",
+      "title": "google-deepmind/formal-papers-2021",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2021",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2021, built on PaperLib",
+        "created_at": "2026-12-02T18:23:27Z",
+        "pushed_at": "2026-12-11T16:18:59Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2022",
+      "title": "google-deepmind/formal-papers-2022",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2022",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2022, built on PaperLib",
+        "created_at": "2026-12-02T18:23:31Z",
+        "pushed_at": "2026-12-11T16:15:34Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2023",
+      "title": "google-deepmind/formal-papers-2023",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2023",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2023, built on PaperLib",
+        "created_at": "2026-12-02T18:23:35Z",
+        "pushed_at": "2026-12-11T16:18:31Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2024",
+      "title": "google-deepmind/formal-papers-2024",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2024",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2024, built on PaperLib",
+        "created_at": "2026-12-02T18:23:38Z",
+        "pushed_at": "2026-12-11T16:20:07Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2025",
+      "title": "google-deepmind/formal-papers-2025",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2025",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2025, built on PaperLib",
+        "created_at": "2026-12-02T18:26:07Z",
+        "pushed_at": "2026-12-11T16:28:22Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-2026",
+      "title": "google-deepmind/formal-papers-2026",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-2026",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works from 2026, built on PaperLib",
+        "created_at": "2026-12-02T18:26:12Z",
+        "pushed_at": "2026-12-11T13:55:27Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/formal-papers-2026",
+        "url": "https://github.com/google-deepmind/formal-papers-2026",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-02T18:26:12Z",
+        "pushed_at": "2026-12-11T13:55:27Z",
+        "read_at": "2026-12-18T10:14:55.556013+00:00",
+        "status": "captured",
+        "readme_blob_sha": "9d4e2279debf998872f5bcffc403924bee24356c",
+        "source_url": "https://github.com/google-deepmind/formal-papers-2026/blob/main/README.md",
+        "sha256": "a147c972a82071d284a3ee0714123b7665c582572123e346a4c47399ec4c92ad",
+        "bytes": 715,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--formal-papers-2026.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-papers-pre1500",
+      "title": "google-deepmind/formal-papers-pre1500",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-papers-pre1500",
+        "description": "Standalone Lean 4 formalizations of mathematical and computer science works prior to 1500, built on PaperLib",
+        "created_at": "2026-12-02T18:11:28Z",
+        "pushed_at": "2026-12-11T16:32:58Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "按年份聚合的历史数学/CS形式化材料，不把新建集合或 push 当成新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/formal-quantum-computation",
+      "title": "google-deepmind/formal-quantum-computation",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/formal-quantum-computation",
+        "description": "A Lean 4 library for formally specifying and verifying quantum programs, grounded in quantum Hoare logic with classical variables.",
+        "created_at": "2026-11-14T00:01:30Z",
+        "pushed_at": "2026-11-23T16:21:58Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/formal-quantum-computation",
+        "url": "https://github.com/google-deepmind/formal-quantum-computation",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-14T00:01:30Z",
+        "pushed_at": "2026-11-23T16:21:58Z",
+        "read_at": "2026-12-18T10:14:55.725933+00:00",
+        "status": "captured",
+        "readme_blob_sha": "8b5d584ce00b0f8bb053e81c38b3b0a18acc70cd",
+        "source_url": "https://github.com/google-deepmind/formal-quantum-computation/blob/main/README.md",
+        "sha256": "ca1ae3488a004c2d140bd19783b55a7ebbbc008c77f502fdd6bb24637af3b42b",
+        "bytes": 4253,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--formal-quantum-computation.md",
+        "arxiv_id_mentions": [
+          "2611.09822"
+        ]
+      },
+      "review_status": "reviewed",
+      "id": "2611.09822",
+      "arxiv_ids": [
+        "2611.09822"
+      ],
+      "reason": "原文 Gemini 4 Agent 与 Lean 量子程序库进行正式搜索验证和多应用科学评估，商用模型及多轮搜索；已收 v1 核，当前 revision 不改变其验收证据。 成本过高，不复现（审查 DONE）。",
+      "fulltext_review_completed": true,
+      "primary_review_artifact": "research-audits/nov16-dec18-review-closure/paper-register.json"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/fusion_surrogates",
+      "title": "google-deepmind/fusion_surrogates",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/fusion_surrogates",
+        "description": "A library of surrogate transport models for tokamak fusion.",
+        "created_at": "2025-02-26T18:46:26Z",
+        "pushed_at": "2026-12-17T22:43:24Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/gbench",
+      "title": "google-deepmind/gbench",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/gbench",
+        "description": "Evaluation, serving performance, and release-readiness benchmark harness for Gemma and open-weights LLMs.",
+        "created_at": "2026-10-30T00:44:55Z",
+        "pushed_at": "2026-12-18T01:38:33Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/gbench",
+        "url": "https://github.com/google-deepmind/gbench",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2026-10-30T00:44:55Z",
+        "pushed_at": "2026-12-18T01:38:33Z",
+        "read_at": "2026-12-18T10:14:56.202245+00:00",
+        "status": "captured",
+        "readme_blob_sha": "7dd2b08229fd820fa6fa7be003d175d44ed6b66a",
+        "source_url": "https://github.com/google-deepmind/gbench/blob/main/README.md",
+        "sha256": "0fe4b1752de99b0097243f7b56c469eccd5c2b95f376ed34ce01d1a6dbb26a63",
+        "bytes": 20363,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--gbench.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/gdm_robotics",
+      "title": "google-deepmind/gdm_robotics",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/gdm_robotics",
+        "description": "Set of interfaces for Python reinforcement learning (RL) environments",
+        "created_at": "2025-08-06T07:56:32Z",
+        "pushed_at": "2026-12-03T19:08:28Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/gdm_robotics",
+        "url": "https://github.com/google-deepmind/gdm_robotics",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2025-08-06T07:56:32Z",
+        "pushed_at": "2026-12-03T19:08:28Z",
+        "read_at": "2026-12-18T10:14:56.318368+00:00",
+        "status": "captured",
+        "readme_blob_sha": "acff5c3279679ed20bfc56d559d9770b5f07f090",
+        "source_url": "https://github.com/google-deepmind/gdm_robotics/blob/main/README.md",
+        "sha256": "fe284cb9880655708981ec8bf9460d8be9238719defb59d0daff6162f9c8de61",
+        "bytes": 5996,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--gdm_robotics.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/gemini-robotics-sdk",
+      "title": "google-deepmind/gemini-robotics-sdk",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/gemini-robotics-sdk",
+        "description": null,
+        "created_at": "2025-06-18T17:51:33Z",
+        "pushed_at": "2026-12-02T22:55:38Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/gemma",
+      "title": "google-deepmind/gemma",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/gemma",
+        "description": "Gemma open-weight LLM library, from Google DeepMind",
+        "created_at": "2024-02-20T18:39:01Z",
+        "pushed_at": "2026-12-18T09:45:36Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/gemma",
+        "url": "https://github.com/google-deepmind/gemma",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2024-02-20T18:39:01Z",
+        "pushed_at": "2026-12-18T09:45:36Z",
+        "read_at": "2026-12-18T10:14:56.266333+00:00",
+        "status": "captured",
+        "readme_blob_sha": "21415fad49cd6af0db5e52261ed95caf102d7f7b",
+        "source_url": "https://github.com/google-deepmind/gemma/blob/main/README.md",
+        "sha256": "cf4afaef8cda5451e970065df35adf895107b468e7217f3e3d024a7144906611",
+        "bytes": 3469,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--gemma.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/habitats",
+      "title": "google-deepmind/habitats",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/habitats",
+        "description": "Open-ended evolution of executable agent objectives—discovering diverse tasks, evals, rubrics, and rewards via decoupled LLM planning and cross-evaluation.",
+        "created_at": "2026-11-12T18:36:13Z",
+        "pushed_at": "2026-12-14T16:25:22Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/habitats",
+        "url": "https://github.com/google-deepmind/habitats",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2026-11-12T18:36:13Z",
+        "pushed_at": "2026-12-14T16:25:22Z",
+        "read_at": "2026-12-18T10:14:56.504923+00:00",
+        "status": "captured",
+        "readme_blob_sha": "c89b41573883bcd978343a20a8bbc952e1d2cfb2",
+        "source_url": "https://github.com/google-deepmind/habitats/blob/main/README.md",
+        "sha256": "97165c3acde55ae44aa1d0c8803afac24ae62442c0b766bd34c4a98914836dd5",
+        "bytes": 4401,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--habitats.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/iris",
+      "title": "google-deepmind/iris",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/iris",
+        "description": null,
+        "created_at": "2024-04-10T21:40:11Z",
+        "pushed_at": "2026-12-08T08:41:23Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/jeo",
+      "title": "google-deepmind/jeo",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/jeo",
+        "description": "Jeo: Jax model training lib for Earth Observation",
+        "created_at": "2024-10-26T07:52:24Z",
+        "pushed_at": "2026-11-19T10:16:30Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/kfac-jax",
+      "title": "google-deepmind/kfac-jax",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/kfac-jax",
+        "description": "Second Order Optimization and Curvature Estimation with K-FAC in JAX.",
+        "created_at": "2022-03-18T10:19:24Z",
+        "pushed_at": "2026-12-08T01:22:46Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/lab2d",
+      "title": "google-deepmind/lab2d",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/lab2d",
+        "description": "A customisable 2D platform for agent-based AI research",
+        "created_at": "2020-11-12T17:26:19Z",
+        "pushed_at": "2026-12-10T15:42:47Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/lab2d",
+        "url": "https://github.com/google-deepmind/lab2d",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2020-11-12T17:26:19Z",
+        "pushed_at": "2026-12-10T15:42:47Z",
+        "read_at": "2026-12-18T10:14:56.990063+00:00",
+        "status": "captured",
+        "readme_blob_sha": "2212c81dadf9c2bb50579b2d81cd1378ecea9ee7",
+        "source_url": "https://github.com/google-deepmind/lab2d/blob/main/README.md",
+        "sha256": "bef3b91847ff896f0d5674385f128fd8e111054f9142b630a966f9784451e9a1",
+        "bytes": 3151,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--lab2d.md",
+        "arxiv_id_mentions": [
+          "2011.07027"
+        ]
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/life-bench",
+      "title": "google-deepmind/life-bench",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/life-bench",
+        "description": "Life-Bench: A Benchmark and Knowledge Graph Framework for Multimodal Personalization Beyond Concept Recognition",
+        "created_at": "2026-09-04T20:51:52Z",
+        "pushed_at": "2026-12-08T22:56:13Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/life-bench",
+        "url": "https://github.com/google-deepmind/life-bench",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2026-09-04T20:51:52Z",
+        "pushed_at": "2026-12-08T22:56:13Z",
+        "read_at": "2026-12-18T10:14:57.229024+00:00",
+        "status": "captured",
+        "readme_blob_sha": "7fbdcc108e6b99f51db3894933050f2c4fc88c9e",
+        "source_url": "https://github.com/google-deepmind/life-bench/blob/main/README.md",
+        "sha256": "9f01b8e420f1d88d305d6bb838b4a8d0744da402e89afff6229a5efbe11f13f0",
+        "bytes": 18288,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--life-bench.md",
+        "arxiv_id_mentions": [
+          "2602.19001"
+        ]
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/liveav_bench",
+      "title": "google-deepmind/liveav_bench",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/liveav_bench",
+        "description": null,
+        "created_at": "2026-12-15T21:59:30Z",
+        "pushed_at": "2026-12-16T10:19:43Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/liveav_bench",
+        "url": "https://github.com/google-deepmind/liveav_bench",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-15T21:59:30Z",
+        "pushed_at": "2026-12-16T10:19:43Z",
+        "read_at": "2026-12-18T10:14:57.078283+00:00",
+        "status": "captured",
+        "readme_blob_sha": "a37cb0479a9e7ab347cfad16a7d0f3642a3289f3",
+        "source_url": "https://github.com/google-deepmind/liveav_bench/blob/main/README.md",
+        "sha256": "ffc4446f9a30036caed12532a16a9e06b1e40e974e2fe3832b2fa56c0c0027d4",
+        "bytes": 10725,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--liveav_bench.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "LiveAV-Bench README 描述实时视频语音评测，固定文稿身份/首次公开日期未解析。",
+      "attempts": [
+        {
+          "repository": "google-deepmind/liveav_bench",
+          "url": "https://github.com/google-deepmind/liveav_bench",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-15T21:59:30Z",
+          "pushed_at": "2026-12-16T10:19:43Z",
+          "read_at": "2026-12-18T10:14:57.078283+00:00",
+          "status": "captured",
+          "readme_blob_sha": "a37cb0479a9e7ab347cfad16a7d0f3642a3289f3",
+          "source_url": "https://github.com/google-deepmind/liveav_bench/blob/main/README.md",
+          "sha256": "ffc4446f9a30036caed12532a16a9e06b1e40e974e2fe3832b2fa56c0c0027d4",
+          "bytes": 10725,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--liveav_bench.md",
+          "arxiv_id_mentions": []
+        },
+        {
+          "sha256": "845091ef7030b1ed1b546f5d96746faf61ecbc991c29b9aa749fe93e2ff154a7",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "title": "google-deepmind/mujoco",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/mujoco",
+        "description": "Multi-Joint dynamics with Contact. A general purpose physics simulator.",
+        "created_at": "2021-08-27T12:25:48Z",
+        "pushed_at": "2026-12-18T09:36:44Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco_menagerie",
+      "title": "google-deepmind/mujoco_menagerie",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/mujoco_menagerie",
+        "description": "A collection of high-quality models for the MuJoCo physics engine, curated by Google DeepMind.",
+        "created_at": "2022-09-05T10:37:53Z",
+        "pushed_at": "2026-12-14T01:06:11Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco_mpc",
+      "title": "google-deepmind/mujoco_mpc",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/mujoco_mpc",
+        "description": "Real-time behaviour synthesis with MuJoCo, using Predictive Control",
+        "created_at": "2022-12-01T11:39:35Z",
+        "pushed_at": "2026-12-17T18:06:06Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco_playground",
+      "title": "google-deepmind/mujoco_playground",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/mujoco_playground",
+        "description": "An open-source library for sim and real robot demos curated by the MuJoCo team.",
+        "created_at": "2024-12-03T22:39:09Z",
+        "pushed_at": "2026-12-16T23:51:33Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco_warp",
+      "title": "google-deepmind/mujoco_warp",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/mujoco_warp",
+        "description": "GPU-optimized version of the MuJoCo physics simulator, designed for NVIDIA hardware.",
+        "created_at": "2025-03-17T22:35:01Z",
+        "pushed_at": "2026-12-18T10:06:49Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/multiscope",
+      "title": "google-deepmind/multiscope",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/multiscope",
+        "description": "Real-time visualisation",
+        "created_at": "2023-05-30T10:25:51Z",
+        "pushed_at": "2026-12-14T23:22:23Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/onetwo",
+      "title": "google-deepmind/onetwo",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/onetwo",
+        "description": null,
+        "created_at": "2024-03-25T08:30:11Z",
+        "pushed_at": "2026-11-20T18:01:51Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/open_spiel",
+      "title": "google-deepmind/open_spiel",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/open_spiel",
+        "description": "OpenSpiel is a collection of environments and algorithms for research in general reinforcement learning and search/planning in games.",
+        "created_at": "2019-07-22T13:50:21Z",
+        "pushed_at": "2026-12-17T13:34:15Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/open_spiel",
+        "url": "https://github.com/google-deepmind/open_spiel",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2019-07-22T13:50:21Z",
+        "pushed_at": "2026-12-17T13:34:15Z",
+        "read_at": "2026-12-18T10:14:57.251569+00:00",
+        "status": "captured",
+        "readme_blob_sha": "cdd5ee49e8756873e6b94d6fcc53ab1377b1b9ba",
+        "source_url": "https://github.com/google-deepmind/open_spiel/blob/master/README.md",
+        "sha256": "9227a2eaf8ac52b3725ffb84b162eb2305c0caecfc89e3460ae50c17cbc286d3",
+        "bytes": 5022,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--open_spiel.md",
+        "arxiv_id_mentions": [
+          "1908.09453"
+        ]
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/open_x_embodiment",
+      "title": "google-deepmind/open_x_embodiment",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/open_x_embodiment",
+        "description": null,
+        "created_at": "2023-10-20T06:27:31Z",
+        "pushed_at": "2026-12-03T00:33:34Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/optax",
+      "title": "google-deepmind/optax",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/optax",
+        "description": "Optax is a gradient processing and optimization library for JAX.",
+        "created_at": "2020-06-12T15:45:35Z",
+        "pushed_at": "2026-12-11T21:39:36Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/origami-design",
+      "title": "google-deepmind/origami-design",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/origami-design",
+        "description": null,
+        "created_at": "2026-11-12T16:54:17Z",
+        "pushed_at": "2026-12-08T16:31:41Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/padic-ml",
+      "title": "google-deepmind/padic-ml",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/padic-ml",
+        "description": null,
+        "created_at": "2026-08-13T02:15:38Z",
+        "pushed_at": "2026-12-07T22:16:34Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/physics-IQ-benchmark",
+      "title": "google-deepmind/physics-IQ-benchmark",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/physics-IQ-benchmark",
+        "description": "Benchmarking physical understanding in generative video models",
+        "created_at": "2024-12-14T05:07:19Z",
+        "pushed_at": "2026-12-15T16:07:53Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/polite-http",
+      "title": "google-deepmind/polite-http",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/polite-http",
+        "description": null,
+        "created_at": "2026-10-19T13:59:09Z",
+        "pushed_at": "2026-12-10T16:59:57Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/predictingthepast",
+      "title": "google-deepmind/predictingthepast",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/predictingthepast",
+        "description": null,
+        "created_at": "2025-07-22T07:24:39Z",
+        "pushed_at": "2026-12-08T16:46:32Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/psyre",
+      "title": "google-deepmind/psyre",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/psyre",
+        "description": null,
+        "created_at": "2026-11-12T11:20:21Z",
+        "pushed_at": "2026-12-18T07:00:33Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/reaf",
+      "title": "google-deepmind/reaf",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/reaf",
+        "description": "Robotics Environment Authoring Framework",
+        "created_at": "2025-08-14T09:04:43Z",
+        "pushed_at": "2026-12-04T16:29:28Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/reaf-sim",
+      "title": "google-deepmind/reaf-sim",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/reaf-sim",
+        "description": "Native MuJoCo environment authoring library built for robots.",
+        "created_at": "2026-07-28T23:19:02Z",
+        "pushed_at": "2026-12-16T23:51:32Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/regress-lm",
+      "title": "google-deepmind/regress-lm",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/regress-lm",
+        "description": "Library for sequence-to-sequence numeric prediction, applicable to any tokenizable input, and allows pretraining and fine-tuning over multiple tasks.",
+        "created_at": "2025-06-09T15:08:53Z",
+        "pushed_at": "2026-12-08T01:00:02Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/representations4d",
+      "title": "google-deepmind/representations4d",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/representations4d",
+        "description": "Foundation models for 4D spatial and temporal vision tasks.",
+        "created_at": "2025-06-23T10:30:16Z",
+        "pushed_at": "2026-12-01T13:27:40Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/representations4d",
+        "url": "https://github.com/google-deepmind/representations4d",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2025-06-23T10:30:16Z",
+        "pushed_at": "2026-12-01T13:27:40Z",
+        "read_at": "2026-12-18T10:14:57.757796+00:00",
+        "status": "captured",
+        "readme_blob_sha": "6a4325dabd937c1be45375dc85878a4f81bac08a",
+        "source_url": "https://github.com/google-deepmind/representations4d/blob/main/README.md",
+        "sha256": "cf7d685517dd7455edd68afb9761e139f745a4df165d0005ec1ae79a3ebe7870",
+        "bytes": 12490,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--representations4d.md",
+        "arxiv_id_mentions": [
+          "2412.15212",
+          "2507.13942",
+          "2512.13684",
+          "2602.24181",
+          "2607.09024"
+        ]
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "title": "google-deepmind/robotics-antigravity-plugin",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/robotics-antigravity-plugin",
+        "description": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+        "created_at": "2026-11-16T18:50:28Z",
+        "pushed_at": "2026-12-18T05:15:40Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/robotics-antigravity-plugin",
+        "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-16T18:50:28Z",
+        "pushed_at": "2026-12-18T05:15:40Z",
+        "read_at": "2026-12-18T10:14:57.819022+00:00",
+        "status": "captured",
+        "readme_blob_sha": "f8807fe7bf70fcc08b1a60ec928cb59a6413c46e",
+        "source_url": "https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/README.md",
+        "sha256": "2e6bac51c4fbadcb0a806437ffdfe28639fb10279b568ddec86df43c486fe0c4",
+        "bytes": 9621,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--robotics-antigravity-plugin.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "Antigravity 机器人开发 skill/plugin 工具，未附独立新论文。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/seese3",
+      "title": "google-deepmind/seese3",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/seese3",
+        "description": "Official implementation of \"SeeSE3: Emergence of 3D Space in Vision Features\" (NeurIPS 2026)",
+        "created_at": "2026-11-30T11:07:19Z",
+        "pushed_at": "2026-11-30T11:16:51Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/seese3",
+        "url": "https://github.com/google-deepmind/seese3",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-11-30T11:07:19Z",
+        "pushed_at": "2026-11-30T11:16:51Z",
+        "read_at": "2026-12-18T10:14:58.075911+00:00",
+        "status": "captured",
+        "readme_blob_sha": "29eeef29d48f8f391d34b62a55e624fd46e663d0",
+        "source_url": "https://github.com/google-deepmind/seese3/blob/main/README.md",
+        "sha256": "b98c9f4cfd986f54bf1f4b9eebdce608a52e222490bc4482dea648b7e63a2718",
+        "bytes": 6284,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--seese3.md",
+        "arxiv_id_mentions": [
+          "2607.14228"
+        ]
+      },
+      "review_status": "reviewed",
+      "id": "2607.14228",
+      "arxiv_ids": [
+        "2607.14228"
+      ],
+      "reason": "SeeSE3 训练每个 checkpoint 62,500 步，通常 3 张 A100、batch192；当前 revision 不升级已收 v1 局部几何诊断。 成本过高，不复现（审查 DONE）。",
+      "fulltext_review_completed": true,
+      "primary_review_artifact": "research-audits/nov16-dec18-review-closure/paper-register.json"
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/simply",
+      "title": "google-deepmind/simply",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/simply",
+        "description": "Minimal and scalable research codebase in JAX, designed for rapid iteration on frontier research in LLM and other autoregressive models.",
+        "created_at": "2025-03-13T05:18:20Z",
+        "pushed_at": "2026-12-16T23:17:16Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/simply",
+        "url": "https://github.com/google-deepmind/simply",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2025-03-13T05:18:20Z",
+        "pushed_at": "2026-12-16T23:17:16Z",
+        "read_at": "2026-12-18T10:14:57.972157+00:00",
+        "status": "captured",
+        "readme_blob_sha": "4857b6f2152ca565dec9843e0b446711e3e0f159",
+        "source_url": "https://github.com/google-deepmind/simply/blob/main/README.md",
+        "sha256": "410d8727e661533ec5770d6086b22f27dc21673e5af1c9da5b463079a862b899",
+        "bytes": 10283,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--simply.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/sonnet",
+      "title": "google-deepmind/sonnet",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/sonnet",
+        "description": "TensorFlow-based neural network library",
+        "created_at": "2017-04-03T11:34:35Z",
+        "pushed_at": "2026-12-10T05:07:33Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/superhuman",
+      "title": "google-deepmind/superhuman",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/superhuman",
+        "description": null,
+        "created_at": "2025-10-29T18:01:23Z",
+        "pushed_at": "2026-12-12T04:27:42Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/surface-distance",
+      "title": "google-deepmind/surface-distance",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/surface-distance",
+        "description": "Library to compute surface distance based performance metrics for segmentation tasks.",
+        "created_at": "2018-07-19T13:46:05Z",
+        "pushed_at": "2026-12-10T05:03:48Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/synthid-text",
+      "title": "google-deepmind/synthid-text",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/synthid-text",
+        "description": null,
+        "created_at": "2024-10-23T12:08:45Z",
+        "pushed_at": "2026-12-12T02:36:39Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/tf2jax",
+      "title": "google-deepmind/tf2jax",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/tf2jax",
+        "description": null,
+        "created_at": "2022-03-02T20:22:24Z",
+        "pushed_at": "2026-12-09T15:07:06Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/torax",
+      "title": "google-deepmind/torax",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/torax",
+        "description": "TORAX: Tokamak transport simulation in JAX",
+        "created_at": "2024-03-05T14:20:02Z",
+        "pushed_at": "2026-12-15T16:14:52Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/tree",
+      "title": "google-deepmind/tree",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/tree",
+        "description": "tree is a library for working with nested data structures",
+        "created_at": "2019-10-08T08:57:45Z",
+        "pushed_at": "2026-12-07T11:39:33Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/weathernext",
+      "title": "google-deepmind/weathernext",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/weathernext",
+        "description": null,
+        "created_at": "2023-07-14T11:07:57Z",
+        "pushed_at": "2026-12-17T10:31:37Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": null,
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/xmanager",
+      "title": "google-deepmind/xmanager",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/xmanager",
+        "description": "A platform for managing machine learning experiments",
+        "created_at": "2021-04-26T17:03:51Z",
+        "pushed_at": "2026-12-15T14:57:12Z",
+        "events": [
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/xmanager",
+        "url": "https://github.com/google-deepmind/xmanager",
+        "observed_event": [
+          "pushed"
+        ],
+        "created_at": "2021-04-26T17:03:51Z",
+        "pushed_at": "2026-12-15T14:57:12Z",
+        "read_at": "2026-12-18T10:14:58.490865+00:00",
+        "status": "captured",
+        "readme_blob_sha": "5ca5ce32d58cbc9bf0000f4c89b451290afe0f22",
+        "source_url": "https://github.com/google-deepmind/xmanager/blob/main/README.md",
+        "sha256": "a1c0bfebe985500049a94342569491ae327e5eb2c799fc57c20765728584401b",
+        "bytes": 12486,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--xmanager.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "out_of_scope",
+      "reason": "观察到既有仓库 push。已保留事件及相关 README 检索范围；本条未建立新增论文或独立机制释放依据。",
+      "fulltext_review_completed": false
+    }
+  ],
+  "directory_exceptions": [],
+  "repository_queries": [
+    {
+      "organization": "google-deepmind",
+      "event": "created",
+      "query": "org:google-deepmind created:2026-11-14..2026-12-18",
+      "sha256": "915658ea9756ffdeedd06a5d6f89e23c7a85992b4977c334f7de938222cb1695",
+      "total_count": 52,
+      "incomplete_results": false,
+      "page_items": 52
+    },
+    {
+      "organization": "google-deepmind",
+      "event": "pushed",
+      "query": "org:google-deepmind pushed:2026-11-14..2026-12-18",
+      "sha256": "71d8eba8b036f48f2235217d86018267af476c806e0b28625301c496dd781a73",
+      "total_count": 116,
+      "incomplete_results": false,
+      "page_items": 100
+    },
+    {
+      "organization": "google-deepmind",
+      "event": "pushed",
+      "query": "org:google-deepmind pushed:2026-11-14..2026-12-18",
+      "page": 2,
+      "total_count": 116,
+      "incomplete_results": false,
+      "sha256": "de0ebf61010dd1ad109fe89f6d06ec485bb5763a4eba2518339c6a5db6dad45e",
+      "page_items": 16
+    }
+  ],
+  "counts": {
+    "known": 6,
+    "out_of_scope": 110,
+    "historical": 5,
+    "reviewed": 5,
+    "explicit_exception": 1
+  },
+  "limitations": [
+    "Old URLs absent from the observed set do not establish withdrawal.",
+    "Directory or repository event dates are distinct from original paper publication.",
+    "Repository title, citation and provider comparisons do not by themselves establish paper identity or authorship.",
+    "Only explicit fixed primary-source or existing records support reviewed/known methods."
+  ]
+}

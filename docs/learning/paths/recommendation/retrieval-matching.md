@@ -7,7 +7,7 @@ hide:
 
 # 候选生成与搜索匹配
 
-[搜广推](index.md) / 184 个问题 · 46 篇论文
+[搜广推](index.md) / 192 个问题 · 48 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">184 个问题 · 46 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">192 个问题 · 48 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 为什么 Agent 搜索的集合得分不能只把单文档效用相加？ 多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。 一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。 2026-12-18">
@@ -186,6 +186,112 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：H=5000时两组训练5000对与55000对，不能把准确率差全归因于单条自动标签更准。</p>
 <p class="ar-learning-sources">依据：论文离线与线上效果、数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03806v1">原论文</a> · <a href="../../../../recommendation-components/2612.03806-real-labeling/">实现解读</a> · <a href="#qa-275a9fbb27c4cdc8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rlef-retrieval" data-paper-title="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval 搜广推与 LLM 应用 Meta Platforms, Inc. 2026-12-02 语义 profile 与目标向量接近并不保证目标排名靠前，因此用线上同款索引评估生成文本对真实生态目标的排序。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入完整固定排序、目标权重和外部格式计数，执行 DR-DCG、固定 z 归一化、格式罚项及中心化；不加载生产 encoder、私有日志或策略。  RLEF retrieval-matching 搜广推 候选生成与搜索匹配 零 gain 的竞争项为何重要？ 它们会占据前列，使正目标折扣增大。 目标从第 1 位降第 3 位，折扣从 1 降至 1/2。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-rlef-retrieval-811d20d4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e631a9ded20b664b">零 gain 的竞争项为何重要？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arlef-retrieval">RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它们会占据前列，使正目标折扣增大。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标从第 1 位降第 3 位，折扣从 1 降至 1/2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03359v1">原论文</a> · <a href="../../../../recommendation-components/2612.03359-rlef-retrieval/">实现解读</a> · <a href="#qa-e631a9ded20b664b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rlef-retrieval" data-paper-title="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval 搜广推与 LLM 应用 Meta Platforms, Inc. 2026-12-02 语义 profile 与目标向量接近并不保证目标排名靠前，因此用线上同款索引评估生成文本对真实生态目标的排序。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入完整固定排序、目标权重和外部格式计数，执行 DR-DCG、固定 z 归一化、格式罚项及中心化；不加载生产 encoder、私有日志或策略。  RLEF retrieval-matching 搜广推 候选生成与搜索匹配 为什么固定参考均值方差？ 使奖励尺度与长度/格式罚项跨组一致，不随每个 seed 的方差改变。 同分同格式在不同组有相同 R。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-7e492745eafa8d6f">为什么固定参考均值方差？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arlef-retrieval">RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>使奖励尺度与长度/格式罚项跨组一致，不随每个 seed 的方差改变。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同分同格式在不同组有相同 R。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03359v1">原论文</a> · <a href="../../../../recommendation-components/2612.03359-rlef-retrieval/">实现解读</a> · <a href="#qa-7e492745eafa8d6f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rlef-retrieval" data-paper-title="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval 搜广推与 LLM 应用 Meta Platforms, Inc. 2026-12-02 语义 profile 与目标向量接近并不保证目标排名靠前，因此用线上同款索引评估生成文本对真实生态目标的排序。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入完整固定排序、目标权重和外部格式计数，执行 DR-DCG、固定 z 归一化、格式罚项及中心化；不加载生产 encoder、私有日志或策略。  RLEF retrieval-matching 搜广推 候选生成与搜索匹配 与 Yuanbao 的效用差异？ RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 同样相关的重复片段可能不增加 Yuanbao 的集合效用。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-60b18bfa4b908286">与 Yuanbao 的效用差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arlef-retrieval">RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同样相关的重复片段可能不增加 Yuanbao 的集合效用。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03359v1">原论文</a> · <a href="../../../../recommendation-components/2612.03359-rlef-retrieval/">实现解读</a> · <a href="#qa-60b18bfa4b908286">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rlef-retrieval" data-paper-title="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval 搜广推与 LLM 应用 Meta Platforms, Inc. 2026-12-02 语义 profile 与目标向量接近并不保证目标排名靠前，因此用线上同款索引评估生成文本对真实生态目标的排序。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。CPU L1，RLEF：冻结索引上的生态反馈奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入完整固定排序、目标权重和外部格式计数，执行 DR-DCG、固定 z 归一化、格式罚项及中心化；不加载生产 encoder、私有日志或策略。  RLEF retrieval-matching 搜广推 候选生成与搜索匹配 为什么完整索引契约拒绝缺目标？ 把缺失目标当零可能隐藏截断造成的收益偏差。 传入只有前两项而目标在第 3 项时，应显式报错。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5de0e142d9e0d25c">为什么完整索引契约拒绝缺目标？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arlef-retrieval">RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Platforms, Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>把缺失目标当零可能隐藏截断造成的收益偏差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>传入只有前两项而目标在第 3 项时，应显式报错。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.03359v1">原论文</a> · <a href="../../../../recommendation-components/2612.03359-rlef-retrieval/">实现解读</a> · <a href="#qa-5de0e142d9e0d25c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ari-reverse" data-paper-title="Approximate Reverse Indexing for Ephemeral Content Retrieval" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Approximate Reverse Indexing for Ephemeral Content Retrieval 搜广推与 LLM 应用 Google LLC 2026-11-30 直播内容随开播、结束不断变化；精确逆索引只能命中热门历史 ID。ARI 把发布和服务都映射到一个共享静态语义 seed 索引。 完整实验成本过高，不复现（审查 DONE）。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只输入小型固定嵌入、列表和显式结束/已看身份；精确 cosine 代替 ScaNN。实际测试核对扇出、去重、乘积、过滤、VCD/CCD；不模拟 TTL 服务或用户流量。  ARI retrieval-matching 搜广推 候选生成与搜索匹配 为什么长尾历史也能命中？ 第一跳按嵌入找最近 seed，历史 ID 不必在 seed 表中。 新观看与旧 seed 相似度 0.9，即可路由。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-ari-reverse-672ad6ea" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-00f93c73b36bfd34">为什么长尾历史也能命中？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aari-reverse">Approximate Reverse Indexing for Ephemeral Content Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google LLC</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>第一跳按嵌入找最近 seed，历史 ID 不必在 seed 表中。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>新观看与旧 seed 相似度 0.9，即可路由。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00284v1">原论文</a> · <a href="../../../../recommendation-components/2612.00284-ari-reverse/">实现解读</a> · <a href="#qa-00f93c73b36bfd34">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ari-reverse" data-paper-title="Approximate Reverse Indexing for Ephemeral Content Retrieval" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Approximate Reverse Indexing for Ephemeral Content Retrieval 搜广推与 LLM 应用 Google LLC 2026-11-30 直播内容随开播、结束不断变化；精确逆索引只能命中热门历史 ID。ARI 把发布和服务都映射到一个共享静态语义 seed 索引。 完整实验成本过高，不复现（审查 DONE）。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只输入小型固定嵌入、列表和显式结束/已看身份；精确 cosine 代替 ScaNN。实际测试核对扇出、去重、乘积、过滤、VCD/CCD；不模拟 TTL 服务或用户流量。  ARI retrieval-matching 搜广推 候选生成与搜索匹配 重复 seed 权重如何合并？ 同一 seed 取历史相似度最大，再与 seed 到直播的相似度相乘。 历史相似 0.7 和 0.9，候选相似 0.8，分数 0.72。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-2c09c5581d29712b">重复 seed 权重如何合并？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aari-reverse">Approximate Reverse Indexing for Ephemeral Content Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google LLC</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>同一 seed 取历史相似度最大，再与 seed 到直播的相似度相乘。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>历史相似 0.7 和 0.9，候选相似 0.8，分数 0.72。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00284v1">原论文</a> · <a href="../../../../recommendation-components/2612.00284-ari-reverse/">实现解读</a> · <a href="#qa-2c09c5581d29712b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ari-reverse" data-paper-title="Approximate Reverse Indexing for Ephemeral Content Retrieval" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Approximate Reverse Indexing for Ephemeral Content Retrieval 搜广推与 LLM 应用 Google LLC 2026-11-30 直播内容随开播、结束不断变化；精确逆索引只能命中热门历史 ID。ARI 把发布和服务都映射到一个共享静态语义 seed 索引。 完整实验成本过高，不复现（审查 DONE）。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只输入小型固定嵌入、列表和显式结束/已看身份；精确 cosine 代替 ScaNN。实际测试核对扇出、去重、乘积、过滤、VCD/CCD；不模拟 TTL 服务或用户流量。  ARI retrieval-matching 搜广推 候选生成与搜索匹配 ARI 与 LSER 缓存哪一侧？ ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 开播更新影响 ARI；用户新会话影响 LSER。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-782e745b5e896813">ARI 与 LSER 缓存哪一侧？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aari-reverse">Approximate Reverse Indexing for Ephemeral Content Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google LLC</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>开播更新影响 ARI；用户新会话影响 LSER。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00284v1">原论文</a> · <a href="../../../../recommendation-components/2612.00284-ari-reverse/">实现解读</a> · <a href="#qa-782e745b5e896813">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ari-reverse" data-paper-title="Approximate Reverse Indexing for Ephemeral Content Retrieval" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Approximate Reverse Indexing for Ephemeral Content Retrieval 搜广推与 LLM 应用 Google LLC 2026-11-30 直播内容随开播、结束不断变化；精确逆索引只能命中热门历史 ID。ARI 把发布和服务都映射到一个共享静态语义 seed 索引。 完整实验成本过高，不复现（审查 DONE）。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。CPU L1，ARI：短时直播内容的两跳逆索引的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 只输入小型固定嵌入、列表和显式结束/已看身份；精确 cosine 代替 ScaNN。实际测试核对扇出、去重、乘积、过滤、VCD/CCD；不模拟 TTL 服务或用户流量。  ARI retrieval-matching 搜广推 候选生成与搜索匹配 为什么本地检索必须过滤结束直播？ 相似度正确也无法保证候选还在播，结束身份需由调用者提供。 排名第一的结束直播被删除，下一项晋升。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-de8de68f123b5bff">为什么本地检索必须过滤结束直播？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aari-reverse">Approximate Reverse Indexing for Ephemeral Content Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google LLC</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>相似度正确也无法保证候选还在播，结束身份需由调用者提供。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>排名第一的结束直播被删除，下一项晋升。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.00284v1">原论文</a> · <a href="../../../../recommendation-components/2612.00284-ari-reverse/">实现解读</a> · <a href="#qa-de8de68f123b5bff">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:onequery" data-paper-title="OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding 搜广推与 LLM 应用 Xiamen University; co-first author Jiejie Qin, Alibaba Group; Harbin Institute of Technology collaborator 2026-11-25 OneQuery把语言识别、纠错、英语翻译和查询标注作为同一次schema引导JSON生成，而不是四个独立模型逐级传错。Stage1混合四类单任务SFT；Stage2从部分标注中保留真值、用Stage1补齐缺字段，清洗后混合3.6M伪标注与310K人工样本；Stage3用任务特定reward做GRPO。生产端14B离线缓存头部查询，蒸馏0.3B学生实时处理尾部。 成本过高，不复现（审查 DONE）；L1机制诊断，不是完整能力复现；L1机制诊断，不是完整能力复现；高成本完整实验不复现（审查 DONE），不接Evolve晋级。本地只执行Eq5–13的reward、优势和clipping算术。QT输入为显式tuple列表，不发明私有标注串的parser；无效schema直接拒绝，不猜造格式reward。空串对空串编辑相似度取1、sigma采用总体标准差、delta=1e-8是显式边界约定。没有语言模型、schema约束解码、部分标注补齐、SFT、GRPO参数训练、蒸馏或服务；gold只作为reward计算输入，不存在读取gold的Agent。  大模型能力与推荐融合 查询理解与结构化生成 搜广推 候选生成与搜索匹配 把四项任务放进一个JSON，改变了什么？ 模型可从原查询联合生成四字段，避免独立流水线只看到上游错误结果；但联合格式本身不保证语义一致，仍需训练与清洗。 教学例：错译商品词会误导流水线QT；联合模型同时看原始拼写和其他字段，有机会纠正，但本地reward并不具备这种生成能力。 2026-11-26">

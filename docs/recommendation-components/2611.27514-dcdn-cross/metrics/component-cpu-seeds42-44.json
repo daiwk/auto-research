@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "method": "dcdn-cross",
+  "manifest_ref": "recommendation:dcdn-cross",
+  "dataset": {
+    "id": "synthetic:dec18-review-closure-supplement-dcdn-cross-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:ba9cf5e42447f0aaee16a5b20ec4b0ee43b74656efb68d503efd296a0e0deaed",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "product": true,
+        "ratio": true,
+        "signed_clamp": true,
+        "denominator_mask": true,
+        "zero_weights_residual": true
+      },
+      "metrics": {
+        "positive_ratio": 2.1609340728339452
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "product": true,
+        "ratio": true,
+        "signed_clamp": true,
+        "denominator_mask": true,
+        "zero_weights_residual": true
+      },
+      "metrics": {
+        "positive_ratio": 1.978448894051366
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "product": true,
+        "ratio": true,
+        "signed_clamp": true,
+        "denominator_mask": true,
+        "zero_weights_residual": true
+      },
+      "metrics": {
+        "positive_ratio": 1.1838482645108073
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "positive_ratio": 1.7744104104653726
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "a19ffb37fc025eb9444b799116cae20be7b6995e",
+    "accelerator": "CPU",
+    "artifact_path": "docs/recommendation-components/2611.27514-dcdn-cross/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec18_review_supplement.py": "6b2e9c7d2085adca7097ddcf8e1afff77fb5b277f6e04865829bf67663f8dadd",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/nov16-dec18-review-closure/supplement/preflight.json": "053832ef9e5024e0b4f8f5260014eb2fcdfba4cd4ff5ea58a2a957abce122559",
+      "src/auto_research/reproductions/cross_division.py": "ba9cf5e42447f0aaee16a5b20ec4b0ee43b74656efb68d503efd296a0e0deaed",
+      "src/auto_research/agent_research/frame_cache_replay.py": "f9fa8dbc16f5bf09ced86b55c8ab5ea09fc2c924c99f803bea8e290da67f9c4d"
+    },
+    "dataset_fingerprint": "sha256:84b20724b161b3e6c125d08669337f2e8dc3e8933ae888f9724e106b1dd08dce",
+    "raw_runner_artifact_sha256": "88de56c8179ff65458cfacec389c0c7357986eb1ade30ee66cdefed74b4a30b5"
+  }
+}

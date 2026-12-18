@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "gamehook-reward",
+  "title": "Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising",
+  "paper_url": "https://arxiv.org/abs/2612.23903v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.23903v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.23903v1",
+  "detail_path": "recommendation-components/2612.23903-gamehook-reward/README.md",
+  "first_author": "Ruoxuan Xia",
+  "first_author_affiliation": "University of Science and Technology of China / Kuaishou Technology",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.23903v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "University of Science and Technology of China",
+    "Kuaishou Technology",
+    "National University of Singapore"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-15",
+  "published_at": "2026-12-15T07:17:04Z",
+  "updated_at": "2026-12-15T07:17:04Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "The [author project repository](https://github.com/RuoxuanXia/GameHook/tree/63e68d5e9873ba70eadbfb71fc6a962a4916326f) contains examples and website JS; model and training source was not located.",
+  "topic": [
+    "GameHook",
+    "research-serving-loop"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.gamehook_rewards.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/gamehook_rewards.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.gamehook_rewards import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.23903v1",
+    "basis": "14 million private interaction records train the user reward model; multi-agent script optimization, video generation, TTS, and a ten-day live ads trial.",
+    "source_location": "§3–4, Appendix A",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "a9446202a656dbad6e89e26f69ad94137f6c8b5cb022a719a9bef360d99cf361",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "91cec3d557bffddbc9112a2407b4de634c75a0b4276caf8c77aa6c29fdbd7604",
+  "english_readme_sha256": "aff105baaea6cd50adbb10c6d8b1ab81abbefed9ec003e82d81aff50f0a70792",
+  "summary": "只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。",
+  "fidelity_note": "The CPU code accepts two probabilities and an external Boolean validity result, then computes rewards and group advantages. No video production or reward-model training is performed.",
+  "fixed_html_sha256": "4c51bd3a661168a2c9c92b122a86844584787b18af2cd2edb9237f2afd8d9613",
+  "author_declared_repository": "https://github.com/RuoxuanXia/GameHook",
+  "online_ab": [
+    {
+      "product": "Short-video platform game ads",
+      "metric": "EVR",
+      "lift_percent": 6.74,
+      "p_value": null,
+      "source_location": "§4.2, Table 1",
+      "source_url": "https://arxiv.org/pdf/2612.23903v1",
+      "traffic": "Ten-day device-randomized experiment, 10% traffic per arm; existing mixed game creatives versus GameHook. All author-reported gains p<0.01. Table 2 uses percentage-point delivery-log comparisons."
+    },
+    {
+      "product": "Short-video platform game ads",
+      "metric": "CTR",
+      "lift_percent": 3.565,
+      "p_value": null,
+      "source_location": "§4.2, Table 1",
+      "source_url": "https://arxiv.org/pdf/2612.23903v1",
+      "traffic": "Ten-day device-randomized experiment, 10% traffic per arm; existing mixed game creatives versus GameHook. All author-reported gains p<0.01. Table 2 uses percentage-point delivery-log comparisons."
+    },
+    {
+      "product": "Short-video platform game ads",
+      "metric": "Game DAU",
+      "lift_percent": 1.863,
+      "p_value": null,
+      "source_location": "§4.2, Table 1",
+      "source_url": "https://arxiv.org/pdf/2612.23903v1",
+      "traffic": "Ten-day device-randomized experiment, 10% traffic per arm; existing mixed game creatives versus GameHook. All author-reported gains p<0.01. Table 2 uses percentage-point delivery-log comparisons."
+    },
+    {
+      "product": "Short-video platform game ads",
+      "metric": "Returning game devices",
+      "lift_percent": 5.76,
+      "p_value": null,
+      "source_location": "§4.2, Table 1",
+      "source_url": "https://arxiv.org/pdf/2612.23903v1",
+      "traffic": "Ten-day device-randomized experiment, 10% traffic per arm; existing mixed game creatives versus GameHook. All author-reported gains p<0.01. Table 2 uses percentage-point delivery-log comparisons."
+    }
+  ],
+  "browse_topic": [
+    "展示层生成与个性化",
+    "个性化创意生成"
+  ],
+  "browse_company": "Kuaishou Technology"
+}

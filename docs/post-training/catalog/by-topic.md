@@ -41,14 +41,15 @@
 - [Density-Aware Reward Scaling: A Reinforcement Learning Framework for Reward-Proportional Sampling](../2611.04792-dars/README.md)（`dars-density`）：期望奖励最大化容易持续强化已密集采样的结果。DARS 在同一条件输入的 rollout 组内估计结果表示密度，以 $r/\rho$ 替换原奖励，再执行常规 GRPO 组优势标准化；不引入 density 网络或替换 policy objective。
 - [Reinforcement Learning with Metacognitive Feedback Elicits Faithful Uncertainty Expression in LLMs](../2606.32032-rlmf/README.md)（`rlmf`）：回答正确性、表达的置信度，以及模型能否评价自身置信表达，是三个不同量。本文先使数值置信接近由采样一致性估计的内在置信，再借元认知自评质量调节 RL 排序；另用训练题自评的高低两端选样，最后由外部改写器把数值映射成自然语言不确定性。
 
-### 隐私保护合成与数据选择
-
-- [MAPLE: Metadata Augmented Private Language Evolution](../2603.19258-maple-icl/README.md)（`maple-icl`）：Private Evolution 的初始合成文本若偏离目标领域，后续多轮演化难以纠正。MAPLE 先从私有文本抽取固定 schema 的分类 metadata，用 AIM 生成 DP 表格 metadata，再结合非私有已捐赠的 metadata–text 示例初始化文本，最后继续 AugPE。
-
 ### 优势估计与多目标优化
 
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../2612.04323-trait-selection-decomposition/README.md)（`trait-selection-decomposition`）：行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。
+- [First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation](../2607.22766-in-context-shapley/README.md)（`in-context-shapley`）：样本作为示例可能改善或伤害近邻预测。作者以 one-shot 与 zero-shot loglik 差构建有向 kNN 图，近似多示例 Shapley。
 - [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../2512.24551-phygdpo/README.md)（`phygdpo`）：生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+### 隐私保护合成与数据选择
+
+- [MAPLE: Metadata Augmented Private Language Evolution](../2603.19258-maple-icl/README.md)（`maple-icl`）：Private Evolution 的初始合成文本若偏离目标领域，后续多轮演化难以纠正。MAPLE 先从私有文本抽取固定 schema 的分类 metadata，用 AIM 生成 DP 表格 metadata，再结合非私有已捐赠的 metadata–text 示例初始化文本，最后继续 AugPE。
 
 ### 步骤奖励与信用分配
 
@@ -156,6 +157,7 @@
 - [CAST: Credit Alignment for Cross-Tokenizer On-Policy Distillation](../../reproductions/2610.13257-cast-opd/README.md)（`cast-opd`）：异构 tokenizer 的同一文本有不同分段，直接比较 token ID 无意义。CAST 先匹配实际解码文本，将教师 span 的总 log probability 均匀投影到学生 span，再按不确定性×局部平滑度分配 credit；未对齐位置通过初始学生 KL 限制漂移。
 - [Continually Post-training Small Models via Synthetic Self-distillation](../../reproductions/2610.13113-synthself/README.md)（`synthself`）：小模型self-rewrite可能失真，直接SFT又可能偏离base分布。SynthSelf用更大的同家族aligner把train demonstration贪心离线改写，通过答案拒绝采样后SFT。
 - [Learning More by Training Less: Uncertainty-Guided Progressive Contraction for Efficient Reasoning Post-Training](../../reproductions/2610.12933-progressive-contraction/README.md)（`progressive-contraction`）：正确teacher CoT也可能经过多种正确/错误后续的reasoning fork。论文对真实prefix做Monte Carlo continuation，按branch不确定性先收缩teacher pool，再经真实student probing epoch按当前NLL选top-M并重路由。
+- [Selective Transfer of RL Updates for Visual Reasoning](../2610.08659-selective-rl-transfer/README.md)（`selective-rl-transfer`）：直接把 donor 最终权重插到 VLM 同时带入初始化位移与 RL 更新。论文分离两者，并匹配截断谱更新的 Frobenius 范数。
 - [CompassOPD: Cross-Family On-Policy Distillation via Within-Family Likelihood Shifts](../2609.10154-compass-opd/README.md)（`compass-opd`）：异构教师与学生的绝对概率刻度不可直接比较。CompassOPD 用教师相对其 reference 的后训练变化作“指南针”，并在模型族内中心化，保留方向而消除不同模型族的整体偏置。
 - [Eliciting Weak-to-Strong Generalization with On-Policy Reverse Distillation](../2609.08798-oprd/README.md)（`oprd`）：OPRD 不直接模仿弱教师答案，而是先测量弱教师经过后训练后的 logit 变化方向，再沿这个方向增强强模型的可验证奖励梯度；核心假设是“学习方向”比弱模型最终能力更容易迁移。
 - [Preserving General Capabilities during Domain Specialization with Uncertainty-Calibrated MOPD](../2608.26735-uc-mopd/README.md)（`uc-mopd`）：普通 MOPD 很少采到强正优势 token，也无法判断更新方向是否可靠。方法扩大温度覆盖，按轨迹正优势密度挑样本，再用熵校准 CLL 概率门控 token 更新。
@@ -485,6 +487,12 @@
 
 ## 在线强化学习与稳定性
 
+### 约束与安全预算
+
+- [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](../2611.39202-cfa-anchors/README.md)（`cfa-anchors`）：单域 RL 可能破坏其他能力；作者用均匀随机 token 序列作为锚点，并缓存参考模型期望 embedding 及 varentropy 权重。
+- [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../2611.39004-tap/README.md)（`tap`）：用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。
+- [Safety as a Budget: Calibrating the Control Channel of Constrained GRPO for Vision-Language Models](../2611.16628-safety-budget-cgrpo/README.md)（`safety-budget-cgrpo`）：给 GRPO 增加安全预算并不足够：scorer 分数的均值偏差会使 dual controller 读错约束，且对已加权总奖励作组内标准化可能消掉 multiplier 的梯度尺度。本文拆成两条通道：原始概率保留 base reward 的组内排序；用独立 judge 在**训练轨迹**上拟合的单调校准映射，只服务于 penalty 与预算控制。
+
 ### 信任域、clip 与梯度稳定
 
 - [Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?](../2611.15404-lgpo/README.md)（`lgpo`）：GRPO 的 importance ratio 同时承担采样分布校正与裁剪约束，二者未必对训练稳定性同样重要。作者发现去掉校正而保留约束时可以稳定；完全 on-policy 时比率恰为 1，ratio clipping 却无法及时限制过度确定的分布。
@@ -552,14 +560,16 @@
 - [TTRL](../2504.16084-ttrl/README.md)（`ttrl`）：同一测试题多次采样，以多数一致答案作为伪标签并即时更新模型，不访问 gold label。
 - [REINFORCE++](../2501.03262-reinforce-plus/README.md)（`reinforce-plus`）：GRPO/RLOO 的 prompt-local 标准差会让不同难度组被随机方差重新加权。REINFORCE++ 保留组内中心化，但使用跨 batch 的全局优势尺度归一化，从而在不引入 critic 的前提下降低方差与局部偏置。
 
-### 约束与安全预算
-
-- [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../2611.39004-tap/README.md)（`tap`）：用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。
-- [Safety as a Budget: Calibrating the Control Channel of Constrained GRPO for Vision-Language Models](../2611.16628-safety-budget-cgrpo/README.md)（`safety-budget-cgrpo`）：给 GRPO 增加安全预算并不足够：scorer 分数的均值偏差会使 dual controller 读错约束，且对已加权总奖励作组内标准化可能消掉 multiplier 的梯度尺度。本文拆成两条通道：原始概率保留 base reward 的组内排序；用独立 judge 在**训练轨迹**上拟合的单调校准映射，只服务于 penalty 与预算控制。
-
 ### 训练推理一致性
 
 - [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](../2611.41862-sampler-replay/README.md)（`sampler-replay`）：RLVR 的 rollout sampler 常带量化、陈旧参数或不同 kernel，和可微 trainer 不完全一致。论文把 sampler 视作最终关心的模型，trainer 是其梯度代理：在 trainer 前向中替换成同一 prefix/position 的采样器隐藏状态、logits 和 expert 选择，但反向沿 trainer 图传播。
+
+## 策略优化
+
+### rollout 预算分配
+
+- [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../2612.21487-flex-failure/README.md)（`flex-failure`）：重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。
+- [Sample-Efficient Self-Training and Self-Play for Large Language Models](../2612.10086-self-training-efficiency/README.md)（`self-training-efficiency`）：同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。
 
 ## 训推一致性与高效 rollout
 
@@ -576,9 +586,3 @@
 
 - [Optimizing What Policies Learn From: Recoverability-Aware Rollout Intervention Learning](../2608.05080-rail/README.md)（`rail`）：**主题：rollout 预算分配。** 均匀 rollout 浪费预算，静态启发式又跟不上策略变化。
 - [SpecRoll: Fast-Slow Verifier-Feedback Adaptation for Speculative Reinforcement Learning Rollouts](../2608.04962-specroll/README.md)（`specroll`）：**主题：RL rollout 加速。** RL 中 target policy 持续变化，静态 drafter 很快过时。
-
-## 策略优化
-
-### rollout 预算分配
-
-- [Sample-Efficient Self-Training and Self-Play for Large Language Models](../2612.10086-self-training-efficiency/README.md)（`self-training-efficiency`）：同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。

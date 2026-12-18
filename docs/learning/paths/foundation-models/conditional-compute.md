@@ -7,7 +7,7 @@ hide:
 
 # 按需计算：专家、弹性深宽与查表记忆
 
-[基础模型](index.md) / 116 个问题 · 29 篇论文
+[基础模型](index.md) / 120 个问题 · 30 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">116 个问题 · 29 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">120 个问题 · 30 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:fuxi-role" data-paper-title="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation 多模态大模型 University of Hong Kong 2026-12-06 统一理解与生成模型同用骨干时，token 角色对不同深度信息的需求不同。Fuxi 在深度、宽度、表示三层协调，深度支路按角色学习 source 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地给定多层 residual source、token role、角色 query 和 norm gain，按原式算权重及混合；没有训练 MoE、VAE 或完整 Transformer。  Fuxi conditional-compute 基础模型 按需计算：专家、弹性深宽与查表记忆 为什么角色参与查询？ 理解与生成 token 可以在共享骨干选择不同深度来源。 两个角色共享 sources，但一个偏浅层，一个偏深层。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<span id="paper-multimodal-models-fuxi-role-16f751a3" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a917475aa566ff1e">为什么角色参与查询？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afuxi-role">Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>理解与生成 token 可以在共享骨干选择不同深度来源。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个角色共享 sources，但一个偏浅层，一个偏深层。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09674v1">原论文</a> · <a href="../../../../multimodal-models/2612.09674-fuxi-role/">实现解读</a> · <a href="#qa-a917475aa566ff1e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:fuxi-role" data-paper-title="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation 多模态大模型 University of Hong Kong 2026-12-06 统一理解与生成模型同用骨干时，token 角色对不同深度信息的需求不同。Fuxi 在深度、宽度、表示三层协调，深度支路按角色学习 source 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地给定多层 residual source、token role、角色 query 和 norm gain，按原式算权重及混合；没有训练 MoE、VAE 或完整 Transformer。  Fuxi conditional-compute 基础模型 按需计算：专家、弹性深宽与查表记忆 归一化沿哪一轴？ 每 token 的 source 轴，不跨 token/角色。 两个 source 权重和必须为 1。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c8d8c3144e189eb4">归一化沿哪一轴？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afuxi-role">Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每 token 的 source 轴，不跨 token/角色。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个 source 权重和必须为 1。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09674v1">原论文</a> · <a href="../../../../multimodal-models/2612.09674-fuxi-role/">实现解读</a> · <a href="#qa-c8d8c3144e189eb4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:fuxi-role" data-paper-title="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation 多模态大模型 University of Hong Kong 2026-12-06 统一理解与生成模型同用骨干时，token 角色对不同深度信息的需求不同。Fuxi 在深度、宽度、表示三层协调，深度支路按角色学习 source 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地给定多层 residual source、token role、角色 query 和 norm gain，按原式算权重及混合；没有训练 MoE、VAE 或完整 Transformer。  Fuxi conditional-compute 基础模型 按需计算：专家、弹性深宽与查表记忆 和 DeepCrossAttention 的读出差异？ Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。 目标 role 改变时 Fuxi source 权重可反转。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-14b2ee51688d3401">和 DeepCrossAttention 的读出差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afuxi-role">Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标 role 改变时 Fuxi source 权重可反转。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09674v1">原论文</a> · <a href="../../../../multimodal-models/2612.09674-fuxi-role/">实现解读</a> · <a href="#qa-14b2ee51688d3401">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:fuxi-role" data-paper-title="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation 多模态大模型 University of Hong Kong 2026-12-06 统一理解与生成模型同用骨干时，token 角色对不同深度信息的需求不同。Fuxi 在深度、宽度、表示三层协调，深度支路按角色学习 source 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。CPU L1，Fuxi：角色条件化的深度残差读出的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地给定多层 residual source、token role、角色 query 和 norm gain，按原式算权重及混合；没有训练 MoE、VAE 或完整 Transformer。  Fuxi conditional-compute 基础模型 按需计算：专家、弹性深宽与查表记忆 零角色查询如何验收？ 所有 source logit 同值，混合应为原值均值。 两源 [3,0] 与 [0,2] 得 [1.5,1]。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-aa893680dd59f1f6">零角色查询如何验收？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Afuxi-role">Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>所有 source logit 同值，混合应为原值均值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两源 [3,0] 与 [0,2] 得 [1.5,1]。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.09674v1">原论文</a> · <a href="../../../../multimodal-models/2612.09674-fuxi-role/">实现解读</a> · <a href="#qa-aa893680dd59f1f6">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:step-jepa" data-paper-title="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/conditional-compute" data-search="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Latent Reasoning in Language Models 基础模型 MBZUAI / NICT, Japan 2026-11-30 普通CoT逐token写过程；固定预算latent CoT可以省文本，却未必直接监督每一步语义转移。StepJEPA把每个逻辑步骤编码为个潜向量，由同一个严格因果Transformer兼任step encoder、latent predictor、step decoder和answer readout。角色embedding与结构化因果mask区分职责，不是另训练四套backbone。 成本过高，不复现（审查 DONE）。任何读gold计划的fixture只能是诊断，不是本方法的能力实现。仅论文审查；成本过高，不复现（审查 DONE）。没有本地算法、模型、loss fixture、operator、GPU运行或能力指标；adapter: null，不自动重试。只完成方法、配置、成本与边界审查。没有下载训练集/checkpoint、创建19M模型或跑loss示意来充数。未产生任何本地准确率、latency或GPU验证回执，也不进入Evolve。StepJEPA的训练gold步骤与推理潜链明确分开；任何读gold计划的fixture只能是诊断，不是本方法的能力实现。  逻辑步骤潜状态 JEPA转移监督 自适应halting 基础模型 按需计算：专家、弹性深宽与查表记忆 StepJEPA比固定数量latent CoT多监督了什么？ 每个逻辑步骤先编码成潜块，predictor直接匹配下一步stop-gradient目标，并学习何时完成；不是只靠最终答案间接要求若干latent有用。四角色共享因果Transformer，不是四模型。 教学例：算式3乘7、再乘4、再除12形成三次语义状态转移，而不是预先强塞六个无明确步骤目标的latent。 2026-12-01">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 按需计算：专家、弹性深宽与查表记忆</a></p>
 <span id="paper-foundation-models-step-jepa-35ce872f" class="ar-learning-paper-anchor"></span>

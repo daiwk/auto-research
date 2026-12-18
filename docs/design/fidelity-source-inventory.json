@@ -10997,7 +10997,7 @@
       {
         "kind": "label_access_requires_role_review",
         "function": "_validated_window_selection_records",
-        "line": 230,
+        "line": 231,
         "qualified_name": "_validated_window_selection_records",
         "expression": "policy.get('authorization', {}).get('answer')",
         "fingerprint": "b426d20e11dcd7345085728d538e763b14855254476a2abb25216c051acc84ff"
@@ -11017,7 +11017,7 @@
       {
         "kind": "label_access_requires_role_review",
         "function": "audit_review_watermark",
-        "line": 103,
+        "line": 174,
         "qualified_name": "audit_review_watermark",
         "expression": "selection_policy.get('authorization', {}).get('answer')",
         "fingerprint": "9f04c1d06fce780adf8e5ca7a935b4e8f3e286a5223aefae31b8c8d527adacbc"

@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-09",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -709,7 +709,9 @@
         "post-training:sampler-replay",
         "post-training:trait-selection-decomposition",
         "post-training:commitment-tuning",
-        "post-training:self-training-efficiency"
+        "post-training:self-training-efficiency",
+        "post-training:cfa-anchors",
+        "post-training:selective-rl-transfer"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -989,6 +991,22 @@
             "结果、负控与边界",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "post-training:cfa-anchors",
+          "position": "Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。",
+          "tradeoff": "两个项可单独计算，不能混作同一效应。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "post-training:selective-rl-transfer",
+          "position": "Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。",
+          "tradeoff": "无需 recipient 梯度训练。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1161,6 +1179,22 @@
           "papers": [
             "post-training:self-training-efficiency",
             "post-training:dapo"
+          ]
+        },
+        {
+          "title": "CFA：内容无关锚点上的分布保持",
+          "body": "CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。 将 [.8,.2] 对调，非零损失。",
+          "papers": [
+            "post-training:cfa-anchors",
+            "post-training:commitment-tuning"
+          ]
+        },
+        {
+          "title": "Selective RL Transfer：隔离与选取谱更新",
+          "body": "前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。 两路 β 相同，结果之差应为 αΓ。",
+          "papers": [
+            "post-training:selective-rl-transfer",
+            "post-training:trait-selection-decomposition"
           ]
         }
       ],
@@ -1386,6 +1420,26 @@
           "papers": [
             "post-training:self-training-efficiency",
             "post-training:dapo"
+          ]
+        },
+        {
+          "id": "cross-closure-cfa-anchors",
+          "question": "CFA 与 commitment tuning 的目标？ 如何用固定输入核对该差异？",
+          "answer": "CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。",
+          "example": "两个项可单独计算，不能混作同一效应。 将 [.8,.2] 对调，非零损失。",
+          "papers": [
+            "post-training:cfa-anchors",
+            "post-training:commitment-tuning"
+          ]
+        },
+        {
+          "id": "cross-closure-selective-rl-transfer",
+          "question": "与 Trait Selection Decomposition 的输入差异？ 如何用固定输入核对该差异？",
+          "answer": "前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。",
+          "example": "无需 recipient 梯度训练。 两路 β 相同，结果之差应为 αΓ。",
+          "papers": [
+            "post-training:selective-rl-transfer",
+            "post-training:trait-selection-decomposition"
           ]
         }
       ],
@@ -1753,6 +1807,30 @@
             "post-training:dapo": "ef284ba49f4a2d69df1344e5e711824c9f960880ae072584040e69bf744334b2"
           },
           "summary": "用 Google 的 8/8 分半分析补入生成 token 成本维度，与 DAPO 的训练损失 token 归一及动态筛组区分。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "post-training:cfa-anchors",
+            "post-training:commitment-tuning"
+          ],
+          "summary": "Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。",
+          "source_revisions": {
+            "post-training:cfa-anchors": "00d829dfef668b9f6d32d48d30acd1ca5b8d7c66076a4f0c003e9a8b82ffd7b4",
+            "post-training:commitment-tuning": "e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "post-training:selective-rl-transfer",
+            "post-training:trait-selection-decomposition"
+          ],
+          "summary": "Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。",
+          "source_revisions": {
+            "post-training:selective-rl-transfer": "b1a6325776997adb51b7e97d83ea9d7632533f746ea9990b76cc9f3168d09e49",
+            "post-training:trait-selection-decomposition": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee"
+          }
         }
       ]
     },
@@ -3309,7 +3387,7 @@
     "teacher-and-context": {
       "title": "教师更强仍可能教错：信息、兼容性与成功行为保护",
       "thesis": "教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。",
-      "updated": "2026-12-11",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "post-training:p2-mopd",
         "post-training:targeted-guidance",
@@ -3371,7 +3449,8 @@
         "post-training:care-opd",
         "post-training:elpsd",
         "post-training:react-opsd",
-        "post-training:cox-opd"
+        "post-training:cox-opd",
+        "post-training:flex-failure"
       ],
       "axes": [
         "教师来源：同参数特权视图或独立领域专家",
@@ -3578,6 +3657,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "post-training:flex-failure",
+          "position": "React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。",
+          "tradeoff": "失败 token 不要求更新 FLEx 权重。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -3710,6 +3797,14 @@
           "body": "ReActOPSD 有条件地重取带局部提示的教师分数。Cox-OPD 保留取分协议，从给定分差和实际长度计算每个更新位置的生存权重。即使同一位置原始分差相同，也可能因前缀不同获得不同信用。对照应该控制教师上下文、采样和训练预算，才能定位具体改动。",
           "papers": [
             "post-training:cox-opd",
+            "post-training:react-opsd"
+          ]
+        },
+        {
+          "title": "FLEx：从失败上下文反向外推 logits",
+          "body": "FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。 clean logits。使用失败路门槛会允许原本极不可信 token。 clean=-20、failed=100 的 token 仍可能被屏蔽。",
+          "papers": [
+            "post-training:flex-failure",
             "post-training:react-opsd"
           ]
         }
@@ -3894,6 +3989,16 @@
           "example": "两条长度 4 的轨迹在第三个词元分差相同，提高其中一条第二词元的偏差即可降低其第三词元权重。",
           "papers": [
             "post-training:cox-opd",
+            "post-training:react-opsd"
+          ]
+        },
+        {
+          "id": "cross-closure-flex-failure",
+          "question": "FLEx 与 React-OPSD 的更新时间？ 如何用固定输入核对该差异？",
+          "answer": "FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。 clean logits。使用失败路门槛会允许原本极不可信 token。",
+          "example": "失败 token 不要求更新 FLEx 权重。 clean=-20、failed=100 的 token 仍可能被屏蔽。",
+          "papers": [
+            "post-training:flex-failure",
             "post-training:react-opsd"
           ]
         }
@@ -4162,13 +4267,25 @@
             "post-training:cox-opd": "0e4a763d49448aaa81c1ef412859b7d59b71cda0b7e1926d2199ce517ca81e0d",
             "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238"
           }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "post-training:flex-failure",
+            "post-training:react-opsd"
+          ],
+          "summary": "React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。",
+          "source_revisions": {
+            "post-training:flex-failure": "f78592d4a96ac65d71b9c35654bf61f28df667242ca1d281be06e375aa20ea95",
+            "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238"
+          }
         }
       ]
     },
     "data-and-budget": {
       "title": "省掉哪一份算力：选问题、少生成、分枝与有条件重放",
       "thesis": "数据与预算方法改变的是训练链路的不同位置。课程重估当前难度，LESSER降低筛选特征成本，STOPD随机少生成并校正，BranchOPD增加关键分枝，Lightning缓存教师，TAR召回被压制的正确模式；少调用一次教师不等于整个训练更便宜。",
-      "updated": "2026-11-26",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "post-training:ask-to-distill",
         "post-training:tar-adaptive-replay",
@@ -4213,7 +4330,8 @@
         "post-training:tailroll",
         "post-training:colir-replay",
         "post-training:ctrl",
-        "post-training:feast"
+        "post-training:feast",
+        "post-training:in-context-shapley"
       ],
       "axes": [
         "选择对象：问题、token位置、后缀、历史轨迹",
@@ -4342,6 +4460,14 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "post-training:in-context-shapley",
+          "position": "FEAST 以训练历史与当前聚类分配 rollout 预算；此法用固定预测影响识别有害或稀有数据，从而给数据策展独立证据。",
+          "tradeoff": "罕见 OOK 高的数据未必应移除。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -4409,6 +4535,14 @@
           "papers": [
             "post-training:feast",
             "post-training:rail"
+          ]
+        },
+        {
+          "title": "一阶 ICL Shapley：有向样本影响图",
+          "body": "FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 原文定义无出边为 undefined。强行设零会虚构中性贡献。 入度 2 出度 0，OOK=1 且 δ=NaN。",
+          "papers": [
+            "post-training:in-context-shapley",
+            "post-training:feast"
           ]
         }
       ],
@@ -4501,6 +4635,16 @@
           "papers": [
             "post-training:feast",
             "post-training:rail"
+          ]
+        },
+        {
+          "id": "cross-closure-in-context-shapley",
+          "question": "与 FEAST 的预算对象差异？ 如何用固定输入核对该差异？",
+          "answer": "FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 原文定义无出边为 undefined。强行设零会虚构中性贡献。",
+          "example": "罕见 OOK 高的数据未必应移除。 入度 2 出度 0，OOK=1 且 δ=NaN。",
+          "papers": [
+            "post-training:in-context-shapley",
+            "post-training:feast"
           ]
         }
       ],
@@ -4659,6 +4803,18 @@
           "source_revisions": {
             "post-training:feast": "676d734ea3ecc3a226000a6fb7e6cc653eaf182363f55077b2723190780448b3",
             "post-training:rail": "1e60cba323dbe55dc7d133e062a7458d611618abd1e81c797b73fd5410e4aaf2"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "post-training:in-context-shapley",
+            "post-training:feast"
+          ],
+          "summary": "FEAST 以训练历史与当前聚类分配 rollout 预算；此法用固定预测影响识别有害或稀有数据，从而给数据策展独立证据。",
+          "source_revisions": {
+            "post-training:in-context-shapley": "d2b1406efb044311556ca995b1cb9c464a9264d52eb5a67ebc65dcfddaedc98b",
+            "post-training:feast": "676d734ea3ecc3a226000a6fb7e6cc653eaf182363f55077b2723190780448b3"
           }
         }
       ]

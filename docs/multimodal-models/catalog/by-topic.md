@@ -36,6 +36,7 @@
 
 ## 多实例编辑与注意力隔离
 
+- 2026-12-06 · [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](../../multimodal-models/2612.09674-fuxi-role/README.md)（`fuxi-role`）：统一理解与生成模型同用骨干时，token 角色对不同深度信息的需求不同。Fuxi 在深度、宽度、表示三层协调，深度支路按角色学习 source 权重。
 - 2026-06-30 · [Editing Everything Everywhere All at Once](../../multimodal-models/2606.31278-mice/README.md)（`mice`）：多区域同时编辑容易把一处指令的属性传到另一处。MICE 在联合注意力中隔离不同文字组，并用实例掩码的平滑空间偏置控制视觉交互，以兼顾局部绑定与周围区域融合。方法不训练新的编辑模型。
 
 ## 多流语音单元与打分
@@ -92,6 +93,7 @@
 
 ## 视觉状态转移监督
 
+- 2026-12-07 · [Structure-from-Motion by Looping a Feedforward Transformer](../../multimodal-models/2612.10865-loopmap-stop/README.md)（`loopmap-stop`）：循环式 SfM 在难场景需要多轮推理，容易场景可以提前停。LoopMap 用相邻 latent 变化确定实际轮数，无需每轮解码几何。
 - 2026-11-12 · [Back to Pixels: Lifting Latent Video Diffusion into Pixel Space](../../multimodal-models/2611.17336-pixvid/README.md)（`pixvid`）：像素视频生成避免VAE潜空间约束，但直接从零学习大规模时空关系成本很高。PixVid保留预训练latent DiT知识，以离线像素—latent线性对齐融合进patch embedding、校准噪声时间步，再加入detailer处理高频细节。高分辨率patch初始化与新增上采样块控制token数量，不能只把VAE删掉就等同本文。[§2—3](https://arxiv.org/html/2611.17336v1#S2) **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-10-08 · [WOVEN: Weaving Visual World Modeling into Multimodal LLMs](../../reproductions/2610.12417-woven/README.md)（`woven`）：静态识别不等于理解状态变化。WOVEN以$(s,a,s')$为共同对象，用视频生成模型rollout提供结果/中间状态，而非在prompt里预写结果。相同初始状态在不同动作下的rollout提供counterfactual候选；按scene、action、reasoning三个轴形成可控监督，用error-typed distractors区分错误机制。
 

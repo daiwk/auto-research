@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "page": 4,
+  "caption": "Figure 2: Overall architecture of FiGen. Q2V and V2Q generators learn bidirectional generative alignment with reconstruction and KL…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    48,
+    56,
+    563,
+    315
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.22932v1#page=4",
+  "source_pdf_sha256": "0a4aa68b386d9d942a8a8b34411b14ec704ac21468ee3847d31600b51ac2ba8b",
+  "asset_sha256": "1af9ffe8ad1fd7ff7d0aeffbd090562270655c63e4a2e035e548dee039df81d0",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

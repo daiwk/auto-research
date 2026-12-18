@@ -10,6 +10,7 @@
 - [GESE](../2609.15094-gese/README.md)：集合级生成探索后按请求上下文选择标题。
 
 ### 个性化创意生成
+- [Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising](../../recommendation-components/2612.23903-gamehook-reward/README.md)：只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。
 - [MAPS: A Multi-Agent Personalized Script-Driven Video Advertising System Enhanced by Reinforcement Learning](../../recommendation-components/2610.25748-maps-creative/README.md)：以画像、脚本、导演和反思四Agent将广告创意从静态检索转为个性化生成，脚本SFT后用结构、偏好和商品事实的混合奖励优化，再按线上反馈路由最小修改。正文有快手场景量化A/B；仅收录方法与成本，不把奖励加权器包装为完整视频广告系统。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ## 排序与长序列建模
@@ -183,7 +184,9 @@
 - [TIGER](../2305.05065-tiger/README.md)：先用 RQ-VAE 构造层级 Semantic ID，再自回归生成目标物品。
 
 ### 排序网络与长序列
+- [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../recommendation-components/2612.26106-recformer-kd/README.md)：CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。
 - [Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic](../../recommendation-components/2612.00834-moira/README.md)：MoMixer以场景gate、逐token投影、固定无放回元素采样和每层prefix保留场景信号；Moira联合训练full/lite共享embedding并按过去广告位R/Q路由请求。
+- [Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking](../../recommendation-components/2611.27514-dcdn-cross/README.md)：NumPy 双支路按给定权重执行 Eq. 3，负控覆盖正负分母、零、近零、分母掩码与残差。没有训练 ranker、上线或 fused Triton 性能验证。
 - [RECAP CTR](../2609.37905-recap-ctr/README.md)：在共享参数递归 backbone 上形成多条 estimator route，以 route 平均与训练轨迹 EMA 扩展 estimator scaling；无线上 A/B，只作为诊断与 Evolve 算子。
 - [KuaFu](../2609.31045-kuafu/README.md)：将单条行为独立编码、双轴压缩成可复用缓存，按顺序送入解码器，并以阶段化训练约束压缩事实保真。
 - [ChronicleRec](../2609.12375-chronicle-rec/README.md)：以非均匀历史合并、因果 query 锚点和多 horizon alignment 生成可缓存的长期用户 token。
@@ -356,6 +359,7 @@
 - [Hierarchical Contextual Uplift Bandits for Catalog Personalization](../2601.14333-hcub/README.md)：用层级上下文 uplift bandit 在目录个性化中学习增量收益。
 
 ### 多任务与联合标签
+- [RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling](../../recommendation-components/2612.15876-rolgal-cvr/README.md)：本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。
 - [Learned Cross-Task Relationships in Multi-Task Models](../../recommendation-components/2609.28776-cross-task-relationships/README.md)：在共享多任务网络中加入成对 cross-label 或缺失的无条件辅助头，显式估计联合概率与协方差。公开 KuaiRand 小切片对比原始边际头、真实联合标签和打乱联合标签控制；不混淆辅助训练收益与把新预测输入下游 RL 策略的生产收益。
 
 ### 广告归因与弱监督
@@ -369,6 +373,7 @@
 - [Reinforcement Learning for Controller Parameters in the Auto-Bidding System at Pinterest](../../recommendation-components/2610.33248-pinterest-rlbp/README.md)：保留高频PID，在日级从9个P/I倍率动作中选择，分别回归预算利用率与CPC相对生产基线的变化，再按生命周期融合并top-K随机选择。实际部署gamma为0；本地实现双头目标、负CPC奖励与有界策略/IPS核，不实现私有Q网络或线上出价。
 
 ### 大模型能力与推荐融合
+- [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../recommendation-components/2612.04785-cure-coupled/README.md)：本地仅对调用者提供的单一用户两组数值奖励做校准/优势计算。没有构造伪用户、训练跨域推荐器或对线上效果作归因。
 - [KL-MOPD: Discrepancy-Aware Multi-Objective On-Policy Distillation for Generative Recommendation](../../recommendation-components/2610.36973-kl-mopd/README.md)：先在冻结初始学生的生成前缀上按位置估计到两位教师的反向KL，以其比例固定教师权重。当前学生在自己的前缀上最小化加权反向KL；本地仅实现校准和可微损失，不运行推荐器或继承线上收入增益。
 
 ### 多任务与联合建模
@@ -393,6 +398,7 @@
 - [COBRA](../2503.02453-cobra/README.md)：先执行稀疏生成缩小候选空间，再用稠密生成细排，形成级联召回—排序路径。
 
 ### 重排、混排与多目标页面决策
+- [Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates](../../recommendation-components/2612.25623-gcr-slate/README.md)：CPU 函数接收固定候选集与 prefix→分数回调，检查动态顺序、去重、硬约束和无可行项时停止；不声称重现学习式 predictor 或 compiled serving。
 - [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](../../recommendation-components/2612.04447-shopee-odt/README.md)：为工业重排保留显式逐项分数、在线业务控制与可行性掩码。深层 ODT 只查询共享历史 K/V，选中项的 K/V 才进入下一轮。
 - [Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking](../../recommendation-components/2611.07591-ice/README.md)：将展示到点击拆成达到曝光与条件点击；浏览深度尾和约束曝光，停止梯度门控抑制未曝光上下文，列表 KL 建模点击竞争。本地只验证张量组件。
 - [Once Generated, Ranked: End-to-End Generative Slate Recommendation with Unified Semantic-Collaborative IDs](../2608.17613-ogr/README.md)：以统一语义-协同 ID 生成整张 slate，再用列表反馈做保守策略对齐。
@@ -424,6 +430,7 @@
 - [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../recommendation-components/2611.35508-rem/README.md)：REM用行为监督teacher蒸馏内容student，检索schema约束查询VLM，并以AVF-IPF属性匹配和意图policy控制视觉/属性分级顺序，最后仅在同tier内按个性化打平。本地只执行CPU属性计分与显式tier词典序，不生成属性、policy或模型预测。
 
 ### 粗排与精排
+- [FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search](../../recommendation-components/2612.22932-figen-cvae/README.md)：本地逐方向计算给定重建向量和高斯参数的 loss，另计算给定投影上的目标注意力。没有训练 CVAE 或生产双塔；两方向调用该公式后由实际训练器求和。
 - [OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step towards Unified Ranking](../../recommendation-components/2611.40289-omniprerank/README.md)：以共享早期计算和完整隐藏状态交接，把粗排浅层与截断后的精排深层接成渐进计算；本地只实现状态续算、缓存失效与整包回退，不是生产粗精排服务。
 
 ## 内容理解、审核与风险控制
@@ -567,6 +574,7 @@
 
 ### 召回、触发与多通道路由
 - [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../recommendation-components/2612.18101-cema/README.md)：按正例的同类型与 POI 排除规则选出四负例，然后按事件权重、独立分母和组数计算对比目标。
+- [Approximate Reverse Indexing for Ephemeral Content Retrieval](../../recommendation-components/2612.00284-ari-reverse/README.md)：CPU 只输入小型固定嵌入、列表和显式结束/已看身份；精确 cosine 代替 ScaNN。实际测试核对扇出、去重、乘积、过滤、VCD/CCD；不模拟 TTL 服务或用户流量。
 - [From Waste to Discovery: Recycling High-Scored Unexposed Candidates in Taobao Feed Recommendation](../../recommendation-components/2611.05997-ured/README.md)：从排序器已打分但未展示的候选中按会话保留高分项，聚合后按时间去重，再按近期曝光类目和商品去重筛选。本地仅验证时间、截断与过滤顺序。
 
 ### 招聘匹配与多任务学习
@@ -579,6 +587,8 @@
 ### 生成式召回与意图条件
 - [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README.md)：按前五条扩展路径的去重检索并集、真实消费权重和字段护栏给奖励，组优势按有效轨迹求解，裁剪与 KL 只读扩展掩码。
 - [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../recommendation-components/2612.12974-gram-rr/README.md)：固定 v1 按请求排除全部点击的负例并集，逐保留商品计算对比对齐和无温度 RPA；作者生产 A/B 单列。
+- [BAD: Backtracking Autoregressive Decoding in Generative Recommendation](../../recommendation-components/2612.07775-bad-backtrack/README.md)：输入合法子节点上归一化的 p 与严格正 q；检查平稳方程、质量守恒及反例排序。没有学习回退头、构造语义 ID 或运行 beam search。
+- [RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval](../../recommendation-components/2612.03359-rlef-retrieval/README.md)：CPU 输入完整固定排序、目标权重和外部格式计数，执行 DR-DCG、固定 z 归一化、格式罚项及中心化；不加载生产 encoder、私有日志或策略。
 
 ## 生成式推荐与语义ID
 

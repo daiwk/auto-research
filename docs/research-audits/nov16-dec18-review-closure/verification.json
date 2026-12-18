@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-18",
+  "review_state_sha256": "cb0dd20a35753478c6fe17fa287ed673588bcd3a28aa2367703c12807124e17c",
+  "selected_cpu_components": 27,
+  "actual_seed_diagnostics": 81,
+  "raw_cpu_elapsed_seconds": 0.24534920789301395,
+  "component_tests": {
+    "first_batch": 83,
+    "supplement": 9
+  },
+  "targeted_contracts": {
+    "passed": 115,
+    "source": "final-targeted.log; scope includes selection/watermark, versions, execution/documentation contracts"
+  },
+  "local_checks": {
+    "ruff": "passed",
+    "compileall": "passed",
+    "paper_specs_check": "passed",
+    "paper_specs_validate": "passed",
+    "fidelity_inventory": "passed after reviewed line-number regeneration",
+    "gpu_evidence": "passed",
+    "platform_completion": "passed",
+    "minimal_install_metadata_and_cli": "passed",
+    "metric_schema_v2": {
+      "artifacts": 1374,
+      "would_update": 0
+    },
+    "reconciliation": "passed",
+    "manifest_cli_papers": 410,
+    "english_complete": "passed",
+    "readme_sync": "passed",
+    "strict_mkdocs_build_seconds": 74.2
+  },
+  "initial_local_failures_retained": [
+    "new question-bank contract test treated each entry as a list; fixed to nested questions before targeted rerun",
+    "missing reviewed English catalog label for first-order ICL Shapley; added label and regenerated",
+    "fidelity inventory line offsets changed; regenerated after confirming exact old access expressions unchanged"
+  ],
+  "full_local_suite": "running when this review evidence was assembled; use actual final test output",
+  "remote_ci": "pending-at-commit; inspect the actual PR head checks",
+  "outer_workspace_porcelain_z_sha256": "bcdb074db27c6cc871a1f3f19c66daf885162fe12212ac608843dd2da59dfb2d"
+}

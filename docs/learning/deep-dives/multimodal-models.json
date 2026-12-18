@@ -1255,7 +1255,7 @@
     "world-state-actions": {
       "title": "会预测下一幕，还不等于会行动或保持同一个世界",
       "thesis": "世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。",
-      "updated": "2026-12-14",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "foundation-models:alps",
         "multimodal-models:aw0",
@@ -1300,7 +1300,8 @@
         "multimodal-models:frozen-forecasting",
         "multimodal-models:gemini-4-audio",
         "foundation-models:gazewam",
-        "foundation-models:mage-rulers"
+        "foundation-models:mage-rulers",
+        "multimodal-models:loopmap-stop"
       ],
       "axes": [
         "学习对象：未来latent、动作分布、视觉转移、持久几何",
@@ -1587,6 +1588,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "multimodal-models:loopmap-stop",
+          "position": "SCALE4D 面向时空轨迹和米制尺度读出；LoopMap 针对多视角重建的同一 latent solver 自适应迭代数。",
+          "tradeoff": "下一轮 latent 差不是尺度真值误差。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1781,6 +1790,14 @@
           "body": "相机平移的公制跨度能随多视角射线进入几何模型。偶遇尺子则在相对几何恢复之后约束一个比例。两个尺寸先验都偏小也可能给出尖峰，因此似然峰与标定真值属于不同证据。",
           "papers": [
             "foundation-models:mage-rulers",
+            "foundation-models:scale4d"
+          ]
+        },
+        {
+          "title": "LoopMap：相机与图像 latent 的自适应停机",
+          "body": "LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。 原式严格小于 γ；相等继续直至满足阈值或 Kmax。 δ2=.2、δ3=.1 时停 3。",
+          "papers": [
+            "multimodal-models:loopmap-stop",
             "foundation-models:scale4d"
           ]
         }
@@ -2034,6 +2051,16 @@
           "example": "三把尺子的规格都只是真值的 90%，相对几何恰当时，联合峰值也可能只有真值尺度的 90%。",
           "papers": [
             "foundation-models:mage-rulers",
+            "foundation-models:scale4d"
+          ]
+        },
+        {
+          "id": "cross-closure-loopmap-stop",
+          "question": "与 SCALE4D 的目标差异？ 如何用固定输入核对该差异？",
+          "answer": "LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。 原式严格小于 γ；相等继续直至满足阈值或 Kmax。",
+          "example": "下一轮 latent 差不是尺度真值误差。 δ2=.2、δ3=.1 时停 3。",
+          "papers": [
+            "multimodal-models:loopmap-stop",
             "foundation-models:scale4d"
           ]
         }
@@ -2360,6 +2387,18 @@
           "summary": "增加物体尺寸似然的尺度标定路径，与相机条件米制几何并列。",
           "source_revisions": {
             "foundation-models:mage-rulers": "490dd634c8c25cfca414ea43397f6718837a1d6e0fa7a66e6a06c11e7c0e5140",
+            "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "multimodal-models:loopmap-stop",
+            "foundation-models:scale4d"
+          ],
+          "summary": "SCALE4D 面向时空轨迹和米制尺度读出；LoopMap 针对多视角重建的同一 latent solver 自适应迭代数。",
+          "source_revisions": {
+            "multimodal-models:loopmap-stop": "31839402ea7825ad8ad40943503b09ca0e64ad6e4e77787519abaf1a6a42acdb",
             "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
           }
         }

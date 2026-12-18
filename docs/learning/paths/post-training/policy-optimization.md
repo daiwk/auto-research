@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 296 个问题 · 74 篇论文
+[LLM 后训练](index.md) / 304 个问题 · 76 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">296 个问题 · 74 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">304 个问题 · 76 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么单看筛掉的题目比例会高估节约的生成预算？ 输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。 教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。 2026-12-09">
@@ -239,6 +239,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：记录选expert2而当前gate最高是expert1，核确实执行2；这验证选择规则，不证明Sokoban胜率。</p>
 <p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.41862v1">原论文</a> · <a href="../../../../post-training/2611.41862-sampler-replay/">实现解读</a> · <a href="#qa-a4bb1c7a876dcef6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cfa-anchors" data-paper-title="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors LLM 后训练 University of California, Los Angeles 2026-11-29 单域 RL 可能破坏其他能力；作者用均匀随机 token 序列作为锚点，并缓存参考模型期望 embedding 及 varentropy 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 给定固定词嵌入与小型概率张量，算缓存与目标损失；不再造数据、执行 teacher-forced 模型或训练视觉策略。  CFA policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 为什么只缓存特征期望？ 线性 embedding kernel 的 MMD 可由两个期望的平方距离精确表示。 词表很大时仍只缓存 d 维向量。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-cfa-anchors-edb957f4" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-f8113514357d23de">为什么只缓存特征期望？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acfa-anchors">CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of California, Los Angeles</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>线性 embedding kernel 的 MMD 可由两个期望的平方距离精确表示。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>词表很大时仍只缓存 d 维向量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39202v1">原论文</a> · <a href="../../../../post-training/2611.39202-cfa-anchors/">实现解读</a> · <a href="#qa-f8113514357d23de">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cfa-anchors" data-paper-title="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors LLM 后训练 University of California, Los Angeles 2026-11-29 单域 RL 可能破坏其他能力；作者用均匀随机 token 序列作为锚点，并缓存参考模型期望 embedding 及 varentropy 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 给定固定词嵌入与小型概率张量，算缓存与目标损失；不再造数据、执行 teacher-forced 模型或训练视觉策略。  CFA policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 均匀概率的 varentropy？ 所有有质量的 token logp 相同，方差为零。 [.5,.5] 的权重为 0。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-5fb004f4fe83cf1c">均匀概率的 varentropy？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acfa-anchors">CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of California, Los Angeles</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>所有有质量的 token logp 相同，方差为零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>[.5,.5] 的权重为 0。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39202v1">原论文</a> · <a href="../../../../post-training/2611.39202-cfa-anchors/">实现解读</a> · <a href="#qa-5fb004f4fe83cf1c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cfa-anchors" data-paper-title="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors LLM 后训练 University of California, Los Angeles 2026-11-29 单域 RL 可能破坏其他能力；作者用均匀随机 token 序列作为锚点，并缓存参考模型期望 embedding 及 varentropy 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 给定固定词嵌入与小型概率张量，算缓存与目标损失；不再造数据、执行 teacher-forced 模型或训练视觉策略。  CFA policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 CFA 与 commitment tuning 的目标？ CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 两个项可单独计算，不能混作同一效应。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-457eed98ac0dcde5">CFA 与 commitment tuning 的目标？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acfa-anchors">CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of California, Los Angeles</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个项可单独计算，不能混作同一效应。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39202v1">原论文</a> · <a href="../../../../post-training/2611.39202-cfa-anchors/">实现解读</a> · <a href="#qa-457eed98ac0dcde5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cfa-anchors" data-paper-title="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors LLM 后训练 University of California, Los Angeles 2026-11-29 单域 RL 可能破坏其他能力；作者用均匀随机 token 序列作为锚点，并缓存参考模型期望 embedding 及 varentropy 权重。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。CPU L1，CFA：内容无关锚点上的分布保持的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 给定固定词嵌入与小型概率张量，算缓存与目标损失；不再造数据、执行 teacher-forced 模型或训练视觉策略。  CFA policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 参考与当前完全相同如何验证？ 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。 将 [.8,.2] 对调，非零损失。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7b4e833c1c437f0f">参考与当前完全相同如何验证？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acfa-anchors">CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of California, Los Angeles</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>将 [.8,.2] 对调，非零损失。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.39202v1">原论文</a> · <a href="../../../../post-training/2611.39202-cfa-anchors/">实现解读</a> · <a href="#qa-7b4e833c1c437f0f">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:tap" data-paper-title="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training LLM 后训练 Rutgers University 2026-11-28 用户请求完全正常，但环境有低概率隐藏危险；先核实会多花工具调用，直接执行通常成功，却偶尔造成大损失。本文将用户偏好建模为风险厌恶的期望效用，指出组内均值优化与低尾风险最优策略可能不同。TAP 先标准化同一请求的奖励，再用负温度 softmax 加大低奖励 rollout 的负优势。它改变更新的权重，不负责识别危险、构造验证工具或证明某个真实用户确实具有指数效用。 完整实验成本过高，不复现（审查 DONE）；仅L1诊断，不是模型能力、GPU评测或Evolve晋级证据。component_only / CPU L1：真实执行组内优势公式和论文指定合成二臂 bandit，不是 LLM、SafeTask 或安全能力复现。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接 Evolve。standardized_rewards、tail_weights、tap_advantages执行等概率 rollout 组的 Eq.9–10，NumPy float64，使用明确的本地。不实现 Appendix A.2 的 CAPE 重要性加权变体、PPO trainer、工具解析或模型训练。  policy-optimization tap LLM 后训练 策略优化：谁在采样，谁在被更新 请求没有恶意，为什么均值奖励仍可能学出危险策略？ 危险来自隐藏世界而非用户文本。直接执行大多成功、每次检查都扣分，所以高均值策略可能把罕见大损失转嫁给用户；TAP建模的风险厌恶用户不按均值选策略。 教学例：备份检查每次花0.1分，直接删文件九次省事、一次毁掉唯一备份；请求本身不含攻击文本。 2026-12-01">
@@ -1352,6 +1405,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如日志显示梯度零，但权重衰减仍能改模型，因此跳过与零梯度不是同一件事。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.12161">原论文</a> · <a href="../../../../post-training/2610.12161-zcpo/">实现解读</a> · <a href="#qa-3d89399c52763499">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:selective-rl-transfer" data-paper-title="Selective Transfer of RL Updates for Visual Reasoning" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Selective Transfer of RL Updates for Visual Reasoning LLM 后训练 Independent Researcher 2026-10-06 直接把 donor 最终权重插到 VLM 同时带入初始化位移与 RL 更新。论文分离两者，并匹配截断谱更新的 Frobenius 范数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 小矩阵 SVD、能量比例及两系数组合，独立验证 norm、rank、初始化位移差；没有加载 donor 权重或选择线上系数。  Selective RL Transfer policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 为什么先取 R−B？ 隔离 RL 阶段真实增量，避免把跨初始化差误算成 RL 能力。 B−V 独立作为 Γ。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-selective-rl-transfer-44acd324" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-092e9015fa1a8b72">为什么先取 R−B？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aselective-rl-transfer">Selective Transfer of RL Updates for Visual Reasoning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>隔离 RL 阶段真实增量，避免把跨初始化差误算成 RL 能力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>B−V 独立作为 Γ。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08659v1">原论文</a> · <a href="../../../../post-training/2610.08659-selective-rl-transfer/">实现解读</a> · <a href="#qa-092e9015fa1a8b72">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:selective-rl-transfer" data-paper-title="Selective Transfer of RL Updates for Visual Reasoning" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Selective Transfer of RL Updates for Visual Reasoning LLM 后训练 Independent Researcher 2026-10-06 直接把 donor 最终权重插到 VLM 同时带入初始化位移与 RL 更新。论文分离两者，并匹配截断谱更新的 Frobenius 范数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 小矩阵 SVD、能量比例及两系数组合，独立验证 norm、rank、初始化位移差；没有加载 donor 权重或选择线上系数。  Selective RL Transfer policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 rank-one 如何公平比较？ 截断后恢复原矩阵的 Frobenius 范数，消除幅度混淆。 diag(4,1) 的 rank-one 范数从 4 放大到 √17。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-d54d5afbe17e8312">rank-one 如何公平比较？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aselective-rl-transfer">Selective Transfer of RL Updates for Visual Reasoning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>截断后恢复原矩阵的 Frobenius 范数，消除幅度混淆。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>diag(4,1) 的 rank-one 范数从 4 放大到 √17。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08659v1">原论文</a> · <a href="../../../../post-training/2610.08659-selective-rl-transfer/">实现解读</a> · <a href="#qa-d54d5afbe17e8312">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:selective-rl-transfer" data-paper-title="Selective Transfer of RL Updates for Visual Reasoning" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Selective Transfer of RL Updates for Visual Reasoning LLM 后训练 Independent Researcher 2026-10-06 直接把 donor 最终权重插到 VLM 同时带入初始化位移与 RL 更新。论文分离两者，并匹配截断谱更新的 Frobenius 范数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 小矩阵 SVD、能量比例及两系数组合，独立验证 norm、rank、初始化位移差；没有加载 donor 权重或选择线上系数。  Selective RL Transfer policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 与 Trait Selection Decomposition 的输入差异？ 前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 无需 recipient 梯度训练。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1cc390fed72339fa">与 Trait Selection Decomposition 的输入差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aselective-rl-transfer">Selective Transfer of RL Updates for Visual Reasoning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>无需 recipient 梯度训练。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08659v1">原论文</a> · <a href="../../../../post-training/2610.08659-selective-rl-transfer/">实现解读</a> · <a href="#qa-1cc390fed72339fa">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:selective-rl-transfer" data-paper-title="Selective Transfer of RL Updates for Visual Reasoning" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Selective Transfer of RL Updates for Visual Reasoning LLM 后训练 Independent Researcher 2026-10-06 直接把 donor 最终权重插到 VLM 同时带入初始化位移与 RL 更新。论文分离两者，并匹配截断谱更新的 Frobenius 范数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。CPU L1，Selective RL Transfer：隔离与选取谱更新的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 小矩阵 SVD、能量比例及两系数组合，独立验证 norm、rank、初始化位移差；没有加载 donor 权重或选择线上系数。  Selective RL Transfer policy-optimization LLM 后训练 策略优化：谁在采样，谁在被更新 α=0 的对照隔离什么？ 不迁移初始化位移，仅加 RL 来源选定的增量。 两路 β 相同，结果之差应为 αΓ。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-644c6a1d967507d2">α=0 的对照隔离什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aselective-rl-transfer">Selective Transfer of RL Updates for Visual Reasoning</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不迁移初始化位移，仅加 RL 来源选定的增量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两路 β 相同，结果之差应为 αΓ。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08659v1">原论文</a> · <a href="../../../../post-training/2610.08659-selective-rl-transfer/">实现解读</a> · <a href="#qa-644c6a1d967507d2">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:gmc-grpo" data-paper-title="Asynchronous LLM Post-Training: Group-Mass Capping and Convergence Analysis" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Asynchronous LLM Post-Training: Group-Mass Capping and Convergence Analysis LLM 后训练 The Ohio State University 2026-10-01 异步 rollout 的重要性比在 group 级统一缩放，使总质量受帽约束；在共同二阶矩保证下减少 trajectory-wise clipping 的持续偏差。 复现级别：L1 核心机制诊断。复现级别：L1 核心机制诊断。执行 group mass capping；未搭建异步 RL 集群。执行 group mass capping；未搭建异步 RL 集群。本地对照口径：基线为机制关闭或默认状态，实验组执行定义性算子；L1 不报告正式相对提升，百分比不适用。  异步 RL GRPO 重要性采样 LLM 后训练 策略优化：谁在采样，谁在被更新 GMC-GRPO为什么按组限制重要性总质量？ 异步样本来自较旧策略，某些比值可能很大。按整个组同系数缩放，可约束总质量，同时保持组内原比值比例，减少逐轨迹各自截断带来的结构改变。 例如一组所有比值一起放大时，统一缩小而非只切掉其中最大一条。 2026-10-27">

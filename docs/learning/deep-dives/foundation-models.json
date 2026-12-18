@@ -287,6 +287,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:task-operators",
+          "position": "Unwrite 用反事实线性状态行删除记忆；Task Operators 回放的是 softmax 注意力下的示例作用，不需要假设线性记忆状态。",
+          "tradeoff": "一个注入 w,b，另一个删除有界差分。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -476,6 +484,14 @@
           "papers": [
             "foundation-models:ark-attention",
             "foundation-models:integral-deltanet"
+          ]
+        },
+        {
+          "title": "Task Operators：ICL 注意力的仿射参数",
+          "body": "Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 用原 attention 全量加权的投影同仿射重建比较。 两个 head 的 w=.8/.3 要分别使用。",
+          "papers": [
+            "foundation-models:task-operators",
+            "foundation-models:unwrite"
           ]
         }
       ],
@@ -721,9 +737,19 @@
             "foundation-models:ark-attention",
             "foundation-models:integral-deltanet"
           ]
+        },
+        {
+          "id": "cross-closure-task-operators",
+          "question": "与 Unwrite 的状态不同？ 如何用固定输入核对该差异？",
+          "answer": "Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 用原 attention 全量加权的投影同仿射重建比较。",
+          "example": "一个注入 w,b，另一个删除有界差分。 两个 head 的 w=.8/.3 要分别使用。",
+          "papers": [
+            "foundation-models:task-operators",
+            "foundation-models:unwrite"
+          ]
         }
       ],
-      "updated": "2026-12-07",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "foundation-models:alibi",
         "foundation-models:autonomy-heads",
@@ -778,7 +804,8 @@
         "foundation-models:rap",
         "foundation-models:integral-deltanet",
         "foundation-models:unwrite",
-        "foundation-models:ark-attention"
+        "foundation-models:ark-attention",
+        "foundation-models:task-operators"
       ],
       "updates": [
         {
@@ -1104,6 +1131,18 @@
             "foundation-models:ark-attention": "86f170c1f9a4ddf856cc7a327a20ac360a63b515c6a2a0c07925c105726990f6",
             "foundation-models:integral-deltanet": "128902947e331d13d4a0aea969dfced70110840cc06559d127f196b03d4a355f"
           }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "foundation-models:task-operators",
+            "foundation-models:unwrite"
+          ],
+          "summary": "Unwrite 用反事实线性状态行删除记忆；Task Operators 回放的是 softmax 注意力下的示例作用，不需要假设线性记忆状态。",
+          "source_revisions": {
+            "foundation-models:task-operators": "3217d6303deb62b7c882cc20d03672a90b3ca9ca1a07a297069121c686215c2d",
+            "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85"
+          }
         }
       ]
     },
@@ -1206,6 +1245,14 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "multimodal-models:fuxi-role",
+          "position": "DeepCrossAttention 分别用深度历史构造 Q/K/V；Fuxi 深度机制由 token 角色查询残差源并保持原值。",
+          "tradeoff": "目标 role 改变时 Fuxi source 权重可反转。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1249,6 +1296,14 @@
           "papers": [
             "foundation-models:step-jepa",
             "foundation-models:looped-latent-attention"
+          ]
+        },
+        {
+          "title": "Fuxi：角色条件化的深度残差读出",
+          "body": "Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。 所有 source logit 同值，混合应为原值均值。 两源 [3,0] 与 [0,2] 得 [1.5,1]。",
+          "papers": [
+            "multimodal-models:fuxi-role",
+            "foundation-models:deep-cross-attention"
           ]
         }
       ],
@@ -1314,9 +1369,19 @@
             "foundation-models:step-jepa",
             "foundation-models:looped-latent-attention"
           ]
+        },
+        {
+          "id": "cross-closure-fuxi-role",
+          "question": "和 DeepCrossAttention 的读出差异？ 如何用固定输入核对该差异？",
+          "answer": "Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。 所有 source logit 同值，混合应为原值均值。",
+          "example": "目标 role 改变时 Fuxi source 权重可反转。 两源 [3,0] 与 [0,2] 得 [1.5,1]。",
+          "papers": [
+            "multimodal-models:fuxi-role",
+            "foundation-models:deep-cross-attention"
+          ]
         }
       ],
-      "updated": "2026-12-01",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "foundation-models:adadsf",
         "foundation-models:blt",
@@ -1346,7 +1411,8 @@
         "foundation-models:wide",
         "foundation-models:smart-model-routing",
         "foundation-models:deep-cross-attention",
-        "foundation-models:step-jepa"
+        "foundation-models:step-jepa",
+        "multimodal-models:fuxi-role"
       ],
       "updates": [
         {
@@ -1444,6 +1510,18 @@
             "foundation-models:looped-latent-attention": "7ae31bde2489f4c6d5b2f15e7b4a9bd1753ffc570db37c04bbd2b294962456e5"
           },
           "summary": "latent语义监督不等于loop缓存压缩。 完整实验终态高成本，仅审查。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "multimodal-models:fuxi-role",
+            "foundation-models:deep-cross-attention"
+          ],
+          "summary": "DeepCrossAttention 分别用深度历史构造 Q/K/V；Fuxi 深度机制由 token 角色查询残差源并保持原值。",
+          "source_revisions": {
+            "multimodal-models:fuxi-role": "1a1fe908b6b5e9a7291368d67a3d281dc632c5437ec4696fd851a968c1db912e",
+            "foundation-models:deep-cross-attention": "a04f520759d0914ba4c5d624ec21617660ef1c3f52a39aec22b8430f772ac2d3"
+          }
         }
       ]
     },
@@ -2444,6 +2522,22 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:cap-track",
+          "position": "LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。",
+          "tradeoff": "同一个模型 rollout 速度和域级入流可分别变化。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "foundation-models:kv2-cache",
+          "position": "LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。",
+          "tradeoff": "两者可各自影响内存和时延。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2580,6 +2674,22 @@
           "papers": [
             "foundation-models:fisher-allocation",
             "foundation-models:awq"
+          ]
+        },
+        {
+          "title": "CAP-AND-TRACK：由明确拒绝反馈跟踪容量",
+          "body": "TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。 实际速率只有目标一半，即使零 429 也不升。",
+          "papers": [
+            "foundation-models:cap-track",
+            "foundation-models:loopcache-interface"
+          ]
+        },
+        {
+          "title": "KV²：稀疏重构查询与局部 eviction 分数",
+          "body": "KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。 keep=2、sink=1，只额外保留最佳非 sink。",
+          "papers": [
+            "foundation-models:kv2-cache",
+            "foundation-models:loopcache-interface"
           ]
         }
       ],
@@ -2755,9 +2865,29 @@
             "foundation-models:fisher-allocation",
             "foundation-models:awq"
           ]
+        },
+        {
+          "id": "cross-closure-cap-track",
+          "question": "与 LoopCache 的优化对象？ 如何用固定输入核对该差异？",
+          "answer": "TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。",
+          "example": "同一个模型 rollout 速度和域级入流可分别变化。 实际速率只有目标一半，即使零 429 也不升。",
+          "papers": [
+            "foundation-models:cap-track",
+            "foundation-models:loopcache-interface"
+          ]
+        },
+        {
+          "id": "cross-closure-kv2-cache",
+          "question": "与 LoopCache 路径差异？ 如何用固定输入核对该差异？",
+          "answer": "KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。",
+          "example": "两者可各自影响内存和时延。 keep=2、sink=1，只额外保留最佳非 sink。",
+          "papers": [
+            "foundation-models:kv2-cache",
+            "foundation-models:loopcache-interface"
+          ]
         }
       ],
-      "updated": "2026-11-30",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "foundation-models:agentkv",
         "foundation-models:e-means",
@@ -2803,7 +2933,9 @@
         "foundation-models:frontier-replay",
         "foundation-models:duomi",
         "foundation-models:deco-attention",
-        "foundation-models:fisher-allocation"
+        "foundation-models:fisher-allocation",
+        "foundation-models:cap-track",
+        "foundation-models:kv2-cache"
       ],
       "updates": [
         {
@@ -3047,6 +3179,30 @@
             "foundation-models:awq": "70f5ef31bcba296079d2bce8e6321adfd8e208f6a58c042b6d691afb8adfc0ee"
           },
           "summary": "新增Fisher层间分配；区分AWQ层内缩放、Fair平均ratio、Total参数预算及DTFMW整数边界。CPU小数值机制，不是LLM量化能力；完整矩阵成本过高，不复现（审查 DONE）。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "foundation-models:cap-track",
+            "foundation-models:loopcache-interface"
+          ],
+          "summary": "LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。",
+          "source_revisions": {
+            "foundation-models:cap-track": "d13a5166da9b9df890958b9569fe9aceb777dfaeb58bf1d0922239b135f72b32",
+            "foundation-models:loopcache-interface": "3153657fd45239f535a445cbd69fdbac58199463917094ff51fa0606112fbf90"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "foundation-models:kv2-cache",
+            "foundation-models:loopcache-interface"
+          ],
+          "summary": "LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。",
+          "source_revisions": {
+            "foundation-models:kv2-cache": "7c4a522330c48cd0132f515d50692bcd28f88fec46d4fd997c535eb9db2932e7",
+            "foundation-models:loopcache-interface": "3153657fd45239f535a445cbd69fdbac58199463917094ff51fa0606112fbf90"
+          }
         }
       ]
     },

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:dcdn-cross/dcdn-cross-basics": {
+      "source_sha256": "02ecd3c238ecf4a5b63074c29de5194550fc8e0109a1efe5eb9c828ef4029f82",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can engineered ratios be removed?",
+        "answer": "Numerator and denominator remain and a reciprocal cross can express their ratio.",
+        "example": "Six clicks over three impressions can yield two."
+      }
+    },
+    "qa/recommendation:dcdn-cross/dcdn-cross-mechanism": {
+      "source_sha256": "8644e27285149bc57ee941d16550a6a306e968a261977709559e5f7d075d0a14",
+      "reviewed": true,
+      "fields": {
+        "question": "How are near-zero denominators controlled?",
+        "answer": "Clamp the absolute denominator to .01, preserve sign and mask ineligible coordinates.",
+        "example": "The stabilized reciprocal of -.001 is -100."
+      }
+    },
+    "qa/recommendation:dcdn-cross/dcdn-cross-comparison": {
+      "source_sha256": "319ff1bfe5c0d16346c7dd197d413d1e9c836b7880056fa1bd844e28fedb0d82",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the cross families differ?",
+        "answer": "Standard DCN-V2 crosses increase nonnegative exponents; DCDN can decrement a coordinate exponent.",
+        "example": "Both express x_a x_b; DCDN also represents x_a/x_b."
+      }
+    },
+    "qa/recommendation:dcdn-cross/dcdn-cross-implementation": {
+      "source_sha256": "78ad1d574eb6551deb8ebc34bb4b5835c4cb48d1f73d4d198b92e623b3816823",
+      "reviewed": true,
+      "fields": {
+        "question": "How can numerical and mask errors be caught?",
+        "answer": "Use fixed current and original features and check each branch plus residual, with a reciprocal-off case.",
+        "example": "With all denominators masked, only product crossing and the residual remain."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-basics": {
+      "source_sha256": "1f57388f7d1198f517bc9aceda02ccd73cdcb6db1bae9657471799629ec715f4",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can high hit rates still cost a lot?",
+        "answer": "Writes have much higher unit prices than reads and a small write fraction can dominate spend.",
+        "example": "1,000 hot reads at .1 cost 100; 100 long-TTL writes cost 200."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-mechanism": {
+      "source_sha256": "81531fb140fd8da4fcadfce8bed0741fdf96d2028fde1eb5bea7d6747674e9bd",
+      "reviewed": true,
+      "fields": {
+        "question": "When does auto help?",
+        "answer": "Start with a short TTL, then choose a long TTL after recent reuse. Later reads amortize the write premium.",
+        "example": "A 100-token prefix called at minutes 0, 12 and 20 costs 125+200+10 units."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-comparison": {
+      "source_sha256": "d9b5f86a1b2fd1f2c31d9070fb801b09e2da9b3a4914164db70baae807f30358",
+      "reviewed": true,
+      "fields": {
+        "question": "How does cache state differ from AKV?",
+        "answer": "AKV manipulates active model KV; Frames tracks request prefix bytes, parameters and cost.",
+        "example": "Different operation histories matter for AKV; changed tools or effort affect Frames reuse."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-implementation": {
+      "source_sha256": "aae70108190f9d32f90cadb2c8ae35d0c132769c71512623005f1a9dc54c5dc5",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a warm 5m entry's lifetime be tested?",
+        "answer": "Send an auto marker at 60 seconds on the same key and check that the entry retains a 300-second TTL.",
+        "example": "A changed effort must miss even when the bytes are identical."
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 6,
+  "caption": "Figure 1 | Abstract action state transition semantics 𝛿(𝑆, 𝑎) = 𝑆′ over security state 𝑆= ⟨T ,…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    57,
+    78,
+    540,
+    286
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.25599v1#page=6",
+  "source_pdf_sha256": "551f3bde19de6888c7ea877cd55bee0f2d54f51eaf0ae0b6622eba1e13d92e6a",
+  "asset_sha256": "552b78bf2fd6acf2700d0fcf525b560b04c5dcc1b774ce1eee8eec7a37d14f8a",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

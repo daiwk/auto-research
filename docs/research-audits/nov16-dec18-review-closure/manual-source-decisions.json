@@ -1,0 +1,1386 @@
+{
+  "schema_version": 1,
+  "scope": "Paper-specific review of fixed byline, likely production, evaluation and cost sections. H=high cost, R=unavailable original resource, N=industrial gate not established, O=outside method scope, S=window selection after original-source check.",
+  "records": [
+    {
+      "id": "2511.22843",
+      "disposition": "H",
+      "reason": "MIMIR 实验跨 VILA-13B、InternVL3-8B、Qwen3-VL-8B 和 GPT-4o 及多个知识图问答任务。单个训练配置约 4.4 A100 小时，完整跨模型训练/闭源评测明显更多；视觉捷径抑制依赖学习后的视觉问答模型。"
+    },
+    {
+      "id": "2512.24551",
+      "disposition": "H",
+      "reason": "PhyGDPO 正文及附录需视频偏好数据和生成器后训练，配置为 8 张 H100 约 6 天；已有后续 v6 收录及高成本结论，v5 观测不替代后续版本或既有证据。"
+    },
+    {
+      "id": "2603.17102",
+      "disposition": "H",
+      "reason": "方法实验用 GLM-4.5-Air 106B（12B 激活）和 Qwen3-30B-A3B，跨语言事实差异与逐层专家干预需真实稀疏 MoE 权重及大规模激活；超过单卡和轻量验证范围。"
+    },
+    {
+      "id": "2604.23321",
+      "disposition": "H",
+      "reason": "MMEB-v3 的各模态检索任务覆盖百万级候选库及多种 2B–8B 以上嵌入骨干；已有 v1 资料条目，完整当前多模型评测不复现。"
+    },
+    {
+      "id": "2605.23238",
+      "disposition": "H",
+      "reason": "GENSTRAT 锦标赛比较十二个模型，含 Gemini、Claude、GPT 等闭源模型及多轮游戏，策略推理能力需实跑多臂对局；不以确定性 Elo 算子替代比赛。"
+    },
+    {
+      "id": "2606.10173",
+      "disposition": "O",
+      "reason": "OS 集成端侧 AI 的隐私边界和治理讨论，核心为风险分类、权限和原则；未提供本研究轨道可独立验收的训练/推理算法及实验。"
+    },
+    {
+      "id": "2606.12731",
+      "disposition": "H",
+      "reason": "§4.4 的十个目标模型和多轮道德推理反方生成（Gemini 等），另有多闭源评判调用；需完整样本及对话测量，不把通用统计代作道德推理。"
+    },
+    {
+      "id": "2606.32008",
+      "disposition": "H",
+      "reason": "Surrogate Fidelity 实验包含 Qwen2.5、Llama3 从 0.5B 到 70B，及 GPT、Gemini 闭源 API 四任务，隐空间解释转移必须用真实模型与闭源输出。"
+    },
+    {
+      "id": "2607.14228",
+      "disposition": "H",
+      "reason": "SeeSE3 训练每个 checkpoint 62,500 步，通常 3 张 A100、batch192；当前 revision 不升级已收 v1 局部几何诊断。"
+    },
+    {
+      "id": "2609.06649",
+      "disposition": "H",
+      "reason": "原文若干模型的误设奖励后训练及 API-DPO 复现，含 GPT-4.1、235B 模型和独立监控模型；不跑可能引发策略失配的真实训练。"
+    },
+    {
+      "id": "2609.28504",
+      "disposition": "R",
+      "reason": "科学工作研究以 Gemini 等四个真实产品入口的逾百万交互和非公开 ATLAS 使用数据为依据；原始日志、分组和产品接入不可得，属实证观察。"
+    },
+    {
+      "id": "2609.40195",
+      "disposition": "H",
+      "reason": "MemLife writer 使用两个八卡 H100 节点，一节点 GRPO、一节点运行 Qwen3.5-9B 评估器；完整模型后训练和视频评测维持既有成本结论。"
+    },
+    {
+      "id": "2610.06064",
+      "disposition": "H",
+      "reason": "TrustMI 的 BiPO 转向矩阵需 Claude Opus 生成 2,000 个对比对话以及模型内部激活、跨模型干预测试；已有高成本审查不自动重开。"
+    },
+    {
+      "id": "2610.16078",
+      "disposition": "H",
+      "reason": "HACE 多类别代理共演化、训练多个任务（含蛋白功能）、全部实验使用每节点八张 B200 的集群；真正的模型共演化依赖真实训练。"
+    },
+    {
+      "id": "2611.04515",
+      "disposition": "R",
+      "reason": "Meta AI-assisted A/B 论文研究实验分析助手在内部大规模组织使用中的检索诊断与人为决策，所需实验数据库、指标链路和用户内部评估不可得；原有研究范围保留。"
+    },
+    {
+      "id": "2611.05193",
+      "disposition": "H",
+      "reason": "FactEmbed 需要多个 2B–8B MLLM 检索骨干、学习因子化表示、Qwen3.5-9B 选出 833 对文本监督及多库检索对照；不是简单距离变换。"
+    },
+    {
+      "id": "2611.09822",
+      "disposition": "H",
+      "reason": "原文 Gemini 4 Agent 与 Lean 量子程序库进行正式搜索验证和多应用科学评估，商用模型及多轮搜索；已收 v1 核，当前 revision 不改变其验收证据。"
+    },
+    {
+      "id": "2611.16301",
+      "disposition": "H",
+      "reason": "LoCoJAX 的系统实验用 TPU v7x，0.6B 小模型配置跨 8–64 chips，扩展到 128 chips 和 405B；单卡 CUDA/Mac 不具备原 TPU 执行路径。"
+    },
+    {
+      "id": "2611.21920",
+      "disposition": "N",
+      "reason": "KVUse §4 使用固定模型两臂 AMD MI300X 服务基准与公开数据 writer transfer，未确立真实用户推荐业务 A/B；不将性能实验视为产品收益。"
+    },
+    {
+      "id": "2611.22299",
+      "disposition": "H",
+      "reason": "自改进 harness 框架从相同开发轨迹产物演化 Gemini 3.8 Flash 并跨模型/跨仓 held-out 测试；真正优化需多轮闭源代码 Agent、编译与独立任务评估。"
+    },
+    {
+      "id": "2611.22673",
+      "disposition": "H",
+      "reason": "FVScore 需要神经视频感知与时序逻辑原子真实判断，Gemini 3 Flash 默认评估并比较四个全模态模型；仅做公式不会复现视频评估器。"
+    },
+    {
+      "id": "2611.23417",
+      "disposition": "H",
+      "reason": "AVM 从 14B image-to-video diffusion transformer 后训练，VAE 视觉时空 latent 与多数据视频任务；已有 v1 资料，当前新修订不触发模型训练。"
+    },
+    {
+      "id": "2611.23648",
+      "disposition": "H",
+      "reason": "Toaster §实验及配置包含级联线性记忆/目标传播网络训练，145M 配置的运行测量已需 8 TPU v6，另有规模和长序列矩阵；完整训练超预算。"
+    },
+    {
+      "id": "2611.23891",
+      "disposition": "H",
+      "reason": "SixthView 隐视角和装配任务使用 Gemini 3.7 Flash、GPT-5.5、Claude Opus 4.8，每样本多条件三次尝试；成本与真实 3D 标签/模型输出相关。"
+    },
+    {
+      "id": "2611.23910",
+      "disposition": "H",
+      "reason": "Meta MLE Agents 真实大规模推荐检索/架构多次实验，需要内部模型训练和私有生产 A/B，论文报告累计约 36 万 GPU 小时；保持既有 v1 实现边界。"
+    },
+    {
+      "id": "2611.24161",
+      "disposition": "H",
+      "reason": "AVTR 使用 VLM、SANA-1.6B 多阶段训练，视觉 replay 约 500 万图像、128 张 A100 的训练配置；多闭源视觉对照不可在单卡完成。"
+    },
+    {
+      "id": "2611.24718",
+      "disposition": "O",
+      "reason": "Meta-LSQ 中 Meta 指元学习，原文为 Sobolev 少样本内层求解；未发现 Meta 公司署名或工业线上证据。"
+    },
+    {
+      "id": "2611.25288",
+      "disposition": "H",
+      "reason": "FI-ITEP 在生产推荐训练以特征重要性分配 embedding 表裁剪率，16–128 张 H100，每次训练约 3–5 天及 12–16 小时评估，指标是 NE/资源而非独立用户 A/B。"
+    },
+    {
+      "id": "2611.26216",
+      "disposition": "H",
+      "reason": "作者归因对多种闭源前沿模型（Claude Fable、GPT-6.1、Gemini 4 等）与检测器进行跨文本来源实验；需真实 API 调用和作者样本，不作本地识别能力声明。"
+    },
+    {
+      "id": "2611.26752",
+      "disposition": "H",
+      "reason": "多模态深层 residual tokenizer 学习使用 32 张 H100、20,000 更新、有效 batch 1024，且覆盖图像生成与检索。"
+    },
+    {
+      "id": "2611.27899",
+      "disposition": "R",
+      "reason": "Google 搜索 UX 双层框架处理每日约十万真实查询实验与结果页面视觉块，需要私有搜索流量、调研归因及 Gemini 视觉模型，原始生产反馈不可得。"
+    },
+    {
+      "id": "2611.28221",
+      "disposition": "H",
+      "reason": "视频编译器 0.8B 配置 8 张 H100，9B 配置 16 张 H100；编译真实视频进参数/Token 记忆和读出均依赖学习模型。"
+    },
+    {
+      "id": "2611.28356",
+      "disposition": "H",
+      "reason": "Engram 在两个私有广告模型做八臂代理调参，Claude Opus 5.5 和 Sonnet 5.5 加真实训练/指标；不以简单检索日志替代三阶段记忆优化。"
+    },
+    {
+      "id": "2611.28368",
+      "disposition": "H",
+      "reason": "Schedule/Rank/Profile 的连续游戏评测为大量真实闭源模型对局，表中单模型数千 episode（如 3,739、5,488），需运行多模型并持续采样。"
+    },
+    {
+      "id": "2611.29773",
+      "disposition": "H",
+      "reason": "S1Arena-MM 的游戏桥和实时视觉决策使用 A100/A6000 及前沿模型，多游戏、呈现条件和响应时间；单一标签打分无法验收系统。"
+    },
+    {
+      "id": "2611.31015",
+      "disposition": "H",
+      "reason": "潜在推理研究真实模型权重微调/中间激活和 Gemini 等监控器，需 GPU 与多模型能力评估，固定 logit 不足以支持实验结论。"
+    },
+    {
+      "id": "2611.31611",
+      "disposition": "S",
+      "reason": "题名 Meta-solvers 是 PDE 数值求解器选择，署名不支持 Meta 公司关联；实际多 Agent 求解需要专域模拟且本窗口未优先选中。"
+    },
+    {
+      "id": "2611.31760",
+      "disposition": "O",
+      "reason": "证明简单多边形可见性 VC 维数为 6；Gemini 参与寻找证明，产物是计算几何定理，非本轨道的可操作模型/Agent 研究机制。"
+    },
+    {
+      "id": "2611.31836",
+      "disposition": "H",
+      "reason": "Gaze World Model 真实凝视数据训练和视觉大模型对照，训练配置 16 H100；需要跨任务感知与时序推理模型。"
+    },
+    {
+      "id": "2611.31983",
+      "disposition": "H",
+      "reason": "Google 带宽预取器代理搜索约 13 天，最多 8 个并行的 4 worker fleet，44 CPU 核且用 Claude Opus 5.5；内核/缓存设计搜索不启动。"
+    },
+    {
+      "id": "2611.34943",
+      "disposition": "H",
+      "reason": "Tracking Any Point 使用 GPT-6 Astra 等 Agent 视觉推理、主动检视与点跟踪，多模型多视觉基准，需要真实前沿模型和视频。"
+    },
+    {
+      "id": "2611.36355",
+      "disposition": "H",
+      "reason": "Google 决策 playbook 的离线优化和跨模型转移使用 Gemini 4 Argon、Claude Opus 5.5 以及多个审查/目标模型，完整多臂治理评测需模型调用。"
+    },
+    {
+      "id": "2611.36706",
+      "disposition": "H",
+      "reason": "MemRSI 在记忆环境用 Gemini 3.1 Pro 生成 SFT 轨迹，递归更新记忆 Agent policy/harness，再以多个模型及任务评估；需真正策略训练与记忆环境。"
+    },
+    {
+      "id": "2611.37579",
+      "disposition": "H",
+      "reason": "JEP-AV 以 AudioSet-2M 和 VideoMix 数据对 ViT-B/L 预训练联合视觉声音预测器，报告约 6,400 H200 GPU 小时；模型后训练/机器人世界任务另需评估。"
+    },
+    {
+      "id": "2611.39374",
+      "disposition": "H",
+      "reason": "Humanity’s First Exam 使用五种前沿模型校准和多次采样，作者完整能力可靠性基准需要真实闭源模型响应；不可用假响应替代。"
+    },
+    {
+      "id": "2612.01133",
+      "disposition": "H",
+      "reason": "AUTOEMBED 每次 Agent 训练预算一张 H100、十小时，多个 LLM/训练任务和数十至数亿 token，累计远超单卡轻量预算。"
+    },
+    {
+      "id": "2612.02238",
+      "disposition": "H",
+      "reason": "潜变量用户状态学习与 Gemini 2.5 模拟器/LLM Judge 多 split，多轮用户对话与反事实评测需真实训练及 API。"
+    },
+    {
+      "id": "2612.03329",
+      "disposition": "H",
+      "reason": "Fantastic ML Discoveries 使用专家验收的 Harbor 多模型研究任务，包含 4×H100、4.5 小时训练和 12 小时 Agent rollouts 等大规模预算。"
+    },
+    {
+      "id": "2612.04678",
+      "disposition": "H",
+      "reason": "DUL 冻结 ranker 的上游训练跨 13 数据集、2K–2M 用户，H200 多随机种子，大数据四卡并行；§4 是离线评测，未发现量化随机生产 A/B。"
+    },
+    {
+      "id": "2612.05675",
+      "disposition": "H",
+      "reason": "Dream-Folding-Bench 需要 Gemini 4、Claude Opus/Sonnet 经 Vertex 等真实 Agent 在蛋白折叠任务上生成并执行代码，完整多模型实验不可轻量替代。"
+    },
+    {
+      "id": "2612.09747",
+      "disposition": "H",
+      "reason": "Omni2Vec 真实全模态统一嵌入训练使用 8 张 H100、LoRA 及跨模态评测，关键是训练的表示本身。"
+    },
+    {
+      "id": "2612.09954",
+      "disposition": "H",
+      "reason": "Agent harness 对安全性的影响比较 Gemini 3.1 Pro、GPT-5.6、Claude Opus 5、GLM 等模型与多配置真实 Agent rollout；无廉价能力替代。"
+    },
+    {
+      "id": "2612.10396",
+      "disposition": "H",
+      "reason": "SCENE 约 1930 亿用户视频互动日志、24 亿用户、约 2000 万教师视频对推理样本及私有 I2I 线上测试，运行端使用 240 A10；真实 A/B 已核对。"
+    },
+    {
+      "id": "2612.11578",
+      "disposition": "O",
+      "reason": "对 Boolean function 对称 q-stability 猜想的数学/Lean 证明，产物为定理，不是合格的基础模型或 Agent 算法实验。"
+    },
+    {
+      "id": "2612.11660",
+      "disposition": "O",
+      "reason": "HCI 研究分析十个已部署的 Agent 定制系统及用户形成性研究，贡献是交互设计空间与探针，未提交可独立复现的代理更新算法。"
+    },
+    {
+      "id": "2612.15929",
+      "disposition": "R",
+      "reason": "HSRL §4.3 Meta Ads 私有 retrieval/ranking DSNN 实验包含精细 residual ID 学习、A/A 稳定性及线上 topline；核心训练依赖内部语义/广告行为数据和模型。"
+    },
+    {
+      "id": "2612.15996",
+      "disposition": "H",
+      "reason": "Edge-Expert VLA 报告 16 GB300 的 GR00T N1.7 和 64 H100 的 pi0.5，多视角机器人训练 159–895 GPU 小时等；单卡不覆盖。"
+    },
+    {
+      "id": "2612.16576",
+      "disposition": "H",
+      "reason": "RecThry 每方法每基准 250 次真实训练试验、TPU v5e-4、Gemini 3.5 Flash，§5.5 报告生产建模采用发现项但未披露量化用户 A/B；完整 hypothesis Agent + ranker 搜索耗费高。"
+    },
+    {
+      "id": "2612.16981",
+      "disposition": "H",
+      "reason": "Concordia Island 五种模型、每条件 100 Agent × 100 tick，跨文化环境及 Gemini/Claude 编码审查；需要实际大规模社会模拟。"
+    },
+    {
+      "id": "2612.17067",
+      "disposition": "S",
+      "reason": "正文把 Google Gemini 当部署模型之一，未建立 Google 署名；是数学发现 prompt 协议，当前非优先选择，未声称全能力已核验。"
+    },
+    {
+      "id": "2612.17333",
+      "disposition": "H",
+      "reason": "Mini-Frontier-Lab 与已入库同名 Meta FAIR 项目精确对上；研究 Agent 从头训练语言模型和大规模算力任务，已有资料不重复注册，后续 arXiv 身份链接。"
+    },
+    {
+      "id": "2612.17745",
+      "disposition": "H",
+      "reason": "LAXE 基于 Qwen3-VL-8B 编码器、跨 embodiment 学习，19 数据集 200k steps、128 GPU，需真实 VLA/机器人训练。"
+    },
+    {
+      "id": "2612.17804",
+      "disposition": "O",
+      "reason": "Meta-Agents 是 workshop 名称；企业 Agent 部署模式分类法主要为组织设计，未建立 Meta 公司合作或可独立实证算法。"
+    },
+    {
+      "id": "2612.19763",
+      "disposition": "O",
+      "reason": "Leanified Hoare Logic 的机械证明框架用于程序正确性，原文不是模型、后训练或 Agent 的自主学习机制，正式逻辑证明专题。"
+    },
+    {
+      "id": "2612.21445",
+      "disposition": "R",
+      "reason": "WaOps 正文 §IV 约 30 天调查 10,400 个 WhatsApp 内部告警、568 条评测及真实工程师使用数据；内部日志、生产工具及运行环境不可得。"
+    },
+    {
+      "id": "2612.22663",
+      "disposition": "H",
+      "reason": "Google prompt harness 在 Gemini 3.5 Pro/3.1 等多个 optimizer/target 与多 rollout 预算上作真实优化和评测；需要实际 Agent 优化及商用模型。"
+    },
+    {
+      "id": "2612.22924",
+      "disposition": "H",
+      "reason": "Surround 由 16B Cosmos3-Nano 生成模型微调并依赖 3D 几何持久条件；单 B200 生成 1920×960、40 步约 .25 FPS，训练与视频矩阵超预算。"
+    },
+    {
+      "id": "2612.24990",
+      "disposition": "S",
+      "reason": "题名 Meta-RL 是元强化学习，原文署名香港中文大学等；无 Meta 公司或工业业务实验成立，非本窗口优先选题。"
+    },
+    {
+      "id": "2612.25124",
+      "disposition": "H",
+      "reason": "R2R 训练约 170 万 scenes（含私有数据）、100M–1B 三种 backbone，消融 240k steps、1536 images；需真实几何重建与识别训练。"
+    },
+    {
+      "id": "2612.26424",
+      "disposition": "H",
+      "reason": "AlphaProof Code 的 Signal 机码安全证明依赖 Gemini 4 模型和 Claude Opus 5.5 规格审核、Lean/实际协议源码，完整 proof search 不运行；安全证明为专域产物。"
+    },
+    {
+      "id": "2612.27320",
+      "disposition": "H",
+      "reason": "多个机构含 Google Cloud AI 的企业 Agent 报告，真实多模型 EnterpriseArena 执行、权限及结果 judge，涉及闭源 GPT-6 Sol 等与完整企业工具 benchmark。"
+    },
+    {
+      "id": "2612.27628",
+      "disposition": "N",
+      "reason": "Meta IFR workshop 文稿说明 rationale 多样性、recency token 与 rolling masked updates；正文未提供可核对量化用户生产 A/B 的控制/结果表，不能凭生产问题题名接受工业实验。"
+    },
+    {
+      "id": "2612.27648",
+      "disposition": "N",
+      "reason": "Meta IFR UIH 格式对照正文报告离线 Recall@400 和匹配训练表现；未提供量化随机线上业务实验。"
+    },
+    {
+      "id": "2612.29441",
+      "disposition": "H",
+      "reason": "MEO-WM 原文在 4 节点×8 H200 GPU 真实世界模型训练，并进行多视角机器人规划评估；成本过高。"
+    },
+    {
+      "id": "2506.21931",
+      "disposition": "R",
+      "reason": "§4 真实电商对话推荐随机对照依赖跨站用户活动和线上模块，独立 8B/GPT 代理评估；私有生产日志与记忆不可得。"
+    },
+    {
+      "id": "2601.21285",
+      "disposition": "H",
+      "reason": "§4.2.5/附录 A TikTok Live 进行一个月数千万用户随机对照；大规模 ranking 模型与 GPU serving；已有方法目录，当前 revision 不升级评价。"
+    },
+    {
+      "id": "2602.11776",
+      "disposition": "S",
+      "reason": "MUSE 描述多租户生产流上的 intent routing 与更新/并发基准；没有用户推荐收益的控制实验，作为服务基础设施候选未优先。"
+    },
+    {
+      "id": "2602.23530",
+      "disposition": "R",
+      "reason": "§VI 的电商跨召回通道统一排序和真实随机线上转化结果依赖线上 ranker、候选和用户数据。"
+    },
+    {
+      "id": "2603.22916",
+      "disposition": "R",
+      "reason": "§4.8 GateSID 一个月用户随机 20% 治疗和相同控制流量；平台语义与协同嵌入私有，已有收录不重复。"
+    },
+    {
+      "id": "2604.05314",
+      "disposition": "H",
+      "reason": "§5.1 和 §5.7 Meituan 约 2.42 亿交互、560 万用户，八周真实用户随机实验；next-scale 生成式重排整链超预算。"
+    },
+    {
+      "id": "2605.14434",
+      "disposition": "R",
+      "reason": "§4.5 两周真实电商召回 CQ-SID 对照，用户行为和上线检索链、语义码及 RL 训练不可得；已有目录。"
+    },
+    {
+      "id": "2605.17863",
+      "disposition": "R",
+      "reason": "§5.5 三阶段各七天 A/A 加七天 A/B，随后全流量；私有短视频观看目标和模型训练/上线不可得；已有目录。"
+    },
+    {
+      "id": "2605.21556",
+      "disposition": "R",
+      "reason": "Meituan GD 广告多槽联动、70%流量试验和合约履约约束，依赖私有广告请求和多槽分配/归因。"
+    },
+    {
+      "id": "2605.21752",
+      "disposition": "R",
+      "reason": "PEARL §4.3 私有直播推荐多次一周 A/B，分位数去偏目标需平台曝光和观看行为；已有目录。"
+    },
+    {
+      "id": "2606.27058",
+      "disposition": "H",
+      "reason": "UniFormer §5.1/5.6 私有短视频平台每日 500 亿交互日志、4 亿日活及七天 5%实验，模型规模/训练成本超预算。"
+    },
+    {
+      "id": "2607.26500",
+      "disposition": "H",
+      "reason": "Multi-decoder OneRec §5/附录 D 私有多目标真实 A/B，公开外另大规模训练 session（正文约1.25亿训练会话）；完整多解码生成训练超预算。"
+    },
+    {
+      "id": "2607.29241",
+      "disposition": "H",
+      "reason": "RecHarness §3.4–3.5 代理搜索预算 43,200 GPU 秒、多臂 LLM 候选并 7 天 10% 短视频广告流量；原始目录保留。"
+    },
+    {
+      "id": "2608.04432",
+      "disposition": "R",
+      "reason": "§5 两个月同一生产策略的隔离 A/A、不同 marketplace share、独立随机 catalog ablation；需真实双侧市场供给和创作者行为日志。A/A 隔离影响与更换推荐算法 A/B 分开。"
+    },
+    {
+      "id": "2609.02062",
+      "disposition": "N",
+      "reason": "SPAR 正文/附录的地点空间生成推荐为离线 benchmark 与多选地理题；未核到量化用户随机线上业务对照。"
+    },
+    {
+      "id": "2609.22086",
+      "disposition": "R",
+      "reason": "Designer-RSI 的生产反馈来自 Adobe 私有设计用户流量、技能与内部轨迹，matched A/B 是外部资产控制重放；完整真实交互和 VLM 判断不可得。"
+    },
+    {
+      "id": "2610.17306",
+      "disposition": "H",
+      "reason": "HD-RL 使用 Qwen3.6 模型按对人类决策模拟器的对数奖励后训练，并进行真人随机实验；完整训练/受试者评测超本轮预算。"
+    },
+    {
+      "id": "2611.00807",
+      "disposition": "S",
+      "reason": "生产部署说明仅有限用户和过半复杂分析，不给独立量化用户随机业务对照；核心多引擎数据分析依赖私有业务环境，未优先。"
+    },
+    {
+      "id": "2611.08804",
+      "disposition": "H",
+      "reason": "Shopify SID-LLM §3.2 在 2500 万商品拟合 tokenizer、每种独立 LFM2-2.6B、B200 节点，并 §9 搜索与首页生产 A/B。"
+    },
+    {
+      "id": "2611.12180",
+      "disposition": "R",
+      "reason": "TS-GEAR §4.3 7 天20%广告实验且全量每日超 1.5 亿搜索请求；地域索引、私有广告日志和生成式检索训练不可得。"
+    },
+    {
+      "id": "2611.20448",
+      "disposition": "R",
+      "reason": "MMIntentFlow v3 PDF p16 用户级随机小红书图文搜索 A/B 及实时执行；已有 v1 方法和高成本结论，内部生产模块不可得。"
+    },
+    {
+      "id": "2611.22503",
+      "disposition": "R",
+      "reason": "Yuanbao rubric §3.2 各组件 5% 流量十四天真实实验，另有私有标注/内部评测；已有 v1 机制并保留证据。"
+    },
+    {
+      "id": "2611.23142",
+      "disposition": "R",
+      "reason": "文档维护 Agent §3.1 43 天部署，生产支持队列和代码/文档仓库及人工合并反馈受内部环境限制。"
+    },
+    {
+      "id": "2611.28645",
+      "disposition": "H",
+      "reason": "PROSPER §4.1 与 §5.2–5.3 用 Qwen2.5-1.5B、约 3.3 亿用户点击和一个月真实商品搜索 A/B；学习 sparse retriever 和上线索引不能以便宜 fixture 替代。"
+    },
+    {
+      "id": "2611.33314",
+      "disposition": "R",
+      "reason": "GitHub Copilot §4.4.2 首阶段 14 种模型四轮真实线上 A/B，后续客户端整合；日志、请求、私有编辑模型不可复现。"
+    },
+    {
+      "id": "2611.34341",
+      "disposition": "H",
+      "reason": "客服 claim-level reward 从私有工具/知识记录核验、GRPO 后训练及多闭源裁判；§5 随机产品实验约 17,500 对话每臂八天。"
+    },
+    {
+      "id": "2611.38498",
+      "disposition": "R",
+      "reason": "SciCREST §5.4 ScienceDB 实际线上对照及科学数据分析 Agent，多种真实工具、用户任务及数据集评审；完整服务及用户实验不可得。"
+    },
+    {
+      "id": "2612.02013",
+      "disposition": "N",
+      "reason": "原文 Limitations 明示线上 A/B 是未来工作，当前执行真实 search engine 下离线 query suggestion 评价。"
+    },
+    {
+      "id": "2612.03654",
+      "disposition": "N",
+      "reason": "§5 的 synthetic 和 real-data-calibrated A/A 配置评估预算可行策略，相关工作 A/B 非本文真实随机投放对照。"
+    },
+    {
+      "id": "2612.04441",
+      "disposition": "R",
+      "reason": "SKILLTIDE §III–IV 腾讯 ML 平台技能真实反馈、部署复发观察与 Claude Opus 多阶段工具；内部轨迹、技能和资源不可得。"
+    },
+    {
+      "id": "2612.06652",
+      "disposition": "N",
+      "reason": "§6 表明 E4EL 本身准备进入线上 A/B，所述数百万用户对照属于底层知识图谱应用，不能记为 E4EL 自身业务 A/B。"
+    },
+    {
+      "id": "2612.06883",
+      "disposition": "R",
+      "reason": "§4 使用 400 条生产广告查询实时重放和专家评分，GPT-4o supervisor、Gemini SQL 以及私有广告表；不是随机线上用户 arm。"
+    },
+    {
+      "id": "2612.07395",
+      "disposition": "H",
+      "reason": "MiniMax Sparse Attention 2 的模型/系统以超长上下文前沿模型和生产 trace 为配置，训练与真实 GPU kernel 服务超预算。"
+    },
+    {
+      "id": "2612.08441",
+      "disposition": "H",
+      "reason": "NOVA §4–6 四并行 Claude Opus 4.6 研究 Agent ×50 次有效全训练，并参加腾讯广告赛和生产部署；需实际模型训练。"
+    },
+    {
+      "id": "2612.08491",
+      "disposition": "R",
+      "reason": "Quizlet §IV–VI 既有双阶段语义检索与 XGBoost 个性特征，对相关饱和候选真实随机测试 +2.70% Search-to-Study；核心增益依赖私有特征、候选和标签，标准 ranker 组合不单独重复。"
+    },
+    {
+      "id": "2612.10222",
+      "disposition": "R",
+      "reason": "ByteDance §4.1 私有生产诊断证据、注册商业 Ark 模型与具体数据库/权限工具，无法复现真实工单和数据任务。"
+    },
+    {
+      "id": "2612.10949",
+      "disposition": "H",
+      "reason": "ADAGE §5 公共八广告数据集 1.327 亿竞价、310 万轨迹，另 11 天约百万交易每组真实投放，探索真实 graph blueprint 和预测价值需大规模训练及多 Agent。"
+    },
+    {
+      "id": "2612.12810",
+      "disposition": "H",
+      "reason": "OPERA 多模态联合模型和视频生成多尺度训练，§4.4.2 联合融合模型线上 A/B 及真实视频/商品业务，完整模型及私有能力成本超预算。"
+    },
+    {
+      "id": "2612.12906",
+      "disposition": "R",
+      "reason": "Ermis Voice §11 包含线上 API load test、语音数据和受限私有集，§15 明示多轮模拟 caller；真实 ASR/TTS 模型/商用 API 不可得。"
+    },
+    {
+      "id": "2612.14428",
+      "disposition": "H",
+      "reason": "ShadowSched 使用真实 serving trace 在多个 H20 实例和调度路由比较，新策略生产部署到同类型集群；实际集群影子模拟数据与设备超预算。"
+    },
+    {
+      "id": "2612.16321",
+      "disposition": "H",
+      "reason": "JoyAI-Retail-VL 私有电商多模态 4B、27B、35B-A3B 等训练跨 59 测试集及 JD 视觉搜索真实 A/B；整套基础模型不复现。"
+    },
+    {
+      "id": "2612.16518",
+      "disposition": "R",
+      "reason": "OneModel §4.5 两周 NetEase 音乐搜索量化在线 A/B、私有用户查询/关键词与自然语言解析；已有 v1 组件，当前不升级旧结果。"
+    },
+    {
+      "id": "2612.18163",
+      "disposition": "H",
+      "reason": "RedRSI-Serve 多 Agent 进行真实不同硬件与 serving workload 的 infra 自优化；输入质量是实际执行，不以合成吞吐代替。"
+    },
+    {
+      "id": "2612.18215",
+      "disposition": "H",
+      "reason": "RedRSI-RL 真实 Megatron/SGLang 与 CUDA Graph/并行部署切换的多轮训练基础设施优化，依赖 GPU 集群与实际 rollout，不跑高成本路径。"
+    },
+    {
+      "id": "2612.21369",
+      "disposition": "H",
+      "reason": "TracePAVE §5.5 两周商品搜索 A/B，且 Appendix C 报告每千商品四张 H20 GPU 的推理和人工评审，完整私有商品目录及多 Agent 轨迹不复现。"
+    },
+    {
+      "id": "2612.21382",
+      "disposition": "R",
+      "reason": "AIRun §V 真实 eBay 事件存储/消息业务 MCP 服务和私有生产故障日志，开发闭环有人审，不具备真实工具和环境。"
+    },
+    {
+      "id": "2612.21432",
+      "disposition": "R",
+      "reason": "Subtext §5.1/5.6 WeData 内部 WeSQL（327 请求、186 表）与生产 LangData 会话 judge 评分；依赖私有仓库语义、指标和知识维护。"
+    },
+    {
+      "id": "2612.22527",
+      "disposition": "R",
+      "reason": "Etsy §3.4/5 人类黄金相关性、闭源多模态教师与线上内部 embedding/student，三个生产实验 8–9 天/100%合格流量；依赖私有商品与行为。"
+    },
+    {
+      "id": "2612.26085",
+      "disposition": "H",
+      "reason": "EvoDP GLM-5.3 实验跨三 prefill 节点、两 decode 节点共 40 H200；真实生产 trace 重放为性能证据，非业务随机 A/B。"
+    },
+    {
+      "id": "2612.26123",
+      "disposition": "H",
+      "reason": "Nimbus §5.4.1 两段连续24h真实生产流量；Qwen3.6-35B-A3B/H100、GPT-OSS-20B 与多硬件远程分流及租用 GPU，不能在本轮单卡执行完整评测。"
+    },
+    {
+      "id": "2612.26479",
+      "disposition": "R",
+      "reason": "Stochastic GSP §3 私有 1 亿历史广告竞价、2 亿已分配位置的随机扰动分析；没有原始竞价/收益数据，非独立用户随机线上业务试验。"
+    },
+    {
+      "id": "2612.26727",
+      "disposition": "R",
+      "reason": "邮件海洋数据科学 Agent §3.9 白名单 pilot、staging/production 与内部邮箱/工具交互，缺少真实会话评估环境。"
+    },
+    {
+      "id": "2612.26855",
+      "disposition": "O",
+      "reason": "886K 语音年龄/性别感知研究为应用端真实观测和模型评估，专业人口统计任务，未列为通用生成模型或 Agent 方法。"
+    },
+    {
+      "id": "2612.27420",
+      "disposition": "H",
+      "reason": "Pinterest 教师训练约 80 万对、多模态教师，student 用 14 天每日报约 600 万 query-Pin 对及 850 万专门评估对，线上 A/B 私有平台，完整训练成本高。"
+    },
+    {
+      "id": "2612.27705",
+      "disposition": "R",
+      "reason": "AgentBox §IV–V 私有产品交付工作流、真实组织采用遥测、状态/凭据及代理运行环境；不可复现生产协作。"
+    },
+    {
+      "id": "2308.14895",
+      "disposition": "O",
+      "reason": "IHDP/NLSM 是儿童教育干预历史随机实验数据，论文为个体处理效应统计预测；不属于推荐/LLM/Agent 实际生产算法。"
+    },
+    {
+      "id": "2405.01484",
+      "disposition": "S",
+      "reason": "人机互补研究的 online experiment 是受试者人机决策实验，非消费产品推荐线上流量。原文进入选题复核，本窗口未优先。"
+    },
+    {
+      "id": "2504.11792",
+      "disposition": "O",
+      "reason": "临床阿片药物过量预测使用历史医疗记录，Limitations 提及未来部署数据联结；非目标通用 Agent/推荐实验。"
+    },
+    {
+      "id": "2607.14888",
+      "disposition": "S",
+      "reason": "A/B 是模型 forced-choice 无裁判复验，用于意识形态偏差后训练分析；非真实产品随机 A/B。"
+    },
+    {
+      "id": "2607.26352",
+      "disposition": "O",
+      "reason": "Pramana 的 live traffic 属网络实证生成后端和采样，非 LLM/商品推荐业务对照。"
+    },
+    {
+      "id": "2608.04196",
+      "disposition": "S",
+      "reason": "真实机械臂/egocentric 视频检索的两轮物理任务平均标准差，用于跨 embodiment 操作评测；非消费推荐 A/B，本窗口未优先。"
+    },
+    {
+      "id": "2609.00446",
+      "disposition": "S",
+      "reason": "原文是联邦异构知识蒸馏，deployment 为非 IID 设备模拟动机；未建立 Google/Meta 或真实产品对照。"
+    },
+    {
+      "id": "2609.38469",
+      "disposition": "S",
+      "reason": "世界环境 hazard 的有/无对照属于 Agent 可靠性 benchmark，真实产品随机 A/B 未成立。"
+    },
+    {
+      "id": "2610.00610",
+      "disposition": "O",
+      "reason": "精神健康文本 span 抽取中的 A-B 为提示编号，专域自杀风险模型评估；不进入当前一般 LLM/Agent 选题。"
+    },
+    {
+      "id": "2610.08650",
+      "disposition": "O",
+      "reason": "Riemann kernel 运动原语预测，A-B 指原文数学章节；具体控制专题。"
+    },
+    {
+      "id": "2610.28087",
+      "disposition": "S",
+      "reason": "WildAIGC benchmark 的 A–B 为补充材料部分，研究图像检测器 benchmark，未纳入本窗口重点。"
+    },
+    {
+      "id": "2610.31945",
+      "disposition": "H",
+      "reason": "Bienenelfe 真实语言模型预训练和后训练包括多模型盲测对话；主贡献大型模型开发，资源/全矩阵超本轮单卡成本。"
+    },
+    {
+      "id": "2610.34450",
+      "disposition": "S",
+      "reason": "EvolveMAS 的 A/B 是图表中的 benchmark 配置和对抗场景，非线上产品试验，本窗口未选中。"
+    },
+    {
+      "id": "2610.36205",
+      "disposition": "O",
+      "reason": "Denoising score matching 的有限样本理论及 a/b 指数，不是产品 A/B；纯统计研究未优先。"
+    },
+    {
+      "id": "2611.00515",
+      "disposition": "O",
+      "reason": "金融 Agent 评测对照的是共识/历史回放和交易点，不是推荐线上随机分流，专域金融基准。"
+    },
+    {
+      "id": "2611.01965",
+      "disposition": "S",
+      "reason": "A/B 字样对应梯度比率一阶条件，OC-OPD 为学术蒸馏选题，未核优先机构或实际工业实验。"
+    },
+    {
+      "id": "2611.04814",
+      "disposition": "S",
+      "reason": "A/B 字样出现在 token 对与数学推理示例，研究推理压缩偏好优化；本窗口未优先。"
+    },
+    {
+      "id": "2611.04834",
+      "disposition": "S",
+      "reason": "A/B 是两种回答标签与判断模板，非生产流量；研究模型自知可靠性，未优先。"
+    },
+    {
+      "id": "2611.07324",
+      "disposition": "O",
+      "reason": "HLS 代码修复的 A–B–A 是误差振荡轨迹，硬件综合专域研究。"
+    },
+    {
+      "id": "2611.08538",
+      "disposition": "S",
+      "reason": "图 2 a/b 是动物/面部偏好任务子图，非生产 A/B；视觉模型 subliminal learning 学术实验。"
+    },
+    {
+      "id": "2611.10746",
+      "disposition": "O",
+      "reason": "RoadState 的部署描述与轻量级/重级道路状态推理，交通道路标志专域；非推荐对照。"
+    },
+    {
+      "id": "2611.11266",
+      "disposition": "S",
+      "reason": "企业 Agent mesh 的 A/B-testable persona 及脚本化 benchmark 属测试规范，非生产用户对照。"
+    },
+    {
+      "id": "2611.11979",
+      "disposition": "S",
+      "reason": "FireGate §3.6 发布方案含线上 gate 监测，实际实验为计算器和公开 API dialogue 任务的训练内环；未核量化产品线上对照，非优先机构。"
+    },
+    {
+      "id": "2611.13204",
+      "disposition": "O",
+      "reason": "RobUST 平衡辅助机器人重力模型 Figure 1 A–B 子图；物理控制专题。"
+    },
+    {
+      "id": "2611.13355",
+      "disposition": "S",
+      "reason": "DEPUTYBENCH 的 Stage A/B/C 指危害行为环节，企业授权 benchmark 非真实业务随机实验。"
+    },
+    {
+      "id": "2611.15047",
+      "disposition": "S",
+      "reason": "视觉多选的不同 caption/readout 是 A/B 选项，非真实市场分流；窗口内未优先。"
+    },
+    {
+      "id": "2611.16039",
+      "disposition": "S",
+      "reason": "A–B 指 ImageNet-R 的离线性能子图，EWC 改进不具备生产随机用户证据。"
+    },
+    {
+      "id": "2611.17610",
+      "disposition": "S",
+      "reason": "PACE Appendix A.2 实验推导中的 a/b 为数学变量，研究 Agent 协调/集成，本窗口未纳入重点。"
+    },
+    {
+      "id": "2611.17772",
+      "disposition": "S",
+      "reason": "Antidistillation 讨论未来真实部署能调答复风格，当前模型训练和离线攻击抵御实验；未核优先机构或真实线上准入。"
+    },
+    {
+      "id": "2611.18043",
+      "disposition": "O",
+      "reason": "A/B/X 是钙钛矿化学子晶格符号，专域材料筛选 RL。"
+    },
+    {
+      "id": "2611.19840",
+      "disposition": "S",
+      "reason": "附录 A/B swap 是盲评一致性控制，已有 calibrated judges v1 组件，保留历史能力边界，v2 不推断重新执行。"
+    },
+    {
+      "id": "2611.20417",
+      "disposition": "S",
+      "reason": "Limitations 明示用 cached benchmark 与随机划分，缺真实 live traffic；成本承诺/路由为学术研究。"
+    },
+    {
+      "id": "2611.20653",
+      "disposition": "S",
+      "reason": "RAMP 比较答案 token 形式、候选池与 A/B 选项位置，非生产 A/B。"
+    },
+    {
+      "id": "2611.21003",
+      "disposition": "H",
+      "reason": "K2-Horizon 原文训练数据 3.18T token 的预训练行为表，前沿模型族与多个模型实验；A/B 测试是训练任务类型，模型训练超预算。"
+    },
+    {
+      "id": "2611.21694",
+      "disposition": "O",
+      "reason": "ECG 隐私的 a–b 是十二导联轨迹图，医疗信号任务。"
+    },
+    {
+      "id": "2611.22113",
+      "disposition": "S",
+      "reason": "RegimeCouncil 在 33,792 受控知识更新 episode、多个 A/B/C 合成 regime 与 LLM 测试；无真实生产随机实验，当前不优先。"
+    },
+    {
+      "id": "2611.22274",
+      "disposition": "S",
+      "reason": "GuardAgent 在部署需求背景下评估攻击检测率和解释性，未核实际随机产品试验。"
+    },
+    {
+      "id": "2611.22838",
+      "disposition": "N",
+      "reason": "原文引用 OneRec 的线上结果作背景，自身分析 RL 后训练对 ranking/retrieval 的离线表现；不能引用他人对照作为本文生产 A/B。"
+    },
+    {
+      "id": "2611.23063",
+      "disposition": "O",
+      "reason": "暖泵地暖控制部署为具体能源 RL；非目标推荐/通用基础模型。"
+    },
+    {
+      "id": "2611.23474",
+      "disposition": "S",
+      "reason": "所谓流量是按反应时等构造的植入真值道德选择语料，非真实用户系统实验。"
+    },
+    {
+      "id": "2611.23588",
+      "disposition": "S",
+      "reason": "ARISE 附录 A/B 是教师和比较模型 p 值/离线基准，企业 Agent 记忆的备选主题未优先。"
+    },
+    {
+      "id": "2611.23718",
+      "disposition": "S",
+      "reason": "HypoLoop A/B 指层内坐标切片和权重编辑计划评测，未建立实际产品线上对照。"
+    },
+    {
+      "id": "2611.23969",
+      "disposition": "N",
+      "reason": "ReflectRec 使用 ML-100K/ML-1M 离线候选池与置信区间，A/B 是离线负例构造对照。"
+    },
+    {
+      "id": "2611.24757",
+      "disposition": "N",
+      "reason": "Variance-optimal counterfactual §4 用历史数据和实验设计估计目标；在线测试为方法目标，未报告独立量化真实业务 treatment A/B。"
+    },
+    {
+      "id": "2611.25459",
+      "disposition": "S",
+      "reason": "PILAPS small-model 实验为语用推理离线 benchmark，部署为适用性动机。"
+    },
+    {
+      "id": "2611.25905",
+      "disposition": "S",
+      "reason": "原文架构验证图给出 replay/live benchmark/monitoring 逐层设施流程，缺随机用户产品指标，未纳入本窗口重点。"
+    },
+    {
+      "id": "2611.26521",
+      "disposition": "S",
+      "reason": "Appendix C 的 a/b 是观察窗口可靠性数学模型；指标估计研究未优先。"
+    },
+    {
+      "id": "2611.26847",
+      "disposition": "O",
+      "reason": "交通时间序列预测与缺数据分析，real-world deployment 为路况传感专题。"
+    },
+    {
+      "id": "2611.27713",
+      "disposition": "O",
+      "reason": "SELECT2 是医学随机试验作为元分析 Agent 证据输入，医学分析 benchmark 非生产 Agent A/B。"
+    },
+    {
+      "id": "2611.27831",
+      "disposition": "S",
+      "reason": "DistDNA 的 A/B 是 Dolly prompts 两半 split，语言模型 fingerprinting 离线评测。"
+    },
+    {
+      "id": "2611.29069",
+      "disposition": "S",
+      "reason": "双 Agent A/B 为固定 persona 角色及风险等级，非真实双臂用户实验。"
+    },
+    {
+      "id": "2611.31052",
+      "disposition": "N",
+      "reason": "Mistral/Llama 组合的结果对长尾推荐为离线 cost-quality 权衡，production deployment 只是适用性讨论。"
+    },
+    {
+      "id": "2611.31312",
+      "disposition": "S",
+      "reason": "PDF p53 52 次确定性 population trajectories 的 A/B schedule 是模拟 AI control，不是线上业务。"
+    },
+    {
+      "id": "2611.31492",
+      "disposition": "S",
+      "reason": "Performative prediction Appendix B 的 a/b 为估计器矩条件，未建立优先机构或在线产品实验。"
+    },
+    {
+      "id": "2611.31627",
+      "disposition": "O",
+      "reason": "实际交通标志是图像分类证书数据，非生产推荐流量。"
+    },
+    {
+      "id": "2611.31833",
+      "disposition": "S",
+      "reason": "部署相关是解释方法跨域有效性层级讨论，非实地产品 A/B。"
+    },
+    {
+      "id": "2611.31998",
+      "disposition": "S",
+      "reason": "ADE Figure 3 a-b 是 world-model unlearning 基准与 fine-tuning 控制，非真实产品对照。"
+    },
+    {
+      "id": "2611.32517",
+      "disposition": "O",
+      "reason": "智慧城市监视中的 live traffic 是物理车辆视频；边缘目标检测专域。"
+    },
+    {
+      "id": "2611.36021",
+      "disposition": "N",
+      "reason": "Error-Guided Bellman 强调历史 A/B 日志的 semi-offline 估值，未报告新的实际 treatment 用户 A/B。"
+    },
+    {
+      "id": "2611.36824",
+      "disposition": "S",
+      "reason": "HumanCtrl Figure 4 a–b 是视觉/音频图示与评测构造，非线上业务。"
+    },
+    {
+      "id": "2611.36894",
+      "disposition": "S",
+      "reason": "MAS4BE A–D 是模拟企业产品和 merchant sandbox 配置，非随机线上平台实测。"
+    },
+    {
+      "id": "2611.37071",
+      "disposition": "S",
+      "reason": "DefenseComposer A/B/C 为 25 个防御栈变体、1,400 benchmark 运行，非在线用户试验。"
+    },
+    {
+      "id": "2611.37129",
+      "disposition": "H",
+      "reason": "EngineTailor 完整推理引擎涉及真实 GPU graph capture、多模型性能与 200-frame rollout gate，系统级测量超预算；same-session A/B 为执行对照。"
+    },
+    {
+      "id": "2611.37527",
+      "disposition": "S",
+      "reason": "SnowballCost 在 vLLM 用长输出 cost model 及 real traffic 长度分布校准，非业务用户随机；窗口内未优先。"
+    },
+    {
+      "id": "2611.37561",
+      "disposition": "H",
+      "reason": "DMTP 公开 Qwen3.6-27B 模型 checkpoint、drafting 训练/服务及配套性能评测，完整 GPU 训练与多模型时延不运行。"
+    },
+    {
+      "id": "2611.38024",
+      "disposition": "O",
+      "reason": "手写孟加拉土地记录 OCR 的 A/B 是离线索引/页面评估，对具体语言 OCR 专题。"
+    },
+    {
+      "id": "2611.40028",
+      "disposition": "S",
+      "reason": "原文有两项低于 US$10 的实际模型试验，但其 A/B 是技能注册评分/统计门槛的 benchmark，非工业线上用户实验，也无优先机构。当前窗口已优先接收其他明确论文统计核，保留该方法选题身份，不标高成本或原创性否定。"
+    },
+    {
+      "id": "2611.40257",
+      "disposition": "R",
+      "reason": "EGBO 在食品企业部署并与人类专家对比蛋白设计，需企业实验设备、真实优化反馈与样本。"
+    },
+    {
+      "id": "2611.40368",
+      "disposition": "H",
+      "reason": "git-harness DAG 个案单次三并行 Agent 已消耗 118 万 worker token，完整多个真实长轨迹和付费模型评测不运行。"
+    },
+    {
+      "id": "2611.40827",
+      "disposition": "H",
+      "reason": "KLI-Quant Appendix F 在多模型分片和真实驻设备 transformer 的 GPU kernel 性能对照，多套模型及量化矩阵超预算。"
+    },
+    {
+      "id": "2611.40944",
+      "disposition": "S",
+      "reason": "E1 的 A/B 是合成 prompt evolution seed 装置，oracle 上限和 noisy review 不等于真实能力或工业 A/B。"
+    },
+    {
+      "id": "2612.00434",
+      "disposition": "O",
+      "reason": "银行 AI 转型综述中的 A/B 见引用和流程建议，非提出并测试合格推荐算法。"
+    },
+    {
+      "id": "2612.00613",
+      "disposition": "O",
+      "reason": "交通预测多 Agent 模型的块 B-G 是对抗构造，现实交通为物理车流专题。"
+    },
+    {
+      "id": "2612.00629",
+      "disposition": "H",
+      "reason": "Copula 原文 §6.4 比较随机节点共享的重复 A/B 精度/CPU token，实际 GPU 实验四张 RTX PRO 6000；不是产品 A/B，完整多作业评估超预算。"
+    },
+    {
+      "id": "2612.00917",
+      "disposition": "S",
+      "reason": "机器人安全数据构造 taxonomy 与现实部署动机，未核用户随机生产对照。"
+    },
+    {
+      "id": "2612.00974",
+      "disposition": "S",
+      "reason": "NNbench 将 live production traffic 用于描述白盒解释服务 workload，实际为生成 workload benchmark，未优先。"
+    },
+    {
+      "id": "2612.01649",
+      "disposition": "N",
+      "reason": "Critical-branch 优化正文在 KuaiRec/KuaiRand 做离线 Seq2Item 与 Hit@5；图 a-b 是离线任务对照。"
+    },
+    {
+      "id": "2612.02846",
+      "disposition": "S",
+      "reason": "机器人 arena 的 A/B 是人工两段视频偏好投票，非线上推荐实验。"
+    },
+    {
+      "id": "2612.02898",
+      "disposition": "H",
+      "reason": "μSmith PDF p21 的 A/B 在 Agent 生成 GPU kernel campaign 内进行；完整需要真实多模型引擎、GPU 与长期 Agent 分配，成本高。"
+    },
+    {
+      "id": "2612.04061",
+      "disposition": "S",
+      "reason": "RankSentry 部署 gate 是 AI leaderboard statistical test；既有 v1 rankcert 统计机制，保留历史实测，不将当前 v2 视为新能力。"
+    },
+    {
+      "id": "2612.04890",
+      "disposition": "N",
+      "reason": "RoBlock RQ4 仅离线精度/资源效率说明适合部署，未见真实量化业务线上实验。"
+    },
+    {
+      "id": "2612.05042",
+      "disposition": "S",
+      "reason": "VLM judge 对匿名 A/B 图像的成对评估，非实际用户生产 A/B。"
+    },
+    {
+      "id": "2612.05317",
+      "disposition": "S",
+      "reason": "原文 Deployment 明确 deployed 表示冻结验证 checkpoint 的测试期验证，非真实业务线上部署。"
+    },
+    {
+      "id": "2612.05654",
+      "disposition": "O",
+      "reason": "TensorLean 目标为 production GPU kernel 形式化正确性，匹配为代数因子/证明规则；未作为模型/Agent 学习算法纳入。"
+    },
+    {
+      "id": "2612.05952",
+      "disposition": "O",
+      "reason": "OFDM 语义通信的 Meta 是快速适配，在线 A/B 是更新时延列。"
+    },
+    {
+      "id": "2612.07273",
+      "disposition": "S",
+      "reason": "Cleanup Agent 中个体或集体奖励的 a–b 为 benchmark 图，不是线上产品用户分流。"
+    },
+    {
+      "id": "2612.07358",
+      "disposition": "S",
+      "reason": "ExAbs-JEPA 的 fixed-waypoint 400 次 Maze transition 来自模型 checkpoint benchmark，未优先。"
+    },
+    {
+      "id": "2612.07578",
+      "disposition": "S",
+      "reason": "全双工语音的 A/B 是合成/采集对话场景及 shield 诊断，非量化在线业务 A/B。"
+    },
+    {
+      "id": "2612.08369",
+      "disposition": "S",
+      "reason": "自编辑 Agent gate 的 live traffic 审计是规范讨论，实际 17 个已接受任务等合成对照，不冒称真实生产。"
+    },
+    {
+      "id": "2612.09258",
+      "disposition": "O",
+      "reason": "心理干预随机对照为临床相关工作，论文为意识状态访谈 Agent 专题。"
+    },
+    {
+      "id": "2612.09378",
+      "disposition": "S",
+      "reason": "Robo3DSG A/B 是渲染场景池，空间理解 benchmark 非真实推荐生产试验。"
+    },
+    {
+      "id": "2612.09781",
+      "disposition": "S",
+      "reason": "原文指出部署的是静态 prompt，无新增实际流量 serving；离线优化，非产品随机业务实验。"
+    },
+    {
+      "id": "2612.10724",
+      "disposition": "S",
+      "reason": "A/B/C 为循环 logprob 选项读出，模型内部认知评测，未优先。"
+    },
+    {
+      "id": "2612.10880",
+      "disposition": "S",
+      "reason": "112 个新闻叙事任务的双盲 A/B 人工评价，非线上消费用户实验。"
+    },
+    {
+      "id": "2612.11463",
+      "disposition": "H",
+      "reason": "CausalViT 百万 token 视频编码、多个预训练阶段与 SigLIP/分类模型消融，需真实多模态训练；图 a–b 指训练曲线。"
+    },
+    {
+      "id": "2612.11496",
+      "disposition": "S",
+      "reason": "跨文化拒答差异是 VLM 离线安全图像实验，真实部署为风险讨论。"
+    },
+    {
+      "id": "2612.12446",
+      "disposition": "S",
+      "reason": "文本修复的真实手机使用为动机，本文视觉恢复模型离线 benchmark，非真实用户随机业务实验。"
+    },
+    {
+      "id": "2612.12758",
+      "disposition": "S",
+      "reason": "同情心奖励 Appendix B a–b 是标签统计，未核产品随机用户对照。"
+    },
+    {
+      "id": "2612.12802",
+      "disposition": "S",
+      "reason": "学习任务 sampler 的 Figure 5(a–b) 为跨训练域泛化对照，非线上用户随机。"
+    },
+    {
+      "id": "2612.15236",
+      "disposition": "S",
+      "reason": "电信 SOP benchmark 的生产部署要求为约束描述，未建立真实用户随机对照。"
+    },
+    {
+      "id": "2612.15352",
+      "disposition": "S",
+      "reason": "Robot Daily Exam 的真实部署 gap 指基准需求，未核线上产品实验。"
+    },
+    {
+      "id": "2612.16633",
+      "disposition": "O",
+      "reason": "PhAIL 真实机器人 policy 物理任务基准设计 figure a–b，与消费推荐生产 A/B 无关。"
+    },
+    {
+      "id": "2612.16742",
+      "disposition": "S",
+      "reason": "IFBench A/B/C 为评分定义和 checkpoint 变体，不是随机业务对照。"
+    },
+    {
+      "id": "2612.17483",
+      "disposition": "S",
+      "reason": "SEISMOS 的 A/B/C 是文档类型，不是生产随机实验。"
+    },
+    {
+      "id": "2612.17848",
+      "disposition": "S",
+      "reason": "ReCaP Figure 4 A–B 对受控机器人故障恢复/误报，非实际推荐产品 A/B。"
+    },
+    {
+      "id": "2612.18022",
+      "disposition": "S",
+      "reason": "BDRL 选择 budget distribution 的生产 traffic 是未来可估计来源，示例为模拟分布。"
+    },
+    {
+      "id": "2612.18082",
+      "disposition": "S",
+      "reason": "CAMEL 的 model A/B win rate 是 Agent as Judge 和人类标注对照，非实际产品用户流量。"
+    },
+    {
+      "id": "2612.18630",
+      "disposition": "O",
+      "reason": "Musicspace deployment 指 embedding 可视化 frontend 及 CI/CD，非推荐算法用户 A/B。"
+    },
+    {
+      "id": "2612.18832",
+      "disposition": "S",
+      "reason": "VoiceJudge 的 A/B 是 TTS 自然度真人听感，不等于实际产品生产分流；语音奖励训练未优先。"
+    },
+    {
+      "id": "2612.19824",
+      "disposition": "S",
+      "reason": "客服意图发现 in-domain holdout 与泛化，“deployment” 为适用性讨论，非线上用户随机实验。"
+    },
+    {
+      "id": "2612.20402",
+      "disposition": "S",
+      "reason": "CircuitPERTURB 用公开 WildChat 历史日志（395,867 英文首轮）审计条件，不是新生产 treatment 实验。"
+    },
+    {
+      "id": "2612.20727",
+      "disposition": "S",
+      "reason": "DeepBench 通过模型生成扰动模拟现实场景，VLM 鲁棒 benchmark，无线上业务 A/B。"
+    },
+    {
+      "id": "2612.20948",
+      "disposition": "S",
+      "reason": "R²-WAM 以任务切分 Long-A/B/C 控制基准，非市场用户对照。"
+    },
+    {
+      "id": "2612.20962",
+      "disposition": "S",
+      "reason": "QVăn-30B 的两 Agent A/B 为受控越语科学 audit，非产品随机业务实验。"
+    },
+    {
+      "id": "2612.21601",
+      "disposition": "S",
+      "reason": "RCT 在因果模型能力标签重排中为理论/受控模型测试，非工业用户随机数据。"
+    },
+    {
+      "id": "2612.23083",
+      "disposition": "S",
+      "reason": "物流具身 fleet 的 CGF a–b 是模拟/受控任务图示而非推荐业务流量。"
+    },
+    {
+      "id": "2612.23753",
+      "disposition": "S",
+      "reason": "CRMVoiceBench 明示场景为构造的类别任务，不代表真实流量比例。"
+    },
+    {
+      "id": "2612.24271",
+      "disposition": "S",
+      "reason": "World-action 模型 evaluated real-world deployment 指机器人操作场景 benchmark，不是消费产品随机线上。"
+    },
+    {
+      "id": "2612.25450",
+      "disposition": "S",
+      "reason": "A/B 是心理语言学 forced-choice 位置与模型 token 指标。"
+    },
+    {
+      "id": "2612.25570",
+      "disposition": "O",
+      "reason": "多模态 sensor streams 的 live traffic 为实际道路车辆/行人传感数据，非用户推荐流量。"
+    },
+    {
+      "id": "2612.25989",
+      "disposition": "R",
+      "reason": "真实威胁情报 304 项分析与审查证据依赖非公开工作流、来源与专业人员；非独立推荐业务 A/B，完整应用资源无法复现。"
+    },
+    {
+      "id": "2612.26120",
+      "disposition": "S",
+      "reason": "LLM 路由 PDF p19 为评测预算与 production traffic 的理论外推，而非新用户产品随机试验。"
+    },
+    {
+      "id": "2612.26858",
+      "disposition": "S",
+      "reason": "安全训练攻击 paper 的 A/B/C/D 是多选答案；受控模型评测，未作攻击或能力实现。"
+    },
+    {
+      "id": "2612.27806",
+      "disposition": "S",
+      "reason": "LogHub-3.0 90-window 的 A/B 是 CVE trace 开关及模型怀疑评分，非产品线上随机用户。"
+    },
+    {
+      "id": "2611.29510",
+      "disposition": "O",
+      "reason": "GeoFusion 利用 Google Smartphone Decimeter Challenge 数据但无 Google 署名；目标手机定位/传感融合。"
+    },
+    {
+      "id": "2612.03416",
+      "disposition": "N",
+      "reason": "H-CLARE §4 用 Amazon/Yelp/Google 公开 dataset 和 GPT-4o-mini 摘要，Google 数据不构成署名或随机线上实验。"
+    },
+    {
+      "id": "2612.11286",
+      "disposition": "S",
+      "reason": "Silent Unpairing 原文大学署名，审计十二种 training loops 的随机流对齐；优先机构信号并未由作者机构成立，当前窗口未纳入重点。"
+    },
+    {
+      "id": "2612.01686",
+      "disposition": "H",
+      "reason": "4RROW（Google DeepMind）§3.4 的 TimeDINO/D4RT 预训练 500k 步（batch64）再 100k 高分辨率及 100k 端到端分割，真实 4D 重建/跟踪/实例识别整套训练超预算。"
+    },
+    {
+      "id": "2612.16782",
+      "disposition": "H",
+      "reason": "Grog3D（Meta Reality Labs）正文训练约 12 万 image-mesh pairs，附录 119,398 参考视图（含内部艺术家制作场景）、全局 batch192、24 张 GPU，VGGT-Ω 逐参考视图预计算，完整 3D 生成训练超预算。"
+    },
+    {
+      "id": "2611.07854",
+      "disposition": "S",
+      "reason": "Drex 的 live traffic 为部署置信度校准建议，原文决策模型研究并无对应新生产随机业务 arm，未优先。"
+    },
+    {
+      "id": "2611.33036",
+      "disposition": "N",
+      "reason": "原文明确完整 routing 的 online A/B 是待做验证，当前 uncertainty quantification 评价未通过真实 CTR/CVR A/B 门槛。"
+    },
+    {
+      "id": "2611.33664",
+      "disposition": "O",
+      "reason": "SlicePlanner 实际网络 QoS 流量与 SLA 控制属于网络切片专域，非消费推荐线上实验。"
+    },
+    {
+      "id": "2611.40702",
+      "disposition": "S",
+      "reason": "Verified semantic caching 的正文/未来验证段指出 real production traffic 是尚待验证来源，当前 trace-driven simulation。"
+    },
+    {
+      "id": "2611.40864",
+      "disposition": "O",
+      "reason": "Semantic IDs 综述统计既有论文的线上 A/B 比例，未提供自身的新算法真实量化对照。"
+    },
+    {
+      "id": "2612.11778",
+      "disposition": "R",
+      "reason": "研究 FreeInference 3.7 个月生产工作负载、209B 输入 token、12K 会话、13 种 Agent harness，真实观察 trace 无本地对等平台资源。"
+    },
+    {
+      "id": "2612.15189",
+      "disposition": "R",
+      "reason": "CoSTA §7 对已部署 router 的 logged production traffic 做离线回放，真实私有聊天及路由成本不可得，非在线用户随机实验。"
+    },
+    {
+      "id": "2612.16864",
+      "disposition": "H",
+      "reason": "Tree-MSA 对 MiniMax-M3.1/M4 等真实生产尺度 sparse attention 的前缀 recomputation 系统优化；需要前沿模型和 GPU serving，完整性能矩阵超预算。"
+    },
+    {
+      "id": "2612.21573",
+      "disposition": "N",
+      "reason": "HabitSim 说明目标是在无 live traffic 情况比较策略，未来把模拟器带来的迭代与线上 A/B 连接；当前不满足工业真实对照。"
+    },
+    {
+      "id": "2612.15729",
+      "disposition": "R",
+      "reason": "Google Evidence-Contract Pilot §III/VI 使用四类脚本化结果和 GPT-4.1 mini 的 2,304-response pilot，另有 GPT-4.1 及不同 prompt 的真实比较；原文提到 companion 中的原始回应但当前未找到可公开取的完整产物。其主要贡献是实际裁判误判的实证，低成本人工规则无法替代模型观测，完整 provider/记录不复现。"
+    },
+    {
+      "id": "2611.26914",
+      "disposition": "H",
+      "reason": "Google Cloud Clinical Edge Triage §3/5/6 的四组对比任务（含匹配/强化变体）需要 Gemini 生成、MiniLM/BGE-Large 端到端微调、五折验证与 zero-shot 商用 judge；完整多模型计算、数据生成和 provider 评测超本轮预算。原文未做独立临床生产随机试验或全语料临床专家审查。"
+    },
+    {
+      "id": "2612.23208",
+      "disposition": "O",
+      "reason": "Google 的 fraud review §III–IV 以传统 boosted tree ensemble 的回溯风险审核队列 fidelity 为研究对象，IEEE-CIS 590,540 交易及 ULB 离线数据，非本研究中的基础语言/视觉模型、Agent 或真实线上推荐算法；不声称高成本。"
+    },
+    {
+      "id": "2612.00409",
+      "disposition": "H",
+      "reason": "Google §III-D/VII 用固定 6,725,899,040 字节 Qwen3-8B Q6_K、CPU 六线程、每次最多 2,048 生成 token，160 次模型调用和多条件数据；真正证据排除/恢复的研究对象是实测模型输出，完整长推理与模型下载不运行。"
+    },
+    {
+      "id": "2612.10057",
+      "disposition": "O",
+      "reason": "IAR §IV–V 是固定传统预测模型下的 ML feature pipeline 故障恢复调度和 replay-only CQL（Texas/RAND 等数据），不包含基础语言/视觉模型、Agent 或真实线上推荐业务对照。原文廉价调度核的适用范围已核，非高成本拒绝。"
+    },
+    {
+      "id": "2612.14343",
+      "disposition": "O",
+      "reason": "FreshDebt §V/VIII 是共享特征 pipeline 的住房/股价回放，7 个 operator、4 workers、构建 service model，明确无生产 queue 日志，传统预测数据系统专题，非目标论文算法；不标成本过高。"
+    },
+    {
+      "id": "2612.14168",
+      "disposition": "H",
+      "reason": "Google LePallas §7.4 对六个库的 242 个 TPU Pallas kernel 用 Lean 4 检查，等价证明中位 84.4 秒/target，完整证明需真实 IR/Lean 语义和多目标分钟级执行，全部矩阵超本轮低成本验收，不能以假证明或普通 CUDA 算子替代。"
+    },
+    {
+      "id": "2612.13786",
+      "disposition": "O",
+      "reason": "SkewGuard §III–IV 使用 3,600 小时固定 statsmodels 电力负荷传统预测 fixture、逻辑 feature lineage 与受控故障，不涉及基础模型/Agent 训练或真实线上推荐业务实验；低开销的专域 pipeline 诊断在当前研究范围外。"
+    },
+    {
+      "id": "2603.02029",
+      "disposition": "H",
+      "reason": "Efficient Evals v3 §3–4 用真实 autorater 与 human labels 拟合 ordinal tensor factorization，三个 benchmark 包括 140k Arena 原数据与多种 Gemini、Claude、GPT 等模型评分；新公开 notebook 释码可作已有 v1 组件的作者来源补充，完整多模型评分与校准实验不重复运行。"
+    }
+  ]
+}

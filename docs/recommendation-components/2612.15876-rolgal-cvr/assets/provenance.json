@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 2,
+  "caption": "Figure 1: RoLGaL Framework. The framework operates within a shared-bottom multi-task learning architecture. The noisy stream is processed…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    309,
+    435,
+    563,
+    583
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.15876v1#page=2",
+  "source_pdf_sha256": "9a8ed975d517e8a70b25fd48a0b39554cf476183364688ff0147a9d53f439cc3",
+  "asset_sha256": "5b0e2d76f028a2914e15ad1cd5e02dcbfdc3e7432449714d2f841d61de889515",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

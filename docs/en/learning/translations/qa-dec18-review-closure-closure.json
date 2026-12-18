@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/post-training:flex-failure/flex-failure-basics": {
+      "source_sha256": "083f647c02df1813ea27537958e61a1f0944b0ca2dee92e400d7539f14b9b527",
+      "reviewed": true,
+      "fields": {
+        "question": "Why two predictions from one model?",
+        "answer": "Their contrast isolates the context-induced shift.",
+        "example": "If a token's score rises under failure history, extrapolation can move against that shift."
+      }
+    },
+    "qa/post-training:flex-failure/flex-failure-mechanism": {
+      "source_sha256": "4ee7cd05c2c30cd362cd043489022097b2bbe15e8df6d387c9b36861ef30c8be",
+      "reviewed": true,
+      "fields": {
+        "question": "What does λ=0 mean?",
+        "answer": "Ordinary orientation returns clean scores with the plausibility mask still applied.",
+        "example": "[3,2] stays [3,2]."
+      }
+    },
+    "qa/post-training:flex-failure/flex-failure-comparison": {
+      "source_sha256": "7cecc6ccc37b57686a0b1e0861dad3d0c77cde8652b00b0ac09ca14bc11a2687",
+      "reviewed": true,
+      "fields": {
+        "question": "When do FLEx and React-OPSD intervene?",
+        "answer": "FLEx uses failure at inference; React-OPSD converts reflection into training supervision.",
+        "example": "FLEx does not require a weight update for a failed attempt."
+      }
+    },
+    "qa/post-training:flex-failure/flex-failure-implementation": {
+      "source_sha256": "4ca32906e846c91c5011391ea5c3b45dbeb50a85f25a114770d094afa9e41498",
+      "reviewed": true,
+      "fields": {
+        "question": "Which mask applies to reversed extrapolation?",
+        "answer": "The clean logits still set the threshold.",
+        "example": "A token with clean −20 and failure 100 may remain blocked."
+      }
+    },
+    "qa/recommendation:ari-reverse/ari-reverse-basics": {
+      "source_sha256": "770e8b56ab18a7e78651b6d777b4052e529b83536a6695fec3af67867530e044",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does long-tail history still route?",
+        "answer": "Hop one uses embedding nearest-neighbor matching, so the history ID need not be in the seed table.",
+        "example": "A new watched video with similarity 0.9 to an existing seed still routes."
+      }
+    },
+    "qa/recommendation:ari-reverse/ari-reverse-mechanism": {
+      "source_sha256": "054ac3b35824b07d97d071d0e8b56140d987bf0b4730bfda8f513b187a7049e5",
+      "reviewed": true,
+      "fields": {
+        "question": "How are duplicate seed weights combined?",
+        "answer": "Keep the maximum history similarity for a seed, then multiply by its stream similarity.",
+        "example": "History similarities .7 and .9 with stream similarity .8 give .72."
+      }
+    },
+    "qa/recommendation:ari-reverse/ari-reverse-comparison": {
+      "source_sha256": "66c59f9909c22e508ce696c709ee8ce7213a1cc485a131755c82a1e0e6bf3242",
+      "reviewed": true,
+      "fields": {
+        "question": "Which side is cached by ARI versus LSER?",
+        "answer": "ARI caches ephemeral content postings; LSER caches expensive user-side representations.",
+        "example": "A new broadcast changes ARI; a new session changes LSER."
+      }
+    },
+    "qa/recommendation:ari-reverse/ari-reverse-implementation": {
+      "source_sha256": "80dcdca217b238884903861286a01d9e2a64004a42ec5e4c224fd712faf0abb0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why must local retrieval filter ended streams?",
+        "answer": "Similarity alone cannot establish that a stream remains live. The caller supplies ended IDs.",
+        "example": "The highest-scoring ended stream is removed and the next item advances."
+      }
+    },
+    "qa/post-training:in-context-shapley/in-context-shapley-basics": {
+      "source_sha256": "46b0af9d5bd0208d5fe2bbd5329fa7f9fd443abbc99eb3e33b31ec7427e3ddeb",
+      "reviewed": true,
+      "fields": {
+        "question": "What do inbound and outbound edges measure?",
+        "answer": "Incoming measures received influence; outgoing measures influence exerted on others.",
+        "example": "A can be B's neighbor without the reverse."
+      }
+    },
+    "qa/post-training:in-context-shapley/in-context-shapley-mechanism": {
+      "source_sha256": "5709302aaecb249376ec316e50dda8da54d3d0963ce673b0ba7c4080c8ccee63",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is the first-order approximation cheaper?",
+        "answer": "It uses a baseline plus k singleton predictions instead of all 2^k coalitions.",
+        "example": "k=15 needs 16 forward passes."
+      }
+    },
+    "qa/post-training:in-context-shapley/in-context-shapley-comparison": {
+      "source_sha256": "9738e291482a97ff52fbd81d95943ff421deb8ab17ef925024f8386743891acc",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from FEAST's allocation?",
+        "answer": "FEAST allocates current training samples; the graph audits already collected data.",
+        "example": "Rare high-OOK records may deserve protection."
+      }
+    },
+    "qa/post-training:in-context-shapley/in-context-shapley-implementation": {
+      "source_sha256": "2413163e1596f209050fd794813e68358d654451c7aa9154fd0b6ae4b1737bde",
+      "reviewed": true,
+      "fields": {
+        "question": "Can an undefined active score be set to zero?",
+        "answer": "The paper leaves it undefined; zero would invent neutral contribution.",
+        "example": "Indegree two, outdegree zero gives OOK=1 and undefined δ."
+      }
+    },
+    "qa/recommendation:bad-backtrack/bad-backtrack-basics": {
+      "source_sha256": "5373db705cd220a9d6d09c584597978af4945bf7582c85b548a35df1889a30b0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is this different from one-step rejection sampling?",
+        "answer": "BAD uses long-run parent-child Markov mass with child self-loops.",
+        "example": "p/q assigns higher stationary mass to children that persist."
+      }
+    },
+    "qa/recommendation:bad-backtrack/bad-backtrack-mechanism": {
+      "source_sha256": "aea4d8c4433786ccb9e9d949b06c31385c581532557a52437a65c3469a0900d9",
+      "reviewed": true,
+      "fields": {
+        "question": "Can q be zero in the formula?",
+        "answer": "The unique stationary solution requires a positive return probability; zero is rejected.",
+        "example": "A child with q=0 is absorbing."
+      }
+    },
+    "qa/recommendation:bad-backtrack/bad-backtrack-comparison": {
+      "source_sha256": "3881d7d6be23b0a3feedd3569d674a9545897f69a9ad8b86e49cad729ac306f8",
+      "reviewed": true,
+      "fields": {
+        "question": "Where do BAD and GRAM-RR intervene?",
+        "answer": "BAD changes decoding-path scores, while GRAM-RR changes retrieval representations.",
+        "example": "A frozen recommender can receive the BAD head without retraining its representation."
+      }
+    },
+    "qa/recommendation:bad-backtrack/bad-backtrack-implementation": {
+      "source_sha256": "155ef256a1f72e9dc99ae5c801048a0f299e57d176add1cb6d5b7f11307d3f65",
+      "reviewed": true,
+      "fields": {
+        "question": "How is the closed form independently checked?",
+        "answer": "Build the parent-child transition matrix and check πP=π including the parent.",
+        "example": "For p=.7/.3 and q=.8/.1, the second child overtakes the first."
+      }
+    },
+    "qa/recommendation:rlef-retrieval/rlef-retrieval-basics": {
+      "source_sha256": "3d23d90815a9e872e8d5114f93a9c41846cb21e50d19688fe0a7e1bc7cf339ee",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do zero-gain competitors matter?",
+        "answer": "They can occupy earlier ranks and increase target discount.",
+        "example": "Moving a target from rank one to three halves its contribution."
+      }
+    },
+    "qa/recommendation:rlef-retrieval/rlef-retrieval-mechanism": {
+      "source_sha256": "f3c6e338d72a5a10bd1b0f87de587950c4c036e97df142bf8f58ad23ef12e1f5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why fix reference moments?",
+        "answer": "They calibrate ranking reward against format penalties consistently across groups.",
+        "example": "The same score and format give the same R across seeds."
+      }
+    },
+    "qa/recommendation:rlef-retrieval/rlef-retrieval-comparison": {
+      "source_sha256": "109d960dbbf5141c8daf8337abc9c7c40420aa1d7a239fdb39294be238b07802",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from Yuanbao utility?",
+        "answer": "RLEF discounts ranked target gains; Yuanbao values a set of evidence for the final answer.",
+        "example": "Repeated relevant snippets may add no answer utility."
+      }
+    },
+    "qa/recommendation:rlef-retrieval/rlef-retrieval-implementation": {
+      "source_sha256": "daf728a32716a623f5a19ce5fb77fa0cd09e2f2be42bd2651883207d6f07a1fa",
+      "reviewed": true,
+      "fields": {
+        "question": "Why reject an omitted target in the fixed-index contract?",
+        "answer": "Silently dropping a target would hide truncation-induced reward bias.",
+        "example": "If the ranking omits a known target at rank three, report an invalid input."
+      }
+    },
+    "qa/recommendation:rolgal-cvr/rolgal-cvr-basics": {
+      "source_sha256": "e2f05925267e7dd22672f928a6f3f07d19ae725b121b7c1d856de588e0c4f6ee",
+      "reviewed": true,
+      "fields": {
+        "question": "Is the guardrail guaranteed correct?",
+        "answer": "It is a slower-moving risk reference, not true-label evidence.",
+        "example": "A genuine preference shift may still pass the gate."
+      }
+    },
+    "qa/recommendation:rolgal-cvr/rolgal-cvr-mechanism": {
+      "source_sha256": "e5d858ee0c34994e0adde0bbbf55d3ec322306bb74f3fd69989fbaf349f4b7cd",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use log-odds distance?",
+        "answer": "Probability differences near boundaries represent different odds changes.",
+        "example": ".01→.02 and .49→.50 have the same probability gap but different log-odds changes."
+      }
+    },
+    "qa/recommendation:rolgal-cvr/rolgal-cvr-comparison": {
+      "source_sha256": "af6723de069038c06a05d1f2100c89cd1528ff9b77ad56c4b629c4430167b441",
+      "reviewed": true,
+      "fields": {
+        "question": "Where does RoLGaL differ from COTTI?",
+        "answer": "RoLGaL corrects auxiliary training labels; COTTI's ABA adjusts frozen serving logits.",
+        "example": "The main CVR label is not overwritten by this operator."
+      }
+    },
+    "qa/recommendation:rolgal-cvr/rolgal-cvr-implementation": {
+      "source_sha256": "078c8b797bf266120bc3e5ad6d6ad277d867653b348fc3eb9de615a552612dc3",
+      "reviewed": true,
+      "fields": {
+        "question": "What do c=0 and c=1 mean?",
+        "answer": "Risky samples retain the recovered target or use the guardrail entirely.",
+        "example": "For y*=.5 and g=.1, c=.5 yields .3."
+      }
+    },
+    "qa/agent-research:stagegate-rsi/stagegate-rsi-basics": {
+      "source_sha256": "82aa4352cd599f1a796d7025968837aefff8b54c9fc299c83a420bb9db5ced2d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why enforce both floors?",
+        "answer": "Accuracy can reward a threshold shift that sacrifices recall.",
+        "example": "A .07 recall drop fails floor=0 despite a .16 specificity gain."
+      }
+    },
+    "qa/agent-research:stagegate-rsi/stagegate-rsi-mechanism": {
+      "source_sha256": "59037267d326307d1c26561da6d625469f31db1107146f71dcd7082d2003d9db",
+      "reviewed": true,
+      "fields": {
+        "question": "Where does the effect floor come from?",
+        "answer": "Independent parent replications estimate the half-width; Eq.8 calibrates MDE and the floor.",
+        "example": "A half-width .02 gives about .0127."
+      }
+    },
+    "qa/agent-research:stagegate-rsi/stagegate-rsi-comparison": {
+      "source_sha256": "bb2d260e9cbba88eaac6fc7657e660060d61c6ac0617ba3141d59ad56f077efd",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from ProofEvolve admission?",
+        "answer": "ProofEvolve depends on proof closure; StageGate depends on replicated evaluation effects.",
+        "example": "A single formal proof passing is different from a statistically confirmed gain."
+      }
+    },
+    "qa/agent-research:stagegate-rsi/stagegate-rsi-implementation": {
+      "source_sha256": "a95fb6b1c3525cdd76fb587148abe6b0504470bcda589d4aff3e9450a86bfa8e",
+      "reviewed": true,
+      "fields": {
+        "question": "Can an initial passing candidate be promoted immediately?",
+        "answer": "It needs independent confirmation whose mean passes G4/G5.",
+        "example": "Scores .65 and .55 average to .60 against a .60 baseline."
+      }
+    },
+    "qa/agent-research:tether-policy/tether-policy-basics": {
+      "source_sha256": "7dfab0ade38f10559722ce7268bb466a014abc403ee17a547075a14a60e5d32d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does reading change taint?",
+        "answer": "The lattice join accumulates the label of the resource.",
+        "example": "Reading (2,0) from (0,0) gives taint (2,0)."
+      }
+    },
+    "qa/agent-research:tether-policy/tether-policy-mechanism": {
+      "source_sha256": "b3b2d833dc768e5b32a433697129a4d6395e28b157e83e889b54353b384362d2",
+      "reviewed": true,
+      "fields": {
+        "question": "Can a grant override a matching denial?",
+        "answer": "No: a grant only relaxes the no-match fallback.",
+        "example": "A matching denial remains denial with a true grant."
+      }
+    },
+    "qa/agent-research:tether-policy/tether-policy-comparison": {
+      "source_sha256": "afe4c1d884c65903a4529f9fe530be12b2a319a1218170f0b1a98e602f480085",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from compaction authorization?",
+        "answer": "Tether tracks resource labels; compaction authorization preserves request witnesses.",
+        "example": "Summary compaction and write-induced label propagation require different checks."
+      }
+    },
+    "qa/agent-research:tether-policy/tether-policy-implementation": {
+      "source_sha256": "47169e37ac82a7fdd96ecea0f4ac55d9ec19ba36496f29af164249e4fc1d58aa",
+      "reviewed": true,
+      "fields": {
+        "question": "What is the denial negative control?",
+        "answer": "Return the identical abstract state.",
+        "example": "A denied deletion leaves the label intact."
+      }
+    },
+    "qa/multimodal-models:fuxi-role/fuxi-role-basics": {
+      "source_sha256": "c061b2f64b44478b9c40c4df7b5bab7cafcd836c5c0c734bdd5ca48ef0663b68",
+      "reviewed": true,
+      "fields": {
+        "question": "Why condition the query on role?",
+        "answer": "Understanding and generation tokens can read different depth sources.",
+        "example": "Two roles share sources but prefer different layers."
+      }
+    },
+    "qa/multimodal-models:fuxi-role/fuxi-role-mechanism": {
+      "source_sha256": "45eeaf7fb0c72f27828066c3c8e85a88aad191806cfb7ce44482041fc4a60c86",
+      "reviewed": true,
+      "fields": {
+        "question": "Which axis is normalized?",
+        "answer": "The source axis for each token, not across token roles.",
+        "example": "Two source weights sum to one."
+      }
+    },
+    "qa/multimodal-models:fuxi-role/fuxi-role-comparison": {
+      "source_sha256": "40320937af49aa6cc5eb1cb524c5c23b7a44f4a75328253fcb231cc193105150",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the depth readout differ from DeepCrossAttention?",
+        "answer": "Fuxi uses role queries to mix raw values; DeepCrossAttention constructs depth inputs for Q/K/V.",
+        "example": "A changed role can reverse Fuxi's source preference."
+      }
+    },
+    "qa/multimodal-models:fuxi-role/fuxi-role-implementation": {
+      "source_sha256": "3474b533a495bd9043a728e70917925100d84e45ba3f1b58dfe29bc6918ff453",
+      "reviewed": true,
+      "fields": {
+        "question": "How is a zero role query checked?",
+        "answer": "All source logits tie, so output is the mean of raw values.",
+        "example": "[3,0] and [0,2] yield [1.5,1]."
+      }
+    },
+    "qa/multimodal-models:loopmap-stop/loopmap-stop-basics": {
+      "source_sha256": "275fa9d626bc458b044a03282efbe358d412630a8fc8efe02a96a0069387b466",
+      "reviewed": true,
+      "fields": {
+        "question": "Why average the two token sets separately?",
+        "answer": "A much larger image set would otherwise dominate camera-token change.",
+        "example": "Means .1 and .05 sum to .15."
+      }
+    },
+    "qa/multimodal-models:loopmap-stop/loopmap-stop-mechanism": {
+      "source_sha256": "c869d65aaf44f8c4da2669e0fe9d8269f1ecbb59ab4856be76bb276af15307d7",
+      "reviewed": true,
+      "fields": {
+        "question": "Can it stop at iteration one?",
+        "answer": "The first eligible iteration is two, with a consecutive pair.",
+        "example": "δ2=.1 and γ=.2 stop at two."
+      }
+    },
+    "qa/multimodal-models:loopmap-stop/loopmap-stop-comparison": {
+      "source_sha256": "a75bdd78a2e7977270badc97d371b606cdc47d6636cabc193a5f6b0c85e5637b",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from SCALE4D?",
+        "answer": "LoopMap refines multi-view reconstruction recurrently; SCALE4D predicts point-time coordinates.",
+        "example": "Latent change is not metric-scale error."
+      }
+    },
+    "qa/multimodal-models:loopmap-stop/loopmap-stop-implementation": {
+      "source_sha256": "989eaccb403069718e0f1bf1f8b77d17c5f795bbfdfbe4d680821b0486678f2b",
+      "reviewed": true,
+      "fields": {
+        "question": "Does equality trigger stopping?",
+        "answer": "The rule uses a strict inequality; equality continues until threshold or cap.",
+        "example": "δ2=.2, δ3=.1 stop at three."
+      }
+    },
+    "qa/recommendation:gamehook-reward/gamehook-reward-basics": {
+      "source_sha256": "b0b81a7f1a487cf54fc1935c164354a8287da84db801a4d83fe611c5706fdcc7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a high predicted click rate still get zero reward?",
+        "answer": "An invalid grounded script makes H=0 before averaging heads.",
+        "example": ".99/.99 with invalidity yields zero."
+      }
+    },
+    "qa/recommendation:gamehook-reward/gamehook-reward-mechanism": {
+      "source_sha256": "d539994df90456f4c7131f01b9e1140dd1d84a8c4d89461bff26419c231abd51",
+      "reviewed": true,
+      "fields": {
+        "question": "How are the two signals combined?",
+        "answer": "Average predicted click and effective-view probabilities for valid scripts.",
+        "example": "0.7 and 0.3 give 0.5."
+      }
+    },
+    "qa/recommendation:gamehook-reward/gamehook-reward-comparison": {
+      "source_sha256": "da177d87a2aa90f8e0f8a6d5f0a2e12d2acedd8010a436d6812bc44cd61cb9eb",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from CutAgent?",
+        "answer": "CutAgent organizes creative production; GameHook makes grounded validity part of planning reward.",
+        "example": "An invalid hook cannot earn a high score."
+      }
+    },
+    "qa/recommendation:gamehook-reward/gamehook-reward-implementation": {
+      "source_sha256": "f395cd2bcca0e1aa56c54a1cce5d09265abb9cab71bf0cc08b5f87f8806e8158",
+      "reviewed": true,
+      "fields": {
+        "question": "What happens for a constant reward group?",
+        "answer": "Centering yields zeros and the stability constant avoids division by zero.",
+        "example": "Four zero rewards provide no relative signal."
+      }
+    },
+    "qa/recommendation:recformer-kd/recformer-kd-basics": {
+      "source_sha256": "ba7801bf073c3b191fbabd26a4859358c5eb444a567fbdc3bf03428e395129e3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why cache a mean teacher state?",
+        "answer": "It reduces storage and gives both student branches a common target.",
+        "example": "Only one teacher vector per sample is stored."
+      }
+    },
+    "qa/recommendation:recformer-kd/recformer-kd-mechanism": {
+      "source_sha256": "8c6f6865fed6f151aefa2a165b02922eb9b47dc2a94d2c8646a1a16301a0ee54",
+      "reviewed": true,
+      "fields": {
+        "question": "Why unequal hidden-branch weights?",
+        "answer": "The first branch has weight .3; the later branch carries higher-level features.",
+        "example": "Equal errors contribute in ratio .3 to 1."
+      }
+    },
+    "qa/recommendation:recformer-kd/recformer-kd-comparison": {
+      "source_sha256": "a0447eeb4b65e7e2a0306497d7bf1516759887aefd6d9e187c609b635f1c312b",
+      "reviewed": true,
+      "fields": {
+        "question": "How does its serving boundary differ from CC-RankMixer?",
+        "answer": "CC-RankMixer folds trained weights, while RecFormer drops distillation branches.",
+        "example": "The teacher query decoders are absent during online scoring."
+      }
+    },
+    "qa/recommendation:recformer-kd/recformer-kd-implementation": {
+      "source_sha256": "e802912a324db2e1514b3597643dacfe56ce08e7702820d5df40ff1a7d3b7f74",
+      "reviewed": true,
+      "fields": {
+        "question": "Where does the task mask apply?",
+        "answer": "Invalid tasks contribute nothing to logit KL; valid positions use clipped log ratios.",
+        "example": "Changing a masked student prediction leaves the loss unchanged."
+      }
+    },
+    "qa/recommendation:cure-coupled/cure-coupled-basics": {
+      "source_sha256": "27f395e8513bb3789d45e7a83dae601b5b037394d10a43138099a6e40f829180",
+      "reviewed": true,
+      "fields": {
+        "question": "Why not concatenate raw rewards?",
+        "answer": "Scale differences can be confused with preference.",
+        "example": "Adding 100 to every cross-domain reward does not mean a better policy."
+      }
+    },
+    "qa/recommendation:cure-coupled/cure-coupled-mechanism": {
+      "source_sha256": "f2dcd8eb7dff8a32b3a048124986d3fe4c4637a6d2f8097af6e8e1572cfabe5c",
+      "reviewed": true,
+      "fields": {
+        "question": "What if cross-domain variance is zero?",
+        "answer": "The denominator includes epsilon; a constant group maps to the in-domain mean.",
+        "example": "[0,1,2] and [5,5,5] calibrate the latter to [1,1,1]."
+      }
+    },
+    "qa/recommendation:cure-coupled/cure-coupled-comparison": {
+      "source_sha256": "f1bd514b4c7a9fae4bd7ed66f3f189c923e44db3e599617d62a49c1f1c2df8cc",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from KL-MOPD weights?",
+        "answer": "CURE uses per-user reward moments, while KL-MOPD sets teacher weights.",
+        "example": "Changing the user recomputes CURE calibration."
+      }
+    },
+    "qa/recommendation:cure-coupled/cure-coupled-implementation": {
+      "source_sha256": "3233cff11490d5c8042a3ea739588a07c3217183b96acbe5471a1bcfb64d651a",
+      "reviewed": true,
+      "fields": {
+        "question": "Can cross-domain rewards still affect in-domain advantages?",
+        "answer": "Yes, pooled variance changes even if the mean is aligned.",
+        "example": "Constant cross-domain rewards change the scale of identical in-domain rewards."
+      }
+    },
+    "qa/recommendation:figen-cvae/figen-cvae-basics": {
+      "source_sha256": "000d1a62981c4443d22232727b56822a5a4e3213a5d48b8a05796b1e513eb59c",
+      "reviewed": true,
+      "fields": {
+        "question": "Why preserve multiple generated representations?",
+        "answer": "Several latent draws per relevance level can represent different matching modes.",
+        "example": "One query may admit several distinct video patterns."
+      }
+    },
+    "qa/recommendation:figen-cvae/figen-cvae-mechanism": {
+      "source_sha256": "e7e2110a0de680d93c2a51941f22a80c06ddfe1a4f3f28951384d9c73ff89338",
+      "reviewed": true,
+      "fields": {
+        "question": "How does KL warmup work?",
+        "answer": "It grows linearly before saturation, permitting initial reconstruction learning.",
+        "example": "At step T/2, β is half of βmax."
+      }
+    },
+    "qa/recommendation:figen-cvae/figen-cvae-comparison": {
+      "source_sha256": "0593f05a09327cc1f8ac6ccf35472ab30a533b5c2d5e32082d30c9a3783a941a",
+      "reviewed": true,
+      "fields": {
+        "question": "How does FiGen differ from OmniPreRank?",
+        "answer": "OmniPreRank reuses computation across ranking stages; FiGen generates cross-tower interaction signals.",
+        "example": "They address serving costs at different points."
+      }
+    },
+    "qa/recommendation:figen-cvae/figen-cvae-implementation": {
+      "source_sha256": "84046ec653b9626678dc1adf1f5ba061088bf3102739313cbb414c6698fd19d3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why normalize over generated candidates?",
+        "answer": "The target query specifies a mixture for its own request.",
+        "example": "If the query matches the first key, its value receives more weight."
+      }
+    },
+    "qa/recommendation:gcr-slate/gcr-slate-basics": {
+      "source_sha256": "52c064e44cc552883d516fe12d07ac092554e7908af068b198d7e45fdd27dcd6",
+      "reviewed": true,
+      "fields": {
+        "question": "Why keep the candidate pool fixed?",
+        "answer": "It isolates changes at ranking and slate construction from retrieval changes.",
+        "example": "Both arms start from the same top-K."
+      }
+    },
+    "qa/recommendation:gcr-slate/gcr-slate-mechanism": {
+      "source_sha256": "8e149d61164786b74d47e8a4bd203dc0ba2770efd1aa161a1a0b3bbe414b4f98",
+      "reviewed": true,
+      "fields": {
+        "question": "Why score infeasible items at negative infinity?",
+        "answer": "Every finite feasible score outranks them, enforcing the hard constraint.",
+        "example": "A blocked item cannot win through high predicted engagement."
+      }
+    },
+    "qa/recommendation:gcr-slate/gcr-slate-comparison": {
+      "source_sha256": "df458ddbc499298104d83e324ebba9c61112e98d239f1344cd84cbdbd92590a1",
+      "reviewed": true,
+      "fields": {
+        "question": "What is the distinction from Shopee ODT?",
+        "answer": "Both select incrementally under business constraints. GCR stresses conditional utility; ODT specifies KV reuse.",
+        "example": "A similar prefix can lower a GCR candidate's later score."
+      }
+    },
+    "qa/recommendation:gcr-slate/gcr-slate-implementation": {
+      "source_sha256": "f314bce5f364022b1f1df4c30bda4752f9f335aa12828bb2104a67ce8085b7d3",
+      "reviewed": true,
+      "fields": {
+        "question": "How is dynamic scoring checked locally?",
+        "answer": "Supply a callback that reverses later ordering after the first selection and check uniqueness.",
+        "example": "Initial 0>1>2 becomes 2>1 after selecting 0, yielding [0,2,1]."
+      }
+    },
+    "qa/foundation-models:cap-track/cap-track-basics": {
+      "source_sha256": "c66bea21bfcf621e355286d1f2702dec16effad68dc64728593904680a9945e7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use only labeled 429s?",
+        "answer": "Timeouts can be caused by unrelated network failures.",
+        "example": "Counting outages as capacity refusals induces false cuts."
+      }
+    },
+    "qa/foundation-models:cap-track/cap-track-mechanism": {
+      "source_sha256": "89b85b6c71f9e5c1e4499ba84d59eec5794dbabf6c3925a968cead1919b5a2b4",
+      "reviewed": true,
+      "fields": {
+        "question": "How are the cut tiers defined?",
+        "answer": "(2%,50%], (50%,65%], and >65% map to .99/.85/.5.",
+        "example": "65% uses .85; 66% uses .5."
+      }
+    },
+    "qa/foundation-models:cap-track/cap-track-comparison": {
+      "source_sha256": "15cf7b564fbaa49c4afe66ef66b1f8a28bf80454d3b509c929d456379ea56dc0",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from LoopCache?",
+        "answer": "TRACK controls fleet dispatch; LoopCache changes model-internal inference reuse.",
+        "example": "Per-model speed and domain arrival rate can change independently."
+      }
+    },
+    "qa/foundation-models:cap-track/cap-track-implementation": {
+      "source_sha256": "62490136768432ad816a6786089dbafcd265949aeef736264a639455b9b32dc5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why prevent quiet-hour increases?",
+        "answer": "Low dispatch with no refusals does not reveal the capacity ceiling.",
+        "example": "At half the target rate, no refusals still yields no increase."
+      }
+    },
+    "qa/post-training:cfa-anchors/cfa-anchors-basics": {
+      "source_sha256": "219c1270d904703809987dc00bb9802c347ea79aac4756c27b4ec3493e765bd1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why cache only expected features?",
+        "answer": "The embedding-induced linear kernel gives MMD as the squared distance of feature means.",
+        "example": "The reference cache stores d-dimensional vectors even with a large vocabulary."
+      }
+    },
+    "qa/post-training:cfa-anchors/cfa-anchors-mechanism": {
+      "source_sha256": "af1c75d7e2c4674305aea91bfc3c72813c0515f86c5d33dddc81aafffcea7a73",
+      "reviewed": true,
+      "fields": {
+        "question": "What is uniform varentropy?",
+        "answer": "All supported tokens share the same log probability, so variance is zero.",
+        "example": "[.5,.5] receives zero weight."
+      }
+    },
+    "qa/post-training:cfa-anchors/cfa-anchors-comparison": {
+      "source_sha256": "3858e53163cafe79caff15559c3fe8d08957ffbd9b79199169e9ff51e3962367",
+      "reviewed": true,
+      "fields": {
+        "question": "How does CFA differ in objective from commitment tuning?",
+        "answer": "CFA is a retention regularizer; commitment tuning changes the supervision objective.",
+        "example": "The two terms can be computed independently."
+      }
+    },
+    "qa/post-training:cfa-anchors/cfa-anchors-implementation": {
+      "source_sha256": "c2ceb9264ca83c83017cafb1da8a3349691b60ea0d823f24915c0a0cc5ec2c43",
+      "reviewed": true,
+      "fields": {
+        "question": "How is reference equality checked?",
+        "answer": "Equal expectations yield zero MMD; perturbing a weighted position yields positive loss.",
+        "example": "Swapping [.8,.2] produces a nonzero loss."
+      }
+    },
+    "qa/agent-research:bounded-judge-cmle/bounded-judge-cmle-basics": {
+      "source_sha256": "4819716ea569f0684c81bf64d2959c330557e263e258e8137279119bd98ee871",
+      "reviewed": true,
+      "fields": {
+        "question": "How do judge-only labels enter likelihood?",
+        "answer": "Their positive marginal is q=θt+(1−θ)f.",
+        "example": "θ=.2, t=.8, f=.1 give q=.24."
+      }
+    },
+    "qa/agent-research:bounded-judge-cmle/bounded-judge-cmle-mechanism": {
+      "source_sha256": "9d82705298f3509d82ea325e452222b4e5c4410da7e52841a3148a73c6df2bcc",
+      "reviewed": true,
+      "fields": {
+        "question": "What does projection enforce?",
+        "answer": "θ stays in [0,1] and judge rates in their declared intervals.",
+        "example": "An update to .95 returns .9 if .9 is the upper bound."
+      }
+    },
+    "qa/agent-research:bounded-judge-cmle/bounded-judge-cmle-comparison": {
+      "source_sha256": "e4d0600aa91976b4acea3f1004aed069096c4c26a3733ce9dde40c793c22aee8",
+      "reviewed": true,
+      "fields": {
+        "question": "How does its output differ from RankCert?",
+        "answer": "CMLE produces parameter estimates; RankCert returns comparison bounds and a partial order.",
+        "example": "A likelihood estimate alone does not certify a rank."
+      }
+    },
+    "qa/agent-research:bounded-judge-cmle/bounded-judge-cmle-implementation": {
+      "source_sha256": "a763e8784103405dbe5d176ff69b80ded9ae54d68c90c460cd83c99c9f525dad",
+      "reviewed": true,
+      "fields": {
+        "question": "Why verify the analytic gradient?",
+        "answer": "The judge marginal depends on all three parameters; omitting a chain-rule term changes optimization.",
+        "example": "Compare each direction to central finite differences at an interior point."
+      }
+    },
+    "qa/foundation-models:task-operators/task-operators-basics": {
+      "source_sha256": "7f349c2d20a769e3b9da3d49c85920f1d0b8d6726c272406b06a7a293b0ff0ab",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is w multiplicative?",
+        "answer": "Masked attention renormalizes the remaining tokens whose original mass is w.",
+        "example": "Remaining mass .6 rescales u' by .6."
+      }
+    },
+    "qa/foundation-models:task-operators/task-operators-mechanism": {
+      "source_sha256": "03d258f7a4a366a783761f31557a0581a4e2d34f79cbbb8436a71387c499d622",
+      "reviewed": true,
+      "fields": {
+        "question": "What supplies b?",
+        "answer": "It is the weighted sum of demonstration values with original attention weights.",
+        "example": "Sum α_i v_i only over context positions."
+      }
+    },
+    "qa/foundation-models:task-operators/task-operators-comparison": {
+      "source_sha256": "3afadc2645d2947d175fba315a617b3aec82322b047e54a4aac5ac9c5885c07e",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from Unwrite's state?",
+        "answer": "Task Operators modify new head projections; Unwrite removes a linear-memory contribution.",
+        "example": "One injects w,b; the other subtracts a propagated difference."
+      }
+    },
+    "qa/foundation-models:task-operators/task-operators-implementation": {
+      "source_sha256": "b59cf6bade268408d7e723a8014765b63a9374f8f5df78ed6198228e3efdfd0d",
+      "reviewed": true,
+      "fields": {
+        "question": "How is the identity verified?",
+        "answer": "Compare the projected full-attention output against affine reconstruction.",
+        "example": "Two heads with masses .8/.3 must retain distinct factors."
+      }
+    },
+    "qa/foundation-models:kv2-cache/kv2-cache-basics": {
+      "source_sha256": "b2040e539908d547ba406da8ee74560628c3cf975d3e6b841618a930789d2784",
+      "reviewed": true,
+      "fields": {
+        "question": "Does KeyDiff directly decide eviction?",
+        "answer": "It proposes probes; reconstructed attention decides final retention.",
+        "example": "A high-proxy token may be evicted if reconstruction scores it low."
+      }
+    },
+    "qa/foundation-models:kv2-cache/kv2-cache-mechanism": {
+      "source_sha256": "399c5799b48a546b23e4df67817de909339b098f8ccd4d31c5bf6dc43ae903cb",
+      "reviewed": true,
+      "fields": {
+        "question": "Why sort selected queries before appending?",
+        "answer": "They are reconstructed after the prefilled cache, in original order.",
+        "example": "Selected [5,2] are supplied as [2,5]."
+      }
+    },
+    "qa/foundation-models:kv2-cache/kv2-cache-comparison": {
+      "source_sha256": "fc882992ac324fb16ffb12b72d12455b52bbf871a95efebf04349c19d1fa92a2",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from LoopCache?",
+        "answer": "KV² compresses existing context; LoopCache handles loop-specific draft caches.",
+        "example": "Each can affect memory and latency independently."
+      }
+    },
+    "qa/foundation-models:kv2-cache/kv2-cache-implementation": {
+      "source_sha256": "d669a597c2edde81fbb6a31a605d25aa85493bd5e2c0587e279cd5ac4e45e6eb",
+      "reviewed": true,
+      "fields": {
+        "question": "How are sinks guaranteed retention?",
+        "answer": "Allocate the sink budget before selecting global high scores.",
+        "example": "keep=2 and sink=1 leave one additional retained entry."
+      }
+    },
+    "qa/agent-research:dric-control/dric-control-basics": {
+      "source_sha256": "b39da9435e9e3245798235b0b409a2ce57484c2555fe202a2fada808d6d63dd8",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can fewer failures still be rejected?",
+        "answer": "Introducing a new failure violates the strict-subset contract.",
+        "example": "Old {a,b}, new {c}: reject despite a smaller count."
+      }
+    },
+    "qa/agent-research:dric-control/dric-control-mechanism": {
+      "source_sha256": "d7365398b992f2ea1f4fda080ccc9c80c57ab969ace9efbf026497815e1406a2",
+      "reviewed": true,
+      "fields": {
+        "question": "Does changing the evaluator version count as improvement?",
+        "answer": "Verdicts across versions are not comparable; establish a new baseline.",
+        "example": "Two failures on v1 and zero on v2 do not prove progress."
+      }
+    },
+    "qa/agent-research:dric-control/dric-control-comparison": {
+      "source_sha256": "b204f9a1141785a09ed06f24bfad31f8f30eca030f0a0eeda3619bb35c9352ab",
+      "reviewed": true,
+      "fields": {
+        "question": "How does DRIC differ from Scientific Dataset Curation?",
+        "answer": "Curation audits sources and schema; DRIC guards iterative repair against assessment drift.",
+        "example": "Check the assessment version before adopting edits."
+      }
+    },
+    "qa/agent-research:dric-control/dric-control-implementation": {
+      "source_sha256": "332f4a90f70500ac9c34c22d4e2bea60f2fe24ba5e164bccae58ae16d6643851",
+      "reviewed": true,
+      "fields": {
+        "question": "Why require complete reassessment?",
+        "answer": "An omitted old failure could look repaired without evidence.",
+        "example": "Reject an empty failure set when complete=false."
+      }
+    },
+    "qa/post-training:selective-rl-transfer/selective-rl-transfer-basics": {
+      "source_sha256": "b9a5040af4bbd575adb20af57c9a89451058b812a1965a7aa0b61931768c2656",
+      "reviewed": true,
+      "fields": {
+        "question": "Why start from R−B?",
+        "answer": "It isolates the donor's RL-stage increment.",
+        "example": "B−V is the independent Γ term."
+      }
+    },
+    "qa/post-training:selective-rl-transfer/selective-rl-transfer-mechanism": {
+      "source_sha256": "29d2b5c0d45acc27e0b08639a5c1cd121cb7cb6c5de817feb6b855041cfb6c61",
+      "reviewed": true,
+      "fields": {
+        "question": "How is a rank-one comparison controlled?",
+        "answer": "Restore the original matrix Frobenius norm after truncation.",
+        "example": "diag(4,1) has rank-one norm scaled from 4 to √17."
+      }
+    },
+    "qa/post-training:selective-rl-transfer/selective-rl-transfer-comparison": {
+      "source_sha256": "da17ea5c5d13578dc39f4594065b7a7205fed817047898efa1ac5e1b64941f03",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the inputs differ from Trait Selection Decomposition?",
+        "answer": "TSD uses training gradients and reward groups; spectral transfer uses fixed endpoint matrices.",
+        "example": "No recipient gradient training is required."
+      }
+    },
+    "qa/post-training:selective-rl-transfer/selective-rl-transfer-implementation": {
+      "source_sha256": "3a595aefd0adfa1b6a36d4be4b06b7f67f63b4ee82bdceb9bb9a10eb3ab31c40",
+      "reviewed": true,
+      "fields": {
+        "question": "What is isolated by α=0?",
+        "answer": "Direct transfer omits initialization displacement.",
+        "example": "With the same β, the difference between routes equals αΓ."
+      }
+    },
+    "qa/agent-research:shibboleth-metrics/shibboleth-metrics-basics": {
+      "source_sha256": "bdaffe25fb6d8ac68bf2540d5686fea66dc9d60abbfb9dc3d26c177f3c8b5c2c",
+      "reviewed": true,
+      "fields": {
+        "question": "What does TV=0 mean?",
+        "answer": "The two empirical observed distributions are identical.",
+        "example": "Both groups contain only a."
+      }
+    },
+    "qa/agent-research:shibboleth-metrics/shibboleth-metrics-mechanism": {
+      "source_sha256": "b1376c24b294fb4ea14a56736ae9010327f1b32d02457c79ab7373f494e31cc6",
+      "reviewed": true,
+      "fields": {
+        "question": "Why keep empty predictions in the denominator?",
+        "answer": "Dropping missing observations would inflate evaluation.",
+        "example": "Three references with two hits and one empty give 2/3."
+      }
+    },
+    "qa/agent-research:shibboleth-metrics/shibboleth-metrics-comparison": {
+      "source_sha256": "d56554894d412de8ec897aaa31114dbc7a8b7708aeddb6edf9c5dd716cd8a786",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from CrossIRT's data?",
+        "answer": "CrossIRT uses model benchmark measurements; this component uses anonymous categorical observations.",
+        "example": "Both require isolation of fitted and evaluated observations."
+      }
+    },
+    "qa/agent-research:shibboleth-metrics/shibboleth-metrics-implementation": {
+      "source_sha256": "947bb0491a41ff999d543849f84e12bd36cc0df3cdc38567421677e5fc88b21c",
+      "reviewed": true,
+      "fields": {
+        "question": "What is TV for disjoint observations?",
+        "answer": "For normalized distributions it is one.",
+        "example": "One group contains only a and the other only b."
+      }
+    },
+    "qa/agent-research:shared-memory-world/shared-memory-world-basics": {
+      "source_sha256": "2404a15341a47d0b198058cdf909ef49e4667a4206097c8164b857275a29c0a2",
+      "reviewed": true,
+      "fields": {
+        "question": "Why separate joint success and cross-read?",
+        "answer": "A read may be incidental or used incorrectly. Joint success requires both dependent agents to be correct.",
+        "example": "If one reads but one answers incorrectly, the read is true and joint success false."
+      }
+    },
+    "qa/agent-research:shared-memory-world/shared-memory-world-mechanism": {
+      "source_sha256": "1b19492c4beb70d39ddc3647b1531fc62248821241917c19cf3dc15ebc17755d",
+      "reviewed": true,
+      "fields": {
+        "question": "When is a world excluded?",
+        "answer": "An invalid dependent agent excludes the world; invalidity of an unrelated self-contained agent does not suffice.",
+        "example": "A parse failure in one dependent agent counts as attrition."
+      }
+    },
+    "qa/agent-research:shared-memory-world/shared-memory-world-comparison": {
+      "source_sha256": "a385012c3736d7e4cb9c372844448abe4f022b3d860196d883c8ff137dfdfcda",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from MemFolder evaluation?",
+        "answer": "MemFolder evaluates recoverability after folding; shared memory evaluates joint outcomes under visibility.",
+        "example": "A memory hit does not guarantee two-agent correctness."
+      }
+    },
+    "qa/agent-research:shared-memory-world/shared-memory-world-implementation": {
+      "source_sha256": "5a77f3e515f4190bf8955291c68ebd963df27b836d8c2813499a1c7ba2d2072f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why report attrition bounds?",
+        "answer": "Excluded cases can be systematically different. Treat all as failures or successes to form bounds.",
+        "example": "Three launched and two valid coordinating gives [2/3,1]."
+      }
+    },
+    "qa/agent-research:s1-logit-shap/s1-logit-shap-basics": {
+      "source_sha256": "3d9a132544cf2357215b30fb8edea2f90efe7444cdc83cfce44485e4f7b015a0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does saturation compress attribution?",
+        "answer": "Sigmoid slope is small at large logits.",
+        "example": "From logits 4.5 to 2.8, probabilities move only .989 to .943."
+      }
+    },
+    "qa/agent-research:s1-logit-shap/s1-logit-shap-mechanism": {
+      "source_sha256": "2f546e3aae90d437b4bcab220f4a5f3a53f08d902d13eac0c30a12f9da4df608",
+      "reviewed": true,
+      "fields": {
+        "question": "Which space has the efficiency constraint?",
+        "answer": "The selected link's output space.",
+        "example": "The logit attributions sum to full minus empty logit."
+      }
+    },
+    "qa/agent-research:s1-logit-shap/s1-logit-shap-comparison": {
+      "source_sha256": "a018b53c68df8521bc09676e1e72d40091333a8f0239780b3b5c3bcdbfc41892",
+      "reviewed": true,
+      "fields": {
+        "question": "How does its observation granularity differ from CrossIRT?",
+        "answer": "CrossIRT uses model-level benchmark results; S1-SHAP uses coalitions of one decision.",
+        "example": "A transferred model score is not a local feature effect."
+      }
+    },
+    "qa/agent-research:s1-logit-shap/s1-logit-shap-implementation": {
+      "source_sha256": "b4a30bb3232c4b31c00e653eef72e8acd0b84f07f96b6d12558cd61e3f41f6f0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why reject rank-deficient coalitions?",
+        "answer": "Even with endpoints, the measurements can be insufficient to identify all features.",
+        "example": "With three features, empty/full and one singleton are insufficient."
+      }
+    }
+  }
+}

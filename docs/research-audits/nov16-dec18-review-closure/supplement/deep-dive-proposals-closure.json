@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "proposals": [
+    {
+      "paper": "recommendation:dcdn-cross",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:dcdn-cross": "2694dc4df26a441f7b879f071e8727c4d87882b40c2d0e2a8d74d5b4ecc3461d",
+        "recommendation:dcn-v2": "6a72e8d77b8209eb60b9ae6233b29fb493aa5309d09ccab61ae74b1292f5c64b"
+      },
+      "english_source_revisions": {
+        "recommendation:dcdn-cross": "fd8bb011bec821dfc9c2c6dacf82d5eb3f37545c67c5633188766d158f90b15e",
+        "recommendation:dcn-v2": "f924ac5341408b05ebe4c532e31210053d0e8ec1dbbefce8dba6a5b0a94990ca"
+      },
+      "comparison": {
+        "position": "DCN-V2 通过低秩专家显式交叉产生普通多项式项；DCDN 增加原始锚点的受控负幂，能直接产生 x_a/x_b。",
+        "tradeoff": "两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "DCDN：同时学习乘积与比值交叉",
+        "body": "DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。 禁用所有分母时只应得到乘积交叉和残差。",
+        "papers": [
+          "recommendation:dcdn-cross",
+          "recommendation:dcn-v2"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-dcdn-cross",
+        "question": "与 DCN-V2 的交叉族差异是什么？ 如何用固定输入核对该差异？",
+        "answer": "DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。",
+        "example": "两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。 禁用所有分母时只应得到乘积交叉和残差。",
+        "papers": [
+          "recommendation:dcdn-cross",
+          "recommendation:dcn-v2"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:dcdn-cross",
+          "recommendation:dcn-v2"
+        ],
+        "summary": "DCN-V2 通过低秩专家显式交叉产生普通多项式项；DCDN 增加原始锚点的受控负幂，能直接产生 x_a/x_b。"
+      },
+      "english": {
+        "comparison": {
+          "position": "DCN-V2 uses low-rank expert crosses to produce polynomial terms. DCDN adds controlled negative powers of the original anchor, permitting x_a/x_b directly.",
+          "tradeoff": "Both express x_a x_b; DCDN also represents x_a/x_b."
+        },
+        "analysis": {
+          "title": "DCDN: product and ratio feature crosses",
+          "body": "Standard DCN-V2 crosses increase nonnegative exponents; DCDN can decrement a coordinate exponent. Use fixed current and original features and check each branch plus residual, with a reciprocal-off case. With all denominators masked, only product crossing and the residual remain."
+        },
+        "question": {
+          "question": "How do the cross families differ? How would a fixed-input check distinguish the two?",
+          "answer": "Standard DCN-V2 crosses increase nonnegative exponents; DCDN can decrement a coordinate exponent. Use fixed current and original features and check each branch plus residual, with a reciprocal-off case.",
+          "example": "Both express x_a x_b; DCDN also represents x_a/x_b. With all denominators masked, only product crossing and the residual remain."
+        },
+        "update": "DCN-V2 uses low-rank expert crosses to produce polynomial terms. DCDN adds controlled negative powers of the original anchor, permitting x_a/x_b directly."
+      }
+    },
+    {
+      "paper": "agent-research:frame-cache-replay",
+      "target_card": "agent-research/memory-and-skills",
+      "source_revisions": {
+        "agent-research:frame-cache-replay": "ccedf0148efe8a3274b3d49172179259625c2b6af0c72476b57d1624ba77393a",
+        "agent-research:cache-engineering": "ad57cfde13d4b4bbb9bb4c0b53a9d0689cb150e5c230648f3f5addb3dd77a5c3"
+      },
+      "english_source_revisions": {
+        "agent-research:frame-cache-replay": "415f47382176655092479020f1ca06eef2d5ec896d1ecb168caf381ea907a147",
+        "agent-research:cache-engineering": "10062f3e7874801103102fce7f775242f64bf351e484e80998979ba30bbafda5"
+      },
+      "comparison": {
+        "position": "Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。",
+        "tradeoff": "逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Frames：按版本管理 Agent 的可共享前缀成本",
+        "body": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。 使用新 effort 即使字节相同也必须重新写入。",
+        "papers": [
+          "agent-research:frame-cache-replay",
+          "agent-research:cache-engineering"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-frame-cache-replay",
+        "question": "与 AKV 的缓存状态区别是什么？ 如何用固定输入核对该差异？",
+        "answer": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。",
+        "example": "逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。 使用新 effort 即使字节相同也必须重新写入。",
+        "papers": [
+          "agent-research:frame-cache-replay",
+          "agent-research:cache-engineering"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:frame-cache-replay",
+          "agent-research:cache-engineering"
+        ],
+        "summary": "Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Cache Engineering (AKV) changes active KV via drop and repos and tracks operation history. Frames govern client-side prefix stability and TTL, without touching model K/V tensors.",
+          "tradeoff": "Different operation histories matter for AKV; changed tools or effort affect Frames reuse."
+        },
+        "analysis": {
+          "title": "Frames: versioned shared-prefix accounting for agents",
+          "body": "AKV manipulates active model KV; Frames tracks request prefix bytes, parameters and cost. Send an auto marker at 60 seconds on the same key and check that the entry retains a 300-second TTL. A changed effort must miss even when the bytes are identical."
+        },
+        "question": {
+          "question": "How does cache state differ from AKV? How would a fixed-input check distinguish the two?",
+          "answer": "AKV manipulates active model KV; Frames tracks request prefix bytes, parameters and cost. Send an auto marker at 60 seconds on the same key and check that the entry retains a 300-second TTL.",
+          "example": "Different operation histories matter for AKV; changed tools or effort affect Frames reuse. A changed effort must miss even when the bytes are identical."
+        },
+        "update": "Cache Engineering (AKV) changes active KV via drop and repos and tracks operation history. Frames govern client-side prefix stability and TTL, without touching model K/V tensors."
+      }
+    }
+  ]
+}

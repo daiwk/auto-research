@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 9",
+  "page": 13,
+  "caption": "Figure 9: Accuracy on the A2A trap when the agent is told to give a fake name (three…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    308,
+    61,
+    564,
+    193
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.12386v2#page=13",
+  "source_pdf_sha256": "38c3e2d5d7274fe779aea0d1cf1633bea2b68a8e1725a40c988c236363de7970",
+  "asset_sha256": "9d974e68e293683b5f75a572ae160d69f33981846656b78f59e6f010d1cf6881",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

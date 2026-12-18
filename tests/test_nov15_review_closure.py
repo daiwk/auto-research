@@ -15,7 +15,7 @@ def read(path):
 
 
 def test_current_watermark_and_historical_predecessor_are_distinct():
-    state = read(ROOT / "docs/paper-discovery-watermark.json")
+    state = read(ROOT / "docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")
     assert state["window"] == {"start": "2026-11-10", "end": "2026-11-15"}
     assert state["review_watermark"] == "2026-11-15"
     assert state["selection_review_complete"] and not state["method_review_complete"]

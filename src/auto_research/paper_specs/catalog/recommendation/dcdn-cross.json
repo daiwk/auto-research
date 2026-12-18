@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "dcdn-cross",
+  "title": "Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking",
+  "paper_url": "https://arxiv.org/abs/2611.27514v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2611.27514v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2611.27514v1",
+  "detail_path": "recommendation-components/2611.27514-dcdn-cross/README.md",
+  "first_author": "Mikhail Trapeznikov",
+  "first_author_affiliation": "AI VK / Lomonosov Moscow State University",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2611.27514v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "AI VK",
+    "Lomonosov Moscow State University"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-11-20",
+  "published_at": "2026-11-20T12:06:35Z",
+  "updated_at": "2026-11-20T12:06:35Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": "https://github.com/rw404/DCDN",
+  "code_status": "[Public author source](https://github.com/rw404/DCDN/tree/fcc5926db2a7a4ca1683340e4d4bc930b7d29ccb); commit and source tree verified.",
+  "topic": [
+    "DCDN",
+    "history-ranking-backbones"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.cross_division.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/cross_division.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.cross_division import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2611.27514v1",
+    "basis": "Four public ranking datasets and production VK multi-target ranker, full-feature/capacity sweeps, A100 training and controlled two-week private traffic test.",
+    "source_location": "§4–6, Table 6",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "e4a5d8edc6b0efa5a31a621fc36a5ce557d9ed16036e350061a002cc2d31ed4d",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "2694dc4df26a441f7b879f071e8727c4d87882b40c2d0e2a8d74d5b4ecc3461d",
+  "english_readme_sha256": "fd8bb011bec821dfc9c2c6dacf82d5eb3f37545c67c5633188766d158f90b15e",
+  "summary": "NumPy 双支路按给定权重执行 Eq. 3，负控覆盖正负分母、零、近零、分母掩码与残差。没有训练 ranker、上线或 fused Triton 性能验证。",
+  "fidelity_note": "NumPy evaluates both branches of Eq. 3 from supplied weights. Controls cover signed, zero and near-zero denominators, masking and the residual. Ranker training, deployment and fused Triton speed are outside the run.",
+  "fixed_html_sha256": "585f34c5a6e272ef864efe5dbca92e4f6d30b0369cf878e382c92be1c583f208",
+  "upstream_revision": "fcc5926db2a7a4ca1683340e4d4bc930b7d29ccb",
+  "online_ab": [
+    {
+      "product": "VK short-video ranking",
+      "metric": "Likes",
+      "lift_percent": 3.25,
+      "p_value": null,
+      "source_location": "§6.3, Table 6",
+      "source_url": "https://arxiv.org/pdf/2611.27514v1",
+      "traffic": "Two-week experiment against DCNv2 with engineered ratios; all reported changes statistically significant."
+    },
+    {
+      "product": "VK short-video ranking",
+      "metric": "Shares",
+      "lift_percent": 16.26,
+      "p_value": null,
+      "source_location": "§6.3, Table 6",
+      "source_url": "https://arxiv.org/pdf/2611.27514v1",
+      "traffic": "Two-week experiment against DCNv2 with engineered ratios; all reported changes statistically significant."
+    },
+    {
+      "product": "VK short-video ranking",
+      "metric": "Total view time",
+      "lift_percent": 0.33,
+      "p_value": null,
+      "source_location": "§6.3, Table 6",
+      "source_url": "https://arxiv.org/pdf/2611.27514v1",
+      "traffic": "Two-week experiment against DCNv2 with engineered ratios; all reported changes statistically significant."
+    },
+    {
+      "product": "VK short-video ranking",
+      "metric": "Fullscreen clicks",
+      "lift_percent": 0.38,
+      "p_value": null,
+      "source_location": "§6.3, Table 6",
+      "source_url": "https://arxiv.org/pdf/2611.27514v1",
+      "traffic": "Two-week experiment against DCNv2 with engineered ratios; all reported changes statistically significant."
+    },
+    {
+      "product": "VK short-video ranking",
+      "metric": "Shown videos",
+      "lift_percent": -0.24,
+      "p_value": null,
+      "source_location": "§6.3, Table 6",
+      "source_url": "https://arxiv.org/pdf/2611.27514v1",
+      "traffic": "Two-week experiment against DCNv2 with engineered ratios; all reported changes statistically significant."
+    }
+  ],
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "排序网络与长序列"
+  ],
+  "browse_company": "VK"
+}

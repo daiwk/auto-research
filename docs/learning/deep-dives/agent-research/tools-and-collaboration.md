@@ -7,7 +7,7 @@ hide:
 
 # 从会调用到能交付：工具接口、可靠性与协作合同
 
-[Agent](../index.md) · 更新 2026-12-18 · 56 篇主题资料 / 13 篇重点对照
+[Agent](../index.md) · 更新 2026-12-18 · 57 篇主题资料 / 14 篇重点对照
 
 Toolformer 学何时调用，SWE-agent 设计动作接口，RATED 处理相关工具的运行可靠性；AutoGen 定义消息程序，MetaGPT 约束角色交付物，World of SWEcraft 再用隐藏下游检验群体产出。每层都可能失败，调用格式正确不是端到端完成的替身。
 
@@ -38,6 +38,7 @@ Toolformer 学何时调用，SWE-agent 设计动作接口，RATED 处理相关�
 | [CAPE: Coordinating Calibration and Search for Tool-Use Policies](../../../agent-research/2611.31938-cape/README.md) · [原始来源](https://arxiv.org/abs/2611.31938v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | CAPE离线校准可复制parser配置族，持续存可执行策略并按响应scope做local closure；unknown效果的乐观松弛只指引获取和上界，不能作为部署答案。目标先最大化逐配置完成，再最小化调用总量，并保留初始R0。 | CapLite从可信请求/schema冻结authority grounding与写序列；CAPE在已选操作固定后解决其表示在隐藏parser下怎样执行。reference相等的commit不证明用户授权；CAPE的最优证书也不保证CapLite的write-prefix合同。 |
 | [LLM Agent Authorization Across Context Compaction](../../../agent-research/2611.32194-compaction-authorization/README.md) · [原始来源](https://arxiv.org/abs/2611.32194v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在策略生成前，以入口见证、完整有序列表commit和当前计数绑定用户原始授权文本；agent的摘要工作上下文不参与授权归因。 | RuntimeTickets在副作用前核收件者、对象和预算合同，HMAC审计链不自证前缀完整；本文当前计数拒绝取消省略，却不提供对象validator或安全策略语义。 |
 | [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [原始来源](https://arxiv.org/abs/2612.19555v1)<br>章节：同主题比较与边界 | 制造 Prover–Verifier 将假设、代码检查、独立统计检验和验收状态串联。 | CRITIC 以工具反馈驱动答案修订，制造案例另需要原始遥测和工具/传感器层定位的外部真值。 |
+| [Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents](../../../agent-research/2611.25599-tether-policy/README.md) · [原始来源](https://arxiv.org/abs/2611.25599v1)<br>章节：同主题比较与边界 | Compaction authorization 保护原请求与可信入口计数；Tether 累积标签并在同一状态评价抽象动作。两者处理不同授权信息。 | 摘要压缩与写后标签传播分别核对。 |
 
 </div>
 
@@ -102,6 +103,12 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 给出与根因相关的统计量只是证据之一，Verifier 需要回到相同原始数据核对假设；正常 lot 的大量 None 还会改变汇总分母。CRITIC 的纠错能力和故障定位验证需用各自任务测量。
 
 对照来源：[fab-prover-verifier](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [critic](../../../agent-research/2305.11738-critic/README.md)
+
+### Tether：状态敏感的抽象策略语义
+
+Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 返回完全原状态，不修改资源或 taint。 拒绝 delete 时原标签仍在。
+
+对照来源：[tether-policy](../../../agent-research/2611.25599-tether-policy/README.md) · [compaction-authorization](../../../agent-research/2611.32194-compaction-authorization/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -207,9 +214,23 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 
     对照来源：[fab-prover-verifier](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [critic](../../../agent-research/2305.11738-critic/README.md)
 
+### 与 compaction authorization 的边界？ 如何用固定输入核对该差异？ {#cross-cross-closure-tether-policy}
+
+??? note "展开答案与例子"
+
+    **答案：** Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 返回完全原状态，不修改资源或 taint。
+
+    **教学例子：** 摘要压缩与写后标签传播分别核对。 拒绝 delete 时原标签仍在。
+
+    对照来源：[tether-policy](../../../agent-research/2611.25599-tether-policy/README.md) · [compaction-authorization](../../../agent-research/2611.32194-compaction-authorization/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · Compaction authorization 保护原请求与可信入口计数；Tether 累积标签并在同一状态评价抽象动作。两者处理不同授权信息。
+
+涉及：[tether-policy](../../../agent-research/2611.25599-tether-policy/README.md) · [compaction-authorization](../../../agent-research/2611.32194-compaction-authorization/README.md)
 
 **2026-12-18** · 增加制造结构化根因的独立统计验收与合成故障分母。
 
@@ -247,7 +268,7 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 
 覆盖 49 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 56 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 57 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -307,6 +328,7 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 - [CAPE: Coordinating Calibration and Search for Tool-Use Policies](../../../agent-research/2611.31938-cape/README.md)
 - [LLM Agent Authorization Across Context Compaction](../../../agent-research/2611.32194-compaction-authorization/README.md)
 - [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../../../agent-research/2612.19555-fab-prover-verifier/README.md)
+- [Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents](../../../agent-research/2611.25599-tether-policy/README.md)
 
 </details>
 

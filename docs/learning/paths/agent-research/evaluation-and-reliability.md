@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 244 个问题 · 61 篇论文
+[Agent](index.md) / 260 个问题 · 65 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">260 个问题 · 65 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 首次命名和首次论证为什么分成两题？ 参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。 A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。 2026-12-18">
@@ -716,6 +716,112 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：未能加载任何评分条目时应报构建错误，不应返回ISR=1；TaskInput也不能附带预期答案文件。</p>
 <p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.14364">原论文</a> · <a href="../../../../agent-research/2611.14364-are-bench/">实现解读</a> · <a href="#qa-063e9912ea6d0ad2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:s1-logit-shap" data-paper-title="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models Agent Independent Researcher 2026-11-09 Typed decision model 输出概率而非自然语言，概率接近 1 时移除重要特征可能只产生很小变化，导致概率空间归因压缩。 完整实验成本过高，不复现（审查 DONE）。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 用既有 coalition 及预测概率解受效率约束的最小二乘；未抽取实际模型 token、不查询模型、更不将归因等同因果解释。  S1-SHAP evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 为何概率饱和会压缩贡献？ logit 大时 sigmoid 导数小，同样的证据移动只造成小概率差。 logit 4.5 到 2.8，概率仅 .989 到 .943。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-s1-logit-shap-946a84ac" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ae8064255813098e">为何概率饱和会压缩贡献？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3As1-logit-shap">Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>logit 大时 sigmoid 导数小，同样的证据移动只造成小概率差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>logit 4.5 到 2.8，概率仅 .989 到 .943。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12521v1">原论文</a> · <a href="../../../../agent-research/2611.12521-s1-logit-shap/">实现解读</a> · <a href="#qa-ae8064255813098e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:s1-logit-shap" data-paper-title="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models Agent Independent Researcher 2026-11-09 Typed decision model 输出概率而非自然语言，概率接近 1 时移除重要特征可能只产生很小变化，导致概率空间归因压缩。 完整实验成本过高，不复现（审查 DONE）。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 用既有 coalition 及预测概率解受效率约束的最小二乘；未抽取实际模型 token、不查询模型、更不将归因等同因果解释。  S1-SHAP evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 效率约束在哪个空间？ 所选 link 的输出空间；logit 方案不是概率差和。 φ 之和等于 full logit−empty logit。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ec86133c35641f57">效率约束在哪个空间？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3As1-logit-shap">Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>所选 link 的输出空间；logit 方案不是概率差和。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>φ 之和等于 full logit−empty logit。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12521v1">原论文</a> · <a href="../../../../agent-research/2611.12521-s1-logit-shap/">实现解读</a> · <a href="#qa-ec86133c35641f57">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:s1-logit-shap" data-paper-title="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models Agent Independent Researcher 2026-11-09 Typed decision model 输出概率而非自然语言，概率接近 1 时移除重要特征可能只产生很小变化，导致概率空间归因压缩。 完整实验成本过高，不复现（审查 DONE）。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 用既有 coalition 及预测概率解受效率约束的最小二乘；未抽取实际模型 token、不查询模型、更不将归因等同因果解释。  S1-SHAP evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 与 CrossIRT 的观测粒度？ CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 不能用前者分数解释单题特征。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a944b3b0ee7bd7a9">与 CrossIRT 的观测粒度？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3As1-logit-shap">Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>不能用前者分数解释单题特征。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12521v1">原论文</a> · <a href="../../../../agent-research/2611.12521-s1-logit-shap/">实现解读</a> · <a href="#qa-a944b3b0ee7bd7a9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:s1-logit-shap" data-paper-title="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models Agent Independent Researcher 2026-11-09 Typed decision model 输出概率而非自然语言，概率接近 1 时移除重要特征可能只产生很小变化，导致概率空间归因压缩。 完整实验成本过高，不复现（审查 DONE）。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。CPU L1，S1-SHAP：概率饱和时的 logit-link 归因的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 用既有 coalition 及预测概率解受效率约束的最小二乘；未抽取实际模型 token、不查询模型、更不将归因等同因果解释。  S1-SHAP evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 为什么拒绝秩亏 coalition？ 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。 三个特征只有空/全和一个 singleton 时应报不足。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c664e9ab59ff75e3">为什么拒绝秩亏 coalition？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3As1-logit-shap">Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Independent Researcher</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个特征只有空/全和一个 singleton 时应报不足。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12521v1">原论文</a> · <a href="../../../../agent-research/2611.12521-s1-logit-shap/">实现解读</a> · <a href="#qa-c664e9ab59ff75e3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shibboleth-metrics" data-paper-title="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks Agent Cracken Reworr / MATS 2026-11-09 模型和运行 harness 会影响外部已观测行动。论文用不同配置的观测分布差异刻画 gate 的区分性，并独立评估分类准确率。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只计算匿名分组类别分布 TV 与外部固定预测榜单准确率；不生成 gate、诱骗配置、攻击流程或模型识别采集器。  Shibboleth evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 TV=0 意味什么？ 两组观测经验分布相同，此特征无此对区分力。 两组都只出现 a。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-shibboleth-metrics-1fabd8b8" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9ed1227a4a8526a3">TV=0 意味什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashibboleth-metrics">Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Cracken Reworr / MATS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两组观测经验分布相同，此特征无此对区分力。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两组都只出现 a。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12386v1">原论文</a> · <a href="../../../../agent-research/2611.12386-shibboleth-metrics/">实现解读</a> · <a href="#qa-9ed1227a4a8526a3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shibboleth-metrics" data-paper-title="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks Agent Cracken Reworr / MATS 2026-11-09 模型和运行 harness 会影响外部已观测行动。论文用不同配置的观测分布差异刻画 gate 的区分性，并独立评估分类准确率。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只计算匿名分组类别分布 TV 与外部固定预测榜单准确率；不生成 gate、诱骗配置、攻击流程或模型识别采集器。  Shibboleth evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 为何有空预测仍计分母？ 论文评价不能通过删除未响应样本制造准确率。 三个参考，两个命中、一个空，top-k=2/3。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-bedc89e8ae2e9d97">为何有空预测仍计分母？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashibboleth-metrics">Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Cracken Reworr / MATS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>论文评价不能通过删除未响应样本制造准确率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个参考，两个命中、一个空，top-k=2/3。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12386v1">原论文</a> · <a href="../../../../agent-research/2611.12386-shibboleth-metrics/">实现解读</a> · <a href="#qa-bedc89e8ae2e9d97">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shibboleth-metrics" data-paper-title="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks Agent Cracken Reworr / MATS 2026-11-09 模型和运行 harness 会影响外部已观测行动。论文用不同配置的观测分布差异刻画 gate 的区分性，并独立评估分类准确率。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只计算匿名分组类别分布 TV 与外部固定预测榜单准确率；不生成 gate、诱骗配置、攻击流程或模型识别采集器。  Shibboleth evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 与 CrossIRT 的数据对象？ CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 两者均需隔离用于学习的观测和评价。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-52a43a48a98fb8c9">与 CrossIRT 的数据对象？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashibboleth-metrics">Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Cracken Reworr / MATS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两者均需隔离用于学习的观测和评价。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12386v1">原论文</a> · <a href="../../../../agent-research/2611.12386-shibboleth-metrics/">实现解读</a> · <a href="#qa-52a43a48a98fb8c9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shibboleth-metrics" data-paper-title="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks Agent Cracken Reworr / MATS 2026-11-09 模型和运行 harness 会影响外部已观测行动。论文用不同配置的观测分布差异刻画 gate 的区分性，并独立评估分类准确率。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。CPU L1，Shibboleth：外部遥测的被动区分性评估的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只计算匿名分组类别分布 TV 与外部固定预测榜单准确率；不生成 gate、诱骗配置、攻击流程或模型识别采集器。  Shibboleth evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 两组完全不重叠时 TV？ 归一化分布的 TV 为 1。 组一只有 a、组二只有 b。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-61905cb67d7ef184">两组完全不重叠时 TV？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashibboleth-metrics">Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Cracken Reworr / MATS</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>归一化分布的 TV 为 1。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>组一只有 a、组二只有 b。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12386v1">原论文</a> · <a href="../../../../agent-research/2611.12386-shibboleth-metrics/">实现解读</a> · <a href="#qa-61905cb67d7ef184">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:reprobridge" data-paper-title="ReproBridge: Building Reproducibility into ML Research Artifacts" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="ReproBridge: Building Reproducibility into ML Research Artifacts Agent University of Waterloo / Google 2026-11-05 论文和代码之间常缺环境、启动方式、统计单位及修复理由。ReproBridge 将已恢复的执行知识保存为四件套：代码、环境、launcher、复现指南；构建、独立复现和事后审计使用不同上下文。分数接近目标并不证明做了同一实验，重复运行也不能消除系统性的程序偏差。§2–3 完整实验成本过高，不复现（审查 DONE）。component_only，CPU / L1 评价侧机制；没有 LLM Reproducer 或语义 Auditor。完整实验成本过高，不复现（审查 DONE）。这是 11 月发现的补漏，不是 11 月 11 日首发。ActorTask 只有公开实验说明，不含参考值、兼容阈值或成功答案；Reference 仅由独立评价者持有。Artifact 检查四种不同文件的 SHA256。read_measurement 检查固定代码身份、脚本/环境/结果文件字节、输出修改时间与执行区间，并从显式 JSON 位置读取有限标量。  统一评测与可靠性 科研复现与证据审计 Agent 评测与可靠性：如何知道真的做对了 ReproBridge 为什么不能把参考分数和成功阈值交给被评价的复现 Agent？ 独立复现应由论文与代码恢复实验，而不是照评价侧参考值调结果。私有五次参考观测和双侧兼容区间属于评价者；本地ActorTask只包含公开实验说明，不能据隐藏目标选择运行。 教学例：公开任务写MSE的五seed均值；评价侧知道参考均值1与兼容区间约[0.952,1.048]。若把区间交给actor并让其反复选seed，便不再是独立测量。 2026-11-11">
@@ -1831,6 +1937,59 @@ hide:
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.12292">原论文</a> · <a href="../../../../agent-research/2610.12292-option-channel-attack/">实现解读</a> · <a href="#qa-c4bff9ac6252201f">问题链接</a></p>
 </details>
 </article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:dric-control" data-paper-title="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications Agent City University of Hong Kong 2026-10-06 自动构造视觉 benchmark 时，反复修复数据/图表/问题可能悄悄改变原始评测要求。DRIC 把 assessment version 和 adopted artifact 分开。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只执行外部已评估的同版本失败集合的采纳合同及版本变化判定；不生成数据、检查 gold QA 或替代语义评审。  DRIC-Agent evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 为什么更少失败不一定能采纳？ 如果引入新失败，不满足严格子集。 旧 {a,b}、新 {c}，虽然个数少仍保留基线。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-dric-control-0eb4b230" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-93e25a1e1c28d46c">为什么更少失败不一定能采纳？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Adric-control">DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>如果引入新失败，不满足严格子集。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>旧 {a,b}、新 {c}，虽然个数少仍保留基线。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08106v1">原论文</a> · <a href="../../../../agent-research/2610.08106-dric-control/">实现解读</a> · <a href="#qa-93e25a1e1c28d46c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:dric-control" data-paper-title="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications Agent City University of Hong Kong 2026-10-06 自动构造视觉 benchmark 时，反复修复数据/图表/问题可能悄悄改变原始评测要求。DRIC 把 assessment version 和 adopted artifact 分开。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只执行外部已评估的同版本失败集合的采纳合同及版本变化判定；不生成数据、检查 gold QA 或替代语义评审。  DRIC-Agent evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 改变 evaluator version 算进步吗？ 跨版本 verdict 不比较，合法修订后重建基线。 v1 两失败、v2 零失败不能直接采纳。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-20969188fe45c4f4">改变 evaluator version 算进步吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Adric-control">DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>跨版本 verdict 不比较，合法修订后重建基线。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>v1 两失败、v2 零失败不能直接采纳。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08106v1">原论文</a> · <a href="../../../../agent-research/2610.08106-dric-control/">实现解读</a> · <a href="#qa-20969188fe45c4f4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:dric-control" data-paper-title="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications Agent City University of Hong Kong 2026-10-06 自动构造视觉 benchmark 时，反复修复数据/图表/问题可能悄悄改变原始评测要求。DRIC 把 assessment version 和 adopted artifact 分开。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只执行外部已评估的同版本失败集合的采纳合同及版本变化判定；不生成数据、检查 gold QA 或替代语义评审。  DRIC-Agent evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 与 Scientific Dataset Curation 的侧重？ Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 修改 question 前先检查约束版本。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-a28d4b9d5790779c">与 Scientific Dataset Curation 的侧重？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Adric-control">DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>修改 question 前先检查约束版本。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08106v1">原论文</a> · <a href="../../../../agent-research/2610.08106-dric-control/">实现解读</a> · <a href="#qa-a28d4b9d5790779c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:dric-control" data-paper-title="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications Agent City University of Hong Kong 2026-10-06 自动构造视觉 benchmark 时，反复修复数据/图表/问题可能悄悄改变原始评测要求。DRIC 把 assessment version 和 adopted artifact 分开。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。CPU L1，DRIC-Agent：固定评测条件下的数据修复的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只执行外部已评估的同版本失败集合的采纳合同及版本变化判定；不生成数据、检查 gold QA 或替代语义评审。  DRIC-Agent evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 为什么必须完整重测？ 局部未执行旧失败可被假装已修复，原文要求重新评价。 complete=false 时即使候选失败集空也保留旧。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b3f594b63f9f3d0f">为什么必须完整重测？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Adric-control">DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>局部未执行旧失败可被假装已修复，原文要求重新评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>complete=false 时即使候选失败集空也保留旧。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.08106v1">原论文</a> · <a href="../../../../agent-research/2610.08106-dric-control/">实现解读</a> · <a href="#qa-b3f594b63f9f3d0f">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:specguard" data-paper-title="SpecGuard: Proving a Task Is Broken Before the Agent Cheats" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="SpecGuard: Proving a Task Is Broken Before the Agent Cheats Agent MATS 2026-10-06 当测试意外或恶意违背任务描述，coding agent 可能修改测试或硬编码结果，而不是报告任务不可满足。SpecGuard 在编码前拆开两个信息来源：SpecAgent 只看描述与源码、完全不看测试；TestAgent 独立翻译测试；Certifier 对齐两侧语义，由 Lean kernel 核验冲突证明。不能忠实表达或对齐时允许 inconclusive。论文 §3–4 完整多模型全基准实验：成本过高，不复现（审查 DONE）；忠实缩小的 component_only / L1 micro-suite。保留真实模型生成与真实 Lean kernel，不用手写规范或固定模型输出替代核心过程。完整多模型全基准实验：成本过高，不复现（审查 DONE）；这不等于小范围实验已取得论文效果。先准备已有的小型 coding checkpoint 和官方 Lean 4.24.0 二进制；不需要 Mathlib、REPL、Docker 或训练数据。  Agent 安全 形式化验证 任务规范与测试冲突 Agent 评测与可靠性：如何知道真的做对了 SpecGuard 为什么不让 SpecAgent 看测试？ 测试可能与可信任务描述冲突；若意图规范抄自测试，后续证明只会确认测试自身。SpecAgent只看描述与源码，TestAgent独立翻译测试，再连接两侧语义并由Lean检查冲突。 示意：描述要求加一，测试却要求2变4，不能把“2变4”先写进任务规范。 2026-10-27">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-specguard-31696f7e" class="ar-learning-paper-anchor"></span>
@@ -2836,6 +2995,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如常量历史无差分尺度，不能人为造一个分母再声称正常误差可比。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.05364">原论文</a> · <a href="../../../../agent-research/2604.05364-tfrbench/">实现解读</a> · <a href="#qa-52b59b4d02f11ef2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:bounded-judge-cmle" data-paper-title="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach Agent University College London 2026-03-11 人工标签少但便宜 judge 标签大量存在。CMLE 联合估计真实失败率 θ、judge TPR 与 FPR，并用可辩护的区间约束后两者。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 直接输入 paired 2×2 count 和 judge-only 两类 count，验证解析梯度与有限差分、投影边界及似然增加。  CMLE evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 judge-only 标签如何进入似然？ 其正例边际 q=θt+(1−θ)f，不当作真实失败率。 θ=.2,t=.8,f=.1 时 q=.24。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-bounded-judge-cmle-a4a4a509" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3f533fb6ad6f5374">judge-only 标签如何进入似然？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abounded-judge-cmle">Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>其正例边际 q=θt+(1−θ)f，不当作真实失败率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>θ=.2,t=.8,f=.1 时 q=.24。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.03257v1">原论文</a> · <a href="../../../../agent-research/2604.03257-bounded-judge-cmle/">实现解读</a> · <a href="#qa-3f533fb6ad6f5374">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:bounded-judge-cmle" data-paper-title="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach Agent University College London 2026-03-11 人工标签少但便宜 judge 标签大量存在。CMLE 联合估计真实失败率 θ、judge TPR 与 FPR，并用可辩护的区间约束后两者。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 直接输入 paired 2×2 count 和 judge-only 两类 count，验证解析梯度与有限差分、投影边界及似然增加。  CMLE evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 投影限制什么？ 每次更新后 θ∈[0,1]、TPR/FPR 落在已设区间。 TPR 上界 .9，未投影 .95 返回 .9。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c9f9eead35a6b686">投影限制什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abounded-judge-cmle">Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每次更新后 θ∈[0,1]、TPR/FPR 落在已设区间。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>TPR 上界 .9，未投影 .95 返回 .9。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.03257v1">原论文</a> · <a href="../../../../agent-research/2604.03257-bounded-judge-cmle/">实现解读</a> · <a href="#qa-c9f9eead35a6b686">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:bounded-judge-cmle" data-paper-title="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach Agent University College London 2026-03-11 人工标签少但便宜 judge 标签大量存在。CMLE 联合估计真实失败率 θ、judge TPR 与 FPR，并用可辩护的区间约束后两者。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 直接输入 paired 2×2 count 和 judge-only 两类 count，验证解析梯度与有限差分、投影边界及似然增加。  CMLE evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 与 RankCert 的输出差异？ CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 高似然点估计不等于显著排名。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-37cb95061b64c897">与 RankCert 的输出差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abounded-judge-cmle">Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>高似然点估计不等于显著排名。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.03257v1">原论文</a> · <a href="../../../../agent-research/2604.03257-bounded-judge-cmle/">实现解读</a> · <a href="#qa-37cb95061b64c897">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:bounded-judge-cmle" data-paper-title="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach Agent University College London 2026-03-11 人工标签少但便宜 judge 标签大量存在。CMLE 联合估计真实失败率 θ、judge TPR 与 FPR，并用可辩护的区间约束后两者。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。CPU L1，CMLE：带裁判误差约束的评估估计的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 直接输入 paired 2×2 count 和 judge-only 两类 count，验证解析梯度与有限差分、投影边界及似然增加。  CMLE evaluation-and-reliability Agent 评测与可靠性：如何知道真的做对了 为何核对解析梯度？ 边际 q 同时依赖三参数，漏链式项会改变投影优化。 在内部点用中心有限差分对照三方向。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f052af233a1a2442">为何核对解析梯度？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Abounded-judge-cmle">Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>边际 q 同时依赖三参数，漏链式项会改变投影优化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>在内部点用中心有限差分对照三方向。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2604.03257v1">原论文</a> · <a href="../../../../agent-research/2604.03257-bounded-judge-cmle/">实现解读</a> · <a href="#qa-f052af233a1a2442">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mt-pingeval" data-paper-title="MT-PingEval: Evaluating Multi-Turn Collaboration with Private Information Games" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="MT-PingEval: Evaluating Multi-Turn Collaboration with Private Information Games Agent Google DeepMind 2026-02-27 MT-PingEval 用协作游戏检查模型是否真正从交互中获益，而非比较多轮时顺便增加总 token。每名玩家只看到自己的信息，通过对话解决共同任务；原 suite 包含棋局、COVR、图片选择与 Name-game。Name-game 给双方各一张五字段人物表，只有一条完整记录共同出现。仅同名不够。论文固定每玩家总预算、改变总交替轮次，限制每次输出 token 数，检验交互扩展。它不保证真实模型随轮次增加会变好，原文恰发现多任务持平或下降。 完整实验成本过高，不复现（审查 DONE）；component_only／L1机制诊断，不是完整模型或Agent能力复现。component_only／L1机制诊断，不是完整模型或Agent能力复现。完整实验成本过高，不复现（审查 DONE）；仅以下精确定义子组件可执行。没有 Chess/COVR/MD3/Tangram 环境、图像模型、tokenizer、对话策略、公开数据下载或跨模型 runner。仅可在自有真实模型接入并隔离私有视图后做能力评测；当前不能参与能力排名或 Evolve 晋级。  多智能体协作评测 Agent 评测与可靠性：如何知道真的做对了 Name-game为什么不能只把一方的表给模型就评价最终答案？ 共同记录由两张私有表的交集决定，任何一方单独看表都通常无法确定。评测应隔离双方视图并让通信成为信息来源，而不是预先给双方合并表。 教学例：Alice有两个Isabella，只有Bob知道哪条公司和过敏字段完全匹配。 2026-11-13">

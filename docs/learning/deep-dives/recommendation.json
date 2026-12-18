@@ -150,6 +150,22 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:ari-reverse",
+          "position": "LSER 把较重的用户向量 nearline 计算并读取最近完成值，ARI 把新内容的检索工作移到发布路径。两者均要版本一致，但缓存对象不同。",
+          "tradeoff": "开播更新影响 ARI；用户新会话影响 LSER。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "recommendation:rlef-retrieval",
+          "position": "Yuanbao Search 将集合效用用于检索、排序与证据选择；RLEF 的奖励来自固定 app 索引中生态反馈加权的目标排名。",
+          "tradeoff": "同样相关的重复片段可能不增加 Yuanbao 的集合效用。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -249,6 +265,22 @@
           "papers": [
             "recommendation:yuanbao-utility",
             "recommendation:yuanbao-rubric"
+          ]
+        },
+        {
+          "title": "ARI：短时直播内容的两跳逆索引",
+          "body": "ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 相似度正确也无法保证候选还在播，结束身份需由调用者提供。 排名第一的结束直播被删除，下一项晋升。",
+          "papers": [
+            "recommendation:ari-reverse",
+            "recommendation:lser-serving"
+          ]
+        },
+        {
+          "title": "RLEF：冻结索引上的生态反馈奖励",
+          "body": "RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 把缺失目标当零可能隐藏截断造成的收益偏差。 传入只有前两项而目标在第 3 项时，应显式报错。",
+          "papers": [
+            "recommendation:rlef-retrieval",
+            "recommendation:yuanbao-utility"
           ]
         }
       ],
@@ -373,6 +405,26 @@
             "recommendation:yuanbao-utility",
             "recommendation:yuanbao-rubric"
           ]
+        },
+        {
+          "id": "cross-closure-ari-reverse",
+          "question": "ARI 与 LSER 缓存哪一侧？ 如何用固定输入核对该差异？",
+          "answer": "ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 相似度正确也无法保证候选还在播，结束身份需由调用者提供。",
+          "example": "开播更新影响 ARI；用户新会话影响 LSER。 排名第一的结束直播被删除，下一项晋升。",
+          "papers": [
+            "recommendation:ari-reverse",
+            "recommendation:lser-serving"
+          ]
+        },
+        {
+          "id": "cross-closure-rlef-retrieval",
+          "question": "与 Yuanbao 的效用差异？ 如何用固定输入核对该差异？",
+          "answer": "RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 把缺失目标当零可能隐藏截断造成的收益偏差。",
+          "example": "同样相关的重复片段可能不增加 Yuanbao 的集合效用。 传入只有前两项而目标在第 3 项时，应显式报错。",
+          "papers": [
+            "recommendation:rlef-retrieval",
+            "recommendation:yuanbao-utility"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -421,7 +473,9 @@
         "recommendation:onequery",
         "recommendation:real-labeling",
         "recommendation:apple-music-gated",
-        "recommendation:yuanbao-utility"
+        "recommendation:yuanbao-utility",
+        "recommendation:ari-reverse",
+        "recommendation:rlef-retrieval"
       ],
       "updates": [
         {
@@ -634,6 +688,30 @@
           "source_revisions": {
             "recommendation:yuanbao-utility": "4149df76341f92dfa111c2f174c64fcba805d5c977cbe839373713fc1193d298",
             "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:ari-reverse",
+            "recommendation:lser-serving"
+          ],
+          "summary": "LSER 把较重的用户向量 nearline 计算并读取最近完成值，ARI 把新内容的检索工作移到发布路径。两者均要版本一致，但缓存对象不同。",
+          "source_revisions": {
+            "recommendation:ari-reverse": "5353bda05b54a3c3b088102c25164fd44879786a8abcc0941a5cbfbdaa47c147",
+            "recommendation:lser-serving": "a5c7a66bc0a8ea182fe5b30352e5ffd8abea26b977f7510bd2ac3f1c4060e5d8"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:rlef-retrieval",
+            "recommendation:yuanbao-utility"
+          ],
+          "summary": "Yuanbao Search 将集合效用用于检索、排序与证据选择；RLEF 的奖励来自固定 app 索引中生态反馈加权的目标排名。",
+          "source_revisions": {
+            "recommendation:rlef-retrieval": "e6c7c21f0719cac35d7b3557ea72f940420d07e8153b429cf437b2432f1a45ce",
+            "recommendation:yuanbao-utility": "4149df76341f92dfa111c2f174c64fcba805d5c977cbe839373713fc1193d298"
           }
         }
       ]
@@ -1018,7 +1096,7 @@
     "history-ranking-backbones": {
       "title": "DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？",
       "thesis": "比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。",
-      "updated": "2026-12-04",
+      "updated": "2026-12-18",
       "axes": [
         "交互对象：历史内部、目标读取还是字段混合",
         "每层传播的状态及原始历史是否持续可读",
@@ -1158,6 +1236,30 @@
             "数据协议与代码映射",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:recformer-kd",
+          "position": "CC-RankMixer 在训练阶段共享 FFN 中心并在服务折叠；RecFormer 蒸馏通过训练专用 hidden 支路向主骨干传信号。",
+          "tradeoff": "上线不执行教师 query decoder。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "recommendation:figen-cvae",
+          "position": "OmniPreRank 在粗排与精排权重/状态之间复用计算；FiGen 在塔间用条件生成并做轻量目标交互。",
+          "tradeoff": "两者减少在线开销的机制不同。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "recommendation:dcdn-cross",
+          "position": "DCN-V2 通过低秩专家显式交叉产生普通多项式项；DCDN 增加原始锚点的受控负幂，能直接产生 x_a/x_b。",
+          "tradeoff": "两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1245,6 +1347,30 @@
           "papers": [
             "recommendation:moira",
             "recommendation:rankmixer"
+          ]
+        },
+        {
+          "title": "RecFormer：缓存教师的多通道蒸馏",
+          "body": "CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。 无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。 改动 mask=false 的学生预测不改变 loss。",
+          "papers": [
+            "recommendation:recformer-kd",
+            "recommendation:cc-rankmixer"
+          ]
+        },
+        {
+          "title": "FiGen：双向条件生成与目标感知聚合",
+          "body": "OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。 每个请求的目标决定候选混合权重，不能沿 batch 混合。 query 与第 1 个 key 接近时，第 1 个 value 权重更大。",
+          "papers": [
+            "recommendation:figen-cvae",
+            "recommendation:omniprerank"
+          ]
+        },
+        {
+          "title": "DCDN：同时学习乘积与比值交叉",
+          "body": "DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。 禁用所有分母时只应得到乘积交叉和残差。",
+          "papers": [
+            "recommendation:dcdn-cross",
+            "recommendation:dcn-v2"
           ]
         }
       ],
@@ -1361,6 +1487,36 @@
             "recommendation:moira",
             "recommendation:rankmixer"
           ]
+        },
+        {
+          "id": "cross-closure-recformer-kd",
+          "question": "与 CC-RankMixer 服务边界？ 如何用固定输入核对该差异？",
+          "answer": "CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。 无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。",
+          "example": "上线不执行教师 query decoder。 改动 mask=false 的学生预测不改变 loss。",
+          "papers": [
+            "recommendation:recformer-kd",
+            "recommendation:cc-rankmixer"
+          ]
+        },
+        {
+          "id": "cross-closure-figen-cvae",
+          "question": "与 OmniPreRank 的区别？ 如何用固定输入核对该差异？",
+          "answer": "OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。 每个请求的目标决定候选混合权重，不能沿 batch 混合。",
+          "example": "两者减少在线开销的机制不同。 query 与第 1 个 key 接近时，第 1 个 value 权重更大。",
+          "papers": [
+            "recommendation:figen-cvae",
+            "recommendation:omniprerank"
+          ]
+        },
+        {
+          "id": "cross-closure-dcdn-cross",
+          "question": "与 DCN-V2 的交叉族差异是什么？ 如何用固定输入核对该差异？",
+          "answer": "DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。",
+          "example": "两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。 禁用所有分母时只应得到乘积交叉和残差。",
+          "papers": [
+            "recommendation:dcdn-cross",
+            "recommendation:dcn-v2"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1444,7 +1600,10 @@
         "recommendation:tesr",
         "recommendation:omniprerank",
         "recommendation:cc-rankmixer",
-        "recommendation:moira"
+        "recommendation:moira",
+        "recommendation:recformer-kd",
+        "recommendation:figen-cvae",
+        "recommendation:dcdn-cross"
       ],
       "updates": [
         {
@@ -1710,13 +1869,49 @@
             "recommendation:rankmixer": "f0ad82c545a99a3bb5d8d3bf3c1cfd4acad60e79cc68f578f9224bd1c3bd1611"
           },
           "summary": "新增腾讯Moira，将场景显式路径/固定稀疏元素混合与RankMixer专家稀疏及价值分层服务区分；保留20/80是请求路由、overall含GD、QPS倒数资源计算和未报p值等边界。只交CPU L1组件，完整私有分布式训练/生产矩阵成本过高不复现（审查DONE），不晋级模型或Evolve能力。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:recformer-kd",
+            "recommendation:cc-rankmixer"
+          ],
+          "summary": "CC-RankMixer 在训练阶段共享 FFN 中心并在服务折叠；RecFormer 蒸馏通过训练专用 hidden 支路向主骨干传信号。",
+          "source_revisions": {
+            "recommendation:recformer-kd": "0ec3d735fba41979f95f4f094538752e57473c4256382037a4d52ce9472a71a1",
+            "recommendation:cc-rankmixer": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:figen-cvae",
+            "recommendation:omniprerank"
+          ],
+          "summary": "OmniPreRank 在粗排与精排权重/状态之间复用计算；FiGen 在塔间用条件生成并做轻量目标交互。",
+          "source_revisions": {
+            "recommendation:figen-cvae": "200edf8355bb9b2595b7ca61cbd915ef9d5555bb33e5d5e61c59e9b0b0ad72f2",
+            "recommendation:omniprerank": "9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:dcdn-cross",
+            "recommendation:dcn-v2"
+          ],
+          "summary": "DCN-V2 通过低秩专家显式交叉产生普通多项式项；DCDN 增加原始锚点的受控负幂，能直接产生 x_a/x_b。",
+          "source_revisions": {
+            "recommendation:dcdn-cross": "2694dc4df26a441f7b879f071e8727c4d87882b40c2d0e2a8d74d5b4ecc3461d",
+            "recommendation:dcn-v2": "6a72e8d77b8209eb60b9ae6233b29fb493aa5309d09ccab61ae74b1292f5c64b"
+          }
         }
       ]
     },
     "generative-retrieval-reasoning": {
       "title": "生成一个物品，先后跨过码本、模型分布与合法目录三道关",
       "thesis": "TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。",
-      "updated": "2026-12-14",
+      "updated": "2026-12-18",
       "axes": [
         "物品表示：离散码、稀疏—稠密级联与LLM继续预训练",
         "学习分布与推理搜索分别改变什么",
@@ -1875,6 +2070,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:bad-backtrack",
+          "position": "GRAM-RR 在检索表示训练中对齐意图 rationale 与点击/负例；BAD 改变生成 ID 解码时每个前缀的子节点分数。",
+          "tradeoff": "同一训练好的推荐器可先保持表示再加 BAD。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1968,6 +2171,14 @@
           "body": "类别锚定的连续向量可以直接给商品打分，适合嵌入空间检索。生成路径则可依据曲库返回和消费并集反馈来优化，同时保持核心字段的评估边界。两套生产实验与这两个局部损失的范围不同。",
           "papers": [
             "recommendation:music-onemodel",
+            "recommendation:gram-rr"
+          ]
+        },
+        {
+          "title": "BAD：用平稳分布替代显式回退",
+          "body": "前者改生成路径分数，后者改意图监督下的检索表示。 构造父子转移矩阵并检查 πP=π，保留父节点质量。 两子节点 p=.7/.3、q=.8/.1，第二项反超。",
+          "papers": [
+            "recommendation:bad-backtrack",
             "recommendation:gram-rr"
           ]
         }
@@ -2094,6 +2305,16 @@
             "recommendation:music-onemodel",
             "recommendation:gram-rr"
           ]
+        },
+        {
+          "id": "cross-closure-bad-backtrack",
+          "question": "BAD 与 GRAM-RR 改哪里？ 如何用固定输入核对该差异？",
+          "answer": "前者改生成路径分数，后者改意图监督下的检索表示。 构造父子转移矩阵并检查 πP=π，保留父节点质量。",
+          "example": "同一训练好的推荐器可先保持表示再加 BAD。 两子节点 p=.7/.3、q=.8/.1，第二项反超。",
+          "papers": [
+            "recommendation:bad-backtrack",
+            "recommendation:gram-rr"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -2166,7 +2387,8 @@
         "recommendation:kuairec-v2-protocol",
         "recommendation:mt-star",
         "recommendation:gram-rr",
-        "recommendation:music-onemodel"
+        "recommendation:music-onemodel",
+        "recommendation:bad-backtrack"
       ],
       "updates": [
         {
@@ -2412,13 +2634,25 @@
             "recommendation:music-onemodel": "59c4cd1d8775091a6d73872851b3257a89d6a2230584732af3c6ce21f9285165",
             "recommendation:gram-rr": "014d8a890da84037f6ff9704448a10a96f8577c26cb659f94246dd49d4c18c89"
           }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:bad-backtrack",
+            "recommendation:gram-rr"
+          ],
+          "summary": "GRAM-RR 在检索表示训练中对齐意图 rationale 与点击/负例；BAD 改变生成 ID 解码时每个前缀的子节点分数。",
+          "source_revisions": {
+            "recommendation:bad-backtrack": "1132188d49c8adc09d17a4939f54807534528cc2f75e6146d56032f18a689d81",
+            "recommendation:gram-rr": "014d8a890da84037f6ff9704448a10a96f8577c26cb659f94246dd49d4c18c89"
+          }
         }
       ]
     },
     "feedback-multitask-causality": {
       "title": "从CTR到满意度与uplift：先定义监督对象，再决定怎样共享",
       "thesis": "ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。",
-      "updated": "2026-12-04",
+      "updated": "2026-12-18",
       "axes": [
         "标签是条件事件、反馈测量还是潜在结果差",
         "任务共享发生在哪些参数和路由上",
@@ -2534,6 +2768,22 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "recommendation:rolgal-cvr",
+          "position": "COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。",
+          "tradeoff": "主 CTR/CVR 标签不应被本地护栏改写。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "recommendation:cure-coupled",
+          "position": "KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。",
+          "tradeoff": "同模型换用户会重新算 CURE 校准。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2602,6 +2852,22 @@
           "papers": [
             "recommendation:job-person-multitask",
             "recommendation:mmoe"
+          ]
+        },
+        {
+          "title": "RoLGaL：CVR 软标签的时序护栏",
+          "body": "RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高风险样本分别保留软恢复标签或全部替换为参考。 y*=.5、g=.1，c=.5 时输出 .3。",
+          "papers": [
+            "recommendation:rolgal-cvr",
+            "recommendation:cotti"
+          ]
+        },
+        {
+          "title": "CURE：同用户跨域奖励校准与合组",
+          "body": "CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。 因此本域 reward 相同也可得到不同优势。",
+          "papers": [
+            "recommendation:cure-coupled",
+            "recommendation:kl-mopd"
           ]
         }
       ],
@@ -2697,6 +2963,26 @@
             "recommendation:job-person-multitask",
             "recommendation:mmoe"
           ]
+        },
+        {
+          "id": "cross-closure-rolgal-cvr",
+          "question": "与 COTTI 的修正位置差异？ 如何用固定输入核对该差异？",
+          "answer": "RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高风险样本分别保留软恢复标签或全部替换为参考。",
+          "example": "主 CTR/CVR 标签不应被本地护栏改写。 y*=.5、g=.1，c=.5 时输出 .3。",
+          "papers": [
+            "recommendation:rolgal-cvr",
+            "recommendation:cotti"
+          ]
+        },
+        {
+          "id": "cross-closure-cure-coupled",
+          "question": "与 KL-MOPD 权重区别？ 如何用固定输入核对该差异？",
+          "answer": "CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。",
+          "example": "同模型换用户会重新算 CURE 校准。 因此本域 reward 相同也可得到不同优势。",
+          "papers": [
+            "recommendation:cure-coupled",
+            "recommendation:kl-mopd"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -2740,7 +3026,9 @@
         "recommendation:antom-3-in-1",
         "recommendation:elbo-tds",
         "recommendation:duoformer",
-        "recommendation:job-person-multitask"
+        "recommendation:job-person-multitask",
+        "recommendation:rolgal-cvr",
+        "recommendation:cure-coupled"
       ],
       "updates": [
         {
@@ -2896,6 +3184,30 @@
             "recommendation:job-person-multitask": "309b474b842a8409a42e01888b813d84e59616a4832827e75600f9e2f0c15273",
             "recommendation:mmoe": "b9e5024bd0c21f9878a24b055f82a739ff7704a2e1e557d72ee68965433d4ade"
           }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:rolgal-cvr",
+            "recommendation:cotti"
+          ],
+          "summary": "COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。",
+          "source_revisions": {
+            "recommendation:rolgal-cvr": "ff62b17921b73b509111e9f20c3e8afaad3809ad1bdbb0dc32f862208d7b4824",
+            "recommendation:cotti": "98ca63f3d54543ec2dc479a6fd25bfefadfbe21f01c96dc95ca8bcc2f4b03abc"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:cure-coupled",
+            "recommendation:kl-mopd"
+          ],
+          "summary": "KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。",
+          "source_revisions": {
+            "recommendation:cure-coupled": "16a61fd45c3f2322c4558319135ad3cb28e88746cff0228fb3c04593d0cc4b13",
+            "recommendation:kl-mopd": "32d21d9bb6b5b4edd04ddc4866523e424f3a1b27fe9d109d610240bf4da3c672"
+          }
         }
       ]
     },
@@ -3018,6 +3330,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:gcr-slate",
+          "position": "Shopee ODT 为逐项重排保留 KV 与业务 mask；GCR 明确预测随已选列表改变，并将策略层置于同一个服务图。",
+          "tradeoff": "前缀换成相似内容后 GCR 可降低下一候选分。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -3094,6 +3414,14 @@
           "papers": [
             "recommendation:cave-value",
             "recommendation:ltv-video-ranking"
+          ]
+        },
+        {
+          "title": "GCR：前缀条件化的请求级重排",
+          "body": "两者逐项选且有业务控制；GCR 强调每步的条件预测，ODT 明确 KV 续算结构。 选一项后构造反转顺序的后续回调并核对不重复。 初始 0>1>2，选 0 后 2>1，输出 [0,2,1]。",
+          "papers": [
+            "recommendation:gcr-slate",
+            "recommendation:shopee-odt"
           ]
         }
       ],
@@ -3200,6 +3528,16 @@
             "recommendation:cave-value",
             "recommendation:ltv-video-ranking"
           ]
+        },
+        {
+          "id": "cross-closure-gcr-slate",
+          "question": "和 Shopee ODT 哪个更关注？ 如何用固定输入核对该差异？",
+          "answer": "两者逐项选且有业务控制；GCR 强调每步的条件预测，ODT 明确 KV 续算结构。 选一项后构造反转顺序的后续回调并核对不重复。",
+          "example": "前缀换成相似内容后 GCR 可降低下一候选分。 初始 0>1>2，选 0 后 2>1，输出 [0,2,1]。",
+          "papers": [
+            "recommendation:gcr-slate",
+            "recommendation:shopee-odt"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3245,7 +3583,8 @@
         "recommendation:rem",
         "recommendation:rada",
         "recommendation:shopee-odt",
-        "recommendation:cave-value"
+        "recommendation:cave-value",
+        "recommendation:gcr-slate"
       ],
       "updates": [
         {
@@ -3421,6 +3760,18 @@
             "recommendation:cave-value": "63a0c887d345d531388b9e20e45b219cb3d82a384860c49c542d8c10c8232592",
             "recommendation:ltv-video-ranking": "d229a8cf428bdcae6a19e602659e23f43088aca7fa7eb7930196ac737e152779"
           }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:gcr-slate",
+            "recommendation:shopee-odt"
+          ],
+          "summary": "Shopee ODT 为逐项重排保留 KV 与业务 mask；GCR 明确预测随已选列表改变，并将策略层置于同一个服务图。",
+          "source_revisions": {
+            "recommendation:gcr-slate": "a7603e14fb0a34282acc735237f7fafdc7d20b48895d5e5bd13d973376a75504",
+            "recommendation:shopee-odt": "093bd024bda1f4498f0e384d6ed8241a6cec7d7101bd2cc17c059c1187acafce"
+          }
         }
       ]
     },
@@ -3542,6 +3893,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:gamehook-reward",
+          "position": "CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。",
+          "tradeoff": "脚本有效性未通过的 hook 不进入高分。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -3609,6 +3968,14 @@
           "papers": [
             "recommendation:aira-retail-ads",
             "recommendation:prompt-generation"
+          ]
+        },
+        {
+          "title": "GameHook：真实玩法约束下的广告奖励",
+          "body": "CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。 均值相减全为零，分母稳定项防止零除。 四个均为 0 的样本无区分信号。",
+          "papers": [
+            "recommendation:gamehook-reward",
+            "recommendation:cutagent"
           ]
         }
       ],
@@ -3712,6 +4079,16 @@
             "recommendation:aira-retail-ads",
             "recommendation:prompt-generation"
           ]
+        },
+        {
+          "id": "cross-closure-gamehook-reward",
+          "question": "与 CutAgent 侧重点？ 如何用固定输入核对该差异？",
+          "answer": "CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。 均值相减全为零，分母稳定项防止零除。",
+          "example": "脚本有效性未通过的 hook 不进入高分。 四个均为 0 的样本无区分信号。",
+          "papers": [
+            "recommendation:gamehook-reward",
+            "recommendation:cutagent"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3739,7 +4116,8 @@
         "recommendation:mars-fapo",
         "recommendation:fleet-feature-optimization",
         "recommendation:weight-coding",
-        "recommendation:aira-retail-ads"
+        "recommendation:aira-retail-ads",
+        "recommendation:gamehook-reward"
       ],
       "updates": [
         {
@@ -3858,6 +4236,18 @@
           "source_revisions": {
             "recommendation:aira-retail-ads": "9f9a23ee0e67019c1c0cf88a32a89369a02430193c0504ad72cddf378aa21cb8",
             "recommendation:prompt-generation": "22d582380c8a28a7017bcfdeeac8e7ae11ccf3e0582b6d6ec9f3123c75b83f8a"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:gamehook-reward",
+            "recommendation:cutagent"
+          ],
+          "summary": "CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。",
+          "source_revisions": {
+            "recommendation:gamehook-reward": "91cec3d557bffddbc9112a2407b4de634c75a0b4276caf8c77aa6c29fdbd7604",
+            "recommendation:cutagent": "b11b921cd5dee3b6454f0a0b56dffddb338bab85d7fe85e16b6ffc44f5defec6"
           }
         }
       ]

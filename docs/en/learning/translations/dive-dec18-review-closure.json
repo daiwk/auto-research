@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/post-training/teacher-and-context/comparison/post-training:flex-failure": {
+      "source_sha256": "36adf156dd44741b617967cb0370f1edadf133afc30e9e92ffd4167b22099bcd",
+      "reviewed": true,
+      "fields": {
+        "position": "React-OPSD restores action-level teacher supervision under reflection markers; FLEx changes test-time token scores using past failed attempts.",
+        "tradeoff": "FLEx does not require a weight update for a failed attempt."
+      }
+    },
+    "dive/post-training/teacher-and-context/analysis/16": {
+      "source_sha256": "7053ae5cfe764b3db04679bb266830e6e818d2fa0c020472bc49af9967ef25b1",
+      "reviewed": true,
+      "fields": {
+        "title": "FLEx: extrapolate logits from failed attempts",
+        "body": "FLEx uses failure at inference; React-OPSD converts reflection into training supervision. The clean logits still set the threshold. A token with clean −20 and failure 100 may remain blocked."
+      }
+    },
+    "dive/post-training/teacher-and-context/question/cross-closure-flex-failure": {
+      "source_sha256": "dfa07a9e9bcf661ff2e92ff89c84cb7e5267536be1a3d5976a60d573a3757b4d",
+      "reviewed": true,
+      "fields": {
+        "question": "When do FLEx and React-OPSD intervene? How would a fixed-input check distinguish the two?",
+        "answer": "FLEx uses failure at inference; React-OPSD converts reflection into training supervision. The clean logits still set the threshold.",
+        "example": "FLEx does not require a weight update for a failed attempt. A token with clean −20 and failure 100 may remain blocked."
+      }
+    },
+    "dive/post-training/teacher-and-context/update/2026-12-18/14": {
+      "source_sha256": "49121e4e9d8e37753d29bbc8ffa0c00542ab057539b520a5c2a7df04faa1308c",
+      "reviewed": true,
+      "fields": {
+        "summary": "React-OPSD restores action-level teacher supervision under reflection markers; FLEx changes test-time token scores using past failed attempts."
+      }
+    },
+    "dive/recommendation/retrieval-matching/comparison/recommendation:ari-reverse": {
+      "source_sha256": "2bbac3fbc2a15ccccbb0c39c0d8b9c48a4f589a2750f1d4e9766990b5011e811",
+      "reviewed": true,
+      "fields": {
+        "position": "LSER precomputes user representations nearline and serves completed vectors; ARI shifts new-content search to publishing. Both need version consistency, with different cached objects.",
+        "tradeoff": "A new broadcast changes ARI; a new session changes LSER."
+      }
+    },
+    "dive/recommendation/retrieval-matching/analysis/12": {
+      "source_sha256": "805d4621c9c01942307aa869a435ad3117d58ccb16c13beb146cba7af80b5dc9",
+      "reviewed": true,
+      "fields": {
+        "title": "ARI: two-hop reverse indexing for ephemeral live streams",
+        "body": "ARI caches ephemeral content postings; LSER caches expensive user-side representations. Similarity alone cannot establish that a stream remains live. The caller supplies ended IDs. The highest-scoring ended stream is removed and the next item advances."
+      }
+    },
+    "dive/recommendation/retrieval-matching/question/cross-closure-ari-reverse": {
+      "source_sha256": "681fe3c1ebcca4d63fe60e72f491a1ea33822d2c7419e7f33a45f839968055d1",
+      "reviewed": true,
+      "fields": {
+        "question": "Which side is cached by ARI versus LSER? How would a fixed-input check distinguish the two?",
+        "answer": "ARI caches ephemeral content postings; LSER caches expensive user-side representations. Similarity alone cannot establish that a stream remains live. The caller supplies ended IDs.",
+        "example": "A new broadcast changes ARI; a new session changes LSER. The highest-scoring ended stream is removed and the next item advances."
+      }
+    },
+    "dive/recommendation/retrieval-matching/update/2026-12-18/12": {
+      "source_sha256": "cb0213d545c5bd9505c8523151193cb6307e4f639465ced0ba7e50da3ac70992",
+      "reviewed": true,
+      "fields": {
+        "summary": "LSER precomputes user representations nearline and serves completed vectors; ARI shifts new-content search to publishing. Both need version consistency, with different cached objects."
+      }
+    },
+    "dive/post-training/data-and-budget/comparison/post-training:in-context-shapley": {
+      "source_sha256": "0e67c5808a4cba36bb949f763151e1ac455b7388dbeb61a4808dfa41674d99c0",
+      "reviewed": true,
+      "fields": {
+        "position": "FEAST allocates rollout budget from training history and current clusters. First-order influence instead gives evidence for data curation from fixed prediction changes.",
+        "tradeoff": "Rare high-OOK records may deserve protection."
+      }
+    },
+    "dive/post-training/data-and-budget/analysis/8": {
+      "source_sha256": "d30613f875bf8dda51d2dbdd9f4d39244aa08cce648ecae0323e0858207d6f11",
+      "reviewed": true,
+      "fields": {
+        "title": "First-order in-context Shapley: a directed sample influence graph",
+        "body": "FEAST allocates current training samples; the graph audits already collected data. The paper leaves it undefined; zero would invent neutral contribution. Indegree two, outdegree zero gives OOK=1 and undefined δ."
+      }
+    },
+    "dive/post-training/data-and-budget/question/cross-closure-in-context-shapley": {
+      "source_sha256": "b5718158d63709531bf63ab176bbed48cedccc73438a7f8bf79727c08020dfeb",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from FEAST's allocation? How would a fixed-input check distinguish the two?",
+        "answer": "FEAST allocates current training samples; the graph audits already collected data. The paper leaves it undefined; zero would invent neutral contribution.",
+        "example": "Rare high-OOK records may deserve protection. Indegree two, outdegree zero gives OOK=1 and undefined δ."
+      }
+    },
+    "dive/post-training/data-and-budget/update/2026-12-18/7": {
+      "source_sha256": "aa4c3a888529d4b2c019a52ec60a7f04fecb327a376dc3a83935f8ef0ce24bab",
+      "reviewed": true,
+      "fields": {
+        "summary": "FEAST allocates rollout budget from training history and current clusters. First-order influence instead gives evidence for data curation from fixed prediction changes."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/comparison/recommendation:bad-backtrack": {
+      "source_sha256": "6df43478c5c3815665ca3d22f6634c6f47445e8f778fa4bfa78999564a433803",
+      "reviewed": true,
+      "fields": {
+        "position": "GRAM-RR aligns intent rationales with clicked and negative items during representation training; BAD changes child-token scores at each semantic-ID decoding prefix.",
+        "tradeoff": "A frozen recommender can receive the BAD head without retraining its representation."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/analysis/11": {
+      "source_sha256": "73a365e95360889af0a2c0681d1b9ba06fc7b0f20d40f6f69336a98717dd2518",
+      "reviewed": true,
+      "fields": {
+        "title": "BAD: stationary scoring instead of explicit backtracking",
+        "body": "BAD changes decoding-path scores, while GRAM-RR changes retrieval representations. Build the parent-child transition matrix and check πP=π including the parent. For p=.7/.3 and q=.8/.1, the second child overtakes the first."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/question/cross-closure-bad-backtrack": {
+      "source_sha256": "9830ac9932e7d2fce7a6a55e9980b0d64f661e41b549ea15912b5aecc99619da",
+      "reviewed": true,
+      "fields": {
+        "question": "Where do BAD and GRAM-RR intervene? How would a fixed-input check distinguish the two?",
+        "answer": "BAD changes decoding-path scores, while GRAM-RR changes retrieval representations. Build the parent-child transition matrix and check πP=π including the parent.",
+        "example": "A frozen recommender can receive the BAD head without retraining its representation. For p=.7/.3 and q=.8/.1, the second child overtakes the first."
+      }
+    },
+    "dive/recommendation/generative-retrieval-reasoning/update/2026-12-18/10": {
+      "source_sha256": "038c23208a87939841119fd6020e44563c88bf15be7718c10d5278f944ce15c5",
+      "reviewed": true,
+      "fields": {
+        "summary": "GRAM-RR aligns intent rationales with clicked and negative items during representation training; BAD changes child-token scores at each semantic-ID decoding prefix."
+      }
+    },
+    "dive/recommendation/retrieval-matching/comparison/recommendation:rlef-retrieval": {
+      "source_sha256": "fc59531054535a17c365ad989e8e68c015637cf51187dd88a370d0470d292b3e",
+      "reviewed": true,
+      "fields": {
+        "position": "Yuanbao uses collection utility across retrieval, ranking and evidence selection; RLEF rewards ecosystem-weighted target ranks in a fixed app index.",
+        "tradeoff": "Repeated relevant snippets may add no answer utility."
+      }
+    },
+    "dive/recommendation/retrieval-matching/analysis/13": {
+      "source_sha256": "a1b5ff59768f5fa3a44c59a4a769aa7c7a80f3fb6b0005704191ed718f739a55",
+      "reviewed": true,
+      "fields": {
+        "title": "RLEF: ecosystem feedback over a frozen retrieval index",
+        "body": "RLEF discounts ranked target gains; Yuanbao values a set of evidence for the final answer. Silently dropping a target would hide truncation-induced reward bias. If the ranking omits a known target at rank three, report an invalid input."
+      }
+    },
+    "dive/recommendation/retrieval-matching/question/cross-closure-rlef-retrieval": {
+      "source_sha256": "9e9dbe983855dc991bb540c8496402d6cb13e363f7009d7807ab5a5aafa5dcdd",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from Yuanbao utility? How would a fixed-input check distinguish the two?",
+        "answer": "RLEF discounts ranked target gains; Yuanbao values a set of evidence for the final answer. Silently dropping a target would hide truncation-induced reward bias.",
+        "example": "Repeated relevant snippets may add no answer utility. If the ranking omits a known target at rank three, report an invalid input."
+      }
+    },
+    "dive/recommendation/retrieval-matching/update/2026-12-18/13": {
+      "source_sha256": "9d901aca7fe0e6cd5aa8f0c521a24ddc02a043c269414362cc73413211ada80f",
+      "reviewed": true,
+      "fields": {
+        "summary": "Yuanbao uses collection utility across retrieval, ranking and evidence selection; RLEF rewards ecosystem-weighted target ranks in a fixed app index."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:rolgal-cvr": {
+      "source_sha256": "6e9318adca37fb1c4d2b6be237ed870ea6f22cd35ada6f8a93a12c15638f9ce2",
+      "reviewed": true,
+      "fields": {
+        "position": "COTTI separates regular/promotion preference training from frozen-logit adjustments in serving; RoLGaL corrects an auxiliary training target.",
+        "tradeoff": "The main CVR label is not overwritten by this operator."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/8": {
+      "source_sha256": "42e77bcd9897531a98d7428a56f7a85ab7ea82da1ee213ec7d31a32635ddf415",
+      "reviewed": true,
+      "fields": {
+        "title": "RoLGaL: temporal guardrails for corrected CVR labels",
+        "body": "RoLGaL corrects auxiliary training labels; COTTI's ABA adjusts frozen serving logits. Risky samples retain the recovered target or use the guardrail entirely. For y*=.5 and g=.1, c=.5 yields .3."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/cross-closure-rolgal-cvr": {
+      "source_sha256": "b373af7624c9c63197140844d28e4630a7e9d7166f7eaa7855f0708243896166",
+      "reviewed": true,
+      "fields": {
+        "question": "Where does RoLGaL differ from COTTI? How would a fixed-input check distinguish the two?",
+        "answer": "RoLGaL corrects auxiliary training labels; COTTI's ABA adjusts frozen serving logits. Risky samples retain the recovered target or use the guardrail entirely.",
+        "example": "The main CVR label is not overwritten by this operator. For y*=.5 and g=.1, c=.5 yields .3."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-12-18/7": {
+      "source_sha256": "97bb3a32b3064ffe16537d5e2e0bbb864fd83c85f93be5f2f7c95d02a00d2278",
+      "reviewed": true,
+      "fields": {
+        "summary": "COTTI separates regular/promotion preference training from frozen-logit adjustments in serving; RoLGaL corrects an auxiliary training target."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/comparison/agent-research:stagegate-rsi": {
+      "source_sha256": "77768d960a3e8af0564c97ea5ca8208859501f567a37fa1e5acaeca0c92a8353",
+      "reviewed": true,
+      "fields": {
+        "position": "ProofEvolve operates on an externally verified proof DAG; StageGate governs candidate promotion with replicated effects and two class-specific rates.",
+        "tradeoff": "A single formal proof passing is different from a statistically confirmed gain."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/45": {
+      "source_sha256": "c5b906c170e60c5c5dc2d1c7739b76fb29bcdce5a657a0f36b1920298ba93903",
+      "reviewed": true,
+      "fields": {
+        "title": "StageGate-RSI: six promotion gates for paired evaluation",
+        "body": "ProofEvolve depends on proof closure; StageGate depends on replicated evaluation effects. It needs independent confirmation whose mean passes G4/G5. Scores .65 and .55 average to .60 against a .60 baseline."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-closure-stagegate-rsi": {
+      "source_sha256": "3c8fef9ee1ccdbcd2f1a466fa171689112b6f52365cc0517132d5c90df1c733c",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from ProofEvolve admission? How would a fixed-input check distinguish the two?",
+        "answer": "ProofEvolve depends on proof closure; StageGate depends on replicated evaluation effects. It needs independent confirmation whose mean passes G4/G5.",
+        "example": "A single formal proof passing is different from a statistically confirmed gain. Scores .65 and .55 average to .60 against a .60 baseline."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-12-18/45": {
+      "source_sha256": "f474f8275b05b568c9f617ae249d7166f5e35401288eecc4d10426e8ba485ea5",
+      "reviewed": true,
+      "fields": {
+        "summary": "ProofEvolve operates on an externally verified proof DAG; StageGate governs candidate promotion with replicated effects and two class-specific rates."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/comparison/agent-research:tether-policy": {
+      "source_sha256": "69b1100e4b324d359004675e353a278cbd91aa7eabc18b62edeb95186a8078bb",
+      "reviewed": true,
+      "fields": {
+        "position": "Compaction authorization preserves the original request and trusted entry counters; Tether evaluates abstract actions against accumulated labels.",
+        "tradeoff": "Summary compaction and write-induced label propagation require different checks."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/analysis/10": {
+      "source_sha256": "43c3683c7bb239d3631d39f0db5484abc83e28df04f4a12f9ac50ebc0c0e61e5",
+      "reviewed": true,
+      "fields": {
+        "title": "Tether: state-aware abstract policy semantics",
+        "body": "Tether tracks resource labels; compaction authorization preserves request witnesses. Return the identical abstract state. A denied deletion leaves the label intact."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/question/cross-closure-tether-policy": {
+      "source_sha256": "c861f0e7dfc3953f22bdcfd006c74be83ef6ad6a60e607feed440e78e68f1c10",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from compaction authorization? How would a fixed-input check distinguish the two?",
+        "answer": "Tether tracks resource labels; compaction authorization preserves request witnesses. Return the identical abstract state.",
+        "example": "Summary compaction and write-induced label propagation require different checks. A denied deletion leaves the label intact."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/update/2026-12-18/9": {
+      "source_sha256": "5da7b6c50093b8f25b760e8a1a7b5e9b58a4e74bb61241144babafd94f0a080a",
+      "reviewed": true,
+      "fields": {
+        "summary": "Compaction authorization preserves the original request and trusted entry counters; Tether evaluates abstract actions against accumulated labels."
+      }
+    },
+    "dive/foundation-models/conditional-compute/comparison/multimodal-models:fuxi-role": {
+      "source_sha256": "b4ad07dc76956b00668aca4370d7a42a6aff314df754cea0b3fda16defa2e91a",
+      "reviewed": true,
+      "fields": {
+        "position": "DeepCrossAttention constructs separate Q/K/V from depth history. Fuxi selects residual sources according to token role and retains raw values.",
+        "tradeoff": "A changed role can reverse Fuxi's source preference."
+      }
+    },
+    "dive/foundation-models/conditional-compute/analysis/5": {
+      "source_sha256": "1519a20ffb66a1b5ed33df40f9c690b4c7bd5fea951e9e634a54a2340eac8ad0",
+      "reviewed": true,
+      "fields": {
+        "title": "Fuxi: role-conditioned depth residual readout",
+        "body": "Fuxi uses role queries to mix raw values; DeepCrossAttention constructs depth inputs for Q/K/V. All source logits tie, so output is the mean of raw values. [3,0] and [0,2] yield [1.5,1]."
+      }
+    },
+    "dive/foundation-models/conditional-compute/question/cross-closure-fuxi-role": {
+      "source_sha256": "9cdfa9f2220d2680fab596f28857c8749a874cabefbb8150a459b5c7bb34ee1d",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the depth readout differ from DeepCrossAttention? How would a fixed-input check distinguish the two?",
+        "answer": "Fuxi uses role queries to mix raw values; DeepCrossAttention constructs depth inputs for Q/K/V. All source logits tie, so output is the mean of raw values.",
+        "example": "A changed role can reverse Fuxi's source preference. [3,0] and [0,2] yield [1.5,1]."
+      }
+    },
+    "dive/foundation-models/conditional-compute/update/2026-12-18/4": {
+      "source_sha256": "f3e41d73ae9c07a349f0e89331c559a9b73e658112cb22683b95378c082bd4f5",
+      "reviewed": true,
+      "fields": {
+        "summary": "DeepCrossAttention constructs separate Q/K/V from depth history. Fuxi selects residual sources according to token role and retains raw values."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/comparison/multimodal-models:loopmap-stop": {
+      "source_sha256": "58744adf2d85099ee5cab86d44c52cf849f55382b7263da51fdb1ca5c1a661f1",
+      "reviewed": true,
+      "fields": {
+        "position": "SCALE4D targets spacetime trajectories and metric-scale readout; LoopMap adapts the iteration count of a latent multi-view solver.",
+        "tradeoff": "Latent change is not metric-scale error."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/analysis/24": {
+      "source_sha256": "33958841a130be91a5aa9df2ee37c03aa829f274efec8fea7b1b976609b26838",
+      "reviewed": true,
+      "fields": {
+        "title": "LoopMap: adaptive stopping from camera and image latents",
+        "body": "LoopMap refines multi-view reconstruction recurrently; SCALE4D predicts point-time coordinates. The rule uses a strict inequality; equality continues until threshold or cap. δ2=.2, δ3=.1 stop at three."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/question/cross-closure-loopmap-stop": {
+      "source_sha256": "b697c7c80d1a5c8cf212fe4acd17e4dc062acae1fe661016ca165226e65a4202",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from SCALE4D? How would a fixed-input check distinguish the two?",
+        "answer": "LoopMap refines multi-view reconstruction recurrently; SCALE4D predicts point-time coordinates. The rule uses a strict inequality; equality continues until threshold or cap.",
+        "example": "Latent change is not metric-scale error. δ2=.2, δ3=.1 stop at three."
+      }
+    },
+    "dive/multimodal-models/world-state-actions/update/2026-12-18/23": {
+      "source_sha256": "4556d022533a54b044647f56b226c32ca38b548e43916250e027d9e9254a11d4",
+      "reviewed": true,
+      "fields": {
+        "summary": "SCALE4D targets spacetime trajectories and metric-scale readout; LoopMap adapts the iteration count of a latent multi-view solver."
+      }
+    },
+    "dive/recommendation/research-serving-loop/comparison/recommendation:gamehook-reward": {
+      "source_sha256": "35cbfcea6b31e8b68aeb335218e1545e5ca86835ebe246168e41701e0c85e369",
+      "reviewed": true,
+      "fields": {
+        "position": "CutAgent organizes creative genes and video repair. GameHook places gameplay-related script validity before its two-objective reward.",
+        "tradeoff": "An invalid hook cannot earn a high score."
+      }
+    },
+    "dive/recommendation/research-serving-loop/analysis/8": {
+      "source_sha256": "5c96fd3dcb142dbd39a0db201949ab28d10011ca2d314b29b3d8fccc268f3de5",
+      "reviewed": true,
+      "fields": {
+        "title": "GameHook: reward for gameplay-grounded video ads",
+        "body": "CutAgent organizes creative production; GameHook makes grounded validity part of planning reward. Centering yields zeros and the stability constant avoids division by zero. Four zero rewards provide no relative signal."
+      }
+    },
+    "dive/recommendation/research-serving-loop/question/cross-closure-gamehook-reward": {
+      "source_sha256": "139099ff33a49786678f5d3a63c19290e8f023902594fab9742faaa1945ed1b4",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from CutAgent? How would a fixed-input check distinguish the two?",
+        "answer": "CutAgent organizes creative production; GameHook makes grounded validity part of planning reward. Centering yields zeros and the stability constant avoids division by zero.",
+        "example": "An invalid hook cannot earn a high score. Four zero rewards provide no relative signal."
+      }
+    },
+    "dive/recommendation/research-serving-loop/update/2026-12-18/7": {
+      "source_sha256": "4c210cd78ddeef9cd866871743d18b83a43bf2d65b5fae877c3e6724cf47412b",
+      "reviewed": true,
+      "fields": {
+        "summary": "CutAgent organizes creative genes and video repair. GameHook places gameplay-related script validity before its two-objective reward."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:recformer-kd": {
+      "source_sha256": "e9bd3450b512bc2432edeaf20746a09b6b8fc1d97b0ac599d3606282352cc9d8",
+      "reviewed": true,
+      "fields": {
+        "position": "CC-RankMixer shares FFN centers during training and folds them for serving. RecFormer transfers teacher information through train-only hidden branches.",
+        "tradeoff": "The teacher query decoders are absent during online scoring."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/10": {
+      "source_sha256": "acc3938abd18164f2b53e699cf5ff7af075d90d5bdfa082afa65ec6fbf4ee55e",
+      "reviewed": true,
+      "fields": {
+        "title": "RecFormer: cached-teacher multi-channel distillation",
+        "body": "CC-RankMixer folds trained weights, while RecFormer drops distillation branches. Invalid tasks contribute nothing to logit KL; valid positions use clipped log ratios. Changing a masked student prediction leaves the loss unchanged."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-closure-recformer-kd": {
+      "source_sha256": "415f09f148174a909c133e7703db682581753fdf2caccf9ade85837c1be6ae4a",
+      "reviewed": true,
+      "fields": {
+        "question": "How does its serving boundary differ from CC-RankMixer? How would a fixed-input check distinguish the two?",
+        "answer": "CC-RankMixer folds trained weights, while RecFormer drops distillation branches. Invalid tasks contribute nothing to logit KL; valid positions use clipped log ratios.",
+        "example": "The teacher query decoders are absent during online scoring. Changing a masked student prediction leaves the loss unchanged."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-18/10": {
+      "source_sha256": "03a54c8a12d0e1a1d684888a003e97c84c286319152ec539e33910900ef1e24b",
+      "reviewed": true,
+      "fields": {
+        "summary": "CC-RankMixer shares FFN centers during training and folds them for serving. RecFormer transfers teacher information through train-only hidden branches."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:cure-coupled": {
+      "source_sha256": "0a80eb96279b0d541a2d4950748e6f48afab774c8f85b72f39bb3230b7bb6c7c",
+      "reviewed": true,
+      "fields": {
+        "position": "KL-MOPD fixes teacher mixture weights using initial student KL; CURE dynamically calibrates cross-domain rewards within the current user's rollout group.",
+        "tradeoff": "Changing the user recomputes CURE calibration."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/9": {
+      "source_sha256": "5572bd8dbb7be54069a986e05a0458035928b8dc9555d48226c030e4b3fbcda1",
+      "reviewed": true,
+      "fields": {
+        "title": "CURE: cross-domain reward calibration within one user group",
+        "body": "CURE uses per-user reward moments, while KL-MOPD sets teacher weights. Yes, pooled variance changes even if the mean is aligned. Constant cross-domain rewards change the scale of identical in-domain rewards."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/cross-closure-cure-coupled": {
+      "source_sha256": "5a7999bcad5b0c6ef542fa027272c5d614f58eae8b534d0715cdad9a8993102d",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from KL-MOPD weights? How would a fixed-input check distinguish the two?",
+        "answer": "CURE uses per-user reward moments, while KL-MOPD sets teacher weights. Yes, pooled variance changes even if the mean is aligned.",
+        "example": "Changing the user recomputes CURE calibration. Constant cross-domain rewards change the scale of identical in-domain rewards."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-12-18/8": {
+      "source_sha256": "fa2f1d38bae64ff8668ddedd7e602194089270f37bc0375af1d16ef9245d7271",
+      "reviewed": true,
+      "fields": {
+        "summary": "KL-MOPD fixes teacher mixture weights using initial student KL; CURE dynamically calibrates cross-domain rewards within the current user's rollout group."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:figen-cvae": {
+      "source_sha256": "486ddfe57d057bb9349cbb2c05657eace13b1aed3eb9c88d9524b120ff6fe459",
+      "reviewed": true,
+      "fields": {
+        "position": "OmniPreRank reuses computation between early and late ranking; FiGen adds conditional generated interactions between the towers.",
+        "tradeoff": "They address serving costs at different points."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/11": {
+      "source_sha256": "474054c9315ac1724fe58def7492d94301a8b5a4b8849f8d04a7defef6ee78e7",
+      "reviewed": true,
+      "fields": {
+        "title": "FiGen: bidirectional conditional generation and target-aware pooling",
+        "body": "OmniPreRank reuses computation across ranking stages; FiGen generates cross-tower interaction signals. The target query specifies a mixture for its own request. If the query matches the first key, its value receives more weight."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-closure-figen-cvae": {
+      "source_sha256": "67bc3d327cd79caf86206389da0f2511605ef8994d04848fd674c20a839b8170",
+      "reviewed": true,
+      "fields": {
+        "question": "How does FiGen differ from OmniPreRank? How would a fixed-input check distinguish the two?",
+        "answer": "OmniPreRank reuses computation across ranking stages; FiGen generates cross-tower interaction signals. The target query specifies a mixture for its own request.",
+        "example": "They address serving costs at different points. If the query matches the first key, its value receives more weight."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-18/11": {
+      "source_sha256": "99d9a053f14ed5eda7319dcb3af0f05ad3a920c0e0b958cd2bd9710f69f3824a",
+      "reviewed": true,
+      "fields": {
+        "summary": "OmniPreRank reuses computation between early and late ranking; FiGen adds conditional generated interactions between the towers."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:gcr-slate": {
+      "source_sha256": "5ae7dd154e8fea6ca66506cf8a010864e9ca54af6e37fbf3f6b5175917ed34ae",
+      "reviewed": true,
+      "fields": {
+        "position": "Shopee ODT preserves explicit scores, KV and business masks in autoregressive reranking. GCR emphasizes prefix-conditioned predictions and an integrated policy graph.",
+        "tradeoff": "A similar prefix can lower a GCR candidate's later score."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/9": {
+      "source_sha256": "b8fa5712ac78bbeb88f4e5ba2892cf591e72146dd97c2d526004cb818f74f87f",
+      "reviewed": true,
+      "fields": {
+        "title": "GCR: prefix-conditioned request-level slate construction",
+        "body": "Both select incrementally under business constraints. GCR stresses conditional utility; ODT specifies KV reuse. Supply a callback that reverses later ordering after the first selection and check uniqueness. Initial 0>1>2 becomes 2>1 after selecting 0, yielding [0,2,1]."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/cross-closure-gcr-slate": {
+      "source_sha256": "158725653afa221f397254d92b1a05c0e6a545e88086eb760b389ba91125e85d",
+      "reviewed": true,
+      "fields": {
+        "question": "What is the distinction from Shopee ODT? How would a fixed-input check distinguish the two?",
+        "answer": "Both select incrementally under business constraints. GCR stresses conditional utility; ODT specifies KV reuse. Supply a callback that reverses later ordering after the first selection and check uniqueness.",
+        "example": "A similar prefix can lower a GCR candidate's later score. Initial 0>1>2 becomes 2>1 after selecting 0, yielding [0,2,1]."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-18/8": {
+      "source_sha256": "8a798645f777796f1b7009366c30421c211f43b15aca84685fe6cea280d6c1e3",
+      "reviewed": true,
+      "fields": {
+        "summary": "Shopee ODT preserves explicit scores, KV and business masks in autoregressive reranking. GCR emphasizes prefix-conditioned predictions and an integrated policy graph."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:cap-track": {
+      "source_sha256": "10eb9a2ebc260782c11c4f144e17779f54b265e3aac64acad1d92965688c7d76",
+      "reviewed": true,
+      "fields": {
+        "position": "LoopCache optimizes draft/KV paths inside a model; CAP-AND-TRACK changes request dispatch rate across a capacity domain.",
+        "tradeoff": "Per-model speed and domain arrival rate can change independently."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/16": {
+      "source_sha256": "1512ba38ac1f9a4abd1fa760be4ac1ad1548009673fd90c9acace594ab45bc15",
+      "reviewed": true,
+      "fields": {
+        "title": "CAP-AND-TRACK: refusal-driven capacity tracking",
+        "body": "TRACK controls fleet dispatch; LoopCache changes model-internal inference reuse. Low dispatch with no refusals does not reveal the capacity ceiling. At half the target rate, no refusals still yields no increase."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/cross-closure-cap-track": {
+      "source_sha256": "e7703d3e067c41ae28b1c57bbc13fe7e22a22c080bc314b0d289ea8b8f89e887",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from LoopCache? How would a fixed-input check distinguish the two?",
+        "answer": "TRACK controls fleet dispatch; LoopCache changes model-internal inference reuse. Low dispatch with no refusals does not reveal the capacity ceiling.",
+        "example": "Per-model speed and domain arrival rate can change independently. At half the target rate, no refusals still yields no increase."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-12-18/16": {
+      "source_sha256": "97e14179806d585c916b55103848e50bdba2b426c019833d20cad8c1f926c787",
+      "reviewed": true,
+      "fields": {
+        "summary": "LoopCache optimizes draft/KV paths inside a model; CAP-AND-TRACK changes request dispatch rate across a capacity domain."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:cfa-anchors": {
+      "source_sha256": "64d212ca07c5037b01bacccdce5b78b5c588bb2ab589027e90fa270307bcafa3",
+      "reviewed": true,
+      "fields": {
+        "position": "Commitment tuning reshapes gradients for low-success reasoning samples; CFA adds a separate anchor regularizer to limit drift outside the training domain.",
+        "tradeoff": "The two terms can be computed independently."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/21": {
+      "source_sha256": "cad353d2fabcdc0d6ccd42439016dd9e224f2170cfbee139a5f5653e288d9d41",
+      "reviewed": true,
+      "fields": {
+        "title": "CFA: retaining distributions with content-free anchors",
+        "body": "CFA is a retention regularizer; commitment tuning changes the supervision objective. Equal expectations yield zero MMD; perturbing a weighted position yields positive loss. Swapping [.8,.2] produces a nonzero loss."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-closure-cfa-anchors": {
+      "source_sha256": "7ec5b36ad8cc129918414b7e5a190807b5be150a73dddf173d91f1a6b185967e",
+      "reviewed": true,
+      "fields": {
+        "question": "How does CFA differ in objective from commitment tuning? How would a fixed-input check distinguish the two?",
+        "answer": "CFA is a retention regularizer; commitment tuning changes the supervision objective. Equal expectations yield zero MMD; perturbing a weighted position yields positive loss.",
+        "example": "The two terms can be computed independently. Swapping [.8,.2] produces a nonzero loss."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-18/21": {
+      "source_sha256": "4316a8d359524dab3040eb888102374ed77eac27373a7e07d7700d66619deaa1",
+      "reviewed": true,
+      "fields": {
+        "summary": "Commitment tuning reshapes gradients for low-success reasoning samples; CFA adds a separate anchor regularizer to limit drift outside the training domain."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:bounded-judge-cmle": {
+      "source_sha256": "68f863dffc4d34e7ef0d34a63b2c661e230f8b9b7dc02e8deb9db886f23d1a1d",
+      "reviewed": true,
+      "fields": {
+        "position": "RankCert produces a partial order via simultaneous bounds and weak-judge audits; CMLE gives constrained point estimates for failure and judge error.",
+        "tradeoff": "A likelihood estimate alone does not certify a rank."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/21": {
+      "source_sha256": "351b0c501a0b133d7b9ba8846e875a3121e44ea84a83d201ba60184307f8b8ec",
+      "reviewed": true,
+      "fields": {
+        "title": "CMLE: evaluation with constrained judge error rates",
+        "body": "CMLE produces parameter estimates; RankCert returns comparison bounds and a partial order. The judge marginal depends on all three parameters; omitting a chain-rule term changes optimization. Compare each direction to central finite differences at an interior point."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-closure-bounded-judge-cmle": {
+      "source_sha256": "43301b17b485179fa1ff80986f0f037c4ce8fa20b7d794e928d83be6f0822929",
+      "reviewed": true,
+      "fields": {
+        "question": "How does its output differ from RankCert? How would a fixed-input check distinguish the two?",
+        "answer": "CMLE produces parameter estimates; RankCert returns comparison bounds and a partial order. The judge marginal depends on all three parameters; omitting a chain-rule term changes optimization.",
+        "example": "A likelihood estimate alone does not certify a rank. Compare each direction to central finite differences at an interior point."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-18/20": {
+      "source_sha256": "c9cb0e8addaebe088b0fc696a9380a78b531a6a4da34d1ddc9fc080517e83ae4",
+      "reviewed": true,
+      "fields": {
+        "summary": "RankCert produces a partial order via simultaneous bounds and weak-judge audits; CMLE gives constrained point estimates for failure and judge error."
+      }
+    },
+    "dive/foundation-models/context-and-state/comparison/foundation-models:task-operators": {
+      "source_sha256": "3292e008b6d19b254fc30d8c89b6117b3074f7db0150496c10e407a4bd3e3b8e",
+      "reviewed": true,
+      "fields": {
+        "position": "Unwrite propagates counterfactual linear-memory rows to delete a record; Task Operators replays demonstrations through softmax-attention factors.",
+        "tradeoff": "One injects w,b; the other subtracts a propagated difference."
+      }
+    },
+    "dive/foundation-models/context-and-state/analysis/23": {
+      "source_sha256": "5336cd91d5e7dd119a4b3f6fd2180c4327efe0b714b6f9c98aa483ec4dde6b15",
+      "reviewed": true,
+      "fields": {
+        "title": "Task Operators: affine ICL attention parameters",
+        "body": "Task Operators modify new head projections; Unwrite removes a linear-memory contribution. Compare the projected full-attention output against affine reconstruction. Two heads with masses .8/.3 must retain distinct factors."
+      }
+    },
+    "dive/foundation-models/context-and-state/question/cross-closure-task-operators": {
+      "source_sha256": "1749f1ef92b889cce65613b7f866584de48c28b8dcb0e1a53dffe2a44fe4bc95",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from Unwrite's state? How would a fixed-input check distinguish the two?",
+        "answer": "Task Operators modify new head projections; Unwrite removes a linear-memory contribution. Compare the projected full-attention output against affine reconstruction.",
+        "example": "One injects w,b; the other subtracts a propagated difference. Two heads with masses .8/.3 must retain distinct factors."
+      }
+    },
+    "dive/foundation-models/context-and-state/update/2026-12-18/22": {
+      "source_sha256": "6df91fd2e9d3f23a90c937ecf96353432cc89204d09e2f5e00500b77a6ff9780",
+      "reviewed": true,
+      "fields": {
+        "summary": "Unwrite propagates counterfactual linear-memory rows to delete a record; Task Operators replays demonstrations through softmax-attention factors."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:kv2-cache": {
+      "source_sha256": "3e89abba707f92108685375c9b5db290f00c07322f4c6488a842a62c338f5645",
+      "reviewed": true,
+      "fields": {
+        "position": "LoopCache controls stale draft tokens and loop KV paths; KV² chooses which prefetched cache entries to keep.",
+        "tradeoff": "Each can affect memory and latency independently."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/17": {
+      "source_sha256": "c59e11e9054944c48c95a97889c7572822cab39b29866da89f51045e01d2caf9",
+      "reviewed": true,
+      "fields": {
+        "title": "KV²: sparse reconstruction probes and local eviction scores",
+        "body": "KV² compresses existing context; LoopCache handles loop-specific draft caches. Allocate the sink budget before selecting global high scores. keep=2 and sink=1 leave one additional retained entry."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/cross-closure-kv2-cache": {
+      "source_sha256": "91073fae00782cb3f64aad31e0ecce0a254b6754717fd72b011069ba5555c390",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from LoopCache? How would a fixed-input check distinguish the two?",
+        "answer": "KV² compresses existing context; LoopCache handles loop-specific draft caches. Allocate the sink budget before selecting global high scores.",
+        "example": "Each can affect memory and latency independently. keep=2 and sink=1 leave one additional retained entry."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-12-18/17": {
+      "source_sha256": "ba5215ab26892c32a12b786a0a26ccf431c8ac1c29b398677a0c27e3a7f87cc3",
+      "reviewed": true,
+      "fields": {
+        "summary": "LoopCache controls stale draft tokens and loop KV paths; KV² chooses which prefetched cache entries to keep."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:dric-control": {
+      "source_sha256": "d4fa6e409685d8c5303f0988c350bbf14eff199ff49ed8718d8629a61f70cea3",
+      "reviewed": true,
+      "fields": {
+        "position": "Scientific Dataset Curation records field provenance and schema. DRIC adds constraints on assessment versions and failure-set changes during iterative repair.",
+        "tradeoff": "Check the assessment version before adopting edits."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/22": {
+      "source_sha256": "8e21511262ac328f342e7acef9265ad4a6e25faa8bbacddf3179d309a8919570",
+      "reviewed": true,
+      "fields": {
+        "title": "DRIC-Agent: data repair under fixed assessment conditions",
+        "body": "Curation audits sources and schema; DRIC guards iterative repair against assessment drift. An omitted old failure could look repaired without evidence. Reject an empty failure set when complete=false."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-closure-dric-control": {
+      "source_sha256": "611f49265f8c7e030a03bd3ce0bcdcbda13185af93d39a3b4844ecea4b630e25",
+      "reviewed": true,
+      "fields": {
+        "question": "How does DRIC differ from Scientific Dataset Curation? How would a fixed-input check distinguish the two?",
+        "answer": "Curation audits sources and schema; DRIC guards iterative repair against assessment drift. An omitted old failure could look repaired without evidence.",
+        "example": "Check the assessment version before adopting edits. Reject an empty failure set when complete=false."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-18/21": {
+      "source_sha256": "790a00ce447871534cb775064100564367f0ab197166d6240b65a0ed25901771",
+      "reviewed": true,
+      "fields": {
+        "summary": "Scientific Dataset Curation records field provenance and schema. DRIC adds constraints on assessment versions and failure-set changes during iterative repair."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:selective-rl-transfer": {
+      "source_sha256": "5cafc65dbdce810a3cf6872595531f037b29f926a036e43be154c9d16d54f1ba",
+      "reviewed": true,
+      "fields": {
+        "position": "Trait Selection Decomposition analyzes behavioral change through training gradients; this method separates staged weight displacement and spectral directions at the endpoints.",
+        "tradeoff": "No recipient gradient training is required."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/22": {
+      "source_sha256": "7aa6f83bb95dd5ff8676abd2b8935be38b70a127baabf762bf0a567ccdbd9f96",
+      "reviewed": true,
+      "fields": {
+        "title": "Selective RL transfer: isolate and select spectral updates",
+        "body": "TSD uses training gradients and reward groups; spectral transfer uses fixed endpoint matrices. Direct transfer omits initialization displacement. With the same β, the difference between routes equals αΓ."
+      }
+    },
+    "dive/post-training/policy-optimization/question/cross-closure-selective-rl-transfer": {
+      "source_sha256": "c8829a60229bf4d4e9b282bb4363e0ee8201aba4695e9d236300cc956a5b13b6",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the inputs differ from Trait Selection Decomposition? How would a fixed-input check distinguish the two?",
+        "answer": "TSD uses training gradients and reward groups; spectral transfer uses fixed endpoint matrices. Direct transfer omits initialization displacement.",
+        "example": "No recipient gradient training is required. With the same β, the difference between routes equals αΓ."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-18/22": {
+      "source_sha256": "bd9ae81169186cbb7c5ab29312e51beeced09b52498b3c75a571c802a558b078",
+      "reviewed": true,
+      "fields": {
+        "summary": "Trait Selection Decomposition analyzes behavioral change through training gradients; this method separates staged weight displacement and spectral directions at the endpoints."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:shibboleth-metrics": {
+      "source_sha256": "9825b588da50f28490fd01231d0337b00b3cdc09dc2842410f8c5473cf009fb6",
+      "reviewed": true,
+      "fields": {
+        "position": "CrossIRT studies transfer of benchmark evidence across model results; Shibboleth's passive scope scores observed anonymous configuration outcomes.",
+        "tradeoff": "Both require isolation of fitted and evaluated observations."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/23": {
+      "source_sha256": "ec523630fe1f1f3a7e9aebbd5dd731a4db3842b826cf0d9d3105d4e42a4b5232",
+      "reviewed": true,
+      "fields": {
+        "title": "Shibboleth: passive evaluation of observed telemetry",
+        "body": "CrossIRT uses model benchmark measurements; this component uses anonymous categorical observations. For normalized distributions it is one. One group contains only a and the other only b."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-closure-shibboleth-metrics": {
+      "source_sha256": "a962399cc6d5154716aeabf5215e11a779a1328cfa8bb5cd32b71349bacbdc85",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from CrossIRT's data? How would a fixed-input check distinguish the two?",
+        "answer": "CrossIRT uses model benchmark measurements; this component uses anonymous categorical observations. For normalized distributions it is one.",
+        "example": "Both require isolation of fitted and evaluated observations. One group contains only a and the other only b."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-18/22": {
+      "source_sha256": "111e8c305c9dba72504ec6e9244ae53cca07be9ef868b51f1f9f473c5a41f07d",
+      "reviewed": true,
+      "fields": {
+        "summary": "CrossIRT studies transfer of benchmark evidence across model results; Shibboleth's passive scope scores observed anonymous configuration outcomes."
+      }
+    },
+    "dive/agent-research/memory-and-skills/comparison/agent-research:shared-memory-world": {
+      "source_sha256": "d3fa237400c8cceee0c0d6899843dc0ef72564ec3612ae19ced7cd76638d19a0",
+      "reviewed": true,
+      "fields": {
+        "position": "MemFolder concerns retrieval/folding fidelity; this shared-store experiment concerns outcomes under cross-agent visibility. Their evaluators cover different phenomena.",
+        "tradeoff": "A memory hit does not guarantee two-agent correctness."
+      }
+    },
+    "dive/agent-research/memory-and-skills/analysis/16": {
+      "source_sha256": "cfb5ea559c233cbd38b536c3bc07807a348e7977eeb881013c56611d6d54df77",
+      "reviewed": true,
+      "fields": {
+        "title": "Shared memory: external valid-world coordination scoring",
+        "body": "MemFolder evaluates recoverability after folding; shared memory evaluates joint outcomes under visibility. Excluded cases can be systematically different. Treat all as failures or successes to form bounds. Three launched and two valid coordinating gives [2/3,1]."
+      }
+    },
+    "dive/agent-research/memory-and-skills/question/cross-closure-shared-memory-world": {
+      "source_sha256": "43cb4528c4b248528fba4f848f48969a775c52d86765b6552cc35394379a3c20",
+      "reviewed": true,
+      "fields": {
+        "question": "How does it differ from MemFolder evaluation? How would a fixed-input check distinguish the two?",
+        "answer": "MemFolder evaluates recoverability after folding; shared memory evaluates joint outcomes under visibility. Excluded cases can be systematically different. Treat all as failures or successes to form bounds.",
+        "example": "A memory hit does not guarantee two-agent correctness. Three launched and two valid coordinating gives [2/3,1]."
+      }
+    },
+    "dive/agent-research/memory-and-skills/update/2026-12-18/15": {
+      "source_sha256": "76b861f8db8d5981f4ccbec9369c775d298dadea0c4b669c7085820d6e03e6c3",
+      "reviewed": true,
+      "fields": {
+        "summary": "MemFolder concerns retrieval/folding fidelity; this shared-store experiment concerns outcomes under cross-agent visibility. Their evaluators cover different phenomena."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:s1-logit-shap": {
+      "source_sha256": "527f2d334c63fe57d5443f4b2ef82db480b4a618325262998a1f4e5cdab335c4",
+      "reviewed": true,
+      "fields": {
+        "position": "CrossIRT studies transfer across model benchmark observations; S1-SHAP estimates local feature attribution from fixed coalitions of one decision.",
+        "tradeoff": "A transferred model score is not a local feature effect."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/24": {
+      "source_sha256": "5c8b25d7ce4dab2e8fba6158b03015d4599fbc64e1b68aa7a0f3f2fe11fed01e",
+      "reviewed": true,
+      "fields": {
+        "title": "S1-SHAP: logit-link attribution under probability saturation",
+        "body": "CrossIRT uses model-level benchmark results; S1-SHAP uses coalitions of one decision. Even with endpoints, the measurements can be insufficient to identify all features. With three features, empty/full and one singleton are insufficient."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-closure-s1-logit-shap": {
+      "source_sha256": "4874dd6d4cb0fb0ce1f10f4a9dd7f61f8486009ff171cfdaf8993c416d764144",
+      "reviewed": true,
+      "fields": {
+        "question": "How does its observation granularity differ from CrossIRT? How would a fixed-input check distinguish the two?",
+        "answer": "CrossIRT uses model-level benchmark results; S1-SHAP uses coalitions of one decision. Even with endpoints, the measurements can be insufficient to identify all features.",
+        "example": "A transferred model score is not a local feature effect. With three features, empty/full and one singleton are insufficient."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-18/23": {
+      "source_sha256": "f2d9c447b8b63972fd32f1a2c8d527b82b5f0024da45d136755a0ac12a80c60f",
+      "reviewed": true,
+      "fields": {
+        "summary": "CrossIRT studies transfer across model benchmark observations; S1-SHAP estimates local feature attribution from fixed coalitions of one decision."
+      }
+    }
+  }
+}

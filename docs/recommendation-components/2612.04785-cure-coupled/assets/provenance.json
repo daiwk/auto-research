@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 3",
+  "page": 4,
+  "caption": "Figure 3: Overview of Coupled User-Grouped Reinforcement Learning (CURE)…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    140,
+    55,
+    470,
+    162
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.04785v1#page=4",
+  "source_pdf_sha256": "f23f0eff1177d2b52c709852be758319933e6ff410fbc92937ccfb8c5568e03d",
+  "asset_sha256": "7f978f260c3d657e3afae742275ee3ab01ec7ebe8d49b419a13868b4fe27f4e4",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

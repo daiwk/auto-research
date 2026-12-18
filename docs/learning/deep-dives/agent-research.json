@@ -743,6 +743,22 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:shared-memory-world",
+          "position": "MemFolder 研究记忆检索和折叠的证据保真；共享 store 实验研究不同 Agent 可见性改变时的交互结果。二者不能用同一准确率解释。",
+          "tradeoff": "一个高记忆命中不保证两 Agent 协同成功。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "agent-research:frame-cache-replay",
+          "position": "Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。",
+          "tradeoff": "逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -874,6 +890,22 @@
           "papers": [
             "post-training:suffice",
             "agent-research:autocompact"
+          ]
+        },
+        {
+          "title": "Shared Memory：有效 world 与协作外部评分",
+          "body": "前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。 排除可能系统性偏置，全部排除取失败或取成功形成界。 3 launched、2 valid 协作，界为 [2/3,1]。",
+          "papers": [
+            "agent-research:shared-memory-world",
+            "agent-research:memfolder"
+          ]
+        },
+        {
+          "title": "Frames：按版本管理 Agent 的可共享前缀成本",
+          "body": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。 使用新 effort 即使字节相同也必须重新写入。",
+          "papers": [
+            "agent-research:frame-cache-replay",
+            "agent-research:cache-engineering"
           ]
         }
       ],
@@ -1047,9 +1079,29 @@
             "post-training:suffice",
             "agent-research:autocompact"
           ]
+        },
+        {
+          "id": "cross-closure-shared-memory-world",
+          "question": "与 MemFolder 的评估差异？ 如何用固定输入核对该差异？",
+          "answer": "前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。 排除可能系统性偏置，全部排除取失败或取成功形成界。",
+          "example": "一个高记忆命中不保证两 Agent 协同成功。 3 launched、2 valid 协作，界为 [2/3,1]。",
+          "papers": [
+            "agent-research:shared-memory-world",
+            "agent-research:memfolder"
+          ]
+        },
+        {
+          "id": "cross-closure-frame-cache-replay",
+          "question": "与 AKV 的缓存状态区别是什么？ 如何用固定输入核对该差异？",
+          "answer": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。",
+          "example": "逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。 使用新 effort 即使字节相同也必须重新写入。",
+          "papers": [
+            "agent-research:frame-cache-replay",
+            "agent-research:cache-engineering"
+          ]
         }
       ],
-      "updated": "2026-12-02",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "agent-research:cache-engineering",
         "agent-research:tokenworth",
@@ -1119,7 +1171,9 @@
         "agent-research:memlife",
         "agent-research:dualpm",
         "agent-research:memory-descendant",
-        "post-training:suffice"
+        "post-training:suffice",
+        "agent-research:shared-memory-world",
+        "agent-research:frame-cache-replay"
       ],
       "updates": [
         {
@@ -1401,6 +1455,30 @@
             "agent-research:autocompact": "386048334384abcc2c181378b6344a5ec65a822875b817a27c02c3f5ed375555"
           },
           "summary": "局部summary奖励不等于judge纠错或事实证明。CPU局部机制与review-only不作模型能力证据。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:shared-memory-world",
+            "agent-research:memfolder"
+          ],
+          "summary": "MemFolder 研究记忆检索和折叠的证据保真；共享 store 实验研究不同 Agent 可见性改变时的交互结果。二者不能用同一准确率解释。",
+          "source_revisions": {
+            "agent-research:shared-memory-world": "85ace519f1d3bb7814c64f6bc51a2b099b3330d51249aebd70a0c140dae85872",
+            "agent-research:memfolder": "d734549ed4d09f71761fbb06873671b0677c35cd80f31b200c16d77ec4e4b392"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:frame-cache-replay",
+            "agent-research:cache-engineering"
+          ],
+          "summary": "Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。",
+          "source_revisions": {
+            "agent-research:frame-cache-replay": "ccedf0148efe8a3274b3d49172179259625c2b6af0c72476b57d1624ba77393a",
+            "agent-research:cache-engineering": "ad57cfde13d4b4bbb9bb4c0b53a9d0689cb150e5c230648f3f5addb3dd77a5c3"
+          }
         }
       ]
     },
@@ -1550,6 +1628,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:tether-policy",
+          "position": "Compaction authorization 保护原请求与可信入口计数；Tether 累积标签并在同一状态评价抽象动作。两者处理不同授权信息。",
+          "tradeoff": "摘要压缩与写后标签传播分别核对。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1634,6 +1720,14 @@
           "papers": [
             "agent-research:fab-prover-verifier",
             "agent-research:critic"
+          ]
+        },
+        {
+          "title": "Tether：状态敏感的抽象策略语义",
+          "body": "Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 返回完全原状态，不修改资源或 taint。 拒绝 delete 时原标签仍在。",
+          "papers": [
+            "agent-research:tether-policy",
+            "agent-research:compaction-authorization"
           ]
         }
       ],
@@ -1739,6 +1833,16 @@
             "agent-research:fab-prover-verifier",
             "agent-research:critic"
           ]
+        },
+        {
+          "id": "cross-closure-tether-policy",
+          "question": "与 compaction authorization 的边界？ 如何用固定输入核对该差异？",
+          "answer": "Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 返回完全原状态，不修改资源或 taint。",
+          "example": "摘要压缩与写后标签传播分别核对。 拒绝 delete 时原标签仍在。",
+          "papers": [
+            "agent-research:tether-policy",
+            "agent-research:compaction-authorization"
+          ]
         }
       ],
       "updated": "2026-12-18",
@@ -1798,7 +1902,8 @@
         "agent-research:agent-kernel",
         "agent-research:cape",
         "agent-research:compaction-authorization",
-        "agent-research:fab-prover-verifier"
+        "agent-research:fab-prover-verifier",
+        "agent-research:tether-policy"
       ],
       "updates": [
         {
@@ -1997,6 +2102,18 @@
           "source_revisions": {
             "agent-research:fab-prover-verifier": "9b589c71d552e2220a4f7b28ceca5ce611d11c1fe5bee67da9715a613fdb6a67",
             "agent-research:critic": "1315b411313b3dc0c0fcd7c117961e86175716d435d67bba8c08a18e98eb2324"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:tether-policy",
+            "agent-research:compaction-authorization"
+          ],
+          "summary": "Compaction authorization 保护原请求与可信入口计数；Tether 累积标签并在同一状态评价抽象动作。两者处理不同授权信息。",
+          "source_revisions": {
+            "agent-research:tether-policy": "bc2b8b7e0b20077137f908c78b869cc8d8de27d3732b4348926cd9fcc91fad33",
+            "agent-research:compaction-authorization": "8e862328844a5879a00c8bbaa7c3ffa9cd8613849f9ec63fe4f8a71b983e2d59"
           }
         }
       ]
@@ -2592,6 +2709,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:stagegate-rsi",
+          "position": "ProofEvolve 用证据验证的 DAG 计算搜索前沿增益；StageGate 用重复、有界效应和两类指标监管候选晋级。",
+          "tradeoff": "一次符号证明通过不等于统计提升。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2966,6 +3091,14 @@
           "papers": [
             "agent-research:proofevolve",
             "agent-research:alphaevolve"
+          ]
+        },
+        {
+          "title": "StageGate-RSI：配对评测的六道晋级门",
+          "body": "ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 还需独立确认重复，确认均值过 G4/G5。 首次 .65、重复 .55 对 .60 baseline 均值无效应。",
+          "papers": [
+            "agent-research:stagegate-rsi",
+            "agent-research:proofevolve"
           ]
         }
       ],
@@ -3434,6 +3567,16 @@
             "agent-research:proofevolve",
             "agent-research:alphaevolve"
           ]
+        },
+        {
+          "id": "cross-closure-stagegate-rsi",
+          "question": "与 ProofEvolve 的验收差异？ 如何用固定输入核对该差异？",
+          "answer": "ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 还需独立确认重复，确认均值过 G4/G5。",
+          "example": "一次符号证明通过不等于统计提升。 首次 .65、重复 .55 对 .60 baseline 均值无效应。",
+          "papers": [
+            "agent-research:stagegate-rsi",
+            "agent-research:proofevolve"
+          ]
         }
       ],
       "updated": "2026-12-18",
@@ -3527,7 +3670,8 @@
         "agent-research:x-harness",
         "agent-research:mini-frontier-lab",
         "agent-research:peer-governance",
-        "agent-research:proofevolve"
+        "agent-research:proofevolve",
+        "agent-research:stagegate-rsi"
       ],
       "updates": [
         {
@@ -4172,6 +4316,18 @@
           "source_revisions": {
             "agent-research:proofevolve": "8195688c2f5aab7394be0c0f0e6efb884d737d9b55a46c84992d037705bac169",
             "agent-research:alphaevolve": "26aa215ad685d1a70d49041d3417204d5ba1049d98234341e9607f73abd8ac09"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:stagegate-rsi",
+            "agent-research:proofevolve"
+          ],
+          "summary": "ProofEvolve 用证据验证的 DAG 计算搜索前沿增益；StageGate 用重复、有界效应和两类指标监管候选晋级。",
+          "source_revisions": {
+            "agent-research:stagegate-rsi": "28e54b8e6bb2808b645ff4a6edf0393c9fbfcc5ad4d2e716795bfcbdf3f71f9c",
+            "agent-research:proofevolve": "8195688c2f5aab7394be0c0f0e6efb884d737d9b55a46c84992d037705bac169"
           }
         }
       ]
@@ -5121,6 +5277,38 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:bounded-judge-cmle",
+          "position": "RankCert 使用同时区间和弱裁判审计给比较部分序；CMLE 为单一失败率及 judge error 做受约束点估计。",
+          "tradeoff": "高似然点估计不等于显著排名。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "agent-research:dric-control",
+          "position": "Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。",
+          "tradeoff": "修改 question 前先检查约束版本。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "agent-research:shibboleth-metrics",
+          "position": "CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。",
+          "tradeoff": "两者均需隔离用于学习的观测和评价。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "agent-research:s1-logit-shap",
+          "position": "CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。",
+          "tradeoff": "不能用前者分数解释单题特征。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -5293,6 +5481,38 @@
           "papers": [
             "agent-research:creative-trace",
             "agent-research:ctxgap"
+          ]
+        },
+        {
+          "title": "CMLE：带裁判误差约束的评估估计",
+          "body": "CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 边际 q 同时依赖三参数，漏链式项会改变投影优化。 在内部点用中心有限差分对照三方向。",
+          "papers": [
+            "agent-research:bounded-judge-cmle",
+            "agent-research:rankcert"
+          ]
+        },
+        {
+          "title": "DRIC-Agent：固定评测条件下的数据修复",
+          "body": "Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 局部未执行旧失败可被假装已修复，原文要求重新评价。 complete=false 时即使候选失败集空也保留旧。",
+          "papers": [
+            "agent-research:dric-control",
+            "agent-research:scientific-dataset-curation"
+          ]
+        },
+        {
+          "title": "Shibboleth：外部遥测的被动区分性评估",
+          "body": "CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归一化分布的 TV 为 1。 组一只有 a、组二只有 b。",
+          "papers": [
+            "agent-research:shibboleth-metrics",
+            "agent-research:crossirt"
+          ]
+        },
+        {
+          "title": "S1-SHAP：概率饱和时的 logit-link 归因",
+          "body": "CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。 三个特征只有空/全和一个 singleton 时应报不足。",
+          "papers": [
+            "agent-research:s1-logit-shap",
+            "agent-research:crossirt"
           ]
         }
       ],
@@ -5518,6 +5738,46 @@
             "agent-research:creative-trace",
             "agent-research:ctxgap"
           ]
+        },
+        {
+          "id": "cross-closure-bounded-judge-cmle",
+          "question": "与 RankCert 的输出差异？ 如何用固定输入核对该差异？",
+          "answer": "CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 边际 q 同时依赖三参数，漏链式项会改变投影优化。",
+          "example": "高似然点估计不等于显著排名。 在内部点用中心有限差分对照三方向。",
+          "papers": [
+            "agent-research:bounded-judge-cmle",
+            "agent-research:rankcert"
+          ]
+        },
+        {
+          "id": "cross-closure-dric-control",
+          "question": "与 Scientific Dataset Curation 的侧重？ 如何用固定输入核对该差异？",
+          "answer": "Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 局部未执行旧失败可被假装已修复，原文要求重新评价。",
+          "example": "修改 question 前先检查约束版本。 complete=false 时即使候选失败集空也保留旧。",
+          "papers": [
+            "agent-research:dric-control",
+            "agent-research:scientific-dataset-curation"
+          ]
+        },
+        {
+          "id": "cross-closure-shibboleth-metrics",
+          "question": "与 CrossIRT 的数据对象？ 如何用固定输入核对该差异？",
+          "answer": "CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归一化分布的 TV 为 1。",
+          "example": "两者均需隔离用于学习的观测和评价。 组一只有 a、组二只有 b。",
+          "papers": [
+            "agent-research:shibboleth-metrics",
+            "agent-research:crossirt"
+          ]
+        },
+        {
+          "id": "cross-closure-s1-logit-shap",
+          "question": "与 CrossIRT 的观测粒度？ 如何用固定输入核对该差异？",
+          "answer": "CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。",
+          "example": "不能用前者分数解释单题特征。 三个特征只有空/全和一个 singleton 时应报不足。",
+          "papers": [
+            "agent-research:s1-logit-shap",
+            "agent-research:crossirt"
+          ]
         }
       ],
       "updated": "2026-12-18",
@@ -5582,7 +5842,11 @@
         "agent-research:branchcert",
         "agent-research:rankcert",
         "agent-research:crossirt",
-        "agent-research:creative-trace"
+        "agent-research:creative-trace",
+        "agent-research:bounded-judge-cmle",
+        "agent-research:dric-control",
+        "agent-research:shibboleth-metrics",
+        "agent-research:s1-logit-shap"
       ],
       "updates": [
         {
@@ -5919,6 +6183,54 @@
           "source_revisions": {
             "agent-research:creative-trace": "a9b9b52fd3c7dee9e710cdad76e9098c930aa8751bfaab41ae97b79c93057804",
             "agent-research:ctxgap": "ed66b5cd42504e543e7a2e43357d7d115de5a60da44bd7f6ee9adb9c733eeb99"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:bounded-judge-cmle",
+            "agent-research:rankcert"
+          ],
+          "summary": "RankCert 使用同时区间和弱裁判审计给比较部分序；CMLE 为单一失败率及 judge error 做受约束点估计。",
+          "source_revisions": {
+            "agent-research:bounded-judge-cmle": "934d902b73b7cea0b5cea86cf6ff3f98b48cfc8a38ee51c059a2102f4e3a3f18",
+            "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:dric-control",
+            "agent-research:scientific-dataset-curation"
+          ],
+          "summary": "Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。",
+          "source_revisions": {
+            "agent-research:dric-control": "c3b5bfffbfbba51022d35a2ae48030189bff39c6303352ec09cda3843e0eeabb",
+            "agent-research:scientific-dataset-curation": "e8364c36113aed810d752333242bb40247e0b83c840cd8b134b02bd339727cc1"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:shibboleth-metrics",
+            "agent-research:crossirt"
+          ],
+          "summary": "CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。",
+          "source_revisions": {
+            "agent-research:shibboleth-metrics": "d44ebc14e8f55e24c93506c6645d85ef853301dd021e91c0a116a264b3279abf",
+            "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:s1-logit-shap",
+            "agent-research:crossirt"
+          ],
+          "summary": "CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。",
+          "source_revisions": {
+            "agent-research:s1-logit-shap": "86123a7876918479106554777a54aedfa754c77e51c5af35521eba94799c3bb9",
+            "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029"
           }
         }
       ]

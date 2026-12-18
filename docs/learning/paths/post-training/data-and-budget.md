@@ -7,7 +7,7 @@ hide:
 
 # 数据与预算：下一份算力花在哪里
 
-[LLM 后训练](index.md) / 176 个问题 · 44 篇论文
+[LLM 后训练](index.md) / 180 个问题 · 45 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">176 个问题 · 44 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:feast" data-paper-title="FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/data-and-budget" data-search="FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning LLM 后训练 Zhejiang University 2026-11-25 只追逐当前高学习信号会形成反馈环：弱能力因过去分配不足而表现差，又因此拿不到新经验。FEAST将学习机会与计算分配分开：固定atomic unit保存历史，当前策略表示和学习趋势只改变簇归属；选中簇先保留独立预算，随后才在各簇内按reward方差逐轮晋级prompt。 完整实验成本过高，不复现（审查 DONE）；本地诊断明确使用随机向量和Bernoulli callback，不将它们称为LLM。L1 CPU预算调度组件，diagnostic only；不是LLM训练或能力提升证据。完整实验成本过高，不复现（审查 DONE）；不自动重试，不接Evolve。kmeans、regroup实际执行KMeans++/PCA/对角GMM-EM/BIC与最少2原子修复；FeastScheduler实现历史、欠额、终生未见容量、无放回选簇和稳定prompt循环；progressive_rollouts向调用方采样callback请求各轮reward，保留簇预算。  data-and-budget CPU机制组件 LLM 后训练 数据与预算：下一份算力花在哪里 为什么FEAST先预留簇预算，再在簇内追逐reward方差？ 弱能力当前方差低可能是长期分配不足的结果。正priority保持其被选机会；一旦选中，独立预算不能被其他簇的高方差prompt抢走。只做全局variance top-k会丢掉这层保护。 教学例：数学簇有大量高方差题，逻辑簇暂时全错。若两簇都被选，逻辑簇仍获得256条，而不是把其后续预算全部转给数学。 2026-11-26">
@@ -1829,6 +1829,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如候选列表出现方法名，不等于控制器已执行其完整GPU训练。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.04962">原论文</a> · <a href="../../../../post-training/2608.04962-specroll/">实现解读</a> · <a href="#qa-1e3ea16b91f9a1ba">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:in-context-shapley" data-paper-title="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/data-and-budget" data-search="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation LLM 后训练 Google 2026-07-24 样本作为示例可能改善或伤害近邻预测。作者以 one-shot 与 zero-shot loglik 差构建有向 kNN 图，近似多示例 Shapley。 完整实验成本过高，不复现（审查 DONE）。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 测量输入为有向邻接、固定 zero/one-shot likelihood；直接计算 e、δ、局部 z 与 OOK，零方差/无出边标记无定义。模型评分及仲裁另属完整实验。  一阶 ICL Shapley data-and-budget LLM 后训练 数据与预算：下一份算力花在哪里 有向入边与出边分别测什么？ 入边测谁影响我，出边测我影响谁。 A 是 B 的近邻，不保证 B 是 A 的近邻。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 数据与预算：下一份算力花在哪里</a></p>
+<span id="paper-post-training-in-context-shapley-ef6cc599" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9217af1acce93dd7">有向入边与出边分别测什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ain-context-shapley">First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>入边测谁影响我，出边测我影响谁。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A 是 B 的近邻，不保证 B 是 A 的近邻。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.22766v1">原论文</a> · <a href="../../../../post-training/2607.22766-in-context-shapley/">实现解读</a> · <a href="#qa-9217af1acce93dd7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:in-context-shapley" data-paper-title="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/data-and-budget" data-search="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation LLM 后训练 Google 2026-07-24 样本作为示例可能改善或伤害近邻预测。作者以 one-shot 与 zero-shot loglik 差构建有向 kNN 图，近似多示例 Shapley。 完整实验成本过高，不复现（审查 DONE）。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 测量输入为有向邻接、固定 zero/one-shot likelihood；直接计算 e、δ、局部 z 与 OOK，零方差/无出边标记无定义。模型评分及仲裁另属完整实验。  一阶 ICL Shapley data-and-budget LLM 后训练 数据与预算：下一份算力花在哪里 一阶为何计算少？ 每个目标只需一个基准和 k 个单示例预测，不枚举 2^k 组合。 k=15 时为 16 次前向。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 数据与预算：下一份算力花在哪里</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a743065a5f26075a">一阶为何计算少？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ain-context-shapley">First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个目标只需一个基准和 k 个单示例预测，不枚举 2^k 组合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>k=15 时为 16 次前向。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.22766v1">原论文</a> · <a href="../../../../post-training/2607.22766-in-context-shapley/">实现解读</a> · <a href="#qa-a743065a5f26075a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:in-context-shapley" data-paper-title="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/data-and-budget" data-search="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation LLM 后训练 Google 2026-07-24 样本作为示例可能改善或伤害近邻预测。作者以 one-shot 与 zero-shot loglik 差构建有向 kNN 图，近似多示例 Shapley。 完整实验成本过高，不复现（审查 DONE）。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 测量输入为有向邻接、固定 zero/one-shot likelihood；直接计算 e、δ、局部 z 与 OOK，零方差/无出边标记无定义。模型评分及仲裁另属完整实验。  一阶 ICL Shapley data-and-budget LLM 后训练 数据与预算：下一份算力花在哪里 与 FEAST 的预算对象差异？ FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 罕见 OOK 高的数据未必应移除。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 数据与预算：下一份算力花在哪里</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f02be3e50a4c18b8">与 FEAST 的预算对象差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ain-context-shapley">First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>FEAST 分配当前训练采样；影响图筛查已存在样本贡献。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>罕见 OOK 高的数据未必应移除。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.22766v1">原论文</a> · <a href="../../../../post-training/2607.22766-in-context-shapley/">实现解读</a> · <a href="#qa-f02be3e50a4c18b8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:in-context-shapley" data-paper-title="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/data-and-budget" data-search="First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation LLM 后训练 Google 2026-07-24 样本作为示例可能改善或伤害近邻预测。作者以 one-shot 与 zero-shot loglik 差构建有向 kNN 图，近似多示例 Shapley。 完整实验成本过高，不复现（审查 DONE）。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。CPU L1，一阶 ICL Shapley：有向样本影响图的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 测量输入为有向邻接、固定 zero/one-shot likelihood；直接计算 e、δ、局部 z 与 OOK，零方差/无出边标记无定义。模型评分及仲裁另属完整实验。  一阶 ICL Shapley data-and-budget LLM 后训练 数据与预算：下一份算力花在哪里 无出边的 δ 可设为零吗？ 原文定义无出边为 undefined。强行设零会虚构中性贡献。 入度 2 出度 0，OOK=1 且 δ=NaN。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 数据与预算：下一份算力花在哪里</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-cf87bf4ebcfaf395">无出边的 δ 可设为零吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Ain-context-shapley">First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文定义无出边为 undefined。强行设零会虚构中性贡献。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>入度 2 出度 0，OOK=1 且 δ=NaN。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2607.22766v1">原论文</a> · <a href="../../../../post-training/2607.22766-in-context-shapley/">实现解读</a> · <a href="#qa-cf87bf4ebcfaf395">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:coba-rl" data-paper-title="CoBA-RL" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/data-and-budget" data-search="CoBA-RL LLM 后训练 Zhejiang University 2026-06-21 普通 RLVR 可能只重新分配 base model 已有轨迹的概率，提升 pass@1 却不扩展高采样 pass@k 所反映的能力边界。该方法先用多次采样估计边界，在边界附近/之外注入教师推理，再用 RL 巩固。 定位当前能力边界，对边界附近样本提供教师引导，再用 RL 固化新增推理模式。实现了边界状态、难度课程、真实教师触发、自由生成 RL、pass@k/教师缓存与成本曲线；本地 teacher 只有 0.5B，且最高只统计 pass@8，没有运行论文规模 pass@256 或同规模学生，因此不能宣称复现论文中的能力边界增量。本地算术 suite 带可复现难度；训练器维护动态 curriculum boundary、采样边界样本，无正确 rollout 时调用固定 revision 的真实 causal-LM teacher，并把教师 completion 以小权重 SFT 项注入 sequence RL。  能力边界课程 LLM 后训练 数据与预算：下一份算力花在哪里 CoBA-RL为什么用pass@k探测边界再注入教师？ pass@1提高可能只是已有正确路径更常见，高采样覆盖帮助识别尚难达到的题。边界附近教师引导提供新路线，再用RL巩固，目标是兼顾利用与扩展。 例如原来偶尔会的题更稳定，与原来反复采样都不会的题学会，是不同变化。 2026-10-27">

@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-12-09 · 74 篇主题资料 / 26 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-18 · 76 篇主题资料 / 28 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -51,6 +51,8 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md) · [原始来源](https://arxiv.org/abs/2612.04323v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 对已有SGD样本更新执行真实score梯度的S/W分解，保留独立readout与空类边界。 | RSC修正behavior下learner score均值并带reverse-KL，是要执行的梯度估计器；TSD对已有update的行为变化作S/W归因。奖励中心化不能替代RSC的分布score中心，也不能消掉TSD的W。 |
 | [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../../post-training/2604.25907-commitment-tuning/README.md) · [原始来源](https://arxiv.org/abs/2604.25907v3)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | GARL 用规范答案概率构造去一基线，在推理轨迹梯度之外保留条件答案路径项。参数 q 调整边缘成功率较低的训练样本相对权重。 | 经典 RLOO 中基线作用于完整回答的 KL 整形奖励。两者都用已有样本构造去一均值，但对轨迹与答案的拆分不同。本地 CPU 核不能比较两种训练方式的最终能力。 |
 | [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../../post-training/2612.10086-self-training-efficiency/README.md) · [原始来源](https://arxiv.org/abs/2612.10086v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、同主题比较与边界 | 静态库以 A 半推断难度、B 半估计奖励方差每生成 token，识别题数与 token 成本口径差异。 | DAPO 训练时动态剔除零方差组并按保留 token 求损失。分半估计在生成后衡量生成成本，读数不能替代训练更新。 |
+| [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](../../../post-training/2611.39202-cfa-anchors/README.md) · [原始来源](https://arxiv.org/abs/2611.39202v1)<br>章节：同主题比较与边界 | Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。 | 两个项可单独计算，不能混作同一效应。 |
+| [Selective Transfer of RL Updates for Visual Reasoning](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [原始来源](https://arxiv.org/abs/2610.08659v1)<br>章节：同主题比较与边界 | Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。 | 无需 recipient 梯度训练。 |
 
 </div>
 
@@ -181,6 +183,18 @@ TSD把行为概率的一阶变化分成奖励类间差距乘梯度迁移与类�
 DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本文先在固定历史记录中独立分半，再在通过率相同的难度箱内将 B 半样本方差均值除以输出 token 均值。两者的 token 分母涵盖不同步骤。离线观察可提示题数预算与生成预算不一致，但训练结果还要单独验证。
 
 对照来源：[self-training-efficiency](../../../post-training/2612.10086-self-training-efficiency/README.md) · [dapo](../../../post-training/2503.14476-dapo/README.md)
+
+### CFA：内容无关锚点上的分布保持
+
+CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。 将 [.8,.2] 对调，非零损失。
+
+对照来源：[cfa-anchors](../../../post-training/2611.39202-cfa-anchors/README.md) · [commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md)
+
+### Selective RL Transfer：隔离与选取谱更新
+
+前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。 两路 β 相同，结果之差应为 αΓ。
+
+对照来源：[selective-rl-transfer](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -406,9 +420,37 @@ DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本�
 
     对照来源：[self-training-efficiency](../../../post-training/2612.10086-self-training-efficiency/README.md) · [dapo](../../../post-training/2503.14476-dapo/README.md)
 
+### CFA 与 commitment tuning 的目标？ 如何用固定输入核对该差异？ {#cross-cross-closure-cfa-anchors}
+
+??? note "展开答案与例子"
+
+    **答案：** CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。
+
+    **教学例子：** 两个项可单独计算，不能混作同一效应。 将 [.8,.2] 对调，非零损失。
+
+    对照来源：[cfa-anchors](../../../post-training/2611.39202-cfa-anchors/README.md) · [commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md)
+
+### 与 Trait Selection Decomposition 的输入差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-selective-rl-transfer}
+
+??? note "展开答案与例子"
+
+    **答案：** 前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。
+
+    **教学例子：** 无需 recipient 梯度训练。 两路 β 相同，结果之差应为 αΓ。
+
+    对照来源：[selective-rl-transfer](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。
+
+涉及：[selective-rl-transfer](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
+
+**2026-12-18** · Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。
+
+涉及：[cfa-anchors](../../../post-training/2611.39202-cfa-anchors/README.md) · [commitment-tuning](../../../post-training/2604.25907-commitment-tuning/README.md)
 
 **2026-12-09** · 用 Google 的 8/8 分半分析补入生成 token 成本维度，与 DAPO 的训练损失 token 归一及动态筛组区分。
 
@@ -494,7 +536,7 @@ DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本�
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 74 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 76 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -572,6 +614,8 @@ DAPO 用非零方差组更新策略，训练损失按保留 token 汇总。本�
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
 - [How Fast Should a Model Commit to Supervision? Training Reasoning Models on the JQ Loss Continuum](../../../post-training/2604.25907-commitment-tuning/README.md)
 - [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../../post-training/2612.10086-self-training-efficiency/README.md)
+- [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](../../../post-training/2611.39202-cfa-anchors/README.md)
+- [Selective Transfer of RL Updates for Visual Reasoning](../../../post-training/2610.08659-selective-rl-transfer/README.md)
 
 </details>
 

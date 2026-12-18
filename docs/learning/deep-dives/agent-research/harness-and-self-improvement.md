@@ -7,7 +7,7 @@ hide:
 
 # 自改进先标对象：答案、经验、接口与系统版本
 
-[Agent](../index.md) · 更新 2026-12-18 · 90 篇主题资料 / 53 篇重点对照
+[Agent](../index.md) · 更新 2026-12-18 · 91 篇主题资料 / 54 篇重点对照
 
 Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens 检查局部流程改动，Agent S4 演化接口仓库，RSIFlow 选择干预层，AgentX 把候选送到有护栏的生产闭环。多跑几轮不是共同算法，持久状态与接纳规则才决定在改什么。 CROP离线改系统提示并显式惩罚输出成本；EvalAlloc不替候选修代码，而是分配SEARCH评测预算、固定参照估计fitness并组织最终配对确认。
 
@@ -78,6 +78,7 @@ Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens �
 | [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../../agent-research/mini-frontier-lab/README.md) · [原始来源](https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 用固定预算和按任务/硬件校准的前沿评价既有 Agent；用跨阶段 checkpoint 和笔记交接观察误差传播。 | 跨阶段保留实验依赖，但提高全链路资源要求。RSI-Dojo 则选择可执行、可区分的训练环境，让 Agent 权重内化后训练工作。 |
 | [AI Agents Can Self-Govern](../../../agent-research/2612.07908-peer-governance/README.md) · [原始来源](https://arxiv.org/abs/2612.07908v1)<br>章节：背景与主要改动、核心规则、固定陪审团的计票、同主题比较 | 把共享库个案分给固定陪审团，普通提案与关键词规则各有明确通过门槛和期限。 | Agent Gym 将可复用规则的批准交给领域专家，再由纠错层执行。陪审机制只裁决当前提案，票数合同的正确性不说明证据或判断可靠。 |
 | [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](../../../agent-research/2608.26334-proofevolve/README.md) · [原始来源](https://arxiv.org/abs/2608.26334v1)<br>章节：同主题比较与边界 | ProofEvolve 让 kernel 认证的部分 AND-OR 证明结构成为可积累的搜索状态。 | AlphaEvolve 用外部可执行目标评程序，ProofEvolve 的闭合度与 schema 合并依赖独立可信符号核。 |
+| [StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery](../../../agent-research/2612.06134-stagegate-rsi/README.md) · [原始来源](https://arxiv.org/abs/2612.06134v1)<br>章节：同主题比较与边界 | ProofEvolve 用证据验证的 DAG 计算搜索前沿增益；StageGate 用重复、有界效应和两类指标监管候选晋级。 | 一次符号证明通过不等于统计提升。 |
 
 </div>
 
@@ -352,6 +353,12 @@ Agent Gym 把条件规则的数据核验和人工准入放在纠错层更新之�
 前沿增益解决当前目标先尝试哪条义务；schema 库解决后续目标继承哪段 kernel 已核知识。二者共同组成论文的持续搜索体系。本地闭合度只覆盖第一类调度所需分数。
 
 对照来源：[proofevolve](../../../agent-research/2608.26334-proofevolve/README.md) · [alphaevolve](../../../agent-research/2506.13131-alphaevolve/README.md)
+
+### StageGate-RSI：配对评测的六道晋级门
+
+ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 还需独立确认重复，确认均值过 G4/G5。 首次 .65、重复 .55 对 .60 baseline 均值无效应。
+
+对照来源：[stagegate-rsi](../../../agent-research/2612.06134-stagegate-rsi/README.md) · [proofevolve](../../../agent-research/2608.26334-proofevolve/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -817,9 +824,23 @@ Agent Gym 把条件规则的数据核验和人工准入放在纠错层更新之�
 
     对照来源：[proofevolve](../../../agent-research/2608.26334-proofevolve/README.md) · [alphaevolve](../../../agent-research/2506.13131-alphaevolve/README.md)
 
+### 与 ProofEvolve 的验收差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-stagegate-rsi}
+
+??? note "展开答案与例子"
+
+    **答案：** ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 还需独立确认重复，确认均值过 G4/G5。
+
+    **教学例子：** 一次符号证明通过不等于统计提升。 首次 .65、重复 .55 对 .60 baseline 均值无效应。
+
+    对照来源：[stagegate-rsi](../../../agent-research/2612.06134-stagegate-rsi/README.md) · [proofevolve](../../../agent-research/2608.26334-proofevolve/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · ProofEvolve 用证据验证的 DAG 计算搜索前沿增益；StageGate 用重复、有界效应和两类指标监管候选晋级。
+
+涉及：[stagegate-rsi](../../../agent-research/2612.06134-stagegate-rsi/README.md) · [proofevolve](../../../agent-research/2608.26334-proofevolve/README.md)
 
 **2026-12-18** · 纳入形式证明的 AND-OR 进度与跨题 schema 继承边界。
 
@@ -1001,7 +1022,7 @@ Agent Gym 把条件规则的数据核验和人工准入放在纠错层更新之�
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 90 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 91 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -1095,6 +1116,7 @@ Agent Gym 把条件规则的数据核验和人工准入放在纠错层更新之�
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../../agent-research/mini-frontier-lab/README.md)
 - [AI Agents Can Self-Govern](../../../agent-research/2612.07908-peer-governance/README.md)
 - [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](../../../agent-research/2608.26334-proofevolve/README.md)
+- [StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery](../../../agent-research/2612.06134-stagegate-rsi/README.md)
 
 </details>
 

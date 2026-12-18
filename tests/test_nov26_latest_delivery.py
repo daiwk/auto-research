@@ -83,7 +83,7 @@ def test_metadata_and_current_bulletin_are_recall_not_selected_backlog():
     assert coverage["first_releases_in_requested_window"]==0
     assert coverage["announcement_dates_observed"]==["2026-11-26"]
     assert coverage["all_sources_exhaustive"] is coverage["watermark_advanced"] is False
-    assert load(ROOT/"docs/paper-discovery-watermark.json")["review_watermark"]=="2026-11-15"
+    assert load(ROOT/"docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")["review_watermark"]=="2026-11-15"
 
 
 def test_google_meta_priority_preserves_source_identity_and_date_limits():

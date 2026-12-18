@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 4,
+  "caption": "Figure 1: Audit and explanation pipeline, illustrated on a clinical triage example. Each input (1) is perturbed or…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    66,
+    72,
+    547,
+    251
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.12521v2#page=4",
+  "source_pdf_sha256": "a3a2a3be0d894b8ec95fe532e842f93b7e4469585af701a59b53dee0bb76a1be",
+  "asset_sha256": "586c83720fa92547b5fff4356dd3366e7b7a7c762d16ddec4045655029378805",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

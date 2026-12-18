@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 3,
+  "caption": "Figure 1: The DCDN cross operator. The reciprocal term augments the multiplicative crossing within the cross block.…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    133,
+    400,
+    478,
+    562
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.27514v1#page=3",
+  "source_pdf_sha256": "e4a5d8edc6b0efa5a31a621fc36a5ce557d9ed16036e350061a002cc2d31ed4d",
+  "asset_sha256": "9c76979ef8d69b228e8b2ba9c30755d6d9c4c5641481cd79cf8c0e2be9da228b",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

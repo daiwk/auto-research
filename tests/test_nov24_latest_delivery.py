@@ -80,7 +80,7 @@ def test_recent_metadata_is_not_a_qualified_paper_or_backlog_count():
     assert coverage["first_releases_in_requested_window"]==0
     assert coverage["announcement_dates_observed"]==["2026-11-23"]
     assert coverage["watermark_advanced"] is coverage["all_sources_exhaustive"] is False
-    assert load(ROOT/"docs/paper-discovery-watermark.json")["review_watermark"]=="2026-11-15"
+    assert load(ROOT/"docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")["review_watermark"]=="2026-11-15"
 
 
 def test_google_priority_byline_dates_and_production_evidence():

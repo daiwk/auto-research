@@ -7,7 +7,7 @@ hide:
 
 # 生成式召回与推理推荐
 
-[搜广推](index.md) / 280 个问题 · 70 篇论文
+[搜广推](index.md) / 284 个问题 · 71 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">280 个问题 · 70 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">284 个问题 · 71 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:music-onemodel" data-paper-title="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music 搜广推与 LLM 应用 NetEase Cloud Music 2026-12-10 网易云音乐使用同一 4B 模型处理 Main Search 短词和 MusicMind 自然语言请求。完成输出协议、输入特征和音乐领域微调后，作者用真实检索与消费反馈优化生成的多路径扩展字段。词元掩码只给扩展位置策略和 KL 项，SFT 核心字段的规范化结果则作为组奖励的护栏，抑制通过改写原意图取得的高奖励。 完整训练和生产对照成本过高，不复现（审查 DONE）。本地 CPU L1 在给定检索集合与词元得分上核算奖励、组优势和字段隔离损失。完整训练和生产对照成本过高，不复现（审查 DONE）。retrieval_reward 接收已规范化的核心与扩展属性对、前五条路径的已检索集合、消费计数、冻结 SFT 的基础集合和核心一致标志。结构不合法或检索并集为空时返回空值，由 valid_group_advantages 排除。expansion_objective 读取给定的新旧策略比、逐词元 KL 和扩展掩码。掩码无活跃词元时，本地接口返回 0。奖励、归一化和掩码由各自输入定义；  generative-retrieval-reasoning query-understanding 搜广推 生成式召回与推理推荐 为什么同一个查询需要消费集合与基础检索集合？ 消费集合给正向反馈，基础集合衡量扩展是否只返回已有候选。两种信号可作用于同一首歌。 原查询已经能搜到一首会被听的歌，扩展重复返回它仍有消费权重，同时也承担重合惩罚。 2026-12-14">
@@ -133,6 +133,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：正例余弦 1、负例 0，温度从 1 降到 0.5 时，对比项由 log(1+exp(-1)) 变为 log(1+exp(-2))，RPA 仍是 log(1+exp(-1))。</p>
 <p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.12974v1">原论文</a> · <a href="../../../../recommendation-components/2612.12974-gram-rr/">实现解读</a> · <a href="#qa-37eb654626db4700">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:bad-backtrack" data-paper-title="BAD: Backtracking Autoregressive Decoding in Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="BAD: Backtracking Autoregressive Decoding in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-04 生成式推荐的语义 ID 错在高层前缀时，前向解码难以补救。BAD 训练一个冻结主模型上的回退头，再用解析平稳分布改分。 完整实验成本过高，不复现（审查 DONE）。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。输入合法子节点上归一化的 p 与严格正 q；检查平稳方程、质量守恒及反例排序。没有学习回退头、构造语义 ID 或运行 beam search。  BAD generative-retrieval-reasoning 搜广推 生成式召回与推理推荐 为什么不是一次拒绝采样？ BAD 采用父子马尔可夫链的长期质量，不是接受后立即终止的链。 p/q 给持续停留的子节点更大质量。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<span id="paper-recommendation-bad-backtrack-4071bd48" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3f4b3ec6ddd49936">为什么不是一次拒绝采样？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Abad-backtrack">BAD: Backtracking Autoregressive Decoding in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>BAD 采用父子马尔可夫链的长期质量，不是接受后立即终止的链。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>p/q 给持续停留的子节点更大质量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07775v1">原论文</a> · <a href="../../../../recommendation-components/2612.07775-bad-backtrack/">实现解读</a> · <a href="#qa-3f4b3ec6ddd49936">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:bad-backtrack" data-paper-title="BAD: Backtracking Autoregressive Decoding in Generative Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="BAD: Backtracking Autoregressive Decoding in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-04 生成式推荐的语义 ID 错在高层前缀时，前向解码难以补救。BAD 训练一个冻结主模型上的回退头，再用解析平稳分布改分。 完整实验成本过高，不复现（审查 DONE）。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。输入合法子节点上归一化的 p 与严格正 q；检查平稳方程、质量守恒及反例排序。没有学习回退头、构造语义 ID 或运行 beam search。  BAD generative-retrieval-reasoning 搜广推 生成式召回与推理推荐 q 为零能直接相除吗？ 不能；唯一平稳解的推导要求正返回概率。本地显式拒绝零。 q=0 的子节点会吸收，原链条件失效。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-37944b0495ebc8e7">q 为零能直接相除吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Abad-backtrack">BAD: Backtracking Autoregressive Decoding in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能；唯一平稳解的推导要求正返回概率。本地显式拒绝零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>q=0 的子节点会吸收，原链条件失效。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07775v1">原论文</a> · <a href="../../../../recommendation-components/2612.07775-bad-backtrack/">实现解读</a> · <a href="#qa-37944b0495ebc8e7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:bad-backtrack" data-paper-title="BAD: Backtracking Autoregressive Decoding in Generative Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="BAD: Backtracking Autoregressive Decoding in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-04 生成式推荐的语义 ID 错在高层前缀时，前向解码难以补救。BAD 训练一个冻结主模型上的回退头，再用解析平稳分布改分。 完整实验成本过高，不复现（审查 DONE）。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。输入合法子节点上归一化的 p 与严格正 q；检查平稳方程、质量守恒及反例排序。没有学习回退头、构造语义 ID 或运行 beam search。  BAD generative-retrieval-reasoning 搜广推 生成式召回与推理推荐 BAD 与 GRAM-RR 改哪里？ 前者改生成路径分数，后者改意图监督下的检索表示。 同一训练好的推荐器可先保持表示再加 BAD。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-bf3369c78216b4e7">BAD 与 GRAM-RR 改哪里？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Abad-backtrack">BAD: Backtracking Autoregressive Decoding in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前者改生成路径分数，后者改意图监督下的检索表示。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一训练好的推荐器可先保持表示再加 BAD。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07775v1">原论文</a> · <a href="../../../../recommendation-components/2612.07775-bad-backtrack/">实现解读</a> · <a href="#qa-bf3369c78216b4e7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:bad-backtrack" data-paper-title="BAD: Backtracking Autoregressive Decoding in Generative Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="BAD: Backtracking Autoregressive Decoding in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-04 生成式推荐的语义 ID 错在高层前缀时，前向解码难以补救。BAD 训练一个冻结主模型上的回退头，再用解析平稳分布改分。 完整实验成本过高，不复现（审查 DONE）。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。CPU L1，BAD：用平稳分布替代显式回退的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。输入合法子节点上归一化的 p 与严格正 q；检查平稳方程、质量守恒及反例排序。没有学习回退头、构造语义 ID 或运行 beam search。  BAD generative-retrieval-reasoning 搜广推 生成式召回与推理推荐 如何独立核对闭式解？ 构造父子转移矩阵并检查 πP=π，保留父节点质量。 两子节点 p=.7/.3、q=.8/.1，第二项反超。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 生成式召回与推理推荐</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f0e074c69eaabdb3">如何独立核对闭式解？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Abad-backtrack">BAD: Backtracking Autoregressive Decoding in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>构造父子转移矩阵并检查 πP=π，保留父节点质量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两子节点 p=.7/.3、q=.8/.1，第二项反超。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.07775v1">原论文</a> · <a href="../../../../recommendation-components/2612.07775-bad-backtrack/">实现解读</a> · <a href="#qa-f0e074c69eaabdb3">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:mt-star" data-paper-title="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/generative-retrieval-reasoning" data-search="MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services 搜广推与 LLM 应用 Meituan 2026-11-27 本地生活商品能否推荐与当前时间、位置及服务半径相关，语义相近不保证可以履约。MT-STAR先构建时空语义ID和课程训练，再用BGPO处理生成树上负路径：路径级信用影响整条序列，token级信用只归给首次离开合法正前缀的位置，地理损失约束远距离负候选。 完整实验成本过高，不复现（审查DONE）。诊断用共享因果prefix-logit参数，使相同前缀有相同策略分布，再实际反向，不把每条路径的独立自由数值冒充同一个actor。L1 CPU机制组件；不是完整模型能力复现，不进入Evolve晋级。positive_prefixes/first_divergences建立合法前缀和首个错误选择；preference_credits只用旧策略得到detached信用；bgpo_loss执行clipped ratio、正NLL与GA。诊断用共享因果prefix-logit参数，使相同前缀有相同策略分布，再实际反向，不把每条路径的独立自由数值冒充同一个actor。  生成、排序与冷启动 生成式推荐 搜广推 生成式召回与推理推荐 为什么本地生活生成推荐还需要地理约束？ 语义ID相近的商户可能超出用户当前履约范围。MT-STAR同时建模语义和时空信息，并以地理负项约束不合适候选；不能只靠语义相似度保证服务可达。 教学例：两家相同菜系餐厅相距很远，远处餐厅语义匹配但可能不能配送。 2026-12-01">

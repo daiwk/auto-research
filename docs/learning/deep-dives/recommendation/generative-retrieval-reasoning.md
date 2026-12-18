@@ -7,7 +7,7 @@ hide:
 
 # 生成一个物品，先后跨过码本、模型分布与合法目录三道关
 
-[搜广推](../index.md) · 更新 2026-12-14 · 70 篇主题资料 / 15 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 71 篇主题资料 / 16 篇重点对照
 
 TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补回条件稠密向量，PLUM把已有LLM通过继续预训练接到行为/SID空间。STATIC不改表示而改变合法解码的执行方式，Reward Guided Decoding则在既有支持上倾斜业务偏好。先定位改变的是哪一关，再判断它能否找回漏掉的物品。 PinGER再把历史输入与SID监督拆开，并将前缀多样化选择、分层DPO和合法目录分别治理。
 
@@ -40,6 +40,7 @@ TIGER把物品变成层次码并学习下一码序列，COBRA在稀疏码后补�
 | [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md) · [原始来源](https://arxiv.org/abs/2611.36946v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 生成式本地生活检索用路径/首分叉两级偏好信用，结合clipped PPO、正样本NLL与地理有效性约束；本地只做BGPO旧策略信用和真实CPU loss反向。 | 仅CPU机制边界；完整实验高成本不复现，不以不同协议数字排名能力。 |
 | [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../../recommendation-components/2612.12974-gram-rr/README.md) · [原始来源](https://arxiv.org/abs/2612.12974v1)<br>章节：背景与主要改动、核心公式与负例合同、论文离线与线上效果、同主题比较与边界 | GRAM-RR 从同一请求的多个点击监督类别锚定状态，检索逐目标对齐和排序复用分支向量。 | EGR 以共享编码器联合学习原生向量和下一商品预测。GRAM-RR 要处理全目录分支重叠及训练、在线分支来源的不同；RPA 诊断只覆盖检索目标。 |
 | [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [原始来源](https://arxiv.org/abs/2612.16518v1)<br>章节：同主题比较与边界 | OneModel 将路径的去重命中、复制惩罚、核心漂移和扩展掩码结合进字段隔离目标。 | GRAM-RR 优化意图和商品向量。OneModel 优化结构化输出字段及其对检索行为的影响。 |
+| [BAD: Backtracking Autoregressive Decoding in Generative Recommendation](../../../recommendation-components/2612.07775-bad-backtrack/README.md) · [原始来源](https://arxiv.org/abs/2612.07775v1)<br>章节：同主题比较与边界 | GRAM-RR 在检索表示训练中对齐意图 rationale 与点击/负例；BAD 改变生成 ID 解码时每个前缀的子节点分数。 | 同一训练好的推荐器可先保持表示再加 BAD。 |
 
 </div>
 
@@ -110,6 +111,12 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 类别锚定的连续向量可以直接给商品打分，适合嵌入空间检索。生成路径则可依据曲库返回和消费并集反馈来优化，同时保持核心字段的评估边界。两套生产实验与这两个局部损失的范围不同。
 
 对照来源：[music-onemodel](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
+
+### BAD：用平稳分布替代显式回退
+
+前者改生成路径分数，后者改意图监督下的检索表示。 构造父子转移矩阵并检查 πP=π，保留父节点质量。 两子节点 p=.7/.3、q=.8/.1，第二项反超。
+
+对照来源：[bad-backtrack](../../../recommendation-components/2612.07775-bad-backtrack/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -235,9 +242,23 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 
     对照来源：[music-onemodel](../../../recommendation-components/2612.16518-music-onemodel/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
 
+### BAD 与 GRAM-RR 改哪里？ 如何用固定输入核对该差异？ {#cross-cross-closure-bad-backtrack}
+
+??? note "展开答案与例子"
+
+    **答案：** 前者改生成路径分数，后者改意图监督下的检索表示。 构造父子转移矩阵并检查 πP=π，保留父节点质量。
+
+    **教学例子：** 同一训练好的推荐器可先保持表示再加 BAD。 两子节点 p=.7/.3、q=.8/.1，第二项反超。
+
+    对照来源：[bad-backtrack](../../../recommendation-components/2612.07775-bad-backtrack/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · GRAM-RR 在检索表示训练中对齐意图 rationale 与点击/负例；BAD 改变生成 ID 解码时每个前缀的子节点分数。
+
+涉及：[bad-backtrack](../../../recommendation-components/2612.07775-bad-backtrack/README.md) · [gram-rr](../../../recommendation-components/2612.12974-gram-rr/README.md)
 
 **2026-12-14** · 增加查询扩展字段的检索反馈，与连续意图向量对齐比较。
 
@@ -279,7 +300,7 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 
 覆盖 60 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 70 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 71 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -353,6 +374,7 @@ EGR 联合学习商品向量和下一商品预测，在 Snap DPA 的验证范围
 - [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan&#x27;s Local-Life Services](../../../recommendation-components/2611.36946-mt-star/README.md)
 - [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../../recommendation-components/2612.12974-gram-rr/README.md)
 - [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../../recommendation-components/2612.16518-music-onemodel/README.md)
+- [BAD: Backtracking Autoregressive Decoding in Generative Recommendation](../../../recommendation-components/2612.07775-bad-backtrack/README.md)
 
 </details>
 

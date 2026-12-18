@@ -1,0 +1,1255 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "post-training:flex-failure": {
+      "questions": [
+        {
+          "id": "flex-failure-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何用两次同模型预测？",
+          "answer": "外推隔离上下文造成的分布变化。",
+          "example": "同一 token 在失败历史下分数变高，可向反方向移动。"
+        },
+        {
+          "id": "flex-failure-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "λ=0 对应什么？",
+          "answer": "普通方向恢复 clean logits，仍可保留 plausibility mask。",
+          "example": "[3,2] 经过 λ=0 保持 [3,2]。"
+        },
+        {
+          "id": "flex-failure-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "FLEx 与 React-OPSD 的更新时间？",
+          "answer": "FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。",
+          "example": "失败 token 不要求更新 FLEx 权重。"
+        },
+        {
+          "id": "flex-failure-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "反向外推仍使用哪路门槛？",
+          "answer": "clean logits。使用失败路门槛会允许原本极不可信 token。",
+          "example": "clean=-20、failed=100 的 token 仍可能被屏蔽。"
+        }
+      ]
+    },
+    "recommendation:ari-reverse": {
+      "questions": [
+        {
+          "id": "ari-reverse-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么长尾历史也能命中？",
+          "answer": "第一跳按嵌入找最近 seed，历史 ID 不必在 seed 表中。",
+          "example": "新观看与旧 seed 相似度 0.9，即可路由。"
+        },
+        {
+          "id": "ari-reverse-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "重复 seed 权重如何合并？",
+          "answer": "同一 seed 取历史相似度最大，再与 seed 到直播的相似度相乘。",
+          "example": "历史相似 0.7 和 0.9，候选相似 0.8，分数 0.72。"
+        },
+        {
+          "id": "ari-reverse-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "ARI 与 LSER 缓存哪一侧？",
+          "answer": "ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。",
+          "example": "开播更新影响 ARI；用户新会话影响 LSER。"
+        },
+        {
+          "id": "ari-reverse-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么本地检索必须过滤结束直播？",
+          "answer": "相似度正确也无法保证候选还在播，结束身份需由调用者提供。",
+          "example": "排名第一的结束直播被删除，下一项晋升。"
+        }
+      ]
+    },
+    "post-training:in-context-shapley": {
+      "questions": [
+        {
+          "id": "in-context-shapley-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "有向入边与出边分别测什么？",
+          "answer": "入边测谁影响我，出边测我影响谁。",
+          "example": "A 是 B 的近邻，不保证 B 是 A 的近邻。"
+        },
+        {
+          "id": "in-context-shapley-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "一阶为何计算少？",
+          "answer": "每个目标只需一个基准和 k 个单示例预测，不枚举 2^k 组合。",
+          "example": "k=15 时为 16 次前向。"
+        },
+        {
+          "id": "in-context-shapley-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 FEAST 的预算对象差异？",
+          "answer": "FEAST 分配当前训练采样；影响图筛查已存在样本贡献。",
+          "example": "罕见 OOK 高的数据未必应移除。"
+        },
+        {
+          "id": "in-context-shapley-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "无出边的 δ 可设为零吗？",
+          "answer": "原文定义无出边为 undefined。强行设零会虚构中性贡献。",
+          "example": "入度 2 出度 0，OOK=1 且 δ=NaN。"
+        }
+      ]
+    },
+    "recommendation:bad-backtrack": {
+      "questions": [
+        {
+          "id": "bad-backtrack-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么不是一次拒绝采样？",
+          "answer": "BAD 采用父子马尔可夫链的长期质量，不是接受后立即终止的链。",
+          "example": "p/q 给持续停留的子节点更大质量。"
+        },
+        {
+          "id": "bad-backtrack-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "q 为零能直接相除吗？",
+          "answer": "不能；唯一平稳解的推导要求正返回概率。本地显式拒绝零。",
+          "example": "q=0 的子节点会吸收，原链条件失效。"
+        },
+        {
+          "id": "bad-backtrack-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "BAD 与 GRAM-RR 改哪里？",
+          "answer": "前者改生成路径分数，后者改意图监督下的检索表示。",
+          "example": "同一训练好的推荐器可先保持表示再加 BAD。"
+        },
+        {
+          "id": "bad-backtrack-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "如何独立核对闭式解？",
+          "answer": "构造父子转移矩阵并检查 πP=π，保留父节点质量。",
+          "example": "两子节点 p=.7/.3、q=.8/.1，第二项反超。"
+        }
+      ]
+    },
+    "recommendation:rlef-retrieval": {
+      "questions": [
+        {
+          "id": "rlef-retrieval-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "零 gain 的竞争项为何重要？",
+          "answer": "它们会占据前列，使正目标折扣增大。",
+          "example": "目标从第 1 位降第 3 位，折扣从 1 降至 1/2。"
+        },
+        {
+          "id": "rlef-retrieval-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么固定参考均值方差？",
+          "answer": "使奖励尺度与长度/格式罚项跨组一致，不随每个 seed 的方差改变。",
+          "example": "同分同格式在不同组有相同 R。"
+        },
+        {
+          "id": "rlef-retrieval-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 Yuanbao 的效用差异？",
+          "answer": "RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。",
+          "example": "同样相关的重复片段可能不增加 Yuanbao 的集合效用。"
+        },
+        {
+          "id": "rlef-retrieval-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么完整索引契约拒绝缺目标？",
+          "answer": "把缺失目标当零可能隐藏截断造成的收益偏差。",
+          "example": "传入只有前两项而目标在第 3 项时，应显式报错。"
+        }
+      ]
+    },
+    "recommendation:rolgal-cvr": {
+      "questions": [
+        {
+          "id": "rolgal-cvr-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "参考标签等于真标签吗？",
+          "answer": "它是较慢变化的风险参考，不保证真实。",
+          "example": "有真实新兴趣时，安全样本仍用恢复标签。"
+        },
+        {
+          "id": "rolgal-cvr-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为何用 log-odds 距离？",
+          "answer": "在概率靠近 0/1 时，同样概率差对应不同赔率差。",
+          "example": "0.01→0.02 和 0.49→0.50 的绝对差相同，log-odds 不同。"
+        },
+        {
+          "id": "rolgal-cvr-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 COTTI 的修正位置差异？",
+          "answer": "RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。",
+          "example": "主 CTR/CVR 标签不应被本地护栏改写。"
+        },
+        {
+          "id": "rolgal-cvr-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "c=0 和 c=1 意味什么？",
+          "answer": "高风险样本分别保留软恢复标签或全部替换为参考。",
+          "example": "y*=.5、g=.1，c=.5 时输出 .3。"
+        }
+      ]
+    },
+    "agent-research:stagegate-rsi": {
+      "questions": [
+        {
+          "id": "stagegate-rsi-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么双 floor 不可省？",
+          "answer": "单看准确率可能批准牺牲 recall 的阈值移动。",
+          "example": "recall 下降 .07，即使 specificity 上升 .16 也拒绝 floor=0。"
+        },
+        {
+          "id": "stagegate-rsi-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "效应 floor 从何来？",
+          "answer": "父策略独立重复得到置信半宽，按 Eq.8 校准 MDE 与阈值。",
+          "example": "半宽 .02，floor 约 .0127。"
+        },
+        {
+          "id": "stagegate-rsi-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 ProofEvolve 的验收差异？",
+          "answer": "ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。",
+          "example": "一次符号证明通过不等于统计提升。"
+        },
+        {
+          "id": "stagegate-rsi-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "首次通过可直接晋级吗？",
+          "answer": "还需独立确认重复，确认均值过 G4/G5。",
+          "example": "首次 .65、重复 .55 对 .60 baseline 均值无效应。"
+        }
+      ]
+    },
+    "agent-research:tether-policy": {
+      "questions": [
+        {
+          "id": "tether-policy-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "读操作为何改变 taint？",
+          "answer": "格 join 把所读资源的标签并入上下文。",
+          "example": "(0,0) 读 (2,0) 后 taint=(2,0)。"
+        },
+        {
+          "id": "tether-policy-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "grant 能否推翻匹配 deny？",
+          "answer": "不能，grant 只参与无规则匹配的 fallback。",
+          "example": "匹配 deny 时 grant=true 仍拒绝。"
+        },
+        {
+          "id": "tether-policy-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 compaction authorization 的边界？",
+          "answer": "Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。",
+          "example": "摘要压缩与写后标签传播分别核对。"
+        },
+        {
+          "id": "tether-policy-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "拒绝动作的负控是什么？",
+          "answer": "返回完全原状态，不修改资源或 taint。",
+          "example": "拒绝 delete 时原标签仍在。"
+        }
+      ]
+    },
+    "multimodal-models:fuxi-role": {
+      "questions": [
+        {
+          "id": "fuxi-role-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么角色参与查询？",
+          "answer": "理解与生成 token 可以在共享骨干选择不同深度来源。",
+          "example": "两个角色共享 sources，但一个偏浅层，一个偏深层。"
+        },
+        {
+          "id": "fuxi-role-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "归一化沿哪一轴？",
+          "answer": "每 token 的 source 轴，不跨 token/角色。",
+          "example": "两个 source 权重和必须为 1。"
+        },
+        {
+          "id": "fuxi-role-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "和 DeepCrossAttention 的读出差异？",
+          "answer": "Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。",
+          "example": "目标 role 改变时 Fuxi source 权重可反转。"
+        },
+        {
+          "id": "fuxi-role-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "零角色查询如何验收？",
+          "answer": "所有 source logit 同值，混合应为原值均值。",
+          "example": "两源 [3,0] 与 [0,2] 得 [1.5,1]。"
+        }
+      ]
+    },
+    "multimodal-models:loopmap-stop": {
+      "questions": [
+        {
+          "id": "loopmap-stop-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么分别平均两个集合？",
+          "answer": "图像 token 数通常远大于 camera token，直接混合会压低 camera 变化贡献。",
+          "example": "两个集合各均值 .1/.05，总 .15。"
+        },
+        {
+          "id": "loopmap-stop-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "第一轮可停止吗？",
+          "answer": "最早 k=2，因为需要一对连续 latent。",
+          "example": "δ2=.1 且 γ=.2，停在 2。"
+        },
+        {
+          "id": "loopmap-stop-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 SCALE4D 的目标差异？",
+          "answer": "LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。",
+          "example": "下一轮 latent 差不是尺度真值误差。"
+        },
+        {
+          "id": "loopmap-stop-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "阈值相等是否停止？",
+          "answer": "原式严格小于 γ；相等继续直至满足阈值或 Kmax。",
+          "example": "δ2=.2、δ3=.1 时停 3。"
+        }
+      ]
+    },
+    "recommendation:gamehook-reward": {
+      "questions": [
+        {
+          "id": "gamehook-reward-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么高点击估计仍可能零分？",
+          "answer": "玩法脚本不合格时 H=0，奖励头再高也不给分。",
+          "example": ".99/.99 且无效，R=0。"
+        },
+        {
+          "id": "gamehook-reward-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "两种广告信号如何结合？",
+          "answer": "有效脚本的 click 和 effective-view 概率取均值。",
+          "example": "0.7、0.3 得 0.5。"
+        },
+        {
+          "id": "gamehook-reward-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 CutAgent 侧重点？",
+          "answer": "CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。",
+          "example": "脚本有效性未通过的 hook 不进入高分。"
+        },
+        {
+          "id": "gamehook-reward-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "整组同分时如何处理优势？",
+          "answer": "均值相减全为零，分母稳定项防止零除。",
+          "example": "四个均为 0 的样本无区分信号。"
+        }
+      ]
+    },
+    "recommendation:recformer-kd": {
+      "questions": [
+        {
+          "id": "recformer-kd-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "teacher 为何缓存平均向量？",
+          "answer": "减少逐 token 存储，给学生两路跨 attention 一个共同目标。",
+          "example": "每个样本只需一个教师向量。"
+        },
+        {
+          "id": "recformer-kd-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "两路 hidden 损失为何不等权？",
+          "answer": "第一路系数 .3，第二路承担更高层状态对齐。",
+          "example": "两路误差相同，第一路贡献为 0.3 倍。"
+        },
+        {
+          "id": "recformer-kd-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 CC-RankMixer 服务边界？",
+          "answer": "CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。",
+          "example": "上线不执行教师 query decoder。"
+        },
+        {
+          "id": "recformer-kd-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "任务 mask 何时生效？",
+          "answer": "无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。",
+          "example": "改动 mask=false 的学生预测不改变 loss。"
+        }
+      ]
+    },
+    "recommendation:cure-coupled": {
+      "questions": [
+        {
+          "id": "cure-coupled-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么不直接拼接原始奖励？",
+          "answer": "本域和伪跨域尺度可能不同，直接拼接会让尺度差伪装成优劣。",
+          "example": "跨域 reward 全加 100 不表示策略好 100。"
+        },
+        {
+          "id": "cure-coupled-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "σcr=0 怎么处理？",
+          "answer": "a 的分母加 epsilon，常数组映射为本域均值。",
+          "example": "本域 [0,1,2]、跨域 [5,5,5]，校准为 [1,1,1]。"
+        },
+        {
+          "id": "cure-coupled-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 KL-MOPD 权重区别？",
+          "answer": "CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。",
+          "example": "同模型换用户会重新算 CURE 校准。"
+        },
+        {
+          "id": "cure-coupled-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "本域优势是否受跨域影响？",
+          "answer": "校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。",
+          "example": "因此本域 reward 相同也可得到不同优势。"
+        }
+      ]
+    },
+    "recommendation:figen-cvae": {
+      "questions": [
+        {
+          "id": "figen-cvae-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "条件生成为何保留多样性？",
+          "answer": "同一 relevance 条件可从多个潜在样本得到候选表示，不必全拉向一个均值。",
+          "example": "同一查询可有多个满足意图的视频模式。"
+        },
+        {
+          "id": "figen-cvae-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "KL warmup 如何工作？",
+          "answer": "先允许重建学习，β 随 step 线性增加并封顶。",
+          "example": "step=T/2 时 β=βmax/2。"
+        },
+        {
+          "id": "figen-cvae-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 OmniPreRank 的区别？",
+          "answer": "OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。",
+          "example": "两者减少在线开销的机制不同。"
+        },
+        {
+          "id": "figen-cvae-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么目标注意力必须沿生成候选归一化？",
+          "answer": "每个请求的目标决定候选混合权重，不能沿 batch 混合。",
+          "example": "query 与第 1 个 key 接近时，第 1 个 value 权重更大。"
+        }
+      ]
+    },
+    "recommendation:gcr-slate": {
+      "questions": [
+        {
+          "id": "gcr-slate-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么固定候选池？",
+          "answer": "把实验变化限制到重排和列表构造，降低检索变化的混淆。",
+          "example": "两臂都从同一 top-K 进入。"
+        },
+        {
+          "id": "gcr-slate-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "不可行候选为何负无穷？",
+          "answer": "任何有限可行项都优先，硬约束不靠小罚分近似。",
+          "example": "业务禁投项即使吸引力很高也不被选择。"
+        },
+        {
+          "id": "gcr-slate-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "和 Shopee ODT 哪个更关注？",
+          "answer": "两者逐项选且有业务控制；GCR 强调每步的条件预测，ODT 明确 KV 续算结构。",
+          "example": "前缀换成相似内容后 GCR 可降低下一候选分。"
+        },
+        {
+          "id": "gcr-slate-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "本地如何测试动态分数？",
+          "answer": "选一项后构造反转顺序的后续回调并核对不重复。",
+          "example": "初始 0>1>2，选 0 后 2>1，输出 [0,2,1]。"
+        }
+      ]
+    },
+    "foundation-models:cap-track": {
+      "questions": [
+        {
+          "id": "cap-track-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何只统计明确 429？",
+          "answer": "超时可能来自网络故障，不能确定是容量拒绝。",
+          "example": "把故障超时计算为容量会错误减速。"
+        },
+        {
+          "id": "cap-track-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "三个切减区间如何划分？",
+          "answer": "(2%,50%]、(50%,65%]、>65% 对应 .99/.85/.5。",
+          "example": "65% 是 .85，66% 是 .5。"
+        },
+        {
+          "id": "cap-track-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 LoopCache 的优化对象？",
+          "answer": "TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。",
+          "example": "同一个模型 rollout 速度和域级入流可分别变化。"
+        },
+        {
+          "id": "cap-track-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "安静期为何冻结上调？",
+          "answer": "低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。",
+          "example": "实际速率只有目标一半，即使零 429 也不升。"
+        }
+      ]
+    },
+    "post-training:cfa-anchors": {
+      "questions": [
+        {
+          "id": "cfa-anchors-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么只缓存特征期望？",
+          "answer": "线性 embedding kernel 的 MMD 可由两个期望的平方距离精确表示。",
+          "example": "词表很大时仍只缓存 d 维向量。"
+        },
+        {
+          "id": "cfa-anchors-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "均匀概率的 varentropy？",
+          "answer": "所有有质量的 token logp 相同，方差为零。",
+          "example": "[.5,.5] 的权重为 0。"
+        },
+        {
+          "id": "cfa-anchors-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "CFA 与 commitment tuning 的目标？",
+          "answer": "CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。",
+          "example": "两个项可单独计算，不能混作同一效应。"
+        },
+        {
+          "id": "cfa-anchors-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "参考与当前完全相同如何验证？",
+          "answer": "特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。",
+          "example": "将 [.8,.2] 对调，非零损失。"
+        }
+      ]
+    },
+    "agent-research:bounded-judge-cmle": {
+      "questions": [
+        {
+          "id": "bounded-judge-cmle-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "judge-only 标签如何进入似然？",
+          "answer": "其正例边际 q=θt+(1−θ)f，不当作真实失败率。",
+          "example": "θ=.2,t=.8,f=.1 时 q=.24。"
+        },
+        {
+          "id": "bounded-judge-cmle-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "投影限制什么？",
+          "answer": "每次更新后 θ∈[0,1]、TPR/FPR 落在已设区间。",
+          "example": "TPR 上界 .9，未投影 .95 返回 .9。"
+        },
+        {
+          "id": "bounded-judge-cmle-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 RankCert 的输出差异？",
+          "answer": "CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。",
+          "example": "高似然点估计不等于显著排名。"
+        },
+        {
+          "id": "bounded-judge-cmle-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为何核对解析梯度？",
+          "answer": "边际 q 同时依赖三参数，漏链式项会改变投影优化。",
+          "example": "在内部点用中心有限差分对照三方向。"
+        }
+      ]
+    },
+    "foundation-models:task-operators": {
+      "questions": [
+        {
+          "id": "task-operators-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "w 为什么是乘性？",
+          "answer": "去掉 context 后对剩余 attention 重新归一化，原质量为 w。",
+          "example": "残余质量 .6 使 masked u' 乘 .6。"
+        },
+        {
+          "id": "task-operators-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "b 来自哪里？",
+          "answer": "原始归一化权重下示例 value 的加权和。",
+          "example": "只用 context token 的 α_i v_i 相加。"
+        },
+        {
+          "id": "task-operators-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 Unwrite 的状态不同？",
+          "answer": "Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。",
+          "example": "一个注入 w,b，另一个删除有界差分。"
+        },
+        {
+          "id": "task-operators-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "怎么证实局部恒等式？",
+          "answer": "用原 attention 全量加权的投影同仿射重建比较。",
+          "example": "两个 head 的 w=.8/.3 要分别使用。"
+        }
+      ]
+    },
+    "foundation-models:kv2-cache": {
+      "questions": [
+        {
+          "id": "kv2-cache-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "KeyDiff 能直接决定 eviction 吗？",
+          "answer": "原文先用它优选 probe，最终由重构 attention 决定。",
+          "example": "proxy 高的 token 可在低重构分时被淘汰。"
+        },
+        {
+          "id": "kv2-cache-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么查询按原位置排序后 append？",
+          "answer": "选择不是在原位重插。append 令真实前向访问整个 prefilled cache。",
+          "example": "每 chunk 选择 [5,2]，输入顺序 [2,5]。"
+        },
+        {
+          "id": "kv2-cache-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 LoopCache 路径差异？",
+          "answer": "KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。",
+          "example": "两者可各自影响内存和时延。"
+        },
+        {
+          "id": "kv2-cache-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "sink 如何保证保留？",
+          "answer": "每 head budget 先计入 sink，再跨 chunk 选剩余高分。",
+          "example": "keep=2、sink=1，只额外保留最佳非 sink。"
+        }
+      ]
+    },
+    "agent-research:dric-control": {
+      "questions": [
+        {
+          "id": "dric-control-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么更少失败不一定能采纳？",
+          "answer": "如果引入新失败，不满足严格子集。",
+          "example": "旧 {a,b}、新 {c}，虽然个数少仍保留基线。"
+        },
+        {
+          "id": "dric-control-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "改变 evaluator version 算进步吗？",
+          "answer": "跨版本 verdict 不比较，合法修订后重建基线。",
+          "example": "v1 两失败、v2 零失败不能直接采纳。"
+        },
+        {
+          "id": "dric-control-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 Scientific Dataset Curation 的侧重？",
+          "answer": "Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。",
+          "example": "修改 question 前先检查约束版本。"
+        },
+        {
+          "id": "dric-control-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么必须完整重测？",
+          "answer": "局部未执行旧失败可被假装已修复，原文要求重新评价。",
+          "example": "complete=false 时即使候选失败集空也保留旧。"
+        }
+      ]
+    },
+    "post-training:selective-rl-transfer": {
+      "questions": [
+        {
+          "id": "selective-rl-transfer-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么先取 R−B？",
+          "answer": "隔离 RL 阶段真实增量，避免把跨初始化差误算成 RL 能力。",
+          "example": "B−V 独立作为 Γ。"
+        },
+        {
+          "id": "selective-rl-transfer-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "rank-one 如何公平比较？",
+          "answer": "截断后恢复原矩阵的 Frobenius 范数，消除幅度混淆。",
+          "example": "diag(4,1) 的 rank-one 范数从 4 放大到 √17。"
+        },
+        {
+          "id": "selective-rl-transfer-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 Trait Selection Decomposition 的输入差异？",
+          "answer": "前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。",
+          "example": "无需 recipient 梯度训练。"
+        },
+        {
+          "id": "selective-rl-transfer-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "α=0 的对照隔离什么？",
+          "answer": "不迁移初始化位移，仅加 RL 来源选定的增量。",
+          "example": "两路 β 相同，结果之差应为 αΓ。"
+        }
+      ]
+    },
+    "agent-research:shibboleth-metrics": {
+      "questions": [
+        {
+          "id": "shibboleth-metrics-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "TV=0 意味什么？",
+          "answer": "两组观测经验分布相同，此特征无此对区分力。",
+          "example": "两组都只出现 a。"
+        },
+        {
+          "id": "shibboleth-metrics-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为何有空预测仍计分母？",
+          "answer": "论文评价不能通过删除未响应样本制造准确率。",
+          "example": "三个参考，两个命中、一个空，top-k=2/3。"
+        },
+        {
+          "id": "shibboleth-metrics-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 CrossIRT 的数据对象？",
+          "answer": "CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。",
+          "example": "两者均需隔离用于学习的观测和评价。"
+        },
+        {
+          "id": "shibboleth-metrics-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "两组完全不重叠时 TV？",
+          "answer": "归一化分布的 TV 为 1。",
+          "example": "组一只有 a、组二只有 b。"
+        }
+      ]
+    },
+    "agent-research:shared-memory-world": {
+      "questions": [
+        {
+          "id": "shared-memory-world-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何 joint success 与 cross-read 独立？",
+          "answer": "读到别人内容可能是偶然碰撞或错误使用，只有双方答对才 joint success。",
+          "example": "读了但一个互依 Agent 答错，前者真后者假。"
+        },
+        {
+          "id": "shared-memory-world-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "什么情况排除 world？",
+          "answer": "关键互依 Agent 无效时排除，不能仅因自包含 Agent 无效排除。",
+          "example": "两名关键者之一 parse 失败，计入 attrition。"
+        },
+        {
+          "id": "shared-memory-world-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 MemFolder 的评估差异？",
+          "answer": "前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。",
+          "example": "一个高记忆命中不保证两 Agent 协同成功。"
+        },
+        {
+          "id": "shared-memory-world-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "attrition 上下界为何需要？",
+          "answer": "排除可能系统性偏置，全部排除取失败或取成功形成界。",
+          "example": "3 launched、2 valid 协作，界为 [2/3,1]。"
+        }
+      ]
+    },
+    "agent-research:s1-logit-shap": {
+      "questions": [
+        {
+          "id": "s1-logit-shap-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何概率饱和会压缩贡献？",
+          "answer": "logit 大时 sigmoid 导数小，同样的证据移动只造成小概率差。",
+          "example": "logit 4.5 到 2.8，概率仅 .989 到 .943。"
+        },
+        {
+          "id": "s1-logit-shap-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "效率约束在哪个空间？",
+          "answer": "所选 link 的输出空间；logit 方案不是概率差和。",
+          "example": "φ 之和等于 full logit−empty logit。"
+        },
+        {
+          "id": "s1-logit-shap-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 CrossIRT 的观测粒度？",
+          "answer": "CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。",
+          "example": "不能用前者分数解释单题特征。"
+        },
+        {
+          "id": "s1-logit-shap-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么拒绝秩亏 coalition？",
+          "answer": "端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。",
+          "example": "三个特征只有空/全和一个 singleton 时应报不足。"
+        }
+      ]
+    }
+  }
+}

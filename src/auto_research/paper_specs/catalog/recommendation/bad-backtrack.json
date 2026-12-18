@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "bad-backtrack",
+  "title": "BAD: Backtracking Autoregressive Decoding in Generative Recommendation",
+  "paper_url": "https://arxiv.org/abs/2612.07775v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.07775v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.07775v1",
+  "detail_path": "recommendation-components/2612.07775-bad-backtrack/README.md",
+  "first_author": "Zhe Li",
+  "first_author_affiliation": "Zhejiang University",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.07775v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "Zhejiang University",
+    "Alibaba Group",
+    "Hangzhou City University"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-04",
+  "published_at": "2026-12-04T16:40:27Z",
+  "updated_at": "2026-12-04T16:40:27Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No verified method-specific author source was located in the fixed manuscript and bounded public repository search as of 2026-12-18.",
+  "topic": [
+    "BAD",
+    "generative-retrieval-reasoning"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.bad_backtracking.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/bad_backtracking.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.bad_backtracking import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.07775v1",
+    "basis": "Frozen generative recommender plus learned backtracking head, four public datasets and private industrial data with 3,057,460 users and 29,953,663 interactions, and live advertising traffic.",
+    "source_location": "§3–4, Table 1 and online experiment",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "b2d5e8deeeff193fc3f6dd2b9fd9089a40b69d80e87a2a026b04326257f51fa1",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "1132188d49c8adc09d17a4939f54807534528cc2f75e6146d56032f18a689d81",
+  "english_readme_sha256": "57f6df2673a5ca5e95bfb8dfa3542ce9706ba6e8288256ce634c34b57113ca79",
+  "summary": "输入合法子节点上归一化的 p 与严格正 q；检查平稳方程、质量守恒及反例排序。没有学习回退头、构造语义 ID 或运行 beam search。",
+  "fidelity_note": "The operator consumes normalized p and strictly positive q over valid children. It checks stationarity, mass conservation and a reordered counterexample; the learned head and actual decoder are outside the local run.",
+  "fixed_html_sha256": "1bd4ad525c42f0a996022e7222679bf541db11e7f53d5fa360511936784a58f6",
+  "online_ab": [
+    {
+      "product": "Alibaba production advertising recommendation",
+      "metric": "Advertising revenue",
+      "lift_percent": 1.26,
+      "p_value": null,
+      "source_location": "§4.2, industrial experiment",
+      "source_url": "https://arxiv.org/pdf/2612.07775v1",
+      "traffic": "September 16–20 2026, 10% of eligible users per arm randomly assigned, existing production system versus BAD; authors report two-sided p<0.05 for all three."
+    },
+    {
+      "product": "Alibaba production advertising recommendation",
+      "metric": "CTR",
+      "lift_percent": 1.03,
+      "p_value": null,
+      "source_location": "§4.2, industrial experiment",
+      "source_url": "https://arxiv.org/pdf/2612.07775v1",
+      "traffic": "September 16–20 2026, 10% of eligible users per arm randomly assigned, existing production system versus BAD; authors report two-sided p<0.05 for all three."
+    },
+    {
+      "product": "Alibaba production advertising recommendation",
+      "metric": "GMV",
+      "lift_percent": 0.42,
+      "p_value": null,
+      "source_location": "§4.2, industrial experiment",
+      "source_url": "https://arxiv.org/pdf/2612.07775v1",
+      "traffic": "September 16–20 2026, 10% of eligible users per arm randomly assigned, existing production system versus BAD; authors report two-sided p<0.05 for all three."
+    }
+  ],
+  "browse_topic": [
+    "召回与匹配",
+    "生成式召回与意图条件"
+  ],
+  "browse_company": "Alibaba Group"
+}

@@ -7,7 +7,7 @@ hide:
 
 # 召回覆盖从哪里来：用户表示、正例组织与负例难度
 
-[搜广推](../index.md) · 更新 2026-12-18 · 46 篇主题资料 / 14 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 48 篇主题资料 / 16 篇重点对照
 
 候选生成先决定后续排序能看见什么。YouTube DNN说明单用户向量如何进入近邻检索，Airbnb EBR把监督放回搜索—浏览—预订旅程，MIMA让同请求多正例分配给互补兴趣，MDCNS改变负例的难度与多视角监督。这四种改动分别作用于表示、标签、兴趣分工和梯度，不能用召回数变大统一解释。
 
@@ -39,6 +39,8 @@ hide:
 | [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../../recommendation-components/2612.03806-real-labeling/README.md) · [原始来源](https://arxiv.org/abs/2612.03806v1)<br>章节：背景与主要改动、核心公式与选择合同、论文离线与线上效果、同主题比较与边界 | REAL把人工核查错误按行业与混淆格组织，诊断/聚类后生成规则patch，先排除单项退化再在固定validation选subset；低置信度替代label复核服务离线标注。 | 元宝用query-specificutilityrubric统一召回/排序标签与集合奖励；REAL优化grade规则版本，不执行元宝setreward/GRPO。生产新增标签和teacher更新蒸馏是整体干预，局部核不支持两系统能力比较。 |
 | [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../../recommendation-components/2612.26242-apple-music-gated/README.md) · [原始来源](https://arxiv.org/abs/2612.26242v1)<br>章节：同主题比较与边界 | Apple Music 在已存在基础相关性的候选上施加品味与历史匹配门控。 | ELISE 的候选补全与分数校准影响可召回范围；新门控影响个人化重排可以超越基础相关性的幅度。 |
 | [From Relevance to Utility: Yuanbao Search for LLM Agents](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [原始来源](https://arxiv.org/abs/2612.29115v1)<br>章节：同主题比较与边界 | 新元宝论文明确交给下游 Agent 的证据集合效用，先资格判断再覆盖并集，最后冲突冗余扣分。 | 旧 Yuanbao Rubric Alignment 本地重点是布尔奖励和双分支 GRPO，新稿显式文档年龄、权威、否决与逐子标准集合效用。 |
+| [Approximate Reverse Indexing for Ephemeral Content Retrieval](../../../recommendation-components/2612.00284-ari-reverse/README.md) · [原始来源](https://arxiv.org/abs/2612.00284v1)<br>章节：同主题比较与边界 | LSER 把较重的用户向量 nearline 计算并读取最近完成值，ARI 把新内容的检索工作移到发布路径。两者均要版本一致，但缓存对象不同。 | 开播更新影响 ARI；用户新会话影响 LSER。 |
+| [RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval](../../../recommendation-components/2612.03359-rlef-retrieval/README.md) · [原始来源](https://arxiv.org/abs/2612.03359v1)<br>章节：同主题比较与边界 | Yuanbao Search 将集合效用用于检索、排序与证据选择；RLEF 的奖励来自固定 app 索引中生态反馈加权的目标排名。 | 同样相关的重复片段可能不增加 Yuanbao 的集合效用。 |
 
 </div>
 
@@ -115,6 +117,18 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 上一份论文已说明多文档共同覆盖正向标准与扣分触发；新稿把合格证据和 raw 匹配分开，允许消减重复与矛盾。两份管线的线上结果属于不同论文实验，能共用概念但不能混合数值。
 
 对照来源：[yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
+
+### ARI：短时直播内容的两跳逆索引
+
+ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 相似度正确也无法保证候选还在播，结束身份需由调用者提供。 排名第一的结束直播被删除，下一项晋升。
+
+对照来源：[ari-reverse](../../../recommendation-components/2612.00284-ari-reverse/README.md) · [lser-serving](../../../recommendation-components/2611.26096-lser-serving/README.md)
+
+### RLEF：冻结索引上的生态反馈奖励
+
+RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 把缺失目标当零可能隐藏截断造成的收益偏差。 传入只有前两项而目标在第 3 项时，应显式报错。
+
+对照来源：[rlef-retrieval](../../../recommendation-components/2612.03359-rlef-retrieval/README.md) · [yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -240,9 +254,37 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 
     对照来源：[yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
 
+### ARI 与 LSER 缓存哪一侧？ 如何用固定输入核对该差异？ {#cross-cross-closure-ari-reverse}
+
+??? note "展开答案与例子"
+
+    **答案：** ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 相似度正确也无法保证候选还在播，结束身份需由调用者提供。
+
+    **教学例子：** 开播更新影响 ARI；用户新会话影响 LSER。 排名第一的结束直播被删除，下一项晋升。
+
+    对照来源：[ari-reverse](../../../recommendation-components/2612.00284-ari-reverse/README.md) · [lser-serving](../../../recommendation-components/2611.26096-lser-serving/README.md)
+
+### 与 Yuanbao 的效用差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-rlef-retrieval}
+
+??? note "展开答案与例子"
+
+    **答案：** RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 把缺失目标当零可能隐藏截断造成的收益偏差。
+
+    **教学例子：** 同样相关的重复片段可能不增加 Yuanbao 的集合效用。 传入只有前两项而目标在第 3 项时，应显式报错。
+
+    对照来源：[rlef-retrieval](../../../recommendation-components/2612.03359-rlef-retrieval/README.md) · [yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · Yuanbao Search 将集合效用用于检索、排序与证据选择；RLEF 的奖励来自固定 app 索引中生态反馈加权的目标排名。
+
+涉及：[rlef-retrieval](../../../recommendation-components/2612.03359-rlef-retrieval/README.md) · [yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md)
+
+**2026-12-18** · LSER 把较重的用户向量 nearline 计算并读取最近完成值，ARI 把新内容的检索工作移到发布路径。两者均要版本一致，但缓存对象不同。
+
+涉及：[ari-reverse](../../../recommendation-components/2612.00284-ari-reverse/README.md) · [lser-serving](../../../recommendation-components/2611.26096-lser-serving/README.md)
 
 **2026-12-18** · 在旧元宝对齐路线旁增加文档与集合的分解效用、证据合格与冗余分母。
 
@@ -292,7 +334,7 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 
 覆盖 36 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 46 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 48 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -342,6 +384,8 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 - [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../../recommendation-components/2612.03806-real-labeling/README.md)
 - [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../../recommendation-components/2612.26242-apple-music-gated/README.md)
 - [From Relevance to Utility: Yuanbao Search for LLM Agents](../../../recommendation-components/2612.29115-yuanbao-utility/README.md)
+- [Approximate Reverse Indexing for Ephemeral Content Retrieval](../../../recommendation-components/2612.00284-ari-reverse/README.md)
+- [RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval](../../../recommendation-components/2612.03359-rlef-retrieval/README.md)
 
 </details>
 

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 2,
+  "caption": "Figure 1: Overview of KV². After prefilling the context cache KVc, the method computes proxy scores as a…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    65,
+    60,
+    529,
+    178
+  ],
+  "source_url": "https://arxiv.org/pdf/2610.03198v3#page=2",
+  "source_pdf_sha256": "2e64cddd9c9d765089e7933c8a0b45f1be8298da80cac73519d2853a5fecd88a",
+  "asset_sha256": "81cd7594c712f50ccec9772a10579ade5534a03ec74576fc49ea056331433307",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

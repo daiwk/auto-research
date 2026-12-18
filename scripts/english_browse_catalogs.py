@@ -71,6 +71,7 @@ def _label_map(raw: str) -> dict[str, str]:
 
 
 _LABELS = _label_map("""
+一阶 ICL Shapley = First-order in-context Shapley
 相关性标注与评测 = Relevance labeling and evaluation
 搜索相关性标注 = Search-relevance labeling
 Rubric演化 = Rubric evolution

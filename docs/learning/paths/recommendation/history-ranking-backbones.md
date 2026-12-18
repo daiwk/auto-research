@@ -7,7 +7,7 @@ hide:
 
 # 用户历史与排序骨干
 
-[搜广推](index.md) / 331 个问题 · 81 篇论文
+[搜广推](index.md) / 343 个问题 · 84 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">331 个问题 · 81 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">343 个问题 · 84 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:recformer-kd" data-paper-title="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving 搜广推与 LLM 应用 Tencent Inc. 2026-12-16 广告序列大模型上线预算有限，RecFormer 用统一交互骨干，并把大教师的软预测及平均 hidden state 预计算给学生。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。  RecFormer history-ranking-backbones 搜广推 用户历史与排序骨干 teacher 为何缓存平均向量？ 减少逐 token 存储，给学生两路跨 attention 一个共同目标。 每个样本只需一个教师向量。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-recformer-kd-4e517355" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-223d2677d928f5be">teacher 为何缓存平均向量？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arecformer-kd">RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>减少逐 token 存储，给学生两路跨 attention 一个共同目标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>每个样本只需一个教师向量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26106v1">原论文</a> · <a href="../../../../recommendation-components/2612.26106-recformer-kd/">实现解读</a> · <a href="#qa-223d2677d928f5be">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:recformer-kd" data-paper-title="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving 搜广推与 LLM 应用 Tencent Inc. 2026-12-16 广告序列大模型上线预算有限，RecFormer 用统一交互骨干，并把大教师的软预测及平均 hidden state 预计算给学生。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。  RecFormer history-ranking-backbones 搜广推 用户历史与排序骨干 两路 hidden 损失为何不等权？ 第一路系数 .3，第二路承担更高层状态对齐。 两路误差相同，第一路贡献为 0.3 倍。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-620a15f3e154f765">两路 hidden 损失为何不等权？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arecformer-kd">RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>第一路系数 .3，第二路承担更高层状态对齐。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两路误差相同，第一路贡献为 0.3 倍。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26106v1">原论文</a> · <a href="../../../../recommendation-components/2612.26106-recformer-kd/">实现解读</a> · <a href="#qa-620a15f3e154f765">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:recformer-kd" data-paper-title="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving 搜广推与 LLM 应用 Tencent Inc. 2026-12-16 广告序列大模型上线预算有限，RecFormer 用统一交互骨干，并把大教师的软预测及平均 hidden state 预计算给学生。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。  RecFormer history-ranking-backbones 搜广推 用户历史与排序骨干 与 CC-RankMixer 服务边界？ CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。 上线不执行教师 query decoder。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-34156068358900cb">与 CC-RankMixer 服务边界？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arecformer-kd">RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>上线不执行教师 query decoder。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26106v1">原论文</a> · <a href="../../../../recommendation-components/2612.26106-recformer-kd/">实现解读</a> · <a href="#qa-34156068358900cb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:recformer-kd" data-paper-title="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving 搜广推与 LLM 应用 Tencent Inc. 2026-12-16 广告序列大模型上线预算有限，RecFormer 用统一交互骨干，并把大教师的软预测及平均 hidden state 预计算给学生。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。  RecFormer history-ranking-backbones 搜广推 用户历史与排序骨干 任务 mask 何时生效？ 无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。 改动 mask=false 的学生预测不改变 loss。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-aeb5d8c3adcdf5ff">任务 mask 何时生效？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arecformer-kd">RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>改动 mask=false 的学生预测不改变 loss。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26106v1">原论文</a> · <a href="../../../../recommendation-components/2612.26106-recformer-kd/">实现解读</a> · <a href="#qa-aeb5d8c3adcdf5ff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:figen-cvae" data-paper-title="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search 搜广推与 LLM 应用 Kuaishou Technology 2026-12-14 短视频粗排需要双塔效率又需要细粒度互动。FiGen 在查询到视频和视频到查询两个方向用条件 VAE 生成多样细粒度表示。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地逐方向计算给定重建向量和高斯参数的 loss，另计算给定投影上的目标注意力。没有训练 CVAE 或生产双塔；两方向调用该公式后由实际训练器求和。  FiGen history-ranking-backbones 搜广推 用户历史与排序骨干 条件生成为何保留多样性？ 同一 relevance 条件可从多个潜在样本得到候选表示，不必全拉向一个均值。 同一查询可有多个满足意图的视频模式。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-figen-cvae-2b307ee0" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-703419081c224ecd">条件生成为何保留多样性？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Afigen-cvae">FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>同一 relevance 条件可从多个潜在样本得到候选表示，不必全拉向一个均值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一查询可有多个满足意图的视频模式。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.22932v1">原论文</a> · <a href="../../../../recommendation-components/2612.22932-figen-cvae/">实现解读</a> · <a href="#qa-703419081c224ecd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:figen-cvae" data-paper-title="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search 搜广推与 LLM 应用 Kuaishou Technology 2026-12-14 短视频粗排需要双塔效率又需要细粒度互动。FiGen 在查询到视频和视频到查询两个方向用条件 VAE 生成多样细粒度表示。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地逐方向计算给定重建向量和高斯参数的 loss，另计算给定投影上的目标注意力。没有训练 CVAE 或生产双塔；两方向调用该公式后由实际训练器求和。  FiGen history-ranking-backbones 搜广推 用户历史与排序骨干 KL warmup 如何工作？ 先允许重建学习，β 随 step 线性增加并封顶。 step=T/2 时 β=βmax/2。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-417b82b14fb0a3bc">KL warmup 如何工作？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Afigen-cvae">FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先允许重建学习，β 随 step 线性增加并封顶。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>step=T/2 时 β=βmax/2。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.22932v1">原论文</a> · <a href="../../../../recommendation-components/2612.22932-figen-cvae/">实现解读</a> · <a href="#qa-417b82b14fb0a3bc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:figen-cvae" data-paper-title="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search 搜广推与 LLM 应用 Kuaishou Technology 2026-12-14 短视频粗排需要双塔效率又需要细粒度互动。FiGen 在查询到视频和视频到查询两个方向用条件 VAE 生成多样细粒度表示。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地逐方向计算给定重建向量和高斯参数的 loss，另计算给定投影上的目标注意力。没有训练 CVAE 或生产双塔；两方向调用该公式后由实际训练器求和。  FiGen history-ranking-backbones 搜广推 用户历史与排序骨干 与 OmniPreRank 的区别？ OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。 两者减少在线开销的机制不同。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b88840e91ab4c2c6">与 OmniPreRank 的区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Afigen-cvae">FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两者减少在线开销的机制不同。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.22932v1">原论文</a> · <a href="../../../../recommendation-components/2612.22932-figen-cvae/">实现解读</a> · <a href="#qa-b88840e91ab4c2c6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:figen-cvae" data-paper-title="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search 搜广推与 LLM 应用 Kuaishou Technology 2026-12-14 短视频粗排需要双塔效率又需要细粒度互动。FiGen 在查询到视频和视频到查询两个方向用条件 VAE 生成多样细粒度表示。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。CPU L1，FiGen：双向条件生成与目标感知聚合的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地逐方向计算给定重建向量和高斯参数的 loss，另计算给定投影上的目标注意力。没有训练 CVAE 或生产双塔；两方向调用该公式后由实际训练器求和。  FiGen history-ranking-backbones 搜广推 用户历史与排序骨干 为什么目标注意力必须沿生成候选归一化？ 每个请求的目标决定候选混合权重，不能沿 batch 混合。 query 与第 1 个 key 接近时，第 1 个 value 权重更大。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b3c981ce6a1d1d00">为什么目标注意力必须沿生成候选归一化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Afigen-cvae">FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个请求的目标决定候选混合权重，不能沿 batch 混合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>query 与第 1 个 key 接近时，第 1 个 value 权重更大。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.22932v1">原论文</a> · <a href="../../../../recommendation-components/2612.22932-figen-cvae/">实现解读</a> · <a href="#qa-b3c981ce6a1d1d00">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:moira" data-paper-title="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic 搜广推与 LLM 应用 Tencent Inc. 2026-12-01 腾讯 PCAD 的上万个广告位跨平台、场景与媒体，流量价值不均：覆盖约 20% 请求的高价值广告位贡献超过 80% 收入。统一扩容会把推理成本摊到所有请求，而稀疏场景信号又可能被高频特征淹没。Moira 联合解决两件事：MoMixer 为场景信息保留显式路径；价值分层把 full 分支的新增算力集中给高价值请求。full/lite 在同一计算图联合训练、共享底层 embedding，且两个分支都使用完整训练样本并回传共享 embedding 梯度。只按价值层分别训练会引入选择偏差及广告位换层时的分布变化。 完整工业实验成本过高，不复现（审查 DONE）。这个耗时是整批 CPU 诊断时间，不是单方法延迟、训练吞吐、线上 QPS/GMV 或 GPU 结果；component_only，CPU l1_mechanism。本地仅实现 Eq.2–6 的门控、逐 token 投影、固定稀疏采样和场景前缀，以及 R/Q 与 QPS 容量算术；不是完整 MoMixer 或 Moira 排序模型。完整工业实验成本过高，不复现（审查 DONE）。scenario_tokens 计算 Eq.2–4 的 gate 与逐 token 无 bias 矩阵投影；fixed_indices 生成一次性无放回索引；  history-ranking-backbones moira 搜广推 用户历史与排序骨干 Moira只是把一个MoMixer扩大到100M参数吗？ 不是。MoMixer负责场景门控、固定稀疏token mixing和每层场景prefix；Moira还联合训练共享embedding的full/lite分支，按广告位过去R/Q价值把请求路由到不同分支。两个分支都训练全样本，不按价值层隔开训练。 教学例：某广告位今天由低价值升为高价值时，full并非从未见过该位样本；此前两分支都训练全样本，线上才切路由。例子不是本地服务实现。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
 <span id="paper-recommendation-moira-d5c22df7" class="ar-learning-paper-anchor"></span>
@@ -292,6 +398,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：裁剪后权重[0.8,1.2,1.2]均值为1.0667；再除均值会改变既定损失，且不再严格保留裁剪下界。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、与已有方法的关系、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.32590v1">原论文</a> · <a href="../../../../recommendation-components/2611.32590-lazunirec/">实现解读</a> · <a href="#qa-c113c8f6cda0b2b6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:dcdn-cross" data-paper-title="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking 搜广推与 LLM 应用 AI VK / Lomonosov Moscow State University 2026-11-20 工业 ranker 预先生成大量比值会放宽输入维数。DCDN 在 DCNv2 的显式乘积交叉上新增原始输入倒数分支。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。NumPy 双支路按给定权重执行 Eq. 3，负控覆盖正负分母、零、近零、分母掩码与残差。没有训练 ranker、上线或 fused Triton 性能验证。  DCDN history-ranking-backbones 搜广推 用户历史与排序骨干 为什么可以删人工比值？ 分子分母保留为原始特征，通过倒数分支实现显式比值。 点击 6、曝光 3，倒数交叉可产生 2。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-dcdn-cross-78732cec" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0d813e75e8f455ed">为什么可以删人工比值？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Adcdn-cross">Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · AI VK / Lomonosov Moscow State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>分子分母保留为原始特征，通过倒数分支实现显式比值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>点击 6、曝光 3，倒数交叉可产生 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.27514v1">原论文</a> · <a href="../../../../recommendation-components/2611.27514-dcdn-cross/">实现解读</a> · <a href="#qa-0d813e75e8f455ed">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:dcdn-cross" data-paper-title="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking 搜广推与 LLM 应用 AI VK / Lomonosov Moscow State University 2026-11-20 工业 ranker 预先生成大量比值会放宽输入维数。DCDN 在 DCNv2 的显式乘积交叉上新增原始输入倒数分支。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。NumPy 双支路按给定权重执行 Eq. 3，负控覆盖正负分母、零、近零、分母掩码与残差。没有训练 ranker、上线或 fused Triton 性能验证。  DCDN history-ranking-backbones 搜广推 用户历史与排序骨干 近零分母如何控制？ 倒数分母绝对值至少 .01，并保留原符号；非法维掩码为零。 -0.001 的有效倒数为 -100。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-db30facb3abfd147">近零分母如何控制？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Adcdn-cross">Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · AI VK / Lomonosov Moscow State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>倒数分母绝对值至少 .01，并保留原符号；非法维掩码为零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>-0.001 的有效倒数为 -100。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.27514v1">原论文</a> · <a href="../../../../recommendation-components/2611.27514-dcdn-cross/">实现解读</a> · <a href="#qa-db30facb3abfd147">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:dcdn-cross" data-paper-title="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking 搜广推与 LLM 应用 AI VK / Lomonosov Moscow State University 2026-11-20 工业 ranker 预先生成大量比值会放宽输入维数。DCDN 在 DCNv2 的显式乘积交叉上新增原始输入倒数分支。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。NumPy 双支路按给定权重执行 Eq. 3，负控覆盖正负分母、零、近零、分母掩码与残差。没有训练 ranker、上线或 fused Triton 性能验证。  DCDN history-ranking-backbones 搜广推 用户历史与排序骨干 与 DCN-V2 的交叉族差异是什么？ DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8ba9175b250220ad">与 DCN-V2 的交叉族差异是什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Adcdn-cross">Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · AI VK / Lomonosov Moscow State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.27514v1">原论文</a> · <a href="../../../../recommendation-components/2611.27514-dcdn-cross/">实现解读</a> · <a href="#qa-8ba9175b250220ad">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:dcdn-cross" data-paper-title="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking 搜广推与 LLM 应用 AI VK / Lomonosov Moscow State University 2026-11-20 工业 ranker 预先生成大量比值会放宽输入维数。DCDN 在 DCNv2 的显式乘积交叉上新增原始输入倒数分支。 完整实验成本过高，不复现（审查 DONE）。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。CPU L1，DCDN：同时学习乘积与比值交叉的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。NumPy 双支路按给定权重执行 Eq. 3，负控覆盖正负分母、零、近零、分母掩码与残差。没有训练 ranker、上线或 fused Triton 性能验证。  DCDN history-ranking-backbones 搜广推 用户历史与排序骨干 怎样控制浮点和掩码错误？ 固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。 禁用所有分母时只应得到乘积交叉和残差。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-bf36754d3551285a">怎样控制浮点和掩码错误？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Adcdn-cross">Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · AI VK / Lomonosov Moscow State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>禁用所有分母时只应得到乘积交叉和残差。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.27514v1">原论文</a> · <a href="../../../../recommendation-components/2611.27514-dcdn-cross/">实现解读</a> · <a href="#qa-bf36754d3551285a">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:dna" data-paper-title="DNA: Unlocking Depth Scaling in CTR Models" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="DNA: Unlocking Depth Scaling in CTR Models 搜广推与 LLM 应用 Alibaba Group 2026-11-19 DNA把请求U与历史S组成候选无关的双流：每层请求和候选F分别读取同一组历史K/V，随后历史token再反向读取刚更新的U。这样下一层看到的是受当前请求塑形的历史，而不是每层重投影同一S0。请求与历史状态可在同一请求的所有候选间共享。Fixed-v1 primary source 完整实验：成本过高，不复现（审查 DONE）。l1_mechanism: 仅低成本机制/接口诊断，不是完整能力复现。l1_mechanism: 仅低成本机制/接口诊断，不是完整能力复现。完整实验：成本过高，不复现（审查 DONE）。实际执行小型可微attention、组特异投影、token特异SwiGLU、composite请求投影及D-1次update；比较同缓存逐候选/批量结果，检查padding不影响分数、请求确实改变S、history/request梯度与backward有限性。score返回logits而不是点击概率，Eq13的sigmoid用BCEWithLogits稳定合并；  排序网络与长序列 请求条件历史更新 搜广推 用户历史与排序骨干 为什么多叠几层cross-attention不等于DNA？ 固定历史基线每层只重投影S0；DNA让历史接收刚更新请求的信息，下一层读的是新的S。 教学例：同一历史面对两个不同搜索query，可以产生不同S1；固定S0投影没有这种依赖。 2026-11-20">

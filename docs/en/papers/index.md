@@ -4,23 +4,29 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1395 entries from the shared research manifest. English write-ups available: 1395.
+The catalog lists 1422 entries from the shared research manifest. English write-ups available: 1422.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 368 catalog entries, 368 English write-ups
-- [Foundation models](foundation-models.md): 295 catalog entries, 295 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 378 catalog entries, 378 English write-ups
+- [Foundation models](foundation-models.md): 298 catalog entries, 298 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
-- [Multimodal models](multimodal-models.md): 43 catalog entries, 43 English write-ups
-- [LLM post-training](post-training.md): 318 catalog entries, 318 English write-ups
-- [Agents](agent-research.md): 360 catalog entries, 360 English write-ups
+- [Multimodal models](multimodal-models.md): 45 catalog entries, 45 English write-ups
+- [LLM post-training](post-training.md): 322 catalog entries, 322 English write-ups
+- [Agents](agent-research.md): 368 catalog entries, 368 English write-ups
 
 ## Read in English
 
 - [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README-en.md)
 - [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README-en.md)
+- [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../recommendation-components/2612.26106-recformer-kd/README-en.md)
 - [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../multimodal-models/2612.27220-deformer/README-en.md)
+- [Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising](../../recommendation-components/2612.23903-gamehook-reward/README-en.md)
+- [Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates](../../recommendation-components/2612.25623-gcr-slate/README-en.md)
+- [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../../agent-research/2612.25352-frame-cache-replay/README-en.md)
 - [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../recommendation-components/2612.25649-cave-value/README-en.md)
+- [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../../post-training/2612.21487-flex-failure/README-en.md)
+- [FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search](../../recommendation-components/2612.22932-figen-cvae/README-en.md)
 - [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../../agent-research/2612.21970-artrl-online/README-en.md)
 - [TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation](../../recommendation-components/2612.20909-toposid/README-en.md)
 - [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../recommendation-components/2612.19625-aira-retail-ads/README-en.md)
@@ -29,23 +35,30 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README-en.md)
 - [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../foundation-models/2612.17342-mage-rulers/README-en.md)
 - [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../agent-research/2612.16519-in-context-continual-learning/README-en.md)
+- [RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling](../../recommendation-components/2612.15876-rolgal-cvr/README-en.md)
 - [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../agent-research/2612.13675-oscp/README-en.md)
 - [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../post-training/2612.12553-cox-opd/README-en.md)
 - [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../recommendation-components/2612.12974-gram-rr/README-en.md)
+- [Structure-from-Motion by Looping a Feedforward Transformer](../../multimodal-models/2612.10865-loopmap-stop/README-en.md)
 - [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../foundation-models/2612.11604-anycontrast/README-en.md)
 - [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../post-training/2612.10086-self-training-efficiency/README-en.md)
 - [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../../post-training/2612.09450-rtr-davpo/README-en.md)
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../../agent-research/mini-frontier-lab/README-en.md)
+- [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](../../multimodal-models/2612.09674-fuxi-role/README-en.md)
 - [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../post-training/2612.07712-react-opsd/README-en.md)
 - [Predicting Final Model Behavior with Function Coordinates is Feasible](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md)
 - [GazeWAM: Intent-Aware Egocentric World Action Models](../../foundation-models/2612.06653-gazewam/README-en.md)
 - [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../../agent-research/2612.08376-creative-trace/README-en.md)
+- [BAD: Backtracking Autoregressive Decoding in Generative Recommendation](../../recommendation-components/2612.07775-bad-backtrack/README-en.md)
 - [AI Agents Can Self-Govern](../../agent-research/2612.07908-peer-governance/README-en.md)
+- [StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery](../../agent-research/2612.06134-stagegate-rsi/README-en.md)
 - [Not Every Token Deserves Softmax](../../foundation-models/2612.06276-ark-attention/README-en.md)
 - [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README-en.md)
+- [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../recommendation-components/2612.04785-cure-coupled/README-en.md)
 - [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../foundation-models/2612.04321-unwrite/README-en.md)
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../../post-training/2612.04323-trait-selection-decomposition/README-en.md)
 - [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../agent-research/2612.04061-rankcert/README-en.md)
+- [RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval](../../recommendation-components/2612.03359-rlef-retrieval/README-en.md)
 - [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../recommendation-components/2612.03806-real-labeling/README-en.md)
 - [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../recommendation-components/2612.04106-job-person-multitask/README-en.md)
 - [Gemini 4 Audio (Live, Live Translate)](../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README-en.md)
@@ -67,8 +80,10 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [Decoupled Visual On-Policy Self-Distillation](../../post-training/2611.40583-add-opd/README-en.md)
 - [Checking Scientific Citations with Antigravity](../../agent-research/google-deepmind-20261130-citation-antigravity/README-en.md)
 - [CC-RankMixer: View-Centered Training of Per-Token FFNs for Industrial Ranking](../../recommendation-components/2611.40710-cc-rankmixer/README-en.md)
+- [Approximate Reverse Indexing for Ephemeral Content Retrieval](../../recommendation-components/2612.00284-ari-reverse/README-en.md)
 - [Video models are in-context learners](../../multimodal-models/2611.40122-video-icl/README-en.md)
 - [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../foundation-models/2611.39870-mobilellm-r2/README-en.md)
+- [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](../../post-training/2611.39202-cfa-anchors/README-en.md)
 - [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](../../post-training/2611.39004-tap/README-en.md)
 - [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../../agent-research/2611.37957-multiverse-scoring/README-en.md)
 - [MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services](../../recommendation-components/2611.36946-mt-star/README-en.md)
@@ -125,10 +140,12 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [How Far Does Lossless Re-tokenization Move an RLVR Update?](../../post-training/2611.27083-retokenization-update/README-en.md)
 - [From Acting to Learning: Experience Selection toward Continually Learning Agents](../../agent-research/2611.27159-acting-to-learning/README-en.md)
 - [Distillation with Errors: Sparse Unbiased Backpropagation for Knowledge Distillation](../../post-training/2611.27131-dwe/README-en.md)
+- [Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking](../../recommendation-components/2611.27514-dcdn-cross/README-en.md)
 - [CoEvoBench: Can LLMs Drive Recursive Co-Evolution of Agentic Systems?](../../agent-research/2611.27116-coevobench/README-en.md)
 - [CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency](../../post-training/2611.27119-ctrl/README-en.md)
 - [Accelerating Muon with Spectral Residual Correction](../../foundation-models/2611.27077-aimuon/README-en.md)
 - [$R^2$: Recognizing and Reducing Redundant Visual Tool Use](../../agent-research/2611.27070-r2-tool-redundancy/README-en.md)
+- [Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents](../../agent-research/2611.25599-tether-policy/README-en.md)
 - [Stop Going in Circles:Loop-Triggered Routing for System 1 Decision Agents](../../system-one/2611.25363-looproute/README-en.md)
 - [Sequential Anytime Valid Tests for Efficient Inference-Time Alignment](../../foundation-models/2611.26413-e-rwsc/README-en.md)
 - [Sage-Evolve-Preview: Adaptive Observation for Post-Training Self-Improvement](../../agent-research/2611.26132-sage-evolve/README-en.md)
@@ -162,6 +179,7 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [Evidence-Based Credit Assignment for Search-Augmented Language Models](../../post-training/2611.23824-eca-credit/README-en.md)
 - [EgoJev: Finding Evidence in Egocentric Video by Reading VLM Decisions](../../system-one/2611.24616-egojev/README-en.md)
 - [Counterfactual World Models: JEPAs That Reason About "What If"](../../foundation-models/2611.24778-counterfactual-wm/README-en.md)
+- [Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity](../../foundation-models/2611.24891-cap-track/README-en.md)
 - [Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling](../../agent-research/2611.24849-execjudges/README-en.md)
 - [BuggyMLE: Scaling Machine Learning Engineering Difficulty with Bug Injection](../../agent-research/2611.25088-buggymle-cci/README-en.md)
 - [Beyond Replacement: Levenshtein Editing for Diffusion Language Models](../../post-training/2611.23750-led-edits/README-en.md)
@@ -253,10 +271,13 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [ARE-bench: Benchmarking Agents' Research Ability in Real-World Researcher Sessions and Workspaces](../../agent-research/2611.14364-are-bench/README-en.md)
 - [A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets](../../post-training/2611.14467-apmd-reference-reset/README-en.md)
 - [Which Successes Make Good References? Action-Sequence Alignment for Multi-Turn On-Policy Distillation](../../post-training/2611.13135-lcs-reference-opd/README-en.md)
+- [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../../agent-research/2611.12412-shared-memory-world/README-en.md)
+- [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../../agent-research/2611.12386-shibboleth-metrics/README-en.md)
 - [Off-policy Learning with Excursion Policies](../../post-training/2611.13275-excursion-td/README-en.md)
 - [MaxIM: Maximally Informative Incremental Summarization via Reinforcement Learning](../../post-training/2611.12825-maxim/README-en.md)
 - [Inference Validation for Regulated AI: A Governed Decision Pipeline for LLM Serving](../../foundation-models/2611.12737-runway-inference-protocol/README-en.md)
 - [DRD-MOPD: Domain-Routed Delta Optimization for Multi-Teacher On-Policy Distillation](../../post-training/2611.13249-drd-mopd/README-en.md)
+- [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../../agent-research/2611.12521-s1-logit-shap/README-en.md)
 - [ADIndex: Layer-Adaptive Sparse Attention Indexing via Group-Level Distillation](../../foundation-models/2611.12956-adindex/README-en.md)
 - [e-means: outperforming k-means (in one-tenth the epochs)](../../foundation-models/2611.09501-e-means/README-en.md)
 - [Not All Entropy Is Equal: Reward-Conditioned Entropy Allocation in Reinforcement Learning with Verifiable Rewards](../../post-training/2611.09448-rcea/README-en.md)
@@ -549,12 +570,15 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [DIAL-OPD: Learning More from Fewer Tokens in On-Policy Distillation](../../post-training/2610.11659-dial-opd/README-en.md)
 - [CoTS: Competitive Token Selection for Latent Reasoning in Large Language Models](../../foundation-models/2610.20642-cots/README-en.md)
 - [SpecGuard: Proving a Task Is Broken Before the Agent Cheats](../../agent-research/2610.09159-specguard/README-en.md)
+- [Selective Transfer of RL Updates for Visual Reasoning](../../post-training/2610.08659-selective-rl-transfer/README-en.md)
 - [EmbeddingGemma 2: Unified and Efficient Multimodal Representations](../../multimodal-models/embeddinggemma2/README-en.md)
+- [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../../agent-research/2610.08106-dric-control/README-en.md)
 - [Video Encoders Built on Image Representations](../../foundation-models/2610.06616-video-encoder-selection/README-en.md)
 - [What Should World Models Forget? Stratified Retention for Continual Adaptation](../../foundation-models/2610.03713-stratified-retention-protocol/README-en.md)
 - [Sentry: Learning to Recover from LLM Agent Failures at Test Time](../../agent-research/2610.02994-sentry/README-en.md)
 - [SEER: Self-Evolving Event Reasoning and Retrieval for Time Series Forecasting](../../agent-research/2610.04109-seer-forecasting/README-en.md)
 - [LESSER: Post-Training Data Selection with Output-Layer Gradients](../../post-training/2610.03702-lesser/README-en.md)
+- [KV$^2$: A Self-Refining KV Cache](../../foundation-models/2610.03198-kv2-cache/README-en.md)
 - [FrugalEvo: Towards Cost-Aware LLM-Guided Program Evolution](../../agent-research/2610.03675-frugalevo/README-en.md)
 - [Follow the Winners: Conservative Policy Improvement with the Cross-Entropy Method for Critic-Free RFT](../../post-training/2610.03361-follow-the-winners/README-en.md)
 - [Credit Where It Matters: Dependency-Aware Policy Optimization for Terminal Agents](../../agent-research/2610.03634-depgpo/README-en.md)
@@ -588,6 +612,7 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [DeFA: Dependency-Guided Failure Attribution for LLM Agents](../../agent-research/2610.01256-defa/README-en.md)
 - [Code Owns the Simulation, Jev Owns the Evaluation](../../agent-research/2610.01834-jev-lookahead/README-en.md)
 - [Causal Memory Policy: Making Memory Utility Identifiable by Intervening on Retrieval](../../agent-research/2610.02070-causal-memory-policy/README-en.md)
+- [Capturing In-Context Learning Dynamics with Task Operators](../../foundation-models/2610.01054-task-operators/README-en.md)
 - [CARM: Cancellation-Aware Response Masking for LLM Reinforcement Learning](../../post-training/2610.02039-carm/README-en.md)
 - [Beyond Memory: Harnessing Long-Horizon Agents with Explicit Belief States](../../agent-research/2610.01415-belief-state-pos/README-en.md)
 - [AutoCompact: Learning When to Compact Context in Long-Horizon Coding Agents](../../agent-research/2610.02163-autocompact/README-en.md)
@@ -952,6 +977,7 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [Melo: A Production LLM-Powered Music Recommendation Agent](../../reproductions/2607.23718-melo/README-en.md)
 - [Breaking the Loop: An Empirical Comparison of Strategies for Novelty and Freshness in YouTube Music](../../reproductions/2607.23749-youtube-freshness/README-en.md)
 - [EGR: Embedding-Native Generative Retrieval with a Shared LLM](../../reproductions/2607.23038-egr/README-en.md)
+- [First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation](../../post-training/2607.22766-in-context-shapley/README-en.md)
 - [Windowed-MTP: Removing the Full-Context Draft-KV Tax at Million-Token Context](../../reproductions/2607.21535-windowed-mtp/README-en.md)
 - [PinEqualizer: Full Funnel Content Exploration and Debiasing System at Pinterest](../../reproductions/2607.22518-pinequalizer/README-en.md)
 - [Parameter-free Adaptive Sparse Attention via Compression-Based Content Selection](../../reproductions/2607.21752-gzip-sparse-attention/README-en.md)
@@ -1133,6 +1159,7 @@ The catalog lists 1395 entries from the shared research manifest. English write-
 - [Deploying Semantic ID-based Generative Retrieval for Large-Scale Podcast Discovery at Spotify](../../reproductions/2603.17540-glide/README-en.md)
 - [Large Reasoning Models Struggle to Transfer Parametric Knowledge Across Scripts](../../post-training/2603.17070-cross-script-knowledge-transfer/README-en.md)
 - [POLCA: Stochastic Generative Optimization with LLM](../../agent-research/2603.14769-polca/README-en.md)
+- [Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach](../../agent-research/2604.03257-bounded-judge-cmle/README-en.md)
 - [Thinking to Recall: How Reasoning Unlocks Parametric Knowledge in LLMs](../../foundation-models/2603.09906-thinking-to-recall/README-en.md)
 - [Efficient, Property-Aligned Fan-Out Retrieval via RL-Compiled Diffusion](../../foundation-models/2603.06397-r4t/README-en.md)
 - [SORT: A Systematically Optimized Ranking Transformer for Industrial-scale Recommenders](../../reproductions/2603.03988-sort-ranking/README-en.md)

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 4,
+  "caption": "Figure 1. The traffic shaper implements CAP-AND-TRACK. (a) One enqueue interface feeds online and batch queues. TRACK runs…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    48,
+    55,
+    547,
+    209
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.24891v1#page=4",
+  "source_pdf_sha256": "5959e43229089357c021e1c5a6761a20756bbfc0360188689e5c15e5576c8c99",
+  "asset_sha256": "1d324dde23e1ee10567639cd533632b28b8b02233e2b7bf2eff508c5efb8f299",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

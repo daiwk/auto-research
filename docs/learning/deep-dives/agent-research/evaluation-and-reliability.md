@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-12-18 · 61 篇主题资料 / 25 篇重点对照
+[Agent](../index.md) · 更新 2026-12-18 · 65 篇主题资料 / 29 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -50,6 +50,10 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../../agent-research/2612.04061-rankcert/README.md) · [原始来源](https://arxiv.org/abs/2612.04061v1)<br>章节：核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 把弱裁判假阳性审计和污染预算传播为clean同时区间、严格部分序、名次集合与双向e-BH gate；本地只实现CP/Hoeffding/固定可预测下注。 | BranchCert认证固定有限表总差并共享已付parent；RankCert瞄准干净总体性能。无放回任意停时、审计A1、ceiling A3与下注A4保护的对象不同，不能互相替代。 |
 | [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../../agent-research/2612.04148-crossirt/README.md) · [原始来源](https://arxiv.org/abs/2612.04148v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 对作者固定末分执行Final→Final的target-masked Ridge/LOMO及LOFO敏感性，不重建过程信号。 | 不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。 |
 | [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../../../agent-research/2612.08376-creative-trace/README.md) · [原始来源](https://arxiv.org/abs/2612.08376v1)<br>章节：同主题比较与边界 | CreativeTrace 用固定标注的严格集合/路径/角色题追溯多人观点。 | CTXGAP 在不同执行视图上配对测事实恢复，CreativeTrace 的分族分母与会议语境决定严格评分难度。 |
+| [Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach](../../../agent-research/2604.03257-bounded-judge-cmle/README.md) · [原始来源](https://arxiv.org/abs/2604.03257v1)<br>章节：同主题比较与边界 | RankCert 使用同时区间和弱裁判审计给比较部分序；CMLE 为单一失败率及 judge error 做受约束点估计。 | 高似然点估计不等于显著排名。 |
+| [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../../../agent-research/2610.08106-dric-control/README.md) · [原始来源](https://arxiv.org/abs/2610.08106v1)<br>章节：同主题比较与边界 | Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。 | 修改 question 前先检查约束版本。 |
+| [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../../../agent-research/2611.12386-shibboleth-metrics/README.md) · [原始来源](https://arxiv.org/abs/2611.12386v1)<br>章节：同主题比较与边界 | CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。 | 两者均需隔离用于学习的观测和评价。 |
+| [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [原始来源](https://arxiv.org/abs/2611.12521v1)<br>章节：同主题比较与边界 | CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。 | 不能用前者分数解释单题特征。 |
 
 </div>
 
@@ -180,6 +184,30 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 同一观点可以在不同轮次被命名、辩护和采纳。严格集合分对漏掉一个引用敏感。CTXGAP 则把重要事实和任务视图固定后测差距，不能直接拿两个总分比较可恢复性。
 
 对照来源：[creative-trace](../../../agent-research/2612.08376-creative-trace/README.md) · [ctxgap](../../../agent-research/2610.20003-ctxgap/README.md)
+
+### CMLE：带裁判误差约束的评估估计
+
+CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 边际 q 同时依赖三参数，漏链式项会改变投影优化。 在内部点用中心有限差分对照三方向。
+
+对照来源：[bounded-judge-cmle](../../../agent-research/2604.03257-bounded-judge-cmle/README.md) · [rankcert](../../../agent-research/2612.04061-rankcert/README.md)
+
+### DRIC-Agent：固定评测条件下的数据修复
+
+Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 局部未执行旧失败可被假装已修复，原文要求重新评价。 complete=false 时即使候选失败集空也保留旧。
+
+对照来源：[dric-control](../../../agent-research/2610.08106-dric-control/README.md) · [scientific-dataset-curation](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md)
+
+### Shibboleth：外部遥测的被动区分性评估
+
+CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归一化分布的 TV 为 1。 组一只有 a、组二只有 b。
+
+对照来源：[shibboleth-metrics](../../../agent-research/2611.12386-shibboleth-metrics/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
+
+### S1-SHAP：概率饱和时的 logit-link 归因
+
+CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。 三个特征只有空/全和一个 singleton 时应报不足。
+
+对照来源：[s1-logit-shap](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -405,9 +433,65 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 
     对照来源：[creative-trace](../../../agent-research/2612.08376-creative-trace/README.md) · [ctxgap](../../../agent-research/2610.20003-ctxgap/README.md)
 
+### 与 RankCert 的输出差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-bounded-judge-cmle}
+
+??? note "展开答案与例子"
+
+    **答案：** CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 边际 q 同时依赖三参数，漏链式项会改变投影优化。
+
+    **教学例子：** 高似然点估计不等于显著排名。 在内部点用中心有限差分对照三方向。
+
+    对照来源：[bounded-judge-cmle](../../../agent-research/2604.03257-bounded-judge-cmle/README.md) · [rankcert](../../../agent-research/2612.04061-rankcert/README.md)
+
+### 与 Scientific Dataset Curation 的侧重？ 如何用固定输入核对该差异？ {#cross-cross-closure-dric-control}
+
+??? note "展开答案与例子"
+
+    **答案：** Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 局部未执行旧失败可被假装已修复，原文要求重新评价。
+
+    **教学例子：** 修改 question 前先检查约束版本。 complete=false 时即使候选失败集空也保留旧。
+
+    对照来源：[dric-control](../../../agent-research/2610.08106-dric-control/README.md) · [scientific-dataset-curation](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md)
+
+### 与 CrossIRT 的数据对象？ 如何用固定输入核对该差异？ {#cross-cross-closure-shibboleth-metrics}
+
+??? note "展开答案与例子"
+
+    **答案：** CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归一化分布的 TV 为 1。
+
+    **教学例子：** 两者均需隔离用于学习的观测和评价。 组一只有 a、组二只有 b。
+
+    对照来源：[shibboleth-metrics](../../../agent-research/2611.12386-shibboleth-metrics/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
+
+### 与 CrossIRT 的观测粒度？ 如何用固定输入核对该差异？ {#cross-cross-closure-s1-logit-shap}
+
+??? note "展开答案与例子"
+
+    **答案：** CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。
+
+    **教学例子：** 不能用前者分数解释单题特征。 三个特征只有空/全和一个 singleton 时应报不足。
+
+    对照来源：[s1-logit-shap](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。
+
+涉及：[s1-logit-shap](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
+
+**2026-12-18** · CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。
+
+涉及：[shibboleth-metrics](../../../agent-research/2611.12386-shibboleth-metrics/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
+
+**2026-12-18** · Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。
+
+涉及：[dric-control](../../../agent-research/2610.08106-dric-control/README.md) · [scientific-dataset-curation](../../../agent-research/google-deepmind-20261201-scientific-dataset-curation/README.md)
+
+**2026-12-18** · RankCert 使用同时区间和弱裁判审计给比较部分序；CMLE 为单一失败率及 judge error 做受约束点估计。
+
+涉及：[bounded-judge-cmle](../../../agent-research/2604.03257-bounded-judge-cmle/README.md) · [rankcert](../../../agent-research/2612.04061-rankcert/README.md)
 
 **2026-12-18** · 纳入会议观点来源的严格集合与路径评分，保留分族及配对视图的分母区分。
 
@@ -489,7 +573,7 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 65 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -554,6 +638,10 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 - [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../../agent-research/2612.04061-rankcert/README.md)
 - [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../../agent-research/2612.04148-crossirt/README.md)
 - [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../../../agent-research/2612.08376-creative-trace/README.md)
+- [Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach](../../../agent-research/2604.03257-bounded-judge-cmle/README.md)
+- [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../../../agent-research/2610.08106-dric-control/README.md)
+- [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../../../agent-research/2611.12386-shibboleth-metrics/README.md)
+- [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../../../agent-research/2611.12521-s1-logit-shap/README.md)
 
 </details>
 

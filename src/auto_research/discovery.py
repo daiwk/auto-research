@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Iterable
 from urllib.parse import urlparse
 
+from .discovery_watermark import validated_protected_selections
 from .models import Paper
 from .papers import ArxivClient, canonical_arxiv_id, paper_recency, paper_revision
 from .discovery_review import (
@@ -289,6 +290,10 @@ def _validated_window_selection_records(docs: Path, state: dict) -> dict[str, di
                 "review_scope": "title-abstract-selection",
                 "selection_artifact": str(selection_path.relative_to(docs.resolve())),
             }
+        protected = validated_protected_selections(docs, state, register)
+        if result.keys() & protected.keys():
+            return None
+        result.update(protected)
         return result
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
@@ -420,6 +425,9 @@ def triage_candidates(
                 "repository_status": status,
                 "selection_only": selection_only,
                 "selection_reopened": selection_only and review_required,
+                **({"primary_source_selection_completed": True,
+                    "selection_review_scope": "protected-primary-source-selection"}
+                   if selection_only and baseline.get("primary_source_selection_completed") is True else {}),
                 **({"selection_reopen_reason": (
                     "newer-version" if newer else "metadata-changed" if changed_metadata
                     else "new-priority-evidence-after-selection" if selection_priority
@@ -476,6 +484,10 @@ def build_discovery_payload(
                          for candidate in candidates)
     if selected_count:
         counts["selection-reviewed"] = selected_count
+        protected_count = sum(bool(candidate.get("primary_source_selection_completed")) for candidate in candidates
+                              if candidate["repository_status"] == "selection-reviewed")
+        if protected_count:
+            counts["protected-primary-selection-reviewed"] = protected_count
         counts["selection_reopened"] = sum(bool(candidate.get("selection_reopened"))
                                            for candidate in candidates)
     return {
@@ -504,12 +516,13 @@ def render_discovery_summary(payload: dict) -> str:
     pending = [item for item in payload["candidates"] if item.get("accepted_unimplemented")
                or item.get("repository_status") in {"accepted-unimplemented", "implementation-pending"}]
     deferred = [item for item in payload["candidates"] if item.get("repository_status") == "review-deferred"]
+    selection_label = "选题已筛（含受保护原文，方法未验）" if counts.get("protected-primary-selection-reviewed") else "P2选题已筛（方法未验）"
     lines = [
         f"# {payload['track']} 论文候选差分",
         "",
         f"扫描窗口：{payload['window']['start']} 至 {payload['window']['end']}",
         "",
-        "| 未审候选 | 已收录（非复现完成） | 方法/成本审查终态 | P2选题已筛（方法未验） | 已接受未实现 | 暂缓未接受 | Google / Meta 重点复核 |",
+        f"| 未审候选 | 已收录（非复现完成） | 方法/成本审查终态 | {selection_label} | 已接受未实现 | 暂缓未接受 | Google / Meta 重点复核 |",
         "| ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         f"| {counts['new']} | {counts.get('catalogued', 0)} | {counts['reviewed']} | "
         f"{counts.get('selection-reviewed', 0)} | "
@@ -520,7 +533,7 @@ def render_discovery_summary(payload: dict) -> str:
         f"晚索引或历史未审候选 {len(backlog)} 篇。"
         "‘新候选’只表示仓库尚未审计，并不等于当天新发表；机构词命中也不等于作者单位。",
         f"已知论文待复核的版本更新 {len(revisions)} 篇，单独计数，不计入新 v1。",
-        f"P2选题筛查仅在原窗口/版本/元数据上有效；本次重开 {counts.get('selection_reopened', 0)} 篇，"
+        f"{selection_label}仅在原窗口/版本/元数据上有效；本次重开 {counts.get('selection_reopened', 0)} 篇，"
         "新版本、摘要变化、新增Google/Meta证据或可溯源结构化生产线索不会被选题终态隐藏。",
         f"另有 {len(unresolved_dates)} 篇公告条目的原始日期待解析，不计为当天新发表或历史补漏。",
         f"已接受但未实现的机会项 {len(pending)} 篇；不是自动实现队列，不阻塞已完成的方法审查。",
@@ -647,7 +660,7 @@ def render_discovery_summary(payload: dict) -> str:
             "",
             f"已收录 {counts.get('catalogued', 0)} 篇，审查终态 {counts['reviewed']} 篇；"
             "收录不表示完整复现，组件、接口和完整实验边界须查看 manifest 与独立详情。",
-            f"另有P2选题已筛 {counts.get('selection-reviewed', 0)} 篇，方法未核验，不计作已复现或实质拒绝。",
+            f"另有{selection_label} {counts.get('selection-reviewed', 0)} 篇，方法未核验，不计作已复现或实质拒绝。",
             "",
         ]
     )

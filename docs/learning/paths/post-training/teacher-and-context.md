@@ -7,7 +7,7 @@ hide:
 
 # 教师与纠错：额外信息何时能帮到学生
 
-[LLM 后训练](index.md) / 244 个问题 · 61 篇论文
+[LLM 后训练](index.md) / 248 个问题 · 62 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">248 个问题 · 62 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:flex-failure" data-paper-title="Thanks for Failing: Better Test-Time Search from Wrong Attempts" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Thanks for Failing: Better Test-Time Search from Wrong Attempts LLM 后训练 Meta Superintelligence Labs / UC Berkeley 2026-12-14 重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入同一词表已测的 clean/failure logits；覆盖零强度、反向 mask 和低概率屏蔽。没有生成历史、模型 sampling 或 verifer。  FLEx teacher-and-context LLM 后训练 教师与纠错：额外信息何时能帮到学生 为何用两次同模型预测？ 外推隔离上下文造成的分布变化。 同一 token 在失败历史下分数变高，可向反方向移动。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-flex-failure-27166f3b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8b7c83a7d3bcff29">为何用两次同模型预测？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aflex-failure">Thanks for Failing: Better Test-Time Search from Wrong Attempts</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Superintelligence Labs / UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>外推隔离上下文造成的分布变化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一 token 在失败历史下分数变高，可向反方向移动。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21487v1">原论文</a> · <a href="../../../../post-training/2612.21487-flex-failure/">实现解读</a> · <a href="#qa-8b7c83a7d3bcff29">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:flex-failure" data-paper-title="Thanks for Failing: Better Test-Time Search from Wrong Attempts" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Thanks for Failing: Better Test-Time Search from Wrong Attempts LLM 后训练 Meta Superintelligence Labs / UC Berkeley 2026-12-14 重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入同一词表已测的 clean/failure logits；覆盖零强度、反向 mask 和低概率屏蔽。没有生成历史、模型 sampling 或 verifer。  FLEx teacher-and-context LLM 后训练 教师与纠错：额外信息何时能帮到学生 λ=0 对应什么？ 普通方向恢复 clean logits，仍可保留 plausibility mask。 [3,2] 经过 λ=0 保持 [3,2]。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-8389f64fcde92203">λ=0 对应什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aflex-failure">Thanks for Failing: Better Test-Time Search from Wrong Attempts</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Superintelligence Labs / UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>普通方向恢复 clean logits，仍可保留 plausibility mask。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>[3,2] 经过 λ=0 保持 [3,2]。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21487v1">原论文</a> · <a href="../../../../post-training/2612.21487-flex-failure/">实现解读</a> · <a href="#qa-8389f64fcde92203">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:flex-failure" data-paper-title="Thanks for Failing: Better Test-Time Search from Wrong Attempts" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Thanks for Failing: Better Test-Time Search from Wrong Attempts LLM 后训练 Meta Superintelligence Labs / UC Berkeley 2026-12-14 重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入同一词表已测的 clean/failure logits；覆盖零强度、反向 mask 和低概率屏蔽。没有生成历史、模型 sampling 或 verifer。  FLEx teacher-and-context LLM 后训练 教师与纠错：额外信息何时能帮到学生 FLEx 与 React-OPSD 的更新时间？ FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。 失败 token 不要求更新 FLEx 权重。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-76952ffc35d57d78">FLEx 与 React-OPSD 的更新时间？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aflex-failure">Thanks for Failing: Better Test-Time Search from Wrong Attempts</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Superintelligence Labs / UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>失败 token 不要求更新 FLEx 权重。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21487v1">原论文</a> · <a href="../../../../post-training/2612.21487-flex-failure/">实现解读</a> · <a href="#qa-76952ffc35d57d78">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:flex-failure" data-paper-title="Thanks for Failing: Better Test-Time Search from Wrong Attempts" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Thanks for Failing: Better Test-Time Search from Wrong Attempts LLM 后训练 Meta Superintelligence Labs / UC Berkeley 2026-12-14 重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入同一词表已测的 clean/failure logits；覆盖零强度、反向 mask 和低概率屏蔽。没有生成历史、模型 sampling 或 verifer。  FLEx teacher-and-context LLM 后训练 教师与纠错：额外信息何时能帮到学生 反向外推仍使用哪路门槛？ clean logits。使用失败路门槛会允许原本极不可信 token。 clean=-20、failed=100 的 token 仍可能被屏蔽。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-95be62ad3f25cc55">反向外推仍使用哪路门槛？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aflex-failure">Thanks for Failing: Better Test-Time Search from Wrong Attempts</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta Superintelligence Labs / UC Berkeley</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>clean logits。使用失败路门槛会允许原本极不可信 token。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>clean=-20、failed=100 的 token 仍可能被屏蔽。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21487v1">原论文</a> · <a href="../../../../post-training/2612.21487-flex-failure/">实现解读</a> · <a href="#qa-95be62ad3f25cc55">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cox-opd" data-paper-title="Match While Alive: A Survival View of On-Policy Trajectory Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Match While Alive: A Survival View of On-Policy Trajectory Distillation LLM 后训练 University of Texas at Austin 2026-12-08 标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。学生生成整条轨迹之后才计算权重，实际长度决定基线风险。作者用另行采样的教师延续检验权重和可恢复性之间的关系，训练权重本身只使用缓存分数。 完整训练和评测矩阵成本过高，不复现（审查 DONE）。本地 CPU L1 计算固定 rollout 的生存权重和裁剪目标。完整训练和评测矩阵成本过高，不复现（审查 DONE）。survival_credit 接收单条完成轨迹的有限对数概率差，向量不含提示或补齐。以对数空间合成风险，保留极小基线在放大前的数值。按附录 B.4，clipped_rollout_loss 用调用方提供的新旧策略比和上述固定优势，计算每条轨迹式（3）的负裁剪和。调用方可按自己的批协议对轨迹取平均。  On-policy distillation LLM 后训练 教师与纠错：额外信息何时能帮到学生 教师每步都能取分，为什么还建模匹配寿命？ 后期分数仍可取得，但学生偏离后教师的后续预测未必能提供同样有用的监督。寿命模型把这种不确定性变成连续权重。 两个同样长的轨迹在第 2 步偏差不同，后者可能在第 3 步得到更低权重。两条轨迹仍完整生成。 2026-12-11">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
 <span id="paper-post-training-cox-opd-3751c55d" class="ar-learning-paper-anchor"></span>

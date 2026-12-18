@@ -7,7 +7,7 @@ hide:
 
 # 会预测下一幕，还不等于会行动或保持同一个世界
 
-[多模态](../index.md) · 更新 2026-12-14 · 44 篇主题资料 / 28 篇重点对照
+[多模态](../index.md) · 更新 2026-12-18 · 45 篇主题资料 / 29 篇重点对照
 
 世界模型需要分别回答：状态表征保留什么、动作如何影响未来、计划怎样被验收、跨段记忆如何维持。LeWAM与V-JEPA Policy连接预测和动作，预测—规划评测拆解误差，WOVEN提供视觉转移监督，PPMem维护几何记忆，VBVR-Pro定义可执行验收。 SWIM从离线动作可预测性学习状态坐标的相对权重，训练期校准latent距离，部署时不向规划器增加真实状态。
 
@@ -53,6 +53,7 @@ hide:
 | [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) · [原始来源](https://deepmind.google/models/model-cards/gemini-4-audio/)<br>章节：同主题比较与边界 | Gemini4Audio正式报告量化production流式语音/翻译与主动视频；明确pass@1、WEB/EGO子集、外部对手分数，以及开始和持续延迟的不同口径。 | RSLiveBench的live是新采场景与答案禁运，Audio的live是连续输入和及时响应。新鲜度不能替代时延，部分协议scorer不能替代闭源语音模型评测；本篇review-only。 |
 | [GazeWAM: Intent-Aware Egocentric World Action Models](../../../foundation-models/2612.06653-gazewam/README.md) · [原始来源](https://arxiv.org/abs/2612.06653v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | GazeWAM 用过去眼动预测可能的未来，再用外部标注对腕部轨迹做离线选择判分。 | EgoJEPA 学习动作效果并适配真实机器人的动作接口。GazeWAM 的几何意图分数无法验证闭环控制，EgoJEPA 的控制成功率也不能替代 look-only 误触率。 |
 | [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [原始来源](https://arxiv.org/abs/2612.17342v1)<br>章节：同主题比较与边界 | MAGE 将尺寸离散选项或统计分布作为相对长度的对数似然，搜索全局尺度。 | SCALE4D 用相机与训练数据建立物理单位并输出时空几何。MAGE 的局部估计依赖相对几何及物体尺寸证据。 |
+| [Structure-from-Motion by Looping a Feedforward Transformer](../../../multimodal-models/2612.10865-loopmap-stop/README.md) · [原始来源](https://arxiv.org/abs/2612.10865v1)<br>章节：同主题比较与边界 | SCALE4D 面向时空轨迹和米制尺度读出；LoopMap 针对多视角重建的同一 latent solver 自适应迭代数。 | 下一轮 latent 差不是尺度真值误差。 |
 
 </div>
 
@@ -201,6 +202,12 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 相机平移的公制跨度能随多视角射线进入几何模型。偶遇尺子则在相对几何恢复之后约束一个比例。两个尺寸先验都偏小也可能给出尖峰，因此似然峰与标定真值属于不同证据。
 
 对照来源：[mage-rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
+
+### LoopMap：相机与图像 latent 的自适应停机
+
+LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。 原式严格小于 γ；相等继续直至满足阈值或 Kmax。 δ2=.2、δ3=.1 时停 3。
+
+对照来源：[loopmap-stop](../../../multimodal-models/2612.10865-loopmap-stop/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -456,9 +463,23 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 
     对照来源：[mage-rulers](../../../foundation-models/2612.17342-mage-rulers/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
+### 与 SCALE4D 的目标差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-loopmap-stop}
+
+??? note "展开答案与例子"
+
+    **答案：** LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。 原式严格小于 γ；相等继续直至满足阈值或 Kmax。
+
+    **教学例子：** 下一轮 latent 差不是尺度真值误差。 δ2=.2、δ3=.1 时停 3。
+
+    对照来源：[loopmap-stop](../../../multimodal-models/2612.10865-loopmap-stop/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · SCALE4D 面向时空轨迹和米制尺度读出；LoopMap 针对多视角重建的同一 latent solver 自适应迭代数。
+
+涉及：[loopmap-stop](../../../multimodal-models/2612.10865-loopmap-stop/README.md) · [scale4d](../../../foundation-models/2611.35119-scale4d/README.md)
 
 **2026-12-14** · 增加物体尺寸似然的尺度标定路径，与相机条件米制几何并列。
 
@@ -552,7 +573,7 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 
 覆盖 22 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 44 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -600,6 +621,7 @@ GazeWAM 的两条注视输入解决同一过去观测对应多个未来的问题
 - [Gemini 4 Audio (Live, Live Translate)](../../../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md)
 - [GazeWAM: Intent-Aware Egocentric World Action Models](../../../foundation-models/2612.06653-gazewam/README.md)
 - [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../../foundation-models/2612.17342-mage-rulers/README.md)
+- [Structure-from-Motion by Looping a Feedforward Transformer](../../../multimodal-models/2612.10865-loopmap-stop/README.md)
 
 </details>
 

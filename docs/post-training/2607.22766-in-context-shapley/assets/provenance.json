@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 3,
+  "caption": "Figure 1: Overview of the data valuation pipeline. Phase 1 constructs a directed k-NN graph weighted by one-shot…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    100,
+    64,
+    510,
+    188
+  ],
+  "source_url": "https://arxiv.org/pdf/2607.22766v2#page=3",
+  "source_pdf_sha256": "7499594527276f76de3b709a6da79b6bd2ed2a3cb67c5e53e2d410eaf943d36d",
+  "asset_sha256": "8611f2630e5729e6dc5e15603b9f8f166c9162f430db1d472bad62b7e90c2fc6",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

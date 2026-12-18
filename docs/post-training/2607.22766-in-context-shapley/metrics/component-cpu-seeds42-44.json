@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "method": "in-context-shapley",
+  "manifest_ref": "post-training:in-context-shapley",
+  "dataset": {
+    "id": "synthetic:dec18-review-closure-in-context-shapley-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:db6918358b705ca80ca23317803d267a93f773e195e221b9eb1c45756c60afe4",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "directed_influence": true,
+        "isolated_undefined": true,
+        "passive_active_not_equal": true,
+        "local_z": true
+      },
+      "metrics": {
+        "anchor_outgoing": -2.0,
+        "isolated_ook": 1.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "directed_influence": true,
+        "isolated_undefined": true,
+        "passive_active_not_equal": true,
+        "local_z": true
+      },
+      "metrics": {
+        "anchor_outgoing": -2.0,
+        "isolated_ook": 1.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "directed_influence": true,
+        "isolated_undefined": true,
+        "passive_active_not_equal": true,
+        "local_z": true
+      },
+      "metrics": {
+        "anchor_outgoing": -2.0000000000000004,
+        "isolated_ook": 1.0
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "anchor_outgoing": -2.0,
+    "isolated_ook": 1.0
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "316838695aef15c3d150aee57a760db8b586d813",
+    "accelerator": "CPU",
+    "artifact_path": "docs/post-training/2607.22766-in-context-shapley/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec18_review_components.py": "7a89670ade72d157f86227dd0a32f224b87f15feb178c8e4e05d1854a0272fcf",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/nov16-dec18-review-closure/preflight.json": "eb74d210851e9bcce108c78d43a4cb6d0bae5c52dac27b4cedcfdfef0db62de0",
+      "src/auto_research/post_training/flex_failure_guidance.py": "e6bba594e5780005eb8dc4a81cb5d002f8ea5d36221c734fc1c20bd2706dcbcd",
+      "src/auto_research/reproductions/approx_reverse_index.py": "b9d3f010bdc6a44e1e7bdd64c3807c6b4b8d8b8bddd7bb1056b354446a00ea8a",
+      "src/auto_research/post_training/in_context_shapley.py": "db6918358b705ca80ca23317803d267a93f773e195e221b9eb1c45756c60afe4",
+      "src/auto_research/reproductions/bad_backtracking.py": "26b9194e75c7d2f9a6a997b1f0b87d4a70a53c3ca64956df3eefbfca9473b0f4",
+      "src/auto_research/reproductions/rlef_retrieval.py": "2fa8b0dd502fc9a68096987bd83dfd1f06315aa066f6edb807e53b09a6e9c0a8",
+      "src/auto_research/reproductions/rolgal_labels.py": "75b12495a91ef4f1be847481b07d52cec046ecf66d7f6521cf39edf0f2b9e091",
+      "src/auto_research/agent_research/stagegate_rsi.py": "56ceda9769d5c670a53d2ae525da9d62d4b629848637330f830564f838336b7c",
+      "src/auto_research/agent_research/tether_abstract_policy.py": "4f94511b620597003e4bc9e2ff4688490d63587f29d1ad9e443afb6532618257",
+      "src/auto_research/multimodal_models/fuxi_role_residual.py": "98cfbc52bc43789ba48e9450bc9c077f155dc7ffbb7bd97ee85bf640de7ff327",
+      "src/auto_research/multimodal_models/loopmap_stopping.py": "6adbe1e1d8def2162930845465a427db88621856f76a02aebc6235a057cad77b",
+      "src/auto_research/reproductions/gamehook_rewards.py": "6a306778125f84197116bdb2268967245049bdaa184067ac7fc4a9b5824910cd",
+      "src/auto_research/reproductions/recformer_distillation.py": "2ba6d4e3e6c7937d2d02a84be785617563d1665494d253c327130d1b8d6d4f1c",
+      "src/auto_research/reproductions/cure_coupled_rewards.py": "2531308650f6dd255f7f2a4affd99827750fbaf66a7a4749364397f504a4b3ca",
+      "src/auto_research/reproductions/figen_cvae.py": "e2fa0f3af5be0dc5024a48c93fb4409ee01bc14f02a9fded5336840669266e9c",
+      "src/auto_research/reproductions/gcr_slate_policy.py": "7037a08065dfd471be0091c78f89edba5b332aa1a02e996fcc12d1ecc3e90ae9",
+      "src/auto_research/foundation_models/cap_track_dispatch.py": "a43be03c415c1a9b5a7dc702fa7af069bf0652acf5418ba82b5ef6d3d231a8aa",
+      "src/auto_research/post_training/content_free_anchors.py": "80f117841bb22317391f5927c5cbf047f2f10538d075ef7ecec1d5704457d229",
+      "src/auto_research/agent_research/bounded_judge_cmle.py": "a94fb1a033094aa26fd16c9cbb7272e659c659628dfa08e2a2d87d60475ceff3",
+      "src/auto_research/foundation_models/task_operator_replay.py": "d554ef071e767832300b88965c24a4d582a4426a16abea58f94dee693c2c29da",
+      "src/auto_research/foundation_models/kv2_reconstruction.py": "cbee84fa8a52ccd3bfd94c20402fcc4606521749e7ccfeedb890c23b23333b60",
+      "src/auto_research/agent_research/dric_repair_control.py": "48a0f12b7af62714c8db81894e020356b62eaee78cc793dac0516fef935e0db0",
+      "src/auto_research/post_training/selective_rl_transfer.py": "80c70102c408ad44164fdc00fd8da7cdf2e977e16533bc138c80de691ca67bcd",
+      "src/auto_research/agent_research/shibboleth_passive_metrics.py": "d945a4474bac0d788b23f3f1ff36cee33056ef63d4ae24b9dece5adb303f8089",
+      "src/auto_research/agent_research/shared_memory_world_metrics.py": "8473b6d8723cdd0bf707e937f5e3dd10c70a0524f287a864efc92aeccdb9090a",
+      "src/auto_research/agent_research/s1_logit_shap.py": "d655e83a3f732c4ea9ffe506dde18b4a4658b3b50f8aee0259a6d801b9a7b69d"
+    },
+    "dataset_fingerprint": "sha256:34673b1e5bdb10b128e0e6f8fbf3b1890353da8d8c994263e872700959a7065a",
+    "raw_runner_artifact_sha256": "d69cc427adf71a47ee88baec32e737e344b5b41f61487d895e6994c520f32171"
+  }
+}

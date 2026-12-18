@@ -107,6 +107,11 @@ def test_reviewed_revisions_are_persisted_as_observed_metadata_not_implementatio
     assert len(reviews) == 17
     for review in reviews:
         row = versions[review["id"]]
+        while row.get("previous_observation") and (
+            row["revision"] != review["revision"] or row["metadata_sha256"] != review["metadata_sha256"]
+            or row.get("source_evidence") != [{"url": review["source_url"], "sha256": review["source_sha256"]}]
+        ):
+            row = row["previous_observation"]
         assert row["revision"] == review["revision"] > review["previous_reviewed_revision"]
         assert row["metadata_sha256"] == review["metadata_sha256"]
         assert row["source_evidence"] == [{"url": review["source_url"], "sha256": review["source_sha256"]}]

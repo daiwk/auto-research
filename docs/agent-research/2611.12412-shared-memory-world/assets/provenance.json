@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "page": 4,
+  "caption": "Figure 2. One world, step by step. Every step of the world of Figure 1, in the order…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    39,
+    75,
+    558,
+    284
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.12412v2#page=4",
+  "source_pdf_sha256": "78e62a4b25f0f1a677f72ef4a197f863fcb0a4b783d239edc0ebc0b015cf80c8",
+  "asset_sha256": "10ebc06b7b8d1240343c479e921be8ce7cb596b2384687c782380174e7383e65",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

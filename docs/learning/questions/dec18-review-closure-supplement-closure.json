@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:dcdn-cross": {
+      "questions": [
+        {
+          "id": "dcdn-cross-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么可以删人工比值？",
+          "answer": "分子分母保留为原始特征，通过倒数分支实现显式比值。",
+          "example": "点击 6、曝光 3，倒数交叉可产生 2。"
+        },
+        {
+          "id": "dcdn-cross-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "近零分母如何控制？",
+          "answer": "倒数分母绝对值至少 .01，并保留原符号；非法维掩码为零。",
+          "example": "-0.001 的有效倒数为 -100。"
+        },
+        {
+          "id": "dcdn-cross-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 DCN-V2 的交叉族差异是什么？",
+          "answer": "DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。",
+          "example": "两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。"
+        },
+        {
+          "id": "dcdn-cross-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "怎样控制浮点和掩码错误？",
+          "answer": "固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。",
+          "example": "禁用所有分母时只应得到乘积交叉和残差。"
+        }
+      ]
+    },
+    "agent-research:frame-cache-replay": {
+      "questions": [
+        {
+          "id": "frame-cache-replay-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么高命中率仍可能花费高？",
+          "answer": "写入的单位价格远高于读取，少量大额写入可能占主要输入成本。",
+          "example": "1000 个热读按 .1 计 100，而 100 次长 TTL 写入计 200。"
+        },
+        {
+          "id": "frame-cache-replay-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "auto 在什么情况下有用？",
+          "answer": "首次短 TTL，近一小时再次调用时选择长 TTL；后续间隔复用摊薄写费。",
+          "example": "固定 100-token 前缀在第 0、12、20 分钟调用，共 125+200+10。"
+        },
+        {
+          "id": "frame-cache-replay-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 AKV 的缓存状态区别是什么？",
+          "answer": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。",
+          "example": "逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。"
+        },
+        {
+          "id": "frame-cache-replay-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "如何测试热 5m entry 不被误升级？",
+          "answer": "固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。",
+          "example": "使用新 effort 即使字节相同也必须重新写入。"
+        }
+      ]
+    }
+  }
+}

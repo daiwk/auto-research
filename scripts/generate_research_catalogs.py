@@ -61,6 +61,10 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "flex-failure": ("策略优化", "rollout 预算分配"),
+        "in-context-shapley": ("奖励、信用与课程", "优势估计与多目标优化"),
+        "cfa-anchors": ("在线强化学习与稳定性", "约束与安全预算"),
+        "selective-rl-transfer": ("蒸馏与训练闭环", "教师锚点与 SFT-RL 混合"),
         "cox-opd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "rtr-davpo": ("奖励、信用与课程", "步骤奖励与信用分配"),
         "self-training-efficiency": ("策略优化", "rollout 预算分配"),
@@ -196,6 +200,14 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "stagegate-rsi": ("规划、搜索与反思", "Harness 与自我改进"),
+        "tether-policy": ("评测、安全与可靠性", "安全与权限边界"),
+        "bounded-judge-cmle": ("评测、安全与可靠性", "主动评测与性能估计"),
+        "dric-control": ("评测、安全与可靠性", "证据定位与科学评测"),
+        "shibboleth-metrics": ("评测、安全与可靠性", "安全与权限边界"),
+        "shared-memory-world": ("工具使用与多 Agent 协作", "多 Agent 协作与通信"),
+        "s1-logit-shap": ("评测、安全与可靠性", "主动评测与性能估计"),
+        "frame-cache-replay": ("记忆、技能与持续学习", "上下文、状态与分支管理"),
         "creative-trace": ("评测、安全与可靠性", "证据定位与科学评测"),
         "fab-prover-verifier": ("工具调用与环境执行", "工具选择、反馈与程序执行"),
         "artrl-online": ("Agentic RL 与后训练", "Harness 与运行时策略"),
@@ -1003,6 +1015,9 @@ def foundation_rows() -> list[dict[str, str]]:
             }
         )
     extra = manifest_domain_rows("foundation-models", {
+        "cap-track": ("推理与系统效率", "推测解码与 KV cache"),
+        "kv2-cache": ("推理与系统效率", "推测解码与 KV cache"),
+        "task-operators": ("注意力与长上下文", "稀疏、门控与动态注意力"),
         "function-coordinate-forecast": FOUNDATION_TOPIC_HIERARCHY["function-coordinate-forecast"],
         **{key: FOUNDATION_TOPIC_HIERARCHY[key] for key in ("ark-attention", "grid-masked-decoding")},
         "unwrite": FOUNDATION_TOPIC_HIERARCHY["unwrite"],
@@ -1265,6 +1280,8 @@ def multimodal_rows() -> list[dict[str, str]]:
     for row in rows:
         row["index_href"] = f"../reproductions/{row['link']}"
     rows.extend(manifest_domain_rows("multimodal-models", {
+        "fuxi-role": ("视觉生成与编辑", "多实例编辑与注意力隔离"),
+        "loopmap-stop": ("视觉世界模型与时序推理", "视觉状态转移监督"),
         "deformer": ("多模态基础模型", "音乐音源分离"),
         "gemini-4-audio": ("多模态基础模型", "原生音频与实时交互"),
         "video-zero-shot": ("生成式视觉任务求解", "零样本感知与推理"),

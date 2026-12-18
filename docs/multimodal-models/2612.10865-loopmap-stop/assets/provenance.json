@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 1,
+  "caption": "Figure 1. LoopMap iteratively refines its reconstruction in latent space and outperforms every feedforward and optimization-based baseline across…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    54,
+    170,
+    557,
+    486
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.10865v1#page=1",
+  "source_pdf_sha256": "8dd572f6eec1b321f9d508e5264910bc15456e94970ec7aedfe73c8264d9c8e5",
+  "asset_sha256": "6fa7983af919e11023bd0a5f8ab95c31ef5069258046fdd53e6dedd8a0ffd214",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

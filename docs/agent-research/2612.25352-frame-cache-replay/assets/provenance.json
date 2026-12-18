@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Section 7.3 original results table",
+  "page": 17,
+  "caption": "First-call and whole-turn results by lifetime arm.",
+  "caption_scope": "descriptive identification of unnumbered table",
+  "crop_pdf_points": [
+    51,
+    67,
+    561,
+    271
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.25352v1#page=17",
+  "source_pdf_sha256": "97dcc45c39cd83441c6c26e945f3b425aafd4d07c52392448aa66f2fc6c4687d",
+  "asset_sha256": "c53410d79fc5eca8362b8564c0bdf7ac7bf9cc3de002f49bfeec4cb1bfa8159c",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

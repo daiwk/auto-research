@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩先找瓶颈：权重、KV 内容与缓存层级
 
-[基础模型](../index.md) · 更新 2026-11-30 · 45 篇主题资料 / 22 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-18 · 47 篇主题资料 / 24 篇重点对照
 
 AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM 管可执行历史视图，Remote KV Tiers 解决跨层级加载。它们可以组合，但不能用一个“压缩率”解释质量、可恢复性和端到端速度。 FoldBias另解决压缩缓存的接口障碍：把静态bias折进同维key，但未来query漂移仍会引入误差。
 
@@ -47,6 +47,8 @@ AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM
 | [DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers](../../../foundation-models/2611.33952-duomi/README.md) · [原始来源](https://arxiv.org/abs/2611.33952v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | DuoMI按相同token在两轮的全部expert软路由计算两种互信息：聚合使用对齐与逐token变化区间，训练时约束共享expert池的实际复用。 | EchoMoE复用跨层激活参考并压缩通信变化量；DuoMI共享expert参数并约束路由。前者的reference不是后者的expert池，减少通信和改变专家复用不是可交换收益；小张量反传不代表语言模型提升。 |
 | [DeCo-Attention: Decompose to Compensate for Low-Precision Attention](../../../foundation-models/2611.32035-deco-attention/README.md) · [原始来源](https://arxiv.org/abs/2611.32035v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | DeCo在runtime逐head估计主子空间，用Q侧和K侧一阶残差投影构造额外通道，让一个扩展QK点积带入两侧补偿；额外通道同样量化。 | DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次attention从Q/K本身估计basis，补偿两边量化残差，不训练静态权重尺度。两者的浮点仿真都不等于packed低位CUDA kernel，更不能以A100浮点执行宣称原生FP4加速。 |
 | [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [原始来源](https://arxiv.org/abs/2611.35589v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 按经验Fisher分层分配压缩率或Fisher谱rank；保持底层压缩primitive不变。 | AWQ在层内保护通道量化重建，本方法决定层间预算。Fair不精确匹配参数总量，Total才匹配；异成本整数heap并非全局最优。CPU分配不验证真实LLM质量或低位部署。 |
+| [Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity](../../../foundation-models/2611.24891-cap-track/README.md) · [原始来源](https://arxiv.org/abs/2611.24891v1)<br>章节：同主题比较与边界 | LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。 | 同一个模型 rollout 速度和域级入流可分别变化。 |
+| [KV$^2$: A Self-Refining KV Cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [原始来源](https://arxiv.org/abs/2610.03198v1)<br>章节：同主题比较与边界 | LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。 | 两者可各自影响内存和时延。 |
 
 </div>
 
@@ -147,6 +149,18 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 实读AWQ：校准激活决定等价缩放XW=(XS^-1)(SW)，再检查低位输出误差；本地MSE不代表TinyChat吞吐。Fisher论文固定同一primitive，从逐样本平方梯度获得FI份额或输入侧加权谱，改变各层rank/密度/bit预算。它不是更好的AWQ通道尺度。Fair匹配层ratio平均，参数大小不等时不保证目标模型大小；Total修正这个合同。DTFMW按谱收益/参数成本走rank前缀heap，分数松弛保证不可扩张成异成本整数最优。更重要的是二阶、Fisher/Hessian与块对角假设在激进压缩会失效，论文也报告DTFMW崩溃。此次只实现小数值FI/加权SVD与分配，不把精确公式或多个seed当全LLM压缩成功，完整7B/8B多compressor五seed矩阵高成本终态不复现。
 
 对照来源：[fisher-allocation](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [awq](../../../reproductions/2306.00978-awq/README.md)
+
+### CAP-AND-TRACK：由明确拒绝反馈跟踪容量
+
+TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。 实际速率只有目标一半，即使零 429 也不升。
+
+对照来源：[cap-track](../../../foundation-models/2611.24891-cap-track/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
+
+### KV²：稀疏重构查询与局部 eviction 分数
+
+KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。 keep=2、sink=1，只额外保留最佳非 sink。
+
+对照来源：[kv2-cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -322,9 +336,37 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 
     对照来源：[fisher-allocation](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [awq](../../../reproductions/2306.00978-awq/README.md)
 
+### 与 LoopCache 的优化对象？ 如何用固定输入核对该差异？ {#cross-cross-closure-cap-track}
+
+??? note "展开答案与例子"
+
+    **答案：** TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。
+
+    **教学例子：** 同一个模型 rollout 速度和域级入流可分别变化。 实际速率只有目标一半，即使零 429 也不升。
+
+    对照来源：[cap-track](../../../foundation-models/2611.24891-cap-track/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
+
+### 与 LoopCache 路径差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-kv2-cache}
+
+??? note "展开答案与例子"
+
+    **答案：** KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。
+
+    **教学例子：** 两者可各自影响内存和时延。 keep=2、sink=1，只额外保留最佳非 sink。
+
+    对照来源：[kv2-cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。
+
+涉及：[kv2-cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
+
+**2026-12-18** · LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。
+
+涉及：[cap-track](../../../foundation-models/2611.24891-cap-track/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
 
 **2026-11-30** · 新增Fisher层间分配；区分AWQ层内缩放、Fair平均ratio、Total参数预算及DTFMW整数边界。CPU小数值机制，不是LLM量化能力；完整矩阵成本过高，不复现（审查 DONE）。
 
@@ -390,7 +432,7 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 
 覆盖 29 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 47 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -439,6 +481,8 @@ DualQuant仅从静态权重拟合row/column尺度并重缩放激活；DeCo每次
 - [DuoMI: Dual Mutual Information Regularization for Expert Reuse in Looped Transformers](../../../foundation-models/2611.33952-duomi/README.md)
 - [DeCo-Attention: Decompose to Compensate for Low-Precision Attention](../../../foundation-models/2611.32035-deco-attention/README.md)
 - [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../../foundation-models/2611.35589-fisher-allocation/README.md)
+- [Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity](../../../foundation-models/2611.24891-cap-track/README.md)
+- [KV$^2$: A Self-Refining KV Cache](../../../foundation-models/2610.03198-kv2-cache/README.md)
 
 </details>
 

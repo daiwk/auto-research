@@ -7,7 +7,7 @@ hide:
 
 # 记忆与技能：让经验可取回、可失效
 
-[Agent](index.md) / 276 个问题 · 69 篇论文
+[Agent](index.md) / 284 个问题 · 71 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">276 个问题 · 69 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">284 个问题 · 71 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:frame-cache-replay" data-paper-title="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills Agent Google 2026-12-15 Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入合成的固定前缀字节、工具、非文本键、时刻及 token 数，只回放一段共享前缀；不读用户会话、不调用模型或真实提供商，也不模拟容量驱逐、lookback 和质量门控。  Frames memory-and-skills Agent 记忆与技能：让经验可取回、可失效 为什么高命中率仍可能花费高？ 写入的单位价格远高于读取，少量大额写入可能占主要输入成本。 1000 个热读按 .1 计 100，而 100 次长 TTL 写入计 200。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-frame-cache-replay-f91463f0" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-69741c59a8d15ae9">为什么高命中率仍可能花费高？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aframe-cache-replay">Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>写入的单位价格远高于读取，少量大额写入可能占主要输入成本。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>1000 个热读按 .1 计 100，而 100 次长 TTL 写入计 200。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25352v1">原论文</a> · <a href="../../../../agent-research/2612.25352-frame-cache-replay/">实现解读</a> · <a href="#qa-69741c59a8d15ae9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:frame-cache-replay" data-paper-title="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills Agent Google 2026-12-15 Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入合成的固定前缀字节、工具、非文本键、时刻及 token 数，只回放一段共享前缀；不读用户会话、不调用模型或真实提供商，也不模拟容量驱逐、lookback 和质量门控。  Frames memory-and-skills Agent 记忆与技能：让经验可取回、可失效 auto 在什么情况下有用？ 首次短 TTL，近一小时再次调用时选择长 TTL；后续间隔复用摊薄写费。 固定 100-token 前缀在第 0、12、20 分钟调用，共 125+200+10。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-6d67de6f981f7d5f">auto 在什么情况下有用？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aframe-cache-replay">Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>首次短 TTL，近一小时再次调用时选择长 TTL；后续间隔复用摊薄写费。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>固定 100-token 前缀在第 0、12、20 分钟调用，共 125+200+10。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25352v1">原论文</a> · <a href="../../../../agent-research/2612.25352-frame-cache-replay/">实现解读</a> · <a href="#qa-6d67de6f981f7d5f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:frame-cache-replay" data-paper-title="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills Agent Google 2026-12-15 Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入合成的固定前缀字节、工具、非文本键、时刻及 token 数，只回放一段共享前缀；不读用户会话、不调用模型或真实提供商，也不模拟容量驱逐、lookback 和质量门控。  Frames memory-and-skills Agent 记忆与技能：让经验可取回、可失效 与 AKV 的缓存状态区别是什么？ AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-d9e93f9e3f4cd1d4">与 AKV 的缓存状态区别是什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aframe-cache-replay">Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25352v1">原论文</a> · <a href="../../../../agent-research/2612.25352-frame-cache-replay/">实现解读</a> · <a href="#qa-d9e93f9e3f4cd1d4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:frame-cache-replay" data-paper-title="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills Agent Google 2026-12-15 Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入合成的固定前缀字节、工具、非文本键、时刻及 token 数，只回放一段共享前缀；不读用户会话、不调用模型或真实提供商，也不模拟容量驱逐、lookback 和质量门控。  Frames memory-and-skills Agent 记忆与技能：让经验可取回、可失效 如何测试热 5m entry 不被误升级？ 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。 使用新 effort 即使字节相同也必须重新写入。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-00a152b32f5d756c">如何测试热 5m entry 不被误升级？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aframe-cache-replay">Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>使用新 effort 即使字节相同也必须重新写入。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25352v1">原论文</a> · <a href="../../../../agent-research/2612.25352-frame-cache-replay/">实现解读</a> · <a href="#qa-00a152b32f5d756c">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:suffice" data-paper-title="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation LLM 后训练 The Chinese University of Hong Kong 2026-11-30 长轨迹终点失败不能区分 summary 丢信息还是后续行动错误。SuffiCE 先生成 summary z，却暂不应用，继续用原始历史 H 采集 L=3 步参考后缀；随后在压缩历史 H&#x27; 中只对同样动作做 scoring replay，用相对 token log-likelihood 作为 summary 局部奖励。真实行为仍来自原历史，避免 summary 冷启动时自己生成劣质后缀再自评。它不是额外 judge，也不把后缀作为环境中第二条执行轨迹。 成本过高，不复现（审查 DONE）。未运行训练、推理、rollout 或模型探针，未下载模型与数据；review_only。已完成方法和成本审读；成本过高，不复现（审查 DONE）。没有本地 loss proxy、模型实验、CPU capability 指标或 Evolve operator。仅 review-only 文档及 QA/deep，无模型、tokenizer、轨迹、reward scorer 或伪 loss 模块。无法用手工 logprob 数组完成论文 agentic RL 机制，故不提交替代核心的 fixture。没有本地运行命令或正式指标可报告。  上下文压缩 后缀兼容性奖励 agenticRL Agent 记忆与技能：让经验可取回、可失效 为什么生成 summary 后不立即用它采集参考后缀？ 要让参考动作来自未压缩历史，避免坏summary改变行动后再自评。随后仅在压缩历史评分同样动作，差值主要用于局部信息兼容性，不额外执行另一条环境轨迹。 教学例：原历史记得钥匙在A，坏summary说B；参考动作仍按A采，压缩历史对该动作较低的logprob揭示不兼容。 2026-12-02">
 <p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
 <span id="paper-post-training-suffice-c20ab2b2" class="ar-learning-paper-anchor"></span>
@@ -451,6 +504,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：放入互相矛盾的“等待”和“不要等待”，组件应保留两者及各自来源，而不是用硬编码正确答案替模型消歧。</p>
 <p class="ar-learning-sources">依据：数据协议与代码映射、结果、负控与边界、高成本完整实验；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.14320">原论文</a> · <a href="../../../../agent-research/2611.14320-wikitrace/">实现解读</a> · <a href="#qa-b55e849dfd5242e7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shared-memory-world" data-paper-title="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension Agent Tampere University 2026-11-09 四 Agent 共享 store 的实验区分读到其他 Agent 当前写入值的 cross-access 与两名互依 Agent 最终都答对的 joint success。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地 external evaluator 只输入两名关键 Agent 的布尔有效性、正确性和既有 cross-read 标记，算有效样本分母/区间；被测 Agent 不接触答案。  Shared Memory memory-and-skills Agent 记忆与技能：让经验可取回、可失效 为何 joint success 与 cross-read 独立？ 读到别人内容可能是偶然碰撞或错误使用，只有双方答对才 joint success。 读了但一个互依 Agent 答错，前者真后者假。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-shared-memory-world-15970056" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fc5a634e720b5801">为何 joint success 与 cross-read 独立？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashared-memory-world">Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tampere University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>读到别人内容可能是偶然碰撞或错误使用，只有双方答对才 joint success。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>读了但一个互依 Agent 答错，前者真后者假。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12412v1">原论文</a> · <a href="../../../../agent-research/2611.12412-shared-memory-world/">实现解读</a> · <a href="#qa-fc5a634e720b5801">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shared-memory-world" data-paper-title="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension Agent Tampere University 2026-11-09 四 Agent 共享 store 的实验区分读到其他 Agent 当前写入值的 cross-access 与两名互依 Agent 最终都答对的 joint success。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地 external evaluator 只输入两名关键 Agent 的布尔有效性、正确性和既有 cross-read 标记，算有效样本分母/区间；被测 Agent 不接触答案。  Shared Memory memory-and-skills Agent 记忆与技能：让经验可取回、可失效 什么情况排除 world？ 关键互依 Agent 无效时排除，不能仅因自包含 Agent 无效排除。 两名关键者之一 parse 失败，计入 attrition。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4b85f5ff5eb7c643">什么情况排除 world？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashared-memory-world">Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tampere University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>关键互依 Agent 无效时排除，不能仅因自包含 Agent 无效排除。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两名关键者之一 parse 失败，计入 attrition。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12412v1">原论文</a> · <a href="../../../../agent-research/2611.12412-shared-memory-world/">实现解读</a> · <a href="#qa-4b85f5ff5eb7c643">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shared-memory-world" data-paper-title="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension Agent Tampere University 2026-11-09 四 Agent 共享 store 的实验区分读到其他 Agent 当前写入值的 cross-access 与两名互依 Agent 最终都答对的 joint success。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地 external evaluator 只输入两名关键 Agent 的布尔有效性、正确性和既有 cross-read 标记，算有效样本分母/区间；被测 Agent 不接触答案。  Shared Memory memory-and-skills Agent 记忆与技能：让经验可取回、可失效 与 MemFolder 的评估差异？ 前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。 一个高记忆命中不保证两 Agent 协同成功。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-cd7d0d2fc3fdddf6">与 MemFolder 的评估差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashared-memory-world">Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tampere University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个高记忆命中不保证两 Agent 协同成功。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12412v1">原论文</a> · <a href="../../../../agent-research/2611.12412-shared-memory-world/">实现解读</a> · <a href="#qa-cd7d0d2fc3fdddf6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:shared-memory-world" data-paper-title="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension Agent Tampere University 2026-11-09 四 Agent 共享 store 的实验区分读到其他 Agent 当前写入值的 cross-access 与两名互依 Agent 最终都答对的 joint success。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。CPU L1，Shared Memory：有效 world 与协作外部评分的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地 external evaluator 只输入两名关键 Agent 的布尔有效性、正确性和既有 cross-read 标记，算有效样本分母/区间；被测 Agent 不接触答案。  Shared Memory memory-and-skills Agent 记忆与技能：让经验可取回、可失效 attrition 上下界为何需要？ 排除可能系统性偏置，全部排除取失败或取成功形成界。 3 launched、2 valid 协作，界为 [2/3,1]。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-d9409e5aedfddbe5">attrition 上下界为何需要？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Ashared-memory-world">Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tampere University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>排除可能系统性偏置，全部排除取失败或取成功形成界。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>3 launched、2 valid 协作，界为 [2/3,1]。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.12412v1">原论文</a> · <a href="../../../../agent-research/2611.12412-shared-memory-world/">实现解读</a> · <a href="#qa-d9409e5aedfddbe5">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-consolidation" data-paper-title="ENGRAM: From Agent Experience to Weights through Verified Consolidation" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="ENGRAM: From Agent Experience to Weights through Verified Consolidation Agent University of New South Wales 2026-11-06 检索过往轨迹能支持 Agent 执行，但检索库不会因为模型微调而自然缩小。ENGRAM 把两个问题拆开：有没有值得学的经验，以及这次更新的权重能否替代外部检索。学生尝试和教师示范进入经验图（ETG），学生熟练度独立更新；验证通过后才按技能批准候选并处理已参与训练的记录。 考虑交互采集和多轮验证，单张 A100/A30 或本地 Mac 不按论文规模跑：成本过高，不复现（审查 DONE）。consolidate 接收外部训练与加载结果、当前有效训练记录 ID、预释放经验记录和开发探针。它按源 episode 阻断训练／开发／回放与最终测试的交叉：开发探针来源可出现在预释放经验元数据中，但不能出现在本轮训练或历史 replay。调用方需先完成 QA 问题级去重；这里只校验 episode 标识。actor 只收到公开输入和指定臂上下文，目标仅传给独立评分器；检索回调只收到预释放经验的公开字段，调用方须保证这些字段不夹带未授权标签。原始状态不改写；  长期记忆与技能 可验证经验固化与记忆释放 Agent 记忆与技能：让经验可取回、可失效 学生从未完成一个技能，为什么仍可能通过 ENGRAM 的训练准入？通过后能马上移走记录吗？ 足够的成功教师示范可独立通过准入。准入只决定是否尝试学习；没有当前有效训练贡献或没有留出的验证探针都不能释放记忆。 教学例：熟练度为 0，同一个教师 episode 中两条有效成功记录满足 d_min=2，但若两条都留作开发探针，本轮没有训练贡献。 2026-11-09">
