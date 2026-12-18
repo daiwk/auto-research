@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-18-selection-review-closeout-supplement",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "dcdn-cross": {
+      "domain": "recommendation",
+      "module": "reproductions/cross_division.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "frame-cache-replay": {
+      "domain": "agent-research",
+      "module": "agent_research/frame_cache_replay.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    }
+  },
+  "scope": "Two additional independent CPU mechanisms identified during protected original-source review.",
+  "full_campaign_cost_assessments": {
+    "recommendation:dcdn-cross": {
+      "source": "https://arxiv.org/pdf/2611.27514v1",
+      "basis": "Four public ranking datasets and production VK multi-target ranker, full-feature/capacity sweeps, A100 training and controlled two-week private traffic test.",
+      "source_location": "§4–6, Table 6",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    },
+    "agent-research:frame-cache-replay": {
+      "source": "https://arxiv.org/pdf/2612.25352v1",
+      "basis": "206,753 calls in 14,022 sessions from one private developer workspace; commercial provider, 182,108-call replay, three live experiments across 34 threads.",
+      "source_location": "§4.1, §5–7, PDF pp. 9, 12–18",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or disclosed protocol, not local full measurement"
+    }
+  }
+}
