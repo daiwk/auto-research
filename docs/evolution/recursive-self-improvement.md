@@ -28,6 +28,14 @@ flowchart LR
 
 以下按“已实现的局部机制”和“待复核候选”区分，不把外部论文直接标为本地复现。
 
+### 2026-12-18：任务版本、符号证明进度与提示停滞
+
+[ArtRL](../agent-research/2612.21970-artrl-online/README.md) 在 RL 期间针对全过/全败组提出任务改写，用独立 verifier 的参考解通过、空工作区失败两项检查验收，并用版本信号避免过期改写；本地执行二元组触发与验收合同。真实策略权重训练和环境改写按成本结案。
+
+[ProofEvolve](../agent-research/2608.26334-proofevolve/README.md) 在 Lean 核验接纳的 AND-OR 结构上计算局部闭合度，跨目标复用 kernel 已检查的 schema。闭合度的 CPU 递推能核对前沿增益；跨题证明提升仍须真实 Lean 验证与隔离目标对照。
+
+[Google AIRA](../recommendation-components/2612.19625-aira-retail-ads/README.md) 在离线提示优化中以盲评胜率验收，连续三轮无提升触发结构级重写。局部代码仅执行评分状态的熔断和已公开计分臂，完整 MAD 与线上私有选择公式保留披露边界。本批三者均为 L1 机制证据，Evolve 晋级状态为 false。[批次审计](../research-audits/dec18-latest/README.md)
+
 ### 2026-12-11：环境适应与后继版本验证
 
 [上下文持续学习](../agent-research/2612.16519-in-context-continual-learning/README.md)用有无变点提示、上下文保留以及贝叶斯参考的轨迹对照，分析模型面对分布变化时的伪遗憾。局部指标可以定位旧上下文带来的损失，也可出现带符号的反向差异。要把现象解释为递归改进，需要记录下一版本继承了什么持久改动，并用独立任务验证其贡献。[本轮证据](../research-audits/dec11-latest/README.md)

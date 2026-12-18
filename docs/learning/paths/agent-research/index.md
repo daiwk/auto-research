@@ -20,22 +20,22 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="tools-and-collaboration/">工具与协作执行：把计划变成可检查的动作</a></h2>
 <p>模型已经有计划，怎样选择工具、解释返回值，并让多个角色共享可靠的执行状态？</p>
-<p class="ar-learning-topic-meta">221 个问题 · 55 篇论文</p>
+<p class="ar-learning-topic-meta">225 个问题 · 56 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="harness-and-self-improvement/">运行流程与自进化：改的是哪一层</a></h2>
 <p>失败之后，是改一次提示、积累经验，还是改变整个任务执行流程？</p>
-<p class="ar-learning-topic-meta">356 个问题 · 89 篇论文</p>
+<p class="ar-learning-topic-meta">360 个问题 · 90 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="agent-policy-learning/">交互策略学习：把轨迹反馈变成更新</a></h2>
 <p>一次长任务只有最终成功或失败，如何知道应该强化哪轮动作？</p>
-<p class="ar-learning-topic-meta">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-topic-meta">248 个问题 · 62 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a></h2>
 <p>怎样区分模型成功、环境碰巧放行、评分器偏差和不安全的越权？</p>
-<p class="ar-learning-topic-meta">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-topic-meta">244 个问题 · 61 篇论文</p>
 </article>
 </div>
 

@@ -11,19 +11,19 @@ hide:
 
 每个子主题维护一张卡片。新论文进入后，更新对应卡片的比较或结论，并记录这次变化；不必再从头读整批论文。
 
-32 张精读卡片 · 1385 篇主题资料 · 按主题折叠
+32 张精读卡片 · 1395 篇主题资料 · 按主题折叠
 
 <details class="ar-deep-shelf"><summary>搜广推 · 7 张</summary>
 <div class="ar-deep-grid">
 <article class="ar-deep-tile">
 <h2><a href="recommendation/retrieval-matching/">召回覆盖从哪里来：用户表示、正例组织与负例难度</a></h2>
 <p>候选生成先决定后续排序能看见什么。YouTube DNN说明单用户向量如何进入近邻检索，Airbnb EBR把监督放回搜索—浏览—预订旅程，MIMA让同请求多正例分配给互补兴趣，MDCNS改变负例的难度与多视角监督。这四种改动分别作用于表示、标签、兴趣分工和梯度，不能用召回数变大统一解释。</p>
-<p class="ar-learning-topic-meta">12 篇重点对照 · 10 个跨论文问答 · 2026-12-04</p>
+<p class="ar-learning-topic-meta">14 篇重点对照 · 12 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/content-semantic-ids/">知识、协同向量与语义码：相同内容怎样进入不同推荐接口？</a></h2>
 <p>KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可检索压缩状态，Dual-purpose SID让短码兼顾身份与内容重建，FineSID则保留细粒度token和完整交互骨干做阶段迁移。它们不只是“都用LLM或SID”：对齐信号、压缩对象与下游继承内容各不相同。</p>
-<p class="ar-learning-topic-meta">5 篇重点对照 · 4 个跨论文问答 · 2026-12-14</p>
+<p class="ar-learning-topic-meta">6 篇重点对照 · 5 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/history-ranking-backbones/">DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？</a></h2>
@@ -43,12 +43,12 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="recommendation/slates-business-value/">从列表边际价值到出价控制：策略权重与约束</a></h2>
 <p>CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。</p>
-<p class="ar-learning-topic-meta">10 篇重点对照 · 9 个跨论文问答 · 2026-12-08</p>
+<p class="ar-learning-topic-meta">11 篇重点对照 · 10 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="recommendation/research-serving-loop/">从更便宜的一次前向，到可验证的长期研究闭环</a></h2>
 <p>ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。</p>
-<p class="ar-learning-topic-meta">10 篇重点对照 · 9 个跨论文问答 · 2026-11-24</p>
+<p class="ar-learning-topic-meta">11 篇重点对照 · 10 个跨论文问答 · 2026-12-18</p>
 </article>
 </div></details>
 
@@ -110,7 +110,7 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/alignment-interfaces/">多模态对齐到底对齐什么：向量、视觉接口还是证据依赖</a></h2>
 <p>CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。</p>
-<p class="ar-learning-topic-meta">21 篇重点对照 · 19 个跨论文问答 · 2026-12-11</p>
+<p class="ar-learning-topic-meta">22 篇重点对照 · 20 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="multimodal-models/visual-evidence-budget/">少看、晚看还是再看：把视觉预算放到正确阶段</a></h2>
@@ -178,22 +178,22 @@ hide:
 <article class="ar-deep-tile">
 <h2><a href="agent-research/tools-and-collaboration/">从会调用到能交付：工具接口、可靠性与协作合同</a></h2>
 <p>Toolformer 学何时调用，SWE-agent 设计动作接口，RATED 处理相关工具的运行可靠性；AutoGen 定义消息程序，MetaGPT 约束角色交付物，World of SWEcraft 再用隐藏下游检验群体产出。每层都可能失败，调用格式正确不是端到端完成的替身。</p>
-<p class="ar-learning-topic-meta">12 篇重点对照 · 9 个跨论文问答 · 2026-11-27</p>
+<p class="ar-learning-topic-meta">13 篇重点对照 · 10 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="agent-research/harness-and-self-improvement/">自改进先标对象：答案、经验、接口与系统版本</a></h2>
 <p>Self-Refine 改当前产物，Reflexion 改下一次可读经验，HarnessLens 检查局部流程改动，Agent S4 演化接口仓库，RSIFlow 选择干预层，AgentX 把候选送到有护栏的生产闭环。多跑几轮不是共同算法，持久状态与接纳规则才决定在改什么。 CROP离线改系统提示并显式惩罚输出成本；EvalAlloc不替候选修代码，而是分配SEARCH评测预算、固定参照估计fitness并组织最终配对确认。</p>
-<p class="ar-learning-topic-meta">52 篇重点对照 · 45 个跨论文问答 · 2026-12-08</p>
+<p class="ar-learning-topic-meta">53 篇重点对照 · 46 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="agent-research/agent-policy-learning/">交互学习：统一轨迹之后，信用和教师信息怎样分配</a></h2>
 <p>Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepGPO分别利用重复状态、回报方差与命令依赖分配信用；Frontier-OPD和ASTEROID则改变教师数据怎样进入学生学习。记录成轨迹只是入口，训练目标和可见信息才定义算法。</p>
-<p class="ar-learning-topic-meta">14 篇重点对照 · 11 个跨论文问答 · 2026-12-11</p>
+<p class="ar-learning-topic-meta">15 篇重点对照 · 12 个跨论文问答 · 2026-12-18</p>
 </article>
 <article class="ar-deep-tile">
 <h2><a href="agent-research/evaluation-and-reliability/">评测追问四件事：完成了、稳健吗、靠什么、花多少</a></h2>
 <p>GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。</p>
-<p class="ar-learning-topic-meta">24 篇重点对照 · 21 个跨论文问答 · 2026-12-04</p>
+<p class="ar-learning-topic-meta">25 篇重点对照 · 22 个跨论文问答 · 2026-12-18</p>
 </article>
 </div></details>
 

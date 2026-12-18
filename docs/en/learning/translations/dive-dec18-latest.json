@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:creative-trace": {
+      "source_sha256": "818283af4b4acf8133a90d6279fd9d3f9f10ff02f8f4aa1b4a257ceb2b2bfe70",
+      "reviewed": true,
+      "fields": {
+        "position": "CreativeTrace traces multi-party ideas using strictly scored annotated sets, paths and roles.",
+        "tradeoff": "CTXGAP pairs recovery across execution views; CreativeTrace's family composition and meeting context shape strict scoring difficulty."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/20": {
+      "source_sha256": "f378816aa9285c790fa5d5e600d633555984da0fdc0bde26428aceae5cbb12ad",
+      "reviewed": true,
+      "fields": {
+        "title": "Provenance questions and view questions",
+        "body": "One idea can be named, advocated and adopted at different turns. Exact set accuracy is sensitive to one missed reference. CTXGAP measures gaps with task facts and views fixed, so the aggregate scores answer different recovery questions."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/cross-dec18-creative-trace": {
+      "source_sha256": "20f7b824fc31f3e3ec08b269b9a1c134e1f188a8e1da5da0a95d07df45240db7",
+      "reviewed": true,
+      "fields": {
+        "question": "How should a gap between exact-set and single-attribution accuracy be interpreted?",
+        "answer": "Check the question types and denominators. Exact-set scoring requires all events, while single attribution asks for one label. Supplemental partial credit helps locate missing information.",
+        "example": "Missing one of ten references fails the exact item even though recall of nine references remains informative."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-18/19": {
+      "source_sha256": "6d0a4914467cea7d6c67e21573dab6b3ce01e2b340545571098d24d9deabc9b2",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add strict meeting-idea set and path scoring while preserving the distinction between family and paired-view denominators."
+      }
+    },
+    "dive/recommendation/research-serving-loop/comparison/recommendation:aira-retail-ads": {
+      "source_sha256": "9e0d93818673edc30e2a08bfd29fe3a1f76de07736aa03912d4407ae8d96e737",
+      "reviewed": true,
+      "fields": {
+        "position": "AIRA refines prompts and validates title assets offline, then selects one with a fixed serving rule.",
+        "tradeoff": "PG prioritizes consistent retrieval feature interpretation across training and serving. AIRA uses blind evaluation and live quality metrics at different stages."
+      }
+    },
+    "dive/recommendation/research-serving-loop/analysis/7": {
+      "source_sha256": "ae4fff7e20a03a83a2656b3722ccd533c81e3fad05bd9706889978326a3502d8",
+      "reviewed": true,
+      "fields": {
+        "title": "Validation of prompt assets and live selection",
+        "body": "A stable prompt generates reusable assets. Higher frozen-scorer win rates can coexist with winner error when the inventory expands. PG's shared configuration addresses feature drift; AIRA also needs an independent calibration analysis."
+      }
+    },
+    "dive/recommendation/research-serving-loop/question/cross-dec18-aira-retail-ads": {
+      "source_sha256": "d3d0a947c8d514dd8fbfc5b1acf45f2595a7a6110b334b29f40609458c17e0b7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the randomized inventory result not identify the marginal effect of one extra title?",
+        "answer": "The experiment changes both inventory size and composition and measures generated-title winners. Isolating marginal count would require a separate count intervention controlling composition.",
+        "example": "Adding ten new attribute-focused titles and adding ten near-duplicates are different inventory interventions."
+      }
+    },
+    "dive/recommendation/research-serving-loop/update/2026-12-18/6": {
+      "source_sha256": "4bd6c765fca37639ffc11805c84b225b28491fde64399194607dd4d3cd5e3056",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add prompt stagnation control and distinguish asset inventory from winner calibration."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/comparison/agent-research:fab-prover-verifier": {
+      "source_sha256": "373762f257cf83aba279dc6dc2d3f321b77033db2f729239d6d4ced60907cf21",
+      "reviewed": true,
+      "fields": {
+        "position": "The manufacturing prover–verifier links hypotheses, generated checks, independent statistics and acceptance states.",
+        "tradeoff": "CRITIC revises answers using tools; manufacturing diagnosis also needs original telemetry and external tool/sensor localization labels."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/analysis/9": {
+      "source_sha256": "81f66c72f062ab05a2ea4bbbede817ebaa0dc1dada058becb156fa2b94e5a8dc",
+      "reviewed": true,
+      "fields": {
+        "title": "Tool feedback and independent admission",
+        "body": "A statistic about a cause is one piece of evidence; the verifier returns to original data to test the hypothesis. Many nominal None labels also affect aggregate denominators. CRITIC-style correction and fault localization require their own evaluations."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/question/cross-dec18-fab-prover-verifier": {
+      "source_sha256": "52d271b772f2f893b003277043dac4d3c96773e4690cc29db369b405c8b69180",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain challenge history separately from final correctness?",
+        "answer": "External labels determine final correctness. Challenge history records verification and missing evidence, preserving the initial uncertainty even when a later revision is correct.",
+        "example": "If etch temperature is proposed and independent testing leads to flow failure instead, retain both verdicts and the final score."
+      }
+    },
+    "dive/agent-research/tools-and-collaboration/update/2026-12-18/8": {
+      "source_sha256": "ce4666b2d15811988a2a7b366c9223962061ee85a41edbe4a4c77704de143c72",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add independent statistical admission and synthetic-fault denominators for structured manufacturing diagnosis."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/comparison/agent-research:artrl-online": {
+      "source_sha256": "871922dc20779a47ba3543cbcc57eeecb269abd5d80b686d9cefa22b658b4fb2",
+      "reviewed": true,
+      "fields": {
+        "position": "ArtRL uses binary group feedback to refresh task versions asynchronously during training.",
+        "tradeoff": "T1 provides a terminal-execution policy-learning path; ArtRL adds trace-guided editing, revision coordination and independent verifiers."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/analysis/10": {
+      "source_sha256": "494a7e2a9604a5f75fb9a14bdcbd78903d9582991001498ff413f0a713bf443b",
+      "reviewed": true,
+      "fields": {
+        "title": "Revision changes and learning evidence in fixed environments",
+        "body": "One task name can denote different difficulty revisions. Applying a late old-revision signal to a new version confounds policy and environment change. Independent admission checks solvability; final policy capability needs held-out tasks."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/question/cross-dec18-artrl-online": {
+      "source_sha256": "dbce0d9d4d12c0be6f100ade257dc322e80915a41ebe3050e34c083582955867",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a mixed group close a pending rewrite signal?",
+        "answer": "A mixed group already supplies reward differences and learning signal. The newer observation supersedes the earlier extreme outcome.",
+        "example": "Revision 2 yields 0/0/0, then 0/1/0. The earlier group need not immediately cause an easier rewrite."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/update/2026-12-18/9": {
+      "source_sha256": "070cdd04a1014ee999555d2827f820125a843b78f2ff0dd04023c1f50145b228",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add online task revisions, stale signals and independent positive/negative admission."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/comparison/agent-research:proofevolve": {
+      "source_sha256": "39bc1fa18f56644925c277f8863ed7f5747d9b3a04fef59508f73ed6b23e45b7",
+      "reviewed": true,
+      "fields": {
+        "position": "ProofEvolve makes kernel-certified partial AND-OR proof structures persistent search state.",
+        "tradeoff": "AlphaEvolve scores programs with an external executable objective; ProofEvolve's closure and schema recombination depend on a trusted symbolic kernel."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/analysis/44": {
+      "source_sha256": "65ad7722d4df957c93eeeb196e5699b36aecf466d2f89ce78fc3f91de7cf1395",
+      "reviewed": true,
+      "fields": {
+        "title": "Partial proof progress and cross-target inheritance",
+        "body": "Frontier gain chooses which obligation to tackle within a target; the schema library determines which verified knowledge later targets inherit. Both belong to the paper's persistent search. The local closure kernel supplies scores for the first scheduling role."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/question/cross-dec18-proofevolve": {
+      "source_sha256": "b1391846c38933340d41f8615dca018287a064280581d39e6b4edb9857981228",
+      "reviewed": true,
+      "fields": {
+        "question": "Does high partial closure on one theorem establish cross-target self-improvement?",
+        "answer": "High closure reflects verified obligations in that graph. Cross-target improvement needs kernel-checked extracted schemas and evaluation of inheritance on held-out targets.",
+        "example": "A root moving from 1/2 to 3/4 shows within-target progress, while validated lemma reuse on a later theorem supplies cross-target evidence."
+      }
+    },
+    "dive/agent-research/harness-and-self-improvement/update/2026-12-18/44": {
+      "source_sha256": "6560b6a3f401db7c25a8dd9bce1cfd15501eefdf2179ae6cae4907d402ea0d57",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add AND-OR proof progress alongside the requirements for cross-target schema inheritance."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/comparison/multimodal-models:deformer": {
+      "source_sha256": "b4f5f50c359947a66f260ed95b906e08b361211183fe967371d2d9e6dbf05a38",
+      "reviewed": true,
+      "fields": {
+        "position": "DeFormer separates continuous source latents into stem slots and applies presence-aware remix and leakage terms.",
+        "tradeoff": "GSLM2's multi-stream temporal deduplication determines language-model positions; DeFormer's source-slot aggregation constrains audio reconstruction and residuals."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/analysis/18": {
+      "source_sha256": "15a8df9bb35dffdd0119a1a5328a7e7f4db815f1b640ac01b933c42a0a3c182e",
+      "reviewed": true,
+      "fields": {
+        "title": "Axes and signals of multi-stream representations",
+        "body": "Multiple streams can represent different objects. Speech streams are aligned discrete units; music stems are remixable sources. Applying absent-stem penalties to repeated speech units would change semantics. Their masks and denominators follow the task."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/question/cross-dec18-deformer": {
+      "source_sha256": "0c2922277cf9a5d69802359186ef6b6717bfedbc7ae043dd41a95cb641b979d6",
+      "reviewed": true,
+      "fields": {
+        "question": "Is a momentarily silent stem the same state as a stem absent from the entire mixture?",
+        "answer": "The present set is defined by sample labels. A present stem with a silent interval still belongs to remix and reconstruction. Absent penalties apply to slots declared absent for the sample.",
+        "example": "A drum stem resting for a second is still in P; a mixture with no drums can put that slot in A."
+      }
+    },
+    "dive/multimodal-models/alignment-interfaces/update/2026-12-18/17": {
+      "source_sha256": "750b88ff5185e20cd2077de80594f2aaf54eb2600ceb375170910873a7ebeff2",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add presence-aware continuous source-slot constraints beside discrete multi-stream speech."
+      }
+    },
+    "dive/recommendation/retrieval-matching/comparison/recommendation:apple-music-gated": {
+      "source_sha256": "cecca3db41ffdd65ef0220637c770571dd588b2f3b78c3b3a6b70110186b61d9",
+      "reviewed": true,
+      "fields": {
+        "position": "Apple Music gates taste and historical match on candidates with existing base relevance.",
+        "tradeoff": "ELISE candidate augmentation and scale calibration affect retrieval coverage; the new gate controls how much personal reranking can alter base relevance."
+      }
+    },
+    "dive/recommendation/retrieval-matching/analysis/10": {
+      "source_sha256": "edd4f3101fb921f05de7c8a512e97c1fec61d860d3ace70eeb4639a0d1f3c418",
+      "reviewed": true,
+      "fields": {
+        "title": "Relevance constraints on personalized increments",
+        "body": "The same embeddings can produce candidate relevance or user-taste affinity. A query-conditioned multiplier limits the latter, so history alone does not define current intent. ELISE quantile calibration and personalization gating control different parts of the pipeline."
+      }
+    },
+    "dive/recommendation/retrieval-matching/question/cross-dec18-apple-music-gated": {
+      "source_sha256": "1347bea4545f844cae96e9da0b54ee7469dadd855a8f6da7d264185b267cba9d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a long history still justify zero boost for a particular candidate?",
+        "answer": "Below the relevance floor the entire personalization component is multiplied by zero. Play-count saturation is inside the gate.",
+        "example": "Candidate A was played repeatedly, but for a new unrelated query its insufficient lexical match leaves the base score unchanged."
+      }
+    },
+    "dive/recommendation/retrieval-matching/update/2026-12-18/10": {
+      "source_sha256": "5a68a5f5c5b9304375c45e411731ec3c4c76ed40d500e4bf66cd9c79cff68ee4",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add the four-region Apple Music gate alongside semantic-retrieval score calibration."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:cave-value": {
+      "source_sha256": "864135fdaae8b74bf42e861d9a895282ea398ead1e6df584dbb903c1bcdde73a",
+      "reviewed": true,
+      "fields": {
+        "position": "CaVE factorizes common-event probability and conditional incremental revenue, with a separately trained utility head for deployed coverage.",
+        "tradeoff": "Long-term video ranking emphasizes session and cross-day attribution; CaVE emphasizes comparable probabilities and placement of value in a shared heterogeneous slate."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/8": {
+      "source_sha256": "cf52a2fa8d7403ed191b23d02c6daee0204e01d0d30d2bdf76894896df69bc9f",
+      "reviewed": true,
+      "fields": {
+        "title": "Value multipliers, coverage and training objectives",
+        "body": "The same conditional value can multiply probabilities at inference or shape training gains. The former enables quick retargeting but high-value candidates may dominate exposure; the latter needs coverage checks in training and production. Session attribution defines a time-distributed value, distinct from CaVE's conditional term."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/cross-dec18-cave-value": {
+      "source_sha256": "8b3622312a11c9770657952070c724d93468e3461a72caf5f422eb87b0f528a5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why should deployed CaVE-V avoid another conditional-value multiplier?",
+        "answer": "Its utility head already incorporates value through weighted listwise gains. Multiplying again can double-count that objective and alter exposure.",
+        "example": "Utility scores 0.7/0.4 already reflect value-weighted training. Multiplication by 1/5 changes the ranking from the deployed rule."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-18/7": {
+      "source_sha256": "2aabb1cf0a09d916cd176683ae736f71d31c9f361a1736defc608330f09fd032",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add comparable event probabilities, candidate-conditioned gates and the two value-placement modes."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/comparison/recommendation:toposid": {
+      "source_sha256": "c84f038fa731bdf3dc487495d1ccefb93f3b9eb0c4048321ca60aed38f699e08",
+      "reviewed": true,
+      "fields": {
+        "position": "TopoSID supervises concatenated SID codebooks with pure-order interaction and attribute graph scores.",
+        "tradeoff": "SID Map protects stability of discrete paths during updates; TopoSID aligns graph relationships, while dynamic insertion needs its own stability evidence."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/analysis/3": {
+      "source_sha256": "ac1161b90edbdcf144303ddb7f90c6873b2a3c9d9d367a6c4063116c0b77d465",
+      "reviewed": true,
+      "fields": {
+        "title": "Quantized-space similarity and continual updates",
+        "body": "Pure-order walk counts express item neighborhoods and a margin allows bounded error. Even improved similarity after retraining may change old IDs and invalidate decoder paths. The two methods examine representation relations and path stability across revisions."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/question/cross-dec18-toposid": {
+      "source_sha256": "32156288ec105e67977c99aab3c32d6bee3255b395cde2670f7166b0c08e49ac",
+      "reviewed": true,
+      "fields": {
+        "question": "May test interactions be added to the graph to improve its coverage?",
+        "answer": "Build the graph from training interactions. Validation and test are independent evaluations; inserting test interactions transfers future targets into SID supervision.",
+        "example": "A user clicks item X only in the test split; that click must not form a training user-item edge."
+      }
+    },
+    "dive/recommendation/content-semantic-ids/update/2026-12-18/2": {
+      "source_sha256": "9ce583fa53bb75f3d8ca980cf6e507522d67c225a0bb98d302320a4de6e76f70",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add pure-order multiset walks and margin alignment alongside existing SID mapping stability."
+      }
+    },
+    "dive/recommendation/retrieval-matching/comparison/recommendation:yuanbao-utility": {
+      "source_sha256": "7281b0659d62e418781d7a5f43b086775c365b7462bda86fa1a6e77004aca3b7",
+      "reviewed": true,
+      "fields": {
+        "position": "The new Yuanbao paper defines evidence-set utility for the answer agent: qualify, union coverage, then subtract conflicts and redundancy.",
+        "tradeoff": "The previous local Yuanbao Rubric Alignment focuses on Boolean rewards and dual-branch GRPO. The new paper specifies evidence age, authority, veto and per-subcriterion set utility."
+      }
+    },
+    "dive/recommendation/retrieval-matching/analysis/11": {
+      "source_sha256": "9a7bcc7dd3aa4cb896aba6267e13bb6d9557bf808bd54f51a95799e24a66242a",
+      "reviewed": true,
+      "fields": {
+        "title": "From set rewards to auditable evidence terms",
+        "body": "The previous paper already described collective coverage and negative-criterion deductions. The new one separates qualified evidence from raw matches and charges duplication and contradiction. Their online results belong to different experiments; the concepts can be related while the reported numbers remain distinct."
+      }
+    },
+    "dive/recommendation/retrieval-matching/question/cross-dec18-yuanbao-utility": {
+      "source_sha256": "5b91919f9c8fa70426578bfd0f457c63f821503f999ab64dad6c35a5df1c9df1",
+      "reviewed": true,
+      "fields": {
+        "question": "Can a set with full positive coverage have net utility below one?",
+        "answer": "Yes. Conflicts and duplicate raw matches subtract from coverage, followed by clipping and the essential-criterion check.",
+        "example": "Complementary documents cover all criteria. Adding a contradictory document with no new evidence leaves coverage at one but reduces net utility."
+      }
+    },
+    "dive/recommendation/retrieval-matching/update/2026-12-18/11": {
+      "source_sha256": "61103d72b58a2c3960b13349854e3b7a92b78f9cea562b1fdbfc2f65a81831c7",
+      "reviewed": true,
+      "fields": {
+        "summary": "Add explicit document/set utility, evidence qualification and redundancy counts beside the earlier Yuanbao alignment route."
+      }
+    }
+  }
+}

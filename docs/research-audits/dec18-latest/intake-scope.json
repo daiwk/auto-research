@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-18-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-18",
+  "base_commit": "55f4528b8d180760f80850dcfd70ab3d74690469",
+  "accepted_papers": [
+    "agent-research:creative-trace",
+    "recommendation:aira-retail-ads",
+    "agent-research:artrl-online",
+    "agent-research:proofevolve",
+    "multimodal-models:deformer",
+    "recommendation:apple-music-gated",
+    "recommendation:cave-value",
+    "recommendation:toposid",
+    "recommendation:yuanbao-utility",
+    "agent-research:fab-prover-verifier"
+  ],
+  "review_only_papers": [
+    "agent-research:fab-prover-verifier"
+  ],
+  "documentation_corrections": [],
+  "groups": [
+    "google",
+    "meta",
+    "industry"
+  ],
+  "group_semantics": "Grouping for authored bundles, separate from fixed affiliations.",
+  "review_watermark_unchanged": "2026-11-15",
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "watermark_advanced": false,
+  "scope": "Nine CPU L1 components and one sources-only completed cost review. Eight first publications December 12–17, CreativeTrace Dec4 official catalog backfill, and ProofEvolve August first publication with December code release."
+}

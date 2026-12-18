@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "caption": "Trace-guided task revision, lineage and peer memory, and decoupled verification.",
+  "source_url": "https://arxiv.org/pdf/2612.21970v1#page=4",
+  "source_pdf_sha256": "94655ef02d2c35c34773d160a3f784b4d78ec86e932e1397e3c8c1b8c5de7eb2",
+  "source_sha256": "94655ef02d2c35c34773d160a3f784b4d78ec86e932e1397e3c8c1b8c5de7eb2",
+  "page_1_based": 4,
+  "bbox_pdf_points": [
+    69,
+    64,
+    544,
+    468
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "3df0041e3e5a67c4eb8e0efb6be5fc6b9b4ecac6ad82ebf0fd92d7224a895ba1",
+  "width": 1236,
+  "height": 1051
+}

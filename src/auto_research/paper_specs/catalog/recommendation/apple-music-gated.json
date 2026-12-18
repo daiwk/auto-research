@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "apple-music-gated",
+  "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
+  "paper_url": "https://arxiv.org/abs/2612.26242v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.26242v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.26242v1",
+  "detail_path": "recommendation-components/2612.26242-apple-music-gated/README.md",
+  "first_author": "Vishalaksh Aggarwal",
+  "first_author_affiliation": "Apple",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.26242v1#page=1",
+  "affiliation_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+  "organizations": [
+    "Apple"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-16",
+  "published_at": "2026-12-16T09:47:33Z",
+  "updated_at": "2026-12-16T09:47:33Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-17",
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No method-specific public author source located in the fixed manuscript or bounded repository search as of 2026-12-18.",
+  "topic": [
+    "搜索、召回与长期价值",
+    "个性化排序"
+  ],
+  "intake_class": "new_first_publication_and_announcement",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.apple_music_gated.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/apple_music_gated.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.apple_music_gated import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出单张 A100/A30 或本地 Mac 预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.26242v1",
+    "basis": "§2–3: frozen internally pretrained BERT, 128D query/item bi-encoder training on anonymized search and co-play data, held-out log calibration, three 20%-traffic 14-day production A/B arms.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or explicit estimate, not local full measurement",
+    "source_location": "§2–3",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "13ebf1e60e817aa907235aa5b9de22d1a5795fa4bea9092cf0eaa6367edb2a0a",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "d7c9e3690904f509547661b93cc4f1129edca948ac809904b780de382542484b",
+  "english_readme_sha256": "51ddffe03a9e5ca2a2217167a41bd6e33ddca645a6d465019ad32b3e3be483f0",
+  "summary": "按近期历史均值与给定基础相关性信号实现 Eq. (1)–(3) 的四区门控、发现项及历史匹配饱和。",
+  "fidelity_note": "`history_embedding` averages caller-capped recent item embeddings and requires a supplied cohort vector for empty history. `cosine_taste` computes cosine between supplied user and candidate embeddings. `score` applies the four gate branches and two personalization terms to supplied base, text, popularity, taste and count signals with explicit parameters. Tower training, shortlist retrieval and cohort construction remain external.",
+  "fixed_html_sha256": "d589b4d552afb18c0e4feecc054b2aef69d8a2f63b2b5b74b3dff9154aa31e93",
+  "online_ab": [
+    {
+      "product": "Apple Music Search, US storefront",
+      "metric": "Overall conversion",
+      "lift_percent": 0.259,
+      "p_value": null,
+      "source_location": "Section 3",
+      "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+      "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+    },
+    {
+      "product": "Apple Music Search, US storefront",
+      "metric": "Affected-session conversion",
+      "lift_percent": 0.565,
+      "p_value": null,
+      "source_location": "Section 3",
+      "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+      "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+    },
+    {
+      "product": "Apple Music Search, US storefront",
+      "metric": "Overall average tap position",
+      "lift_percent": -0.606,
+      "p_value": null,
+      "source_location": "Section 3",
+      "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+      "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+    },
+    {
+      "product": "Apple Music Search, US storefront",
+      "metric": "Affected-session average tap position",
+      "lift_percent": -1.6,
+      "p_value": null,
+      "source_location": "Section 3",
+      "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+      "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+    }
+  ],
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "搜索、召回与长期价值"
+  ],
+  "browse_company": "Apple"
+}

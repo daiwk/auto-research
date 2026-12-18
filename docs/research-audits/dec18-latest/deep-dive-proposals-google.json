@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "proposals": [
+    {
+      "paper": "agent-research:creative-trace",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:creative-trace": "a9b9b52fd3c7dee9e710cdad76e9098c930aa8751bfaab41ae97b79c93057804",
+        "agent-research:ctxgap": "ed66b5cd42504e543e7a2e43357d7d115de5a60da44bd7f6ee9adb9c733eeb99"
+      },
+      "english_source_revisions": {
+        "agent-research:creative-trace": "41646fc85daf645fb0f7c42f551040c32ac3cd6644554643972b46483d41a93a",
+        "agent-research:ctxgap": "12802ba5171acd433f6c5034e21df1f079bbeffd866f53070c5f90f37279738a"
+      },
+      "comparison": {
+        "position": "CreativeTrace 用固定标注的严格集合/路径/角色题追溯多人观点。",
+        "tradeoff": "CTXGAP 在不同执行视图上配对测事实恢复，CreativeTrace 的分族分母与会议语境决定严格评分难度。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "来源问题与视图问题",
+        "body": "同一观点可以在不同轮次被命名、辩护和采纳。严格集合分对漏掉一个引用敏感。CTXGAP 则把重要事实和任务视图固定后测差距，不能直接拿两个总分比较可恢复性。",
+        "papers": [
+          "agent-research:creative-trace",
+          "agent-research:ctxgap"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-creative-trace",
+        "question": "一次遗漏能令严格集合分归零，如何解释与单项归因的差距？",
+        "answer": "先检查题型与分母。全集合要求同时正确识别多条事件，单项归因只需一个标签；补充部分信用揭示漏掉多少信息。",
+        "example": "十个引用漏一个会让整题失败，九个正确引用仍可作为单独的召回信息。",
+        "papers": [
+          "agent-research:creative-trace",
+          "agent-research:ctxgap"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:creative-trace",
+          "agent-research:ctxgap"
+        ],
+        "summary": "纳入会议观点来源的严格集合与路径评分，保留分族及配对视图的分母区分。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CreativeTrace traces multi-party ideas using strictly scored annotated sets, paths and roles.",
+          "tradeoff": "CTXGAP pairs recovery across execution views; CreativeTrace's family composition and meeting context shape strict scoring difficulty."
+        },
+        "analysis": {
+          "title": "Provenance questions and view questions",
+          "body": "One idea can be named, advocated and adopted at different turns. Exact set accuracy is sensitive to one missed reference. CTXGAP measures gaps with task facts and views fixed, so the aggregate scores answer different recovery questions."
+        },
+        "question": {
+          "question": "How should a gap between exact-set and single-attribution accuracy be interpreted?",
+          "answer": "Check the question types and denominators. Exact-set scoring requires all events, while single attribution asks for one label. Supplemental partial credit helps locate missing information.",
+          "example": "Missing one of ten references fails the exact item even though recall of nine references remains informative."
+        },
+        "update": "Add strict meeting-idea set and path scoring while preserving the distinction between family and paired-view denominators."
+      }
+    },
+    {
+      "paper": "recommendation:aira-retail-ads",
+      "target_card": "recommendation/research-serving-loop",
+      "source_revisions": {
+        "recommendation:aira-retail-ads": "9f9a23ee0e67019c1c0cf88a32a89369a02430193c0504ad72cddf378aa21cb8",
+        "recommendation:prompt-generation": "22d582380c8a28a7017bcfdeeac8e7ae11ccf3e0582b6d6ec9f3123c75b83f8a"
+      },
+      "english_source_revisions": {
+        "recommendation:aira-retail-ads": "b1073020dbfb6a855a65603a19bc88e7746739c839352d3c883931d29051792c",
+        "recommendation:prompt-generation": "56cb3dd155de6fb547593b7b5ab3fb4f1eda314238386550659523ccbc673421"
+      },
+      "comparison": {
+        "position": "AIRA 在目录层离线迭代提示并验证多标题资产，在线通过冻结规则择一。",
+        "tradeoff": "PG 优先保障生成检索训练/服务特征解释一致，AIRA 的盲评与在线质量指标决定两个不同阶段的改进。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "提示资产与在线选择的验收差异",
+        "body": "稳定提示被用来生成可复用资产。即使冻结历史 scorer 的胜率上升，扩大候选池仍可能把估计误差带到线上赢家。PG 的共享配置防止训练/服务字段漂移；AIRA 还需独立判断选择偏差。",
+        "papers": [
+          "recommendation:aira-retail-ads",
+          "recommendation:prompt-generation"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-aira-retail-ads",
+        "question": "为什么扩大候选库存的随机线上结果不能推导每多一个标题的边际效应？",
+        "answer": "实验同时改变候选数量与构成，而且指标仅对生成标题赢家统计。需要固定构成的独立计数干预才能估计边际数量效应。",
+        "example": "增加十个不同卖点的新标题与重复十个近义标题，不是同一种候选池干预。",
+        "papers": [
+          "recommendation:aira-retail-ads",
+          "recommendation:prompt-generation"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:aira-retail-ads",
+          "recommendation:prompt-generation"
+        ],
+        "summary": "纳入盲评停滞熔断、资产库存与最终选择校准的三阶段边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "AIRA refines prompts and validates title assets offline, then selects one with a fixed serving rule.",
+          "tradeoff": "PG prioritizes consistent retrieval feature interpretation across training and serving. AIRA uses blind evaluation and live quality metrics at different stages."
+        },
+        "analysis": {
+          "title": "Validation of prompt assets and live selection",
+          "body": "A stable prompt generates reusable assets. Higher frozen-scorer win rates can coexist with winner error when the inventory expands. PG's shared configuration addresses feature drift; AIRA also needs an independent calibration analysis."
+        },
+        "question": {
+          "question": "Why does the randomized inventory result not identify the marginal effect of one extra title?",
+          "answer": "The experiment changes both inventory size and composition and measures generated-title winners. Isolating marginal count would require a separate count intervention controlling composition.",
+          "example": "Adding ten new attribute-focused titles and adding ten near-duplicates are different inventory interventions."
+        },
+        "update": "Add prompt stagnation control and distinguish asset inventory from winner calibration."
+      }
+    },
+    {
+      "paper": "agent-research:fab-prover-verifier",
+      "target_card": "agent-research/tools-and-collaboration",
+      "source_revisions": {
+        "agent-research:fab-prover-verifier": "9b589c71d552e2220a4f7b28ceca5ce611d11c1fe5bee67da9715a613fdb6a67",
+        "agent-research:critic": "1315b411313b3dc0c0fcd7c117961e86175716d435d67bba8c08a18e98eb2324"
+      },
+      "english_source_revisions": {
+        "agent-research:fab-prover-verifier": "e5d3e5255b48a8f1f5eaf24cf451c60da8bdfe000ef499b58a97ab17b1df8d71",
+        "agent-research:critic": "2af69f31819e1006e9413c351dfbbb468547fdcbda8455ae68c7a7e85739e6db"
+      },
+      "comparison": {
+        "position": "制造 Prover–Verifier 将假设、代码检查、独立统计检验和验收状态串联。",
+        "tradeoff": "CRITIC 以工具反馈驱动答案修订，制造案例另需要原始遥测和工具/传感器层定位的外部真值。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "工具反馈与独立验收",
+        "body": "给出与根因相关的统计量只是证据之一，Verifier 需要回到相同原始数据核对假设；正常 lot 的大量 None 还会改变汇总分母。CRITIC 的纠错能力和故障定位验证需用各自任务测量。",
+        "papers": [
+          "agent-research:fab-prover-verifier",
+          "agent-research:critic"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-fab-prover-verifier",
+        "question": "为什么应分别保存挑战记录与最终正确性？",
+        "answer": "最终正确性由外部标签决定。挑战记录表示核对过程和缺失证据，即使后续修正正确仍能定位最初的不确定性。",
+        "example": "先提出 etch 温度、独立测试反驳后改为流量故障，应保留两次判断和最后评分。",
+        "papers": [
+          "agent-research:fab-prover-verifier",
+          "agent-research:critic"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:fab-prover-verifier",
+          "agent-research:critic"
+        ],
+        "summary": "增加制造结构化根因的独立统计验收与合成故障分母。"
+      },
+      "english": {
+        "comparison": {
+          "position": "The manufacturing prover–verifier links hypotheses, generated checks, independent statistics and acceptance states.",
+          "tradeoff": "CRITIC revises answers using tools; manufacturing diagnosis also needs original telemetry and external tool/sensor localization labels."
+        },
+        "analysis": {
+          "title": "Tool feedback and independent admission",
+          "body": "A statistic about a cause is one piece of evidence; the verifier returns to original data to test the hypothesis. Many nominal None labels also affect aggregate denominators. CRITIC-style correction and fault localization require their own evaluations."
+        },
+        "question": {
+          "question": "Why retain challenge history separately from final correctness?",
+          "answer": "External labels determine final correctness. Challenge history records verification and missing evidence, preserving the initial uncertainty even when a later revision is correct.",
+          "example": "If etch temperature is proposed and independent testing leads to flow failure instead, retain both verdicts and the final score."
+        },
+        "update": "Add independent statistical admission and synthetic-fault denominators for structured manufacturing diagnosis."
+      }
+    }
+  ]
+}

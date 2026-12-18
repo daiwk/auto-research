@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-12-04 · 60 篇主题资料 / 24 篇重点对照
+[Agent](../index.md) · 更新 2026-12-18 · 61 篇主题资料 / 25 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -49,6 +49,7 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../../agent-research/2611.41181-branchcert/README.md) · [原始来源](https://arxiv.org/abs/2611.41181v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 共享均匀无放回任务序与parent首次付费缓存，以七财富混合CS和冻结历史残差支持任意停时的具名接纳/全部排除。 | 不能。BranchCert认证固定有限表的总差，依赖均匀无放回与冻结预测；TAME保护平均增益及start/record类别底线，依赖fresh/iid或bit-only复用。一个不自动给另一个的保护对象和信息条件。 |
 | [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../../agent-research/2612.04061-rankcert/README.md) · [原始来源](https://arxiv.org/abs/2612.04061v1)<br>章节：核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 把弱裁判假阳性审计和污染预算传播为clean同时区间、严格部分序、名次集合与双向e-BH gate；本地只实现CP/Hoeffding/固定可预测下注。 | BranchCert认证固定有限表总差并共享已付parent；RankCert瞄准干净总体性能。无放回任意停时、审计A1、ceiling A3与下注A4保护的对象不同，不能互相替代。 |
 | [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../../agent-research/2612.04148-crossirt/README.md) · [原始来源](https://arxiv.org/abs/2612.04148v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 对作者固定末分执行Final→Final的target-masked Ridge/LOMO及LOFO敏感性，不重建过程信号。 | 不能。CrossIRT验证已有测量信号跨benchmark的预测关系；TAME在独立/受限信息认证数据条件下决定候选是否满足平均与类别底线。好的LOMO相关性没有任意停时部署保证，也不提供候选提案或接纳控制。 |
+| [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../../../agent-research/2612.08376-creative-trace/README.md) · [原始来源](https://arxiv.org/abs/2612.08376v1)<br>章节：同主题比较与边界 | CreativeTrace 用固定标注的严格集合/路径/角色题追溯多人观点。 | CTXGAP 在不同执行视图上配对测事实恢复，CreativeTrace 的分族分母与会议语境决定严格评分难度。 |
 
 </div>
 
@@ -173,6 +174,12 @@ BranchCert把候选与parent总差视为固定有限表上的未知量，以共�
 CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出预测分开。目标列遮罩、折内预处理和LOFO限制信号泄漏；本地真实作者48×7末分只支持已有Final→Final臂。TAME则在合法认证样本与信息边界下守平均及类别锚点，判断候选是否可部署。预测相关性不保护start/record底线，固定分数重析也不是新的Agent能力。
 
 对照来源：[crossirt](../../../agent-research/2612.04148-crossirt/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
+
+### 来源问题与视图问题
+
+同一观点可以在不同轮次被命名、辩护和采纳。严格集合分对漏掉一个引用敏感。CTXGAP 则把重要事实和任务视图固定后测差距，不能直接拿两个总分比较可恢复性。
+
+对照来源：[creative-trace](../../../agent-research/2612.08376-creative-trace/README.md) · [ctxgap](../../../agent-research/2610.20003-ctxgap/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -388,9 +395,23 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 
     对照来源：[crossirt](../../../agent-research/2612.04148-crossirt/README.md) · [tame](../../../agent-research/2611.40416-tame/README.md)
 
+### 一次遗漏能令严格集合分归零，如何解释与单项归因的差距？ {#cross-cross-dec18-creative-trace}
+
+??? note "展开答案与例子"
+
+    **答案：** 先检查题型与分母。全集合要求同时正确识别多条事件，单项归因只需一个标签；补充部分信用揭示漏掉多少信息。
+
+    **教学例子：** 十个引用漏一个会让整题失败，九个正确引用仍可作为单独的召回信息。
+
+    对照来源：[creative-trace](../../../agent-research/2612.08376-creative-trace/README.md) · [ctxgap](../../../agent-research/2610.20003-ctxgap/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 纳入会议观点来源的严格集合与路径评分，保留分族及配对视图的分母区分。
+
+涉及：[creative-trace](../../../agent-research/2612.08376-creative-trace/README.md) · [ctxgap](../../../agent-research/2610.20003-ctxgap/README.md)
 
 **2026-12-04** · 跨榜测量有效性不是自我改进的接纳证书；CPU局部机制或固定artifact重析不作模型能力证据。
 
@@ -468,7 +489,7 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 60 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -532,6 +553,7 @@ CrossIRT以共同模型连接benchmark，把局部相关性与跨benchmark留出
 - [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../../../agent-research/2611.41181-branchcert/README.md)
 - [RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions](../../../agent-research/2612.04061-rankcert/README.md)
 - [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../../../agent-research/2612.04148-crossirt/README.md)
+- [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../../../agent-research/2612.08376-creative-trace/README.md)
 
 </details>
 

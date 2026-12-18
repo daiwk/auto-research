@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 3",
+  "caption": "DeFormer per-stem latent streams, Fusion and De-Mix modules.",
+  "source_url": "https://arxiv.org/pdf/2612.27220v1#page=5",
+  "source_pdf_sha256": "5132bbd15c2b280e7180ee2dc27b3d8c5cdb84309611f7d29a6041b045bd3bb6",
+  "source_sha256": "5132bbd15c2b280e7180ee2dc27b3d8c5cdb84309611f7d29a6041b045bd3bb6",
+  "page_1_based": 5,
+  "bbox_pdf_points": [
+    70,
+    64,
+    544,
+    260
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "29b62d8744467b5472eac6a2d4ae30573020fd80d86447ae54de32c654bc36cc",
+  "width": 1233,
+  "height": 510
+}

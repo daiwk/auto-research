@@ -5,7 +5,7 @@
     "retrieval-matching": {
       "title": "召回覆盖从哪里来：用户表示、正例组织与负例难度",
       "thesis": "候选生成先决定后续排序能看见什么。YouTube DNN说明单用户向量如何进入近邻检索，Airbnb EBR把监督放回搜索—浏览—预订旅程，MIMA让同请求多正例分配给互补兴趣，MDCNS改变负例的难度与多视角监督。这四种改动分别作用于表示、标签、兴趣分工和梯度，不能用召回数变大统一解释。",
-      "updated": "2026-12-04",
+      "updated": "2026-12-18",
       "axes": [
         "召回接口：单向量还是多兴趣通道",
         "正例来自下一行为、旅程还是同请求集合",
@@ -134,6 +134,22 @@
             "论文离线与线上效果",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:apple-music-gated",
+          "position": "Apple Music 在已存在基础相关性的候选上施加品味与历史匹配门控。",
+          "tradeoff": "ELISE 的候选补全与分数校准影响可召回范围；新门控影响个人化重排可以超越基础相关性的幅度。",
+          "sections": [
+            "同主题比较与边界"
+          ]
+        },
+        {
+          "paper": "recommendation:yuanbao-utility",
+          "position": "新元宝论文明确交给下游 Agent 的证据集合效用，先资格判断再覆盖并集，最后冲突冗余扣分。",
+          "tradeoff": "旧 Yuanbao Rubric Alignment 本地重点是布尔奖励和双分支 GRPO，新稿显式文档年龄、权威、否决与逐子标准集合效用。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -216,6 +232,22 @@
           "body": "元宝rubric描述查询需要怎样的证据，正向标准可由多文档共同覆盖，负向标准由任一文档触发，并用于召回/排序与集合选择训练。REALrubric界定query–item四级相关性，错误模式触发行业规则修订；candidate由固定validation做singleton非退化过滤和subset选择。相似的术语不意味着REAL本地selector保留了元宝训练算法，也不意味着两篇线上收益来自同一机制。REAL下游只固定人工H而总数据增至11H，线上还经过teacher继续训练/蒸馏，必须保留整体干预和扩量混杂边界。",
           "papers": [
             "recommendation:real-labeling",
+            "recommendation:yuanbao-rubric"
+          ]
+        },
+        {
+          "title": "个性化增量的相关性约束",
+          "body": "相同 embeddings 可以产生候选相似性或用户品味相似性。门控把后者乘以查询条件，避免用历史证明当前意图。ELISE 的分位数匹配与门控分别约束召回分数和个性化增量。",
+          "papers": [
+            "recommendation:apple-music-gated",
+            "recommendation:elise"
+          ]
+        },
+        {
+          "title": "从集合奖励到可审计的证据分量",
+          "body": "上一份论文已说明多文档共同覆盖正向标准与扣分触发；新稿把合格证据和 raw 匹配分开，允许消减重复与矛盾。两份管线的线上结果属于不同论文实验，能共用概念但不能混合数值。",
+          "papers": [
+            "recommendation:yuanbao-utility",
             "recommendation:yuanbao-rubric"
           ]
         }
@@ -321,6 +353,26 @@
             "recommendation:real-labeling",
             "recommendation:yuanbao-rubric"
           ]
+        },
+        {
+          "id": "cross-dec18-apple-music-gated",
+          "question": "为什么历史很长也可能不应增加某一候选分数？",
+          "answer": "若文本匹配低于相关性门槛，公式把整个个性化分量乘零。历史次数的饱和发生在门控内部。",
+          "example": "候选 A 曾被反复播放，但用户这次搜索完全不同风格，A 的词匹配不足时基础排序不变。",
+          "papers": [
+            "recommendation:apple-music-gated",
+            "recommendation:elise"
+          ]
+        },
+        {
+          "id": "cross-dec18-yuanbao-utility",
+          "question": "集合正向覆盖已达 1，还可能得到小于 1 的净效用吗？",
+          "answer": "可以。冲突与冗余按选中的原始证据计数，从覆盖中减去，再裁剪及检查必需条件。",
+          "example": "互补文档覆盖所有标准，再加入一条无新增证据的矛盾文档，覆盖仍为 1 但净效用下降。",
+          "papers": [
+            "recommendation:yuanbao-utility",
+            "recommendation:yuanbao-rubric"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -367,7 +419,9 @@
         "recommendation:lser-serving",
         "recommendation:larf",
         "recommendation:onequery",
-        "recommendation:real-labeling"
+        "recommendation:real-labeling",
+        "recommendation:apple-music-gated",
+        "recommendation:yuanbao-utility"
       ],
       "updates": [
         {
@@ -557,13 +611,37 @@
             "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
           },
           "summary": "补入REAL固定v1、11天生产AB和L1外部验证簿记；区分行业grade规则修订与元宝utility训练奖励，保留扩量混杂和完整高成本DONE。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:apple-music-gated",
+            "recommendation:elise"
+          ],
+          "summary": "增加 Apple Music 的四区相关性门控，与语义召回尺度校准并列。",
+          "source_revisions": {
+            "recommendation:apple-music-gated": "d7c9e3690904f509547661b93cc4f1129edca948ac809904b780de382542484b",
+            "recommendation:elise": "ec459cd30a83a0ac510efa5d748d80951ba3ead30f7437468004533ddd3c4865"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:yuanbao-utility",
+            "recommendation:yuanbao-rubric"
+          ],
+          "summary": "在旧元宝对齐路线旁增加文档与集合的分解效用、证据合格与冗余分母。",
+          "source_revisions": {
+            "recommendation:yuanbao-utility": "4149df76341f92dfa111c2f174c64fcba805d5c977cbe839373713fc1193d298",
+            "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
+          }
         }
       ]
     },
     "content-semantic-ids": {
       "title": "知识、协同向量与语义码：相同内容怎样进入不同推荐接口？",
       "thesis": "KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可检索压缩状态，Dual-purpose SID让短码兼顾身份与内容重建，FineSID则保留细粒度token和完整交互骨干做阶段迁移。它们不只是“都用LLM或SID”：对齐信号、压缩对象与下游继承内容各不相同。",
-      "updated": "2026-12-14",
+      "updated": "2026-12-18",
       "axes": [
         "输入知识来自生成常识、内容还是交互关系",
         "传递对象是向量、短码还是完整预测器状态",
@@ -618,6 +696,14 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:toposid",
+          "position": "TopoSID 用交互图与属性图的纯阶相似监督 SID 码本拼接表示。",
+          "tradeoff": "SID Map 保护离散路径更新的稳定性；TopoSID 训练图关系相似，但动态插入仍需额外稳定性证据。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -646,6 +732,14 @@
           "papers": [
             "recommendation:cema",
             "recommendation:camie"
+          ]
+        },
+        {
+          "title": "量化空间的相似和持续更新",
+          "body": "纯阶 walk 重数聚合体现了 item 邻近信息，margin 允许有限误差。即便重新训练后的相似关系更合理，旧 ID 改动仍可能使解码器路径失效。两种方法分别检查空间关系与跨版本路径。",
+          "papers": [
+            "recommendation:toposid",
+            "recommendation:sid-topology"
           ]
         }
       ],
@@ -689,6 +783,16 @@
           "papers": [
             "recommendation:cema",
             "recommendation:camie"
+          ]
+        },
+        {
+          "id": "cross-dec18-toposid",
+          "question": "纯阶图目标依赖训练交互时，能否把测试交互也加入图提升覆盖？",
+          "answer": "评估要用训练交互建图，验证与测试只用于独立评测。把测试交互加入图会让 SID 监督包含未来答案。",
+          "example": "某新用户只在测试集点击商品 X，这次点击不能用于训练用户–item 邻接边。",
+          "papers": [
+            "recommendation:toposid",
+            "recommendation:sid-topology"
           ]
         }
       ],
@@ -753,7 +857,8 @@
         "recommendation:ssrlive",
         "recommendation:tagllm",
         "recommendation:tokenminds",
-        "recommendation:cema"
+        "recommendation:cema",
+        "recommendation:toposid"
       ],
       "updates": [
         {
@@ -894,6 +999,18 @@
           "source_revisions": {
             "recommendation:cema": "8dd9d355b9ef32bf27554835a82871c418cb303b463a44a43675a1bdf17c2f6e",
             "recommendation:camie": "2fbe32c811c71bdce6fc97e75772b43f22bf46ef5527462cf1202871fde6ca7f"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:toposid",
+            "recommendation:sid-topology"
+          ],
+          "summary": "增加纯阶多重 walk 与 margin 对齐，对比旧映射稳定性。",
+          "source_revisions": {
+            "recommendation:toposid": "57a36f7523b07d2fd6709b0089c497ca5b6c4cba5388bb036a547c3e19625d23",
+            "recommendation:sid-topology": "9b65aff140fc3923c77886367d80da5ac3c882fbe7e1a3abcc139e18da793e13"
           }
         }
       ]
@@ -2785,7 +2902,7 @@
     "slates-business-value": {
       "title": "从列表边际价值到出价控制：策略权重与约束",
       "thesis": "CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。",
-      "updated": "2026-12-08",
+      "updated": "2026-12-18",
       "axes": [
         "价值属于单物品、已选前缀还是整套策略",
         "训练期蒸馏与推理期搜索的分工",
@@ -2893,6 +3010,14 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:cave-value",
+          "position": "CaVE 把共同转化概率和条件增量收入拆开，另训练部署效用头保护覆盖。",
+          "tradeoff": "长期视频排序强调会话与跨日价值归因；CaVE 重点是不同类型共享槽位时的可比概率与价值放置。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2961,6 +3086,14 @@
           "papers": [
             "recommendation:shopee-odt",
             "recommendation:sort-gen"
+          ]
+        },
+        {
+          "title": "价值乘数、覆盖与训练目标",
+          "body": "同一个外部条件价值可在推理乘概率，也可作为训练 listwise gain。前者支持快速目标替换，但高价值候选可能主导曝光；后者的覆盖要由训练与线上对照共同检验。会话归因论文定义价值的时间分配，不能把归因量与 CaVE 条件值混为同一参数。",
+          "papers": [
+            "recommendation:cave-value",
+            "recommendation:ltv-video-ranking"
           ]
         }
       ],
@@ -3057,6 +3190,16 @@
             "recommendation:shopee-odt",
             "recommendation:sort-gen"
           ]
+        },
+        {
+          "id": "cross-dec18-cave-value",
+          "question": "为什么部署的 CaVE-V 不应再乘一次条件价值？",
+          "answer": "其效用头训练中的 listwise gain 已经被价值加权。服务再乘可能重复施加目标并改变曝光构成。",
+          "example": "两个效用分 0.7/0.4 已经携带价值训练结果；若再次乘 1/5 会改变排序而并非同一模型的原部署规则。",
+          "papers": [
+            "recommendation:cave-value",
+            "recommendation:ltv-video-ranking"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3101,7 +3244,8 @@
         "recommendation:ice",
         "recommendation:rem",
         "recommendation:rada",
-        "recommendation:shopee-odt"
+        "recommendation:shopee-odt",
+        "recommendation:cave-value"
       ],
       "updates": [
         {
@@ -3265,13 +3409,25 @@
             "recommendation:sort-gen": "ef83434bee46e1ab5b18362cb566fe5870f7fb9d1d92d000da9eaab4597dc575"
           },
           "summary": "新增 Shopee ODT，区分深层注意力支持、SORT-Gen 的候选搜索与业务可行性约束。保留整套 PDP A/B、独立 PH 模型切换和 CPU 诊断证据的各自边界。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:cave-value",
+            "recommendation:ltv-video-ranking"
+          ],
+          "summary": "加入异构转化的共同概率、候选条件 gate 与价值双放置方式。",
+          "source_revisions": {
+            "recommendation:cave-value": "63a0c887d345d531388b9e20e45b219cb3d82a384860c49c542d8c10c8232592",
+            "recommendation:ltv-video-ranking": "d229a8cf428bdcae6a19e602659e23f43088aca7fa7eb7930196ac737e152779"
+          }
         }
       ]
     },
     "research-serving-loop": {
       "title": "从更便宜的一次前向，到可验证的长期研究闭环",
       "thesis": "ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。",
-      "updated": "2026-11-24",
+      "updated": "2026-12-18",
       "axes": [
         "成本属于训练、请求内推理还是长期研发生命周期",
         "复用与删除要求哪些依赖/消费者保持一致",
@@ -3378,6 +3534,14 @@
             "与已有方法的关系",
             "结果、负控与边界"
           ]
+        },
+        {
+          "paper": "recommendation:aira-retail-ads",
+          "position": "AIRA 在目录层离线迭代提示并验证多标题资产，在线通过冻结规则择一。",
+          "tradeoff": "PG 优先保障生成检索训练/服务特征解释一致，AIRA 的盲评与在线质量指标决定两个不同阶段的改进。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -3437,6 +3601,14 @@
           "papers": [
             "recommendation:weight-coding",
             "recommendation:evopilot"
+          ]
+        },
+        {
+          "title": "提示资产与在线选择的验收差异",
+          "body": "稳定提示被用来生成可复用资产。即使冻结历史 scorer 的胜率上升，扩大候选池仍可能把估计误差带到线上赢家。PG 的共享配置防止训练/服务字段漂移；AIRA 还需独立判断选择偏差。",
+          "papers": [
+            "recommendation:aira-retail-ads",
+            "recommendation:prompt-generation"
           ]
         }
       ],
@@ -3530,6 +3702,16 @@
             "recommendation:weight-coding",
             "recommendation:evopilot"
           ]
+        },
+        {
+          "id": "cross-dec18-aira-retail-ads",
+          "question": "为什么扩大候选库存的随机线上结果不能推导每多一个标题的边际效应？",
+          "answer": "实验同时改变候选数量与构成，而且指标仅对生成标题赢家统计。需要固定构成的独立计数干预才能估计边际数量效应。",
+          "example": "增加十个不同卖点的新标题与重复十个近义标题，不是同一种候选池干预。",
+          "papers": [
+            "recommendation:aira-retail-ads",
+            "recommendation:prompt-generation"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3556,7 +3738,8 @@
         "recommendation:mle-agents",
         "recommendation:mars-fapo",
         "recommendation:fleet-feature-optimization",
-        "recommendation:weight-coding"
+        "recommendation:weight-coding",
+        "recommendation:aira-retail-ads"
       ],
       "updates": [
         {
@@ -3663,6 +3846,18 @@
           "source_revisions": {
             "recommendation:weight-coding": "5e6b1d32f2244dd70379a18037aecc20dd22d4d091a02c58af0ff5a3e242bb0f",
             "recommendation:evopilot": "461d4284afa1aa1a754016383d87aca09361b2b6abf0f9dfca423a3b156fdbae"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "recommendation:aira-retail-ads",
+            "recommendation:prompt-generation"
+          ],
+          "summary": "纳入盲评停滞熔断、资产库存与最终选择校准的三阶段边界。",
+          "source_revisions": {
+            "recommendation:aira-retail-ads": "9f9a23ee0e67019c1c0cf88a32a89369a02430193c0504ad72cddf378aa21cb8",
+            "recommendation:prompt-generation": "22d582380c8a28a7017bcfdeeac8e7ae11ccf3e0582b6d6ec9f3123c75b83f8a"
           }
         }
       ]

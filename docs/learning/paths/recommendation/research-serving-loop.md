@@ -7,7 +7,7 @@ hide:
 
 # 自动研究与高效上线
 
-[搜广推](index.md) / 96 个问题 · 24 篇论文
+[搜广推](index.md) / 100 个问题 · 25 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">96 个问题 · 24 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">100 个问题 · 25 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 为什么 AIRA 先生产商品标题资产？ 离线可反复生成、校验并按查询簇预计算候选，把在线精确查询的判别留在毫秒级路径。 一个咖啡磨豆机先生成多种规格标题，查询到达后只对短名单重评分。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-aira-retail-ads-127b0fa2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5830f160f8ee4113">为什么 AIRA 先生产商品标题资产？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>离线可反复生成、校验并按查询簇预计算候选，把在线精确查询的判别留在毫秒级路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个咖啡磨豆机先生成多种规格标题，查询到达后只对短名单重评分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-5830f160f8ee4113">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 三轮盲评无提升后会发生什么？ 原 incumbent 保留，熔断根据停滞记录要求一次结构性改写；新提示仍须独立盲评。 胜率 0.60、0.59、0.60、0.58，后面三次均未提高，第三次触发改写。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ae3c78c3f13dba77">三轮盲评无提升后会发生什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原 incumbent 保留，熔断根据停滞记录要求一次结构性改写；新提示仍须独立盲评。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>胜率 0.60、0.59、0.60、0.58，后面三次均未提高，第三次触发改写。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-ae3c78c3f13dba77">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 和淘宝 PG 的提示特征协议比，AIRA 优化对象是什么？ PG 管理生成检索的特征与训练服务一致性；AIRA 用多角色反馈改离线生成提示，再验收标题资产。 增加用户历史字段是 PG 配置问题；调整标题覆盖的商品卖点是 AIRA 提示改进。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-64d925e46050fdfc">和淘宝 PG 的提示特征协议比，AIRA 优化对象是什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>PG 管理生成检索的特征与训练服务一致性；AIRA 用多角色反馈改离线生成提示，再验收标题资产。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>增加用户历史字段是 PG 配置问题；调整标题覆盖的商品卖点是 AIRA 提示改进。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-64d925e46050fdfc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 为什么本地只计算三个公开计分臂？ Table 5 公开控制、相加和相乘公式，最终上线规则涉及未披露的池相对变换。给定预测概率可直接核对三种排序。 pCTR 为 0.9/0.6，pLPE 为 0.1/0.8，控制选前项，而乘积 0.09/0.48 选后项。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e13c1e9a42159f1b">为什么本地只计算三个公开计分臂？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Table 5 公开控制、相加和相乘公式，最终上线规则涉及未披露的池相对变换。给定预测概率可直接核对三种排序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>pCTR 为 0.9/0.6，pLPE 为 0.1/0.8，控制选前项，而乘积 0.09/0.48 选后项。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-e13c1e9a42159f1b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:weight-coding" data-paper-title="Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents 搜广推与 LLM 应用 Pinterest 2026-11-22 Weight Coding把已训练权重本身变成可执行编辑对象，固定架构、特征和服务逻辑。LLM Agent先扫描单模块编辑，按独立filter日期排除方向翻转，再直接改值、搜索或重新搜索组合后的参数。编辑原语包括缩放、重置、移除分支、压缩、快照插值、概念方向平移；编辑支持大小不等于独立自由度。原论文的GPU缓存引擎只重算被影响模块及下游，搜索阶段不反传目标模型。 完整实验成本过高，不复现（审查 DONE）；L1机制组件，diagnostic only，不是完整Agent或推荐能力复现。完整实验成本过高，不复现（审查 DONE）；不接Evolve晋级。本地CPU参考只实现Table1的缩放、显式reference重置、投影置零、插值、方向平移，以及§3.4反向配对Gaussian ES、centered rank、Adam上升和validation选步。没有compression、LLM假设生成、缓存生产引擎、TorchScript编辑、真实检索模型或线上A/B。原文未公布Adam细节和ties规则，本地显式采用(.9,.999)、epsilon=1e-8和平均并列rank；  研究与服务闭环 直接权重编辑 搜广推 自动研究与高效上线 为什么改64个LayerNorm gain不等于搜索64个自由度？ 把64个gain全重置为1可能改64个数值，但没有可调参数；搜索每个gain才可能有64个自由度。支持集合大小和优化维度必须分开。 教学例：一次reset改变64个值、自由度0；只调一个共享缩放系数可以影响百万权重、自由度仍为1。 2026-11-24">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
 <span id="paper-recommendation-weight-coding-509af6ce" class="ar-learning-paper-anchor"></span>

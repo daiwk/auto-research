@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 240 个问题 · 60 篇论文
+[Agent](index.md) / 244 个问题 · 61 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">240 个问题 · 60 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 首次命名和首次论证为什么分成两题？ 参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。 A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-creative-trace-61bf7450" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-eb7cc46e95df7d43">首次命名和首次论证为什么分成两题？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-eb7cc46e95df7d43">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 找到三个相关轮次中的两个为什么核心集合题仍得零？ 主指标要求整个集合相等；补充 set F1 可给部分信用，二者的聚合分开。 标准为 {2,5,7}，预测 {2,7}，严格分 0；若另算集合 F1 则为 4/5。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a41e3808a161378b">找到三个相关轮次中的两个为什么核心集合题仍得零？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>主指标要求整个集合相等；补充 set F1 可给部分信用，二者的聚合分开。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>标准为 {2,5,7}，预测 {2,7}，严格分 0；若另算集合 F1 则为 4/5。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-a41e3808a161378b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 与 CTXGAP 相比，这里的错误衡量单位有什么不同？ 这里逐题识别观点来源和结局；CTXGAP 对同一任务的问题比较报告与执行视图下的信息恢复。 两个 Agent 读同一短报告是 CTXGAP 式视图对照。给会议读者问同一个主意的首次提出者则是 CreativeTrace 题。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-d6fd68c9b1e454db">与 CTXGAP 相比，这里的错误衡量单位有什么不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这里逐题识别观点来源和结局；CTXGAP 对同一任务的问题比较报告与执行视图下的信息恢复。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个 Agent 读同一短报告是 CTXGAP 式视图对照。给会议读者问同一个主意的首次提出者则是 CreativeTrace 题。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-d6fd68c9b1e454db">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 如何在本地评分中区分弃答和格式失败？ 解析层把合法弃答转换为 ABSTAIN，把失败传为 None。只有标注也是弃答时前者才对；后者增加失败分母。 缺少列表闭括号是格式失败；明确输出 NONE 且协议允许时可被解析成弃答标记。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-47af354957eacff8">如何在本地评分中区分弃答和格式失败？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>解析层把合法弃答转换为 ABSTAIN，把失败传为 None。只有标注也是弃答时前者才对；后者增加失败分母。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>缺少列表闭括号是格式失败；明确输出 NONE 且协议允许时可被解析成弃答标记。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-47af354957eacff8">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:crossirt" data-paper-title="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals Agent MaiNLP, LMU Munich; Tencent internship contribution 2026-12-02 异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。正文再从已有轨迹重建 outcome-blinded 过程信号，隔离 final-score 别名；不能用最终答案构造所谓过程能力。 完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。component_only / l1_mechanism：真实作者公开分数的 CPU 重分析，不是新 Agent 能力或全论文复现。仅实现 Final→Final 固定转移协议。完整模型 rollout 矩阵成本过高，不复现（审查 DONE）。保留固定作者 commit 的 20,808 字节分数 CSV及 2,135 字节模型清单。  跨benchmark测量 目标遮罩 LOMO/LOFO Agent 评测与可靠性：如何知道真的做对了 为什么七个Agent排行榜不能直接平均成一种通用能力？ 任务、环境与成功定义不同，末分压缩的是benchmark特定表现。CrossIRT用共同模型连接异质表格，询问信号对本地结果和另一benchmark是否有效；本地只复算已发表Final→Final臂，不发明通用能力分。 教学例：函数调用的AST正确率与客服任务的状态约束成功率可各自高，却不保证同一模型的排名在两处一致。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-crossirt-95f2e104" class="ar-learning-paper-anchor"></span>

@@ -64,7 +64,9 @@
         "recommendation:lser-serving",
         "recommendation:larf",
         "recommendation:onequery",
-        "recommendation:real-labeling"
+        "recommendation:real-labeling",
+        "recommendation:apple-music-gated",
+        "recommendation:yuanbao-utility"
       ]
     },
     {
@@ -145,7 +147,8 @@
         "recommendation:ssrlive",
         "recommendation:tagllm",
         "recommendation:tokenminds",
-        "recommendation:cema"
+        "recommendation:cema",
+        "recommendation:toposid"
       ]
     },
     {
@@ -459,7 +462,8 @@
         "recommendation:ice",
         "recommendation:rem",
         "recommendation:rada",
-        "recommendation:shopee-odt"
+        "recommendation:shopee-odt",
+        "recommendation:cave-value"
       ]
     },
     {
@@ -503,7 +507,8 @@
         "recommendation:mle-agents",
         "recommendation:mars-fapo",
         "recommendation:fleet-feature-optimization",
-        "recommendation:weight-coding"
+        "recommendation:weight-coding",
+        "recommendation:aira-retail-ads"
       ]
     }
   ]

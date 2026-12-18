@@ -9,6 +9,7 @@
 
 | 方法族 | 论文 / 官方模型 | 机构与日期 | Adapter / 独立组件 |
 |---|---|---|---|
+| 音乐音源分离 | [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../multimodal-models/2612.27220-deformer/README.md) | FAIR at Meta，2026-12-16 | `deformer` |
 | 原生音频与实时交互 | [Gemini 4 Audio (Live, Live Translate)](../multimodal-models/google-deepmind-20261202-gemini-4-audio/README.md) | Google DeepMind，2026-12-02 | 未复现（高成本资料） |
 | 无权重更新的视频上下文学习 | [Video models are in-context learners](../multimodal-models/2611.40122-video-icl/README.md) | Google DeepMind，2026-11-29 | `video-icl` |
 | 持续指令适配与LoRA合成 | [SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning](../multimodal-models/2611.36074-sears/README.md) | Xidian University，2026-11-26 | `sears` |

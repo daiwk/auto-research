@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "caption": "Item-conditioned expert mixture, distinct CaVE-M/CaVE-V heads and training objectives.",
+  "source_url": "https://arxiv.org/pdf/2612.25649v1#page=4",
+  "source_pdf_sha256": "7bb707e6b19720e72e26521ec67f026a67f3c95b52b15728f3696dec49f1bd0e",
+  "source_sha256": "7bb707e6b19720e72e26521ec67f026a67f3c95b52b15728f3696dec49f1bd0e",
+  "page_1_based": 4,
+  "bbox_pdf_points": [
+    52,
+    80,
+    562,
+    299
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "f5b14e2bf61dcfff8b44180243ea3673a8327b0ad4937b776d7656cd442ce72f",
+  "width": 1327,
+  "height": 570
+}

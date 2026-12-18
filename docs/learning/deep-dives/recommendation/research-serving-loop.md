@@ -7,7 +7,7 @@ hide:
 
 # 从更便宜的一次前向，到可验证的长期研究闭环
 
-[搜广推](../index.md) · 更新 2026-11-24 · 24 篇主题资料 / 10 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 25 篇主题资料 / 11 篇重点对照
 
 ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。
 
@@ -35,6 +35,7 @@ ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练�
 | [MARS Technical Report](../../../recommendation-components/2611.24006-mars-fapo/README.md) · [原始来源](https://arxiv.org/abs/2611.24006v1)<br>章节：背景与主要改动、核心公式、同主题对照 | MARS让近线0.6B策略为用户产生跨召回、粗排、精排和重排的七维配置，经校验后缓存，在线始终不等待LLM。SFT建立合法格式，FAPO把偏好比较集中到实际不同的动作值token，最后GRPO在沙箱回放和冻结奖励模型上继续优化。正文版权行为Taobao，贡献者按名字母排序，不虚构个人一作机构。 | EvoPilot校验模型开发实验的两臂证据，MARS生成和训练线上流水线配置。MARS的缓存/fallback是服务安全，不能替代开发比较合同；ActionMask loss也不能证明策略已经能生成合法或优质配置。 |
 | [Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models](../../../recommendation-components/2611.26531-fleet-feature-optimization/README.md) · [原始来源](https://arxiv.org/abs/2611.26531v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | Meta把特征创建、FI估计、跨任务Pareto分层、多来源混合和有约束搜索连成fleet级流程。LLM提出假设，确定性工具验证；每个模型同时面对自身serving限制和跨模型共享的上游pipeline预算。另一个模型已经使用某特征时，新增使用不一定新增pipeline成本。 | MLE Agents用同轮方差探针对候选研发做目标准入；Fleet侧重特征共享成本与serving可行性。低NE不能覆盖资源超限，低成本也不能绕过NE必须优于基线的准入。两者诊断接口都不能自行证明模型研发或线上收益。 |
 | [Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents](../../../recommendation-components/2611.29613-weight-coding/README.md) · [原始来源](https://arxiv.org/abs/2611.29613v1)<br>章节：与已有方法的关系、结果、负控与边界 | 本地CPU参考只实现Table1的缩放、显式reference重置、投影置零、插值、方向平移，以及§3.4反向配对Gaussian ES、centered rank、Adam上升和validation选步。没有compression、LLM假设生成、缓存生产引擎、TorchScript编辑、真实检索模型或线上A/B。原文未公布Adam细节和ties规则，本地显式采用(.9,.999)、epsilon=1e-8和平均并列rank；不能声称恢复私有实现。每seed20步×16对，synthetic quadratic仅查机制；不接Evolve晋级。 | EvoPilot强调比较证据的完整性：共同base、数据、评测器、有效输出深度和唯一treatment都要匹配，再由人工审核接纳。Weight Coding则规定了可搜索对象：固定架构/服务上的权重数值和少量row scales。验证协议与搜索算子互补、不能互相替代；本地ES不等于已经完成自主研究或部署。原论文直接叠加编辑会退化、重新搜索可恢复，这不意味着任意两个本地算子组合必然有收益。 |
+| [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../../recommendation-components/2612.19625-aira-retail-ads/README.md) · [原始来源](https://arxiv.org/abs/2612.19625v1)<br>章节：同主题比较与边界 | AIRA 在目录层离线迭代提示并验证多标题资产，在线通过冻结规则择一。 | PG 优先保障生成检索训练/服务特征解释一致，AIRA 的盲评与在线质量指标决定两个不同阶段的改进。 |
 
 </div>
 
@@ -81,6 +82,12 @@ MLE Agents用同轮方差探针对候选研发做目标准入；Fleet侧重特�
 EvoPilot强调比较证据的完整性：共同base、数据、评测器、有效输出深度和唯一treatment都要匹配，再由人工审核接纳。Weight Coding则规定了可搜索对象：固定架构/服务上的权重数值和少量row scales。验证协议与搜索算子互补、不能互相替代；本地ES不等于已经完成自主研究或部署。原论文直接叠加编辑会退化、重新搜索可恢复，这不意味着任意两个本地算子组合必然有收益。
 
 对照来源：[weight-coding](../../../recommendation-components/2611.29613-weight-coding/README.md) · [evopilot](../../../reproductions/2609.21257-evopilot/README.md)
+
+### 提示资产与在线选择的验收差异
+
+稳定提示被用来生成可复用资产。即使冻结历史 scorer 的胜率上升，扩大候选池仍可能把估计误差带到线上赢家。PG 的共享配置防止训练/服务字段漂移；AIRA 还需独立判断选择偏差。
+
+对照来源：[aira-retail-ads](../../../recommendation-components/2612.19625-aira-retail-ads/README.md) · [prompt-generation](../../../reproductions/2607.11326-prompt-generation/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -176,9 +183,23 @@ EvoPilot强调比较证据的完整性：共同base、数据、评测器、有�
 
     对照来源：[weight-coding](../../../recommendation-components/2611.29613-weight-coding/README.md) · [evopilot](../../../reproductions/2609.21257-evopilot/README.md)
 
+### 为什么扩大候选库存的随机线上结果不能推导每多一个标题的边际效应？ {#cross-cross-dec18-aira-retail-ads}
+
+??? note "展开答案与例子"
+
+    **答案：** 实验同时改变候选数量与构成，而且指标仅对生成标题赢家统计。需要固定构成的独立计数干预才能估计边际数量效应。
+
+    **教学例子：** 增加十个不同卖点的新标题与重复十个近义标题，不是同一种候选池干预。
+
+    对照来源：[aira-retail-ads](../../../recommendation-components/2612.19625-aira-retail-ads/README.md) · [prompt-generation](../../../reproductions/2607.11326-prompt-generation/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 纳入盲评停滞熔断、资产库存与最终选择校准的三阶段边界。
+
+涉及：[aira-retail-ads](../../../recommendation-components/2612.19625-aira-retail-ads/README.md) · [prompt-generation](../../../reproductions/2607.11326-prompt-generation/README.md)
 
 **2026-11-24** · 本地CPU参考只实现Table1的缩放、显式reference重置、投影置零、插值、方向平移，以及§3.4反向配对Gaussian ES、centered rank、Adam上升和validation选步。没有compression、LLM假设生成、缓存生产引擎、TorchScript编辑、真实检索模型或线上A/B。原文未公布Adam细节和ties规则，本地显式采用(.9,.999)、epsilon=1e-8和平均并列rank；不能声称恢复私有实现。每seed20步×16对，synthetic quadratic仅查机制；不接Evolve晋级。
 
@@ -204,7 +225,7 @@ EvoPilot强调比较证据的完整性：共同base、数据、评测器、有�
 
 覆盖 19 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 24 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 25 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -232,6 +253,7 @@ EvoPilot强调比较证据的完整性：共同base、数据、评测器、有�
 - [MARS Technical Report](../../../recommendation-components/2611.24006-mars-fapo/README.md)
 - [Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models](../../../recommendation-components/2611.26531-fleet-feature-optimization/README.md)
 - [Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents](../../../recommendation-components/2611.29613-weight-coding/README.md)
+- [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../../recommendation-components/2612.19625-aira-retail-ads/README.md)
 
 </details>
 

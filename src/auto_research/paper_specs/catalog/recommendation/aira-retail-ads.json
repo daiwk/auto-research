@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "aira-retail-ads",
+  "title": "Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising",
+  "paper_url": "https://arxiv.org/abs/2612.19625v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.19625v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.19625v1",
+  "detail_path": "recommendation-components/2612.19625-aira-retail-ads/README.md",
+  "first_author": "Pradyumna Narayana",
+  "first_author_affiliation": "Google",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.19625v1#page=1",
+  "affiliation_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+  "organizations": [
+    "Google"
+  ],
+  "verified_priority_organizations": [
+    "Google"
+  ],
+  "published": "2026-12-12",
+  "published_at": "2026-12-12T04:09:54Z",
+  "updated_at": "2026-12-12T04:09:54Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-15",
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No method-specific public author source located in the fixed manuscript or bounded repository search as of 2026-12-18.",
+  "topic": [
+    "标题与展示内容优化",
+    "研究与服务闭环"
+  ],
+  "intake_class": "new_first_publication_and_announcement",
+  "priority": "P0",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.aira_retail_ads.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/aira_retail_ads.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.aira_retail_ads import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出单张 A100/A30 或本地 Mac 预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.19625v1",
+    "basis": "§3–7: millions of products, billions of query-product pairs/impressions, four incumbent generation paths versus MAD with up to 20 meta-loops, private production pCTR/pLPE and five-arm experiment; deployed formula withheld.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or explicit estimate, not local full measurement",
+    "source_location": "§3–7",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "77fc77aa7a71b936a178a1d43241325985560203acb3073969f8c78535ac81d0",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "9f9a23ee0e67019c1c0cf88a32a89369a02430193c0504ad72cddf378aa21cb8",
+  "english_readme_sha256": "b1073020dbfb6a855a65603a19bc88e7746739c839352d3c883931d29051792c",
+  "summary": "实现外部胜率三轮停滞熔断与 Table 5 三种公开标题计分，保留库存随机实验条件及最终部署规则的披露限制。",
+  "fidelity_note": "`PromptState` and `observe_prompt` retain the incumbent ID and an externally supplied blind win rate, accepting strict improvement. The three-miss event requests structural rewriting; this implementation consumes the counter when emitting the event. `public_title_scores` returns three disclosed scoring families on supplied predicted probabilities. Title generation, blind judging, PASS serving and the proprietary deployed transformation are outside the local component.",
+  "fixed_html_sha256": "7f002762fa6cdb60804374c80b4d37ee91891d59a068d2575416afef6a35f5bc",
+  "online_ab": [
+    {
+      "product": "Google Product Listing Ads",
+      "metric": "Relative pCTR winner calibration error (expanded vs reference generated inventory; increase, not a gain)",
+      "lift_percent": 100.0,
+      "p_value": null,
+      "source_location": "Section 7.1, Figure 2(B) and Section 7.2, Table 5",
+      "source_url": "https://arxiv.org/html/2612.19625v1#S7.SSx1",
+      "traffic": "Contemporaneous randomized inventory expansion with serving and scoring fixed, restricted to generated-title winners in both arms; size and composition change together. Figure 2(A) is observational. A separate five-arm randomized selection experiment uses shared pCTR-only control; commercial lifts and arm allocations withheld."
+    }
+  ],
+  "browse_topic": [
+    "展示层生成与个性化",
+    "标题与展示内容优化"
+  ],
+  "browse_company": "Google"
+}

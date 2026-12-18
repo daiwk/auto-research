@@ -196,6 +196,10 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "creative-trace": ("评测、安全与可靠性", "证据定位与科学评测"),
+        "fab-prover-verifier": ("工具调用与环境执行", "工具选择、反馈与程序执行"),
+        "artrl-online": ("Agentic RL 与后训练", "Harness 与运行时策略"),
+        "proofevolve": ("规划、搜索与反思", "树搜索与自我改进"),
         "in-context-continual-learning": ("记忆、技能与持续学习", "上下文、状态与分支管理"),
         "oscp": ("Agentic RL 与后训练", "通用轨迹与 credit assignment"),
         "peer-governance": ("评测、安全与可靠性", "安全与权限边界"),
@@ -1261,6 +1265,7 @@ def multimodal_rows() -> list[dict[str, str]]:
     for row in rows:
         row["index_href"] = f"../reproductions/{row['link']}"
     rows.extend(manifest_domain_rows("multimodal-models", {
+        "deformer": ("多模态基础模型", "音乐音源分离"),
         "gemini-4-audio": ("多模态基础模型", "原生音频与实时交互"),
         "video-zero-shot": ("生成式视觉任务求解", "零样本感知与推理"),
         "visual-prompt-engineering": ("生成式视觉任务求解", "视觉提示工程"),

@@ -5,7 +5,7 @@
     "alignment-interfaces": {
       "title": "多模态对齐到底对齐什么：向量、视觉接口还是证据依赖",
       "thesis": "CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。",
-      "updated": "2026-12-11",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "foundation-models:blip2",
         "foundation-models:clip",
@@ -41,7 +41,8 @@
         "multimodal-models:sears",
         "multimodal-models:weakness-targeted-rwr",
         "multimodal-models:ameli",
-        "foundation-models:anycontrast"
+        "foundation-models:anycontrast",
+        "multimodal-models:deformer"
       ],
       "axes": [
         "输出对象：检索向量、视觉token、生成回答、reward",
@@ -272,6 +273,14 @@
             "核心公式",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "multimodal-models:deformer",
+          "position": "DeFormer 将连续音源潜表示拆为音轨槽，按在场状态读出重混和泄漏正则。",
+          "tradeoff": "GSLM2 的多流时间去重决定语言建模位置；DeFormer 聚合源槽决定音频重构与残差约束。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -421,6 +430,14 @@
           "papers": [
             "foundation-models:anycontrast",
             "foundation-models:omni-embed-mini"
+          ]
+        },
+        {
+          "title": "多流表示的轴和训练信号",
+          "body": "多流并不天然表示同种对象。语音中多流是同时对齐的离散单位，音乐中多轨是可重混的音源。把空轨处罚套在某语音层的重复单元上会改变含义，各自依据任务决定 mask 与分母。",
+          "papers": [
+            "multimodal-models:deformer",
+            "multimodal-models:gslm2"
           ]
         }
       ],
@@ -615,6 +632,16 @@
           "papers": [
             "foundation-models:anycontrast",
             "foundation-models:omni-embed-mini"
+          ]
+        },
+        {
+          "id": "cross-dec18-deformer",
+          "question": "音乐中某轨暂时静音与该曲目不含该轨是同一状态吗？",
+          "answer": "在场集合由样本标签决定，暂时静音的在场槽仍属重混和重建。空槽惩罚只作用于样本声明不含该轨的槽。",
+          "example": "鼓在一秒休止且后面进入，仍在 P；完全无鼓的曲目可将鼓槽放进 A。",
+          "papers": [
+            "multimodal-models:deformer",
+            "multimodal-models:gslm2"
           ]
         }
       ],
@@ -858,6 +885,18 @@
             "foundation-models:omni-embed-mini": "043798018d72e0f8649103bf48812105215f56d57b9f6685d3078dc7f64a4102"
           },
           "summary": "加入 AnyContrast，比较任务候选分母与 Omni-Embed-Mini 的描述教师。固定向量前向和 CoSENT 已做 CPU L1 诊断，完整实验成本过高不复现。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "multimodal-models:deformer",
+            "multimodal-models:gslm2"
+          ],
+          "summary": "增加连续音源多轨的在场/空槽约束，对比离散语音多流。",
+          "source_revisions": {
+            "multimodal-models:deformer": "4fbbdcc1fdfe0d296089d490e3f50bcb9b71d991d79c2e77b9d9b35a49bd0f28",
+            "multimodal-models:gslm2": "5ab8ce37c3b3aadad488495535e4ecda1ab9dc939871212b55de7ae8d11e870a"
+          }
         }
       ]
     },

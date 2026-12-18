@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "caption": "Rubric creation and distillation in the offline pipeline, and retrieval/ranking/selection online.",
+  "source_url": "https://arxiv.org/pdf/2612.29115v1#page=5",
+  "source_pdf_sha256": "cf145c715e4df145d1ddfd17e5dec5d3cbeb9c2782ee47eced384129f247944b",
+  "source_sha256": "cf145c715e4df145d1ddfd17e5dec5d3cbeb9c2782ee47eced384129f247944b",
+  "page_1_based": 5,
+  "bbox_pdf_points": [
+    82,
+    76,
+    512,
+    301
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "5b43166642cf8313ee3fabce28f6eba30efec8b536c4b6401337ef4c00ca85ef",
+  "width": 1119,
+  "height": 586
+}

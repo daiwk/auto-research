@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-18-latest-and-official-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 1,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "full_experiments_executed": false,
+  "accepted_cuda_paths": 0,
+  "components": {
+    "creative-trace": {
+      "domain": "agent-research",
+      "module": "agent_research/creative_trace.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "aira-retail-ads": {
+      "domain": "recommendation",
+      "module": "reproductions/aira_retail_ads.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "artrl-online": {
+      "domain": "agent-research",
+      "module": "agent_research/artrl_online.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "proofevolve": {
+      "domain": "agent-research",
+      "module": "agent_research/proofevolve_closure.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "deformer": {
+      "domain": "multimodal-models",
+      "module": "multimodal_models/deformer_losses.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "apple-music-gated": {
+      "domain": "recommendation",
+      "module": "reproductions/apple_music_gated.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "cave-value": {
+      "domain": "recommendation",
+      "module": "reproductions/cave_value.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "toposid": {
+      "domain": "recommendation",
+      "module": "reproductions/toposid.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    },
+    "yuanbao-utility": {
+      "domain": "recommendation",
+      "module": "reproductions/yuanbao_utility.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false
+    }
+  },
+  "scope": "Fixed CPU calculations on caller-supplied values, typed responses, verified-state representations, and synthetic mechanism controls. No end-to-end model, serving, judge or Lean process is launched.",
+  "full_campaign_cost_assessments": {
+    "agent-research:creative-trace": {
+      "source": "https://arxiv.org/pdf/2612.08376v1",
+      "basis": "§2, §3, Appendix H–L: 73,974 items including natural/128k twins; 12 models via API, about 11B prompt tokens. Corpus reconstruction and annotation release required.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "recommendation:aira-retail-ads": {
+      "source": "https://arxiv.org/pdf/2612.19625v1",
+      "basis": "§3–7: millions of products, billions of query-product pairs/impressions, four incumbent generation paths versus MAD with up to 20 meta-loops, private production pCTR/pLPE and five-arm experiment; deployed formula withheld.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "agent-research:artrl-online": {
+      "source": "https://arxiv.org/pdf/2612.21970v1",
+      "basis": "§6 and Appendix N: 1,235 seed tasks, 9B/35B-A3B/122B-A10B policies; 9B run 128 H100 × 35h, 4,480 GPU-hours, author total estimate $37.3K including agents/sandboxes.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "agent-research:proofevolve": {
+      "source": "https://arxiv.org/pdf/2608.26334v1",
+      "basis": "§5.1: Claude Opus 4.8 API and Lean Mathlib; largest open-weight runs 224 B200 concurrently; three full competition-level benchmarks with matched parallel attempts.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "multimodal-models:deformer": {
+      "source": "https://arxiv.org/pdf/2612.27220v1",
+      "basis": "§4.3, §5, Appendix E: 156M parameters, 150,000 steps batch 256 of 4s clips, measured ~11k H100 GPU-hours; 50k further fine-tuning, internal artist-disjoint audio.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "recommendation:apple-music-gated": {
+      "source": "https://arxiv.org/pdf/2612.26242v1",
+      "basis": "§2–3: frozen internally pretrained BERT, 128D query/item bi-encoder training on anonymized search and co-play data, held-out log calibration, three 20%-traffic 14-day production A/B arms.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "recommendation:cave-value": {
+      "source": "https://arxiv.org/pdf/2612.25649v1",
+      "basis": "§3–6: private heterogeneous conversion data, joint MMoE/listwise calibration and external 30-day incremental revenue estimates; unequal production traffic arms and multi-week experiment, exact run cost undisclosed.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "recommendation:toposid": {
+      "source": "https://arxiv.org/pdf/2612.20909v2",
+      "basis": "§4, Appendix E and Table 1: public Amazon and private industrial ad interaction/attribute graphs; training across quantizers and generative rankers, authors report 100 min vs 26 min tokenizer training in scalability study; no production access.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "recommendation:yuanbao-utility": {
+      "source": "https://arxiv.org/pdf/2612.29115v1",
+      "basis": "§3–5: private search traffic, multiple LLM rubric/teacher stages, 4B FineGist ranking and gist selection; 470K and 3.8M held-out query-document pairs, 5% live traffic ×14 days.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    },
+    "agent-research:fab-prover-verifier": {
+      "source": "https://arxiv.org/pdf/2612.19555v1",
+      "basis": "§4–6: 1,000 synthetic lots (25,000 wafers, 55 sensors, seven steps), three model settings with multi-phase agent calls and independent verifier; generator/author harness and complete API cost unavailable; no claim actual fab deployment.",
+      "available_resource": "one NVIDIA A100 or A30, or local Mac",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "cost_type": "published configuration or explicit estimate, not local full measurement"
+    }
+  }
+}

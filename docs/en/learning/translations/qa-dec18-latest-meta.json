@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:artrl-online/why-mixed": {
+      "source_sha256": "c272633ef738cebc36d51725d933393f725dcea30edafd75bdb5cad7c512318f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does an all-pass group signal a potential difficulty change?",
+        "answer": "Identical rewards give zero centered group advantages, leaving no differentiating signal; all-pass suggests a harder task may help.",
+        "example": "Four attempts with reward 1 have mean 1 and zero centered advantages."
+      }
+    },
+    "qa/agent-research:artrl-online/stale-signal": {
+      "source_sha256": "1ee33bf5dc21d067ac3debe0a2ab5c5bc1a6bdba3970d0866e7184d95ebb9ba9",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can't a failure signal from an old task trigger the next rewrite?",
+        "answer": "It measured a revision that has been replaced. The current policy may already handle the new task, so only fresh observations of the current revision count.",
+        "example": "An r0 failure arrives after r1 is published; close the r0 signal and use observations from r1."
+      }
+    },
+    "qa/agent-research:artrl-online/t1-task-loop": {
+      "source_sha256": "f078e8dcf25039926577e825b0d03873954a61918172e277b5b6c11d2cc546b3",
+      "reviewed": true,
+      "fields": {
+        "question": "How does ArtRL's use of terminal tasks differ from T1?",
+        "answer": "T1 organizes terminal execution and policy learning. ArtRL refreshes versions of tasks that stop producing mixed gradients alongside policy updates.",
+        "example": "A task becomes all-pass after training. ArtRL may make it harder; fixed-task training can keep sampling it."
+      }
+    },
+    "qa/agent-research:artrl-online/admit-negative-control": {
+      "source_sha256": "00eba112cb40f35ebedecccb4d902c90fd288b61e287afc6c3568cfc82d9ed9f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why must an untouched workspace fail even when the reference solution passes?",
+        "answer": "A loose verifier may accept the positive check trivially. The untouched workspace is a negative control that must not pass.",
+        "example": "If a file-output test also passes an empty directory, reject the rewrite despite the reference solution passing."
+      }
+    },
+    "qa/agent-research:proofevolve/and-or-state": {
+      "source_sha256": "300e69df39057e6d86f0f2af8aafbb5de585879da2a6e92e16ae32450603516a",
+      "reviewed": true,
+      "fields": {
+        "question": "Why represent both AND edges and OR alternatives?",
+        "answer": "All child obligations of a decomposition must hold, while several decompositions can serve one target. AND aggregates obligations and OR preserves alternatives.",
+        "example": "An edge proving A and B needs both closed. A separate valid tactic can provide another route."
+      }
+    },
+    "qa/agent-research:proofevolve/counterfactual-gain": {
+      "source_sha256": "cf98d9e011a15534c9440374ccc2ec286321af366d59a54410702f27636a4a05",
+      "reviewed": true,
+      "fields": {
+        "question": "Why recompute root closure rather than simply count open leaves?",
+        "answer": "A subgoal may appear on a weak alternative or across shared subgraphs. Recomputing after counterfactual closure measures structural gain.",
+        "example": "One root edge scores 2/3 and an open single-leaf alternative scores zero. Closing that leaf can immediately give root score one."
+      }
+    },
+    "qa/agent-research:proofevolve/alphaevolve-proof": {
+      "source_sha256": "f6f31bfa9c1bd314747816672e12e443fffef2be35ba56ceb8bd12a50a4b1d61",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is closure useful for partial proofs compared with AlphaEvolve candidate scores?",
+        "answer": "Accepted edges and child obligations distinguish progress before whole-proof success. AlphaEvolve's program candidates are scored by executing the task evaluator.",
+        "example": "Two unfinished theorems both fail final verification, but one with two of three accepted child obligations can have higher closure."
+      }
+    },
+    "qa/agent-research:proofevolve/rational-closure": {
+      "source_sha256": "d64c41725f44fbf9cde86d5552ba089fe05f2a854d292af852716dac114f2264",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use rational arithmetic and reject cycles locally?",
+        "answer": "Uniform child weights admit exact fractions, and DAG order prevents circular dependence from assigning progress to an unproved state.",
+        "example": "Two of three equal obligations score exactly 2/3. A depending on itself is invalid."
+      }
+    },
+    "qa/multimodal-models:deformer/absent-slots": {
+      "source_sha256": "7a064350ae65fa7ffb00cf9b6f4db3244309a67a248c22c468f93f67afe29fe4",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do absent instruments provide training signal in a twelve-slot system?",
+        "answer": "They lack a reference track but should emit near-zero energy; residual error can spill into rare-stem slots.",
+        "example": "A guitar-and-drum mixture has no sitar. Large power in the sitar slot incurs leakage penalty."
+      }
+    },
+    "qa/multimodal-models:deformer/remix-additive-order": {
+      "source_sha256": "20121446f5d9e3da259427822d1efcf122883a6da3d431dbe78889cff5a7b00e",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the remix and additive-latent terms differ?",
+        "answer": "Remix sums decoded present stems. Additivity first sums latents, sends the sum through each present decoder and averages.",
+        "example": "For two stems z1 and z2, additivity averages Dec1(z1+z2) and Dec2(z1+z2)."
+      }
+    },
+    "qa/multimodal-models:deformer/gslm2-stream-axis": {
+      "source_sha256": "30629b4977487aa5df26a2811cecbee6f7daa45ab503004da8133f61ef05b549",
+      "reviewed": true,
+      "fields": {
+        "question": "Which axis does the mask operate on compared with GSLM2?",
+        "answer": "GSLM2 masks temporal transitions across representation streams. DeFormer masks source-track slots.",
+        "example": "Another speech stream can preserve a time index; absent piano excludes an entire slot from mixture reconstruction."
+      }
+    },
+    "qa/multimodal-models:deformer/mel-ratio-unit": {
+      "source_sha256": "101fc671184aae3fc654d7bfc01360c29ef41fb0ab6408fa0fad8564e1751ce5",
+      "reviewed": true,
+      "fields": {
+        "question": "How does absent-slot loss account for different mixture loudness?",
+        "answer": "Divide each absent mel-power mean by the mixture-power mean, then average across absent slots and apply the weight.",
+        "example": "Two absent slots producing 0.2 and 0.6 of the mixture power at weight one yield loss 0.4."
+      }
+    }
+  }
+}

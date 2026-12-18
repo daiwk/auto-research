@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "scope": "Selected methods and bounded full-text checks of actual production protocols. Unselected candidates remain explicit leads; qualifying A/B is not itself method implementation or complete cost review.",
+  "candidates": [
+    {
+      "identity": "2612.19625v1",
+      "catalog_ref": "recommendation:aira-retail-ads",
+      "source": "https://arxiv.org/pdf/2612.19625v1",
+      "affiliation": "Google",
+      "production_evidence": [
+        {
+          "product": "Google Product Listing Ads",
+          "metric": "Relative pCTR winner calibration error (expanded vs reference generated inventory; increase, not a gain)",
+          "lift_percent": 100.0,
+          "p_value": null,
+          "source_location": "Section 7.1, Figure 2(B) and Section 7.2, Table 5",
+          "source_url": "https://arxiv.org/html/2612.19625v1#S7.SSx1",
+          "traffic": "Contemporaneous randomized inventory expansion with serving and scoring fixed, restricted to generated-title winners in both arms; size and composition change together. Figure 2(A) is observational. A separate five-arm randomized selection experiment uses shared pCTR-only control; commercial lifts and arm allocations withheld."
+        }
+      ],
+      "first_submission_at": "2026-12-12T04:09:54Z",
+      "announced_on": "2026-12-15",
+      "disposition": "selected_cpu_l1_component"
+    },
+    {
+      "identity": "2612.26242v1",
+      "catalog_ref": "recommendation:apple-music-gated",
+      "source": "https://arxiv.org/pdf/2612.26242v1",
+      "affiliation": "Apple",
+      "production_evidence": [
+        {
+          "product": "Apple Music Search, US storefront",
+          "metric": "Overall conversion",
+          "lift_percent": 0.259,
+          "p_value": null,
+          "source_location": "Section 3",
+          "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+          "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+        },
+        {
+          "product": "Apple Music Search, US storefront",
+          "metric": "Affected-session conversion",
+          "lift_percent": 0.565,
+          "p_value": null,
+          "source_location": "Section 3",
+          "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+          "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+        },
+        {
+          "product": "Apple Music Search, US storefront",
+          "metric": "Overall average tap position",
+          "lift_percent": -0.606,
+          "p_value": null,
+          "source_location": "Section 3",
+          "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+          "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+        },
+        {
+          "product": "Apple Music Search, US storefront",
+          "metric": "Affected-session average tap position",
+          "lift_percent": -1.6,
+          "p_value": null,
+          "source_location": "Section 3",
+          "source_url": "https://arxiv.org/html/2612.26242v1#S3",
+          "traffic": "14-day experiment; three arms, each 20% of traffic. Different personalization settings; winning arm vs control, then full US and worldwide deployment. Two-sided t-tests significant at 0.05; exact p values undisclosed."
+        }
+      ],
+      "first_submission_at": "2026-12-16T09:47:33Z",
+      "announced_on": "2026-12-17",
+      "disposition": "selected_cpu_l1_component"
+    },
+    {
+      "identity": "2612.25649v1",
+      "catalog_ref": "recommendation:cave-value",
+      "source": "https://arxiv.org/pdf/2612.25649v1",
+      "affiliation": "Walmart Global Tech",
+      "production_evidence": [
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Incremental 30-day CLTR",
+          "lift_percent": 0.48,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        },
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Click-through per user",
+          "lift_percent": 16.0,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        },
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Multi-type converters",
+          "lift_percent": 0.3,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        },
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Conversion 1",
+          "lift_percent": 2.7,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        },
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Conversion 2",
+          "lift_percent": 1.2,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        },
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Conversion 3",
+          "lift_percent": -0.6,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        },
+        {
+          "product": "Walmart e-commerce conversion ranking",
+          "metric": "Conversion 4 (nonsignificant)",
+          "lift_percent": 0.4,
+          "p_value": null,
+          "source_location": "Section 6, Table 3",
+          "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+          "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+        }
+      ],
+      "first_submission_at": "2026-12-15T23:56:16Z",
+      "announced_on": "2026-12-17",
+      "disposition": "selected_cpu_l1_component"
+    },
+    {
+      "identity": "2612.20909v2",
+      "catalog_ref": "recommendation:toposid",
+      "source": "https://arxiv.org/pdf/2612.20909v2",
+      "affiliation": "Zhejiang University",
+      "production_evidence": [
+        {
+          "product": "Alibaba large-scale e-commerce advertising platform",
+          "metric": "Advertising revenue",
+          "lift_percent": 1.77,
+          "p_value": null,
+          "source_location": "Online Experiments (RQ5)",
+          "source_url": "https://arxiv.org/html/2612.20909v2#Sx4.SSx3",
+          "traffic": "Ten-day A/B from 2026-05-04 to 2026-05-14, 10% live traffic partitioned via orthogonal hashing. REG4REC with MMQ SIDs vs the same system plus TopoSID. Authors report p<0.05 and zero additional inference delay; per-arm proportions and exact p values undisclosed."
+        },
+        {
+          "product": "Alibaba large-scale e-commerce advertising platform",
+          "metric": "ROI",
+          "lift_percent": 2.9,
+          "p_value": null,
+          "source_location": "Online Experiments (RQ5)",
+          "source_url": "https://arxiv.org/html/2612.20909v2#Sx4.SSx3",
+          "traffic": "Ten-day A/B from 2026-05-04 to 2026-05-14, 10% live traffic partitioned via orthogonal hashing. REG4REC with MMQ SIDs vs the same system plus TopoSID. Authors report p<0.05 and zero additional inference delay; per-arm proportions and exact p values undisclosed."
+        },
+        {
+          "product": "Alibaba large-scale e-commerce advertising platform",
+          "metric": "GMV",
+          "lift_percent": 4.64,
+          "p_value": null,
+          "source_location": "Online Experiments (RQ5)",
+          "source_url": "https://arxiv.org/html/2612.20909v2#Sx4.SSx3",
+          "traffic": "Ten-day A/B from 2026-05-04 to 2026-05-14, 10% live traffic partitioned via orthogonal hashing. REG4REC with MMQ SIDs vs the same system plus TopoSID. Authors report p<0.05 and zero additional inference delay; per-arm proportions and exact p values undisclosed."
+        }
+      ],
+      "first_submission_at": "2026-12-13T15:59:04Z",
+      "announced_on": "2026-12-15",
+      "disposition": "selected_cpu_l1_component"
+    },
+    {
+      "identity": "2612.29115v1",
+      "catalog_ref": "recommendation:yuanbao-utility",
+      "source": "https://arxiv.org/pdf/2612.29115v1",
+      "affiliation": "Tencent Inc.",
+      "production_evidence": [
+        {
+          "product": "Tencent Yuanbao Search",
+          "metric": "Agent-answer GSB, utility retrieval",
+          "lift_percent": 1.92,
+          "p_value": null,
+          "source_location": "Section 5.2, Table 2",
+          "source_url": "https://arxiv.org/html/2612.29115v1#S5.SS2",
+          "traffic": "5% live production traffic over 14 days; each new component independently added to production baseline. Individual lifts marked p<0.05; full-pipeline figure reported separately, with no exact p value or per-arm allocation in the table."
+        },
+        {
+          "product": "Tencent Yuanbao Search",
+          "metric": "Agent-answer GSB, utility ranking",
+          "lift_percent": 4.89,
+          "p_value": null,
+          "source_location": "Section 5.2, Table 2",
+          "source_url": "https://arxiv.org/html/2612.29115v1#S5.SS2",
+          "traffic": "5% live production traffic over 14 days; each new component independently added to production baseline. Individual lifts marked p<0.05; full-pipeline figure reported separately, with no exact p value or per-arm allocation in the table."
+        },
+        {
+          "product": "Tencent Yuanbao Search",
+          "metric": "Agent-answer GSB, utility selection",
+          "lift_percent": 6.85,
+          "p_value": null,
+          "source_location": "Section 5.2, Table 2",
+          "source_url": "https://arxiv.org/html/2612.29115v1#S5.SS2",
+          "traffic": "5% live production traffic over 14 days; each new component independently added to production baseline. Individual lifts marked p<0.05; full-pipeline figure reported separately, with no exact p value or per-arm allocation in the table."
+        },
+        {
+          "product": "Tencent Yuanbao Search",
+          "metric": "Agent-answer GSB, full pipeline",
+          "lift_percent": 11.3,
+          "p_value": null,
+          "source_location": "Section 5.2, Table 2",
+          "source_url": "https://arxiv.org/html/2612.29115v1#S5.SS2",
+          "traffic": "5% live production traffic over 14 days; each new component independently added to production baseline. Individual lifts marked p<0.05; full-pipeline figure reported separately, with no exact p value or per-arm allocation in the table."
+        }
+      ],
+      "first_submission_at": "2026-12-17T16:47:51Z",
+      "announced_on": "2026-12-18",
+      "disposition": "selected_cpu_l1_component"
+    },
+    {
+      "identity": "2612.22932v1",
+      "title": "FiGen",
+      "source": "https://arxiv.org/html/2612.22932v1#Sx5.SSx5",
+      "evidence": "Kuaishou Search: five-day A/A followed by seven-day A/B, 20% search traffic evenly split; AQRR -0.151%, VPD +0.232%, Top-4 SR-PVR +0.143%. Treatment adds generator and target-aware attention.",
+      "disposition": "production_ab_verified_method_not_selected_this_batch",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.27420v1",
+      "title": "VLM-Guided Cross-Encoders",
+      "source": "https://arxiv.org/html/2612.27420v1#S4.SS3",
+      "evidence": "Pinterest user-randomized production tests versus prior DCNv2 bi-encoder student. Table 4 complex-query b5-sDCG +4.94% for 100-token cross-encoder; Table 6 two-month Search Repins +5.4%, Long-clicks +3.3%.",
+      "disposition": "production_ab_verified_method_not_selected_this_batch",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.22527v1",
+      "title": "Evaluating and Improving Search Relevance in Two-sided Marketplaces",
+      "source": "https://arxiv.org/html/2612.22527v1#S5",
+      "evidence": "Etsy production retrieval filtering, US/international organic nine days each and Ads eight days, 100% eligible traffic randomized 50/50 at browser level. Downstream Ads ranker is a separate stage. Further method and model feasibility review remains open.",
+      "disposition": "production_ab_protocol_verified_method_not_selected_this_batch",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.26106v1",
+      "title": "RecFormer",
+      "source": "https://arxiv.org/html/2612.26106v1#S5.SS6",
+      "evidence": "Weixin Video Accounts Ads user-level randomized experiments. Joint backbone upgrade and 11.5B-teacher distillation to 1.1B model: AUC +0.37pp, GMV +2.16%, full rollout September 2026. Later 3.5B A1.9B student plus multi-channel distillation on 20% A/B: AUC +0.38pp, GMV +3.12%; components not isolated.",
+      "disposition": "production_ab_verified_method_not_selected_this_batch",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.23903v1",
+      "title": "GameHook",
+      "source": "https://arxiv.org/html/2612.23903v1#S4.SS2",
+      "evidence": "Ten-day device-randomized short-video advertising A/B, 10% in each arm. EVR +6.740%, CTR +3.565%, game DAU +1.863%, returning devices +5.760%, all p<0.01; treatment generated ads vs existing mixed ads.",
+      "disposition": "production_ab_verified_method_not_selected_this_batch",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.21573v1",
+      "title": "HabitSim",
+      "source": "https://arxiv.org/html/2612.21573v1#S5",
+      "evidence": "Fixed paper evaluates a simulator on held-out longitudinal logs; measured consumption-vs-prediction and cross-session consistency. A distinct deployed treatment/user split was not located in the bounded check.",
+      "disposition": "offline_simulation_production_ab_unconfirmed",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.21696v1",
+      "title": "Return of the Graph",
+      "source": "https://arxiv.org/html/2612.21696v1#S5",
+      "evidence": "Fixed text evaluates indexed vector datasets and controlled system measurements; no user-level randomized production treatment verified.",
+      "disposition": "systems_benchmark_production_ab_unconfirmed",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

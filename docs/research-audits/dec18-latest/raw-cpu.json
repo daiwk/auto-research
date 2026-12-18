@@ -1,0 +1,581 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-18-latest-and-official-release-papers",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_dec18_latest_components.py": "22ead4cf8ec90c7a5c3f14a92722479dbc2bc6ea77429392184658ae97e34ac7",
+    "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+    "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+    "docs/research-audits/dec18-latest/preflight.json": "0ebb746ab312aba9ac23ef9b70ff67dcf3966fb897084ea1645e9977d1965758",
+    "src/auto_research/agent_research/creative_trace.py": "d6556dea8067f7fb0cfd73a104bcd12bfd6edaab156821e3aaae1a5774452eea",
+    "src/auto_research/reproductions/aira_retail_ads.py": "0e5dc583bdd63ee3422e1b67bbd3b9e7e91298adab6fd4acf1f1a316050794bb",
+    "src/auto_research/agent_research/artrl_online.py": "f19948ca68cf1ccad0f8a761d290bfb44e5cc57577e64d900fbcbe89c81be700",
+    "src/auto_research/agent_research/proofevolve_closure.py": "9d5eb6cfad826c67975960b6ccda092ee4f15f15cc70ab0243ba443f8b00ac0e",
+    "src/auto_research/multimodal_models/deformer_losses.py": "63b795778c793cb1a761570df96706ac7c939c74b27a89963f0bebaa48210d45",
+    "src/auto_research/reproductions/apple_music_gated.py": "68e55f48c94f50187a2e4948010c920189a6b2c4cd2e6f986f1c7367df1988f5",
+    "src/auto_research/reproductions/cave_value.py": "0e622029280271b727285c8349ae82b3026261e9917eea44961a9720c17ad9f0",
+    "src/auto_research/reproductions/toposid.py": "b794603a351cd847719c221ffa075fc7d8eb7c3e322832e3c9e252e32e110001",
+    "src/auto_research/reproductions/yuanbao_utility.py": "ec46cfcf6b2eb35571d515dee39a0738985ce4743a1cc0e327b3213e6e029463"
+  },
+  "code_commit": "ad1264b61128a96f10f494849b3a966c51f7d61b",
+  "components": {
+    "creative-trace": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "strict_sets_and_core_micro": true,
+            "invalid_output_counted": true,
+            "ordered_paths_and_abstention": true,
+            "negative_headroom_preserved": true
+          },
+          "metrics": {
+            "core_accuracy": 0.8571428571428571,
+            "macro_core_accuracy": 0.9166666666666666,
+            "core_items": 14,
+            "format_failure_rate": 0.06666666666666667,
+            "headroom_below_floor": -0.5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "strict_sets_and_core_micro": true,
+            "invalid_output_counted": true,
+            "ordered_paths_and_abstention": true,
+            "negative_headroom_preserved": true
+          },
+          "metrics": {
+            "core_accuracy": 0.8571428571428571,
+            "macro_core_accuracy": 0.9166666666666666,
+            "core_items": 14,
+            "format_failure_rate": 0.06666666666666667,
+            "headroom_below_floor": -0.5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "strict_sets_and_core_micro": true,
+            "invalid_output_counted": true,
+            "ordered_paths_and_abstention": true,
+            "negative_headroom_preserved": true
+          },
+          "metrics": {
+            "core_accuracy": 0.8571428571428571,
+            "macro_core_accuracy": 0.9166666666666666,
+            "core_items": 14,
+            "format_failure_rate": 0.06666666666666667,
+            "headroom_below_floor": -0.5
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "aira-retail-ads": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "third_miss_requests_rewrite": true,
+            "rollback_and_acceptance": true,
+            "public_score_arms": true
+          },
+          "metrics": {
+            "incumbent_win_rate": 0.6,
+            "structural_rewrite_triggers": 1
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "third_miss_requests_rewrite": true,
+            "rollback_and_acceptance": true,
+            "public_score_arms": true
+          },
+          "metrics": {
+            "incumbent_win_rate": 0.6,
+            "structural_rewrite_triggers": 1
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "third_miss_requests_rewrite": true,
+            "rollback_and_acceptance": true,
+            "public_score_arms": true
+          },
+          "metrics": {
+            "incumbent_win_rate": 0.6,
+            "structural_rewrite_triggers": 1
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "artrl-online": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "direction_and_mixed_cancel": true,
+            "newest_current_only": true,
+            "one_rewrite_in_flight": true,
+            "reference_and_negative_control": true,
+            "signal_probability": true
+          },
+          "metrics": {
+            "mixed_probability_p_half_k4": 0.875,
+            "mixed_probability_p_one_k4": 0.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "direction_and_mixed_cancel": true,
+            "newest_current_only": true,
+            "one_rewrite_in_flight": true,
+            "reference_and_negative_control": true,
+            "signal_probability": true
+          },
+          "metrics": {
+            "mixed_probability_p_half_k4": 0.875,
+            "mixed_probability_p_one_k4": 0.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "direction_and_mixed_cancel": true,
+            "newest_current_only": true,
+            "one_rewrite_in_flight": true,
+            "reference_and_negative_control": true,
+            "signal_probability": true
+          },
+          "metrics": {
+            "mixed_probability_p_half_k4": 0.875,
+            "mixed_probability_p_one_k4": 0.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "proofevolve": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "and_mean_or_max": true,
+            "counterfactual_gains": true,
+            "closed_completion": true,
+            "alternative_kept": true
+          },
+          "metrics": {
+            "partial_closure": 0.5,
+            "largest_counterfactual_gain": 0.5,
+            "closure_after_certified_leaf": 1.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "and_mean_or_max": true,
+            "counterfactual_gains": true,
+            "closed_completion": true,
+            "alternative_kept": true
+          },
+          "metrics": {
+            "partial_closure": 0.5,
+            "largest_counterfactual_gain": 0.5,
+            "closure_after_certified_leaf": 1.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "and_mean_or_max": true,
+            "counterfactual_gains": true,
+            "closed_completion": true,
+            "alternative_kept": true
+          },
+          "metrics": {
+            "partial_closure": 0.5,
+            "largest_counterfactual_gain": 0.5,
+            "closure_after_certified_leaf": 1.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "deformer": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "present_remix": true,
+            "absent_ratio": true,
+            "zero_absent_energy": true,
+            "same_latent_sum_present_decoders": true
+          },
+          "metrics": {
+            "absent_leakage": 0.5,
+            "additive_waveform_mean": 2.8236118648317134
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "present_remix": true,
+            "absent_ratio": true,
+            "zero_absent_energy": true,
+            "same_latent_sum_present_decoders": true
+          },
+          "metrics": {
+            "absent_leakage": 0.5,
+            "additive_waveform_mean": 1.9221922762662222
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "present_remix": true,
+            "absent_ratio": true,
+            "zero_absent_energy": true,
+            "same_latent_sum_present_decoders": true
+          },
+          "metrics": {
+            "absent_leakage": 0.5,
+            "additive_waveform_mean": 1.8743130754561834
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "apple-music-gated": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "four_gate_regions": true,
+            "intent_floor": true,
+            "discovery_sign_and_history_saturation": true,
+            "cohort_provided": true
+          },
+          "metrics": {
+            "mean_gate": 0.355,
+            "suppressed_score_delta": 0.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "four_gate_regions": true,
+            "intent_floor": true,
+            "discovery_sign_and_history_saturation": true,
+            "cohort_provided": true
+          },
+          "metrics": {
+            "mean_gate": 0.355,
+            "suppressed_score_delta": 0.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "four_gate_regions": true,
+            "intent_floor": true,
+            "discovery_sign_and_history_saturation": true,
+            "cohort_provided": true
+          },
+          "metrics": {
+            "mean_gate": 0.355,
+            "suppressed_score_delta": 0.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "cave-value": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "log_compression_boundaries": true,
+            "candidate_specific_gates": true,
+            "inference_modes": true
+          },
+          "metrics": {
+            "normalized_label_one": 0.30102999566398114,
+            "retargeted_value_top_score": 3.2
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "log_compression_boundaries": true,
+            "candidate_specific_gates": true,
+            "inference_modes": true
+          },
+          "metrics": {
+            "normalized_label_one": 0.30102999566398114,
+            "retargeted_value_top_score": 3.2
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "log_compression_boundaries": true,
+            "candidate_specific_gates": true,
+            "inference_modes": true
+          },
+          "metrics": {
+            "normalized_label_one": 0.30102999566398114,
+            "retargeted_value_top_score": 3.2
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "toposid": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "multiset_pure_orders": true,
+            "symmetric_graph_score": true,
+            "shared_lower_order_removed": true,
+            "margin_behavior": true
+          },
+          "metrics": {
+            "second_order_pure_similarity": 0.25,
+            "margin_loss": 0.42249999999999976
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "multiset_pure_orders": true,
+            "symmetric_graph_score": true,
+            "shared_lower_order_removed": true,
+            "margin_behavior": true
+          },
+          "metrics": {
+            "second_order_pure_similarity": 0.25,
+            "margin_loss": 0.42249999999999976
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "multiset_pure_orders": true,
+            "symmetric_graph_score": true,
+            "shared_lower_order_removed": true,
+            "margin_behavior": true
+          },
+          "metrics": {
+            "second_order_pure_similarity": 0.25,
+            "margin_loss": 0.42249999999999976
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "yuanbao-utility": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "essential_cap_blocks_authority": true,
+            "joint_union": true,
+            "raw_redundancy_and_conflict": true,
+            "freshness_half_life": true
+          },
+          "metrics": {
+            "essential_missing_utility": 0.25,
+            "complementary_set_utility": 1.0,
+            "contradiction_and_redundancy_utility": 0.75
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "essential_cap_blocks_authority": true,
+            "joint_union": true,
+            "raw_redundancy_and_conflict": true,
+            "freshness_half_life": true
+          },
+          "metrics": {
+            "essential_missing_utility": 0.25,
+            "complementary_set_utility": 1.0,
+            "contradiction_and_redundancy_utility": 0.75
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "essential_cap_blocks_authority": true,
+            "joint_union": true,
+            "raw_redundancy_and_conflict": true,
+            "freshness_half_life": true
+          },
+          "metrics": {
+            "essential_missing_utility": 0.25,
+            "complementary_set_utility": 1.0,
+            "contradiction_and_redundancy_utility": 0.75
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    }
+  },
+  "elapsed_seconds": 0.06884749978780746,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

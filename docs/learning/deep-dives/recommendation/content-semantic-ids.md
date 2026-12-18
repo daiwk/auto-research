@@ -7,7 +7,7 @@ hide:
 
 # 知识、协同向量与语义码：相同内容怎样进入不同推荐接口？
 
-[搜广推](../index.md) · 更新 2026-12-14 · 61 篇主题资料 / 5 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 62 篇主题资料 / 6 篇重点对照
 
 KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可检索压缩状态，Dual-purpose SID让短码兼顾身份与内容重建，FineSID则保留细粒度token和完整交互骨干做阶段迁移。它们不只是“都用LLM或SID”：对齐信号、压缩对象与下游继承内容各不相同。
 
@@ -30,6 +30,7 @@ KAR生成外部知识后适配既有推荐器，NoteLLM用共读监督训练可�
 | [Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in Recommendation Systems](../../../reproductions/2607.24865-dual-sid/README.md) · [原始来源](https://arxiv.org/abs/2607.24865)<br>章节：背景与主要改动、核心公式、复现边界 | 层次SID承载协同身份，并通过SiDec从各层离散码重建内容embedding，供召回、排序和低I/O重建使用。 | 短码与重建降低内容传输需求，也引入量化碰撞和信息瓶颈；重建MSE与最终推荐必须分测。本地genre替代多模态内容，未复刻生产码本与在线重建。 |
 | [Progressive Learning from Content to Relevance to Personalization for CTR Prediction](../../../recommendation-components/2610.29138-finesid/README.md) · [原始来源](https://arxiv.org/abs/2610.29138v1)<br>章节：背景与主要改动、三阶段结构、成本判定：不执行复现 | 保留多尺度视觉/字段文本token，先训练完整query-item相关性预测器，再保留共享dense、embedding与归一化状态并切换CTR头。 | 迁移对象比单个embedding丰富，但要求阶段一致的骨干和状态管理；不等于只接SID lookup。本库仅方法及线上证据收录，成本过高未实现完整训练。 |
 | [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../../recommendation-components/2612.18101-cema/README.md) · [原始来源](https://arxiv.org/abs/2612.18101v1)<br>章节：同主题比较与边界 | CEMA 把笔记、POI 和商品的行为事件引入同一向量空间，控制每组四个负例。 | CAMIE 的同批共同互动商品对共享对比池。CEMA 按显式 POI 与类目规则确定每组的负例，并按事件加权。 |
+| [TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation](../../../recommendation-components/2612.20909-toposid/README.md) · [原始来源](https://arxiv.org/abs/2612.20909v1)<br>章节：同主题比较与边界 | TopoSID 用交互图与属性图的纯阶相似监督 SID 码本拼接表示。 | SID Map 保护离散路径更新的稳定性；TopoSID 训练图关系相似，但动态插入仍需额外稳定性证据。 |
 
 </div>
 
@@ -52,6 +53,12 @@ Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM
 若正例跨越地点或实体类型，明确何种候选不该当负例直接改变学习信号。CEMA 先固定每组 eligible 集合再对比，CAMIE 在同批配对上对齐内容表征。这两种实验要同时报告候选池和触发定义。
 
 对照来源：[cema](../../../recommendation-components/2612.18101-cema/README.md) · [camie](../../../reproductions/2608.30255-camie/README.md)
+
+### 量化空间的相似和持续更新
+
+纯阶 walk 重数聚合体现了 item 邻近信息，margin 允许有限误差。即便重新训练后的相似关系更合理，旧 ID 改动仍可能使解码器路径失效。两种方法分别检查空间关系与跨版本路径。
+
+对照来源：[toposid](../../../recommendation-components/2612.20909-toposid/README.md) · [sid-topology](../../../recommendation-components/2610.26105-sid-topology/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -97,9 +104,23 @@ Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM
 
     对照来源：[cema](../../../recommendation-components/2612.18101-cema/README.md) · [camie](../../../reproductions/2608.30255-camie/README.md)
 
+### 纯阶图目标依赖训练交互时，能否把测试交互也加入图提升覆盖？ {#cross-cross-dec18-toposid}
+
+??? note "展开答案与例子"
+
+    **答案：** 评估要用训练交互建图，验证与测试只用于独立评测。把测试交互加入图会让 SID 监督包含未来答案。
+
+    **教学例子：** 某新用户只在测试集点击商品 X，这次点击不能用于训练用户–item 邻接边。
+
+    对照来源：[toposid](../../../recommendation-components/2612.20909-toposid/README.md) · [sid-topology](../../../recommendation-components/2610.26105-sid-topology/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 增加纯阶多重 walk 与 margin 对齐，对比旧映射稳定性。
+
+涉及：[toposid](../../../recommendation-components/2612.20909-toposid/README.md) · [sid-topology](../../../recommendation-components/2610.26105-sid-topology/README.md)
 
 **2026-12-14** · 加入跨实体显式负例及事件权重，与共同互动批内对齐对照。
 
@@ -109,7 +130,7 @@ Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM
 
 覆盖 60 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 62 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -174,6 +195,7 @@ Dual-purpose SID的内容重建项检验码里能还原多少embedding，NoteLLM
 - [TagLLM: A Fine-Grained Tag Generation Approach for Note Recommendation](../../../reproductions/2603.21481-tagllm/README.md)
 - [TokenMinds: Pretrained User Tokens and Embeddings for User Understanding in Large Recommender Systems](../../../reproductions/2606.25147-tokenminds/README.md)
 - [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../../recommendation-components/2612.18101-cema/README.md)
+- [TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation](../../../recommendation-components/2612.20909-toposid/README.md)
 
 </details>
 

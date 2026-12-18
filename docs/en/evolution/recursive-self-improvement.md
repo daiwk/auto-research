@@ -1,6 +1,6 @@
 # Recursive self-improvement (RSI)
 
-<!-- source-sha256: 8970801a102d0dbc1cdff63e508fd7b767b317ee80b58693ef97c447ee88b2dd -->
+<!-- source-sha256: 8f325c508c706e54ded5d7f3bdcb147cb1b7226655a4da7883bef80ffcb0c845 -->
 
 [简体中文](../../evolution/recursive-self-improvement.md)
 
@@ -31,6 +31,14 @@ A model writing a reflection is not enough. **Persist the change**, **inherit it
 ## Papers and evaluation leads
 
 The entries below distinguish local mechanisms from candidates still to review. An external paper is not a local reproduction.
+
+### December 18: task revisions, symbolic proof progress and prompt stagnation
+
+[ArtRL](../../agent-research/2612.21970-artrl-online/README-en.md) proposes task revisions during RL from all-pass or all-fail groups, checks both reference-solution success and untouched-workspace failure with an independent verifier, and rejects stale revision signals. The local component exercises the group trigger and admission contract. Real policy training and environment rewriting are cost-closed.
+
+[ProofEvolve](../../agent-research/2608.26334-proofevolve/README-en.md) computes partial verified closure on kernel-accepted AND-OR structures and reuses kernel-checked schemas across targets. Its CPU recursion calculates frontier gain. Cross-target proof improvement requires real Lean verification and held-out targets.
+
+[Google AIRA](../../recommendation-components/2612.19625-aira-retail-ads/README-en.md) admits offline prompt changes by blind win rate and requests structural rewriting after three misses. Local code exercises score-state circuit breaking and disclosed scoring arms, with the full MAD process and proprietary online rule outside the component. All three supply L1 mechanism evidence in this batch with Evolve promotion false. [Batch audit](../research-audits/dec18-latest/README.md)
 
 ### December 11: adaptation and successor validation
 

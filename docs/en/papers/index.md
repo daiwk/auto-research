@@ -4,19 +4,27 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1385 entries from the shared research manifest. English write-ups available: 1385.
+The catalog lists 1395 entries from the shared research manifest. English write-ups available: 1395.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 363 catalog entries, 363 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 368 catalog entries, 368 English write-ups
 - [Foundation models](foundation-models.md): 295 catalog entries, 295 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
-- [Multimodal models](multimodal-models.md): 42 catalog entries, 42 English write-ups
+- [Multimodal models](multimodal-models.md): 43 catalog entries, 43 English write-ups
 - [LLM post-training](post-training.md): 318 catalog entries, 318 English write-ups
-- [Agents](agent-research.md): 356 catalog entries, 356 English write-ups
+- [Agents](agent-research.md): 360 catalog entries, 360 English write-ups
 
 ## Read in English
 
+- [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README-en.md)
+- [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README-en.md)
+- [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../multimodal-models/2612.27220-deformer/README-en.md)
+- [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../recommendation-components/2612.25649-cave-value/README-en.md)
+- [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../../agent-research/2612.21970-artrl-online/README-en.md)
+- [TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation](../../recommendation-components/2612.20909-toposid/README-en.md)
+- [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../recommendation-components/2612.19625-aira-retail-ads/README-en.md)
+- [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../../agent-research/2612.19555-fab-prover-verifier/README-en.md)
 - [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../recommendation-components/2612.18101-cema/README-en.md)
 - [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README-en.md)
 - [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](../../foundation-models/2612.17342-mage-rulers/README-en.md)
@@ -31,6 +39,7 @@ The catalog lists 1385 entries from the shared research manifest. English write-
 - [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../post-training/2612.07712-react-opsd/README-en.md)
 - [Predicting Final Model Behavior with Function Coordinates is Feasible](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md)
 - [GazeWAM: Intent-Aware Egocentric World Action Models](../../foundation-models/2612.06653-gazewam/README-en.md)
+- [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../../agent-research/2612.08376-creative-trace/README-en.md)
 - [AI Agents Can Self-Govern](../../agent-research/2612.07908-peer-governance/README-en.md)
 - [Not Every Token Deserves Softmax](../../foundation-models/2612.06276-ark-attention/README-en.md)
 - [Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs](../../foundation-models/2612.06029-grid-masked-decoding/README-en.md)
@@ -777,6 +786,7 @@ The catalog lists 1385 entries from the shared research manifest. English write-
 - [TraceML: An Empirical Analysis of Human-Agent Planning in Machine Learning Development](../../agent-research/2608.26086-traceml/README-en.md)
 - [TOPAS: Workflow-Aware Prefix-State Scheduling for Multi-Agent LLM Serving](../../agent-research/2608.25523-topas/README-en.md)
 - [SKILL.state: Scalable Long-Horizon Agent Skills](../../agent-research/2608.26263-skill-state/README-en.md)
+- [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](../../agent-research/2608.26334-proofevolve/README-en.md)
 - [ProgRouter: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs](../../agent-research/2608.25992-progrouter/README-en.md)
 - [MLLMCLIP: Feature-Level Distillation of MLLM for Robust Vision-Language Representations](../../reproductions/2608.25575-mllmclip/README-en.md)
 - [JIT-Agent: Scaling Harness Intelligence via Just-in-Time Harness Evolution](../../agent-research/2608.25593-jit-agent/README-en.md)

@@ -127,6 +127,10 @@
 
 - 2025-09-24 · [Video models are zero-shot learners and reasoners](../../multimodal-models/2509.20328-video-zero-shot/README.md)（`video-zero-shot`）：论文问的是“文本到视频生成器是否已经能通过prompt做视觉任务”，不是给模型新增感知head。把任务图作为首帧，配合文本要求，调用未针对该任务微调的Veo 2/3；任务结果以生成视频中的像素呈现，再按任务提取与评分。作者将例子分为perception、modeling、manipulation、reasoning；62个定性任务不是62个严格同协议benchmark。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+## 音乐音源分离
+
+- 2026-12-16 · [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../multimodal-models/2612.27220-deformer/README.md)（`deformer`）：音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。
+
 ## 音视频文化理解评测
 
 - 2026-01-25 · [AVMeme Exam: A Multimodal Multilingual Multicultural Benchmark for LLMs' Contextual and Cultural Knowledge and Thinking](../../multimodal-models/2601.17645-avmeme-exam/README.md)（`avmeme-exam`）：常见语音基准偏向转写与声学事件，难以判断模型是否理解声音在特定社区中的隐喻、幽默和使用场景。AVMeme Exam 收集多语言、多文化短音视频，以选择题同时考察音频、语言、情境、情绪、流行原因、应用方式和世界知识。完整集 `meme-full` 有 1,032 条，移除文本捷径后的主集 `meme-main` 有 846 条。

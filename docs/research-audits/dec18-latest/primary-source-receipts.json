@@ -1,0 +1,1256 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "paper_transfers": [
+    {
+      "name": "google-prover",
+      "id": "2612.19555v1",
+      "url": "https://arxiv.org/abs/2612.19555v1",
+      "retrieved_at": "2026-12-18T07:13:40.685383+00:00",
+      "status": "captured",
+      "sha256": "6fbf42410695b7f9621cc4768d944094c36d195648ba1ed7f3b5edfe880a02f5",
+      "bytes": 43453
+    },
+    {
+      "name": "google-prover",
+      "id": "2612.19555v1",
+      "url": "https://arxiv.org/html/2612.19555v1",
+      "retrieved_at": "2026-12-18T07:13:40.647355+00:00",
+      "status": "unavailable",
+      "error": "curl: (56) The requested URL returned error: 404\n"
+    },
+    {
+      "name": "artrl",
+      "id": "2612.21970v1",
+      "url": "https://arxiv.org/abs/2612.21970v1",
+      "retrieved_at": "2026-12-18T07:13:40.691538+00:00",
+      "status": "captured",
+      "sha256": "50a505e267eb2c33b21ffdbe12010c72786a277c93981165cfc43a562bd0c730",
+      "bytes": 45161
+    },
+    {
+      "name": "artrl",
+      "id": "2612.21970v1",
+      "url": "https://arxiv.org/html/2612.21970v1",
+      "retrieved_at": "2026-12-18T07:13:40.842877+00:00",
+      "status": "captured",
+      "sha256": "b52256e523ae0fffd5b5427793f23440bf65dd5b83614fe480b1cfe2912008a5",
+      "bytes": 807274
+    },
+    {
+      "name": "r2r",
+      "id": "2612.25124v1",
+      "url": "https://arxiv.org/abs/2612.25124v1",
+      "retrieved_at": "2026-12-18T07:13:40.691419+00:00",
+      "status": "captured",
+      "sha256": "6af9ec2d0ce1ab645563270851a8ec509c9a371efe2b8cc53bc0a185bf2818d9",
+      "bytes": 41085
+    },
+    {
+      "name": "r2r",
+      "id": "2612.25124v1",
+      "url": "https://arxiv.org/html/2612.25124v1",
+      "retrieved_at": "2026-12-18T07:13:40.990520+00:00",
+      "status": "captured",
+      "sha256": "5dc39158d4dc94d560c7ed7686bca095cf49a9ba418a449274a6ce158401f6e4",
+      "bytes": 694580
+    },
+    {
+      "name": "deformer",
+      "id": "2612.27220v1",
+      "url": "https://arxiv.org/abs/2612.27220v1",
+      "retrieved_at": "2026-12-18T07:13:40.900363+00:00",
+      "status": "captured",
+      "sha256": "a1aadc488f2f1b02d3e14fb78113e174959fe63217647af8695a29bc2b8fa52a",
+      "bytes": 41041
+    },
+    {
+      "name": "deformer",
+      "id": "2612.27220v1",
+      "url": "https://arxiv.org/html/2612.27220v1",
+      "retrieved_at": "2026-12-18T07:13:41.048460+00:00",
+      "status": "captured",
+      "sha256": "09517cf951b59d231563706a28fed3416391886ca9cd39e162e46be1e42343ca",
+      "bytes": 726062
+    },
+    {
+      "name": "apple-music",
+      "id": "2612.26242v1",
+      "url": "https://arxiv.org/abs/2612.26242v1",
+      "retrieved_at": "2026-12-18T07:13:40.904527+00:00",
+      "status": "captured",
+      "sha256": "a56034adb31ab2c8d8b47d17ea09919a5d82187acb2c05a92a237a5370972cf8",
+      "bytes": 39983
+    },
+    {
+      "name": "apple-music",
+      "id": "2612.26242v1",
+      "url": "https://arxiv.org/html/2612.26242v1",
+      "retrieved_at": "2026-12-18T07:13:41.095532+00:00",
+      "status": "captured",
+      "sha256": "d589b4d552afb18c0e4feecc054b2aef69d8a2f63b2b5b74b3dff9154aa31e93",
+      "bytes": 105065
+    },
+    {
+      "name": "cave",
+      "id": "2612.25649v1",
+      "url": "https://arxiv.org/abs/2612.25649v1",
+      "retrieved_at": "2026-12-18T07:13:41.176312+00:00",
+      "status": "captured",
+      "sha256": "15ead1b6f733948ffd3c892d11b7a2287c57d35d96ad51e9862b34feba95b02a",
+      "bytes": 42685
+    },
+    {
+      "name": "cave",
+      "id": "2612.25649v1",
+      "url": "https://arxiv.org/html/2612.25649v1",
+      "retrieved_at": "2026-12-18T07:13:41.206092+00:00",
+      "status": "captured",
+      "sha256": "c18c4a8aff02f1258d4bc3ed89bebf091c9cdb6651845ba65e062a20a25128c9",
+      "bytes": 255331
+    },
+    {
+      "name": "toposid",
+      "id": "2612.20909v2",
+      "url": "https://arxiv.org/abs/2612.20909v2",
+      "retrieved_at": "2026-12-18T07:13:41.227259+00:00",
+      "status": "captured",
+      "sha256": "8b8073d3a844de916f9687c659492fc4c611efaee093fad250c797229a65221f",
+      "bytes": 42307
+    },
+    {
+      "name": "toposid",
+      "id": "2612.20909v2",
+      "url": "https://arxiv.org/html/2612.20909v2",
+      "retrieved_at": "2026-12-18T07:13:41.410753+00:00",
+      "status": "captured",
+      "sha256": "2fb017f39c466928f55b05828e75c94dcdec0e4f7f2e901b5070a6624012a1d4",
+      "bytes": 432054
+    },
+    {
+      "name": "figen",
+      "id": "2612.22932v1",
+      "url": "https://arxiv.org/abs/2612.22932v1",
+      "retrieved_at": "2026-12-18T07:13:41.443144+00:00",
+      "status": "captured",
+      "sha256": "07deb1b2b2993e6a351a59ef2946eaff55cb1d1563d6940aa13cd35f7c07f352",
+      "bytes": 41377
+    },
+    {
+      "name": "figen",
+      "id": "2612.22932v1",
+      "url": "https://arxiv.org/html/2612.22932v1",
+      "retrieved_at": "2026-12-18T07:13:41.558378+00:00",
+      "status": "captured",
+      "sha256": "4ebc10db59ab10e6a78dc24528e60b5263bf587ccfb7c0f4734cd8ca02710b7f",
+      "bytes": 397019
+    },
+    {
+      "name": "yuanbao",
+      "id": "2612.29115v1",
+      "url": "https://arxiv.org/abs/2612.29115v1",
+      "retrieved_at": "2026-12-18T07:13:41.461473+00:00",
+      "status": "captured",
+      "sha256": "6ca40d220b903168741db7be5f3c05cf6f9e1727104779b01db542c85feadf5c",
+      "bytes": 44039
+    },
+    {
+      "name": "yuanbao",
+      "id": "2612.29115v1",
+      "url": "https://arxiv.org/html/2612.29115v1",
+      "retrieved_at": "2026-12-18T07:13:41.580912+00:00",
+      "status": "captured",
+      "sha256": "68f7758093b991843223d58ed23a13bb61d01a1cc9d4e855b9c8aeb00f012df1",
+      "bytes": 558838
+    },
+    {
+      "name": "vlm-relevance",
+      "id": "2612.27420v1",
+      "url": "https://arxiv.org/abs/2612.27420v1",
+      "retrieved_at": "2026-12-18T07:13:41.625920+00:00",
+      "status": "captured",
+      "sha256": "c51c88a14b26de0dd72b139918e5a6e669329d0ecf8b68cc4b309399afad8b0f",
+      "bytes": 44091
+    },
+    {
+      "name": "vlm-relevance",
+      "id": "2612.27420v1",
+      "url": "https://arxiv.org/html/2612.27420v1",
+      "retrieved_at": "2026-12-18T07:13:41.778720+00:00",
+      "status": "captured",
+      "sha256": "dd6f040a14291ed9298a57fc7f4cbe77a7058198e03248c5496d6ce589b66024",
+      "bytes": 322963
+    },
+    {
+      "name": "recformer",
+      "id": "2612.26106v1",
+      "url": "https://arxiv.org/abs/2612.26106v1",
+      "retrieved_at": "2026-12-18T07:13:41.688245+00:00",
+      "status": "captured",
+      "sha256": "c112cea43a7705ef713248dfc7b1b7b6b196d6676044373d503ee9d0d2faac72",
+      "bytes": 46703
+    },
+    {
+      "name": "recformer",
+      "id": "2612.26106v1",
+      "url": "https://arxiv.org/html/2612.26106v1",
+      "retrieved_at": "2026-12-18T07:13:41.868976+00:00",
+      "status": "captured",
+      "sha256": "f47686865fbd92492edebdec8a05dc8984968af1411ef51a230dfbb480f5a21d",
+      "bytes": 405498
+    },
+    {
+      "name": "marketplace",
+      "id": "2612.22527v1",
+      "url": "https://arxiv.org/abs/2612.22527v1",
+      "retrieved_at": "2026-12-18T07:13:41.778610+00:00",
+      "status": "captured",
+      "sha256": "e52a8dd78f037144ffc7689c18689fbca57e10f20294dacaa2f29b5886c599e9",
+      "bytes": 42404
+    },
+    {
+      "name": "marketplace",
+      "id": "2612.22527v1",
+      "url": "https://arxiv.org/html/2612.22527v1",
+      "retrieved_at": "2026-12-18T07:13:41.913561+00:00",
+      "status": "captured",
+      "sha256": "4328922ab74d37d8920c05bfdcc57c11ea28de04e7082d52e40522df75ba370b",
+      "bytes": 257623
+    },
+    {
+      "name": "habit",
+      "id": "2612.21573v1",
+      "url": "https://arxiv.org/abs/2612.21573v1",
+      "retrieved_at": "2026-12-18T07:13:41.890463+00:00",
+      "status": "captured",
+      "sha256": "992e65fc8ac14f256c19fdce856418bdd3aedee77df9ede3ee9b825a914690ee",
+      "bytes": 43530
+    },
+    {
+      "name": "habit",
+      "id": "2612.21573v1",
+      "url": "https://arxiv.org/html/2612.21573v1",
+      "retrieved_at": "2026-12-18T07:13:42.093532+00:00",
+      "status": "captured",
+      "sha256": "f396a226cce3077965f957cc3c56ffaf294f8624f8dc4bc49a8816482f60ca29",
+      "bytes": 399060
+    },
+    {
+      "name": "hook-ad",
+      "id": "2612.23903v1",
+      "url": "https://arxiv.org/abs/2612.23903v1",
+      "retrieved_at": "2026-12-18T07:13:41.984704+00:00",
+      "status": "captured",
+      "sha256": "8c01eaf01a41b6f1b4860cb1f3a2a1c7249ed190e243c1d9367a310ade6722ef",
+      "bytes": 42813
+    },
+    {
+      "name": "hook-ad",
+      "id": "2612.23903v1",
+      "url": "https://arxiv.org/html/2612.23903v1",
+      "retrieved_at": "2026-12-18T07:13:42.174423+00:00",
+      "status": "captured",
+      "sha256": "4c51bd3a661168a2c9c92b122a86844584787b18af2cd2edb9237f2afd8d9613",
+      "bytes": 303075
+    },
+    {
+      "name": "titles",
+      "id": "2612.19625v1",
+      "url": "https://arxiv.org/abs/2612.19625v1",
+      "retrieved_at": "2026-12-18T07:13:42.119158+00:00",
+      "status": "captured",
+      "sha256": "10135bf45f40d5aa500b459d78d1d56d590dab3bc490ac1deeb1b1085c708284",
+      "bytes": 43095
+    },
+    {
+      "name": "titles",
+      "id": "2612.19625v1",
+      "url": "https://arxiv.org/html/2612.19625v1",
+      "retrieved_at": "2026-12-18T07:13:42.209513+00:00",
+      "status": "captured",
+      "sha256": "7f002762fa6cdb60804374c80b4d37ee91891d59a068d2575416afef6a35f5bc",
+      "bytes": 167311
+    },
+    {
+      "name": "ann-graph",
+      "id": "2612.21696v1",
+      "url": "https://arxiv.org/abs/2612.21696v1",
+      "retrieved_at": "2026-12-18T07:13:42.166413+00:00",
+      "status": "captured",
+      "sha256": "66b5b30619eafd75119d597fc642b20ded26b8fdd4d3490452c8f8be4c28cd8a",
+      "bytes": 39402
+    },
+    {
+      "name": "ann-graph",
+      "id": "2612.21696v1",
+      "url": "https://arxiv.org/html/2612.21696v1",
+      "retrieved_at": "2026-12-18T07:13:42.359427+00:00",
+      "status": "captured",
+      "sha256": "bc2cb439202752410bbfc220ab54e466666ab4cb58c64fdec37bc8a452e13526",
+      "bytes": 226425
+    },
+    {
+      "name": "creative-trace",
+      "id": "2612.08376v1",
+      "url": "https://arxiv.org/abs/2612.08376v1",
+      "retrieved_at": "2026-12-18T07:15:44.982788+00:00",
+      "status": "captured",
+      "bytes": 43728,
+      "sha256": "2b34f482cfbf7d7c252f42d7d425bba7cdce7e95d39ee1561016b89e5d4bd4dc"
+    },
+    {
+      "name": "creative-trace",
+      "id": "2612.08376v1",
+      "url": "https://arxiv.org/html/2612.08376v1",
+      "retrieved_at": "2026-12-18T07:15:45.005745+00:00",
+      "status": "captured",
+      "bytes": 1130876,
+      "sha256": "887a2dd4d3c843024eba10cbf718d31d960ac064a815c6d24f537769ffb42ec9"
+    },
+    {
+      "name": "google-prover",
+      "id": "2612.19555v1",
+      "url": "https://arxiv.org/pdf/2612.19555v1",
+      "retrieved_at": "2026-12-18T07:15:45.060837+00:00",
+      "status": "captured",
+      "bytes": 1772819,
+      "sha256": "ad07520a734342fd465726e9c66ab905240428d1c82915a6b19e7670771ac8f4"
+    },
+    {
+      "name": "proofevolve",
+      "id": "2608.26334",
+      "url": "https://arxiv.org/abs/2608.26334",
+      "retrieved_at": "2026-12-18T07:15:44.823014+00:00",
+      "status": "captured",
+      "bytes": 43572,
+      "sha256": "d9c2a15c39e792853f2885bcf3426e2107806c93766385f5f12e3b568dd7ad3f"
+    },
+    {
+      "name": "proofevolve",
+      "id": "2608.26334v1",
+      "url": "https://arxiv.org/abs/2608.26334v1",
+      "retrieved_at": "2026-12-18T07:15:45.211959+00:00",
+      "status": "captured",
+      "bytes": 43013,
+      "sha256": "b6ea23768b270820dc9999b1ba27b6f5763d5157d7183d39d7caeac8114cb7d3"
+    },
+    {
+      "name": "proofevolve",
+      "id": "2608.26334v1",
+      "url": "https://arxiv.org/html/2608.26334v1",
+      "retrieved_at": "2026-12-18T07:15:45.390636+00:00",
+      "status": "captured",
+      "bytes": 975577,
+      "sha256": "1551662e9078df65a0ec1df8a39162caf71c2a8f0aadc243fa385ada7675f7a9"
+    },
+    {
+      "name": "fuxi",
+      "id": "2612.09674v1",
+      "url": "https://arxiv.org/abs/2612.09674v1",
+      "retrieved_at": "2026-12-18T07:15:45.212198+00:00",
+      "status": "captured",
+      "bytes": 44394,
+      "sha256": "c2d689a77a772b73b8bb0fa7df4c921355f7fac33e4dd834456ce31b3d7e5d9e"
+    },
+    {
+      "name": "fuxi",
+      "id": "2612.09674v1",
+      "url": "https://arxiv.org/html/2612.09674v1",
+      "retrieved_at": "2026-12-18T07:15:45.398865+00:00",
+      "status": "captured",
+      "bytes": 524476,
+      "sha256": "94dc8d327d3bbf5c7b18f6a03f1645c245a4ba8bca8f163ecbe9c51b1045cdd4"
+    },
+    {
+      "name": "laxe",
+      "id": "2612.17745v1",
+      "url": "https://arxiv.org/abs/2612.17745v1",
+      "retrieved_at": "2026-12-18T07:15:45.581423+00:00",
+      "status": "captured",
+      "bytes": 41641,
+      "sha256": "5e68cea83075c7ea49f4dd1211dff04cd0f2411987717637f6dce41ac40fd6a9"
+    },
+    {
+      "name": "laxe",
+      "id": "2612.17745v1",
+      "url": "https://arxiv.org/html/2612.17745v1",
+      "retrieved_at": "2026-12-18T07:15:45.566695+00:00",
+      "status": "captured",
+      "bytes": 447473,
+      "sha256": "f5939017ff3ed32deafe3beea7926b8a221967e8c6681df7c6e9884041d7e3cc"
+    },
+    {
+      "name": "loopmap",
+      "id": "2612.10865v1",
+      "url": "https://arxiv.org/abs/2612.10865v1",
+      "retrieved_at": "2026-12-18T07:15:45.760939+00:00",
+      "status": "captured",
+      "bytes": 42003,
+      "sha256": "4dda220af81697318f1346b151abdfc6f7f7a905133baffa2a8ec8116998510f"
+    },
+    {
+      "name": "loopmap",
+      "id": "2612.10865v1",
+      "url": "https://arxiv.org/html/2612.10865v1",
+      "retrieved_at": "2026-12-18T07:15:46.563008+00:00",
+      "status": "captured",
+      "bytes": 3299323,
+      "sha256": "05117bdfa890946d43c837074bcb2e22cf9792a30e63dc9f39e2365028d36137"
+    },
+    {
+      "name": "creative-trace",
+      "id": "2612.08376v1",
+      "url": "https://arxiv.org/pdf/2612.08376v1",
+      "retrieved_at_utc": "2026-12-18T07:20:48.454147+00:00",
+      "status": "captured",
+      "sha256": "03999ce4ef442fa8792c123a9c288200393cb479dfae2bc2d2e4d4754a44c5ec",
+      "bytes": 1001863
+    },
+    {
+      "name": "proofevolve",
+      "id": "2608.26334v1",
+      "url": "https://arxiv.org/pdf/2608.26334v1",
+      "retrieved_at_utc": "2026-12-18T07:20:49.602017+00:00",
+      "status": "captured",
+      "sha256": "66989b23edafd238009ce8f06d9a5de97abbe794a13b9a5f1d75f23b2aed5030",
+      "bytes": 1218882
+    },
+    {
+      "name": "titles",
+      "id": "2612.19625v1",
+      "url": "https://arxiv.org/pdf/2612.19625v1",
+      "retrieved_at_utc": "2026-12-18T07:20:48.441800+00:00",
+      "status": "captured",
+      "sha256": "77fc77aa7a71b936a178a1d43241325985560203acb3073969f8c78535ac81d0",
+      "bytes": 1060812
+    },
+    {
+      "name": "artrl",
+      "id": "2612.21970v1",
+      "url": "https://arxiv.org/pdf/2612.21970v1",
+      "retrieved_at_utc": "2026-12-18T07:20:48.502737+00:00",
+      "status": "captured",
+      "sha256": "94655ef02d2c35c34773d160a3f784b4d78ec86e932e1397e3c8c1b8c5de7eb2",
+      "bytes": 1531141
+    },
+    {
+      "name": "deformer",
+      "id": "2612.27220v1",
+      "url": "https://arxiv.org/pdf/2612.27220v1",
+      "retrieved_at_utc": "2026-12-18T07:20:48.867752+00:00",
+      "status": "captured",
+      "sha256": "5132bbd15c2b280e7180ee2dc27b3d8c5cdb84309611f7d29a6041b045bd3bb6",
+      "bytes": 942625
+    },
+    {
+      "name": "apple-music",
+      "id": "2612.26242v1",
+      "url": "https://arxiv.org/pdf/2612.26242v1",
+      "retrieved_at_utc": "2026-12-18T07:20:48.776623+00:00",
+      "status": "captured",
+      "sha256": "13ebf1e60e817aa907235aa5b9de22d1a5795fa4bea9092cf0eaa6367edb2a0a",
+      "bytes": 306816
+    },
+    {
+      "name": "cave",
+      "id": "2612.25649v1",
+      "url": "https://arxiv.org/pdf/2612.25649v1",
+      "retrieved_at_utc": "2026-12-18T07:20:49.007952+00:00",
+      "status": "captured",
+      "sha256": "7bb707e6b19720e72e26521ec67f026a67f3c95b52b15728f3696dec49f1bd0e",
+      "bytes": 1082469
+    },
+    {
+      "name": "toposid",
+      "id": "2612.20909v2",
+      "url": "https://arxiv.org/pdf/2612.20909v2",
+      "retrieved_at_utc": "2026-12-18T07:20:49.555360+00:00",
+      "status": "captured",
+      "sha256": "1167f637bf4fd0e45ae5684359d6e16a8b8f93977716489ee7c64f271daf8786",
+      "bytes": 1466185
+    },
+    {
+      "name": "yuanbao",
+      "id": "2612.29115v1",
+      "url": "https://arxiv.org/pdf/2612.29115v1",
+      "retrieved_at_utc": "2026-12-18T07:20:49.497894+00:00",
+      "status": "captured",
+      "sha256": "cf145c715e4df145d1ddfd17e5dec5d3cbeb9c2782ee47eced384129f247944b",
+      "bytes": 1789538
+    }
+  ],
+  "official_pages_and_repository_queries": {
+    "pages": [
+      {
+        "file": "google-publications.html",
+        "url": "https://research.google/pubs/",
+        "retrieved_at": "2026-12-18T07:11:58.500410+00:00",
+        "status": "captured",
+        "sha256": "46779be90239cf0522f6e43d9e5aab4f75cbf087931f23ea1e441d6a9aa071d5",
+        "bytes": 327009,
+        "content_status": "readable_bounded_landing_page"
+      },
+      {
+        "file": "deepmind-publications.html",
+        "url": "https://deepmind.google/research/publications/",
+        "retrieved_at": "2026-12-18T07:11:59.812391+00:00",
+        "status": "captured",
+        "sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+        "bytes": 143412,
+        "content_status": "readable_bounded_landing_page"
+      },
+      {
+        "file": "meta-ai-research.html",
+        "url": "https://engineering.fb.com/category/ai-research/",
+        "retrieved_at": "2026-12-18T07:11:58.118242+00:00",
+        "status": "captured",
+        "sha256": "6ee83d537cea19fd23de72b97f70ffd4c7570924bf93df9fe53185afa7429312",
+        "bytes": 83749,
+        "content_status": "readable_bounded_landing_page"
+      },
+      {
+        "file": "meta-research.html",
+        "url": "https://ai.meta.com/research/publications/",
+        "retrieved_at": "2026-12-18T07:11:59.359997+00:00",
+        "status": "captured",
+        "sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0",
+        "bytes": 45,
+        "content_status": "generic_unavailable_message_45_bytes"
+      }
+    ],
+    "repositories": [
+      {
+        "file": "google-research-created.json",
+        "query": "org:google-research created:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:00.672949+00:00",
+        "status": "captured",
+        "total_count": 0,
+        "incomplete_results": false,
+        "returned": 0,
+        "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+      },
+      {
+        "file": "google-research-pushed.json",
+        "query": "org:google-research pushed:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:01.990454+00:00",
+        "status": "captured",
+        "total_count": 16,
+        "incomplete_results": false,
+        "returned": 16,
+        "sha256": "a19fbed305cc1def6209e992b4889d38c6cbfc28a4759cc0ec6dad0ffa56e0e3"
+      },
+      {
+        "file": "google-deepmind-created.json",
+        "query": "org:google-deepmind created:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:02.852651+00:00",
+        "status": "captured",
+        "total_count": 1,
+        "incomplete_results": false,
+        "returned": 1,
+        "sha256": "6be0a6ee7395e6914f40819803461ab62870205aa6f6acfbb3cf2ac7ea3564de"
+      },
+      {
+        "file": "google-deepmind-pushed.json",
+        "query": "org:google-deepmind pushed:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:04.500812+00:00",
+        "status": "captured",
+        "total_count": 27,
+        "incomplete_results": false,
+        "returned": 27,
+        "sha256": "a80f36d5f175c5bb72531d3996c7bb243260cf88036d9ddbc92f42d37d0a9145"
+      },
+      {
+        "file": "facebookresearch-created.json",
+        "query": "org:facebookresearch created:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:05.933552+00:00",
+        "status": "captured",
+        "total_count": 19,
+        "incomplete_results": false,
+        "returned": 19,
+        "sha256": "c26dfa869d3af27b606b9922874565423a480e52d913c0f96acfa3d0b9385b05"
+      },
+      {
+        "file": "facebookresearch-pushed.json",
+        "query": "org:facebookresearch pushed:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:08.859609+00:00",
+        "status": "captured",
+        "total_count": 71,
+        "incomplete_results": false,
+        "returned": 71,
+        "sha256": "fe1c29bac938a538a5acc4ab728e13a61d013ade9fdf533bf86e5d9accf5adab"
+      }
+    ]
+  },
+  "official_repository_readmes": [
+    {
+      "repository": "facebookresearch/biollm",
+      "created_at": "2026-12-17T19:18:21Z",
+      "pushed_at": "2026-12-18T03:49:50Z",
+      "description": "Code for the paper \"BioLLM: Synthetic Task Augmentation for User Understanding\".",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:41.329614+00:00",
+      "head": "b1da7a971788baa4df64bb058ac080235f89dd46",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "07b23b82daa6dd815bf6b06a0d4733f33cf12b66a37c2d0889546257e086af75",
+      "readme_bytes": 15633,
+      "readme_url": "https://github.com/facebookresearch/biollm/blob/b1da7a971788baa4df64bb058ac080235f89dd46/README.md"
+    },
+    {
+      "repository": "facebookresearch/DeFormer",
+      "created_at": "2026-12-15T16:28:11Z",
+      "pushed_at": "2026-12-17T22:29:06Z",
+      "description": "Music Source Separation",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:41.330334+00:00",
+      "head": "5adac7a7b51dab825457565a207fcfaae3d838cd",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "2e777d13359383c99a1fd6b1cb2738b5e19310c01ea4cd3e5574c813d01b3f5e",
+      "readme_bytes": 8379,
+      "readme_url": "https://github.com/facebookresearch/DeFormer/blob/5adac7a7b51dab825457565a207fcfaae3d838cd/README.md"
+    },
+    {
+      "repository": "facebookresearch/rollback-outcome-replay",
+      "created_at": "2026-12-17T18:56:17Z",
+      "pushed_at": "2026-12-17T20:37:26Z",
+      "description": "Offline replay that verifies recorded rollback outcome counts without executing live rollback operations.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:41.331534+00:00",
+      "head": "c90e9cdce7bf50e1f9b8e5813198dea69225021f",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "63e7087c999d5c0b8a6d3be6ee5bdc29ecd3662cb644602695f591b9c82dc8a1",
+      "readme_bytes": 2082,
+      "readme_url": "https://github.com/facebookresearch/rollback-outcome-replay/blob/c90e9cdce7bf50e1f9b8e5813198dea69225021f/README.md"
+    },
+    {
+      "repository": "facebookresearch/multilingual-guard-cohort-replay",
+      "created_at": "2026-12-17T18:41:18Z",
+      "pushed_at": "2026-12-17T20:29:18Z",
+      "description": "Offline replay that verifies recorded intake and review counts for a multilingual guard study. It does not run the guard or replay labels.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:42.889277+00:00",
+      "head": "b3c5e88980ac0a073c6d6dd0ed63d39e8c6002f2",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "853c63c169ff711fa3d80b92f48bf1dbcd74f502bc884ed5bcabe86bb59d78b2",
+      "readme_bytes": 1442,
+      "readme_url": "https://github.com/facebookresearch/multilingual-guard-cohort-replay/blob/b3c5e88980ac0a073c6d6dd0ed63d39e8c6002f2/README.md"
+    },
+    {
+      "repository": "facebookresearch/date-anchor-outcome-replay",
+      "created_at": "2026-12-17T18:49:25Z",
+      "pushed_at": "2026-12-17T20:28:56Z",
+      "description": "Offline replay of recorded date-anchor outcomes for Right Tool, Wrong Date.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:43.076625+00:00",
+      "head": "29c8e15258af65f38d2c5cd8a8db7b7f5aca8226",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "01c5148829f8c4600233cd917d2a5ae24b405599745e3bb9f591d7db8e5cfef8",
+      "readme_bytes": 4257,
+      "readme_url": "https://github.com/facebookresearch/date-anchor-outcome-replay/blob/29c8e15258af65f38d2c5cd8a8db7b7f5aca8226/README.md"
+    },
+    {
+      "repository": "facebookresearch/encrypted-top-p-replay",
+      "created_at": "2026-12-17T18:46:46Z",
+      "pushed_at": "2026-12-17T20:28:38Z",
+      "description": "Offline replay that verifies held-out sampling summaries from recorded draws. It does not run encrypted sampling.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:43.407403+00:00",
+      "head": "64969528b5d560686ff0f2bbc2d242cac8e15309",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "3d31d566b5c195957125001a2653c3f6f87f56dbaddffc4152d5f3ad30ed39d0",
+      "readme_bytes": 2478,
+      "readme_url": "https://github.com/facebookresearch/encrypted-top-p-replay/blob/64969528b5d560686ff0f2bbc2d242cac8e15309/README.md"
+    },
+    {
+      "repository": "facebookresearch/cancellation-census-replay",
+      "created_at": "2026-12-17T18:54:15Z",
+      "pushed_at": "2026-12-17T20:26:53Z",
+      "description": "Offline replay of recorded cancellation census and validation counts. It does not run live cancellation workflows.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:44.387520+00:00",
+      "head": "ffb7635ea9951b76efe5395f3254291404cbad57",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "492194524fcfdb55b7cc697b3c034d2a25737c267fcaade4421af8dae6116658",
+      "readme_bytes": 1997,
+      "readme_url": "https://github.com/facebookresearch/cancellation-census-replay/blob/ffb7635ea9951b76efe5395f3254291404cbad57/README.md"
+    },
+    {
+      "repository": "facebookresearch/table-unit-loss-replay",
+      "created_at": "2026-12-17T18:58:30Z",
+      "pushed_at": "2026-12-17T20:26:46Z",
+      "description": "Offline replay that recounts held-out table unit-cue loss from recorded aggregate counts, without running converters, models, or scoring.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:44.694330+00:00",
+      "head": "48c33208b3bd389594b997ae794da380cf0d8b4c",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "bfb8c58b552ce8a8198b14408eaf0b3e2fffa1f12288c1617f7cc224292631f5",
+      "readme_bytes": 3740,
+      "readme_url": "https://github.com/facebookresearch/table-unit-loss-replay/blob/48c33208b3bd389594b997ae794da380cf0d8b4c/README.md"
+    },
+    {
+      "repository": "facebookresearch/multilingual-ocr-score-replay",
+      "created_at": "2026-12-17T19:00:32Z",
+      "pushed_at": "2026-12-17T20:26:28Z",
+      "description": "Offline replay that recounts recorded multilingual OCR substitution counts without running OCR models.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:44.971837+00:00",
+      "head": "f146ff410cc69e90e39be5bdffbb2e6a8fe5598d",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "209df2355fd17ae84575975b380b828cae99b0aea66198d29adaf5b00e41a0b6",
+      "readme_bytes": 1253,
+      "readme_url": "https://github.com/facebookresearch/multilingual-ocr-score-replay/blob/f146ff410cc69e90e39be5bdffbb2e6a8fe5598d/README.md"
+    },
+    {
+      "repository": "facebookresearch/stand-in-control-replay",
+      "created_at": "2026-12-17T19:04:33Z",
+      "pushed_at": "2026-12-17T20:25:22Z",
+      "description": "Offline replay that verifies recorded counts for clean controls in a study of stand-in explanations.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:45.898410+00:00",
+      "head": "def56cc71307db3f31a286ad5e8e3edc93ca149f",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "60a0d400fdec8ac54aaeae134febcfd089b85e37a0b690d185a5c2aee788c51f",
+      "readme_bytes": 2180,
+      "readme_url": "https://github.com/facebookresearch/stand-in-control-replay/blob/def56cc71307db3f31a286ad5e8e3edc93ca149f/README.md"
+    },
+    {
+      "repository": "facebookresearch/person-redaction-audit-replay",
+      "created_at": "2026-12-17T19:02:31Z",
+      "pushed_at": "2026-12-17T20:25:11Z",
+      "description": "Offline replay that verifies aggregate counts from recorded person-redaction checks. It does not run redaction on new inputs.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:46.337177+00:00",
+      "head": "d8d0eb159d3c8e84f4847205c6d142d42683e97d",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "08bf2e91697db6ed81ef45ddad4209a25e3e59ac631f23ef0a05d3fb9fb61703",
+      "readme_bytes": 1169,
+      "readme_url": "https://github.com/facebookresearch/person-redaction-audit-replay/blob/d8d0eb159d3c8e84f4847205c6d142d42683e97d/README.md"
+    },
+    {
+      "repository": "facebookresearch/small-run-interval-replay",
+      "created_at": "2026-12-17T19:06:50Z",
+      "pushed_at": "2026-12-17T20:24:38Z",
+      "description": "Offline replay that recounts recorded confidence- and prediction-interval coverage from small runs, without refitting models.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:46.628649+00:00",
+      "head": "4b77d849165742a30de2d16c867d7289b417007a",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "ef3735c0af1215770c897879822586415e7872ab772e5a77c35735ec392594ba",
+      "readme_bytes": 1766,
+      "readme_url": "https://github.com/facebookresearch/small-run-interval-replay/blob/4b77d849165742a30de2d16c867d7289b417007a/README.md"
+    },
+    {
+      "repository": "facebookresearch/benchmark-correction-lineage-replay",
+      "created_at": "2026-12-17T19:09:05Z",
+      "pushed_at": "2026-12-17T20:24:12Z",
+      "description": "Offline replay that verifies recorded aggregate results for benchmark corrections, without rerunning the benchmark.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:47.436007+00:00",
+      "head": "b8e622a6bd07288134cb97ad508d4bb211571a40",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "8df8ecb02e95b5a76bef35531a0d921af2a5630f740167c5ddd3c405c18fdf1b",
+      "readme_bytes": 3205,
+      "readme_url": "https://github.com/facebookresearch/benchmark-correction-lineage-replay/blob/b8e622a6bd07288134cb97ad508d4bb211571a40/README.md"
+    },
+    {
+      "repository": "facebookresearch/vector-search-audit-replay",
+      "created_at": "2026-12-17T19:10:55Z",
+      "pushed_at": "2026-12-17T20:23:21Z",
+      "description": "Offline replay that verifies recorded aggregate counts from a vector-search audit, without rebuilding indexes or rerunning queries.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:47.765656+00:00",
+      "head": "e6b0e355a157fe3329fb5da56725f14eb4a42792",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "2c85a9953e729745dfdd5a1410cb08af5fe34d3abae7dcc72a9ef4ed16939e33",
+      "readme_bytes": 3343,
+      "readme_url": "https://github.com/facebookresearch/vector-search-audit-replay/blob/e6b0e355a157fe3329fb5da56725f14eb4a42792/README.md"
+    },
+    {
+      "repository": "facebookresearch/privacy-audit-disclosure-replay",
+      "created_at": "2026-12-17T19:12:52Z",
+      "pushed_at": "2026-12-17T20:22:41Z",
+      "description": "Offline replay that verifies recorded aggregate disclosure counts from a privacy audit without rerunning the audit.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:48.393911+00:00",
+      "head": "00b8ad4d564413c3703dd5b1588fbdaebcf105f2",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "86c2cf557adcf6cd2ee413fdd9abec55f36c16527dcd1bd115d3f0a8a4d1b9fd",
+      "readme_bytes": 2197,
+      "readme_url": "https://github.com/facebookresearch/privacy-audit-disclosure-replay/blob/00b8ad4d564413c3703dd5b1588fbdaebcf105f2/README.md"
+    },
+    {
+      "repository": "facebookresearch/error-box-reconciliation-replay",
+      "created_at": "2026-12-17T19:14:40Z",
+      "pushed_at": "2026-12-17T20:21:10Z",
+      "description": "Offline replay that verifies recorded sparse-Gaussian error-radius decisions after count reconciliation, without rerunning simulations.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:49.079521+00:00",
+      "head": "fb35b051808e4694aea0c215861762e8ef46393f",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "9dd377fedd1d23b572cdeb226774ea4a02fe49db85ccf38127e70e48b5c5154b",
+      "readme_bytes": 2069,
+      "readme_url": "https://github.com/facebookresearch/error-box-reconciliation-replay/blob/fb35b051808e4694aea0c215861762e8ef46393f/README.md"
+    },
+    {
+      "repository": "facebookresearch/proofevolve",
+      "created_at": "2026-12-17T02:46:29Z",
+      "pushed_at": "2026-12-17T06:19:53Z",
+      "description": "ProofEvolve Neuro-Symbolic Evolution for Formal Automated Theorem Proving (AAAI 2027)",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:49.701448+00:00",
+      "head": "f684acd849771dc3a56d160d44017461aac984d6",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "03b4c55db5f6d359e778126e649f8cf608f16be828fb71981fba70a7b3832c60",
+      "readme_bytes": 11473,
+      "readme_url": "https://github.com/facebookresearch/proofevolve/blob/f684acd849771dc3a56d160d44017461aac984d6/README.md"
+    },
+    {
+      "repository": "facebookresearch/reply-provenance-count-replay",
+      "created_at": "2026-12-14T19:38:21Z",
+      "pushed_at": "2026-12-15T18:35:23Z",
+      "description": "Offline replay that verifies recorded reply-to-read provenance counts without running an agent or its tools.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:49.951463+00:00",
+      "head": "c1314852be8e287f15b6abf20a169aaa88269442",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "e6265eef02c8193b94e16662fb85a4f4871e4e75c79e6b8d33a44a3454e87c91",
+      "readme_bytes": 1776,
+      "readme_url": "https://github.com/facebookresearch/reply-provenance-count-replay/blob/c1314852be8e287f15b6abf20a169aaa88269442/README.md"
+    },
+    {
+      "repository": "facebookresearch/finding-visibility-replay",
+      "created_at": "2026-12-14T19:35:15Z",
+      "pushed_at": "2026-12-15T18:29:17Z",
+      "description": "Offline replay of recorded aggregate findings across narrower and broader review scopes. Does not run a scanner.",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:51.168293+00:00",
+      "head": "2f48fe75093a6b62356314318ac2e9069b73e92c",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "6b613959b8e3210f0bf636b5a494e50add4f8331e1e783d7a1dddd034a43b80e",
+      "readme_bytes": 1696,
+      "readme_url": "https://github.com/facebookresearch/finding-visibility-replay/blob/2f48fe75093a6b62356314318ac2e9069b73e92c/README.md"
+    },
+    {
+      "repository": "google-deepmind/liveav_bench",
+      "created_at": "2026-12-15T21:59:30Z",
+      "pushed_at": "2026-12-16T10:19:43Z",
+      "description": null,
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:51.242718+00:00",
+      "head": "5f496ccadf81cae1f191c7fbf9b242184765bacb",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "ffc4446f9a30036caed12532a16a9e06b1e40e974e2fe3832b2fa56c0c0027d4",
+      "readme_bytes": 10725,
+      "readme_url": "https://github.com/google-deepmind/liveav_bench/blob/5f496ccadf81cae1f191c7fbf9b242184765bacb/README.md"
+    },
+    {
+      "repository": "facebookresearch/loopmap",
+      "created_at": "2026-12-04T14:37:25Z",
+      "pushed_at": "2026-12-17T18:10:11Z",
+      "description": "LoopMap: Structure-from-Motion by Looping a Feedforward Transformer",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:51.662645+00:00",
+      "head": "6db89eaa097da4bb112fb213dc67e4c71d6359be",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "5597a317e274ba3894c4c30b6bbcb45ad8750a808b2e82ae1abab85e28ad98c1",
+      "readme_bytes": 12561,
+      "readme_url": "https://github.com/facebookresearch/loopmap/blob/6db89eaa097da4bb112fb213dc67e4c71d6359be/README.md"
+    },
+    {
+      "repository": "facebookresearch/laxe",
+      "created_at": "2026-12-04T03:44:39Z",
+      "pushed_at": "2026-12-16T10:05:13Z",
+      "description": "Official implementation of LAXE Learning a Unified Latent Action Space across Embodiments",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:52.765492+00:00",
+      "head": "168c16e08807f1eec6dec0a459ff3207a863bc5d",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "e830e1590fe478b28e6304fb88163cbff09cce2d2879f731850a4e7a004de115",
+      "readme_bytes": 3900,
+      "readme_url": "https://github.com/facebookresearch/laxe/blob/168c16e08807f1eec6dec0a459ff3207a863bc5d/README.md"
+    },
+    {
+      "repository": "facebookresearch/fuxi",
+      "created_at": "2026-12-02T00:18:00Z",
+      "pushed_at": "2026-12-16T03:43:47Z",
+      "description": "Codebase for Fuxi Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:53.465036+00:00",
+      "head": "d2b7a5be4655c6b38f5dacf959c28902890148b9",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "2cacc0f53bb16ed15690ab4903fd8fbb4f1ac1d857207077ce7648d27b59aec1",
+      "readme_bytes": 17782,
+      "readme_url": "https://github.com/facebookresearch/fuxi/blob/d2b7a5be4655c6b38f5dacf959c28902890148b9/README.md"
+    },
+    {
+      "repository": "facebookresearch/r2r",
+      "created_at": "2026-12-08T22:15:51Z",
+      "pushed_at": "2026-12-16T01:47:39Z",
+      "description": "Reconstruct to Recognize: Geometric Pretraining as a Foundation for Visual Disambiguation",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:53.505932+00:00",
+      "head": "fc5615aa17cf21fe5b75d268fa74038a165931c0",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "589d3e34e21d5baf0d84bc5fee0fe05a3c06b9f796dc4664a6d83fd4359fea37",
+      "readme_bytes": 1340,
+      "readme_url": "https://github.com/facebookresearch/r2r/blob/fc5615aa17cf21fe5b75d268fa74038a165931c0/README.md"
+    },
+    {
+      "repository": "facebookresearch/ArtRL",
+      "created_at": "2026-12-11T01:39:15Z",
+      "pushed_at": "2026-12-15T23:00:02Z",
+      "description": "Evolve tasks online. Watch your RL climb. ArtRL runs coding agents beside any RL loop to adaptively rewrite tasks and scale Terminal-Bench 2.1 (9B: 22.2% → 40.2%).",
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:54.234318+00:00",
+      "head": "3c65dcabdcdcffff224c5289b4354e20254a817d",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "f5e8359690d16170c07570ee1166ae67d71701ffb9dfe2d1f92610e378802fcb",
+      "readme_bytes": 17610,
+      "readme_url": "https://github.com/facebookresearch/ArtRL/blob/3c65dcabdcdcffff224c5289b4354e20254a817d/README.md"
+    },
+    {
+      "repository": "google-research/wocr",
+      "created_at": "2026-12-02T22:13:02Z",
+      "pushed_at": "2026-12-14T00:12:08Z",
+      "description": null,
+      "default_branch": "main",
+      "queried_at": "2026-12-18T07:13:54.924938+00:00",
+      "head": "de60ed9450a97cf61c2cf93a67b428e5ff6d7e02",
+      "status": "readme_captured",
+      "readme_path": "README.md",
+      "readme_sha256": "384d07bce9815882eba1942d2dee6d42e18091289efaa637a198f6b168c29939",
+      "readme_bytes": 6399,
+      "readme_url": "https://github.com/google-research/wocr/blob/de60ed9450a97cf61c2cf93a67b428e5ff6d7e02/README.md"
+    }
+  ],
+  "selected_repository_trees": [
+    {
+      "repository": "facebookresearch/biollm",
+      "head": "b1da7a971788baa4df64bb058ac080235f89dd46",
+      "source": "https://github.com/facebookresearch/biollm/tree/b1da7a971788baa4df64bb058ac080235f89dd46",
+      "status": "captured",
+      "sha256": "e405e36dbc586552c1a11bb28b3f62ab11d323fb75ba5824a9cede45881840fa",
+      "truncated": false,
+      "source_file_count": 31,
+      "sample_source_paths": [
+        "biollm/__init__.py",
+        "biollm/__main__.py",
+        "biollm/cli.py",
+        "biollm/curriculum.py",
+        "biollm/data.py",
+        "biollm/files.py",
+        "biollm/judges.py",
+        "biollm/llm.py",
+        "biollm/parsing.py",
+        "biollm/qa.py"
+      ]
+    },
+    {
+      "repository": "facebookresearch/DeFormer",
+      "head": "5adac7a7b51dab825457565a207fcfaae3d838cd",
+      "source": "https://github.com/facebookresearch/DeFormer/tree/5adac7a7b51dab825457565a207fcfaae3d838cd",
+      "status": "captured",
+      "sha256": "558e9e76149ef258e0eebe165a21fb7ae29d8ffd8be8825f0901130463cca66e",
+      "truncated": false,
+      "source_file_count": 38,
+      "sample_source_paths": [
+        "deformer/__init__.py",
+        "deformer/adversarial.py",
+        "deformer/cli.py",
+        "deformer/config.py",
+        "deformer/data/__init__.py",
+        "deformer/data/audio.py",
+        "deformer/data/datasets.py",
+        "deformer/data/manifest.py",
+        "deformer/evaluate.py",
+        "deformer/inference.py"
+      ]
+    },
+    {
+      "repository": "facebookresearch/proofevolve",
+      "head": "f684acd849771dc3a56d160d44017461aac984d6",
+      "source": "https://github.com/facebookresearch/proofevolve/tree/f684acd849771dc3a56d160d44017461aac984d6",
+      "status": "captured",
+      "sha256": "aea1eb2b21d0d2ffa5613540a6f8f0ff1ef47a655ae38e102f3f0be29d742fee",
+      "truncated": false,
+      "source_file_count": 105,
+      "sample_source_paths": [
+        "env/lean-v4.24/lakefile.lean",
+        "env/lean-v4.27/lakefile.lean",
+        "proofevolve/__init__.py",
+        "proofevolve/api_models.py",
+        "proofevolve/budget.py",
+        "proofevolve/config.py",
+        "proofevolve/datasets.py",
+        "proofevolve/engine/__init__.py",
+        "proofevolve/engine/archive.py",
+        "proofevolve/engine/closure.py"
+      ]
+    },
+    {
+      "repository": "google-deepmind/liveav_bench",
+      "head": "5f496ccadf81cae1f191c7fbf9b242184765bacb",
+      "source": "https://github.com/google-deepmind/liveav_bench/tree/5f496ccadf81cae1f191c7fbf9b242184765bacb",
+      "status": "captured",
+      "sha256": "ae06942def25caa52aef9adb64b58909698f09a0ea0232559890bade766fbc4d",
+      "truncated": false,
+      "source_file_count": 57,
+      "sample_source_paths": [
+        "__init__.py",
+        "audio_io.py",
+        "audio_io_test.py",
+        "autorater/__init__.py",
+        "autorater/judge.py",
+        "autorater/judge_test.py",
+        "autorater/parser.py",
+        "autorater/parser_test.py",
+        "autorater/prompts.py",
+        "autorater/prompts_test.py"
+      ]
+    },
+    {
+      "repository": "facebookresearch/ArtRL",
+      "head": "3c65dcabdcdcffff224c5289b4354e20254a817d",
+      "source": "https://github.com/facebookresearch/ArtRL/tree/3c65dcabdcdcffff224c5289b4354e20254a817d",
+      "status": "captured",
+      "sha256": "fe96d1a45dcc71206d9dfc112c3d1b7e55d8d3b96299a53e2a2a4cff3f8015f5",
+      "truncated": false,
+      "source_file_count": 699,
+      "sample_source_paths": [
+        "art_rl/__init__.py",
+        "art_rl/cli.py",
+        "art_rl/sdk.py",
+        "backbone/__init__.py",
+        "backbone/tinker/__init__.py",
+        "backbone/tinker/billing.py",
+        "backbone/tinker/check_env.py",
+        "backbone/tinker/eval_summary.py",
+        "backbone/tinker/export_hf.py",
+        "backbone/tinker/generate.py"
+      ]
+    }
+  ],
+  "selected_author_repository_searches": [
+    {
+      "folder": "creative-trace",
+      "query": "CreativeTrace",
+      "paper_nonbibliography_links": [
+        {
+          "text": "the following issues",
+          "url": "https://github.com/arXiv/html_feedback/issues"
+        },
+        {
+          "text": "list of packages that need conversion",
+          "url": "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+        },
+        {
+          "text": "developer contributions",
+          "url": "https://github.com/brucemiller/LaTeXML/issues"
+        }
+      ],
+      "status": "captured",
+      "total_count": 1,
+      "incomplete_results": false,
+      "returned": [
+        {
+          "name": "cainstudio/cain-a75-041-cain-creativetrace",
+          "url": "https://github.com/cainstudio/cain-a75-041-cain-creativetrace",
+          "description": "CAIN-A75-041 — CAIN CreativeTrace: sealed sample delivery and evidence"
+        }
+      ],
+      "sha256": "305d787fd591c4109cde4a993f2f1fb52a97f3f1d85b6116b6442679fccc0f3b"
+    },
+    {
+      "folder": "titles",
+      "query": "\"Debate, Distill, Deploy\"",
+      "paper_nonbibliography_links": [
+        {
+          "text": "the following issues",
+          "url": "https://github.com/arXiv/html_feedback/issues"
+        },
+        {
+          "text": "list of packages that need conversion",
+          "url": "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+        },
+        {
+          "text": "developer contributions",
+          "url": "https://github.com/brucemiller/LaTeXML/issues"
+        }
+      ],
+      "status": "captured",
+      "total_count": 0,
+      "incomplete_results": false,
+      "returned": [],
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "folder": "apple-music",
+      "query": "\"Relevance-Gated Personalization\"",
+      "paper_nonbibliography_links": [
+        {
+          "text": "the following issues",
+          "url": "https://github.com/arXiv/html_feedback/issues"
+        },
+        {
+          "text": "list of packages that need conversion",
+          "url": "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+        },
+        {
+          "text": "developer contributions",
+          "url": "https://github.com/brucemiller/LaTeXML/issues"
+        }
+      ],
+      "status": "captured",
+      "total_count": 0,
+      "incomplete_results": false,
+      "returned": [],
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "folder": "cave",
+      "query": "\"Comparable-Value Mixture-of-Experts\"",
+      "paper_nonbibliography_links": [
+        {
+          "text": "the following issues",
+          "url": "https://github.com/arXiv/html_feedback/issues"
+        },
+        {
+          "text": "list of packages that need conversion",
+          "url": "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+        },
+        {
+          "text": "developer contributions",
+          "url": "https://github.com/brucemiller/LaTeXML/issues"
+        }
+      ],
+      "status": "captured",
+      "total_count": 0,
+      "incomplete_results": false,
+      "returned": [],
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "folder": "toposid",
+      "query": "TopoSID",
+      "paper_nonbibliography_links": [
+        {
+          "text": "the following issues",
+          "url": "https://github.com/arXiv/html_feedback/issues"
+        },
+        {
+          "text": "list of packages that need conversion",
+          "url": "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+        },
+        {
+          "text": "developer contributions",
+          "url": "https://github.com/brucemiller/LaTeXML/issues"
+        }
+      ],
+      "status": "captured",
+      "total_count": 2,
+      "incomplete_results": false,
+      "returned": [
+        {
+          "name": "StupidThree/TopoSID",
+          "url": "https://github.com/StupidThree/TopoSID",
+          "description": null
+        },
+        {
+          "name": "sunyifei-126/alibaba-toposid",
+          "url": "https://github.com/sunyifei-126/alibaba-toposid",
+          "description": "TopoSID in PyTorch for generative recommendation with graph-aligned semantic IDs, residual quantization and constrained next-item decoding."
+        }
+      ],
+      "sha256": "1bbfe57128a6b9aa025c0c968f16ff67ce3152971fbca5fb0c1a5329f252e608"
+    },
+    {
+      "folder": "yuanbao",
+      "query": "\"From Relevance to Utility\"",
+      "paper_nonbibliography_links": [
+        {
+          "text": "the following issues",
+          "url": "https://github.com/arXiv/html_feedback/issues"
+        },
+        {
+          "text": "list of packages that need conversion",
+          "url": "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+        },
+        {
+          "text": "developer contributions",
+          "url": "https://github.com/brucemiller/LaTeXML/issues"
+        }
+      ],
+      "status": "captured",
+      "total_count": 0,
+      "incomplete_results": false,
+      "returned": [],
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    },
+    {
+      "folder": "google-prover",
+      "query": "\"Multi-Agent Prover-Verifier\"",
+      "paper_nonbibliography_links": [
+        {
+          "text": "What is Huggingface?",
+          "url": "https://huggingface.co/huggingface"
+        },
+        {
+          "text": "What is Spaces?",
+          "url": "https://huggingface.co/docs/hub/spaces"
+        }
+      ],
+      "status": "captured",
+      "total_count": 0,
+      "incomplete_results": false,
+      "returned": [],
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    }
+  ],
+  "declared_toposid_repository": {
+    "full_name": "StupidThree/TopoSID",
+    "size": 0,
+    "created_at": "2026-06-11T15:18:26Z",
+    "pushed_at": "2026-06-11T15:18:27Z",
+    "default_branch": "main",
+    "html_url": "https://github.com/StupidThree/TopoSID",
+    "branches": [],
+    "branch_query_error": null,
+    "readme_status": "unavailable",
+    "readme_error": "gh: Not Found (HTTP 404)\n"
+  },
+  "creative_trace_official_publication": {
+    "url": "https://deepmind.google/research/publications/275202/",
+    "sha256": "e7e5eefa7e91869f122b0ed0f00780a9869a2a4171238510c16c5c36e0129304",
+    "finding": "Official title, December 4 publication listing and link to arXiv. No dedicated code URL located on this page."
+  }
+}

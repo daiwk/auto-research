@@ -7,7 +7,7 @@ hide:
 
 # 交互学习：统一轨迹之后，信用和教师信息怎样分配
 
-[Agent](../index.md) · 更新 2026-12-11 · 61 篇主题资料 / 14 篇重点对照
+[Agent](../index.md) · 更新 2026-12-18 · 62 篇主题资料 / 15 篇重点对照
 
 Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepGPO分别利用重复状态、回报方差与命令依赖分配信用；Frontier-OPD和ASTEROID则改变教师数据怎样进入学生学习。记录成轨迹只是入口，训练目标和可见信息才定义算法。
 
@@ -39,6 +39,7 @@ Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepG
 | [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../../../agent-research/2611.34211-budgeted-submapl/README.md) · [原始来源](https://arxiv.org/abs/2611.34211v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 固定域多agent分类策略在收益未知前分配rho，依赖舍入精确Q后只问所选边际，IPW与KL更新保留实际预算化策略学习。 | OOAS只见aggregate任务回报与逐turn hint，使用共享Exp噪声和整任务同臂概率；本篇可查询反事实坐标。重要性分母、反馈粒度与FTRL/KL更新不可替换。 |
 | [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md) · [原始来源](https://arxiv.org/abs/2612.13675v1)<br>章节：背景与主要改动、核心公式与信息隔离、结果、负控与边界、同主题比较与边界 | OSCP 在同一在线策略上加入训练辅助目标，从成功轨迹生成顺序变化，只对状态变化词元及 EOS 计算辅助损失。 | State2State 用探索派生和验证的目标构造中训练任务。OSCP 依赖成功轨迹及环境状态记录的完备性，目标超预算会丢弃。 |
 | [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [原始来源](https://arxiv.org/abs/2612.16519v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、同主题比较与边界 | 通过同局四条动作轨迹比较提示质量、切换前历史及段内学习差距，参考策略与 F 共享迟一轮的真实提示。 | HarnessBandit 决定哪个 harness 得到下一笔训练预算。配对遗憾用匹配条件测已发生的决策，训练调度仍需要进度和迁移信号。 |
+| [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../../../agent-research/2612.21970-artrl-online/README.md) · [原始来源](https://arxiv.org/abs/2612.21970v1)<br>章节：同主题比较与边界 | ArtRL 将二元组反馈用于训练期间的异步任务版本刷新。 | T1 提供终端执行反馈的策略学习路线，ArtRL 需要额外的轨迹改写、版本协调与独立 verifier。 |
 
 </div>
 
@@ -103,6 +104,12 @@ State2State 通过起始和目标状态定义一个可验证任务；其终态�
 O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期望遗憾的变化。HarnessBandit 的干预在更外层。它选择一个训练臂，观察进度和迁移，再据此分配后续算力。配对评测中的历史干预可以帮助定位待查问题，单次训练的收益需用训练反馈验证。
 
 对照来源：[in-context-continual-learning](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [harness-bandit](../../../agent-research/2609.13739-harness-bandit/README.md)
+
+### 版本改变与固定环境的学习证据
+
+同一个任务名可能指不同难度版本。若旧版本信号迟到，直接用它更新新版本会混淆策略变化与环境变化。独立验收适合检查可解性，最终策略能力仍以隔离任务验证。
+
+对照来源：[artrl-online](../../../agent-research/2612.21970-artrl-online/README.md) · [t1-terminal-rl](../../../agent-research/2609.11042-t1-terminal-rl/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -218,9 +225,23 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 
     对照来源：[in-context-continual-learning](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [harness-bandit](../../../agent-research/2609.13739-harness-bandit/README.md)
 
+### 异步刷新中 mixed 组为什么能关闭已发信号？ {#cross-cross-dec18-artrl-online}
+
+??? note "展开答案与例子"
+
+    **答案：** 混合组已经给出奖励差与学习信号，最新观测说明先前极端组指示的停滞暂时消失。
+
+    **教学例子：** 版本 2 先采到 0/0/0，后采到 0/1/0，则无需按前组失败立即降难。
+
+    对照来源：[artrl-online](../../../agent-research/2612.21970-artrl-online/README.md) · [t1-terminal-rl](../../../agent-research/2609.11042-t1-terminal-rl/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 纳入在线任务版本、过期信号和独立正负验收。
+
+涉及：[artrl-online](../../../agent-research/2612.21970-artrl-online/README.md) · [t1-terminal-rl](../../../agent-research/2609.11042-t1-terminal-rl/README.md)
 
 **2026-12-11** · 补入迟到提示下的配对遗憾分解，并区分该评测协议与 harness 训练预算分配所需的信号。
 
@@ -258,7 +279,7 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 
 覆盖 53 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 61 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 62 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -323,6 +344,7 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 - [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../../../agent-research/2611.34211-budgeted-submapl/README.md)
 - [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md)
 - [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../../agent-research/2612.16519-in-context-continual-learning/README.md)
+- [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../../../agent-research/2612.21970-artrl-online/README.md)
 
 </details>
 

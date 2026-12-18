@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "caption": "Idea annotations and sixteen question families across five aspects.",
+  "source_url": "https://arxiv.org/pdf/2612.08376v1#page=4",
+  "source_pdf_sha256": "03999ce4ef442fa8792c123a9c288200393cb479dfae2bc2d2e4d4754a44c5ec",
+  "source_sha256": "03999ce4ef442fa8792c123a9c288200393cb479dfae2bc2d2e4d4754a44c5ec",
+  "page_1_based": 4,
+  "bbox_pdf_points": [
+    60,
+    75,
+    535,
+    400
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "4dd0a57bae194652b0dfbc762dbf57c9b654c14e662b0744a917743a9777a267",
+  "width": 1235,
+  "height": 845
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:apple-music-gated": {
+      "questions": [
+        {
+          "id": "taste-vs-query",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么高品味相似度不能在所有候选上直接加分？",
+          "answer": "短查询仍带有语义意图。历史偏好可能与当前词匹配矛盾，需要相关性门槛约束。",
+          "example": "偏爱印度音乐的用户搜索 rock hits，低摇滚相关性的抒情曲应被关掉个性化增量。"
+        },
+        {
+          "id": "gate-four-regions",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "中等词匹配的两个门控分支如何区分？",
+          "answer": "流行度达到阈值时使用流行度乘词匹配，否则给固定小 epsilon。",
+          "example": "词匹配 0.4、流行度 0.8 或 0.1、流行度阈值 0.5、epsilon 0.1 时，门值分别 0.32 与 0.1。"
+        },
+        {
+          "id": "elise-stages",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 ELISE 的双塔校准相比，门控的位置在哪？",
+          "answer": "ELISE 合并词法和语义候选并匹配分数尺度；本文在基础候选上决定个人品味与播放次数增加多少分。",
+          "example": "查询向量找出相似歌曲是召回环节；词匹配门值为零时禁止把另一个偏好歌曲提上来是重排环节。"
+        },
+        {
+          "id": "empty-history",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么本地空历史不能随意取零向量？",
+          "answer": "论文使用 cohort-level 回退。零向量余弦未定义，因此需调用方给出实际 cohort 向量。",
+          "example": "首次使用的用户可用其 storefront 的聚合向量，而不用虚构一条播放历史。"
+        }
+      ]
+    },
+    "recommendation:cave-value": {
+      "questions": [
+        {
+          "id": "common-event",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么原始二值、计数和连续金额标签需要可比较事件？",
+          "answer": "标签尺度和差值分散程度不同，直接比较 raw score 会让富标签类型支配共享学习；共同事件提供概率意义相同的目标。",
+          "example": "购买次数可能为 0/1/8，激活动作只有 0/1；是否发生转化可作为共同事件。"
+        },
+        {
+          "id": "two-inference-modes",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "CaVE-M 与 CaVE-V 的价值何时进入？",
+          "answer": "M 在推理把校准概率乘条件价值；V 在效用头训练时以价值加权 gain，推理直接使用 u。",
+          "example": "同一 V 改倍数时 M 可改排名；V 要变目标通常需重新估计或训练效用头。"
+        },
+        {
+          "id": "ltv-conditional",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与长期视频排序里的多目标归因相比，CaVE 的 V 是什么？",
+          "answer": "它估计某类型转化发生条件下的 30 日增量收入。概率乘条件值形成同槽的期望价值；长期视频需要会话及跨日归因。",
+          "example": "转化概率 0.2、转化条件收入增量 5，期望值 1；它不直接等于观看会话时长。"
+        },
+        {
+          "id": "gate-batch-shape",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "共享专家为什么需要按候选类型分别输入 logits？",
+          "answer": "若 gate 对所有候选完全相同，无法按类型调节共享特征。软混合保留同一组专家但不同候选权重。",
+          "example": "专家输出 1、3，权重 0.75/0.25 与 0.25/0.75 得到 1.5 和 2.5。"
+        }
+      ]
+    },
+    "recommendation:toposid": {
+      "questions": [
+        {
+          "id": "why-pairwise",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "只有 item 向量重建准确仍可能对推荐不利吗？",
+          "answer": "重建是单 item 目标，共同行为与属性关系的相对距离未必保留在离散 ID 中。TopoSID 为成对相似提供显式监督。",
+          "example": "两件常被一起购买的商品各自重建误差都小，却可能获得很远的 SID 表示。"
+        },
+        {
+          "id": "pure-multisets",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "纯阶相似为何使用多重集合差？",
+          "answer": "两侧共有的低阶 walk 端点会在更深展开再次重合。按 occurrence 减去共享重数后再扩展可减少重复计数。",
+          "example": "x 从两个路径到 u、y 从一个路径到 u，差中保留 x 的一个 u occurrence，而不是删掉全部 u。"
+        },
+        {
+          "id": "sid-stability",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 SID Map 的拓扑保持相比，本方法改变哪部分？",
+          "answer": "SID Map 重点稳定旧离散路径及新 item 插入；TopoSID 优化不同 item 的量化表示相似关系。",
+          "example": "老商品的 ID 不改仍可保持更新稳定，但需另测与邻近商品的表示相似是否反映行为图。"
+        },
+        {
+          "id": "margin-null",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "什么时候 margin 回归对一对 item 为零？",
+          "answer": "拓扑目标与 SID 余弦的绝对差小于等于 epsilon 时损失为零；否则平方惩罚超出部分。",
+          "example": "目标 0.4、余弦 0.47、epsilon 0.1，差 0.07，因此无该对惩罚。"
+        }
+      ]
+    },
+    "recommendation:yuanbao-utility": {
+      "questions": [
+        {
+          "id": "why-set-utility",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么 Agent 搜索的集合得分不能只把单文档效用相加？",
+          "answer": "多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。",
+          "example": "一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。"
+        },
+        {
+          "id": "essential-authority",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么完全漏掉必需项的高权威文档得不到权威 bonus？",
+          "answer": "文档覆盖先被封顶 kappa，权威 bonus 的触发阈值严格大于 kappa，所以该条件无法通过。",
+          "example": "kappa=0.25、authority coverage threshold=0.5，只有性能而没有必需价格信息的权威评测覆盖最高 0.25。"
+        },
+        {
+          "id": "old-rubric",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "11 月 Yuanbao Rubric Alignment 与本篇的本地部件有何差别？",
+          "answer": "旧方法重在简单布尔覆盖扣分、排序与正向 GRPO/最佳轨迹蒸馏。新稿把年龄、来源、质量及重复/冲突细化为文档和集合效用。",
+          "example": "旧核对负项出现一次触发扣分；新稿会按选中文档中矛盾子标准的实际个数计数。"
+        },
+        {
+          "id": "raw-vs-qualified",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "冗余计数为什么使用 raw matches，而不是 qualified 集合？",
+          "answer": "原文 Eq. (7) 按所有匹配文档超出第一份的次数扣分，qualified 只控制正向覆盖资格。不合格重复证据仍占上下文。",
+          "example": "一个价格源合格、另一个过旧但仍重复同一价格：价格只加一次，冗余扣一次。"
+        }
+      ]
+    }
+  }
+}

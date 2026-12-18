@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "scope": "Bounded Google Research, Google DeepMind and Meta official publication pages and repository creation/push queries, pinned readmes/trees and targeted fixed primary manuscripts. Latest official page and repo results do not establish exhaustive institutional coverage.",
+  "official_sources": {
+    "pages": [
+      {
+        "file": "google-publications.html",
+        "url": "https://research.google/pubs/",
+        "retrieved_at": "2026-12-18T07:11:58.500410+00:00",
+        "status": "captured",
+        "sha256": "46779be90239cf0522f6e43d9e5aab4f75cbf087931f23ea1e441d6a9aa071d5",
+        "bytes": 327009,
+        "content_status": "readable_bounded_landing_page"
+      },
+      {
+        "file": "deepmind-publications.html",
+        "url": "https://deepmind.google/research/publications/",
+        "retrieved_at": "2026-12-18T07:11:59.812391+00:00",
+        "status": "captured",
+        "sha256": "cfb31fc6f60caa8c9f0b5916554f68a75fa179617ce2c122a822c4b1620a03f3",
+        "bytes": 143412,
+        "content_status": "readable_bounded_landing_page"
+      },
+      {
+        "file": "meta-ai-research.html",
+        "url": "https://engineering.fb.com/category/ai-research/",
+        "retrieved_at": "2026-12-18T07:11:58.118242+00:00",
+        "status": "captured",
+        "sha256": "6ee83d537cea19fd23de72b97f70ffd4c7570924bf93df9fe53185afa7429312",
+        "bytes": 83749,
+        "content_status": "readable_bounded_landing_page"
+      },
+      {
+        "file": "meta-research.html",
+        "url": "https://ai.meta.com/research/publications/",
+        "retrieved_at": "2026-12-18T07:11:59.359997+00:00",
+        "status": "captured",
+        "sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0",
+        "bytes": 45,
+        "content_status": "generic_unavailable_message_45_bytes"
+      }
+    ],
+    "repositories": [
+      {
+        "file": "google-research-created.json",
+        "query": "org:google-research created:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:00.672949+00:00",
+        "status": "captured",
+        "total_count": 0,
+        "incomplete_results": false,
+        "returned": 0,
+        "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+      },
+      {
+        "file": "google-research-pushed.json",
+        "query": "org:google-research pushed:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:01.990454+00:00",
+        "status": "captured",
+        "total_count": 16,
+        "incomplete_results": false,
+        "returned": 16,
+        "sha256": "a19fbed305cc1def6209e992b4889d38c6cbfc28a4759cc0ec6dad0ffa56e0e3"
+      },
+      {
+        "file": "google-deepmind-created.json",
+        "query": "org:google-deepmind created:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:02.852651+00:00",
+        "status": "captured",
+        "total_count": 1,
+        "incomplete_results": false,
+        "returned": 1,
+        "sha256": "6be0a6ee7395e6914f40819803461ab62870205aa6f6acfbb3cf2ac7ea3564de"
+      },
+      {
+        "file": "google-deepmind-pushed.json",
+        "query": "org:google-deepmind pushed:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:04.500812+00:00",
+        "status": "captured",
+        "total_count": 27,
+        "incomplete_results": false,
+        "returned": 27,
+        "sha256": "a80f36d5f175c5bb72531d3996c7bb243260cf88036d9ddbc92f42d37d0a9145"
+      },
+      {
+        "file": "facebookresearch-created.json",
+        "query": "org:facebookresearch created:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:05.933552+00:00",
+        "status": "captured",
+        "total_count": 19,
+        "incomplete_results": false,
+        "returned": 19,
+        "sha256": "c26dfa869d3af27b606b9922874565423a480e52d913c0f96acfa3d0b9385b05"
+      },
+      {
+        "file": "facebookresearch-pushed.json",
+        "query": "org:facebookresearch pushed:2026-12-14..2026-12-18",
+        "source": "https://api.github.com/search/repositories",
+        "retrieved_at": "2026-12-18T07:12:08.859609+00:00",
+        "status": "captured",
+        "total_count": 71,
+        "incomplete_results": false,
+        "returned": 71,
+        "sha256": "fe1c29bac938a538a5acc4ab728e13a61d013ade9fdf533bf86e5d9accf5adab"
+      }
+    ]
+  },
+  "google_year_in_review": {
+    "source": "https://research.google/blog/2026/12/",
+    "finding": "Official Dec15 year-in-review and Dec16 disease-outbreak post observed; no new method intake inferred from the review article."
+  },
+  "candidates": [
+    {
+      "identity": "2612.08376v1",
+      "catalog_ref": "agent-research:creative-trace",
+      "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
+      "source": "https://arxiv.org/pdf/2612.08376v1",
+      "first_submission_at": "2026-12-04T22:30:39Z",
+      "announced_on": null,
+      "first_author_affiliation": "Google DeepMind / King’s College London",
+      "organization_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+      "code_status": "The paper describes releasing reconstruction and evaluation tools. No verified download URL was located in the fixed manuscript or [official publication page](https://deepmind.google/research/publications/275202/) as of 2026-12-18.",
+      "source_sha256": "03999ce4ef442fa8792c123a9c288200393cb479dfae2bc2d2e4d4754a44c5ec",
+      "cost_basis": "§2, §3, Appendix H–L: 73,974 items including natural/128k twins; 12 models via API, about 11B prompt tokens. Corpus reconstruction and annotation release required.",
+      "implementation_scope": "`exact_match` receives externally parsed identifiers, sets, paths or a role structure. `core_summary` requires every core family and aggregates correct answers and denominators. `headroom` preserves negative values below the floor. `ABSTAIN` is a local typed sentinel. Raw model parsing, label-vocabulary checking and semantic interpretation belong to the external benchmark protocol.",
+      "disposition": "component_only",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.19625v1",
+      "catalog_ref": "recommendation:aira-retail-ads",
+      "title": "Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising",
+      "source": "https://arxiv.org/pdf/2612.19625v1",
+      "first_submission_at": "2026-12-12T04:09:54Z",
+      "announced_on": "2026-12-15",
+      "first_author_affiliation": "Google",
+      "organization_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+      "code_status": "No method-specific public author source located in the fixed manuscript or bounded repository search as of 2026-12-18.",
+      "source_sha256": "77fc77aa7a71b936a178a1d43241325985560203acb3073969f8c78535ac81d0",
+      "cost_basis": "§3–7: millions of products, billions of query-product pairs/impressions, four incumbent generation paths versus MAD with up to 20 meta-loops, private production pCTR/pLPE and five-arm experiment; deployed formula withheld.",
+      "implementation_scope": "`PromptState` and `observe_prompt` retain the incumbent ID and an externally supplied blind win rate, accepting strict improvement. The three-miss event requests structural rewriting; this implementation consumes the counter when emitting the event. `public_title_scores` returns three disclosed scoring families on supplied predicted probabilities. Title generation, blind judging, PASS serving and the proprietary deployed transformation are outside the local component.",
+      "disposition": "component_only",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.19555v1",
+      "catalog_ref": "agent-research:fab-prover-verifier",
+      "title": "A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing",
+      "source": "https://arxiv.org/pdf/2612.19555v1",
+      "first_submission_at": "2026-12-12T02:04:45Z",
+      "announced_on": "2026-12-15",
+      "first_author_affiliation": "Google",
+      "organization_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+      "code_status": "No method-specific public author source located in the fixed manuscript or bounded repository search as of 2026-12-18.",
+      "source_sha256": "ad07520a734342fd465726e9c66ab905240428d1c82915a6b19e7670771ac8f4",
+      "cost_basis": "§4–6: 1,000 synthetic lots (25,000 wafers, 55 sensors, seven steps), three model settings with multi-phase agent calls and independent verifier; generator/author harness and complete API cost unavailable; no claim actual fab deployment.",
+      "implementation_scope": "Delivery records the method, statistical unit, evaluation denominators and sources. The complete workflow depends on the hypothesis-generating LLM, code execution and challenge loop as well as its statistical tools. A full generator and dedicated author implementation were not located, so this is a review-only key.",
+      "disposition": "deferred_high_cost",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.21970v1",
+      "catalog_ref": "agent-research:artrl-online",
+      "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+      "source": "https://arxiv.org/pdf/2612.21970v1",
+      "first_submission_at": "2026-12-14T10:56:54Z",
+      "announced_on": "2026-12-15",
+      "first_author_affiliation": "UC Berkeley / Meta Superintelligence Labs",
+      "organization_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+      "code_status": "[Public author repository](https://github.com/facebookresearch/ArtRL/tree/3c65dcabdcdcffff224c5289b4354e20254a817d). Public repository created 2026-12-11T01:39:15Z; source paths and README verified at the pinned commit.",
+      "source_sha256": "94655ef02d2c35c34773d160a3f784b4d78ec86e932e1397e3c8c1b8c5de7eb2",
+      "cost_basis": "§6 and Appendix N: 1,235 seed tasks, 9B/35B-A3B/122B-A10B policies; 9B run 128 H100 × 35h, 4,480 GPU-hours, author total estimate $37.3K including agents/sandboxes.",
+      "implementation_scope": "`rewrite_direction` and `mixed_group_probability` operate on explicit binary groups. Given a single task's completed-observation order, current revision and in-flight flag, `select_refresh` implements the three signal-selection rules. `revision_admissible` receives two external Boolean verdicts, with no solution-content input. Editing, persistent concurrent queues, policy training, container builds and runtime rollback belong to the full protocol.",
+      "disposition": "component_only",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false,
+      "repository": "https://github.com/facebookresearch/ArtRL/tree/3c65dcabdcdcffff224c5289b4354e20254a817d",
+      "repository_created_at": "2026-12-11T01:39:15Z",
+      "repository_pushed_at": "2026-12-15T23:00:02Z"
+    },
+    {
+      "identity": "2608.26334v1",
+      "catalog_ref": "agent-research:proofevolve",
+      "title": "ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving",
+      "source": "https://arxiv.org/pdf/2608.26334v1",
+      "first_submission_at": "2026-08-26T19:15:27Z",
+      "announced_on": null,
+      "first_author_affiliation": "University of Virginia / Meta AI",
+      "organization_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+      "code_status": "[Public author repository](https://github.com/facebookresearch/proofevolve/tree/f684acd849771dc3a56d160d44017461aac984d6). Public repository created 2026-12-17T02:46:29Z; source paths and README verified at the pinned commit.",
+      "source_sha256": "66989b23edafd238009ce8f06d9a5de97abbe794a13b9a5f1d75f23b2aed5030",
+      "cost_basis": "§5.1: Claude Opus 4.8 API and Lean Mathlib; largest open-weight runs 224 B200 concurrently; three full competition-level benchmarks with matched parallel attempts.",
+      "implementation_scope": "`verified_closure` receives a finite, externally accepted graph. A zero-child edge represents a checked closure; no outgoing edge represents an open leaf. Undeclared children, duplicate conjunctive children and cycles are rejected. Exact Fraction means avoid rounding almost-complete states up to one. `frontier_gains` recomputes counterfactual root gain for reachable open leaves. The component emits no Lean proofs and does not read author-supplied solved targets.",
+      "disposition": "component_only",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false,
+      "repository": "https://github.com/facebookresearch/proofevolve/tree/f684acd849771dc3a56d160d44017461aac984d6",
+      "repository_created_at": "2026-12-17T02:46:29Z",
+      "repository_pushed_at": "2026-12-17T06:19:53Z"
+    },
+    {
+      "identity": "2612.27220v1",
+      "catalog_ref": "multimodal-models:deformer",
+      "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+      "source": "https://arxiv.org/pdf/2612.27220v1",
+      "first_submission_at": "2026-12-16T18:59:00Z",
+      "announced_on": "2026-12-17",
+      "first_author_affiliation": "FAIR at Meta / The Hebrew University of Jerusalem",
+      "organization_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+      "code_status": "[Public author repository](https://github.com/facebookresearch/DeFormer/tree/5adac7a7b51dab825457565a207fcfaae3d838cd). Public repository created 2026-12-15T16:28:11Z; source paths and README verified at the pinned commit.",
+      "source_sha256": "5132bbd15c2b280e7180ee2dc27b3d8c5cdb84309611f7d29a6041b045bd3bb6",
+      "cost_basis": "§4.3, §5, Appendix E: 156M parameters, 150,000 steps batch 256 of 4s clips, measured ~11k H100 GPU-hours; 50k further fine-tuning, internal artist-disjoint audio.",
+      "implementation_scope": "`remix_waveforms` sums supplied estimates using a Boolean mask. `absent_mel_leakage` receives precomputed nonnegative mel-power arrays and mixture power, yielding zero with no absent slots and requiring nonzero mixture energy otherwise. `latent_additive_waveform` gives each present decoder the same latent sum and averages its output. FFT/mel construction, trained decoders, the separation backbone and the full balanced loss are outside this component.",
+      "disposition": "component_only",
+      "full_experiments": "not_reproduced_high_cost",
+      "automatic_implementation_queue": false,
+      "repository": "https://github.com/facebookresearch/DeFormer/tree/5adac7a7b51dab825457565a207fcfaae3d838cd",
+      "repository_created_at": "2026-12-15T16:28:11Z",
+      "repository_pushed_at": "2026-12-17T22:29:06Z"
+    },
+    {
+      "identity": "2612.25124v1",
+      "title": "Reconstruct to Recognize: Geometric Pretraining as a Foundation for Visual Disambiguation",
+      "source": "https://arxiv.org/html/2612.25124v1",
+      "first_submission_at": "2026-12-15T18:54:38Z",
+      "first_author_affiliation": "Kevin Sheridan, Meta Reality Labs",
+      "repository": "https://github.com/facebookresearch/r2r/blob/fc5615aa17cf21fe5b75d268fa74038a165931c0/README.md",
+      "finding": "Fixed method section describes same-scene classification and dense cross-view matching; paper and official code pointer are available. Complete visual pretraining and comparisons require original-scale data/model. Affordable component selection remains open.",
+      "disposition": "fixed_primary_method_lead_outside_selected_intake",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.17745v1",
+      "title": "LAXE: Learning a Unified Latent Action Space across Embodiments",
+      "source": "https://arxiv.org/html/2612.17745v1",
+      "first_submission_at": "2026-12-10T22:40:04Z",
+      "repository": "https://github.com/facebookresearch/laxe/blob/168c16e08807f1eec6dec0a459ff3207a863bc5d/README.md",
+      "finding": "Encoder/decoder trains on multiple robots and human demonstrations; downstream robot policy, multi-embodiment pretraining and cross-embodiment transfer require real data/backbones. Inspected fixed paper and pinned repository readme; component scope open.",
+      "disposition": "fixed_primary_method_lead_outside_selected_intake",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.10865v1",
+      "title": "LoopMap: Structure-from-Motion by Looping a Feedforward Transformer",
+      "source": "https://arxiv.org/html/2612.10865v1",
+      "first_submission_at": "2026-12-07T11:26:33Z",
+      "repository": "https://github.com/facebookresearch/loopmap/blob/6db89eaa097da4bb112fb213dc67e4c71d6359be/README.md",
+      "finding": "Sections 3–4 define recurrent latent updates, random-depth detached post-training and adaptive stopping. Paper reports about 790M unique images from 4.6M scenes plus generated views; method-component scope remains open.",
+      "disposition": "fixed_primary_method_lead_outside_selected_intake",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "2612.09674v1",
+      "title": "Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation",
+      "source": "https://arxiv.org/html/2612.09674v1",
+      "previous_source_review": "../dec11-latest/meta-primary-review.json",
+      "repository": "https://github.com/facebookresearch/fuxi/blob/d2b7a5be4655c6b38f5dacf959c28902890148b9/README.md",
+      "finding": "Official repository push with known manuscript. Dec11 already recorded the fixed paper and tri-level architecture; this is a subsequent source observation. No duplicate intake or automatic retry.",
+      "disposition": "previously_observed_paper_repository_activity",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "google-deepmind/liveav_bench",
+      "source": "https://github.com/google-deepmind/liveav_bench/blob/5f496ccadf81cae1f191c7fbf9b242184765bacb/README.md",
+      "source_event": "public_repository_created",
+      "repository_created_at": "2026-12-15T21:59:30Z",
+      "finding": "Pinned README and source tree describe real-time video/audio benchmark and 40/40/20 weighted geometric index. No fixed manuscript or independently verified paper first-publication date located in official page/repository and bounded primary-source search.",
+      "disposition": "official_source_event_manuscript_unresolved",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/biollm",
+      "source": "https://github.com/facebookresearch/biollm/blob/b1da7a971788baa4df64bb058ac080235f89dd46/README.md",
+      "source_event": "public_repository_created",
+      "repository_created_at": "2026-12-17T19:18:21Z",
+      "finding": "Public source implements a companion public-data curriculum with candidate-blind claim matching, and expressly limits comparability with the original paper results. Fixed manuscript identity/date remains unresolved in bounded source search.",
+      "disposition": "official_source_event_manuscript_unresolved",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "google-research/wocr",
+      "source": "https://github.com/google-research/wocr/blob/de60ed9450a97cf61c2cf93a67b428e5ff6d7e02/README.md",
+      "finding": "README references WMT24++ and still says arXiv preprint link to be added. No new paper identity inferred from the repository push.",
+      "disposition": "official_source_event_manuscript_unresolved",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/rollback-outcome-replay",
+      "source": "https://github.com/facebookresearch/rollback-outcome-replay/blob/c90e9cdce7bf50e1f9b8e5813198dea69225021f/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T18:56:17Z",
+      "finding": "Offline replay that verifies recorded rollback outcome counts without executing live rollback operations. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/multilingual-guard-cohort-replay",
+      "source": "https://github.com/facebookresearch/multilingual-guard-cohort-replay/blob/b3c5e88980ac0a073c6d6dd0ed63d39e8c6002f2/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T18:41:18Z",
+      "finding": "Offline replay that verifies recorded intake and review counts for a multilingual guard study. It does not run the guard or replay labels. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/date-anchor-outcome-replay",
+      "source": "https://github.com/facebookresearch/date-anchor-outcome-replay/blob/29c8e15258af65f38d2c5cd8a8db7b7f5aca8226/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T18:49:25Z",
+      "finding": "Offline replay of recorded date-anchor outcomes for Right Tool, Wrong Date. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/encrypted-top-p-replay",
+      "source": "https://github.com/facebookresearch/encrypted-top-p-replay/blob/64969528b5d560686ff0f2bbc2d242cac8e15309/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T18:46:46Z",
+      "finding": "Offline replay that verifies held-out sampling summaries from recorded draws. It does not run encrypted sampling. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/cancellation-census-replay",
+      "source": "https://github.com/facebookresearch/cancellation-census-replay/blob/ffb7635ea9951b76efe5395f3254291404cbad57/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T18:54:15Z",
+      "finding": "Offline replay of recorded cancellation census and validation counts. It does not run live cancellation workflows. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/table-unit-loss-replay",
+      "source": "https://github.com/facebookresearch/table-unit-loss-replay/blob/48c33208b3bd389594b997ae794da380cf0d8b4c/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T18:58:30Z",
+      "finding": "Offline replay that recounts held-out table unit-cue loss from recorded aggregate counts, without running converters, models, or scoring. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/multilingual-ocr-score-replay",
+      "source": "https://github.com/facebookresearch/multilingual-ocr-score-replay/blob/f146ff410cc69e90e39be5bdffbb2e6a8fe5598d/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:00:32Z",
+      "finding": "Offline replay that recounts recorded multilingual OCR substitution counts without running OCR models. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/stand-in-control-replay",
+      "source": "https://github.com/facebookresearch/stand-in-control-replay/blob/def56cc71307db3f31a286ad5e8e3edc93ca149f/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:04:33Z",
+      "finding": "Offline replay that verifies recorded counts for clean controls in a study of stand-in explanations. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/person-redaction-audit-replay",
+      "source": "https://github.com/facebookresearch/person-redaction-audit-replay/blob/d8d0eb159d3c8e84f4847205c6d142d42683e97d/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:02:31Z",
+      "finding": "Offline replay that verifies aggregate counts from recorded person-redaction checks. It does not run redaction on new inputs. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/small-run-interval-replay",
+      "source": "https://github.com/facebookresearch/small-run-interval-replay/blob/4b77d849165742a30de2d16c867d7289b417007a/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:06:50Z",
+      "finding": "Offline replay that recounts recorded confidence- and prediction-interval coverage from small runs, without refitting models. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/benchmark-correction-lineage-replay",
+      "source": "https://github.com/facebookresearch/benchmark-correction-lineage-replay/blob/b8e622a6bd07288134cb97ad508d4bb211571a40/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:09:05Z",
+      "finding": "Offline replay that verifies recorded aggregate results for benchmark corrections, without rerunning the benchmark. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/vector-search-audit-replay",
+      "source": "https://github.com/facebookresearch/vector-search-audit-replay/blob/e6b0e355a157fe3329fb5da56725f14eb4a42792/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:10:55Z",
+      "finding": "Offline replay that verifies recorded aggregate counts from a vector-search audit, without rebuilding indexes or rerunning queries. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/privacy-audit-disclosure-replay",
+      "source": "https://github.com/facebookresearch/privacy-audit-disclosure-replay/blob/00b8ad4d564413c3703dd5b1588fbdaebcf105f2/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:12:52Z",
+      "finding": "Offline replay that verifies recorded aggregate disclosure counts from a privacy audit without rerunning the audit. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/error-box-reconciliation-replay",
+      "source": "https://github.com/facebookresearch/error-box-reconciliation-replay/blob/fb35b051808e4694aea0c215861762e8ef46393f/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-17T19:14:40Z",
+      "finding": "Offline replay that verifies recorded sparse-Gaussian error-radius decisions after count reconciliation, without rerunning simulations. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/reply-provenance-count-replay",
+      "source": "https://github.com/facebookresearch/reply-provenance-count-replay/blob/c1314852be8e287f15b6abf20a169aaa88269442/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-14T19:38:21Z",
+      "finding": "Offline replay that verifies recorded reply-to-read provenance counts without running an agent or its tools. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    },
+    {
+      "identity": "facebookresearch/finding-visibility-replay",
+      "source": "https://github.com/facebookresearch/finding-visibility-replay/blob/2f48fe75093a6b62356314318ac2e9069b73e92c/README.md",
+      "source_event": "recorded_result_replay_repository_observed",
+      "repository_created_at": "2026-12-14T19:35:15Z",
+      "finding": "Offline replay of recorded aggregate findings across narrower and broader review scopes. Does not run a scanner. Pinned README describes aggregate replay, with no new model execution inferred. Paper identity and relevance remain unresolved in this batch.",
+      "disposition": "aggregate_replay_source_event_only",
+      "automatic_implementation_queue": false
+    }
+  ]
+}

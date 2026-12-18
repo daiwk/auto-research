@@ -7,7 +7,7 @@ hide:
 
 # 交互策略学习：把轨迹反馈变成更新
 
-[Agent](index.md) / 244 个问题 · 61 篇论文
+[Agent](index.md) / 248 个问题 · 62 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">248 个问题 · 62 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为何全过组也会成为任务难度调整的信号？ 组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。 四次尝试全奖励 1，均值也是 1；减均值为零。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-artrl-online-b5201479" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-68a4a9fc390e3b20">为何全过组也会成为任务难度调整的信号？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四次尝试全奖励 1，均值也是 1；减均值为零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-68a4a9fc390e3b20">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为什么过期任务的失败信号不能触发下一次改写？ 它测量的是已经被替换的任务版本，当前策略可能已适应新版。只选择当前版本新观测。 r0 的失败到达时 r1 已上线，应关闭 r0 信号，等待 r1 的组。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c527c38240ea9e22">为什么过期任务的失败信号不能触发下一次改写？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它测量的是已经被替换的任务版本，当前策略可能已适应新版。只选择当前版本新观测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>r0 的失败到达时 r1 已上线，应关闭 r0 信号，等待 r1 的组。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-c527c38240ea9e22">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 ArtRL 与 T1 对终端 RL 环境的角色有何不同？ T1 主要组织真实终端执行与策略学习；ArtRL 在相同策略更新旁更换无混合梯度的任务版本，形成环境侧反馈。 一个任务在 RL 后变成全过，ArtRL 会考虑变难；固定任务训练仍可继续采样它。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-21a7ad7ed79f03fd">ArtRL 与 T1 对终端 RL 环境的角色有何不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>T1 主要组织真实终端执行与策略学习；ArtRL 在相同策略更新旁更换无混合梯度的任务版本，形成环境侧反馈。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个任务在 RL 后变成全过，ArtRL 会考虑变难；固定任务训练仍可继续采样它。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-21a7ad7ed79f03fd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为什么参考解通过还需要空工作区失败？ 只有正例通过可能来自 verifier 过松。空工作区作为负控，必须不能不做任务就过。 检测输出文件时，如果空目录也被判通过，即使参考解通过也应拒绝该改写。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ebfbbcd3b1d94927">为什么参考解通过还需要空工作区失败？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只有正例通过可能来自 verifier 过松。空工作区作为负控，必须不能不做任务就过。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>检测输出文件时，如果空目录也被判通过，即使参考解通过也应拒绝该改写。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-ebfbbcd3b1d94927">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:in-context-continual-learning" data-paper-title="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity Agent Google DeepMind; University of Virginia 2026-12-10 环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。自报条件回放模型自己的变化报告。提示条件保留完整历史，只更正回放中的变化字段，真实切换最早影响下一轮。清空条件保留同样的系统提示，只用的切换轮回合开启新段。分段贝叶斯参考在的信息边界下行动。论文另测对手会因出拳而改变的内生环境。 完整多模型实验成本过高，不复现（审查 DONE）。CPU L1 离线诊断组件。CPU L1 离线诊断组件。实现被动环境配对轨迹的伪遗憾分解，以及外生石头剪刀布的分段贝叶斯收益。完整多模型实验成本过高，不复现（审查 DONE）。counterfactual_regret 接收同一局的逐轮期望收益矩阵和四条已对齐的动作索引，只计算式 (3)。exogenous_rps_profiles 枚举精确先验，以整数十分位筛选边界配置。exogenous_rps_bayes_scores 接收已观测的当前段石头、布、剪刀计数，使用减最大值的对数归一化计算收益。调用方负责切换提示的时间边界，只传入决策前可见的观测。  Agent 训练与策略优化 持续适应与评测协议 持续学习 Agent 交互策略学习：把轨迹反馈变成更新 切换时为什么给 O 和 F 相同的迟到提示？ O 在回放时更正切换标签，F 用 O 的切换轮启动新上下文。两者都能在下一轮获得这条提示，因此比较时只改变切换前历史的保留。 教学例：第 38 轮发生变化，两条协议都能在第 39 轮读到第 38 轮的真实标签，只有 O 能读到第 37 轮的历史。 2026-12-11">
 <p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <span id="paper-agent-research-in-context-continual-learning-d2d68d23" class="ar-learning-paper-anchor"></span>

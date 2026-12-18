@@ -70,9 +70,433 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5550 个问题 · 1385 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5590 个问题 · 1395 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 为什么 Agent 搜索的集合得分不能只把单文档效用相加？ 多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。 一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-yuanbao-utility-3d1a8ad6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-928388a376ec7b84">为什么 Agent 搜索的集合得分不能只把单文档效用相加？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-928388a376ec7b84">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 为什么完全漏掉必需项的高权威文档得不到权威 bonus？ 文档覆盖先被封顶 kappa，权威 bonus 的触发阈值严格大于 kappa，所以该条件无法通过。 kappa=0.25、authority coverage threshold=0.5，只有性能而没有必需价格信息的权威评测覆盖最高 0.25。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-eac07ecd782d3c43">为什么完全漏掉必需项的高权威文档得不到权威 bonus？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>文档覆盖先被封顶 kappa，权威 bonus 的触发阈值严格大于 kappa，所以该条件无法通过。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>kappa=0.25、authority coverage threshold=0.5，只有性能而没有必需价格信息的权威评测覆盖最高 0.25。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-eac07ecd782d3c43">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 11 月 Yuanbao Rubric Alignment 与本篇的本地部件有何差别？ 旧方法重在简单布尔覆盖扣分、排序与正向 GRPO/最佳轨迹蒸馏。新稿把年龄、来源、质量及重复/冲突细化为文档和集合效用。 旧核对负项出现一次触发扣分；新稿会按选中文档中矛盾子标准的实际个数计数。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-df84bc33bd428070">11 月 Yuanbao Rubric Alignment 与本篇的本地部件有何差别？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>旧方法重在简单布尔覆盖扣分、排序与正向 GRPO/最佳轨迹蒸馏。新稿把年龄、来源、质量及重复/冲突细化为文档和集合效用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>旧核对负项出现一次触发扣分；新稿会按选中文档中矛盾子标准的实际个数计数。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-df84bc33bd428070">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 冗余计数为什么使用 raw matches，而不是 qualified 集合？ 原文 Eq. (7) 按所有匹配文档超出第一份的次数扣分，qualified 只控制正向覆盖资格。不合格重复证据仍占上下文。 一个价格源合格、另一个过旧但仍重复同一价格：价格只加一次，冗余扣一次。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-57b0fc5ca6543805">冗余计数为什么使用 raw matches，而不是 qualified 集合？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文 Eq. (7) 按所有匹配文档超出第一份的次数扣分，qualified 只控制正向覆盖资格。不合格重复证据仍占上下文。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个价格源合格、另一个过旧但仍重复同一价格：价格只加一次，冗余扣一次。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-57b0fc5ca6543805">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 为何十二槽体系中不在场的乐器也是训练信号？ 它们没有该轨参考音频，却有应当接近零的输出能量；错误残差容易倒进稀少音轨。 吉他与鼓组成的曲目不含 sitar，若 sitar 槽有大量能量便产生泄漏惩罚。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-deformer-b052248f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-4b0e4c2cdfb5e61f">为何十二槽体系中不在场的乐器也是训练信号？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它们没有该轨参考音频，却有应当接近零的输出能量；错误残差容易倒进稀少音轨。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>吉他与鼓组成的曲目不含 sitar，若 sitar 槽有大量能量便产生泄漏惩罚。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-4b0e4c2cdfb5e61f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 重混项与加性潜表示项怎样区分？ 重混加各个已解码在场音轨，加性项先相加潜变量，再把总和交给每个在场解码器并平均。 两轨 z1、z2 时，加性项平均 Dec1(z1+z2) 和 Dec2(z1+z2)。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e996416c39c222f4">重混项与加性潜表示项怎样区分？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>重混加各个已解码在场音轨，加性项先相加潜变量，再把总和交给每个在场解码器并平均。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两轨 z1、z2 时，加性项平均 Dec1(z1+z2) 和 Dec2(z1+z2)。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-e996416c39c222f4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 与 GSLM2 的多流建模相比，mask 沿哪个轴？ GSLM2 的变化 mask 沿时间点和表示流，DeFormer 的在场 mask 沿音轨槽。 另一个语音流变化可保留时刻；音乐里没有钢琴则整个钢琴槽不参加重混。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-e11a4b6aeaabb34b">与 GSLM2 的多流建模相比，mask 沿哪个轴？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>GSLM2 的变化 mask 沿时间点和表示流，DeFormer 的在场 mask 沿音轨槽。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>另一个语音流变化可保留时刻；音乐里没有钢琴则整个钢琴槽不参加重混。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-e11a4b6aeaabb34b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 空轨惩罚如何避免总混音响度不同改变尺度？ 用空轨 mel 功率的均值除以混音 mel 功率均值，再按空槽平均与权重缩放。 两个空槽分别为混音的 0.2 与 0.6、权重 1，损失为 0.4。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/multimodal-models/alignment-interfaces/">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7ccca8336331bdc1">空轨惩罚如何避免总混音响度不同改变尺度？</h2>
+<p class="ar-learning-paper"><a href="./?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用空轨 mel 功率的均值除以混音 mel 功率均值，再按空槽平均与权重缩放。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个空槽分别为混音的 0.2 与 0.6、权重 1，损失为 0.4。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-7ccca8336331bdc1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 为什么高品味相似度不能在所有候选上直接加分？ 短查询仍带有语义意图。历史偏好可能与当前词匹配矛盾，需要相关性门槛约束。 偏爱印度音乐的用户搜索 rock hits，低摇滚相关性的抒情曲应被关掉个性化增量。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-apple-music-gated-286a9420" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-36755dd3867960cb">为什么高品味相似度不能在所有候选上直接加分？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>短查询仍带有语义意图。历史偏好可能与当前词匹配矛盾，需要相关性门槛约束。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>偏爱印度音乐的用户搜索 rock hits，低摇滚相关性的抒情曲应被关掉个性化增量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-36755dd3867960cb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 中等词匹配的两个门控分支如何区分？ 流行度达到阈值时使用流行度乘词匹配，否则给固定小 epsilon。 词匹配 0.4、流行度 0.8 或 0.1、流行度阈值 0.5、epsilon 0.1 时，门值分别 0.32 与 0.1。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-5b88ee7e2b4eb4d3">中等词匹配的两个门控分支如何区分？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>流行度达到阈值时使用流行度乘词匹配，否则给固定小 epsilon。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>词匹配 0.4、流行度 0.8 或 0.1、流行度阈值 0.5、epsilon 0.1 时，门值分别 0.32 与 0.1。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-5b88ee7e2b4eb4d3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 与 ELISE 的双塔校准相比，门控的位置在哪？ ELISE 合并词法和语义候选并匹配分数尺度；本文在基础候选上决定个人品味与播放次数增加多少分。 查询向量找出相似歌曲是召回环节；词匹配门值为零时禁止把另一个偏好歌曲提上来是重排环节。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-442e712b9613d21a">与 ELISE 的双塔校准相比，门控的位置在哪？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ELISE 合并词法和语义候选并匹配分数尺度；本文在基础候选上决定个人品味与播放次数增加多少分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>查询向量找出相似歌曲是召回环节；词匹配门值为零时禁止把另一个偏好歌曲提上来是重排环节。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-442e712b9613d21a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 为什么本地空历史不能随意取零向量？ 论文使用 cohort-level 回退。零向量余弦未定义，因此需调用方给出实际 cohort 向量。 首次使用的用户可用其 storefront 的聚合向量，而不用虚构一条播放历史。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b1ab2b532670c849">为什么本地空历史不能随意取零向量？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>论文使用 cohort-level 回退。零向量余弦未定义，因此需调用方给出实际 cohort 向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>首次使用的用户可用其 storefront 的聚合向量，而不用虚构一条播放历史。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-b1ab2b532670c849">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 为什么原始二值、计数和连续金额标签需要可比较事件？ 标签尺度和差值分散程度不同，直接比较 raw score 会让富标签类型支配共享学习；共同事件提供概率意义相同的目标。 购买次数可能为 0/1/8，激活动作只有 0/1；是否发生转化可作为共同事件。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-cave-value-c65fee4b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0ccb5fd6de8b2f69">为什么原始二值、计数和连续金额标签需要可比较事件？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>标签尺度和差值分散程度不同，直接比较 raw score 会让富标签类型支配共享学习；共同事件提供概率意义相同的目标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>购买次数可能为 0/1/8，激活动作只有 0/1；是否发生转化可作为共同事件。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-0ccb5fd6de8b2f69">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 CaVE-M 与 CaVE-V 的价值何时进入？ M 在推理把校准概率乘条件价值；V 在效用头训练时以价值加权 gain，推理直接使用 u。 同一 V 改倍数时 M 可改排名；V 要变目标通常需重新估计或训练效用头。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-94054cd400a6fe50">CaVE-M 与 CaVE-V 的价值何时进入？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>M 在推理把校准概率乘条件价值；V 在效用头训练时以价值加权 gain，推理直接使用 u。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一 V 改倍数时 M 可改排名；V 要变目标通常需重新估计或训练效用头。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-94054cd400a6fe50">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 与长期视频排序里的多目标归因相比，CaVE 的 V 是什么？ 它估计某类型转化发生条件下的 30 日增量收入。概率乘条件值形成同槽的期望价值；长期视频需要会话及跨日归因。 转化概率 0.2、转化条件收入增量 5，期望值 1；它不直接等于观看会话时长。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-49cdcb4849f18313">与长期视频排序里的多目标归因相比，CaVE 的 V 是什么？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它估计某类型转化发生条件下的 30 日增量收入。概率乘条件值形成同槽的期望价值；长期视频需要会话及跨日归因。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>转化概率 0.2、转化条件收入增量 5，期望值 1；它不直接等于观看会话时长。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-49cdcb4849f18313">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 共享专家为什么需要按候选类型分别输入 logits？ 若 gate 对所有候选完全相同，无法按类型调节共享特征。软混合保留同一组专家但不同候选权重。 专家输出 1、3，权重 0.75/0.25 与 0.25/0.75 得到 1.5 和 2.5。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-931ff3007c58ef3f">共享专家为什么需要按候选类型分别输入 logits？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>若 gate 对所有候选完全相同，无法按类型调节共享特征。软混合保留同一组专家但不同候选权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>专家输出 1、3，权重 0.75/0.25 与 0.25/0.75 得到 1.5 和 2.5。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-931ff3007c58ef3f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为何全过组也会成为任务难度调整的信号？ 组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。 四次尝试全奖励 1，均值也是 1；减均值为零。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-artrl-online-b5201479" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-68a4a9fc390e3b20">为何全过组也会成为任务难度调整的信号？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四次尝试全奖励 1，均值也是 1；减均值为零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-68a4a9fc390e3b20">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为什么过期任务的失败信号不能触发下一次改写？ 它测量的是已经被替换的任务版本，当前策略可能已适应新版。只选择当前版本新观测。 r0 的失败到达时 r1 已上线，应关闭 r0 信号，等待 r1 的组。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c527c38240ea9e22">为什么过期任务的失败信号不能触发下一次改写？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它测量的是已经被替换的任务版本，当前策略可能已适应新版。只选择当前版本新观测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>r0 的失败到达时 r1 已上线，应关闭 r0 信号，等待 r1 的组。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-c527c38240ea9e22">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 ArtRL 与 T1 对终端 RL 环境的角色有何不同？ T1 主要组织真实终端执行与策略学习；ArtRL 在相同策略更新旁更换无混合梯度的任务版本，形成环境侧反馈。 一个任务在 RL 后变成全过，ArtRL 会考虑变难；固定任务训练仍可继续采样它。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-21a7ad7ed79f03fd">ArtRL 与 T1 对终端 RL 环境的角色有何不同？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>T1 主要组织真实终端执行与策略学习；ArtRL 在相同策略更新旁更换无混合梯度的任务版本，形成环境侧反馈。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个任务在 RL 后变成全过，ArtRL 会考虑变难；固定任务训练仍可继续采样它。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-21a7ad7ed79f03fd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为什么参考解通过还需要空工作区失败？ 只有正例通过可能来自 verifier 过松。空工作区作为负控，必须不能不做任务就过。 检测输出文件时，如果空目录也被判通过，即使参考解通过也应拒绝该改写。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ebfbbcd3b1d94927">为什么参考解通过还需要空工作区失败？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aartrl-online">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · UC Berkeley / Meta Superintelligence Labs</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只有正例通过可能来自 verifier 过松。空工作区作为负控，必须不能不做任务就过。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>检测输出文件时，如果空目录也被判通过，即使参考解通过也应拒绝该改写。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.21970v1">原论文</a> · <a href="../../agent-research/2612.21970-artrl-online/">实现解读</a> · <a href="#qa-ebfbbcd3b1d94927">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 只有 item 向量重建准确仍可能对推荐不利吗？ 重建是单 item 目标，共同行为与属性关系的相对距离未必保留在离散 ID 中。TopoSID 为成对相似提供显式监督。 两件常被一起购买的商品各自重建误差都小，却可能获得很远的 SID 表示。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<span id="paper-recommendation-toposid-2db48128" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0dc944520696e7a2">只有 item 向量重建准确仍可能对推荐不利吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>重建是单 item 目标，共同行为与属性关系的相对距离未必保留在离散 ID 中。TopoSID 为成对相似提供显式监督。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两件常被一起购买的商品各自重建误差都小，却可能获得很远的 SID 表示。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-0dc944520696e7a2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 纯阶相似为何使用多重集合差？ 两侧共有的低阶 walk 端点会在更深展开再次重合。按 occurrence 减去共享重数后再扩展可减少重复计数。 x 从两个路径到 u、y 从一个路径到 u，差中保留 x 的一个 u occurrence，而不是删掉全部 u。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c6e936836c1ae99b">纯阶相似为何使用多重集合差？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两侧共有的低阶 walk 端点会在更深展开再次重合。按 occurrence 减去共享重数后再扩展可减少重复计数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>x 从两个路径到 u、y 从一个路径到 u，差中保留 x 的一个 u occurrence，而不是删掉全部 u。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-c6e936836c1ae99b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 与 SID Map 的拓扑保持相比，本方法改变哪部分？ SID Map 重点稳定旧离散路径及新 item 插入；TopoSID 优化不同 item 的量化表示相似关系。 老商品的 ID 不改仍可保持更新稳定，但需另测与邻近商品的表示相似是否反映行为图。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b56e5d53e9eaec0c">与 SID Map 的拓扑保持相比，本方法改变哪部分？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SID Map 重点稳定旧离散路径及新 item 插入；TopoSID 优化不同 item 的量化表示相似关系。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>老商品的 ID 不改仍可保持更新稳定，但需另测与邻近商品的表示相似是否反映行为图。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-b56e5d53e9eaec0c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 什么时候 margin 回归对一对 item 为零？ 拓扑目标与 SID 余弦的绝对差小于等于 epsilon 时损失为零；否则平方惩罚超出部分。 目标 0.4、余弦 0.47、epsilon 0.1，差 0.07，因此无该对惩罚。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-44ce68d4130b0de5">什么时候 margin 回归对一对 item 为零？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>拓扑目标与 SID 余弦的绝对差小于等于 epsilon 时损失为零；否则平方惩罚超出部分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标 0.4、余弦 0.47、epsilon 0.1，差 0.07，因此无该对惩罚。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-44ce68d4130b0de5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 为何全体准确率和故障子集都要看？ 测试中正常 lot 多于故障 lot，正确回答 None 会抬高全体准确率；真正定位能力要观察故障子集。 若 100 个 lot 中 90 个正常，一律说无故障已经有 90% 全体准确率，却定位不到故障。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/tools-and-collaboration/">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<span id="paper-agent-research-fab-prover-verifier-3a1f866c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-71318ae4d4e47086">为何全体准确率和故障子集都要看？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>测试中正常 lot 多于故障 lot，正确回答 None 会抬高全体准确率；真正定位能力要观察故障子集。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若 100 个 lot 中 90 个正常，一律说无故障已经有 90% 全体准确率，却定位不到故障。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-71318ae4d4e47086">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 Verifier 如何处理证据不足的假设？ 它以原始数据重新运行独立统计检查，输出 Accept、Reject 或 Challenge，后者回传给 Prover 细化。 假设指向流量控制器，但独立对照发现另一工序同样变化，可以要求补充区分两者的证据。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/tools-and-collaboration/">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-01a723e5cc15a403">Verifier 如何处理证据不足的假设？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它以原始数据重新运行独立统计检查，输出 Accept、Reject 或 Challenge，后者回传给 Prover 细化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>假设指向流量控制器，但独立对照发现另一工序同样变化，可以要求补充区分两者的证据。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-01a723e5cc15a403">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 该方法与 CRITIC 的工具纠错有什么差别？ CRITIC 根据工具反馈改写已有答案；本论文的独立核对针对结构化根因假设，明确输出验收状态。 网页工具发现数值错误可纠正答案；工艺核对还要判断哪个传感器支持假设。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/tools-and-collaboration/">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0f5dab6a38944005">该方法与 CRITIC 的工具纠错有什么差别？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CRITIC 根据工具反馈改写已有答案；本论文的独立核对针对结构化根因假设，明确输出验收状态。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>网页工具发现数值错误可纠正答案；工艺核对还要判断哪个传感器支持假设。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-0f5dab6a38944005">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 评测多变量故障时可以让 Agent 看注入标签吗？ 不能。Agent 使用遥测，外部评分器在运行结束后才将复合工具或传感器标签精确匹配。 CVD–CMP 联合故障要匹配组合标签，不能根据已知注入记录填回答。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/tools-and-collaboration/">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-3322ebe2cf36087b">评测多变量故障时可以让 Agent 看注入标签吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Agent 使用遥测，外部评分器在运行结束后才将复合工具或传感器标签精确匹配。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>CVD–CMP 联合故障要匹配组合标签，不能根据已知注入记录填回答。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-3322ebe2cf36087b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 为什么 AIRA 先生产商品标题资产？ 离线可反复生成、校验并按查询簇预计算候选，把在线精确查询的判别留在毫秒级路径。 一个咖啡磨豆机先生成多种规格标题，查询到达后只对短名单重评分。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-aira-retail-ads-127b0fa2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5830f160f8ee4113">为什么 AIRA 先生产商品标题资产？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>离线可反复生成、校验并按查询簇预计算候选，把在线精确查询的判别留在毫秒级路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个咖啡磨豆机先生成多种规格标题，查询到达后只对短名单重评分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-5830f160f8ee4113">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 三轮盲评无提升后会发生什么？ 原 incumbent 保留，熔断根据停滞记录要求一次结构性改写；新提示仍须独立盲评。 胜率 0.60、0.59、0.60、0.58，后面三次均未提高，第三次触发改写。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ae3c78c3f13dba77">三轮盲评无提升后会发生什么？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原 incumbent 保留，熔断根据停滞记录要求一次结构性改写；新提示仍须独立盲评。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>胜率 0.60、0.59、0.60、0.58，后面三次均未提高，第三次触发改写。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-ae3c78c3f13dba77">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 和淘宝 PG 的提示特征协议比，AIRA 优化对象是什么？ PG 管理生成检索的特征与训练服务一致性；AIRA 用多角色反馈改离线生成提示，再验收标题资产。 增加用户历史字段是 PG 配置问题；调整标题覆盖的商品卖点是 AIRA 提示改进。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-64d925e46050fdfc">和淘宝 PG 的提示特征协议比，AIRA 优化对象是什么？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>PG 管理生成检索的特征与训练服务一致性；AIRA 用多角色反馈改离线生成提示，再验收标题资产。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>增加用户历史字段是 PG 配置问题；调整标题覆盖的商品卖点是 AIRA 提示改进。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-64d925e46050fdfc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 为什么本地只计算三个公开计分臂？ Table 5 公开控制、相加和相乘公式，最终上线规则涉及未披露的池相对变换。给定预测概率可直接核对三种排序。 pCTR 为 0.9/0.6，pLPE 为 0.1/0.8，控制选前项，而乘积 0.09/0.48 选后项。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e13c1e9a42159f1b">为什么本地只计算三个公开计分臂？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aaira-retail-ads">Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Table 5 公开控制、相加和相乘公式，最终上线规则涉及未披露的池相对变换。给定预测概率可直接核对三种排序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>pCTR 为 0.9/0.6，pLPE 为 0.1/0.8，控制选前项，而乘积 0.09/0.48 选后项。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19625v1">原论文</a> · <a href="../../recommendation-components/2612.19625-aira-retail-ads/">实现解读</a> · <a href="#qa-e13c1e9a42159f1b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 笔记和 POI 为什么要共享表示空间？ 用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。 用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。 2026-12-14">
 <p class="ar-learning-card__domain"><a href="../paths/recommendation/content-semantic-ids/">搜广推 / 语义表征、用户知识与冷启动</a></p>
 <span id="paper-recommendation-cema-bca15ea6" class="ar-learning-paper-anchor"></span>
@@ -654,6 +1078,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：同箱两题的 B 半方差分别是 12/56、16/56，平均输出长度为 100、900。按论文先分别求均值，结果是每千 token 0.5。</p>
 <p class="ar-learning-sources">依据：核心公式、结果、负控与边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.10086v1">原论文</a> · <a href="../../post-training/2612.10086-self-training-efficiency/">实现解读</a> · <a href="#qa-4086d94c71718a83">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 首次命名和首次论证为什么分成两题？ 参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。 A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-creative-trace-61bf7450" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-eb7cc46e95df7d43">首次命名和首次论证为什么分成两题？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-eb7cc46e95df7d43">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 找到三个相关轮次中的两个为什么核心集合题仍得零？ 主指标要求整个集合相等；补充 set F1 可给部分信用，二者的聚合分开。 标准为 {2,5,7}，预测 {2,7}，严格分 0；若另算集合 F1 则为 4/5。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a41e3808a161378b">找到三个相关轮次中的两个为什么核心集合题仍得零？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>主指标要求整个集合相等；补充 set F1 可给部分信用，二者的聚合分开。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>标准为 {2,5,7}，预测 {2,7}，严格分 0；若另算集合 F1 则为 4/5。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-a41e3808a161378b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 与 CTXGAP 相比，这里的错误衡量单位有什么不同？ 这里逐题识别观点来源和结局；CTXGAP 对同一任务的问题比较报告与执行视图下的信息恢复。 两个 Agent 读同一短报告是 CTXGAP 式视图对照。给会议读者问同一个主意的首次提出者则是 CreativeTrace 题。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-d6fd68c9b1e454db">与 CTXGAP 相比，这里的错误衡量单位有什么不同？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这里逐题识别观点来源和结局；CTXGAP 对同一任务的问题比较报告与执行视图下的信息恢复。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个 Agent 读同一短报告是 CTXGAP 式视图对照。给会议读者问同一个主意的首次提出者则是 CreativeTrace 题。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-d6fd68c9b1e454db">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 如何在本地评分中区分弃答和格式失败？ 解析层把合法弃答转换为 ABSTAIN，把失败传为 None。只有标注也是弃答时前者才对；后者增加失败分母。 缺少列表闭括号是格式失败；明确输出 NONE 且协议允许时可被解析成弃答标记。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-47af354957eacff8">如何在本地评分中区分弃答和格式失败？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Acreative-trace">CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind / King’s College London</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>解析层把合法弃答转换为 ABSTAIN，把失败传为 None。只有标注也是弃答时前者才对；后者增加失败分母。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>缺少列表闭括号是格式失败；明确输出 NONE 且协议允许时可被解析成弃答标记。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.08376v1">原论文</a> · <a href="../../agent-research/2612.08376-creative-trace/">实现解读</a> · <a href="#qa-47af354957eacff8">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:peer-governance" data-paper-title="AI Agents Can Self-Govern" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="AI Agents Can Self-Govern Agent Google DeepMind 2026-12-04 论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。普通提案使用三票多数。更改关键词规则时需要五票超级多数。论文分别比较由同行或独立成员担任陪审，以及是否配备专职审查者。 完整多 Agent 实验成本过高，不复现（审查 DONE）。三种子 CPU 诊断使用固定布尔选票，种子仅重排合成陪审标识。CPU L1 离线计票。给定已分派的固定陪审团，复现两套票数门槛和提案期限。完整多 Agent 实验成本过高，不复现（审查 DONE）。ballot_outcome 接收提案类别、已分派陪审团、相对提案创建时刻的选票时间和观察时点。已在期限内获足够票的提案在到期后仍返回 approved。若剩余未投席位全赞成也达不到门槛，返回 threshold_unreachable，这是本地数学读数。pending 和 expired 则区分未决提案是否已到期。选票使用合成标识和布尔值。  Harness与自进化 规则纠错与人工治理 Agent 运行流程与自进化：改的是哪一层 普通提案和关键词规则变更分别需要多少赞成票？ 撤回、制裁和赦免用五席三票，规则变更用七席五票。计算以规定席位为准，缺席不缩小通过门槛。 教学例：普通提案收到三张赞成票时可达到门槛，七席规则变更即使收到四张赞成票也仍未通过。 2026-12-08">
@@ -40284,6 +40761,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如本地一条路由少读两个候选，不等于真实 HumanEval 工作流节省相同能耗，需要模型和硬件计量才能验证。</p>
 <p class="ar-learning-sources">依据：核心公式、本地复现、复现边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.25992">原论文</a> · <a href="../../agent-research/2608.25992-progrouter/">实现解读</a> · <a href="#qa-a1d2177e87e77e3d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 为什么要同时表达 AND 边与 OR 选择？ 一次证明分解的全部子义务需要成立，同一目标可以有几种不同分解。AND 取合取子图，OR 保留替代路径。 证明 A 且 B 的一条边要两个都关上；另有直接 Lean tactic 的有效边时可走替代路径。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-proofevolve-7c70211e" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2a469022df66db7d">为什么要同时表达 AND 边与 OR 选择？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一次证明分解的全部子义务需要成立，同一目标可以有几种不同分解。AND 取合取子图，OR 保留替代路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>证明 A 且 B 的一条边要两个都关上；另有直接 Lean tactic 的有效边时可走替代路径。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-2a469022df66db7d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 为何调度时重算根闭合度而非只数未证叶？ 一个子目标可能只出现在弱替代边，也可能影响多个共享子图。反事实关闭后重算根值才反映结构增益。 根的一条边得 2/3，另一未证单叶当前得 0；后者闭合反而能立即使根得 1。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-66e6a5705aede84d">为何调度时重算根闭合度而非只数未证叶？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一个子目标可能只出现在弱替代边，也可能影响多个共享子图。反事实关闭后重算根值才反映结构增益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>根的一条边得 2/3，另一未证单叶当前得 0；后者闭合反而能立即使根得 1。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-66e6a5705aede84d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 与 AlphaEvolve 的候选程序分数相比，闭合度为何适合部分证明？ 它依赖 kernel 已核边和子义务，不需要完整证明就能区分进度。AlphaEvolve 的程序评分来自任务执行评价。 两个未证定理都未得到最终 pass，若一个有两个已核三分子义务，它能取得更高闭合度。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1f1d9d38b4729af0">与 AlphaEvolve 的候选程序分数相比，闭合度为何适合部分证明？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它依赖 kernel 已核边和子义务，不需要完整证明就能区分进度。AlphaEvolve 的程序评分来自任务执行评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个未证定理都未得到最终 pass，若一个有两个已核三分子义务，它能取得更高闭合度。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-1f1d9d38b4729af0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 本地为什么使用有理数而且拒绝循环？ 均匀子权重可以精确表示为分数；DAG 有序递推避免循环依赖把未证明目标循环支持成分数。 三条等权义务完成两条，分数精确为 2/3；若 A 依赖 A，应报非法图。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/harness-and-self-improvement/">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-2a96da6b6b5eea45">本地为什么使用有理数而且拒绝循环？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>均匀子权重可以精确表示为分数；DAG 有序递推避免循环依赖把未证明目标循环支持成分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三条等权义务完成两条，分数精确为 2/3；若 A 依赖 A，应报非法图。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-2a96da6b6b5eea45">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:skill-state" data-paper-title="SKILL.state: Scalable Long-Horizon Agent Skills" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="SKILL.state: Scalable Long-Horizon Agent Skills Agent Google 2026-08-26 普通Agent把旧观察、动作和推理反复塞回下一轮。SKILL.state把可持续的信息投影到当前执行状态，每步只传技能说明、状态和最新观察；不是在完整对话外再加一个状态块。模型生成结构化patch和动作，运行时验证后提交，瞬时推理不保留。定义性流程见§3与算法1。 成本过高，不复现（审查 DONE）；actor与执行器由调用方注入，本地诊断只做公开计数事件和惰性动作回调；运行时实际执行递归合并、null删除、schema拒绝、原状态保留及有界重试。传入actor的是只含三种公共信息的不可变字符串视图，不包含gold、grader、旧回答或旧观察。actor与执行器由调用方注入，本地诊断只做公开计数事件和惰性动作回调；不是语言模型。  Agent运行时 显式执行状态与上下文控制 Agent 记忆与技能：让经验可取回、可失效 为什么长任务的“当前进度”不能只依赖模型从全部聊天中自行回忆？ 历史会增长且充满试错，接续执行需要明确已完成事项、仍未满足要求与关键资源。SKILL.state 关注把这些持续信息作为受约束执行状态维护，让新动作依据当前事实，而不是每轮重新推断全部历史；状态能否充分表达任务是关键前提。 例如修改三个文件后还剩一个失败测试，下一轮应明确这个待办，不能只从几十轮聊天里猜哪些步骤真正完成。 2026-10-27">

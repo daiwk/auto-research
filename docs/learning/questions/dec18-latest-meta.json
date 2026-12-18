@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:artrl-online": {
+      "questions": [
+        {
+          "id": "why-mixed",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何全过组也会成为任务难度调整的信号？",
+          "answer": "组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。",
+          "example": "四次尝试全奖励 1，均值也是 1；减均值为零。"
+        },
+        {
+          "id": "stale-signal",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么过期任务的失败信号不能触发下一次改写？",
+          "answer": "它测量的是已经被替换的任务版本，当前策略可能已适应新版。只选择当前版本新观测。",
+          "example": "r0 的失败到达时 r1 已上线，应关闭 r0 信号，等待 r1 的组。"
+        },
+        {
+          "id": "t1-task-loop",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "ArtRL 与 T1 对终端 RL 环境的角色有何不同？",
+          "answer": "T1 主要组织真实终端执行与策略学习；ArtRL 在相同策略更新旁更换无混合梯度的任务版本，形成环境侧反馈。",
+          "example": "一个任务在 RL 后变成全过，ArtRL 会考虑变难；固定任务训练仍可继续采样它。"
+        },
+        {
+          "id": "admit-negative-control",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么参考解通过还需要空工作区失败？",
+          "answer": "只有正例通过可能来自 verifier 过松。空工作区作为负控，必须不能不做任务就过。",
+          "example": "检测输出文件时，如果空目录也被判通过，即使参考解通过也应拒绝该改写。"
+        }
+      ]
+    },
+    "agent-research:proofevolve": {
+      "questions": [
+        {
+          "id": "and-or-state",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么要同时表达 AND 边与 OR 选择？",
+          "answer": "一次证明分解的全部子义务需要成立，同一目标可以有几种不同分解。AND 取合取子图，OR 保留替代路径。",
+          "example": "证明 A 且 B 的一条边要两个都关上；另有直接 Lean tactic 的有效边时可走替代路径。"
+        },
+        {
+          "id": "counterfactual-gain",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为何调度时重算根闭合度而非只数未证叶？",
+          "answer": "一个子目标可能只出现在弱替代边，也可能影响多个共享子图。反事实关闭后重算根值才反映结构增益。",
+          "example": "根的一条边得 2/3，另一未证单叶当前得 0；后者闭合反而能立即使根得 1。"
+        },
+        {
+          "id": "alphaevolve-proof",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 AlphaEvolve 的候选程序分数相比，闭合度为何适合部分证明？",
+          "answer": "它依赖 kernel 已核边和子义务，不需要完整证明就能区分进度。AlphaEvolve 的程序评分来自任务执行评价。",
+          "example": "两个未证定理都未得到最终 pass，若一个有两个已核三分子义务，它能取得更高闭合度。"
+        },
+        {
+          "id": "rational-closure",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "本地为什么使用有理数而且拒绝循环？",
+          "answer": "均匀子权重可以精确表示为分数；DAG 有序递推避免循环依赖把未证明目标循环支持成分数。",
+          "example": "三条等权义务完成两条，分数精确为 2/3；若 A 依赖 A，应报非法图。"
+        }
+      ]
+    },
+    "multimodal-models:deformer": {
+      "questions": [
+        {
+          "id": "absent-slots",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何十二槽体系中不在场的乐器也是训练信号？",
+          "answer": "它们没有该轨参考音频，却有应当接近零的输出能量；错误残差容易倒进稀少音轨。",
+          "example": "吉他与鼓组成的曲目不含 sitar，若 sitar 槽有大量能量便产生泄漏惩罚。"
+        },
+        {
+          "id": "remix-additive-order",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "重混项与加性潜表示项怎样区分？",
+          "answer": "重混加各个已解码在场音轨，加性项先相加潜变量，再把总和交给每个在场解码器并平均。",
+          "example": "两轨 z1、z2 时，加性项平均 Dec1(z1+z2) 和 Dec2(z1+z2)。"
+        },
+        {
+          "id": "gslm2-stream-axis",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 GSLM2 的多流建模相比，mask 沿哪个轴？",
+          "answer": "GSLM2 的变化 mask 沿时间点和表示流，DeFormer 的在场 mask 沿音轨槽。",
+          "example": "另一个语音流变化可保留时刻；音乐里没有钢琴则整个钢琴槽不参加重混。"
+        },
+        {
+          "id": "mel-ratio-unit",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "空轨惩罚如何避免总混音响度不同改变尺度？",
+          "answer": "用空轨 mel 功率的均值除以混音 mel 功率均值，再按空槽平均与权重缩放。",
+          "example": "两个空槽分别为混音的 0.2 与 0.6、权重 1，损失为 0.4。"
+        }
+      ]
+    }
+  }
+}

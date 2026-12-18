@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "caption": "Ungated personalization, the relevance-affinity regions, and gated personalization.",
+  "source_url": "https://arxiv.org/pdf/2612.26242v1#page=2",
+  "source_pdf_sha256": "13ebf1e60e817aa907235aa5b9de22d1a5795fa4bea9092cf0eaa6367edb2a0a",
+  "source_sha256": "13ebf1e60e817aa907235aa5b9de22d1a5795fa4bea9092cf0eaa6367edb2a0a",
+  "page_1_based": 2,
+  "bbox_pdf_points": [
+    132,
+    109,
+    482,
+    253
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "8f602fc57cc51e1fba29fa8eab98faf5379a416b4cf8139b3d2004e6a4566e22",
+  "width": 911,
+  "height": 375
+}

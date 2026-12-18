@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "proposals": [
+    {
+      "paper": "recommendation:apple-music-gated",
+      "target_card": "recommendation/retrieval-matching",
+      "source_revisions": {
+        "recommendation:apple-music-gated": "d7c9e3690904f509547661b93cc4f1129edca948ac809904b780de382542484b",
+        "recommendation:elise": "ec459cd30a83a0ac510efa5d748d80951ba3ead30f7437468004533ddd3c4865"
+      },
+      "english_source_revisions": {
+        "recommendation:apple-music-gated": "51ddffe03a9e5ca2a2217167a41bd6e33ddca645a6d465019ad32b3e3be483f0",
+        "recommendation:elise": "79e4d42e2e7223876bd144f537412b410268b61e43bcf2001526fb96f83b6fea"
+      },
+      "comparison": {
+        "position": "Apple Music 在已存在基础相关性的候选上施加品味与历史匹配门控。",
+        "tradeoff": "ELISE 的候选补全与分数校准影响可召回范围；新门控影响个人化重排可以超越基础相关性的幅度。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "个性化增量的相关性约束",
+        "body": "相同 embeddings 可以产生候选相似性或用户品味相似性。门控把后者乘以查询条件，避免用历史证明当前意图。ELISE 的分位数匹配与门控分别约束召回分数和个性化增量。",
+        "papers": [
+          "recommendation:apple-music-gated",
+          "recommendation:elise"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-apple-music-gated",
+        "question": "为什么历史很长也可能不应增加某一候选分数？",
+        "answer": "若文本匹配低于相关性门槛，公式把整个个性化分量乘零。历史次数的饱和发生在门控内部。",
+        "example": "候选 A 曾被反复播放，但用户这次搜索完全不同风格，A 的词匹配不足时基础排序不变。",
+        "papers": [
+          "recommendation:apple-music-gated",
+          "recommendation:elise"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:apple-music-gated",
+          "recommendation:elise"
+        ],
+        "summary": "增加 Apple Music 的四区相关性门控，与语义召回尺度校准并列。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Apple Music gates taste and historical match on candidates with existing base relevance.",
+          "tradeoff": "ELISE candidate augmentation and scale calibration affect retrieval coverage; the new gate controls how much personal reranking can alter base relevance."
+        },
+        "analysis": {
+          "title": "Relevance constraints on personalized increments",
+          "body": "The same embeddings can produce candidate relevance or user-taste affinity. A query-conditioned multiplier limits the latter, so history alone does not define current intent. ELISE quantile calibration and personalization gating control different parts of the pipeline."
+        },
+        "question": {
+          "question": "Why can a long history still justify zero boost for a particular candidate?",
+          "answer": "Below the relevance floor the entire personalization component is multiplied by zero. Play-count saturation is inside the gate.",
+          "example": "Candidate A was played repeatedly, but for a new unrelated query its insufficient lexical match leaves the base score unchanged."
+        },
+        "update": "Add the four-region Apple Music gate alongside semantic-retrieval score calibration."
+      }
+    },
+    {
+      "paper": "recommendation:cave-value",
+      "target_card": "recommendation/slates-business-value",
+      "source_revisions": {
+        "recommendation:cave-value": "63a0c887d345d531388b9e20e45b219cb3d82a384860c49c542d8c10c8232592",
+        "recommendation:ltv-video-ranking": "d229a8cf428bdcae6a19e602659e23f43088aca7fa7eb7930196ac737e152779"
+      },
+      "english_source_revisions": {
+        "recommendation:cave-value": "2356c41eba7e9191ebd13592fdc83f2fd2afe71c50ad7b0983d6a4c5a5876741",
+        "recommendation:ltv-video-ranking": "c98af068477f3f4c723a9d832638d6fd8e0202f52eb5f377627a0d162044746e"
+      },
+      "comparison": {
+        "position": "CaVE 把共同转化概率和条件增量收入拆开，另训练部署效用头保护覆盖。",
+        "tradeoff": "长期视频排序强调会话与跨日价值归因；CaVE 重点是不同类型共享槽位时的可比概率与价值放置。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "价值乘数、覆盖与训练目标",
+        "body": "同一个外部条件价值可在推理乘概率，也可作为训练 listwise gain。前者支持快速目标替换，但高价值候选可能主导曝光；后者的覆盖要由训练与线上对照共同检验。会话归因论文定义价值的时间分配，不能把归因量与 CaVE 条件值混为同一参数。",
+        "papers": [
+          "recommendation:cave-value",
+          "recommendation:ltv-video-ranking"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-cave-value",
+        "question": "为什么部署的 CaVE-V 不应再乘一次条件价值？",
+        "answer": "其效用头训练中的 listwise gain 已经被价值加权。服务再乘可能重复施加目标并改变曝光构成。",
+        "example": "两个效用分 0.7/0.4 已经携带价值训练结果；若再次乘 1/5 会改变排序而并非同一模型的原部署规则。",
+        "papers": [
+          "recommendation:cave-value",
+          "recommendation:ltv-video-ranking"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:cave-value",
+          "recommendation:ltv-video-ranking"
+        ],
+        "summary": "加入异构转化的共同概率、候选条件 gate 与价值双放置方式。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CaVE factorizes common-event probability and conditional incremental revenue, with a separately trained utility head for deployed coverage.",
+          "tradeoff": "Long-term video ranking emphasizes session and cross-day attribution; CaVE emphasizes comparable probabilities and placement of value in a shared heterogeneous slate."
+        },
+        "analysis": {
+          "title": "Value multipliers, coverage and training objectives",
+          "body": "The same conditional value can multiply probabilities at inference or shape training gains. The former enables quick retargeting but high-value candidates may dominate exposure; the latter needs coverage checks in training and production. Session attribution defines a time-distributed value, distinct from CaVE's conditional term."
+        },
+        "question": {
+          "question": "Why should deployed CaVE-V avoid another conditional-value multiplier?",
+          "answer": "Its utility head already incorporates value through weighted listwise gains. Multiplying again can double-count that objective and alter exposure.",
+          "example": "Utility scores 0.7/0.4 already reflect value-weighted training. Multiplication by 1/5 changes the ranking from the deployed rule."
+        },
+        "update": "Add comparable event probabilities, candidate-conditioned gates and the two value-placement modes."
+      }
+    },
+    {
+      "paper": "recommendation:toposid",
+      "target_card": "recommendation/content-semantic-ids",
+      "source_revisions": {
+        "recommendation:toposid": "57a36f7523b07d2fd6709b0089c497ca5b6c4cba5388bb036a547c3e19625d23",
+        "recommendation:sid-topology": "9b65aff140fc3923c77886367d80da5ac3c882fbe7e1a3abcc139e18da793e13"
+      },
+      "english_source_revisions": {
+        "recommendation:toposid": "ee9b19ccd627df16ce5bae099d04932087bc8021dfbbc5ec5292891d625c645a",
+        "recommendation:sid-topology": "92caf218d6f1b382a06603cb1c5b338e85a92a3db298fd8d6d831c61f402b1c7"
+      },
+      "comparison": {
+        "position": "TopoSID 用交互图与属性图的纯阶相似监督 SID 码本拼接表示。",
+        "tradeoff": "SID Map 保护离散路径更新的稳定性；TopoSID 训练图关系相似，但动态插入仍需额外稳定性证据。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "量化空间的相似和持续更新",
+        "body": "纯阶 walk 重数聚合体现了 item 邻近信息，margin 允许有限误差。即便重新训练后的相似关系更合理，旧 ID 改动仍可能使解码器路径失效。两种方法分别检查空间关系与跨版本路径。",
+        "papers": [
+          "recommendation:toposid",
+          "recommendation:sid-topology"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-toposid",
+        "question": "纯阶图目标依赖训练交互时，能否把测试交互也加入图提升覆盖？",
+        "answer": "评估要用训练交互建图，验证与测试只用于独立评测。把测试交互加入图会让 SID 监督包含未来答案。",
+        "example": "某新用户只在测试集点击商品 X，这次点击不能用于训练用户–item 邻接边。",
+        "papers": [
+          "recommendation:toposid",
+          "recommendation:sid-topology"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:toposid",
+          "recommendation:sid-topology"
+        ],
+        "summary": "增加纯阶多重 walk 与 margin 对齐，对比旧映射稳定性。"
+      },
+      "english": {
+        "comparison": {
+          "position": "TopoSID supervises concatenated SID codebooks with pure-order interaction and attribute graph scores.",
+          "tradeoff": "SID Map protects stability of discrete paths during updates; TopoSID aligns graph relationships, while dynamic insertion needs its own stability evidence."
+        },
+        "analysis": {
+          "title": "Quantized-space similarity and continual updates",
+          "body": "Pure-order walk counts express item neighborhoods and a margin allows bounded error. Even improved similarity after retraining may change old IDs and invalidate decoder paths. The two methods examine representation relations and path stability across revisions."
+        },
+        "question": {
+          "question": "May test interactions be added to the graph to improve its coverage?",
+          "answer": "Build the graph from training interactions. Validation and test are independent evaluations; inserting test interactions transfers future targets into SID supervision.",
+          "example": "A user clicks item X only in the test split; that click must not form a training user-item edge."
+        },
+        "update": "Add pure-order multiset walks and margin alignment alongside existing SID mapping stability."
+      }
+    },
+    {
+      "paper": "recommendation:yuanbao-utility",
+      "target_card": "recommendation/retrieval-matching",
+      "source_revisions": {
+        "recommendation:yuanbao-utility": "4149df76341f92dfa111c2f174c64fcba805d5c977cbe839373713fc1193d298",
+        "recommendation:yuanbao-rubric": "f79f80548329a40d2bb20638f0df7929f1f9258ffd7ecdb5e03b3ea410abe7d1"
+      },
+      "english_source_revisions": {
+        "recommendation:yuanbao-utility": "7e303fb3ae5c4d0410f5446b8f2317b22725b6a4a32882e492831e01ed4d05e8",
+        "recommendation:yuanbao-rubric": "8be5c0c7bed7b60c165792d22a91e700b4e238cfe86200aa36741405f38a5039"
+      },
+      "comparison": {
+        "position": "新元宝论文明确交给下游 Agent 的证据集合效用，先资格判断再覆盖并集，最后冲突冗余扣分。",
+        "tradeoff": "旧 Yuanbao Rubric Alignment 本地重点是布尔奖励和双分支 GRPO，新稿显式文档年龄、权威、否决与逐子标准集合效用。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "从集合奖励到可审计的证据分量",
+        "body": "上一份论文已说明多文档共同覆盖正向标准与扣分触发；新稿把合格证据和 raw 匹配分开，允许消减重复与矛盾。两份管线的线上结果属于不同论文实验，能共用概念但不能混合数值。",
+        "papers": [
+          "recommendation:yuanbao-utility",
+          "recommendation:yuanbao-rubric"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-yuanbao-utility",
+        "question": "集合正向覆盖已达 1，还可能得到小于 1 的净效用吗？",
+        "answer": "可以。冲突与冗余按选中的原始证据计数，从覆盖中减去，再裁剪及检查必需条件。",
+        "example": "互补文档覆盖所有标准，再加入一条无新增证据的矛盾文档，覆盖仍为 1 但净效用下降。",
+        "papers": [
+          "recommendation:yuanbao-utility",
+          "recommendation:yuanbao-rubric"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:yuanbao-utility",
+          "recommendation:yuanbao-rubric"
+        ],
+        "summary": "在旧元宝对齐路线旁增加文档与集合的分解效用、证据合格与冗余分母。"
+      },
+      "english": {
+        "comparison": {
+          "position": "The new Yuanbao paper defines evidence-set utility for the answer agent: qualify, union coverage, then subtract conflicts and redundancy.",
+          "tradeoff": "The previous local Yuanbao Rubric Alignment focuses on Boolean rewards and dual-branch GRPO. The new paper specifies evidence age, authority, veto and per-subcriterion set utility."
+        },
+        "analysis": {
+          "title": "From set rewards to auditable evidence terms",
+          "body": "The previous paper already described collective coverage and negative-criterion deductions. The new one separates qualified evidence from raw matches and charges duplication and contradiction. Their online results belong to different experiments; the concepts can be related while the reported numbers remain distinct."
+        },
+        "question": {
+          "question": "Can a set with full positive coverage have net utility below one?",
+          "answer": "Yes. Conflicts and duplicate raw matches subtract from coverage, followed by clipping and the essential-criterion check.",
+          "example": "Complementary documents cover all criteria. Adding a contradictory document with no new evidence leaves coverage at one but reduces net utility."
+        },
+        "update": "Add explicit document/set utility, evidence qualification and redundancy counts beside the earlier Yuanbao alignment route."
+      }
+    }
+  ]
+}

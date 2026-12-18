@@ -208,7 +208,8 @@
         "agent-research:caplite",
         "agent-research:agent-kernel",
         "agent-research:cape",
-        "agent-research:compaction-authorization"
+        "agent-research:compaction-authorization",
+        "agent-research:fab-prover-verifier"
       ]
     },
     {
@@ -317,7 +318,8 @@
         "agent-research:apex-prompt",
         "agent-research:x-harness",
         "agent-research:mini-frontier-lab",
-        "agent-research:peer-governance"
+        "agent-research:peer-governance",
+        "agent-research:proofevolve"
       ]
     },
     {
@@ -398,7 +400,8 @@
         "agent-research:ooas",
         "agent-research:budgeted-submapl",
         "agent-research:oscp",
-        "agent-research:in-context-continual-learning"
+        "agent-research:in-context-continual-learning",
+        "agent-research:artrl-online"
       ]
     },
     {
@@ -477,7 +480,8 @@
         "agent-research:citation-antigravity",
         "agent-research:branchcert",
         "agent-research:rankcert",
-        "agent-research:crossirt"
+        "agent-research:crossirt",
+        "agent-research:creative-trace"
       ]
     }
   ]
