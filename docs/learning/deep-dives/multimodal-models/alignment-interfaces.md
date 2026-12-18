@@ -7,7 +7,7 @@ hide:
 
 # 多模态对齐到底对齐什么：向量、视觉接口还是证据依赖
 
-[多模态](../index.md) · 更新 2026-12-11 · 35 篇主题资料 / 21 篇重点对照
+[多模态](../index.md) · 更新 2026-12-18 · 36 篇主题资料 / 22 篇重点对照
 
 CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条件生成，CV-OPD训练证据依赖，UMRM给回答评分。它们的输出合同和监督对象不同，不是同一条从小到大的能力排行榜。
 
@@ -46,6 +46,7 @@ CLIP与EmbeddingGemma 2产出可比较向量，BLIP-2与LLaVA连接视觉到条�
 | [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md) · [原始来源](https://arxiv.org/abs/2601.04339v4)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、审查范围与代码映射、同主题比较与边界、完整实验与成本决定 | 离线RWR以视觉reward重加权BAGEL文本/图像目标，并学习image-start；本地只审固定v4，不执行训练。 | CV-OPD约束同前缀正负crop的分布关系，本篇依赖scalarreward区分自产样本。文本/图像分母不一致带来loss-scale混杂，reward高与证据归因正确不能互证。 |
 | [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../../multimodal-models/2305.14725-ameli/README.md) · [原始来源](https://arxiv.org/abs/2305.14725v3)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 检索后用属性NLI、视觉适配和开发集融合做细粒度实体消歧；只作文献审查。 | CLIP提供图文表示而非属性矛盾裁决；AMELI候选召回是后续消歧上界，Gold Attribute是oracle而非系统输入。 |
 | [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../../foundation-models/2612.11604-anycontrast/README.md) · [原始来源](https://arxiv.org/abs/2612.11604v1)<br>章节：核心公式、同主题比较与边界 | AnyContrast 在同一编码器上按任务监督候选排序。Omni-Embed-Mini 用稠密描述确定媒体在冻结文本几何里的目标。 | 教师蒸馏的核查依赖描述覆盖和教师表示。对比损失的核查依赖候选定义、屏蔽规则和比较任务。两种机制都需独立的跨模态评测才能判断迁移。 |
+| [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../../multimodal-models/2612.27220-deformer/README.md) · [原始来源](https://arxiv.org/abs/2612.27220v1)<br>章节：同主题比较与边界 | DeFormer 将连续音源潜表示拆为音轨槽，按在场状态读出重混和泄漏正则。 | GSLM2 的多流时间去重决定语言建模位置；DeFormer 聚合源槽决定音频重构与残差约束。 |
 
 </div>
 
@@ -158,6 +159,12 @@ CLIP把图文配对映射到共享表示，AMELI先利用这种表示取候选�
 Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述会移动目标位置。AnyContrast 的前向对比项在向量保持不变时仍随候选集合变化。固定向量改变候选可检验分母，固定候选更换教师描述可检验目标对齐。两种干预回答不同问题，需要各自的离线任务来验证收益。
 
 对照来源：[anycontrast](../../../foundation-models/2612.11604-anycontrast/README.md) · [omni-embed-mini](../../../foundation-models/2610.02148-omni-embed-mini/README.md)
+
+### 多流表示的轴和训练信号
+
+多流并不天然表示同种对象。语音中多流是同时对齐的离散单位，音乐中多轨是可重混的音源。把空轨处罚套在某语音层的重复单元上会改变含义，各自依据任务决定 mask 与分母。
+
+对照来源：[deformer](../../../multimodal-models/2612.27220-deformer/README.md) · [gslm2](../../../multimodal-models/2611.01143-gslm2/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -353,9 +360,23 @@ Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述�
 
     对照来源：[anycontrast](../../../foundation-models/2612.11604-anycontrast/README.md) · [omni-embed-mini](../../../foundation-models/2610.02148-omni-embed-mini/README.md)
 
+### 音乐中某轨暂时静音与该曲目不含该轨是同一状态吗？ {#cross-cross-dec18-deformer}
+
+??? note "展开答案与例子"
+
+    **答案：** 在场集合由样本标签决定，暂时静音的在场槽仍属重混和重建。空槽惩罚只作用于样本声明不含该轨的槽。
+
+    **教学例子：** 鼓在一秒休止且后面进入，仍在 P；完全无鼓的曲目可将鼓槽放进 A。
+
+    对照来源：[deformer](../../../multimodal-models/2612.27220-deformer/README.md) · [gslm2](../../../multimodal-models/2611.01143-gslm2/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 增加连续音源多轨的在场/空槽约束，对比离散语音多流。
+
+涉及：[deformer](../../../multimodal-models/2612.27220-deformer/README.md) · [gslm2](../../../multimodal-models/2611.01143-gslm2/README.md)
 
 **2026-12-11** · 加入 AnyContrast，比较任务候选分母与 Omni-Embed-Mini 的描述教师。固定向量前向和 CoSENT 已做 CPU L1 诊断，完整实验成本过高不复现。
 
@@ -425,7 +446,7 @@ Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述�
 
 覆盖 20 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 35 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 36 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -464,6 +485,7 @@ Omni-Embed-Mini 的余弦蒸馏把稠密描述嵌入作为目标，更换描述�
 - [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md)
 - [AMELI: Enhancing Multimodal Entity Linking with Fine-Grained Attributes](../../../multimodal-models/2305.14725-ameli/README.md)
 - [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](../../../foundation-models/2612.11604-anycontrast/README.md)
+- [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../../multimodal-models/2612.27220-deformer/README.md)
 
 </details>
 

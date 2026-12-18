@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "caption": "AIRA offline title generation, validation and cohort retrieval, followed by online selection.",
+  "source_url": "https://arxiv.org/pdf/2612.19625v1#page=3",
+  "source_pdf_sha256": "77fc77aa7a71b936a178a1d43241325985560203acb3073969f8c78535ac81d0",
+  "source_sha256": "77fc77aa7a71b936a178a1d43241325985560203acb3073969f8c78535ac81d0",
+  "page_1_based": 3,
+  "bbox_pdf_points": [
+    52,
+    54,
+    296,
+    192
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "d05562ba8c94b8169b6545e3d705b00fc4a9732cd0ca44c6fd7c6e0113d10e10",
+  "width": 635,
+  "height": 360
+}

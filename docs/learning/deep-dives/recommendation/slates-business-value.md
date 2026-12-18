@@ -7,7 +7,7 @@ hide:
 
 # 从列表边际价值到出价控制：策略权重与约束
 
-[搜广推](../index.md) · 更新 2026-12-08 · 42 篇主题资料 / 10 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 43 篇主题资料 / 11 篇重点对照
 
 CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。
 
@@ -35,6 +35,7 @@ CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计
 | [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../../recommendation-components/2611.35508-rem/README.md) · [原始来源](https://arxiv.org/abs/2611.35508v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 意图policy调节属性权重与两轴tier顺序，以个性化只打破最细joint tier平局；本地是显式tier的CPU计分/融合。 | 词典序不等于加权和，也没有CDM/SORT-Gen的前缀多样性/列表边际建模；本地不生成属性或意图policy。 |
 | [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../../recommendation-components/2612.01571-rada/README.md) · [原始来源](https://arxiv.org/abs/2612.01571v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | Eq7–20的guardrail、影子score、postbatch逐坐标AMSGrad与raw履约欠账数学核，不含完整traffic算法。 | Dual-Rerank从AR教师向NAR学生蒸馏顺序依赖与效用，学习排序器；RADA用外部候选预测调节周期约束的影子价格与欠账。排序蒸馏不提供周期履约控制，CPU对偶更新也不学习序列评分器，指标不互换。 |
 | [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](../../../recommendation-components/2612.04447-shopee-odt/README.md) · [原始来源](https://arxiv.org/abs/2612.04447v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | 深层减少未选候选的 K/V 投影，由候选查询共享已选项与稳定前缀。业务分数和可行性仍作用于候选决策。 | 相比 SORT-Gen 通过队列缩小评分集合，ODT 缩小的是注意力支持集合。前缀信息弱时可以回落到稳定上下文，仍需显式处理空上下文。 |
+| [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../../recommendation-components/2612.25649-cave-value/README.md) · [原始来源](https://arxiv.org/abs/2612.25649v1)<br>章节：同主题比较与边界 | CaVE 把共同转化概率和条件增量收入拆开，另训练部署效用头保护覆盖。 | 长期视频排序强调会话与跨日价值归因；CaVE 重点是不同类型共享槽位时的可比概率与价值放置。 |
 
 </div>
 
@@ -87,6 +88,12 @@ RADA把外部候选预测经guardrail转换为影子调分，并在batch后使�
 SORT-Gen 的有序回归和多目标队列决定如何估计列表边际收益并筛选需评分的候选。Shopee ODT 的深层设计保留每个剩余候选的查询，但不为它们生成候选 K/V；公式 8 在稳定前缀和已选项上重新归一化。若把队首掩码与 ODT 候选 K/V 掩码互换，会同时改变集合大小和可计算的上下文。Shopee 表 4 是完整业务系统在线实验，表 5 才是独立 PH 模型切换。两者与本地小张量误差分别对应不同证据。
 
 对照来源：[shopee-odt](../../../recommendation-components/2612.04447-shopee-odt/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
+
+### 价值乘数、覆盖与训练目标
+
+同一个外部条件价值可在推理乘概率，也可作为训练 listwise gain。前者支持快速目标替换，但高价值候选可能主导曝光；后者的覆盖要由训练与线上对照共同检验。会话归因论文定义价值的时间分配，不能把归因量与 CaVE 条件值混为同一参数。
+
+对照来源：[cave-value](../../../recommendation-components/2612.25649-cave-value/README.md) · [ltv-video-ranking](../../../reproductions/2602.17058-ltv-video-ranking/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -182,9 +189,23 @@ SORT-Gen 的有序回归和多目标队列决定如何估计列表边际收益�
 
     对照来源：[shopee-odt](../../../recommendation-components/2612.04447-shopee-odt/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
 
+### 为什么部署的 CaVE-V 不应再乘一次条件价值？ {#cross-cross-dec18-cave-value}
+
+??? note "展开答案与例子"
+
+    **答案：** 其效用头训练中的 listwise gain 已经被价值加权。服务再乘可能重复施加目标并改变曝光构成。
+
+    **教学例子：** 两个效用分 0.7/0.4 已经携带价值训练结果；若再次乘 1/5 会改变排序而并非同一模型的原部署规则。
+
+    对照来源：[cave-value](../../../recommendation-components/2612.25649-cave-value/README.md) · [ltv-video-ranking](../../../reproductions/2602.17058-ltv-video-ranking/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 加入异构转化的共同概率、候选条件 gate 与价值双放置方式。
+
+涉及：[cave-value](../../../recommendation-components/2612.25649-cave-value/README.md) · [ltv-video-ranking](../../../reproductions/2602.17058-ltv-video-ranking/README.md)
 
 **2026-12-08** · 新增 Shopee ODT，区分深层注意力支持、SORT-Gen 的候选搜索与业务可行性约束。保留整套 PDP A/B、独立 PH 模型切换和 CPU 诊断证据的各自边界。
 
@@ -214,7 +235,7 @@ SORT-Gen 的有序回归和多目标队列决定如何估计列表边际收益�
 
 覆盖 36 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 42 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 43 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -260,6 +281,7 @@ SORT-Gen 的有序回归和多目标队列决定如何估计列表边际收益�
 - [From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search](../../../recommendation-components/2611.35508-rem/README.md)
 - [RADA: Residual-Aware Dual Adaptation for Online Traffic Allocation in E-Commerce](../../../recommendation-components/2612.01571-rada/README.md)
 - [Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation](../../../recommendation-components/2612.04447-shopee-odt/README.md)
+- [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../../recommendation-components/2612.25649-cave-value/README.md)
 
 </details>
 

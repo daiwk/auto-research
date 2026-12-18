@@ -458,6 +458,11 @@
 - [SPADE: Spatiotemporal Preference Alignment and Diversity Enhancement for Local Search](../../recommendation-components/2611.04662-spade-local-search/README.md)：OA-BPE用业务价值加权token-pair计数，STAR以软门控编码时空位置，MARS-DPO对齐生产偏好，SDBS按父beam排序给予有界sigmoid奖励。本地只实现分词/解码算子；首beam自身零奖励不意味着任意参数下top1永不被其他beam超过。
 
 ## 2026-12
+- [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README.md)：实现新稿文档与集合效用 Eq. (1)–(9) 的确定性运算，沿用调用者提供的合格证据状态。
+- [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README.md)：按近期历史均值与给定基础相关性信号实现 Eq. (1)–(3) 的四区门控、发现项及历史匹配饱和。
+- [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../recommendation-components/2612.25649-cave-value/README.md)：实现标签 log1p 压缩、候选条件专家软混合和 CaVE-M/CaVE-V 两种推理计分的合同。
+- [TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation](../../recommendation-components/2612.20909-toposid/README.md)：对训练交互/属性图的多重 walk 端点先差后扩得到纯阶相似，拼接所选码本向量并执行 margin 回归。
+- [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../recommendation-components/2612.19625-aira-retail-ads/README.md)：实现外部胜率三轮停滞熔断与 Table 5 三种公开标题计分，保留库存随机实验条件及最终部署规则的披露限制。
 - [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../recommendation-components/2612.18101-cema/README.md)：按正例的同类型与 POI 排除规则选出四负例，然后按事件权重、独立分母和组数计算对比目标。
 - [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README.md)：按前五条扩展路径的去重检索并集、真实消费权重和字段护栏给奖励，组优势按有效轨迹求解，裁剪与 KL 只读扩展掩码。
 - [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../recommendation-components/2612.12974-gram-rr/README.md)：固定 v1 按请求排除全部点击的负例并集，逐保留商品计算对比对齐和无温度 RPA；作者生产 A/B 单列。

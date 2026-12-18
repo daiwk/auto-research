@@ -7,7 +7,7 @@ hide:
 
 # 召回覆盖从哪里来：用户表示、正例组织与负例难度
 
-[搜广推](../index.md) · 更新 2026-12-04 · 44 篇主题资料 / 12 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 46 篇主题资料 / 14 篇重点对照
 
 候选生成先决定后续排序能看见什么。YouTube DNN说明单用户向量如何进入近邻检索，Airbnb EBR把监督放回搜索—浏览—预订旅程，MIMA让同请求多正例分配给互补兴趣，MDCNS改变负例的难度与多视角监督。这四种改动分别作用于表示、标签、兴趣分工和梯度，不能用召回数变大统一解释。
 
@@ -37,6 +37,8 @@ hide:
 | [LARF: Learning-aligned Reasoning Framework for Search Relevance](../../../recommendation-components/2611.32125-larf/README.md) · [原始来源](https://arxiv.org/abs/2611.32125v1)<br>章节：核心公式、与已有方法的关系、论文离线与线上效果、结果、负控与边界 | 五维ordinal相关性奖励、同query文档PNR与terminal六digit margin，再以训练期生成监督辅助五分类head；本地仅CPU reward/目标及logit梯度，不构造CoT或运行网络。 | Yuanbao Rubric以query特定标准统一检索、排序与集合选择；LARF把训练信号落到单文档五维等级和terminal决策。PNR有序pair不等于跨文档rubric覆盖，dual-head联合目标也不是蒸馏组内最佳轨迹；线上链路和指标不能相加。 |
 | [OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding](../../../recommendation-components/2611.33653-onequery/README.md) · [原始来源](https://arxiv.org/abs/2611.33653v1)<br>章节：与已有方法的关系、结果、负控与边界 | 本地只执行Eq5–13的reward、优势和clipping算术。QT输入为显式tuple列表，不发明私有标注串的parser；无效schema直接拒绝，不猜造格式reward。空串对空串编辑相似度取1、sigma采用总体标准差、delta=1e-8是显式边界约定。没有语言模型、schema约束解码、部分标注补齐、SFT、GRPO参数训练、蒸馏或服务；gold只作为reward计算输入，不存在读取gold的Agent。 | LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈和terminal digit margin；OneQuery监督的是同一query的四个异构结构字段。OneQuery的QT reward是完整集合exact match，不能换成LARF的分级距离或文档间有序pair。LARF训练期生成head/服务分类head也不等于OneQuery的头部缓存/尾部蒸馏。两篇作者线上指标不可直接比较。 |
 | [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../../recommendation-components/2612.03806-real-labeling/README.md) · [原始来源](https://arxiv.org/abs/2612.03806v1)<br>章节：背景与主要改动、核心公式与选择合同、论文离线与线上效果、同主题比较与边界 | REAL把人工核查错误按行业与混淆格组织，诊断/聚类后生成规则patch，先排除单项退化再在固定validation选subset；低置信度替代label复核服务离线标注。 | 元宝用query-specificutilityrubric统一召回/排序标签与集合奖励；REAL优化grade规则版本，不执行元宝setreward/GRPO。生产新增标签和teacher更新蒸馏是整体干预，局部核不支持两系统能力比较。 |
+| [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../../recommendation-components/2612.26242-apple-music-gated/README.md) · [原始来源](https://arxiv.org/abs/2612.26242v1)<br>章节：同主题比较与边界 | Apple Music 在已存在基础相关性的候选上施加品味与历史匹配门控。 | ELISE 的候选补全与分数校准影响可召回范围；新门控影响个人化重排可以超越基础相关性的幅度。 |
+| [From Relevance to Utility: Yuanbao Search for LLM Agents](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [原始来源](https://arxiv.org/abs/2612.29115v1)<br>章节：同主题比较与边界 | 新元宝论文明确交给下游 Agent 的证据集合效用，先资格判断再覆盖并集，最后冲突冗余扣分。 | 旧 Yuanbao Rubric Alignment 本地重点是布尔奖励和双分支 GRPO，新稿显式文档年龄、权威、否决与逐子标准集合效用。 |
 
 </div>
 
@@ -101,6 +103,18 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 元宝rubric描述查询需要怎样的证据，正向标准可由多文档共同覆盖，负向标准由任一文档触发，并用于召回/排序与集合选择训练。REALrubric界定query–item四级相关性，错误模式触发行业规则修订；candidate由固定validation做singleton非退化过滤和subset选择。相似的术语不意味着REAL本地selector保留了元宝训练算法，也不意味着两篇线上收益来自同一机制。REAL下游只固定人工H而总数据增至11H，线上还经过teacher继续训练/蒸馏，必须保留整体干预和扩量混杂边界。
 
 对照来源：[real-labeling](../../../recommendation-components/2612.03806-real-labeling/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
+
+### 个性化增量的相关性约束
+
+相同 embeddings 可以产生候选相似性或用户品味相似性。门控把后者乘以查询条件，避免用历史证明当前意图。ELISE 的分位数匹配与门控分别约束召回分数和个性化增量。
+
+对照来源：[apple-music-gated](../../../recommendation-components/2612.26242-apple-music-gated/README.md) · [elise](../../../reproductions/2607.10239-elise/README.md)
+
+### 从集合奖励到可审计的证据分量
+
+上一份论文已说明多文档共同覆盖正向标准与扣分触发；新稿把合格证据和 raw 匹配分开，允许消减重复与矛盾。两份管线的线上结果属于不同论文实验，能共用概念但不能混合数值。
+
+对照来源：[yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -206,9 +220,37 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 
     对照来源：[real-labeling](../../../recommendation-components/2612.03806-real-labeling/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
 
+### 为什么历史很长也可能不应增加某一候选分数？ {#cross-cross-dec18-apple-music-gated}
+
+??? note "展开答案与例子"
+
+    **答案：** 若文本匹配低于相关性门槛，公式把整个个性化分量乘零。历史次数的饱和发生在门控内部。
+
+    **教学例子：** 候选 A 曾被反复播放，但用户这次搜索完全不同风格，A 的词匹配不足时基础排序不变。
+
+    对照来源：[apple-music-gated](../../../recommendation-components/2612.26242-apple-music-gated/README.md) · [elise](../../../reproductions/2607.10239-elise/README.md)
+
+### 集合正向覆盖已达 1，还可能得到小于 1 的净效用吗？ {#cross-cross-dec18-yuanbao-utility}
+
+??? note "展开答案与例子"
+
+    **答案：** 可以。冲突与冗余按选中的原始证据计数，从覆盖中减去，再裁剪及检查必需条件。
+
+    **教学例子：** 互补文档覆盖所有标准，再加入一条无新增证据的矛盾文档，覆盖仍为 1 但净效用下降。
+
+    对照来源：[yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 在旧元宝对齐路线旁增加文档与集合的分解效用、证据合格与冗余分母。
+
+涉及：[yuanbao-utility](../../../recommendation-components/2612.29115-yuanbao-utility/README.md) · [yuanbao-rubric](../../../recommendation-components/2611.22503-yuanbao-rubric/README.md)
+
+**2026-12-18** · 增加 Apple Music 的四区相关性门控，与语义召回尺度校准并列。
+
+涉及：[apple-music-gated](../../../recommendation-components/2612.26242-apple-music-gated/README.md) · [elise](../../../reproductions/2607.10239-elise/README.md)
 
 **2026-12-04** · 补入REAL固定v1、11天生产AB和L1外部验证簿记；区分行业grade规则修订与元宝utility训练奖励，保留扩量混杂和完整高成本DONE。
 
@@ -250,7 +292,7 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 
 覆盖 36 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 44 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 46 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -298,6 +340,8 @@ LARF把单文档相关性建成五维ordinal标签，并使用PNR、规则反馈
 - [LARF: Learning-aligned Reasoning Framework for Search Relevance](../../../recommendation-components/2611.32125-larf/README.md)
 - [OneQuery: Unified Sequence-to-Structure Generation for Multilingual E-commerce Query Understanding](../../../recommendation-components/2611.33653-onequery/README.md)
 - [REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance](../../../recommendation-components/2612.03806-real-labeling/README.md)
+- [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../../recommendation-components/2612.26242-apple-music-gated/README.md)
+- [From Relevance to Utility: Yuanbao Search for LLM Agents](../../../recommendation-components/2612.29115-yuanbao-utility/README.md)
 
 </details>
 

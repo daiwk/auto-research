@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "method": "yuanbao-utility",
+  "manifest_ref": "recommendation:yuanbao-utility",
+  "dataset": {
+    "id": "synthetic:dec18-yuanbao-utility-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:ec46cfcf6b2eb35571d515dee39a0738985ce4743a1cc0e327b3213e6e029463",
+    "public_capability_benchmark": false,
+    "source": "Seeded small tensors or explicit deterministic evaluator/control cases; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "essential_cap_blocks_authority": true,
+        "joint_union": true,
+        "raw_redundancy_and_conflict": true,
+        "freshness_half_life": true
+      },
+      "metrics": {
+        "essential_missing_utility": 0.25,
+        "complementary_set_utility": 1.0,
+        "contradiction_and_redundancy_utility": 0.75
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "essential_cap_blocks_authority": true,
+        "joint_union": true,
+        "raw_redundancy_and_conflict": true,
+        "freshness_half_life": true
+      },
+      "metrics": {
+        "essential_missing_utility": 0.25,
+        "complementary_set_utility": 1.0,
+        "contradiction_and_redundancy_utility": 0.75
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "essential_cap_blocks_authority": true,
+        "joint_union": true,
+        "raw_redundancy_and_conflict": true,
+        "freshness_half_life": true
+      },
+      "metrics": {
+        "essential_missing_utility": 0.25,
+        "complementary_set_utility": 1.0,
+        "contradiction_and_redundancy_utility": 0.75
+      },
+      "execution_device": "cpu",
+      "execution_accelerator": "CPU"
+    }
+  ],
+  "metrics": {
+    "complementary_set_utility": 1.0,
+    "contradiction_and_redundancy_utility": 0.75,
+    "essential_missing_utility": 0.25
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "evaluation_tier": "l1_mechanism",
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Operator/interface controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "ad1264b61128a96f10f494849b3a966c51f7d61b",
+    "accelerator": "CPU",
+    "artifact_path": "docs/recommendation-components/2612.29115-yuanbao-utility/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec18_latest_components.py": "22ead4cf8ec90c7a5c3f14a92722479dbc2bc6ea77429392184658ae97e34ac7",
+      "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+      "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+      "docs/research-audits/dec18-latest/preflight.json": "0ebb746ab312aba9ac23ef9b70ff67dcf3966fb897084ea1645e9977d1965758",
+      "src/auto_research/agent_research/creative_trace.py": "d6556dea8067f7fb0cfd73a104bcd12bfd6edaab156821e3aaae1a5774452eea",
+      "src/auto_research/reproductions/aira_retail_ads.py": "0e5dc583bdd63ee3422e1b67bbd3b9e7e91298adab6fd4acf1f1a316050794bb",
+      "src/auto_research/agent_research/artrl_online.py": "f19948ca68cf1ccad0f8a761d290bfb44e5cc57577e64d900fbcbe89c81be700",
+      "src/auto_research/agent_research/proofevolve_closure.py": "9d5eb6cfad826c67975960b6ccda092ee4f15f15cc70ab0243ba443f8b00ac0e",
+      "src/auto_research/multimodal_models/deformer_losses.py": "63b795778c793cb1a761570df96706ac7c939c74b27a89963f0bebaa48210d45",
+      "src/auto_research/reproductions/apple_music_gated.py": "68e55f48c94f50187a2e4948010c920189a6b2c4cd2e6f986f1c7367df1988f5",
+      "src/auto_research/reproductions/cave_value.py": "0e622029280271b727285c8349ae82b3026261e9917eea44961a9720c17ad9f0",
+      "src/auto_research/reproductions/toposid.py": "b794603a351cd847719c221ffa075fc7d8eb7c3e322832e3c9e252e32e110001",
+      "src/auto_research/reproductions/yuanbao_utility.py": "ec46cfcf6b2eb35571d515dee39a0738985ce4743a1cc0e327b3213e6e029463"
+    },
+    "dataset_fingerprint": "sha256:f2591f37db9a51252e6db7b343c75ba15f73f665af2b2f05949b975c81020637",
+    "raw_runner_artifact_sha256": "a644eba1172ddb9b97460763b4c170589f8836c98835b40fee9f03eee95dc01d"
+  }
+}

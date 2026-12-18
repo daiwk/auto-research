@@ -1,0 +1,264 @@
+{
+  "papers": {
+    "agent-research:creative-trace": {
+      "questions": [
+        {
+          "id": "mention-vs-advocacy",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "首次命名和首次论证为什么分成两题？",
+          "answer": "参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。",
+          "example": "A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。"
+        },
+        {
+          "id": "strict-set",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "找到三个相关轮次中的两个为什么核心集合题仍得零？",
+          "answer": "主指标要求整个集合相等；补充 set F1 可给部分信用，二者的聚合分开。",
+          "example": "标准为 {2,5,7}，预测 {2,7}，严格分 0；若另算集合 F1 则为 4/5。"
+        },
+        {
+          "id": "trace-vs-state-gap",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 CTXGAP 相比，这里的错误衡量单位有什么不同？",
+          "answer": "这里逐题识别观点来源和结局；CTXGAP 对同一任务的问题比较报告与执行视图下的信息恢复。",
+          "example": "两个 Agent 读同一短报告是 CTXGAP 式视图对照。给会议读者问同一个主意的首次提出者则是 CreativeTrace 题。"
+        },
+        {
+          "id": "typed-abstention",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "如何在本地评分中区分弃答和格式失败？",
+          "answer": "解析层把合法弃答转换为 ABSTAIN，把失败传为 None。只有标注也是弃答时前者才对；后者增加失败分母。",
+          "example": "缺少列表闭括号是格式失败；明确输出 NONE 且协议允许时可被解析成弃答标记。"
+        }
+      ]
+    },
+    "recommendation:aira-retail-ads": {
+      "questions": [
+        {
+          "id": "offline-catalog-online",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么 AIRA 先生产商品标题资产？",
+          "answer": "离线可反复生成、校验并按查询簇预计算候选，把在线精确查询的判别留在毫秒级路径。",
+          "example": "一个咖啡磨豆机先生成多种规格标题，查询到达后只对短名单重评分。"
+        },
+        {
+          "id": "three-misses",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "三轮盲评无提升后会发生什么？",
+          "answer": "原 incumbent 保留，熔断根据停滞记录要求一次结构性改写；新提示仍须独立盲评。",
+          "example": "胜率 0.60、0.59、0.60、0.58，后面三次均未提高，第三次触发改写。"
+        },
+        {
+          "id": "pg-vs-asset",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "和淘宝 PG 的提示特征协议比，AIRA 优化对象是什么？",
+          "answer": "PG 管理生成检索的特征与训练服务一致性；AIRA 用多角色反馈改离线生成提示，再验收标题资产。",
+          "example": "增加用户历史字段是 PG 配置问题；调整标题覆盖的商品卖点是 AIRA 提示改进。"
+        },
+        {
+          "id": "disclosed-arms",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么本地只计算三个公开计分臂？",
+          "answer": "Table 5 公开控制、相加和相乘公式，最终上线规则涉及未披露的池相对变换。给定预测概率可直接核对三种排序。",
+          "example": "pCTR 为 0.9/0.6，pLPE 为 0.1/0.8，控制选前项，而乘积 0.09/0.48 选后项。"
+        }
+      ]
+    },
+    "agent-research:fab-prover-verifier": {
+      "questions": [
+        {
+          "id": "nominal-denominator",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何全体准确率和故障子集都要看？",
+          "answer": "测试中正常 lot 多于故障 lot，正确回答 None 会抬高全体准确率；真正定位能力要观察故障子集。",
+          "example": "若 100 个 lot 中 90 个正常，一律说无故障已经有 90% 全体准确率，却定位不到故障。"
+        },
+        {
+          "id": "challenge-loop",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "Verifier 如何处理证据不足的假设？",
+          "answer": "它以原始数据重新运行独立统计检查，输出 Accept、Reject 或 Challenge，后者回传给 Prover 细化。",
+          "example": "假设指向流量控制器，但独立对照发现另一工序同样变化，可以要求补充区分两者的证据。"
+        },
+        {
+          "id": "critic-evidence",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "该方法与 CRITIC 的工具纠错有什么差别？",
+          "answer": "CRITIC 根据工具反馈改写已有答案；本论文的独立核对针对结构化根因假设，明确输出验收状态。",
+          "example": "网页工具发现数值错误可纠正答案；工艺核对还要判断哪个传感器支持假设。"
+        },
+        {
+          "id": "composite-gold",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "评测多变量故障时可以让 Agent 看注入标签吗？",
+          "answer": "不能。Agent 使用遥测，外部评分器在运行结束后才将复合工具或传感器标签精确匹配。",
+          "example": "CVD–CMP 联合故障要匹配组合标签，不能根据已知注入记录填回答。"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/agent-research:creative-trace/mention-vs-advocacy": {
+      "source_sha256": "34fd03b34dcd4c454dcaf63d7aac6f192241dbf14d46bb6c895d6d7274454997",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are first naming and first advocacy separate questions?",
+        "answer": "Someone may mention an idea casually and another participant may later argue for a feasible version. The two credits point to different turns.",
+        "example": "A mentions a rechargeable battery at turn 4 and B explains how it could work at turn 12. Both answers can be correct for their own questions."
+      }
+    },
+    "qa/agent-research:creative-trace/strict-set": {
+      "source_sha256": "3d2507293689b6498b48104ca8dc3235ae1dc3b071819835138573a0f9bb9637",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does finding two of three referenced turns score zero on a core set item?",
+        "answer": "The main metric requires exact set equality. Supplemental set F1 can award partial credit and is reported separately.",
+        "example": "The reference is {2,5,7} and the answer {2,7}. Exact accuracy is zero, while separate set F1 is 4/5."
+      }
+    },
+    "qa/agent-research:creative-trace/trace-vs-state-gap": {
+      "source_sha256": "0d52b2ab80a3a01fcdba1e665480c4145e8c4df33ae0b662f440ce76b9497201",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the error unit differ from CTXGAP?",
+        "answer": "CreativeTrace identifies idea origins and outcomes per item. CTXGAP compares information recovered from reporting and execution views of the same task.",
+        "example": "Two observers reading different views of a task report provide a CTXGAP-style contrast. Asking a meeting reader who first proposed an idea provides a CreativeTrace item."
+      }
+    },
+    "qa/agent-research:creative-trace/typed-abstention": {
+      "source_sha256": "1c219c36b7c5f5b66ed708b9e679e33dc0c6220424110b83be06aefa8efc36af",
+      "reviewed": true,
+      "fields": {
+        "question": "How does local scoring distinguish abstention and a malformed response?",
+        "answer": "The parser maps valid abstention to ABSTAIN and failure to None. Abstention is correct only when the reference also abstains. A malformed result increments the failure count.",
+        "example": "An unclosed list is malformed. An explicit permitted NONE can be parsed into the abstention sentinel."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/offline-catalog-online": {
+      "source_sha256": "4f16de58eabda07df1f06d32f58a50dee81569e30eed9d2de9f082a66f0f2598",
+      "reviewed": true,
+      "fields": {
+        "question": "Why preproduce title assets in AIRA?",
+        "answer": "Offline generation, verification and cohort shortlisting leave millisecond-scale exact-query discrimination online.",
+        "example": "A grinder can receive several specification-focused titles offline, then the live query rescores the shortlist."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/three-misses": {
+      "source_sha256": "06d8c72d0869d5506f9773d8519a1b51e324d169447c42ef7881c6bc4e7f46ba",
+      "reviewed": true,
+      "fields": {
+        "question": "What follows three blind evaluations without improvement?",
+        "answer": "The incumbent remains. The circuit breaker requests a structural rewrite informed by stagnation, and the new prompt still needs blind evaluation.",
+        "example": "Starting at 0.60, scores 0.59, 0.60 and 0.58 are three misses. The third requests a rewrite."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/pg-vs-asset": {
+      "source_sha256": "3a4fef1a3b6be5b80b520028cc4ce2a8ddc707f52983e6814070682e55f0a6dc",
+      "reviewed": true,
+      "fields": {
+        "question": "What does AIRA optimize compared with Taobao PG's feature-prompt protocol?",
+        "answer": "PG manages retrieval features and training-serving consistency. AIRA uses multi-role feedback to modify an offline generation prompt and validate title assets.",
+        "example": "Adding a user-history field is a PG configuration change; improving which product attributes titles cover is an AIRA prompt change."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/disclosed-arms": {
+      "source_sha256": "d64d1c5d44c1282ab99330845f37d0f0f1f7ca34256d5161ce17a649385249ee",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does local code calculate three disclosed scoring arms?",
+        "answer": "Table 5 defines the control, addition and multiplication; the deployed rule uses an undisclosed pool-relative transformation. Supplied probabilities allow direct checks of the three rankings.",
+        "example": "For pCTR 0.9/0.6 and pLPE 0.1/0.8 the control selects the first, while products 0.09/0.48 select the second."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/nominal-denominator": {
+      "source_sha256": "6ad1e04f81ee2140c8c175e928694834696fb2c2b869643f79962012aa03ee2d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why read both aggregate and faulty-subset accuracy?",
+        "answer": "Nominal lots outnumber faulty lots, so correct None responses raise aggregate accuracy. Fault localization requires examining the faulty subset.",
+        "example": "With 90 nominal lots out of 100, always saying no fault reaches 90% aggregate accuracy yet localizes no faults."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/challenge-loop": {
+      "source_sha256": "b2089fd14002f5840270b079cd5815f167ddc7c767fcb2dcc58618891203cdf5",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the verifier handle insufficient evidence?",
+        "answer": "It independently tests the original data and emits Accept, Reject or Challenge. Challenge returns to the prover for refinement.",
+        "example": "A controller hypothesis may also fit another process's change. The verifier can request evidence distinguishing them."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/critic-evidence": {
+      "source_sha256": "2d768a17c340ab3ac43c1d401b1242e559fb93af83dc49d9db288fb8d198f9f6",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from CRITIC tool-based correction?",
+        "answer": "CRITIC revises an answer after tool feedback. This workflow checks a structured cause hypothesis and records an acceptance state.",
+        "example": "A web tool may correct a number; a manufacturing check also has to establish which sensor supports the proposed cause."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/composite-gold": {
+      "source_sha256": "26ed843852aa8118c1c5c820a9eb14a7b423adf8ba9f06532f8cdd8947b806e3",
+      "reviewed": true,
+      "fields": {
+        "question": "May the agent inspect injected labels for multivariable faults?",
+        "answer": "The agent receives telemetry. Only the external evaluator matches composite tool or sensor labels after the run.",
+        "example": "A joint CVD–CMP failure requires the joint answer, without supplying the simulator's injection record to the agent."
+      }
+    }
+  }
+}

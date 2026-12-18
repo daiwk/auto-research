@@ -10,6 +10,11 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 召回与匹配 | [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README.md) | Tencent Inc.，2026-12-17 | 未发现官方代码 | `yuanbao-utility`：仅低成本组件，完整实验不复现 |
+| 搜索、召回与长期价值 | [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README.md) | Apple，2026-12-16 | 未发现官方代码 | `apple-music-gated`：仅低成本组件，完整实验不复现 |
+| 因果推断与长期价值 | [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../recommendation-components/2612.25649-cave-value/README.md) | Walmart Global Tech，2026-12-15 | 未发现官方代码 | `cave-value`：仅低成本组件，完整实验不复现 |
+| 语义标识与增量更新 | [TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation](../../recommendation-components/2612.20909-toposid/README.md) | Zhejiang University，2026-12-13 | 未发现官方代码 | `toposid`：仅低成本组件，完整实验不复现 |
+| 标题与展示内容优化 | [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../recommendation-components/2612.19625-aira-retail-ads/README.md) | Google，2026-12-12 | 未发现官方代码 | `aira-retail-ads`：仅低成本组件，完整实验不复现 |
 | multimodal-retrieval | [CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP](../../recommendation-components/2612.18101-cema/README.md) | AMAP, Alibaba Group，2026-12-11 | 未发现官方代码 | `cema`：仅低成本组件，完整实验不复现 |
 | generative-retrieval-reasoning | [One Model, Two Query Worlds: Unifying Keyword and Natural-Language Query Understanding at NetEase Cloud Music](../../recommendation-components/2612.16518-music-onemodel/README.md) | NetEase Cloud Music，2026-12-10 | 未发现官方代码 | `music-onemodel`：仅低成本组件，完整实验不复现 |
 | generative-retrieval-reasoning | [GRAM-RR: Generative Rationale Alignment for Multi-Intent Retrieval and Ranking in E-commerce Search](../../recommendation-components/2612.12974-gram-rr/README.md) | JD.COM，2026-12-08 | 未发现官方代码 | `gram-rr`：仅低成本组件，完整实验不复现 |

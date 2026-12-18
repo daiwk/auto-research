@@ -388,15 +388,16 @@
 - [EnvACE](../2608.06197-envace/README.md)（`envace`）：EnvACE 不另训 world model，而让同一个 agent policy 在真实 act 之间切换到 rehearsal role，自行预测下一 observation；训练时分别为 acting 与 rehearsal 轨迹计算 group-relative advantage，避免两种奖励尺度互相污染，测试时可用少量私有 rehearsal 扩展规划。
 - [State2State: Environment-Derived Mid-Training for LLM Agents](../2608.04934-state2state/README.md)（`state2state`）：**主题：环境派生中训练。** 从环境探索自动采样起点与目标状态，用规则化状态匹配做 verifier，形成无需人工任务与专家轨迹的可扩展 mid-training。
 
-### 在策略蒸馏与上下文探索
-
-- [Asymmetric On-Policy Distillation Learns In-Context Exploration](../2610.30105-asteroid/README.md)（`asteroid`）：部分可观测任务中，专家知道隐藏目标，因而总能直接成功；只模仿专家，学生看不到“失败后如何继续搜索”的上下文。ASTEROID 让**当前学生先探索**，再在同一个隐藏任务下收集专家的**完整成功轨迹**。
-
 ### Harness 与运行时策略
 
+- [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../2612.21970-artrl-online/README.md)（`artrl-online`）：固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。
 - [Evo2: Evolving the Evolver through Weight-Harness Co-Evolution](../../reproductions/2610.13025-evo2/README.md)（`evo2`）：固定任务 executor，共享 Proposer/Reflector 编辑 harness；树搜索与跨分支 crossover 的执行反馈反过来训练 evolver。EvoTIDE 恢复有效编辑轨迹，先 SFT，再交错更新两个角色。
 - [AutoSaddler: Automatic Harness Optimization with Durable Updates from Agent Execution Traces](../2608.23041-autosaddler/README.md)（`autosaddler`）：长任务中 prompt、tool configuration 和 middleware 的小错误会累积，而人工调 harness 成本高。AutoSaddler 把 harness 当代码：从 mini-batch 失败 trace 做深度诊断，生成有边界的结构化 patch，在同 batch 检查因果效果，再用 dev set 选更新并写入 EvoDAG，形成可持续版本。
 - [EvoHarness-RL: Learning Self-Evolving Runtime Harness for Long-Horizon LLM Agents](../2608.05446-evoharness-rl/README.md)（`evoharness-rl`）：**主题：Harness policy RL。** 把 Belief、Progress、Experience 暴露为策略可操作的外部状态；先 SFT 学会 harness action，再以成本感知 GRPO 学习何时读写和合并。
+
+### 在策略蒸馏与上下文探索
+
+- [Asymmetric On-Policy Distillation Learns In-Context Exploration](../2610.30105-asteroid/README.md)（`asteroid`）：部分可观测任务中，专家知道隐藏目标，因而总能直接成功；只模仿专家，学生看不到“失败后如何继续搜索”的上下文。ASTEROID 让**当前学生先探索**，再在同一个隐藏任务下收集专家的**完整成功轨迹**。
 
 ### 搜索、网页与多轮交互 RL
 
@@ -472,6 +473,7 @@
 ### 树搜索与自我改进
 
 - [Stellar Colosseum: A Many-Agent Harness for Long-Horizon Research in Mathematics and Theoretical Computer Science](../2609.15983-stellar-colosseum/README.md)（`stellar-colosseum`）：长证明失败不仅是单步推理不够好，还可能路线不成熟、子问题假设不匹配、跨节依赖循环，或把已被攻击的结论传下去。Colosseum先探索策略，经readiness gate确定路线能否支持稳定的证明结构，再分解为依赖DAG；独立节并行求解，局部失败重试，完整文档再全局核查，必要时重新探索。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](../2608.26334-proofevolve/README.md)（`proofevolve`）：单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。
 - [LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks](../2606.03303-leap-formal-math/README.md)（`leap-formal-math`）：能写出看似合理的数学论证，不代表一次就能生成Lean核通过的长证明。LEAP先直接尝试非形式论证→Lean代码→编译器反馈修订，失败后提出blueprint，再把lemma依赖写进持久AND–OR DAG。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [Superintelligent Retrieval Agent: The Next Frontier of Agentic Retrieval](../2605.06647-sira/README.md)（`sira`）：冻结 LLM 先生成相关证据可能使用、但原查询缺失的词汇，再用倒排索引中的文档频率过滤不存在或过于常见的词；原查询与验证后的扩展只执行一次加权 BM25。
 - [LATS](../2310.04406-lats/README.md)（`lats`）：ReAct 等方法通常沿单条轨迹行动，失败后缺少系统搜索。LATS 把 LM 同时作为 agent、value function 和 optimizer，嵌入 Monte Carlo Tree Search；环境执行提供外部 reward，失败轨迹生成 reflection，帮助后续搜索避开错误。
@@ -500,6 +502,7 @@
 
 ### 工具选择、反馈与程序执行
 
+- [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../2612.19555-fab-prover-verifier/README.md)（`fab-prover-verifier`）：芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts](../2611.17115-caplite/README.md)（`caplite`）：小模型既可能被提示注入欺骗，也可能生成本就错误的权限策略。CapLite把安全决策从模型生成物中移出：可信用户请求与工具schema决定权限，Planner在看到任何工具结果前提交写调用，之后模型只能从提取出的候选ID里绑定authority值，代码在真实副作用前再次校验。
 - [Learning to Program Retrievals: Composing Search Primitives via Reinforcement Learning](../2610.24854-rpl/README.md)（`rpl`）：固定检索pipeline把召回数量、融合和返回上下文绑在一起。RPL让策略生成短程序组合稀疏/稠密召回、RRF、去重和重排，只将显式打印的证据交回模型。
 - [SSR: Structural Signal Retriever for Scalable Agent Discovery in LLM-Orchestrated Multi-Agent Systems](../2610.21113-structural-signal-retriever/README.md)（`structural-signal-retriever`）：多 Agent 注册表扩大后，把全部 Agent Card 塞给 LLM 会增加输入和选择成本。SSR §III 不训练额外模型，而是从明确的能力字段提取可解释词法信号，以倒排表预先缩小候选池。
@@ -688,6 +691,7 @@
 ### 证据定位与科学评测
 
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../mini-frontier-lab/README.md)（`mini-frontier-lab`）：基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。
+- [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../2612.08376-creative-trace/README.md)（`creative-trace`）：多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。
 - [Checking Scientific Citations with Antigravity](../google-deepmind-20261130-citation-antigravity/README.md)（`citation-antigravity`）：书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。
 
 ### 安全与权限边界

@@ -7,7 +7,7 @@ hide:
 
 # 运行流程与自进化：改的是哪一层
 
-[Agent](index.md) / 356 个问题 · 89 篇论文
+[Agent](index.md) / 360 个问题 · 90 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">356 个问题 · 89 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">360 个问题 · 90 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:mini-frontier-lab" data-paper-title="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? Agent Meta FAIR 2026-12-06 基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。五阶段全链路依次传递 checkpoint 和笔记，检验上游训练决策如何影响后续阶段。另一条 meta-task 路径先产出训练框架，再把框架交给四个领域的下游任务。黄金配方用于校准门槛，受测 Agent 从公开任务目标和初始状态出发。报告 §2–3 完整基准实验成本过高，不复现（审查 DONE）。本地为 CPU L1 计分组件。输入是已批阅的标量结果，只执行前沿分数、pass@1 和 pass@2 的汇总。完整基准实验成本过高，不复现（审查 DONE）。GradedTask 为同任务同硬件的一组基线、前沿及两个计划试验。无有效提交表示为 None，仍计入分母。调用方负责提供隔离评分器的结果和对应硬件门槛。summarize_frontier 只做数值汇总，采用报告的达到或超过门槛定义。固定作者仓库 README 对其命令行描述另含一个标准差以内的规则，本组件沿用报告规则。基线与前沿相同、缺少一轮或输入非有限数会被拒绝。  harness-and-self-improvement rsi-bench mini-frontier-lab Agent 运行流程与自进化：改的是哪一层 为什么 Frontier score 0.8 仍然可能对应零达标率？ 前沿分数是从任务基线到前沿的进度，达标率则要求至少达到按任务和硬件校准的前沿。均有进展而无人过线时，两者可以如此分离。 教学例：越大越好，基线 10、前沿 20。两次都得 18 时，前沿分数是 0.8，pass@1 仍为 0。 2026-12-07">
@@ -3949,6 +3949,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>例如 test 看到报错可按已冻结规则恢复，但不能把隐藏正确路线写入 archive 后再说即时适配成功。</p>
 <p class="ar-learning-sources">依据：核心公式、本地复现、复现边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.25593">原论文</a> · <a href="../../../../agent-research/2608.25593-jit-agent/">实现解读</a> · <a href="#qa-7b9656fc577d1bd9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 为什么要同时表达 AND 边与 OR 选择？ 一次证明分解的全部子义务需要成立，同一目标可以有几种不同分解。AND 取合取子图，OR 保留替代路径。 证明 A 且 B 的一条边要两个都关上；另有直接 Lean tactic 的有效边时可走替代路径。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<span id="paper-agent-research-proofevolve-7c70211e" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-2a469022df66db7d">为什么要同时表达 AND 边与 OR 选择？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一次证明分解的全部子义务需要成立，同一目标可以有几种不同分解。AND 取合取子图，OR 保留替代路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>证明 A 且 B 的一条边要两个都关上；另有直接 Lean tactic 的有效边时可走替代路径。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-2a469022df66db7d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 为何调度时重算根闭合度而非只数未证叶？ 一个子目标可能只出现在弱替代边，也可能影响多个共享子图。反事实关闭后重算根值才反映结构增益。 根的一条边得 2/3，另一未证单叶当前得 0；后者闭合反而能立即使根得 1。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-66e6a5705aede84d">为何调度时重算根闭合度而非只数未证叶？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一个子目标可能只出现在弱替代边，也可能影响多个共享子图。反事实关闭后重算根值才反映结构增益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>根的一条边得 2/3，另一未证单叶当前得 0；后者闭合反而能立即使根得 1。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-66e6a5705aede84d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 与 AlphaEvolve 的候选程序分数相比，闭合度为何适合部分证明？ 它依赖 kernel 已核边和子义务，不需要完整证明就能区分进度。AlphaEvolve 的程序评分来自任务执行评价。 两个未证定理都未得到最终 pass，若一个有两个已核三分子义务，它能取得更高闭合度。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1f1d9d38b4729af0">与 AlphaEvolve 的候选程序分数相比，闭合度为何适合部分证明？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它依赖 kernel 已核边和子义务，不需要完整证明就能区分进度。AlphaEvolve 的程序评分来自任务执行评价。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个未证定理都未得到最终 pass，若一个有两个已核三分子义务，它能取得更高闭合度。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-1f1d9d38b4729af0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:proofevolve" data-paper-title="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving Agent University of Virginia / Meta AI 2026-08-26 单个完整证明的成功/失败无法给未闭合证明提供细粒度反馈。ProofEvolve 以 Lean kernel 接纳的 proof constructor 和子义务形成 AND-OR DAG。LLM 提议分解、修复和 schema 重组，archive 以结构描述符保存不同策略；已经闭合的子图可以抽象为跨题可复用 schema。 成本过高，不复现（审查 DONE）。CPU L1：外部已核 AND-OR DAG 的闭合度和反事实前沿增益。成本过高，不复现（审查 DONE）。verified_closure 接收已经过外部核验的有限声明图，空子集边表示闭合证明，完全没有边表示开放叶。拒绝未声明子状态、重复合取子项及循环；用 Fraction 精确均值，避免浮点数把很接近 1 的未闭合状态四舍五入成 1。frontier_gains 重算可达开放叶的反事实根增益。本地不生成 Lean 证明，也不访问作者的已证目标答案。  RSI 形式化数学 Agent Agent 运行流程与自进化：改的是哪一层 本地为什么使用有理数而且拒绝循环？ 均匀子权重可以精确表示为分数；DAG 有序递推避免循环依赖把未证明目标循环支持成分数。 三条等权义务完成两条，分数精确为 2/3；若 A 依赖 A，应报非法图。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 运行流程与自进化：改的是哪一层</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-2a96da6b6b5eea45">本地为什么使用有理数而且拒绝循环？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aproofevolve">ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia / Meta AI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>均匀子权重可以精确表示为分数；DAG 有序递推避免循环依赖把未证明目标循环支持成分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三条等权义务完成两条，分数精确为 2/3；若 A 依赖 A，应报非法图。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2608.26334v1">原论文</a> · <a href="../../../../agent-research/2608.26334-proofevolve/">实现解读</a> · <a href="#qa-2a96da6b6b5eea45">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:envharness" data-paper-title="EnvHarness: Awakening Static Worlds for Agent Learning" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/harness-and-self-improvement" data-search="EnvHarness: Awakening Static Worlds for Agent Learning Agent Washington University in St. Louis 2026-08-20 静态环境不能针对当前策略的弱点持续提供练习。EnvHarness 不从头生成世界或替换评分器，而是在固定环境的 reset/step/observe/evaluate 接口外加包装层：Stage 改初始可达状态；Contract 改允许动作、转换反馈和观察；Chain 延长任务。原成功判据仍由基础环境判断，串行链组合各自成功。EnvRigger 先观察策略轨迹，再 Diagnose、Write、Validate，针对失败提供脚手架，针对全成功任务增加难度。 完整商业模型、五 benchmark、环境设计、技能评测及 RL 矩阵成本过高，不复现（审查 DONE）。未实现 EnvRigger 的轨迹诊断／组件生成／fresh-rollout 验收、技能提取、策略、RL、桥接真实 Docker／浏览器／游戏环境、上游持久化与源码编译隔离。L1 CPU 环境控制组件，不是 EnvRigger 或 Agent 学习系统。本地只做 Stage／Contract／串行 Chain 的接口语义；外部环境与 verifier 必须真实且可信，toy transition 真值表不表示 Agent 成功率。  环境与Agent共同进化 可组合环境接口 Agent 运行流程与自进化：改的是哪一层 EnvHarness为什么修改环境交互，却要保留基础环境的verifier？ 目标是提供有针对性的练习，而不是让新生成的世界随意定义成功。Stage/Contract仍由基础环境判断任务是否完成；串行Chain合取两个原判据。保留接口委托不自动证明外部verifier可靠，仍需审计。 教学例：把杯子藏进抽屉增加寻找难度，不能把‘看到抽屉’改成‘成功放好杯子’的评分条件。 2026-11-13">

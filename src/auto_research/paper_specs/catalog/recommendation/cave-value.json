@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "cave-value",
+  "title": "CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions",
+  "paper_url": "https://arxiv.org/abs/2612.25649v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.25649v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.25649v1",
+  "detail_path": "recommendation-components/2612.25649-cave-value/README.md",
+  "first_author": "Keerthi Gopalakrishnan",
+  "first_author_affiliation": "Walmart Global Tech",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.25649v1#page=1",
+  "affiliation_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+  "organizations": [
+    "Walmart Global Tech"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-15",
+  "published_at": "2026-12-15T23:56:16Z",
+  "updated_at": "2026-12-15T23:56:16Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-17",
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No method-specific public author source located in the fixed manuscript or bounded repository search as of 2026-12-18.",
+  "topic": [
+    "因果推断与长期价值",
+    "多目标排序"
+  ],
+  "intake_class": "new_first_publication_and_announcement",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.cave_value.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/cave_value.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.cave_value import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出单张 A100/A30 或本地 Mac 预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.25649v1",
+    "basis": "§3–6: private heterogeneous conversion data, joint MMoE/listwise calibration and external 30-day incremental revenue estimates; unequal production traffic arms and multi-week experiment, exact run cost undisclosed.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or explicit estimate, not local full measurement",
+    "source_location": "§3–6",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "7bb707e6b19720e72e26521ec67f026a67f3c95b52b15728f3696dec49f1bd0e",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "63a0c887d345d531388b9e20e45b219cb3d82a384860c49c542d8c10c8232592",
+  "english_readme_sha256": "2356c41eba7e9191ebd13592fdc83f2fd2afe71c50ad7b0983d6a4c5a5876741",
+  "summary": "实现标签 log1p 压缩、候选条件专家软混合和 CaVE-M/CaVE-V 两种推理计分的合同。",
+  "fidelity_note": "`normalize_labels` transforms supplied labels with their individual ceilings. `item_conditioned_mixture` softmaxes candidate-by-expert logits and mixes supplied expert outputs. `scoring_modes` receives probabilities, external conditional incremental CLTR estimates and learned utilities and returns pV or u. It does not fit the ranking/focal objectives, calibration heads, experts or causal value pipeline.",
+  "fixed_html_sha256": "c18c4a8aff02f1258d4bc3ed89bebf091c9cdb6651845ba65e062a20a25128c9",
+  "online_ab": [
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Incremental 30-day CLTR",
+      "lift_percent": 0.48,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    },
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Click-through per user",
+      "lift_percent": 16.0,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    },
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Multi-type converters",
+      "lift_percent": 0.3,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    },
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Conversion 1",
+      "lift_percent": 2.7,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    },
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Conversion 2",
+      "lift_percent": 1.2,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    },
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Conversion 3",
+      "lift_percent": -0.6,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    },
+    {
+      "product": "Walmart e-commerce conversion ranking",
+      "metric": "Conversion 4 (nonsignificant)",
+      "lift_percent": 0.4,
+      "p_value": null,
+      "source_location": "Section 6, Table 3",
+      "source_url": "https://arxiv.org/html/2612.25649v1#S6",
+      "traffic": "Multi-week production A/B of CaVE-V and incumbent conversion-optimized ranker. Unequal control/treatment traffic, allocation and absolute counts withheld. Table marks Conversion 4 nonsignificant; other listed lifts significant. CaVE-M stress tests are offline."
+    }
+  ],
+  "browse_topic": [
+    "训练目标与决策优化",
+    "因果推断与长期价值"
+  ],
+  "browse_company": "Walmart Global Tech"
+}

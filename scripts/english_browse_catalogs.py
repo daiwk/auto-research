@@ -451,6 +451,7 @@ Serving 与研究基础设施 = Serving and research infrastructure
 代码、视频与动作联合生成 = Joint code, video, and action generation
 低资源语音翻译评测 = Low-resource speech translation evaluation
 多流语音单元与打分 = Multi-stream speech units and scoring
+音乐音源分离 = Music source separation
 多模态奖励门控与跨轮校准 = Multimodal reward gating and cross-run calibration
 偏好建模与监督 = Preference modeling and supervision
 其他 = Other

@@ -7,7 +7,7 @@ hide:
 
 # 语义表征、用户知识与冷启动
 
-[搜广推](index.md) / 244 个问题 · 61 篇论文
+[搜广推](index.md) / 248 个问题 · 62 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">248 个问题 · 62 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 只有 item 向量重建准确仍可能对推荐不利吗？ 重建是单 item 目标，共同行为与属性关系的相对距离未必保留在离散 ID 中。TopoSID 为成对相似提供显式监督。 两件常被一起购买的商品各自重建误差都小，却可能获得很远的 SID 表示。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<span id="paper-recommendation-toposid-2db48128" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0dc944520696e7a2">只有 item 向量重建准确仍可能对推荐不利吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>重建是单 item 目标，共同行为与属性关系的相对距离未必保留在离散 ID 中。TopoSID 为成对相似提供显式监督。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两件常被一起购买的商品各自重建误差都小，却可能获得很远的 SID 表示。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-0dc944520696e7a2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 纯阶相似为何使用多重集合差？ 两侧共有的低阶 walk 端点会在更深展开再次重合。按 occurrence 减去共享重数后再扩展可减少重复计数。 x 从两个路径到 u、y 从一个路径到 u，差中保留 x 的一个 u occurrence，而不是删掉全部 u。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c6e936836c1ae99b">纯阶相似为何使用多重集合差？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两侧共有的低阶 walk 端点会在更深展开再次重合。按 occurrence 减去共享重数后再扩展可减少重复计数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>x 从两个路径到 u、y 从一个路径到 u，差中保留 x 的一个 u occurrence，而不是删掉全部 u。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-c6e936836c1ae99b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 与 SID Map 的拓扑保持相比，本方法改变哪部分？ SID Map 重点稳定旧离散路径及新 item 插入；TopoSID 优化不同 item 的量化表示相似关系。 老商品的 ID 不改仍可保持更新稳定，但需另测与邻近商品的表示相似是否反映行为图。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b56e5d53e9eaec0c">与 SID Map 的拓扑保持相比，本方法改变哪部分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>SID Map 重点稳定旧离散路径及新 item 插入；TopoSID 优化不同 item 的量化表示相似关系。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>老商品的 ID 不改仍可保持更新稳定，但需另测与邻近商品的表示相似是否反映行为图。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-b56e5d53e9eaec0c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:toposid" data-paper-title="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation 搜广推与 LLM 应用 Zhejiang University 2026-12-13 生成式推荐先把 item 映射为离散 SID，再预测这些符号的序列。单点重建训练忽略 item 间协同行为和属性图关系。TopoSID 分别创建用户–item 交互图和 item–属性图，计算纯阶 walk 端点相似，并把相似监督伸入 SID codebook 的组合空间。 成本过高，不复现（审查 DONE）。CPU L1：多重集合 walk 计数、纯阶相似、所选 codebook 向量余弦与 margin 损失。成本过高，不复现（审查 DONE）。pure_order_similarities 对给定无向简单图用整数 Counter 保留重数，先差后扩，若任一纯阶端点集合为空则局部约定该阶相似为零。topology_score 汇总显式权重，sid_cosine 接收已经选定的层向量拼接计算，alignment_loss 在样本对上计算 margin 平方。图训练数据分割、tokenizer 训练和实际推荐推理由外部实现负责。  语义标识与增量更新 图拓扑对齐 搜广推 语义表征、用户知识与冷启动 什么时候 margin 回归对一对 item 为零？ 拓扑目标与 SID 余弦的绝对差小于等于 epsilon 时损失为零；否则平方惩罚超出部分。 目标 0.4、余弦 0.47、epsilon 0.1，差 0.07，因此无该对惩罚。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-44ce68d4130b0de5">什么时候 margin 回归对一对 item 为零？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Atoposid">TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Zhejiang University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>拓扑目标与 SID 余弦的绝对差小于等于 epsilon 时损失为零；否则平方惩罚超出部分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标 0.4、余弦 0.47、epsilon 0.1，差 0.07，因此无该对惩罚。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.20909v1">原论文</a> · <a href="../../../../recommendation-components/2612.20909-toposid/">实现解读</a> · <a href="#qa-44ce68d4130b0de5">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cema" data-paper-title="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/content-semantic-ids" data-search="CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP 搜广推与 LLM 应用 AMAP, Alibaba Group 2026-12-11 高德首页既可从读过的笔记出发召回相关笔记，也可从去过的兴趣点（POI）出发召回体验内容。CEMA 第一阶段用六项生成任务联结笔记、POI 与辅助商品。第二阶段用同一用户会话里的后续笔记点击、商品点击或导航构造行为正对。线上系统按触发 ID 读每日更新的邻居表，再参与既有多通道排序。 完整模型训练和生产实验成本过高，不复现（审查 DONE）。本地 CPU L1 在给定目录与向量上抽取结构化负例、计算行为加权 InfoNCE。完整模型训练和生产实验成本过高，不复现（审查 DONE）。sample_negatives 接收调用方提供的正例元数据、锚点及已关联 POI、唯一目录 ID 和随机数生成器。对 eligible 目录内实体不放回抽样。困难池不足时从剩余合格实体补齐；全池少于四个时显式拒绝。alignment_loss 接收归一化后的锚点和按正例在前组织的五个向量，使用给定事件指定权重。由调用方负责挑选会话正对、编码内容和配置上下游索引。  multimodal-retrieval behavioral-contrastive-learning 搜广推 语义表征、用户知识与冷启动 笔记和 POI 为什么要共享表示空间？ 用户可能由读过的笔记或访问的地点触发发现。共同表示让两种触发都能召回体验笔记。 用户读过一篇露营笔记和到过一个公园，两条触发可各自找到不同店家的露营体验。 2026-12-14">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 语义表征、用户知识与冷启动</a></p>
 <span id="paper-recommendation-cema-bca15ea6" class="ar-learning-paper-anchor"></span>

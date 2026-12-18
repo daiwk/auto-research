@@ -7,7 +7,7 @@ hide:
 
 # 列表与业务控制：重排、出价和长期价值
 
-[搜广推](index.md) / 168 个问题 · 42 篇论文
+[搜广推](index.md) / 172 个问题 · 43 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">168 个问题 · 42 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">172 个问题 · 43 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 为什么原始二值、计数和连续金额标签需要可比较事件？ 标签尺度和差值分散程度不同，直接比较 raw score 会让富标签类型支配共享学习；共同事件提供概率意义相同的目标。 购买次数可能为 0/1/8，激活动作只有 0/1；是否发生转化可作为共同事件。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-cave-value-c65fee4b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-0ccb5fd6de8b2f69">为什么原始二值、计数和连续金额标签需要可比较事件？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>标签尺度和差值分散程度不同，直接比较 raw score 会让富标签类型支配共享学习；共同事件提供概率意义相同的目标。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>购买次数可能为 0/1/8，激活动作只有 0/1；是否发生转化可作为共同事件。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-0ccb5fd6de8b2f69">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 CaVE-M 与 CaVE-V 的价值何时进入？ M 在推理把校准概率乘条件价值；V 在效用头训练时以价值加权 gain，推理直接使用 u。 同一 V 改倍数时 M 可改排名；V 要变目标通常需重新估计或训练效用头。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-94054cd400a6fe50">CaVE-M 与 CaVE-V 的价值何时进入？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>M 在推理把校准概率乘条件价值；V 在效用头训练时以价值加权 gain，推理直接使用 u。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一 V 改倍数时 M 可改排名；V 要变目标通常需重新估计或训练效用头。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-94054cd400a6fe50">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 与长期视频排序里的多目标归因相比，CaVE 的 V 是什么？ 它估计某类型转化发生条件下的 30 日增量收入。概率乘条件值形成同槽的期望价值；长期视频需要会话及跨日归因。 转化概率 0.2、转化条件收入增量 5，期望值 1；它不直接等于观看会话时长。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-49cdcb4849f18313">与长期视频排序里的多目标归因相比，CaVE 的 V 是什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它估计某类型转化发生条件下的 30 日增量收入。概率乘条件值形成同槽的期望价值；长期视频需要会话及跨日归因。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>转化概率 0.2、转化条件收入增量 5，期望值 1；它不直接等于观看会话时长。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-49cdcb4849f18313">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 共享专家为什么需要按候选类型分别输入 logits？ 若 gate 对所有候选完全相同，无法按类型调节共享特征。软混合保留同一组专家但不同候选权重。 专家输出 1、3，权重 0.75/0.25 与 0.25/0.75 得到 1.5 和 2.5。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-931ff3007c58ef3f">共享专家为什么需要按候选类型分别输入 logits？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acave-value">CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Walmart Global Tech</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>若 gate 对所有候选完全相同，无法按类型调节共享特征。软混合保留同一组专家但不同候选权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>专家输出 1、3，权重 0.75/0.25 与 0.25/0.75 得到 1.5 和 2.5。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.25649v1">原论文</a> · <a href="../../../../recommendation-components/2612.25649-cave-value/">实现解读</a> · <a href="#qa-931ff3007c58ef3f">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:shopee-odt" data-paper-title="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation 搜广推与 LLM 应用 Shopee Pte. Ltd. 2026-12-02 Shopee 的商品详情页（PDP）从约 300 个混合候选中选出 16 个。每一轮根据当前列表前缀重新预测 CTR/CVR，融合业务参数，执行可行性掩码与选择规则。框架把多个过程编入 TensorFlow 静态图，保留每个候选的显式预测和业务分数。第一层的候选内容投影可跨轮缓存，深层候选状态随已选前缀变化，ODT 让这些候选只产生查询。已选项的深层 K/V 仅在选中后算一次，再加入下一轮共享缓存。§3.1–3.5 完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。CPU L1 机制组件。覆盖 Off-Diagonal Transformer（ODT）公式 8 的多头注意力、空上下文和选中后缓存追加。完整工业训练、服务压测和生产 A/B 成本过高，不复现（审查 DONE）。odt_context_attention 从调用方接收已投影的头优先数组，查询为 (head, candidate, width)，上下文 K/V 为 (head, slot, width)。函数执行公式 8 的稳定 softmax，返回各头的注意力输出。空上下文直接返回零。  slates-business-value off-diagonal-transformer 搜广推 列表与业务控制：重排、出价和长期价值 ODT 深层为什么保留每个候选的查询，却移除了候选 K/V？ 每个候选仍需根据自身状态从共享前缀读出不同信息。移除候选 K/V 会同时消除候选自环和未选候选的 K/V 投影；自身特征还经残差和逐项路径传递。 教学例：露营帐篷与头灯分别查询已选的睡袋，两者对同一前缀可读出不同特征，二者都不需要额外读自己的 K/V。 2026-12-08">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-shopee-odt-9e207be1" class="ar-learning-paper-anchor"></span>

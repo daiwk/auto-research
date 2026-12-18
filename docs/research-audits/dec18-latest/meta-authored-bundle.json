@@ -1,0 +1,264 @@
+{
+  "papers": {
+    "agent-research:artrl-online": {
+      "questions": [
+        {
+          "id": "why-mixed",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何全过组也会成为任务难度调整的信号？",
+          "answer": "组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。",
+          "example": "四次尝试全奖励 1，均值也是 1；减均值为零。"
+        },
+        {
+          "id": "stale-signal",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么过期任务的失败信号不能触发下一次改写？",
+          "answer": "它测量的是已经被替换的任务版本，当前策略可能已适应新版。只选择当前版本新观测。",
+          "example": "r0 的失败到达时 r1 已上线，应关闭 r0 信号，等待 r1 的组。"
+        },
+        {
+          "id": "t1-task-loop",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "ArtRL 与 T1 对终端 RL 环境的角色有何不同？",
+          "answer": "T1 主要组织真实终端执行与策略学习；ArtRL 在相同策略更新旁更换无混合梯度的任务版本，形成环境侧反馈。",
+          "example": "一个任务在 RL 后变成全过，ArtRL 会考虑变难；固定任务训练仍可继续采样它。"
+        },
+        {
+          "id": "admit-negative-control",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么参考解通过还需要空工作区失败？",
+          "answer": "只有正例通过可能来自 verifier 过松。空工作区作为负控，必须不能不做任务就过。",
+          "example": "检测输出文件时，如果空目录也被判通过，即使参考解通过也应拒绝该改写。"
+        }
+      ]
+    },
+    "agent-research:proofevolve": {
+      "questions": [
+        {
+          "id": "and-or-state",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么要同时表达 AND 边与 OR 选择？",
+          "answer": "一次证明分解的全部子义务需要成立，同一目标可以有几种不同分解。AND 取合取子图，OR 保留替代路径。",
+          "example": "证明 A 且 B 的一条边要两个都关上；另有直接 Lean tactic 的有效边时可走替代路径。"
+        },
+        {
+          "id": "counterfactual-gain",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "为何调度时重算根闭合度而非只数未证叶？",
+          "answer": "一个子目标可能只出现在弱替代边，也可能影响多个共享子图。反事实关闭后重算根值才反映结构增益。",
+          "example": "根的一条边得 2/3，另一未证单叶当前得 0；后者闭合反而能立即使根得 1。"
+        },
+        {
+          "id": "alphaevolve-proof",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 AlphaEvolve 的候选程序分数相比，闭合度为何适合部分证明？",
+          "answer": "它依赖 kernel 已核边和子义务，不需要完整证明就能区分进度。AlphaEvolve 的程序评分来自任务执行评价。",
+          "example": "两个未证定理都未得到最终 pass，若一个有两个已核三分子义务，它能取得更高闭合度。"
+        },
+        {
+          "id": "rational-closure",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "本地为什么使用有理数而且拒绝循环？",
+          "answer": "均匀子权重可以精确表示为分数；DAG 有序递推避免循环依赖把未证明目标循环支持成分数。",
+          "example": "三条等权义务完成两条，分数精确为 2/3；若 A 依赖 A，应报非法图。"
+        }
+      ]
+    },
+    "multimodal-models:deformer": {
+      "questions": [
+        {
+          "id": "absent-slots",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为何十二槽体系中不在场的乐器也是训练信号？",
+          "answer": "它们没有该轨参考音频，却有应当接近零的输出能量；错误残差容易倒进稀少音轨。",
+          "example": "吉他与鼓组成的曲目不含 sitar，若 sitar 槽有大量能量便产生泄漏惩罚。"
+        },
+        {
+          "id": "remix-additive-order",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "重混项与加性潜表示项怎样区分？",
+          "answer": "重混加各个已解码在场音轨，加性项先相加潜变量，再把总和交给每个在场解码器并平均。",
+          "example": "两轨 z1、z2 时，加性项平均 Dec1(z1+z2) 和 Dec2(z1+z2)。"
+        },
+        {
+          "id": "gslm2-stream-axis",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 GSLM2 的多流建模相比，mask 沿哪个轴？",
+          "answer": "GSLM2 的变化 mask 沿时间点和表示流，DeFormer 的在场 mask 沿音轨槽。",
+          "example": "另一个语音流变化可保留时刻；音乐里没有钢琴则整个钢琴槽不参加重混。"
+        },
+        {
+          "id": "mel-ratio-unit",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "空轨惩罚如何避免总混音响度不同改变尺度？",
+          "answer": "用空轨 mel 功率的均值除以混音 mel 功率均值，再按空槽平均与权重缩放。",
+          "example": "两个空槽分别为混音的 0.2 与 0.6、权重 1，损失为 0.4。"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/agent-research:artrl-online/why-mixed": {
+      "source_sha256": "c272633ef738cebc36d51725d933393f725dcea30edafd75bdb5cad7c512318f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does an all-pass group signal a potential difficulty change?",
+        "answer": "Identical rewards give zero centered group advantages, leaving no differentiating signal; all-pass suggests a harder task may help.",
+        "example": "Four attempts with reward 1 have mean 1 and zero centered advantages."
+      }
+    },
+    "qa/agent-research:artrl-online/stale-signal": {
+      "source_sha256": "1ee33bf5dc21d067ac3debe0a2ab5c5bc1a6bdba3970d0866e7184d95ebb9ba9",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can't a failure signal from an old task trigger the next rewrite?",
+        "answer": "It measured a revision that has been replaced. The current policy may already handle the new task, so only fresh observations of the current revision count.",
+        "example": "An r0 failure arrives after r1 is published; close the r0 signal and use observations from r1."
+      }
+    },
+    "qa/agent-research:artrl-online/t1-task-loop": {
+      "source_sha256": "f078e8dcf25039926577e825b0d03873954a61918172e277b5b6c11d2cc546b3",
+      "reviewed": true,
+      "fields": {
+        "question": "How does ArtRL's use of terminal tasks differ from T1?",
+        "answer": "T1 organizes terminal execution and policy learning. ArtRL refreshes versions of tasks that stop producing mixed gradients alongside policy updates.",
+        "example": "A task becomes all-pass after training. ArtRL may make it harder; fixed-task training can keep sampling it."
+      }
+    },
+    "qa/agent-research:artrl-online/admit-negative-control": {
+      "source_sha256": "00eba112cb40f35ebedecccb4d902c90fd288b61e287afc6c3568cfc82d9ed9f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why must an untouched workspace fail even when the reference solution passes?",
+        "answer": "A loose verifier may accept the positive check trivially. The untouched workspace is a negative control that must not pass.",
+        "example": "If a file-output test also passes an empty directory, reject the rewrite despite the reference solution passing."
+      }
+    },
+    "qa/agent-research:proofevolve/and-or-state": {
+      "source_sha256": "300e69df39057e6d86f0f2af8aafbb5de585879da2a6e92e16ae32450603516a",
+      "reviewed": true,
+      "fields": {
+        "question": "Why represent both AND edges and OR alternatives?",
+        "answer": "All child obligations of a decomposition must hold, while several decompositions can serve one target. AND aggregates obligations and OR preserves alternatives.",
+        "example": "An edge proving A and B needs both closed. A separate valid tactic can provide another route."
+      }
+    },
+    "qa/agent-research:proofevolve/counterfactual-gain": {
+      "source_sha256": "cf98d9e011a15534c9440374ccc2ec286321af366d59a54410702f27636a4a05",
+      "reviewed": true,
+      "fields": {
+        "question": "Why recompute root closure rather than simply count open leaves?",
+        "answer": "A subgoal may appear on a weak alternative or across shared subgraphs. Recomputing after counterfactual closure measures structural gain.",
+        "example": "One root edge scores 2/3 and an open single-leaf alternative scores zero. Closing that leaf can immediately give root score one."
+      }
+    },
+    "qa/agent-research:proofevolve/alphaevolve-proof": {
+      "source_sha256": "f6f31bfa9c1bd314747816672e12e443fffef2be35ba56ceb8bd12a50a4b1d61",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is closure useful for partial proofs compared with AlphaEvolve candidate scores?",
+        "answer": "Accepted edges and child obligations distinguish progress before whole-proof success. AlphaEvolve's program candidates are scored by executing the task evaluator.",
+        "example": "Two unfinished theorems both fail final verification, but one with two of three accepted child obligations can have higher closure."
+      }
+    },
+    "qa/agent-research:proofevolve/rational-closure": {
+      "source_sha256": "d64c41725f44fbf9cde86d5552ba089fe05f2a854d292af852716dac114f2264",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use rational arithmetic and reject cycles locally?",
+        "answer": "Uniform child weights admit exact fractions, and DAG order prevents circular dependence from assigning progress to an unproved state.",
+        "example": "Two of three equal obligations score exactly 2/3. A depending on itself is invalid."
+      }
+    },
+    "qa/multimodal-models:deformer/absent-slots": {
+      "source_sha256": "7a064350ae65fa7ffb00cf9b6f4db3244309a67a248c22c468f93f67afe29fe4",
+      "reviewed": true,
+      "fields": {
+        "question": "Why do absent instruments provide training signal in a twelve-slot system?",
+        "answer": "They lack a reference track but should emit near-zero energy; residual error can spill into rare-stem slots.",
+        "example": "A guitar-and-drum mixture has no sitar. Large power in the sitar slot incurs leakage penalty."
+      }
+    },
+    "qa/multimodal-models:deformer/remix-additive-order": {
+      "source_sha256": "20121446f5d9e3da259427822d1efcf122883a6da3d431dbe78889cff5a7b00e",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the remix and additive-latent terms differ?",
+        "answer": "Remix sums decoded present stems. Additivity first sums latents, sends the sum through each present decoder and averages.",
+        "example": "For two stems z1 and z2, additivity averages Dec1(z1+z2) and Dec2(z1+z2)."
+      }
+    },
+    "qa/multimodal-models:deformer/gslm2-stream-axis": {
+      "source_sha256": "30629b4977487aa5df26a2811cecbee6f7daa45ab503004da8133f61ef05b549",
+      "reviewed": true,
+      "fields": {
+        "question": "Which axis does the mask operate on compared with GSLM2?",
+        "answer": "GSLM2 masks temporal transitions across representation streams. DeFormer masks source-track slots.",
+        "example": "Another speech stream can preserve a time index; absent piano excludes an entire slot from mixture reconstruction."
+      }
+    },
+    "qa/multimodal-models:deformer/mel-ratio-unit": {
+      "source_sha256": "101fc671184aae3fc654d7bfc01360c29ef41fb0ab6408fa0fad8564e1751ce5",
+      "reviewed": true,
+      "fields": {
+        "question": "How does absent-slot loss account for different mixture loudness?",
+        "answer": "Divide each absent mel-power mean by the mixture-power mean, then average across absent slots and apply the weight.",
+        "example": "Two absent slots producing 0.2 and 0.6 of the mixture power at weight one yield loss 0.4."
+      }
+    }
+  }
+}

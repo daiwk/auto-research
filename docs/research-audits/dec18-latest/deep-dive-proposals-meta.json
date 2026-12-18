@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "proposals": [
+    {
+      "paper": "agent-research:artrl-online",
+      "target_card": "agent-research/agent-policy-learning",
+      "source_revisions": {
+        "agent-research:artrl-online": "7541af05d1f81d015d5d80535b3adbab3696b040e5193727b2653da1031d52e5",
+        "agent-research:t1-terminal-rl": "9601e5721f17d528aa4f1a5fda145c8406ebe0c90e4b964f76f2684f72f5d4fc"
+      },
+      "english_source_revisions": {
+        "agent-research:artrl-online": "4c047fe1f0f15605ae5c106a9909f01d2c9ff56c30decdeb7034f5d526a6f1c5",
+        "agent-research:t1-terminal-rl": "3cdb9114ac456ef458e9e00b6396353772c7e2cb101be1fed82eba5661ee943f"
+      },
+      "comparison": {
+        "position": "ArtRL 将二元组反馈用于训练期间的异步任务版本刷新。",
+        "tradeoff": "T1 提供终端执行反馈的策略学习路线，ArtRL 需要额外的轨迹改写、版本协调与独立 verifier。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "版本改变与固定环境的学习证据",
+        "body": "同一个任务名可能指不同难度版本。若旧版本信号迟到，直接用它更新新版本会混淆策略变化与环境变化。独立验收适合检查可解性，最终策略能力仍以隔离任务验证。",
+        "papers": [
+          "agent-research:artrl-online",
+          "agent-research:t1-terminal-rl"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-artrl-online",
+        "question": "异步刷新中 mixed 组为什么能关闭已发信号？",
+        "answer": "混合组已经给出奖励差与学习信号，最新观测说明先前极端组指示的停滞暂时消失。",
+        "example": "版本 2 先采到 0/0/0，后采到 0/1/0，则无需按前组失败立即降难。",
+        "papers": [
+          "agent-research:artrl-online",
+          "agent-research:t1-terminal-rl"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:artrl-online",
+          "agent-research:t1-terminal-rl"
+        ],
+        "summary": "纳入在线任务版本、过期信号和独立正负验收。"
+      },
+      "english": {
+        "comparison": {
+          "position": "ArtRL uses binary group feedback to refresh task versions asynchronously during training.",
+          "tradeoff": "T1 provides a terminal-execution policy-learning path; ArtRL adds trace-guided editing, revision coordination and independent verifiers."
+        },
+        "analysis": {
+          "title": "Revision changes and learning evidence in fixed environments",
+          "body": "One task name can denote different difficulty revisions. Applying a late old-revision signal to a new version confounds policy and environment change. Independent admission checks solvability; final policy capability needs held-out tasks."
+        },
+        "question": {
+          "question": "Why can a mixed group close a pending rewrite signal?",
+          "answer": "A mixed group already supplies reward differences and learning signal. The newer observation supersedes the earlier extreme outcome.",
+          "example": "Revision 2 yields 0/0/0, then 0/1/0. The earlier group need not immediately cause an easier rewrite."
+        },
+        "update": "Add online task revisions, stale signals and independent positive/negative admission."
+      }
+    },
+    {
+      "paper": "agent-research:proofevolve",
+      "target_card": "agent-research/harness-and-self-improvement",
+      "source_revisions": {
+        "agent-research:proofevolve": "8195688c2f5aab7394be0c0f0e6efb884d737d9b55a46c84992d037705bac169",
+        "agent-research:alphaevolve": "26aa215ad685d1a70d49041d3417204d5ba1049d98234341e9607f73abd8ac09"
+      },
+      "english_source_revisions": {
+        "agent-research:proofevolve": "298f7b66bcabb1453072f798ac082bff3a7c96b17fe9a63af82923c7c48e897f",
+        "agent-research:alphaevolve": "f6fad1799dbcad49f9df0112fe0d949f103ca3f8e0e017aa3d8529686de9cef8"
+      },
+      "comparison": {
+        "position": "ProofEvolve 让 kernel 认证的部分 AND-OR 证明结构成为可积累的搜索状态。",
+        "tradeoff": "AlphaEvolve 用外部可执行目标评程序，ProofEvolve 的闭合度与 schema 合并依赖独立可信符号核。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "局部证明进度与跨目标继承",
+        "body": "前沿增益解决当前目标先尝试哪条义务；schema 库解决后续目标继承哪段 kernel 已核知识。二者共同组成论文的持续搜索体系。本地闭合度只覆盖第一类调度所需分数。",
+        "papers": [
+          "agent-research:proofevolve",
+          "agent-research:alphaevolve"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-proofevolve",
+        "question": "一个未闭合图的高分能推出跨题自我改进吗？",
+        "answer": "高分说明在给定 DAG 中已核义务多。跨题改进还要核验新抽取的 schema，并在隔离新目标上测其继承价值。",
+        "example": "根值从 1/2 升到 3/4，说明本目标有进展；只有后续定理能利用验证过的引理才是跨题证据。",
+        "papers": [
+          "agent-research:proofevolve",
+          "agent-research:alphaevolve"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:proofevolve",
+          "agent-research:alphaevolve"
+        ],
+        "summary": "纳入形式证明的 AND-OR 进度与跨题 schema 继承边界。"
+      },
+      "english": {
+        "comparison": {
+          "position": "ProofEvolve makes kernel-certified partial AND-OR proof structures persistent search state.",
+          "tradeoff": "AlphaEvolve scores programs with an external executable objective; ProofEvolve's closure and schema recombination depend on a trusted symbolic kernel."
+        },
+        "analysis": {
+          "title": "Partial proof progress and cross-target inheritance",
+          "body": "Frontier gain chooses which obligation to tackle within a target; the schema library determines which verified knowledge later targets inherit. Both belong to the paper's persistent search. The local closure kernel supplies scores for the first scheduling role."
+        },
+        "question": {
+          "question": "Does high partial closure on one theorem establish cross-target self-improvement?",
+          "answer": "High closure reflects verified obligations in that graph. Cross-target improvement needs kernel-checked extracted schemas and evaluation of inheritance on held-out targets.",
+          "example": "A root moving from 1/2 to 3/4 shows within-target progress, while validated lemma reuse on a later theorem supplies cross-target evidence."
+        },
+        "update": "Add AND-OR proof progress alongside the requirements for cross-target schema inheritance."
+      }
+    },
+    {
+      "paper": "multimodal-models:deformer",
+      "target_card": "multimodal-models/alignment-interfaces",
+      "source_revisions": {
+        "multimodal-models:deformer": "4fbbdcc1fdfe0d296089d490e3f50bcb9b71d991d79c2e77b9d9b35a49bd0f28",
+        "multimodal-models:gslm2": "5ab8ce37c3b3aadad488495535e4ecda1ab9dc939871212b55de7ae8d11e870a"
+      },
+      "english_source_revisions": {
+        "multimodal-models:deformer": "93b0447afda8ced83162a34fde1861514b96685373af9309b80ff7ba9f93b639",
+        "multimodal-models:gslm2": "81a476da08b3b838769fcac4a2be8f4cd0b3e277e4d2dac1a93c80ce2de40391"
+      },
+      "comparison": {
+        "position": "DeFormer 将连续音源潜表示拆为音轨槽，按在场状态读出重混和泄漏正则。",
+        "tradeoff": "GSLM2 的多流时间去重决定语言建模位置；DeFormer 聚合源槽决定音频重构与残差约束。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "多流表示的轴和训练信号",
+        "body": "多流并不天然表示同种对象。语音中多流是同时对齐的离散单位，音乐中多轨是可重混的音源。把空轨处罚套在某语音层的重复单元上会改变含义，各自依据任务决定 mask 与分母。",
+        "papers": [
+          "multimodal-models:deformer",
+          "multimodal-models:gslm2"
+        ]
+      },
+      "question": {
+        "id": "cross-dec18-deformer",
+        "question": "音乐中某轨暂时静音与该曲目不含该轨是同一状态吗？",
+        "answer": "在场集合由样本标签决定，暂时静音的在场槽仍属重混和重建。空槽惩罚只作用于样本声明不含该轨的槽。",
+        "example": "鼓在一秒休止且后面进入，仍在 P；完全无鼓的曲目可将鼓槽放进 A。",
+        "papers": [
+          "multimodal-models:deformer",
+          "multimodal-models:gslm2"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "multimodal-models:deformer",
+          "multimodal-models:gslm2"
+        ],
+        "summary": "增加连续音源多轨的在场/空槽约束，对比离散语音多流。"
+      },
+      "english": {
+        "comparison": {
+          "position": "DeFormer separates continuous source latents into stem slots and applies presence-aware remix and leakage terms.",
+          "tradeoff": "GSLM2's multi-stream temporal deduplication determines language-model positions; DeFormer's source-slot aggregation constrains audio reconstruction and residuals."
+        },
+        "analysis": {
+          "title": "Axes and signals of multi-stream representations",
+          "body": "Multiple streams can represent different objects. Speech streams are aligned discrete units; music stems are remixable sources. Applying absent-stem penalties to repeated speech units would change semantics. Their masks and denominators follow the task."
+        },
+        "question": {
+          "question": "Is a momentarily silent stem the same state as a stem absent from the entire mixture?",
+          "answer": "The present set is defined by sample labels. A present stem with a silent interval still belongs to remix and reconstruction. Absent penalties apply to slots declared absent for the sample.",
+          "example": "A drum stem resting for a second is still in P; a mixture with no drums can put that slot in A."
+        },
+        "update": "Add presence-aware continuous source-slot constraints beside discrete multi-stream speech."
+      }
+    }
+  ]
+}

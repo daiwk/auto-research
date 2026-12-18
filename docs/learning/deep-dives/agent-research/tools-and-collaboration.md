@@ -7,7 +7,7 @@ hide:
 
 # 从会调用到能交付：工具接口、可靠性与协作合同
 
-[Agent](../index.md) · 更新 2026-11-27 · 55 篇主题资料 / 12 篇重点对照
+[Agent](../index.md) · 更新 2026-12-18 · 56 篇主题资料 / 13 篇重点对照
 
 Toolformer 学何时调用，SWE-agent 设计动作接口，RATED 处理相关工具的运行可靠性；AutoGen 定义消息程序，MetaGPT 约束角色交付物，World of SWEcraft 再用隐藏下游检验群体产出。每层都可能失败，调用格式正确不是端到端完成的替身。
 
@@ -37,6 +37,7 @@ Toolformer 学何时调用，SWE-agent 设计动作接口，RATED 处理相关�
 | [fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration](../../../agent-research/2611.31727-agent-kernel/README.md) · [原始来源](https://arxiv.org/abs/2611.31727v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | Agent-Kernel将依赖图恢复放到内容编排层：异常使后代不可达，SGR只重试失败子图，保存已完成兄弟，并让子节点继承真实父文本；选择性恢复本身继承分布式系统已有思想，不是新的planner或failure detector。 | RuntimeTickets在外部副作用前冻结并检查权限/obligation，对callback异常不自动重发；Agent-Kernel维护SAB内部依赖/状态，重试可以再次执行有副作用的节点。两层可组合但不互相替代。恢复完成不等于授权合法，更不意味着网络exactly-once。 |
 | [CAPE: Coordinating Calibration and Search for Tool-Use Policies](../../../agent-research/2611.31938-cape/README.md) · [原始来源](https://arxiv.org/abs/2611.31938v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | CAPE离线校准可复制parser配置族，持续存可执行策略并按响应scope做local closure；unknown效果的乐观松弛只指引获取和上界，不能作为部署答案。目标先最大化逐配置完成，再最小化调用总量，并保留初始R0。 | CapLite从可信请求/schema冻结authority grounding与写序列；CAPE在已选操作固定后解决其表示在隐藏parser下怎样执行。reference相等的commit不证明用户授权；CAPE的最优证书也不保证CapLite的write-prefix合同。 |
 | [LLM Agent Authorization Across Context Compaction](../../../agent-research/2611.32194-compaction-authorization/README.md) · [原始来源](https://arxiv.org/abs/2611.32194v1)<br>章节：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 在策略生成前，以入口见证、完整有序列表commit和当前计数绑定用户原始授权文本；agent的摘要工作上下文不参与授权归因。 | RuntimeTickets在副作用前核收件者、对象和预算合同，HMAC审计链不自证前缀完整；本文当前计数拒绝取消省略，却不提供对象validator或安全策略语义。 |
+| [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [原始来源](https://arxiv.org/abs/2612.19555v1)<br>章节：同主题比较与边界 | 制造 Prover–Verifier 将假设、代码检查、独立统计检验和验收状态串联。 | CRITIC 以工具反馈驱动答案修订，制造案例另需要原始遥测和工具/传感器层定位的外部真值。 |
 
 </div>
 
@@ -95,6 +96,12 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 两条输入必须分开：摘要服务Agent任务，认证原文服务授权器。occurrence MAC、顺序commit、current count/fresh boundary缺一会留echo/replay/omission缝隙。持久counter测试只在keys/state/issuer可信的前提内成立，SQLite不是Agent隔离。RuntimeTickets则冻结host收紧合同并在effect前审计，callback不确定不重发；它本地的审计链不证明被截短前缀完整。两层可组合但没有本地LLM攻击成功率；完整多模型/live矩阵高成本不复现。
 
 对照来源：[compaction-authorization](../../../agent-research/2611.32194-compaction-authorization/README.md) · [runtime-tickets](../../../agent-research/2611.03772-runtime-tickets/README.md)
+
+### 工具反馈与独立验收
+
+给出与根因相关的统计量只是证据之一，Verifier 需要回到相同原始数据核对假设；正常 lot 的大量 None 还会改变汇总分母。CRITIC 的纠错能力和故障定位验证需用各自任务测量。
+
+对照来源：[fab-prover-verifier](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [critic](../../../agent-research/2305.11738-critic/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -190,9 +197,23 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 
     对照来源：[compaction-authorization](../../../agent-research/2611.32194-compaction-authorization/README.md) · [runtime-tickets](../../../agent-research/2611.03772-runtime-tickets/README.md)
 
+### 为什么应分别保存挑战记录与最终正确性？ {#cross-cross-dec18-fab-prover-verifier}
+
+??? note "展开答案与例子"
+
+    **答案：** 最终正确性由外部标签决定。挑战记录表示核对过程和缺失证据，即使后续修正正确仍能定位最初的不确定性。
+
+    **教学例子：** 先提出 etch 温度、独立测试反驳后改为流量故障，应保留两次判断和最后评分。
+
+    对照来源：[fab-prover-verifier](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [critic](../../../agent-research/2305.11738-critic/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · 增加制造结构化根因的独立统计验收与合成故障分母。
+
+涉及：[fab-prover-verifier](../../../agent-research/2612.19555-fab-prover-verifier/README.md) · [critic](../../../agent-research/2305.11738-critic/README.md)
 
 **2026-11-27** · 真实HMAC-SHA256 occurrence/sequence分域、精确UTF-8与长度前缀framing、完整有序计数、fresh session/boundary及SQLite持久消费。只释放认证原文，不执行LLM授权语义或真实Agent攻击；可信入口/key/counter隔离是外部前提。1MiB/有符号计数为本地准入，不承诺可用性或生产安全。 成本过高，不复现（审查 DONE）；仅承接小型CPU认证协议。
 
@@ -226,7 +247,7 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 
 覆盖 49 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 55 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 56 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -285,6 +306,7 @@ CAPE的校准阶段知道候选h，可在隔离测试环境取得f(a,h)=(o,g)；
 - [fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration](../../../agent-research/2611.31727-agent-kernel/README.md)
 - [CAPE: Coordinating Calibration and Search for Tool-Use Policies](../../../agent-research/2611.31938-cape/README.md)
 - [LLM Agent Authorization Across Context Compaction](../../../agent-research/2611.32194-compaction-authorization/README.md)
+- [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../../../agent-research/2612.19555-fab-prover-verifier/README.md)
 
 </details>
 

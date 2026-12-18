@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "caption": "Graph construction, pure-order similarity, codebook vectors and pairwise alignment.",
+  "source_url": "https://arxiv.org/pdf/2612.20909v2#page=4",
+  "source_pdf_sha256": "1167f637bf4fd0e45ae5684359d6e16a8b8f93977716489ee7c64f271daf8786",
+  "source_sha256": "1167f637bf4fd0e45ae5684359d6e16a8b8f93977716489ee7c64f271daf8786",
+  "page_1_based": 4,
+  "bbox_pdf_points": [
+    53,
+    54,
+    560,
+    322
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "6b672aded408075be67f4bdb568719878bb26bb047af9af66b53d0cca28d566b",
+  "width": 1319,
+  "height": 698
+}

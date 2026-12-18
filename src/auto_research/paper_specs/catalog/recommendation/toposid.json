@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "toposid",
+  "title": "TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation",
+  "paper_url": "https://arxiv.org/abs/2612.20909v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.20909v2",
+  "reviewed_version": "v2",
+  "reviewed_arxiv_id": "2612.20909v2",
+  "detail_path": "recommendation-components/2612.20909-toposid/README.md",
+  "first_author": "Sirui Chen",
+  "first_author_affiliation": "Zhejiang University",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.20909v2#page=1",
+  "affiliation_evidence": "Fixed first-page byline and original arXiv submission history reviewed; author affiliations are independent of the repo organization.",
+  "organizations": [
+    "Zhejiang University",
+    "Alibaba Group",
+    "Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-13",
+  "published_at": "2026-12-13T15:59:04Z",
+  "updated_at": "2026-12-15T09:59:02Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-15",
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "The paper links the [author repository](https://github.com/StupidThree/TopoSID); as of 2026-12-18 size=0, no branches, and README 404. Runnable code release is unverified.",
+  "topic": [
+    "语义标识与增量更新",
+    "图拓扑对齐"
+  ],
+  "intake_class": "new_first_publication_reviewed_v2",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.toposid.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/toposid.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.toposid import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出单张 A100/A30 或本地 Mac 预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.20909v2",
+    "basis": "§4, Appendix E and Table 1: public Amazon and private industrial ad interaction/attribute graphs; training across quantizers and generative rankers, authors report 100 min vs 26 min tokenizer training in scalability study; no production access.",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or explicit estimate, not local full measurement",
+    "source_location": "Methodology, RQ5, Appendix E–F",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "1167f637bf4fd0e45ae5684359d6e16a8b8f93977716489ee7c64f271daf8786",
+  "method_source_kind": "fixed_v2_pdf",
+  "readme_sha256": "57a36f7523b07d2fd6709b0089c497ca5b6c4cba5388bb036a547c3e19625d23",
+  "english_readme_sha256": "ee9b19ccd627df16ce5bae099d04932087bc8021dfbbc5ec5292891d625c645a",
+  "summary": "对训练交互/属性图的多重 walk 端点先差后扩得到纯阶相似，拼接所选码本向量并执行 margin 回归。",
+  "fidelity_note": "`pure_order_similarities` uses integer Counters on supplied simple undirected graphs, subtracting before expanding. Empty pure-order endpoint support is assigned zero similarity as a local convention. `topology_score` combines caller weights, `sid_cosine` receives selected layer vectors, and `alignment_loss` computes squared margin regression over pairs. Graph split construction, tokenizer training and recommendation inference are external.",
+  "fixed_html_sha256": "2fb017f39c466928f55b05828e75c94dcdec0e4f7f2e901b5070a6624012a1d4",
+  "author_declared_repository": "https://github.com/StupidThree/TopoSID",
+  "online_ab": [
+    {
+      "product": "Alibaba large-scale e-commerce advertising platform",
+      "metric": "Advertising revenue",
+      "lift_percent": 1.77,
+      "p_value": null,
+      "source_location": "Online Experiments (RQ5)",
+      "source_url": "https://arxiv.org/html/2612.20909v2#Sx4.SSx3",
+      "traffic": "Ten-day A/B from 2026-05-04 to 2026-05-14, 10% live traffic partitioned via orthogonal hashing. REG4REC with MMQ SIDs vs the same system plus TopoSID. Authors report p<0.05 and zero additional inference delay; per-arm proportions and exact p values undisclosed."
+    },
+    {
+      "product": "Alibaba large-scale e-commerce advertising platform",
+      "metric": "ROI",
+      "lift_percent": 2.9,
+      "p_value": null,
+      "source_location": "Online Experiments (RQ5)",
+      "source_url": "https://arxiv.org/html/2612.20909v2#Sx4.SSx3",
+      "traffic": "Ten-day A/B from 2026-05-04 to 2026-05-14, 10% live traffic partitioned via orthogonal hashing. REG4REC with MMQ SIDs vs the same system plus TopoSID. Authors report p<0.05 and zero additional inference delay; per-arm proportions and exact p values undisclosed."
+    },
+    {
+      "product": "Alibaba large-scale e-commerce advertising platform",
+      "metric": "GMV",
+      "lift_percent": 4.64,
+      "p_value": null,
+      "source_location": "Online Experiments (RQ5)",
+      "source_url": "https://arxiv.org/html/2612.20909v2#Sx4.SSx3",
+      "traffic": "Ten-day A/B from 2026-05-04 to 2026-05-14, 10% live traffic partitioned via orthogonal hashing. REG4REC with MMQ SIDs vs the same system plus TopoSID. Authors report p<0.05 and zero additional inference delay; per-arm proportions and exact p values undisclosed."
+    }
+  ],
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "语义标识与增量更新"
+  ],
+  "browse_company": "Alibaba Group"
+}

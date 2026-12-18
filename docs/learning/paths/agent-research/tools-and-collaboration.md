@@ -7,7 +7,7 @@ hide:
 
 # 工具与协作执行：把计划变成可检查的动作
 
-[Agent](index.md) / 221 个问题 · 55 篇论文
+[Agent](index.md) / 225 个问题 · 56 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">221 个问题 · 55 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">225 个问题 · 56 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 为何全体准确率和故障子集都要看？ 测试中正常 lot 多于故障 lot，正确回答 None 会抬高全体准确率；真正定位能力要观察故障子集。 若 100 个 lot 中 90 个正常，一律说无故障已经有 90% 全体准确率，却定位不到故障。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<span id="paper-agent-research-fab-prover-verifier-3a1f866c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-71318ae4d4e47086">为何全体准确率和故障子集都要看？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>测试中正常 lot 多于故障 lot，正确回答 None 会抬高全体准确率；真正定位能力要观察故障子集。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若 100 个 lot 中 90 个正常，一律说无故障已经有 90% 全体准确率，却定位不到故障。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-71318ae4d4e47086">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 Verifier 如何处理证据不足的假设？ 它以原始数据重新运行独立统计检查，输出 Accept、Reject 或 Challenge，后者回传给 Prover 细化。 假设指向流量控制器，但独立对照发现另一工序同样变化，可以要求补充区分两者的证据。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-01a723e5cc15a403">Verifier 如何处理证据不足的假设？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它以原始数据重新运行独立统计检查，输出 Accept、Reject 或 Challenge，后者回传给 Prover 细化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>假设指向流量控制器，但独立对照发现另一工序同样变化，可以要求补充区分两者的证据。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-01a723e5cc15a403">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 该方法与 CRITIC 的工具纠错有什么差别？ CRITIC 根据工具反馈改写已有答案；本论文的独立核对针对结构化根因假设，明确输出验收状态。 网页工具发现数值错误可纠正答案；工艺核对还要判断哪个传感器支持假设。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0f5dab6a38944005">该方法与 CRITIC 的工具纠错有什么差别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CRITIC 根据工具反馈改写已有答案；本论文的独立核对针对结构化根因假设，明确输出验收状态。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>网页工具发现数值错误可纠正答案；工艺核对还要判断哪个传感器支持假设。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-0f5dab6a38944005">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 评测多变量故障时可以让 Agent 看注入标签吗？ 不能。Agent 使用遥测，外部评分器在运行结束后才将复合工具或传感器标签精确匹配。 CVD–CMP 联合故障要匹配组合标签，不能根据已知注入记录填回答。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-3322ebe2cf36087b">评测多变量故障时可以让 Agent 看注入标签吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Afab-prover-verifier">A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能。Agent 使用遥测，外部评分器在运行结束后才将复合工具或传感器标签精确匹配。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>CVD–CMP 联合故障要匹配组合标签，不能根据已知注入记录填回答。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.19555v1">原论文</a> · <a href="../../../../agent-research/2612.19555-fab-prover-verifier/">实现解读</a> · <a href="#qa-3322ebe2cf36087b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:agent-kernel" data-paper-title="fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration Agent Amazon, AGI / Sunnyvale, USA 2026-11-24 SGR（Sub-Graph Recovery）不是新发明依赖恢复：它把已知的子图选择性重试放入LLM内容编排层。异常先令下游不可达，独立兄弟仍可完成；重试只复位失败节点及其不可达后代。SQLite SAB保存状态/文本，DSP在所有父节点完成后才调度子节点，并按声明顺序把真实父输出拼入提示。五个动词是fork、retry、cancel、query、fetch。fork是创建DAG任务，不是操作系统进程克隆。 单A100/A30或Mac预算不承担该长rollout/API多臂矩阵：成本过高，不复现（审查 DONE）。42/43/44三seed CPU诊断：4节点完成、5次executor调用，兄弟b/c各执行一次，join读取A/B/C实际文本顺序，重开保留4个complete节点。component_only / L1 CPU编排机制诊断，diagnostic_only=true，不是LLM Agent能力复现。2026-11-24首发、2026-11-25发现/审查；不接入Evolve晋级。标准库SQLite/WAL实现7态SAB、五动词、事务claim、失败/取消级联、SGR与实际父文本继承。fork不等待执行；  工具与协作 CPU机制组件 Agent 工具与协作执行：把计划变成可检查的动作 为什么一次节点异常不应让整个任务从头重来？ 在声明正确的DAG中，只有失败节点及其依赖后代需要重试；已完成独立兄弟的状态和输出应保持。全重放会重复已完成工作，并再次暴露于暂时故障。 教学例：A/B/C独立取价，汇总依赖三者；A超时，只重试A和未运行汇总，不重新取B/C。 2026-11-25">
 <p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
 <span id="paper-agent-research-agent-kernel-7ec9b09a" class="ar-learning-paper-anchor"></span>

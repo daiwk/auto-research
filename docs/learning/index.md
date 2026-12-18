@@ -21,21 +21,21 @@ hide:
 
 <!-- learning-topics:start -->
 
-6 个主题 · 32 个子主题 · 5550 个问题 / 1385 篇论文
+6 个主题 · 32 个子主题 · 5590 个问题 / 1395 篇论文
 
 <div class="ar-learning-topics">
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/recommendation/">搜广推</a></h2>
 <p>从找候选走到排序与展示：学习语义表征、用户知识、长历史、生成式推荐、反馈与服务。</p>
-<p class="ar-learning-topic-meta">7 个子主题 · 1459 问 / 363 篇</p>
+<p class="ar-learning-topic-meta">7 个子主题 · 1479 问 / 368 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
-<li><a href="paths/recommendation/retrieval-matching/">候选生成与搜索匹配</a><span>176 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/retrieval-matching/">精读对比</a></span></li>
-<li><a href="paths/recommendation/content-semantic-ids/">语义表征、用户知识与冷启动</a><span>244 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/content-semantic-ids/">精读对比</a></span></li>
+<li><a href="paths/recommendation/retrieval-matching/">候选生成与搜索匹配</a><span>184 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/retrieval-matching/">精读对比</a></span></li>
+<li><a href="paths/recommendation/content-semantic-ids/">语义表征、用户知识与冷启动</a><span>248 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/content-semantic-ids/">精读对比</a></span></li>
 <li><a href="paths/recommendation/history-ranking-backbones/">用户历史与排序骨干</a><span>331 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/history-ranking-backbones/">精读对比</a></span></li>
 <li><a href="paths/recommendation/generative-retrieval-reasoning/">生成式召回与推理推荐</a><span>280 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/generative-retrieval-reasoning/">精读对比</a></span></li>
 <li><a href="paths/recommendation/feedback-multitask-causality/">学习信号、多任务与反馈偏差</a><span>164 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/feedback-multitask-causality/">精读对比</a></span></li>
-<li><a href="paths/recommendation/slates-business-value/">列表与业务控制：重排、出价和长期价值</a><span>168 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/slates-business-value/">精读对比</a></span></li>
-<li><a href="paths/recommendation/research-serving-loop/">自动研究与高效上线</a><span>96 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/research-serving-loop/">精读对比</a></span></li>
+<li><a href="paths/recommendation/slates-business-value/">列表与业务控制：重排、出价和长期价值</a><span>172 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/slates-business-value/">精读对比</a></span></li>
+<li><a href="paths/recommendation/research-serving-loop/">自动研究与高效上线</a><span>100 问<a class="ar-learning-deep-link" href="deep-dives/recommendation/research-serving-loop/">精读对比</a></span></li>
 </ul></details>
 </article>
 <article class="ar-learning-topic-tile">
@@ -64,9 +64,9 @@ hide:
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/multimodal-models/">多模态</a></h2>
 <p>围绕三件事学习：对齐不同模态、分配视觉证据预算、预测状态与动作的后果。</p>
-<p class="ar-learning-topic-meta">4 个子主题 · 414 问 / 103 篇</p>
+<p class="ar-learning-topic-meta">4 个子主题 · 418 问 / 104 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
-<li><a href="paths/multimodal-models/alignment-interfaces/">跨模态对齐：表征、连接器与监督</a><span>141 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/alignment-interfaces/">精读对比</a></span></li>
+<li><a href="paths/multimodal-models/alignment-interfaces/">跨模态对齐：表征、连接器与监督</a><span>145 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/alignment-interfaces/">精读对比</a></span></li>
 <li><a href="paths/multimodal-models/visual-evidence-budget/">视觉证据预算：选 Token、选帧与按需回看</a><span>80 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/visual-evidence-budget/">精读对比</a></span></li>
 <li><a href="paths/multimodal-models/world-state-actions/">世界建模：状态、生成与动作条件</a><span>177 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/world-state-actions/">精读对比</a></span></li>
 <li><a href="paths/multimodal-models/generative-visual-task-solving/">生成式视觉任务求解：零样本、提示与上下文学习</a><span>16 问<a class="ar-learning-deep-link" href="deep-dives/multimodal-models/generative-visual-task-solving/">精读对比</a></span></li>
@@ -88,14 +88,14 @@ hide:
 <article class="ar-learning-topic-tile">
 <h2><a href="paths/agent-research/">Agent</a></h2>
 <p>从下一步行动到完整执行流程：依次学习规划、记忆、工具协作、自进化、训练与独立评测。</p>
-<p class="ar-learning-topic-meta">6 个子主题 · 1433 问 / 358 篇</p>
+<p class="ar-learning-topic-meta">6 个子主题 · 1449 问 / 362 篇</p>
 <details><summary>展开子主题问题库</summary><ul>
 <li><a href="paths/agent-research/planning-and-search/">规划与搜索：下一步该做什么</a><span>96 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/planning-and-search/">精读对比</a></span></li>
 <li><a href="paths/agent-research/memory-and-skills/">记忆与技能：让经验可取回、可失效</a><span>276 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/memory-and-skills/">精读对比</a></span></li>
-<li><a href="paths/agent-research/tools-and-collaboration/">工具与协作执行：把计划变成可检查的动作</a><span>221 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/tools-and-collaboration/">精读对比</a></span></li>
-<li><a href="paths/agent-research/harness-and-self-improvement/">运行流程与自进化：改的是哪一层</a><span>356 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/harness-and-self-improvement/">精读对比</a></span></li>
-<li><a href="paths/agent-research/agent-policy-learning/">交互策略学习：把轨迹反馈变成更新</a><span>244 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/agent-policy-learning/">精读对比</a></span></li>
-<li><a href="paths/agent-research/evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a><span>240 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/evaluation-and-reliability/">精读对比</a></span></li>
+<li><a href="paths/agent-research/tools-and-collaboration/">工具与协作执行：把计划变成可检查的动作</a><span>225 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/tools-and-collaboration/">精读对比</a></span></li>
+<li><a href="paths/agent-research/harness-and-self-improvement/">运行流程与自进化：改的是哪一层</a><span>360 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/harness-and-self-improvement/">精读对比</a></span></li>
+<li><a href="paths/agent-research/agent-policy-learning/">交互策略学习：把轨迹反馈变成更新</a><span>248 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/agent-policy-learning/">精读对比</a></span></li>
+<li><a href="paths/agent-research/evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a><span>244 问<a class="ar-learning-deep-link" href="deep-dives/agent-research/evaluation-and-reliability/">精读对比</a></span></li>
 </ul></details>
 </article>
 </div>
@@ -109,14 +109,14 @@ hide:
 <!-- learning-recent:start -->
 
 <div class="ar-learning-recent"><ul>
-<li><a href="all/#qa-6e3e2cffd003ce7c">只有一个合格同城同类候选时，四个负例槽如何填充？</a><span>2026-12-14 · cema</span></li>
-<li><a href="all/#qa-1c95f339142a6fc9">一组五个目标里，另一个 batch 组的相似笔记会进分母吗？</a><span>2026-12-14 · cema</span></li>
-<li><a href="all/#qa-3a0a0da89cd02a48">CEMA 与 CAMIE 如何组织对比候选？</a><span>2026-12-14 · cema</span></li>
-<li><a href="all/#qa-8afaced2fb3e2b97">笔记和 POI 为什么要共享表示空间？</a><span>2026-12-14 · cema</span></li>
-<li><a href="all/#qa-140d6a43e2587c4b">为什么同一个查询需要消费集合与基础检索集合？</a><span>2026-12-14 · music-onemodel</span></li>
-<li><a href="all/#qa-a82dce06d821f36a">空检索轨迹如何参与样本标准差和词元目标？</a><span>2026-12-14 · music-onemodel</span></li>
-<li><a href="all/#qa-aa5c85c513488dc7">OneModel 和 GRAM-RR 优化多意图检索时更新的对象有什么不同？</a><span>2026-12-14 · music-onemodel</span></li>
-<li><a href="all/#qa-1ebf18b30146cbe8">第六条生成路径不执行检索时还能影响奖励吗？</a><span>2026-12-14 · music-onemodel</span></li>
+<li><a href="all/#qa-928388a376ec7b84">为什么 Agent 搜索的集合得分不能只把单文档效用相加？</a><span>2026-12-18 · yuanbao-utility</span></li>
+<li><a href="all/#qa-57b0fc5ca6543805">冗余计数为什么使用 raw matches，而不是 qualified 集合？</a><span>2026-12-18 · yuanbao-utility</span></li>
+<li><a href="all/#qa-df84bc33bd428070">11 月 Yuanbao Rubric Alignment 与本篇的本地部件有何差别？</a><span>2026-12-18 · yuanbao-utility</span></li>
+<li><a href="all/#qa-eac07ecd782d3c43">为什么完全漏掉必需项的高权威文档得不到权威 bonus？</a><span>2026-12-18 · yuanbao-utility</span></li>
+<li><a href="all/#qa-36755dd3867960cb">为什么高品味相似度不能在所有候选上直接加分？</a><span>2026-12-18 · apple-music-gated</span></li>
+<li><a href="all/#qa-5b88ee7e2b4eb4d3">中等词匹配的两个门控分支如何区分？</a><span>2026-12-18 · apple-music-gated</span></li>
+<li><a href="all/#qa-b1ab2b532670c849">为什么本地空历史不能随意取零向量？</a><span>2026-12-18 · apple-music-gated</span></li>
+<li><a href="all/#qa-442e712b9613d21a">与 ELISE 的双塔校准相比，门控的位置在哪？</a><span>2026-12-18 · apple-music-gated</span></li>
 </ul></div>
 
 <!-- learning-recent:end -->

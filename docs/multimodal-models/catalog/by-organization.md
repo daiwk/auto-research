@@ -34,6 +34,10 @@
 
 - 2026-04-25 · [MMEB-V3: Measuring the Performance Gaps of Omni-Modality Embedding Models](../../multimodal-models/2604.23321-mmeb-v3/README.md)（`mmeb-v3`）：单一图文检索成绩不足以判断统一嵌入模型是否适合音频、文档、Agent 工具检索或跨模态混合候选。MMEB-V3 将评测扩展为六类、16 个元任务、190 个任务，其中新增 111 个任务：11 个音频、53 个文本和 47 个 Agent 任务。它不仅比较语义匹配，还检查请求的输出模态是否被遵循。
 
+## FAIR at Meta
+
+- 2026-12-16 · [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../multimodal-models/2612.27220-deformer/README.md)（`deformer`）：音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。
+
 ## FAIR at Meta SuperIntelligence Labs
 
 - 2026-01-07 · [Unified Text-Image Generation with Weakness-Targeted Post-Training](../../multimodal-models/2601.04339-weakness-targeted-rwr/README.md)（`weakness-targeted-rwr`）：固定 v4 研究 BAGEL-14B 的离线图文 reward-weighted regression（RWR）。模型先生成 reasoning，再由可学习的 `<|vision_start|>` 触发图像生成；prompt 不重新插入图像条件，只通过 reasoning 影响后续生成。这个 token 学习控制转换，但不改变发生在 `</think>` 后的时点，也不是每个去噪 step 都生成语言。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

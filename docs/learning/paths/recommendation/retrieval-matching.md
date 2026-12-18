@@ -7,7 +7,7 @@ hide:
 
 # 候选生成与搜索匹配
 
-[搜广推](index.md) / 176 个问题 · 44 篇论文
+[搜广推](index.md) / 184 个问题 · 46 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">176 个问题 · 44 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">184 个问题 · 46 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 为什么 Agent 搜索的集合得分不能只把单文档效用相加？ 多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。 一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-yuanbao-utility-3d1a8ad6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-928388a376ec7b84">为什么 Agent 搜索的集合得分不能只把单文档效用相加？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-928388a376ec7b84">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 为什么完全漏掉必需项的高权威文档得不到权威 bonus？ 文档覆盖先被封顶 kappa，权威 bonus 的触发阈值严格大于 kappa，所以该条件无法通过。 kappa=0.25、authority coverage threshold=0.5，只有性能而没有必需价格信息的权威评测覆盖最高 0.25。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-eac07ecd782d3c43">为什么完全漏掉必需项的高权威文档得不到权威 bonus？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>文档覆盖先被封顶 kappa，权威 bonus 的触发阈值严格大于 kappa，所以该条件无法通过。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>kappa=0.25、authority coverage threshold=0.5，只有性能而没有必需价格信息的权威评测覆盖最高 0.25。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-eac07ecd782d3c43">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 11 月 Yuanbao Rubric Alignment 与本篇的本地部件有何差别？ 旧方法重在简单布尔覆盖扣分、排序与正向 GRPO/最佳轨迹蒸馏。新稿把年龄、来源、质量及重复/冲突细化为文档和集合效用。 旧核对负项出现一次触发扣分；新稿会按选中文档中矛盾子标准的实际个数计数。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-df84bc33bd428070">11 月 Yuanbao Rubric Alignment 与本篇的本地部件有何差别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>旧方法重在简单布尔覆盖扣分、排序与正向 GRPO/最佳轨迹蒸馏。新稿把年龄、来源、质量及重复/冲突细化为文档和集合效用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>旧核对负项出现一次触发扣分；新稿会按选中文档中矛盾子标准的实际个数计数。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-df84bc33bd428070">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 冗余计数为什么使用 raw matches，而不是 qualified 集合？ 原文 Eq. (7) 按所有匹配文档超出第一份的次数扣分，qualified 只控制正向覆盖资格。不合格重复证据仍占上下文。 一个价格源合格、另一个过旧但仍重复同一价格：价格只加一次，冗余扣一次。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-57b0fc5ca6543805">冗余计数为什么使用 raw matches，而不是 qualified 集合？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ayuanbao-utility">From Relevance to Utility: Yuanbao Search for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Tencent Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文 Eq. (7) 按所有匹配文档超出第一份的次数扣分，qualified 只控制正向覆盖资格。不合格重复证据仍占上下文。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个价格源合格、另一个过旧但仍重复同一价格：价格只加一次，冗余扣一次。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29115v1">原论文</a> · <a href="../../../../recommendation-components/2612.29115-yuanbao-utility/">实现解读</a> · <a href="#qa-57b0fc5ca6543805">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 为什么高品味相似度不能在所有候选上直接加分？ 短查询仍带有语义意图。历史偏好可能与当前词匹配矛盾，需要相关性门槛约束。 偏爱印度音乐的用户搜索 rock hits，低摇滚相关性的抒情曲应被关掉个性化增量。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<span id="paper-recommendation-apple-music-gated-286a9420" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-36755dd3867960cb">为什么高品味相似度不能在所有候选上直接加分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>短查询仍带有语义意图。历史偏好可能与当前词匹配矛盾，需要相关性门槛约束。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>偏爱印度音乐的用户搜索 rock hits，低摇滚相关性的抒情曲应被关掉个性化增量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-36755dd3867960cb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 中等词匹配的两个门控分支如何区分？ 流行度达到阈值时使用流行度乘词匹配，否则给固定小 epsilon。 词匹配 0.4、流行度 0.8 或 0.1、流行度阈值 0.5、epsilon 0.1 时，门值分别 0.32 与 0.1。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-5b88ee7e2b4eb4d3">中等词匹配的两个门控分支如何区分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>流行度达到阈值时使用流行度乘词匹配，否则给固定小 epsilon。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>词匹配 0.4、流行度 0.8 或 0.1、流行度阈值 0.5、epsilon 0.1 时，门值分别 0.32 与 0.1。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-5b88ee7e2b4eb4d3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 与 ELISE 的双塔校准相比，门控的位置在哪？ ELISE 合并词法和语义候选并匹配分数尺度；本文在基础候选上决定个人品味与播放次数增加多少分。 查询向量找出相似歌曲是召回环节；词匹配门值为零时禁止把另一个偏好歌曲提上来是重排环节。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-442e712b9613d21a">与 ELISE 的双塔校准相比，门控的位置在哪？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ELISE 合并词法和语义候选并匹配分数尺度；本文在基础候选上决定个人品味与播放次数增加多少分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>查询向量找出相似歌曲是召回环节；词匹配门值为零时禁止把另一个偏好歌曲提上来是重排环节。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-442e712b9613d21a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:apple-music-gated" data-paper-title="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search 搜广推与 LLM 应用 Apple 2026-12-16 音乐搜索短查询常有多种合理意图。仅根据用户品味提升相似曲目可能压过关键词匹配。Apple Music 用冻结文本编码、音色和统计特征训练 query/item 双塔，将近期播放 item 向量均值作为轻量用户向量，候选随后经过相关性门控后再获得个性化增量。 成本过高，不复现（审查 DONE）。CPU L1：近期历史均值、相关性门控、发现与播放次数信号。成本过高，不复现（审查 DONE）。history_embedding 对调用方已截取的最近 item 向量求均值，空历史必须提供 cohort 向量。cosine_taste 计算给定用户/候选余弦；score 接收基础分、文本匹配、流行度、品味相似和播放次数，用显式参数执行四分支门控及两个个性化项。双塔训练、召回 shortlist 以及 cohort 构造由外部系统负责。  搜索、召回与长期价值 个性化排序 搜广推 候选生成与搜索匹配 为什么本地空历史不能随意取零向量？ 论文使用 cohort-level 回退。零向量余弦未定义，因此需调用方给出实际 cohort 向量。 首次使用的用户可用其 storefront 的聚合向量，而不用虚构一条播放历史。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b1ab2b532670c849">为什么本地空历史不能随意取零向量？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aapple-music-gated">Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Apple</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>论文使用 cohort-level 回退。零向量余弦未定义，因此需调用方给出实际 cohort 向量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>首次使用的用户可用其 storefront 的聚合向量，而不用虚构一条播放历史。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.26242v1">原论文</a> · <a href="../../../../recommendation-components/2612.26242-apple-music-gated/">实现解读</a> · <a href="#qa-b1ab2b532670c849">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:real-labeling" data-paper-title="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="REAL: A Rubric- and Evidence-driven Agentic Labeling Framework for Search Relevance 搜广推与 LLM 应用 Harbin Institute of Technology 2026-12-02 REAL 把搜索相关性标注分成证据分析、判断、低置信度复核和跨批次 rubric 修订。知识库含 query 历史 top-5 点击视频、视频 dense caption 和版本化规则；Query/Item Analyzer 独立分析，避免候选反过来塑造 query 意图、或 query 诱导视频内容描述。Judge 使用原始输入、分析证据和适用行业规则输出四级相关性、理由与置信度。视频 caption 是模型生成的补充证据，须与可见帧一致，不直接当事实。 完整实验成本过高，不复现（审查 DONE）。跨批次则从人工核查错误中诊断/聚类模式，按支持数选至多三种模式生成候选规则，在独立 validation 上选择，而非直接把错误标签暴露给待评 Judge。CPU L1 仅覆盖 Eq6 的 confusion-cell 选择和 Algorithm1 的外部验证 subset 选择。无知识库、LLM 分析/判别/复核或规则生成，不是完整 REAL 标注能力。完整实验成本过高，不复现（审查 DONE）。select_confusion_cells 只接收外部 (industry,human_reference,prediction) 离线反馈及排除格，执行 Eq6；  检索与匹配 搜索相关性标注 Rubric演化 搜广推 候选生成与搜索匹配 REAL线上收益是否说明它在每个请求上直接运行多Agent重排？ 不是。REAL在离线链路产生标签，继续训练9B teacher，再蒸馏到同架构在线BERT student；生产AB比较的是这条新增标签干预，非请求时REAL推理。 教学例：每天批量标注视频训练教师，次日在线仍只跑BERT；收益不等于多Agent在线时延可接受。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 候选生成与搜索匹配</a></p>
 <span id="paper-recommendation-real-labeling-a59c7a8a" class="ar-learning-paper-anchor"></span>

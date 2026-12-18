@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:creative-trace/mention-vs-advocacy": {
+      "source_sha256": "34fd03b34dcd4c454dcaf63d7aac6f192241dbf14d46bb6c895d6d7274454997",
+      "reviewed": true,
+      "fields": {
+        "question": "Why are first naming and first advocacy separate questions?",
+        "answer": "Someone may mention an idea casually and another participant may later argue for a feasible version. The two credits point to different turns.",
+        "example": "A mentions a rechargeable battery at turn 4 and B explains how it could work at turn 12. Both answers can be correct for their own questions."
+      }
+    },
+    "qa/agent-research:creative-trace/strict-set": {
+      "source_sha256": "3d2507293689b6498b48104ca8dc3235ae1dc3b071819835138573a0f9bb9637",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does finding two of three referenced turns score zero on a core set item?",
+        "answer": "The main metric requires exact set equality. Supplemental set F1 can award partial credit and is reported separately.",
+        "example": "The reference is {2,5,7} and the answer {2,7}. Exact accuracy is zero, while separate set F1 is 4/5."
+      }
+    },
+    "qa/agent-research:creative-trace/trace-vs-state-gap": {
+      "source_sha256": "0d52b2ab80a3a01fcdba1e665480c4145e8c4df33ae0b662f440ce76b9497201",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the error unit differ from CTXGAP?",
+        "answer": "CreativeTrace identifies idea origins and outcomes per item. CTXGAP compares information recovered from reporting and execution views of the same task.",
+        "example": "Two observers reading different views of a task report provide a CTXGAP-style contrast. Asking a meeting reader who first proposed an idea provides a CreativeTrace item."
+      }
+    },
+    "qa/agent-research:creative-trace/typed-abstention": {
+      "source_sha256": "1c219c36b7c5f5b66ed708b9e679e33dc0c6220424110b83be06aefa8efc36af",
+      "reviewed": true,
+      "fields": {
+        "question": "How does local scoring distinguish abstention and a malformed response?",
+        "answer": "The parser maps valid abstention to ABSTAIN and failure to None. Abstention is correct only when the reference also abstains. A malformed result increments the failure count.",
+        "example": "An unclosed list is malformed. An explicit permitted NONE can be parsed into the abstention sentinel."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/offline-catalog-online": {
+      "source_sha256": "4f16de58eabda07df1f06d32f58a50dee81569e30eed9d2de9f082a66f0f2598",
+      "reviewed": true,
+      "fields": {
+        "question": "Why preproduce title assets in AIRA?",
+        "answer": "Offline generation, verification and cohort shortlisting leave millisecond-scale exact-query discrimination online.",
+        "example": "A grinder can receive several specification-focused titles offline, then the live query rescores the shortlist."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/three-misses": {
+      "source_sha256": "06d8c72d0869d5506f9773d8519a1b51e324d169447c42ef7881c6bc4e7f46ba",
+      "reviewed": true,
+      "fields": {
+        "question": "What follows three blind evaluations without improvement?",
+        "answer": "The incumbent remains. The circuit breaker requests a structural rewrite informed by stagnation, and the new prompt still needs blind evaluation.",
+        "example": "Starting at 0.60, scores 0.59, 0.60 and 0.58 are three misses. The third requests a rewrite."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/pg-vs-asset": {
+      "source_sha256": "3a4fef1a3b6be5b80b520028cc4ce2a8ddc707f52983e6814070682e55f0a6dc",
+      "reviewed": true,
+      "fields": {
+        "question": "What does AIRA optimize compared with Taobao PG's feature-prompt protocol?",
+        "answer": "PG manages retrieval features and training-serving consistency. AIRA uses multi-role feedback to modify an offline generation prompt and validate title assets.",
+        "example": "Adding a user-history field is a PG configuration change; improving which product attributes titles cover is an AIRA prompt change."
+      }
+    },
+    "qa/recommendation:aira-retail-ads/disclosed-arms": {
+      "source_sha256": "d64d1c5d44c1282ab99330845f37d0f0f1f7ca34256d5161ce17a649385249ee",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does local code calculate three disclosed scoring arms?",
+        "answer": "Table 5 defines the control, addition and multiplication; the deployed rule uses an undisclosed pool-relative transformation. Supplied probabilities allow direct checks of the three rankings.",
+        "example": "For pCTR 0.9/0.6 and pLPE 0.1/0.8 the control selects the first, while products 0.09/0.48 select the second."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/nominal-denominator": {
+      "source_sha256": "6ad1e04f81ee2140c8c175e928694834696fb2c2b869643f79962012aa03ee2d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why read both aggregate and faulty-subset accuracy?",
+        "answer": "Nominal lots outnumber faulty lots, so correct None responses raise aggregate accuracy. Fault localization requires examining the faulty subset.",
+        "example": "With 90 nominal lots out of 100, always saying no fault reaches 90% aggregate accuracy yet localizes no faults."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/challenge-loop": {
+      "source_sha256": "b2089fd14002f5840270b079cd5815f167ddc7c767fcb2dcc58618891203cdf5",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the verifier handle insufficient evidence?",
+        "answer": "It independently tests the original data and emits Accept, Reject or Challenge. Challenge returns to the prover for refinement.",
+        "example": "A controller hypothesis may also fit another process's change. The verifier can request evidence distinguishing them."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/critic-evidence": {
+      "source_sha256": "2d768a17c340ab3ac43c1d401b1242e559fb93af83dc49d9db288fb8d198f9f6",
+      "reviewed": true,
+      "fields": {
+        "question": "How does this differ from CRITIC tool-based correction?",
+        "answer": "CRITIC revises an answer after tool feedback. This workflow checks a structured cause hypothesis and records an acceptance state.",
+        "example": "A web tool may correct a number; a manufacturing check also has to establish which sensor supports the proposed cause."
+      }
+    },
+    "qa/agent-research:fab-prover-verifier/composite-gold": {
+      "source_sha256": "26ed843852aa8118c1c5c820a9eb14a7b423adf8ba9f06532f8cdd8947b806e3",
+      "reviewed": true,
+      "fields": {
+        "question": "May the agent inspect injected labels for multivariable faults?",
+        "answer": "The agent receives telemetry. Only the external evaluator matches composite tool or sensor labels after the run.",
+        "example": "A joint CVD–CMP failure requires the joint answer, without supplying the simulator's injection record to the agent."
+      }
+    }
+  }
+}

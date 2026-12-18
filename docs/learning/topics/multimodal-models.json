@@ -54,7 +54,8 @@
         "multimodal-models:sears",
         "multimodal-models:weakness-targeted-rwr",
         "multimodal-models:ameli",
-        "foundation-models:anycontrast"
+        "foundation-models:anycontrast",
+        "multimodal-models:deformer"
       ]
     },
     {

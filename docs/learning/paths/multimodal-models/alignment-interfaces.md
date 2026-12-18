@@ -7,7 +7,7 @@ hide:
 
 # 跨模态对齐：表征、连接器与监督
 
-[多模态](index.md) / 141 个问题 · 35 篇论文
+[多模态](index.md) / 145 个问题 · 36 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">141 个问题 · 35 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">145 个问题 · 36 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="basics" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 为何十二槽体系中不在场的乐器也是训练信号？ 它们没有该轨参考音频，却有应当接近零的输出能量；错误残差容易倒进稀少音轨。 吉他与鼓组成的曲目不含 sitar，若 sitar 槽有大量能量便产生泄漏惩罚。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<span id="paper-multimodal-models-deformer-b052248f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-4b0e4c2cdfb5e61f">为何十二槽体系中不在场的乐器也是训练信号？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它们没有该轨参考音频，却有应当接近零的输出能量；错误残差容易倒进稀少音轨。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>吉他与鼓组成的曲目不含 sitar，若 sitar 槽有大量能量便产生泄漏惩罚。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-4b0e4c2cdfb5e61f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="mechanism" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 重混项与加性潜表示项怎样区分？ 重混加各个已解码在场音轨，加性项先相加潜变量，再把总和交给每个在场解码器并平均。 两轨 z1、z2 时，加性项平均 Dec1(z1+z2) 和 Dec2(z1+z2)。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e996416c39c222f4">重混项与加性潜表示项怎样区分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>重混加各个已解码在场音轨，加性项先相加潜变量，再把总和交给每个在场解码器并平均。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两轨 z1、z2 时，加性项平均 Dec1(z1+z2) 和 Dec2(z1+z2)。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-e996416c39c222f4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="comparison" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 与 GSLM2 的多流建模相比，mask 沿哪个轴？ GSLM2 的变化 mask 沿时间点和表示流，DeFormer 的在场 mask 沿音轨槽。 另一个语音流变化可保留时刻；音乐里没有钢琴则整个钢琴槽不参加重混。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-e11a4b6aeaabb34b">与 GSLM2 的多流建模相比，mask 沿哪个轴？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>GSLM2 的变化 mask 沿时间点和表示流，DeFormer 的在场 mask 沿音轨槽。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>另一个语音流变化可保留时刻；音乐里没有钢琴则整个钢琴槽不参加重混。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-e11a4b6aeaabb34b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="multimodal-models:deformer" data-paper-title="DeFormer: Latent-Based Music Source Separation Beyond Four Stems" data-learning-pending="false" data-level="implementation" data-domain="multimodal-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="DeFormer: Latent-Based Music Source Separation Beyond Four Stems 多模态大模型 FAIR at Meta / The Hebrew University of Jerusalem 2026-12-16 音乐拆分不只包括 bass、drums、vocals 和 other。DeFormer 把原先的四轨捷径扩张到十二类音轨，在 bottleneck 构造每轨潜表示并用 Fusion 与 De-Mix 在解码时交互。训练时每首曲目只包含部分目标轨，稀少乐器既容易输出静音，也容易成为残差泄漏位置。 成本过高，不复现（审查 DONE）。CPU L1：给定音轨和 mel 功率的有轨混音、空轨泄漏及已给解码器的加性聚合。成本过高，不复现（审查 DONE）。remix_waveforms 按布尔 mask 加和已估计音轨。absent_mel_leakage 直接接收已计算的非负 mel 功率数组和混音功率，全在场时空轨项为零；有空轨时要求非零混音能量。latent_additive_waveform 给每个在场解码器同一个潜总和，平均其输出。FFT/mel 变换、训练 decoder、分离 backbone 与完整平衡目标不在实现范围。  音乐音源分离 多流音频表征 多模态 跨模态对齐：表征、连接器与监督 空轨惩罚如何避免总混音响度不同改变尺度？ 用空轨 mel 功率的均值除以混音 mel 功率均值，再按空槽平均与权重缩放。 两个空槽分别为混音的 0.2 与 0.6、权重 1，损失为 0.4。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-7ccca8336331bdc1">空轨惩罚如何避免总混音响度不同改变尺度？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=multimodal-models%3Adeformer">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · FAIR at Meta / The Hebrew University of Jerusalem</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用空轨 mel 功率的均值除以混音 mel 功率均值，再按空槽平均与权重缩放。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个空槽分别为混音的 0.2 与 0.6、权重 1，损失为 0.4。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27220v1">原论文</a> · <a href="../../../../multimodal-models/2612.27220-deformer/">实现解读</a> · <a href="#qa-7ccca8336331bdc1">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:anycontrast" data-paper-title="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="multimodal-models" data-topic="multimodal-models/alignment-interfaces" data-search="AnyContrast: Representing Anything with General-Purpose Contrastive Supervision 基础模型 University of Central Florida 2026-12-07 AnyContrast 用同一个稀疏 MoE 编码器给查询和候选分别生成单位向量。开放语料检索在候选库里排序，分类比较标签，列出选项的决策只在该题的选项内排序。每个训练批次取自同一任务，任务的标注结构决定 softmax 的分母。论文还从指令池选择不同写法，为选择题在查询中显式列出选项。§3、图 2 完整实验成本过高，不复现（审查 DONE）。诊断只用小型合成向量。CPU L1 计算固定向量上的单向对比目标和 CoSENT 排序损失。完整实验成本过高，不复现（审查 DONE）。forward_objective 接收同一任务的单位向量、条目 ID 和可选的逐行负例。开放检索还可以传标准化查询 ID、任务阈值和训练步数。结果保留批内索引、显式负例索引、逐行损失和权重。cosent_loss 接收外部计算的配对余弦分数与等级。两种输入均为固定数组。诊断只用小型合成向量。近重复超过每行 16 个时，原文未给排序规则，本地先按批内顺序，再按显式候选顺序处理。  多模态嵌入 任务相关对比学习 多模态 跨模态对齐：表征、连接器与监督 为什么 AnyContrast 一次只从一个任务取样？ 每个批次共用一种标签结构和分母规则。开放检索使用过滤后的批内和显式负例，分类按类别去重，列出选项的题目只使用本题选项。 教学例：两道分类题都以“猫”为答案，另一行的“猫”不应被当成错项。 2026-12-11">
 <p class="ar-learning-card__domain"><a href="./">多模态 / 跨模态对齐：表征、连接器与监督</a></p>
 <span id="paper-foundation-models-anycontrast-0b97da72" class="ar-learning-paper-anchor"></span>

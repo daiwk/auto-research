@@ -10,12 +10,12 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="retrieval-matching/">候选生成与搜索匹配</a></h2>
 <p>精排模型再强，能否找回召回阶段漏掉的好内容？</p>
-<p class="ar-learning-topic-meta">176 个问题 · 44 篇论文</p>
+<p class="ar-learning-topic-meta">184 个问题 · 46 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="content-semantic-ids/">语义表征、用户知识与冷启动</a></h2>
 <p>一个没有点击记录的新物品，怎样进入依赖行为信号的推荐系统？</p>
-<p class="ar-learning-topic-meta">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-topic-meta">248 个问题 · 62 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="history-ranking-backbones/">用户历史与排序骨干</a></h2>
@@ -35,12 +35,12 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="slates-business-value/">列表与业务控制：重排、出价和长期价值</a></h2>
 <p>把单个物品按分数排好，为什么还不等于一张好列表？</p>
-<p class="ar-learning-topic-meta">168 个问题 · 42 篇论文</p>
+<p class="ar-learning-topic-meta">172 个问题 · 43 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="research-serving-loop/">自动研究与高效上线</a></h2>
 <p>一个离线更好的方案，怎样才算在真实请求和持续迭代中可用？</p>
-<p class="ar-learning-topic-meta">96 个问题 · 24 篇论文</p>
+<p class="ar-learning-topic-meta">100 个问题 · 25 篇论文</p>
 </article>
 </div>
 

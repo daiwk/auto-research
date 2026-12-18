@@ -1542,6 +1542,14 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:fab-prover-verifier",
+          "position": "制造 Prover–Verifier 将假设、代码检查、独立统计检验和验收状态串联。",
+          "tradeoff": "CRITIC 以工具反馈驱动答案修订，制造案例另需要原始遥测和工具/传感器层定位的外部真值。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -1618,6 +1626,14 @@
           "papers": [
             "agent-research:compaction-authorization",
             "agent-research:runtime-tickets"
+          ]
+        },
+        {
+          "title": "工具反馈与独立验收",
+          "body": "给出与根因相关的统计量只是证据之一，Verifier 需要回到相同原始数据核对假设；正常 lot 的大量 None 还会改变汇总分母。CRITIC 的纠错能力和故障定位验证需用各自任务测量。",
+          "papers": [
+            "agent-research:fab-prover-verifier",
+            "agent-research:critic"
           ]
         }
       ],
@@ -1713,9 +1729,19 @@
             "agent-research:compaction-authorization",
             "agent-research:runtime-tickets"
           ]
+        },
+        {
+          "id": "cross-dec18-fab-prover-verifier",
+          "question": "为什么应分别保存挑战记录与最终正确性？",
+          "answer": "最终正确性由外部标签决定。挑战记录表示核对过程和缺失证据，即使后续修正正确仍能定位最初的不确定性。",
+          "example": "先提出 etch 温度、独立测试反驳后改为流量故障，应保留两次判断和最后评分。",
+          "papers": [
+            "agent-research:fab-prover-verifier",
+            "agent-research:critic"
+          ]
         }
       ],
-      "updated": "2026-11-27",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "agent-research:runtime-tickets",
         "agent-research:rpl",
@@ -1771,7 +1797,8 @@
         "agent-research:caplite",
         "agent-research:agent-kernel",
         "agent-research:cape",
-        "agent-research:compaction-authorization"
+        "agent-research:compaction-authorization",
+        "agent-research:fab-prover-verifier"
       ],
       "updates": [
         {
@@ -1959,6 +1986,18 @@
             "agent-research:runtime-tickets": "5b00948adf9bb0542e98df053cfe7028c1ab6925099a181503296520a390d8d4"
           },
           "summary": "真实HMAC-SHA256 occurrence/sequence分域、精确UTF-8与长度前缀framing、完整有序计数、fresh session/boundary及SQLite持久消费。只释放认证原文，不执行LLM授权语义或真实Agent攻击；可信入口/key/counter隔离是外部前提。1MiB/有符号计数为本地准入，不承诺可用性或生产安全。 成本过高，不复现（审查 DONE）；仅承接小型CPU认证协议。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:fab-prover-verifier",
+            "agent-research:critic"
+          ],
+          "summary": "增加制造结构化根因的独立统计验收与合成故障分母。",
+          "source_revisions": {
+            "agent-research:fab-prover-verifier": "9b589c71d552e2220a4f7b28ceca5ce611d11c1fe5bee67da9715a613fdb6a67",
+            "agent-research:critic": "1315b411313b3dc0c0fcd7c117961e86175716d435d67bba8c08a18e98eb2324"
+          }
         }
       ]
     },
@@ -2545,6 +2584,14 @@
             "固定陪审团的计票",
             "同主题比较"
           ]
+        },
+        {
+          "paper": "agent-research:proofevolve",
+          "position": "ProofEvolve 让 kernel 认证的部分 AND-OR 证明结构成为可积累的搜索状态。",
+          "tradeoff": "AlphaEvolve 用外部可执行目标评程序，ProofEvolve 的闭合度与 schema 合并依赖独立可信符号核。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -2911,6 +2958,14 @@
           "papers": [
             "agent-research:peer-governance",
             "agent-research:agent-gym"
+          ]
+        },
+        {
+          "title": "局部证明进度与跨目标继承",
+          "body": "前沿增益解决当前目标先尝试哪条义务；schema 库解决后续目标继承哪段 kernel 已核知识。二者共同组成论文的持续搜索体系。本地闭合度只覆盖第一类调度所需分数。",
+          "papers": [
+            "agent-research:proofevolve",
+            "agent-research:alphaevolve"
           ]
         }
       ],
@@ -3369,9 +3424,19 @@
             "agent-research:peer-governance",
             "agent-research:agent-gym"
           ]
+        },
+        {
+          "id": "cross-dec18-proofevolve",
+          "question": "一个未闭合图的高分能推出跨题自我改进吗？",
+          "answer": "高分说明在给定 DAG 中已核义务多。跨题改进还要核验新抽取的 schema，并在隔离新目标上测其继承价值。",
+          "example": "根值从 1/2 升到 3/4，说明本目标有进展；只有后续定理能利用验证过的引理才是跨题证据。",
+          "papers": [
+            "agent-research:proofevolve",
+            "agent-research:alphaevolve"
+          ]
         }
       ],
-      "updated": "2026-12-08",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "agent-research:verified-quantum-wiki",
         "agent-research:rsi-opt",
@@ -3461,7 +3526,8 @@
         "agent-research:apex-prompt",
         "agent-research:x-harness",
         "agent-research:mini-frontier-lab",
-        "agent-research:peer-governance"
+        "agent-research:peer-governance",
+        "agent-research:proofevolve"
       ],
       "updates": [
         {
@@ -4095,6 +4161,18 @@
             "agent-research:agent-gym": "d7139e94405a6fb2e9fb49970d6f2153bf919f6864ab320f37d56963c36a6aef"
           },
           "summary": "补入共享库投票的固定门槛及期限，与 Agent Gym 的可复用规则人工准入对照。局部 CPU 计票和完整多 Agent 治理证据分开。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:proofevolve",
+            "agent-research:alphaevolve"
+          ],
+          "summary": "纳入形式证明的 AND-OR 进度与跨题 schema 继承边界。",
+          "source_revisions": {
+            "agent-research:proofevolve": "8195688c2f5aab7394be0c0f0e6efb884d737d9b55a46c84992d037705bac169",
+            "agent-research:alphaevolve": "26aa215ad685d1a70d49041d3417204d5ba1049d98234341e9607f73abd8ac09"
+          }
         }
       ]
     },
@@ -4259,6 +4337,14 @@
             "结果、负控与边界",
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:artrl-online",
+          "position": "ArtRL 将二元组反馈用于训练期间的异步任务版本刷新。",
+          "tradeoff": "T1 提供终端执行反馈的策略学习路线，ArtRL 需要额外的轨迹改写、版本协调与独立 verifier。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -4342,6 +4428,14 @@
           "papers": [
             "agent-research:in-context-continual-learning",
             "agent-research:harness-bandit"
+          ]
+        },
+        {
+          "title": "版本改变与固定环境的学习证据",
+          "body": "同一个任务名可能指不同难度版本。若旧版本信号迟到，直接用它更新新版本会混淆策略变化与环境变化。独立验收适合检查可解性，最终策略能力仍以隔离任务验证。",
+          "papers": [
+            "agent-research:artrl-online",
+            "agent-research:t1-terminal-rl"
           ]
         }
       ],
@@ -4457,9 +4551,19 @@
             "agent-research:in-context-continual-learning",
             "agent-research:harness-bandit"
           ]
+        },
+        {
+          "id": "cross-dec18-artrl-online",
+          "question": "异步刷新中 mixed 组为什么能关闭已发信号？",
+          "answer": "混合组已经给出奖励差与学习信号，最新观测说明先前极端组指示的停滞暂时消失。",
+          "example": "版本 2 先采到 0/0/0，后采到 0/1/0，则无需按前组失败立即降难。",
+          "papers": [
+            "agent-research:artrl-online",
+            "agent-research:t1-terminal-rl"
+          ]
         }
       ],
-      "updated": "2026-12-11",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "agent-research:frontier-opd",
         "agent-research:asteroid",
@@ -4521,7 +4625,8 @@
         "agent-research:ooas",
         "agent-research:budgeted-submapl",
         "agent-research:oscp",
-        "agent-research:in-context-continual-learning"
+        "agent-research:in-context-continual-learning",
+        "agent-research:artrl-online"
       ],
       "updates": [
         {
@@ -4741,6 +4846,18 @@
             "agent-research:harness-bandit": "f43f1b2f86d427b28fc0ed93b30e647e8f4d2df792d597a762489f155d889432"
           },
           "summary": "补入迟到提示下的配对遗憾分解，并区分该评测协议与 harness 训练预算分配所需的信号。"
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:artrl-online",
+            "agent-research:t1-terminal-rl"
+          ],
+          "summary": "纳入在线任务版本、过期信号和独立正负验收。",
+          "source_revisions": {
+            "agent-research:artrl-online": "7541af05d1f81d015d5d80535b3adbab3696b040e5193727b2653da1031d52e5",
+            "agent-research:t1-terminal-rl": "9601e5721f17d528aa4f1a5fda145c8406ebe0c90e4b964f76f2684f72f5d4fc"
+          }
         }
       ]
     },
@@ -4996,6 +5113,14 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "agent-research:creative-trace",
+          "position": "CreativeTrace 用固定标注的严格集合/路径/角色题追溯多人观点。",
+          "tradeoff": "CTXGAP 在不同执行视图上配对测事实恢复，CreativeTrace 的分族分母与会议语境决定严格评分难度。",
+          "sections": [
+            "同主题比较与边界"
+          ]
         }
       ],
       "analysis": [
@@ -5160,6 +5285,14 @@
           "papers": [
             "agent-research:crossirt",
             "agent-research:tame"
+          ]
+        },
+        {
+          "title": "来源问题与视图问题",
+          "body": "同一观点可以在不同轮次被命名、辩护和采纳。严格集合分对漏掉一个引用敏感。CTXGAP 则把重要事实和任务视图固定后测差距，不能直接拿两个总分比较可恢复性。",
+          "papers": [
+            "agent-research:creative-trace",
+            "agent-research:ctxgap"
           ]
         }
       ],
@@ -5375,9 +5508,19 @@
             "agent-research:crossirt",
             "agent-research:tame"
           ]
+        },
+        {
+          "id": "cross-dec18-creative-trace",
+          "question": "一次遗漏能令严格集合分归零，如何解释与单项归因的差距？",
+          "answer": "先检查题型与分母。全集合要求同时正确识别多条事件，单项归因只需一个标签；补充部分信用揭示漏掉多少信息。",
+          "example": "十个引用漏一个会让整题失败，九个正确引用仍可作为单独的召回信息。",
+          "papers": [
+            "agent-research:creative-trace",
+            "agent-research:ctxgap"
+          ]
         }
       ],
-      "updated": "2026-12-04",
+      "updated": "2026-12-18",
       "reviewed_papers": [
         "agent-research:physical-engineering-exam",
         "agent-research:scope-replay",
@@ -5438,7 +5581,8 @@
         "agent-research:citation-antigravity",
         "agent-research:branchcert",
         "agent-research:rankcert",
-        "agent-research:crossirt"
+        "agent-research:crossirt",
+        "agent-research:creative-trace"
       ],
       "updates": [
         {
@@ -5763,6 +5907,18 @@
           "english_source_revisions": {
             "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d",
             "agent-research:tame": "a7f6a475f7f0e22555453317dcca8a355af62ccfba323ea751d846c49e69a012"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "papers": [
+            "agent-research:creative-trace",
+            "agent-research:ctxgap"
+          ],
+          "summary": "纳入会议观点来源的严格集合与路径评分，保留分族及配对视图的分母区分。",
+          "source_revisions": {
+            "agent-research:creative-trace": "a9b9b52fd3c7dee9e710cdad76e9098c930aa8751bfaab41ae97b79c93057804",
+            "agent-research:ctxgap": "ed66b5cd42504e543e7a2e43357d7d115de5a60da44bd7f6ee9adb9c733eeb99"
           }
         }
       ]

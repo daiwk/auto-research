@@ -1,0 +1,20 @@
+{
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "caption": "Role separation, statistical verification and auditable RCA outcomes.",
+  "source_url": "https://arxiv.org/pdf/2612.19555v1#page=5",
+  "source_pdf_sha256": "ad07520a734342fd465726e9c66ab905240428d1c82915a6b19e7670771ac8f4",
+  "source_sha256": "ad07520a734342fd465726e9c66ab905240428d1c82915a6b19e7670771ac8f4",
+  "page_1_based": 5,
+  "bbox_pdf_points": [
+    70,
+    72,
+    545,
+    393
+  ],
+  "render_scale": 2.6,
+  "extraction": "crop of fixed original PDF, all selected figure panels",
+  "asset_sha256": "3d09444d13ecc150c0884a1352b3fa166fe7581e54c7e8b9ce43eaea72db6f64",
+  "width": 1235,
+  "height": 835
+}
