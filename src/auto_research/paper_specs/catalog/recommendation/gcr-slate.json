@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "gcr-slate",
+  "title": "Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates",
+  "paper_url": "https://arxiv.org/abs/2612.25623v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.25623v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.25623v1",
+  "detail_path": "recommendation-components/2612.25623-gcr-slate/README.md",
+  "first_author": "Lawrence Liu",
+  "first_author_affiliation": "Meta AI",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.25623v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "Meta AI"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-12-15",
+  "published_at": "2026-12-15T23:31:12Z",
+  "updated_at": "2026-12-15T23:31:12Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-17",
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No verified method-specific author source was located in the fixed manuscript and bounded public repository search as of 2026-12-18.",
+  "topic": [
+    "GCR",
+    "slates-business-value"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P0",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.gcr_slate_policy.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/gcr_slate_policy.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.gcr_slate_policy import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.25623v1",
+    "basis": "Learned contextual predictor and GPU-resident policy graph, private logged slates and full short-video post-ranking A/B, plus compiled serving/throughput tests.",
+    "source_location": "§3–5, §4.5 and Table 2",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "8a269d92e870e12bd0f0208fc4a84f474b0f249ca9f1f46a1682bffa7bb6aecd",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "a7603e14fb0a34282acc735237f7fafdc7d20b48895d5e5bd13d973376a75504",
+  "english_readme_sha256": "a36760f7be122f0db8121c0e9e8c441ffdce9b4ae73fa106cabfea45acd16524",
+  "summary": "CPU 函数接收固定候选集与 prefix→分数回调，检查动态顺序、去重、硬约束和无可行项时停止；不声称重现学习式 predictor 或 compiled serving。",
+  "fidelity_note": "The CPU routine consumes a closed pool and prefix-conditioned score callback, checking reordering, uniqueness, hard constraints and early termination. The learned predictor and compiled serving are outside its scope.",
+  "fixed_html_sha256": "52dc8aea6cde6719618021f502d0a379c9c6a6d19c0ba4076925d3c2052b3572",
+  "online_ab": [
+    {
+      "product": "Large-scale short-form video platform",
+      "metric": "Watch time",
+      "lift_percent": 0.6,
+      "p_value": null,
+      "source_location": "§5.2.2, Table 2",
+      "source_url": "https://arxiv.org/pdf/2612.25623v1",
+      "traffic": "Complete post-LSR GCR versus generator–evaluator, same upstream candidate set. Arm percentages, duration and confidence intervals are undisclosed in this table."
+    },
+    {
+      "product": "Large-scale short-form video platform",
+      "metric": "View count",
+      "lift_percent": 0.23,
+      "p_value": null,
+      "source_location": "§5.2.2, Table 2",
+      "source_url": "https://arxiv.org/pdf/2612.25623v1",
+      "traffic": "Complete post-LSR GCR versus generator–evaluator, same upstream candidate set. Arm percentages, duration and confidence intervals are undisclosed in this table."
+    },
+    {
+      "product": "Large-scale short-form video platform",
+      "metric": "Reshare",
+      "lift_percent": 2.84,
+      "p_value": null,
+      "source_location": "§5.2.2, Table 2",
+      "source_url": "https://arxiv.org/pdf/2612.25623v1",
+      "traffic": "Complete post-LSR GCR versus generator–evaluator, same upstream candidate set. Arm percentages, duration and confidence intervals are undisclosed in this table."
+    },
+    {
+      "product": "Large-scale short-form video platform",
+      "metric": "Follow",
+      "lift_percent": 4.85,
+      "p_value": null,
+      "source_location": "§5.2.2, Table 2",
+      "source_url": "https://arxiv.org/pdf/2612.25623v1",
+      "traffic": "Complete post-LSR GCR versus generator–evaluator, same upstream candidate set. Arm percentages, duration and confidence intervals are undisclosed in this table."
+    }
+  ],
+  "browse_topic": [
+    "多阶段排序与混排",
+    "重排、混排与多目标页面决策"
+  ],
+  "browse_company": "Meta"
+}

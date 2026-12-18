@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "page": 2,
+  "caption": "Fig. 2. System architecture of ARI across offline seed indexing, publish-time ingestion, and two-hop serving.…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    305,
+    48,
+    570,
+    154
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.00284v1#page=2",
+  "source_pdf_sha256": "4177680a89af28711a6ed654a6a80ec9fc9fba0ccbdf3606a6699dab512e8865",
+  "asset_sha256": "fa87d184e0b20bf8c2e2499e20fadac27f61a16261f4c5a36e944c28b4628237",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

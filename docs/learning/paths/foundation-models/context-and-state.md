@@ -7,7 +7,7 @@ hide:
 
 # 长上下文：注意力、递归状态与记忆
 
-[基础模型](index.md) / 216 个问题 · 54 篇论文
+[基础模型](index.md) / 220 个问题 · 55 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">216 个问题 · 54 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">220 个问题 · 55 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:ark-attention" data-paper-title="Not Every Token Deserves Softmax" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Not Every Token Deserves Softmax 基础模型 Carnegie Mellon University 2026-12-03 Ark 在每层、每个 KV 组写入 token 时作一次硬路由。保留分支缓存单独的键值并用指数核评分，压缩分支把键值写进固定大小的递归状态。未来查询同时读取两者。论文用全量衰减 softmax 作教师，在抽样查询上最小化路由分布的 KL，再用单侧压缩率惩罚避免留下全部 KV。硬路由的语言建模损失与路由器辅助损失分别更新对应参数。 完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。三种子诊断记录使用随机小数组及固定机制对照。本地交付 CPU L1 路由读出。在给定硬路由下验证指数缓存和线性状态的共享归一化。完整预训练和 GPU 吞吐对照成本过高，不复现（审查 DONE）。routed_attention 接收已投影的指数路 Q/K、正值线性特征、V、布尔路由与每步衰减。调用方将同时吸收到指数路 Q 和线性路，两路 K 不再缩放。CPU 参考逐特征保存对数质量和条件值均值，避免形成极端大小的线性特征乘积，再按两路质量合并输出。测试覆盖混合、全指数和全线性读出，核对极小及极大线性特征和长间隔衰减。  线性Attention 长上下文与状态 基础模型 长上下文：注意力、递归状态与记忆 一个 token 的分支何时确定，后续查询还能改变它吗？ 在该 token 写入每层每个 KV 组时确定，之后同组查询按既定分支读取它。 教学例：第二个 token 若已并入状态，第五个 token 的查询可以读取该状态，但没有第二个 token 的缓存键供单独打分。 2026-12-07">
@@ -1564,6 +1564,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>选中了三段历史，不等于已经让一个语言模型把三段压成忠实摘要。</p>
 <p class="ar-learning-sources">依据：复现边界；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.00958">原论文</a> · <a href="../../../../foundation-models/2610.00958-rea/">实现解读</a> · <a href="#qa-155fe90c15fcfee8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:task-operators" data-paper-title="Capturing In-Context Learning Dynamics with Task Operators" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Capturing In-Context Learning Dynamics with Task Operators 基础模型 University of Virginia 2026-10-01 传统 task vector 常用加性残差描述示例作用。论文把 context softmax mass 与示例 value 明确分成乘性和加性项。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入已测 causal attention、value 和 context mask，构造 w、b 与 context-masked u&#x27;，独立核对投影输出；没有运行 LLM 或读取测试答案。  Task Operators context-and-state 基础模型 长上下文：注意力、递归状态与记忆 w 为什么是乘性？ 去掉 context 后对剩余 attention 重新归一化，原质量为 w。 残余质量 .6 使 masked u&#x27; 乘 .6。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<span id="paper-foundation-models-task-operators-05fb27ca" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a3d6379c4a0693a2">w 为什么是乘性？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Atask-operators">Capturing In-Context Learning Dynamics with Task Operators</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>去掉 context 后对剩余 attention 重新归一化，原质量为 w。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>残余质量 .6 使 masked u&#x27; 乘 .6。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.01054v1">原论文</a> · <a href="../../../../foundation-models/2610.01054-task-operators/">实现解读</a> · <a href="#qa-a3d6379c4a0693a2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:task-operators" data-paper-title="Capturing In-Context Learning Dynamics with Task Operators" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Capturing In-Context Learning Dynamics with Task Operators 基础模型 University of Virginia 2026-10-01 传统 task vector 常用加性残差描述示例作用。论文把 context softmax mass 与示例 value 明确分成乘性和加性项。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入已测 causal attention、value 和 context mask，构造 w、b 与 context-masked u&#x27;，独立核对投影输出；没有运行 LLM 或读取测试答案。  Task Operators context-and-state 基础模型 长上下文：注意力、递归状态与记忆 b 来自哪里？ 原始归一化权重下示例 value 的加权和。 只用 context token 的 α_i v_i 相加。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-50d1e1f0496c6df4">b 来自哪里？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Atask-operators">Capturing In-Context Learning Dynamics with Task Operators</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原始归一化权重下示例 value 的加权和。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只用 context token 的 α_i v_i 相加。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.01054v1">原论文</a> · <a href="../../../../foundation-models/2610.01054-task-operators/">实现解读</a> · <a href="#qa-50d1e1f0496c6df4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:task-operators" data-paper-title="Capturing In-Context Learning Dynamics with Task Operators" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Capturing In-Context Learning Dynamics with Task Operators 基础模型 University of Virginia 2026-10-01 传统 task vector 常用加性残差描述示例作用。论文把 context softmax mass 与示例 value 明确分成乘性和加性项。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入已测 causal attention、value 和 context mask，构造 w、b 与 context-masked u&#x27;，独立核对投影输出；没有运行 LLM 或读取测试答案。  Task Operators context-and-state 基础模型 长上下文：注意力、递归状态与记忆 与 Unwrite 的状态不同？ Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 一个注入 w,b，另一个删除有界差分。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f38b55ed470d2095">与 Unwrite 的状态不同？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Atask-operators">Capturing In-Context Learning Dynamics with Task Operators</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个注入 w,b，另一个删除有界差分。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.01054v1">原论文</a> · <a href="../../../../foundation-models/2610.01054-task-operators/">实现解读</a> · <a href="#qa-f38b55ed470d2095">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:task-operators" data-paper-title="Capturing In-Context Learning Dynamics with Task Operators" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Capturing In-Context Learning Dynamics with Task Operators 基础模型 University of Virginia 2026-10-01 传统 task vector 常用加性残差描述示例作用。论文把 context softmax mass 与示例 value 明确分成乘性和加性项。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。CPU L1，Task Operators：ICL 注意力的仿射参数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入已测 causal attention、value 和 context mask，构造 w、b 与 context-masked u&#x27;，独立核对投影输出；没有运行 LLM 或读取测试答案。  Task Operators context-and-state 基础模型 长上下文：注意力、递归状态与记忆 怎么证实局部恒等式？ 用原 attention 全量加权的投影同仿射重建比较。 两个 head 的 w=.8/.3 要分别使用。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 长上下文：注意力、递归状态与记忆</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-b93ad7a4d9ce9229">怎么证实局部恒等式？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Atask-operators">Capturing In-Context Learning Dynamics with Task Operators</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Virginia</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用原 attention 全量加权的投影同仿射重建比较。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个 head 的 w=.8/.3 要分别使用。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.01054v1">原论文</a> · <a href="../../../../foundation-models/2610.01054-task-operators/">实现解读</a> · <a href="#qa-b93ad7a4d9ce9229">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:triadic-linear-attention" data-paper-title="Triadic Linear Attention: Three-Dimensional Recurrent States for Long-Context Sequence Modeling" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/context-and-state" data-search="Triadic Linear Attention: Three-Dimensional Recurrent States for Long-Context Sequence Modeling 基础模型 MIT / MIT-IBM Watson AI Lab 2026-09-29 普通线性注意力写入的二维状态；Triadic 再加入第二 key，写入，读取时用收缩两个 key 轴。第二 key 维度为时，状态容量乘以，只新增两组 projection；严格退化为普通线性注意力。 复现级别：L1 递推机制。复现级别：L1 递推机制。实现论文 Eq. (2)–(3) 的写入、双 query 收缩和按第二 key 轴衰减。triadic_linear_attention 是透明的 recurrent reference，测试对照显式求和、检查因果性、退化与梯度；三种子机制结果见 metrics/mechanism-seeds42-44.json。未实现论文 Triton chunkwise kernel、Gated DeltaNet upcycling 或长书语言建模，不能把小张量一致性当成论文效果复现。  网络架构 线性注意力 长上下文 基础模型 长上下文：注意力、递归状态与记忆 线性注意力的“状态”是逐条历史列表，还是累积的关联记忆？ 普通线性注意力把key与value的外积写入累积二维状态，读取用query收缩，而不是逐条保留原始KV列表。Triadic在此基础上增加一个key轴，讨论的是关联状态容量与寻址条件。 示意：状态像把多次写入叠加到一张关联表；新增key轴相当于增加一种联合寻址条件。 2026-10-27">

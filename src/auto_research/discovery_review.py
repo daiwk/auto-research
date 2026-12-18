@@ -330,15 +330,17 @@ def classify_candidate(track: str, candidate: dict) -> dict:
         bucket = "priority-fulltext-review" if priority else "historical-fulltext-review"
         reason = "previous capture or unchanged v1 is not catalog membership or method/cost closure"
     elif candidate.get("repository_status") == "selection-reviewed":
+        scope = ("protected primary-source selection" if candidate.get("primary_source_selection_completed")
+                 else "P2 selection")
         if priority:
             bucket = "priority-fulltext-review"
-            reason = "new priority evidence reopens window-only P2 selection"
+            reason = f"new priority evidence reopens window-only {scope}"
         elif production:
             bucket = "production-fulltext-review"
-            reason = "traceable production lead reopens P2 selection; deployment/A/B remains unverified"
+            reason = f"traceable production lead reopens {scope}; deployment/A/B remains unverified"
         else:
             bucket = "selection-reviewed-method-unverified"
-            reason = "window-only P2 selection complete; original method remains unverified"
+            reason = f"window-only {scope} complete; original method remains unverified"
     elif candidate.get("repository_status") != "new":
         bucket = "already-closed"
         reason = f"repository status is {candidate.get('repository_status')}"

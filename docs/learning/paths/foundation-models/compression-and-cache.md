@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩：权重、KV 缓存与服务带宽
 
-[基础模型](index.md) / 180 个问题 · 45 篇论文
+[基础模型](index.md) / 188 个问题 · 47 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">188 个问题 · 47 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 Fisher分配器改变的是量化器本身吗？ 不是。它决定各层分到多少rank、密度或bit预算，底层压缩primitive仍可保持不变；只有固定同一primitive和匹配总大小，才能把质量差异归因于分配。 教学例：同一SVD压缩器给第一层rank2、第二层rank4，与每层都rank3，是预算安排变化，不是换了新的SVD。 2026-11-30">
@@ -239,6 +239,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：pending的640状态必须查不到；失败后删除，不能用全零状态代替成功检查点。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、高成本完整实验；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.26020v1">原论文</a> · <a href="../../../../foundation-models/2611.26020-frontier-replay/">实现解读</a> · <a href="#qa-5bfdaf13be8a94da">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:cap-track" data-paper-title="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity 基础模型 Meta 2026-11-18 固定 dispatch rate 会随实例弹缩和 token mix 变化而失效。CAP 快速返回容量拒绝，TRACK 在域级别依据标记的 429 与成功量调速。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只对已有域级计数和显式冻结状态计算下一目标速率，无真实网关、租约、排队或负载压测。  CAP-AND-TRACK compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 为何只统计明确 429？ 超时可能来自网络故障，不能确定是容量拒绝。 把故障超时计算为容量会错误减速。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-cap-track-8d164e54" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-af6381ece4cfc7ab">为何只统计明确 429？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acap-track">Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>超时可能来自网络故障，不能确定是容量拒绝。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把故障超时计算为容量会错误减速。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.24891v1">原论文</a> · <a href="../../../../foundation-models/2611.24891-cap-track/">实现解读</a> · <a href="#qa-af6381ece4cfc7ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:cap-track" data-paper-title="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity 基础模型 Meta 2026-11-18 固定 dispatch rate 会随实例弹缩和 token mix 变化而失效。CAP 快速返回容量拒绝，TRACK 在域级别依据标记的 429 与成功量调速。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只对已有域级计数和显式冻结状态计算下一目标速率，无真实网关、租约、排队或负载压测。  CAP-AND-TRACK compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 三个切减区间如何划分？ (2%,50%]、(50%,65%]、&gt;65% 对应 .99/.85/.5。 65% 是 .85，66% 是 .5。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-bace27532a3cd452">三个切减区间如何划分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acap-track">Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>(2%,50%]、(50%,65%]、&gt;65% 对应 .99/.85/.5。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>65% 是 .85，66% 是 .5。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.24891v1">原论文</a> · <a href="../../../../foundation-models/2611.24891-cap-track/">实现解读</a> · <a href="#qa-bace27532a3cd452">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:cap-track" data-paper-title="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity 基础模型 Meta 2026-11-18 固定 dispatch rate 会随实例弹缩和 token mix 变化而失效。CAP 快速返回容量拒绝，TRACK 在域级别依据标记的 429 与成功量调速。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只对已有域级计数和显式冻结状态计算下一目标速率，无真实网关、租约、排队或负载压测。  CAP-AND-TRACK compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 与 LoopCache 的优化对象？ TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 同一个模型 rollout 速度和域级入流可分别变化。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-8e72a61ce0b3fdd0">与 LoopCache 的优化对象？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acap-track">Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一个模型 rollout 速度和域级入流可分别变化。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.24891v1">原论文</a> · <a href="../../../../foundation-models/2611.24891-cap-track/">实现解读</a> · <a href="#qa-8e72a61ce0b3fdd0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:cap-track" data-paper-title="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity 基础模型 Meta 2026-11-18 固定 dispatch rate 会随实例弹缩和 token mix 变化而失效。CAP 快速返回容量拒绝，TRACK 在域级别依据标记的 429 与成功量调速。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。CPU L1，CAP-AND-TRACK：由明确拒绝反馈跟踪容量的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地只对已有域级计数和显式冻结状态计算下一目标速率，无真实网关、租约、排队或负载压测。  CAP-AND-TRACK compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 安静期为何冻结上调？ 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。 实际速率只有目标一半，即使零 429 也不升。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-962964dc802c07d1">安静期为何冻结上调？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acap-track">Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>实际速率只有目标一半，即使零 429 也不升。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.24891v1">原论文</a> · <a href="../../../../foundation-models/2611.24891-cap-track/">实现解读</a> · <a href="#qa-962964dc802c07d1">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loopcache-interface" data-paper-title="LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers 基础模型 Peking University 2026-11-18 固定深度的draft可能沿过时轨迹继续推进。LoopCache用新候选相对旧候选的logit差控制替换，并清除依赖旧token的所有后代。推测路径轮转读取同一loop cache，独立KV分支再以正确loop缓存重算；浅层差异较大时才单独读取对应loop的cache。Fixed-v1 source. 不是完整模型. 完整实验：成本过高，不复现（审查 DONE）。本地生成小张量/接口案例仅为诊断，不是公开能力benchmark；l0_interface组件；不是完整模型. 完整实验：成本过高，不复现（审查 DONE）。仅实现Eq2–4的阈值更新、循环loop编号、浅层cache选择及最近完整验证周期接口，标记L0。没有模型、实际KV内存、exact verifier、随机采样拒绝或token提交；tokens_committed固定为0是接口边界，不是模型指标。  推理与系统效率 循环模型与KV调度 基础模型 推理压缩：权重、KV 缓存与服务带宽 循环cache调度解决什么瓶颈？ 将单步读取的长前缀cache从多个loop集中为一个；这减少读取来源，不代表推测计算已变为精确。 教学例：R=4时全局步骤依次读取1、2、3、4、1，但spec token当前深度可能是3。 2026-11-19">
@@ -1511,6 +1564,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>两组query都读取同一个KV头，仅修正其中一组输出会留下另一组坐标不一致。</p>
 <p class="ar-learning-sources">依据：核心公式、数据协议与结果；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.12338">原论文</a> · <a href="../../../../foundation-models/2610.12338-vfold/">实现解读</a> · <a href="#qa-b09ec1e40fd85a6f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:kv2-cache" data-paper-title="KV$^2$: A Self-Refining KV Cache" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="KV$^2$: A Self-Refining KV Cache 基础模型 Karlsruhe Institute of Technology 2026-10-02 长缓存压缩中，全部 token 作为重构查询代价很高。KV² 先用 KeyDiff 选出每 chunk 少量 probe，再从完整 cache 的因果前向取分数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地接受 KeyDiff 和已测局部重构注意力，检查 chunk 选择、max、全局 head mask。真实 causal reconstruction 与 KV 内存测量不在 CPU 诊断中。  KV² compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 KeyDiff 能直接决定 eviction 吗？ 原文先用它优选 probe，最终由重构 attention 决定。 proxy 高的 token 可在低重构分时被淘汰。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-kv2-cache-1e1717cf" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-7152be13df4730d9">KeyDiff 能直接决定 eviction 吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Akv2-cache">KV$^2$: A Self-Refining KV Cache</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Karlsruhe Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>原文先用它优选 probe，最终由重构 attention 决定。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>proxy 高的 token 可在低重构分时被淘汰。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.03198v1">原论文</a> · <a href="../../../../foundation-models/2610.03198-kv2-cache/">实现解读</a> · <a href="#qa-7152be13df4730d9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:kv2-cache" data-paper-title="KV$^2$: A Self-Refining KV Cache" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="KV$^2$: A Self-Refining KV Cache 基础模型 Karlsruhe Institute of Technology 2026-10-02 长缓存压缩中，全部 token 作为重构查询代价很高。KV² 先用 KeyDiff 选出每 chunk 少量 probe，再从完整 cache 的因果前向取分数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地接受 KeyDiff 和已测局部重构注意力，检查 chunk 选择、max、全局 head mask。真实 causal reconstruction 与 KV 内存测量不在 CPU 诊断中。  KV² compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 为什么查询按原位置排序后 append？ 选择不是在原位重插。append 令真实前向访问整个 prefilled cache。 每 chunk 选择 [5,2]，输入顺序 [2,5]。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-32d8982b154b70a7">为什么查询按原位置排序后 append？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Akv2-cache">KV$^2$: A Self-Refining KV Cache</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Karlsruhe Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>选择不是在原位重插。append 令真实前向访问整个 prefilled cache。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>每 chunk 选择 [5,2]，输入顺序 [2,5]。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.03198v1">原论文</a> · <a href="../../../../foundation-models/2610.03198-kv2-cache/">实现解读</a> · <a href="#qa-32d8982b154b70a7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:kv2-cache" data-paper-title="KV$^2$: A Self-Refining KV Cache" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="KV$^2$: A Self-Refining KV Cache 基础模型 Karlsruhe Institute of Technology 2026-10-02 长缓存压缩中，全部 token 作为重构查询代价很高。KV² 先用 KeyDiff 选出每 chunk 少量 probe，再从完整 cache 的因果前向取分数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地接受 KeyDiff 和已测局部重构注意力，检查 chunk 选择、max、全局 head mask。真实 causal reconstruction 与 KV 内存测量不在 CPU 诊断中。  KV² compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 与 LoopCache 路径差异？ KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 两者可各自影响内存和时延。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-76f8d476a4160970">与 LoopCache 路径差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Akv2-cache">KV$^2$: A Self-Refining KV Cache</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Karlsruhe Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两者可各自影响内存和时延。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.03198v1">原论文</a> · <a href="../../../../foundation-models/2610.03198-kv2-cache/">实现解读</a> · <a href="#qa-76f8d476a4160970">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:kv2-cache" data-paper-title="KV$^2$: A Self-Refining KV Cache" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="KV$^2$: A Self-Refining KV Cache 基础模型 Karlsruhe Institute of Technology 2026-10-02 长缓存压缩中，全部 token 作为重构查询代价很高。KV² 先用 KeyDiff 选出每 chunk 少量 probe，再从完整 cache 的因果前向取分数。 完整实验成本过高，不复现（审查 DONE）。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。CPU L1，KV²：稀疏重构查询与局部 eviction 分数的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地接受 KeyDiff 和已测局部重构注意力，检查 chunk 选择、max、全局 head mask。真实 causal reconstruction 与 KV 内存测量不在 CPU 诊断中。  KV² compression-and-cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 sink 如何保证保留？ 每 head budget 先计入 sink，再跨 chunk 选剩余高分。 keep=2、sink=1，只额外保留最佳非 sink。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-639e302743ea15e7">sink 如何保证保留？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Akv2-cache">KV$^2$: A Self-Refining KV Cache</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Karlsruhe Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每 head budget 先计入 sink，再跨 chunk 选剩余高分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>keep=2、sink=1，只额外保留最佳非 sink。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2610.03198v1">原论文</a> · <a href="../../../../foundation-models/2610.03198-kv2-cache/">实现解读</a> · <a href="#qa-639e302743ea15e7">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:irekogpt" data-paper-title="IrekoGPT: Turning Structured Pruning into Post-Hoc Slimmable LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="IrekoGPT: Turning Structured Pruning into Post-Hoc Slimmable LLMs 基础模型 University of Modena and Reggio Emilia 2026-10-01 保留 SliceGPT 投影矩阵而非直接丢弃，使同一 checkpoint 暴露嵌套宽度；再以多压缩率校准和 ridge 修正下游线性层。 复现级别：L1 核心机制诊断。复现级别：L1 核心机制诊断。执行嵌套子网合同；未加载原模型或复现吞吐。执行嵌套子网合同；未加载原模型或复现吞吐。本地对照口径：基线为机制关闭或默认状态，实验组执行定义性算子；L1 不报告正式相对提升，百分比不适用。  结构剪枝 可伸缩模型 推理效率 基础模型 推理压缩：权重、KV 缓存与服务带宽 IrekoGPT 为什么想让一个 checkpoint 暴露多种嵌套宽度？ 不同推理预算可使用不同宽度，而不必分别维护完全独立的剪枝模型。保留投影基后，不同k选择同一基的前k维，再通过多压缩率校准适配这些子网。 示意：同一模型可使用较窄前缀或较宽前缀，两者共享一套有序投影基。 2026-10-27">

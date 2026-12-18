@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| FLEx | [Thanks for Failing: Better Test-Time Search from Wrong Attempts](2612.21487-flex-failure/README.md) | Meta Superintelligence Labs / UC Berkeley，2026-12-14 | [原作者入口](https://github.com/facebookresearch/FLEx)；[Public author source](https://github.com/facebookresearch/FLEx/tree/a00ac13105e5945203ca5d71eb748c8746376f80); commit and source tree verified. | `flex-failure`：仅低成本组件，完整实验不复现 |
 | On-policy distillation | [Match While Alive: A Survival View of On-Policy Trajectory Distillation](2612.12553-cox-opd/README.md) | University of Texas at Austin，2026-12-08 | [原作者入口](https://github.com/xinyangATK/TrajMatchingAlive/tree/7a9bdf89aeb6a7b81918e4c96617a1082184dea4)；The linked MIT author repository has rollout, survival-weighted training and evaluation entry points. | `cox-opd`：仅低成本组件，完整实验不复现 |
 | 奖励与信用分配 | [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](2612.09450-rtr-davpo/README.md) | Decart.ai，2026-12-06 | 未发现官方代码 | `rtr-davpo`：仅低成本组件，完整实验不复现 |
 | 策略优化 | [Sample-Efficient Self-Training and Self-Play for Large Language Models](2612.10086-self-training-efficiency/README.md) | Google，2026-12-06 | 未发现官方代码 | `self-training-efficiency`：仅低成本组件，完整实验不复现 |
@@ -20,6 +21,7 @@
 | RLVR训练推理差异 | [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](2611.41862-sampler-replay/README.md) | Mila; Université de Montréal，2026-11-30 | [原作者入口](https://github.com/chandar-lab/Sampler-Replay)；作者仓库可访问，未核到项目级许可证；独立公式实现，未复制上游源。 | `sampler-replay`：仅低成本组件，完整实验不复现 |
 | 上下文压缩 | [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](2611.41420-suffice/README.md) | The Chinese University of Hong Kong，2026-11-30 | [原作者入口](https://github.com/xxyQwQ/SuffiCE)；正文声明作者代码链接，但本轮repo/readme/tree均不可用；未核实可访问发布/许可证，不称已验证开源。 | 资料键 `suffice`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 升级审计 | [When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection](2611.41071-hybrid-certified/README.md) | School of Economics and Management, Tsinghua University，2026-11-30 | [原作者入口](https://github.com/Cqyiiii/when-winner-curse-protects)；作者公开统计重放仓库；README明确尚未选择research-code license。未复制上游源码；103106B事实数组仅cache、不提交，固定commit与SHA已记录。 | `hybrid-certified`：仅低成本组件，完整实验不复现 |
+| CFA | [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](2611.39202-cfa-anchors/README.md) | University of California, Los Angeles，2026-11-29 | 未发现官方代码 | `cfa-anchors`：仅低成本组件，完整实验不复现 |
 | policy-optimization | [TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training](2611.39004-tap/README.md) | Rutgers University，2026-11-28 | 未发现官方代码 | `tap`：仅低成本组件，完整实验不复现 |
 | 学生轨迹蒸馏 | [AbstentionOPSD: One Example Is Enough to Change When a Reasoning Model Abstains](2611.36016-abstention-opsd/README.md) | Tsinghua University，2026-11-26 | 未发现官方代码 | `abstention-opsd`：仅低成本组件，完整实验不复现 |
 | reward-and-credit | [BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees](2611.34746-briar/README.md) | Jilin University，2026-11-25 | 未发现官方代码 | `briar`：仅低成本组件，完整实验不复现 |
@@ -149,6 +151,7 @@
 | 组相对策略优化 | [When KL Regularization Misfires in Group Policy Optimization](2610.12161-zcpo/README.md) | Alibaba Group，2026-10-08 | 未发现官方代码 | `zcpo` |
 | On-policy self-distillation | [Which Skill to Distill? SGUID: Selecting a Compact Skill Bank for Model–Skill Co-Evolution](2610.12367-sguid/README.md) | New York University，2026-10-08 | 未发现官方代码 | `sguid` |
 | On-policy distillation | [Why On-Policy Distillation Sometimes Fails: Vanishing Learning Signals](2610.11247-opd-learning-signals/README.md) | University of Pennsylvania，2026-10-08 | [已开源](https://github.com/leizhao7/opd-learning-signals) | `opd-learning-signals` |
+| Selective RL Transfer | [Selective Transfer of RL Updates for Visual Reasoning](2610.08659-selective-rl-transfer/README.md) | Independent Researcher，2026-10-06 | 未发现官方代码 | `selective-rl-transfer`：仅低成本组件，完整实验不复现 |
 | Agentic RL | [Follow the Winners: Conservative Policy Improvement with the Cross-Entropy Method for Critic-Free RFT](2610.03361-follow-the-winners/README.md) | Trent AI Limited，2026-10-02 | 未发现官方代码 | `follow-the-winners` |
 | 后训练数据选择 | [LESSER: Post-Training Data Selection with Output-Layer Gradients](2610.03702-lesser/README.md) | University of Pennsylvania，2026-10-02 | 未发现官方代码 | `lesser` |
 | 异步 RL | [Asynchronous LLM Post-Training: Group-Mass Capping and Convergence Analysis](2610.01896-gmc-grpo/README.md) | The Ohio State University，2026-10-01 | 未发现官方代码 | `gmc-grpo` |
@@ -251,6 +254,7 @@
 | 在线强化学习 | [Reinforcement Learning for Code Optimization](2607.25970-code-optimization-rl/README.md) | FAIR at Meta / Inria，2026-07-28 | 未发现官方代码 | 计划键 `code-optimization-rl`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | On-policy distillation | [Relay-OPD](2607.26057-relay-opd/README.md) | Zhejiang University，2026-07-28 | [已开源](https://github.com/ZJU-REAL/Relay-OPD) | `relay-opd` |
 | 奖励建模与评估协议 | [What do Reward Models Memorize?](2607.24484-rm-memorization-protocol/README.md) | ILLC, University of Amsterdam，2026-07-27 | [原作者入口](https://github.com/ioverho/rm-shortcuts)；作者正文直接链接ioverho/rm-shortcuts，固定SHA已核验；根树无LICENSE，GitHub license=null，新增作者源码授权未确认。本地据公开论文独立重写，不复制作者代码。 | `rm-memorization-protocol`：仅低成本组件，完整实验不复现 |
+| 一阶 ICL Shapley | [First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation](2607.22766-in-context-shapley/README.md) | Google，2026-07-24 | [原作者入口](https://github.com/google-research/in-context-data-valuation)；[Public author source](https://github.com/google-research/in-context-data-valuation/tree/23fee36290d30b5ec7f1b32d8f10aee7ac2d7038); commit and source tree verified. | `in-context-shapley`：仅低成本组件，完整实验不复现 |
 | post-training | [Co-Evolving LLM Evaluators and Policies via DynamicRubric](../reproductions/2607.20083-dynamic-rubric/README.md) | WeChat / Tencent，2026-07-22 | 未发现官方代码 | `dynamic-rubric` |
 | 过程奖励 | [TCR](2607.19824-tcr/README.md) | 论文未列机构，2026-07-22 | 未发现官方代码 | `tcr` |
 | RLVR | [ISO: An RLVR-Native Optimization Stack](2607.19331-iso-rlvr/README.md) | The University of Texas at Austin，2026-07-21 | [已开源](https://github.com/zhuhanqing/ISO) | `iso-rlvr` |

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 2,
+  "caption": "Figure 1 RLEF training loop. The generator policy πθ is updated, while the encoder E, asymmetric KNN index,…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    65,
+    65,
+    547,
+    265
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.03359v1#page=2",
+  "source_pdf_sha256": "c060eb7b548314b3910f2c403bbfdb48dd38aa18f34159382fe325a3b7640bbd",
+  "asset_sha256": "52f8bd602b7837c824fdf4da1ede7dcb1423d1e8a6a299008cdc9b7a6948965d",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

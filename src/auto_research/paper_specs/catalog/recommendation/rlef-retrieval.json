@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "rlef-retrieval",
+  "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+  "paper_url": "https://arxiv.org/abs/2612.03359v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.03359v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.03359v1",
+  "detail_path": "recommendation-components/2612.03359-rlef-retrieval/README.md",
+  "first_author": "Ziwei Guan",
+  "first_author_affiliation": "Meta Platforms, Inc.",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.03359v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "Meta Platforms, Inc.",
+    "University of Virginia"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-12-02",
+  "published_at": "2026-12-02T08:05:31Z",
+  "updated_at": "2026-12-02T08:05:31Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No verified method-specific author source was located in the fixed manuscript and bounded public repository search as of 2026-12-18.",
+  "topic": [
+    "RLEF",
+    "retrieval-matching"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P0",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.rlef_retrieval.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/rlef_retrieval.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.rlef_retrieval import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.03359v1",
+    "basis": "Private attributed conversion and engagement logs, frozen serving encoder/index, 3,000 SFT examples, 8 rollouts per seed with 256 rollouts per optimizer step, five runs and two 14-day production tests.",
+    "source_location": "§5–6, Appendix C",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "c060eb7b548314b3910f2c403bbfdb48dd38aa18f34159382fe325a3b7640bbd",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "e6c7c21f0719cac35d7b3557ea72f940420d07e8153b429cf437b2432f1a45ce",
+  "english_readme_sha256": "47ea1a360257a9b70bed934802fd711798912b507a98431a619b493a609ba2e4",
+  "summary": "CPU 输入完整固定排序、目标权重和外部格式计数，执行 DR-DCG、固定 z 归一化、格式罚项及中心化；不加载生产 encoder、私有日志或策略。",
+  "fidelity_note": "CPU code consumes a complete fixed ranking, target weights and external format counts to compute DR-DCG, calibrated output reward and centered advantages; no production encoder, logs or policy is run.",
+  "fixed_html_sha256": "cc26ef7fa0c9e5e845c50ebb7f0403b2c5b3c2e476d575a71c7a7f2d0545e0e1",
+  "online_ab": [
+    {
+      "product": "Meta App Ads",
+      "metric": "Topline, first deployment",
+      "lift_percent": 2.1,
+      "p_value": null,
+      "source_location": "§6, staged online deployments",
+      "source_url": "https://arxiv.org/pdf/2612.03359v1",
+      "traffic": "Two independent 14-day user-randomized tests: zero-shot path versus previous system, then RLEF generator plus updated ordering versus the zero-shot path; CI for topline 0.61–3.59% and 1.05–4.56%."
+    },
+    {
+      "product": "Meta App Ads",
+      "metric": "App-event conversion rate, first deployment",
+      "lift_percent": 1.0,
+      "p_value": null,
+      "source_location": "§6, staged online deployments",
+      "source_url": "https://arxiv.org/pdf/2612.03359v1",
+      "traffic": "Two independent 14-day user-randomized tests: zero-shot path versus previous system, then RLEF generator plus updated ordering versus the zero-shot path; CI for topline 0.61–3.59% and 1.05–4.56%."
+    },
+    {
+      "product": "Meta App Ads",
+      "metric": "Topline, follow-up deployment",
+      "lift_percent": 2.79,
+      "p_value": null,
+      "source_location": "§6, staged online deployments",
+      "source_url": "https://arxiv.org/pdf/2612.03359v1",
+      "traffic": "Two independent 14-day user-randomized tests: zero-shot path versus previous system, then RLEF generator plus updated ordering versus the zero-shot path; CI for topline 0.61–3.59% and 1.05–4.56%."
+    },
+    {
+      "product": "Meta App Ads",
+      "metric": "App-event conversion rate, follow-up deployment",
+      "lift_percent": 0.8,
+      "p_value": null,
+      "source_location": "§6, staged online deployments",
+      "source_url": "https://arxiv.org/pdf/2612.03359v1",
+      "traffic": "Two independent 14-day user-randomized tests: zero-shot path versus previous system, then RLEF generator plus updated ordering versus the zero-shot path; CI for topline 0.61–3.59% and 1.05–4.56%."
+    }
+  ],
+  "browse_topic": [
+    "召回与匹配",
+    "生成式召回与意图条件"
+  ],
+  "browse_company": "Meta"
+}

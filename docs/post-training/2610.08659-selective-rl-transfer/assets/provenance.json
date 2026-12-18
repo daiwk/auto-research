@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 4,
+  "caption": "Figure 1: Selective RL-update transfer. Four stages isolate R −B, select a matrixwise direction, restore its Frobenius norm,…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    101,
+    78,
+    510,
+    292
+  ],
+  "source_url": "https://arxiv.org/pdf/2610.08659v2#page=4",
+  "source_pdf_sha256": "16c057000e69910fadf00cbfdcdd0e1c58d9177828e9ef4a6fb7c132a509b948",
+  "asset_sha256": "593345d86faee8d79c376650ca0f9ae607a636ecc70976800305d11707218769",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

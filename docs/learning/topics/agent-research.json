@@ -133,7 +133,9 @@
         "agent-research:memlife",
         "agent-research:dualpm",
         "agent-research:memory-descendant",
-        "post-training:suffice"
+        "post-training:suffice",
+        "agent-research:shared-memory-world",
+        "agent-research:frame-cache-replay"
       ]
     },
     {
@@ -209,7 +211,8 @@
         "agent-research:agent-kernel",
         "agent-research:cape",
         "agent-research:compaction-authorization",
-        "agent-research:fab-prover-verifier"
+        "agent-research:fab-prover-verifier",
+        "agent-research:tether-policy"
       ]
     },
     {
@@ -319,7 +322,8 @@
         "agent-research:x-harness",
         "agent-research:mini-frontier-lab",
         "agent-research:peer-governance",
-        "agent-research:proofevolve"
+        "agent-research:proofevolve",
+        "agent-research:stagegate-rsi"
       ]
     },
     {
@@ -481,7 +485,11 @@
         "agent-research:branchcert",
         "agent-research:rankcert",
         "agent-research:crossirt",
-        "agent-research:creative-trace"
+        "agent-research:creative-trace",
+        "agent-research:bounded-judge-cmle",
+        "agent-research:dric-control",
+        "agent-research:shibboleth-metrics",
+        "agent-research:s1-logit-shap"
       ]
     }
   ]

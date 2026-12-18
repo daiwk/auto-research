@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2026-11-16",
+    "end": "2026-12-18"
+  },
+  "reviews": [
+    {
+      "id": "official:meta-universal-brain-model",
+      "title": "Universal Brain Model: a unified architecture to scale with human brain activity",
+      "published": null,
+      "updated": null,
+      "revision": null,
+      "metadata_sha256": "7719f454614eb0ce5547ea691ca3a7163a29a3cee65a5f09e368f7b6b6357e51",
+      "publication_date_precision": "unverified",
+      "identity_kind": "official_non_arxiv_fixed_pdf",
+      "track": "foundation-model",
+      "priority": "P0",
+      "verified_priority_organizations": [
+        "Meta"
+      ],
+      "source_url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf",
+      "source_sha256": "7719f454614eb0ce5547ea691ca3a7163a29a3cee65a5f09e368f7b6b6357e51",
+      "source_kind": "author_repository_pdf",
+      "source_bytes": 7161107,
+      "source_commit": "8bb91c7dfe6336eb3839436aee4568d4b9bad0ed",
+      "locations": [
+        "PDF page 4",
+        "PDF pages 41–43"
+      ],
+      "decision": "reviewed_deferred",
+      "resolution": "not_reproduced_high_cost",
+      "reason": "原作者固定 PDF p4、41–43：113.1k 小时、38.1k 参与者、526 studies 的五类脑记录，预训练配置每模型 8 H100；大规模配置约 590 GPU 小时（73 小时×8），另有多任务适配。 成本过高，不复现（审查 DONE）。公开日期待核，官方 repo 事件不等于首发日期。",
+      "cost_assessment": {
+        "source_url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf",
+        "basis": "原作者固定 PDF p4、41–43：113.1k 小时、38.1k 参与者、526 studies 的五类脑记录，预训练配置每模型 8 H100；大规模配置约 590 GPU 小时（73 小时×8），另有多任务适配。",
+        "scale": "原作者固定 PDF p4、41–43：113.1k 小时、38.1k 参与者、526 studies 的五类脑记录，预训练配置每模型 8 H100；大规模配置约 590 GPU 小时（73 小时×8），另有多任务适配。",
+        "source_locations": [
+          "PDF pages 41–43"
+        ],
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "cost_type": "published configuration / not locally measured",
+        "local_full_campaign_measured": false
+      },
+      "review_done": true,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "fulltext_review_completed": true,
+      "method_review_completed": true,
+      "full_article_read_claimed": false,
+      "primary_source_selection_completed": true,
+      "status": "deferred",
+      "review_decision": "reviewed_deferred",
+      "full_experiment_review_done": true,
+      "implementation_status": "not_implemented_by_review",
+      "review_artifact": "research-audits/nov16-dec18-review-closure/official-primary-review.json",
+      "full_text_review": {
+        "scope": "full-text",
+        "source_locations": [
+          "PDF page 4",
+          "PDF pages 41–43"
+        ]
+      },
+      "source_provenance": [
+        {
+          "source_kind": "fixed-primary-source",
+          "source_url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf"
+        }
+      ]
+    }
+  ]
+}

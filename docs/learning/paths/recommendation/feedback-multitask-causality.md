@@ -7,7 +7,7 @@ hide:
 
 # 学习信号、多任务与反馈偏差
 
-[搜广推](index.md) / 164 个问题 · 41 篇论文
+[搜广推](index.md) / 172 个问题 · 43 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">164 个问题 · 41 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">172 个问题 · 43 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rolgal-cvr" data-paper-title="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling 搜广推与 LLM 应用 Meta 2026-12-09 持续广告训练中的伪转化或迟延反馈可能覆盖稳定偏好。方法先做一阶高斯观测的贝叶斯恢复，再用慢时变参考判定高风险标签。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。  RoLGaL feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 参考标签等于真标签吗？ 它是较慢变化的风险参考，不保证真实。 有真实新兴趣时，安全样本仍用恢复标签。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-rolgal-cvr-7a46134e" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9ec52199e27b15a7">参考标签等于真标签吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arolgal-cvr">RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它是较慢变化的风险参考，不保证真实。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>有真实新兴趣时，安全样本仍用恢复标签。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.15876v1">原论文</a> · <a href="../../../../recommendation-components/2612.15876-rolgal-cvr/">实现解读</a> · <a href="#qa-9ec52199e27b15a7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rolgal-cvr" data-paper-title="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling 搜广推与 LLM 应用 Meta 2026-12-09 持续广告训练中的伪转化或迟延反馈可能覆盖稳定偏好。方法先做一阶高斯观测的贝叶斯恢复，再用慢时变参考判定高风险标签。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。  RoLGaL feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 为何用 log-odds 距离？ 在概率靠近 0/1 时，同样概率差对应不同赔率差。 0.01→0.02 和 0.49→0.50 的绝对差相同，log-odds 不同。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-52e39806c3bdd9a4">为何用 log-odds 距离？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arolgal-cvr">RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在概率靠近 0/1 时，同样概率差对应不同赔率差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>0.01→0.02 和 0.49→0.50 的绝对差相同，log-odds 不同。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.15876v1">原论文</a> · <a href="../../../../recommendation-components/2612.15876-rolgal-cvr/">实现解读</a> · <a href="#qa-52e39806c3bdd9a4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rolgal-cvr" data-paper-title="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling 搜广推与 LLM 应用 Meta 2026-12-09 持续广告训练中的伪转化或迟延反馈可能覆盖稳定偏好。方法先做一阶高斯观测的贝叶斯恢复，再用慢时变参考判定高风险标签。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。  RoLGaL feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 与 COTTI 的修正位置差异？ RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 主 CTR/CVR 标签不应被本地护栏改写。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-cfacc7ba47f6f4f0">与 COTTI 的修正位置差异？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arolgal-cvr">RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>主 CTR/CVR 标签不应被本地护栏改写。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.15876v1">原论文</a> · <a href="../../../../recommendation-components/2612.15876-rolgal-cvr/">实现解读</a> · <a href="#qa-cfacc7ba47f6f4f0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rolgal-cvr" data-paper-title="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling 搜广推与 LLM 应用 Meta 2026-12-09 持续广告训练中的伪转化或迟延反馈可能覆盖稳定偏好。方法先做一阶高斯观测的贝叶斯恢复，再用慢时变参考判定高风险标签。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。  RoLGaL feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 c=0 和 c=1 意味什么？ 高风险样本分别保留软恢复标签或全部替换为参考。 y*=.5、g=.1，c=.5 时输出 .3。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-0b1156d030542274">c=0 和 c=1 意味什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Arolgal-cvr">RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>高风险样本分别保留软恢复标签或全部替换为参考。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>y*=.5、g=.1，c=.5 时输出 .3。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.15876v1">原论文</a> · <a href="../../../../recommendation-components/2612.15876-rolgal-cvr/">实现解读</a> · <a href="#qa-0b1156d030542274">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cure-coupled" data-paper-title="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users 搜广推与 LLM 应用 SK Telecom / KAIST 2026-12-03 跨域用户不重叠时，伪跨域反馈比本域真反馈更噪。CURE 让两个 prompt 共享同一历史并先对齐奖励尺度再联合归一化。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地仅对调用者提供的单一用户两组数值奖励做校准/优势计算。没有构造伪用户、训练跨域推荐器或对线上效果作归因。  CURE feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 为什么不直接拼接原始奖励？ 本域和伪跨域尺度可能不同，直接拼接会让尺度差伪装成优劣。 跨域 reward 全加 100 不表示策略好 100。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-cure-coupled-1abf055a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-02db541f8f290e56">为什么不直接拼接原始奖励？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acure-coupled">CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · SK Telecom / KAIST</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>本域和伪跨域尺度可能不同，直接拼接会让尺度差伪装成优劣。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>跨域 reward 全加 100 不表示策略好 100。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04785v1">原论文</a> · <a href="../../../../recommendation-components/2612.04785-cure-coupled/">实现解读</a> · <a href="#qa-02db541f8f290e56">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cure-coupled" data-paper-title="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users 搜广推与 LLM 应用 SK Telecom / KAIST 2026-12-03 跨域用户不重叠时，伪跨域反馈比本域真反馈更噪。CURE 让两个 prompt 共享同一历史并先对齐奖励尺度再联合归一化。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地仅对调用者提供的单一用户两组数值奖励做校准/优势计算。没有构造伪用户、训练跨域推荐器或对线上效果作归因。  CURE feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 σcr=0 怎么处理？ a 的分母加 epsilon，常数组映射为本域均值。 本域 [0,1,2]、跨域 [5,5,5]，校准为 [1,1,1]。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-340b812445437b49">σcr=0 怎么处理？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acure-coupled">CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · SK Telecom / KAIST</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>a 的分母加 epsilon，常数组映射为本域均值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>本域 [0,1,2]、跨域 [5,5,5]，校准为 [1,1,1]。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04785v1">原论文</a> · <a href="../../../../recommendation-components/2612.04785-cure-coupled/">实现解读</a> · <a href="#qa-340b812445437b49">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cure-coupled" data-paper-title="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users 搜广推与 LLM 应用 SK Telecom / KAIST 2026-12-03 跨域用户不重叠时，伪跨域反馈比本域真反馈更噪。CURE 让两个 prompt 共享同一历史并先对齐奖励尺度再联合归一化。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地仅对调用者提供的单一用户两组数值奖励做校准/优势计算。没有构造伪用户、训练跨域推荐器或对线上效果作归因。  CURE feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 与 KL-MOPD 权重区别？ CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 同模型换用户会重新算 CURE 校准。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7c231b2658ab30ad">与 KL-MOPD 权重区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acure-coupled">CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · SK Telecom / KAIST</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同模型换用户会重新算 CURE 校准。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04785v1">原论文</a> · <a href="../../../../recommendation-components/2612.04785-cure-coupled/">实现解读</a> · <a href="#qa-7c231b2658ab30ad">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cure-coupled" data-paper-title="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users 搜广推与 LLM 应用 SK Telecom / KAIST 2026-12-03 跨域用户不重叠时，伪跨域反馈比本域真反馈更噪。CURE 让两个 prompt 共享同一历史并先对齐奖励尺度再联合归一化。 完整实验成本过高，不复现（审查 DONE）。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。CPU L1，CURE：同用户跨域奖励校准与合组的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地仅对调用者提供的单一用户两组数值奖励做校准/优势计算。没有构造伪用户、训练跨域推荐器或对线上效果作归因。  CURE feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 本域优势是否受跨域影响？ 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。 因此本域 reward 相同也可得到不同优势。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9d135dd60e1cc3a6">本域优势是否受跨域影响？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acure-coupled">CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · SK Telecom / KAIST</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>因此本域 reward 相同也可得到不同优势。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.04785v1">原论文</a> · <a href="../../../../recommendation-components/2612.04785-cure-coupled/">实现解读</a> · <a href="#qa-9d135dd60e1cc3a6">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:job-person-multitask" data-paper-title="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning 搜广推与 LLM 应用 51job, Inc., Shanghai, China 2026-12-02 简历筛选需一分钟内完成，广告邀请的近线全候选处理约十分钟；长 CoT 无法满足吞吐。作者以一个 Qwen3-4B 加共享 LoRA 服务 JD 维度抽取、逐维匹配和整体匹配，先 SFT cold-start，再 GSPO RL。三任务训练样本彼此独立；离线逐维评测固定经核验的正确抽取输入，不是端到端评测。线上抽取→逐维匹配确实级联，但原文没有量化上游抽取错误的传播，不能把离线分数当作该级联表现。训练标签来自六教师 CoT 标注、投票及部分人工复核/HR 标签； 完整复现成本过高，不复现（审查 DONE）；未运行任何实验，不生成虚假零指标。review_only / deferred_high_cost：只审查方法与生产证据，未实现 operator、训练、评分器或本地指标。完整复现成本过高，不复现（审查 DONE）；不进入 Evolve 或自动重试队列。仅 review-only，无执行入口、合成 scorer、外部 API、私有 JD/简历或本地结果。不会用题目答案/固定 teacher 标签夹具冒充三任务能力，不把 GSPO 公式单测宣传为工业后训练复现。  招聘多任务匹配 SFT与GSPO课程 线上异质效应 搜广推 学习信号、多任务与反馈偏差 学生抽取88.42%超过82.00%教师基线，为什么不等于超过了监督它的全部知识？ 训练标签来自六教师共识、HR验证及部分人工复核；四个闭源对照分别单独输出，不是融合标签来源。超过单个baseline可能利用了融合与清洗信息；送审比例已报，但人工推翻多数票的比例未记录，不能造出teacher-label优势因果结论。 教学例：六位标注者和人工复核形成参考标签，再对比其中一位独立答题；学生比这位高6.42pp，不说明超过整套参考标签管线。 2026-12-04">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
 <span id="paper-recommendation-job-person-multitask-2bae3528" class="ar-learning-paper-anchor"></span>

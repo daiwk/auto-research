@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "rolgal-cvr",
+  "title": "RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling",
+  "paper_url": "https://arxiv.org/abs/2612.15876v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.15876v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.15876v1",
+  "detail_path": "recommendation-components/2612.15876-rolgal-cvr/README.md",
+  "first_author": "Xiaoli Gao",
+  "first_author_affiliation": "Meta",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.15876v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "Meta"
+  ],
+  "verified_priority_organizations": [
+    "Meta"
+  ],
+  "published": "2026-12-09",
+  "published_at": "2026-12-09T22:47:24Z",
+  "updated_at": "2026-12-09T22:47:24Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No verified method-specific author source was located in the fixed manuscript and bounded public repository search as of 2026-12-18.",
+  "topic": [
+    "RoLGaL",
+    "feedback-multitask-causality"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P0",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.rolgal_labels.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/rolgal_labels.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.rolgal_labels import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.15876v1",
+    "basis": "Continual private ads CVR training with production guardrail predictions and global 12-day A/B testing; public offline noise controls do not reproduce the production campaign.",
+    "source_location": "§4–5, §5.5",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "9a8ed975d517e8a70b25fd48a0b39554cf476183364688ff0147a9d53f439cc3",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "ff62b17921b73b509111e9f20c3e8afaad3809ad1bdbb0dc32f862208d7b4824",
+  "english_readme_sha256": "d517f09c6f589e60728a401339b44fd4cd61e42a202ac91e7155201a3bade135",
+  "summary": "本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。",
+  "fidelity_note": "The local routine consumes supplied observations, priors, guardrails and variance/threshold settings. It does not learn those inputs or train an ad ranker.",
+  "fixed_html_sha256": "07ea1137da88dad749d8a117e8e8d1bb6256967e51dc0fc26d8b0c4c2bab42d6",
+  "online_ab": [
+    {
+      "product": "Meta global ads",
+      "metric": "Primary revenue-related metric",
+      "lift_percent": 0.23,
+      "p_value": null,
+      "source_location": "§5.5, Table 5",
+      "source_url": "https://arxiv.org/pdf/2612.15876v1",
+      "traffic": "12-day global A/B, primary revenue-related metric +0.23% ±0.18%, p<0.05, no added inference latency; allocation and metric name not disclosed."
+    }
+  ],
+  "browse_topic": [
+    "训练目标与决策优化",
+    "多任务与联合标签"
+  ],
+  "browse_company": "Meta"
+}

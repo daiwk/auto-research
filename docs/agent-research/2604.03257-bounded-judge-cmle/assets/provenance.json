@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 2,
+  "caption": "Figure 1: Our framework for estimating the true failure rate (θ) of a target LLM M under noisy…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    66,
+    173,
+    546,
+    288
+  ],
+  "source_url": "https://arxiv.org/pdf/2604.03257v2#page=2",
+  "source_pdf_sha256": "1506996558027232b14c52c4741dbae519690cc1810b571f2ea16ce6043b0091",
+  "asset_sha256": "b0e691215f224576a7628b69b3ea516fa2f88b8a6c6911ba9ea5bc3a78297083",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

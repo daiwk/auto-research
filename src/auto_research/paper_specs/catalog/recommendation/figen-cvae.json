@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "figen-cvae",
+  "title": "FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search",
+  "paper_url": "https://arxiv.org/abs/2612.22932v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.22932v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.22932v1",
+  "detail_path": "recommendation-components/2612.22932-figen-cvae/README.md",
+  "first_author": "Xiaohua Qi",
+  "first_author_affiliation": "Kuaishou Technology",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.22932v1#page=1",
+  "affiliation_evidence": "Fixed PDF first-page byline reviewed; institution follows the paper, not the hosting organization.",
+  "organizations": [
+    "Kuaishou Technology",
+    "Unaffiliated"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-14",
+  "published_at": "2026-12-14T18:57:03Z",
+  "updated_at": "2026-12-14T18:57:03Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "discovered_on": "2026-12-18",
+  "reviewed_on": "2026-12-18",
+  "code": null,
+  "code_status": "No verified method-specific author source was located in the fixed manuscript and bounded public repository search as of 2026-12-18.",
+  "topic": [
+    "FiGen",
+    "history-ranking-backbones"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.figen_cvae.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/figen_cvae.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.figen_cvae import diagnostic; print(diagnostic(42, device=\"cpu\"))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "完整实验超出本次预算，成本过高，不复现（审查 DONE）。本地只执行指定 CPU L1 机制。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.22932v1",
+    "basis": "Industrial LVS corpus contains about 664 million training sessions and over 13 billion query-video pairs, jointly trained towers and generators, and live Kuaishou search traffic.",
+    "source_location": "§4–5, Appendix A/B",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "published configuration or disclosed protocol, not local full measurement",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "method_source_sha256": "0a4aa68b386d9d942a8a8b34411b14ec704ac21468ee3847d31600b51ac2ba8b",
+  "method_source_kind": "fixed_v1_pdf",
+  "readme_sha256": "200edf8355bb9b2595b7ca61cbd915ef9d5555bb33e5d5e61c59e9b0b0ad72f2",
+  "english_readme_sha256": "b39fa1c006a8da659b560d813ac477d23053e90a02ae004b91acda996f0bd098",
+  "summary": "本地逐方向计算给定重建向量和高斯参数的 loss，另计算给定投影上的目标注意力。没有训练 CVAE 或生产双塔；两方向调用该公式后由实际训练器求和。",
+  "fidelity_note": "CPU code evaluates each directional loss from supplied reconstructs and Gaussian parameters, and target pooling on supplied projections. No CVAE or production tower training is claimed.",
+  "fixed_html_sha256": "4ebc10db59ab10e6a78dc24528e60b5263bf587ccfb7c0f4734cd8ca02710b7f",
+  "online_ab": [
+    {
+      "product": "Kuaishou Search",
+      "metric": "Active query reformulation rate",
+      "lift_percent": -0.151,
+      "p_value": null,
+      "source_location": "§5 online testing, Table 5",
+      "source_url": "https://arxiv.org/pdf/2612.22932v1",
+      "traffic": "5-day A/A then 7-day A/B, 20% total traffic split equally. Authors report 95% CI for AQRR [-0.39,-0.02], VPD [0.03,0.45] and SR-PVR [0.10,0.19] percent."
+    },
+    {
+      "product": "Kuaishou Search",
+      "metric": "Video playback duration",
+      "lift_percent": 0.232,
+      "p_value": null,
+      "source_location": "§5 online testing, Table 5",
+      "source_url": "https://arxiv.org/pdf/2612.22932v1",
+      "traffic": "5-day A/A then 7-day A/B, 20% total traffic split equally. Authors report 95% CI for AQRR [-0.39,-0.02], VPD [0.03,0.45] and SR-PVR [0.10,0.19] percent."
+    },
+    {
+      "product": "Kuaishou Search",
+      "metric": "Top-4 strongly relevant page-view ratio",
+      "lift_percent": 0.143,
+      "p_value": null,
+      "source_location": "§5 online testing, Table 5",
+      "source_url": "https://arxiv.org/pdf/2612.22932v1",
+      "traffic": "5-day A/A then 7-day A/B, 20% total traffic split equally. Authors report 95% CI for AQRR [-0.39,-0.02], VPD [0.03,0.45] and SR-PVR [0.10,0.19] percent."
+    }
+  ],
+  "browse_topic": [
+    "多阶段排序与混排",
+    "粗排与精排"
+  ],
+  "browse_company": "Kuaishou Technology"
+}

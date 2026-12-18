@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 3",
+  "page": 10,
+  "caption": "Figure 3: Pluggable 7-Slot RSI Outer Loop, Four-Quadrant Contrastive Pair Mining, and Pre-Registered Multi-Gate Statistical Defense. Candidate mutations…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    175,
+    55,
+    445,
+    437
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.06134v1#page=10",
+  "source_pdf_sha256": "b29f090361a762e9fed4ff409c2e26a62fdd53685f1c8afd1488902cb42f1564",
+  "asset_sha256": "393423f7d73252a64a055087e981a3b3a7c13fd197f9d7951fa51cf98f67e3a5",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

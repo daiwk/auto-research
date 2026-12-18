@@ -1,0 +1,1018 @@
+{
+  "schema_version": 1,
+  "archived_on": "2026-12-18",
+  "blocking": false,
+  "retry_policy": "on-new-evidence-only",
+  "record_count": 22,
+  "previous_archive": "../nov15-review-closure/exception-archive.json",
+  "entries": [
+    {
+      "organization": "Google",
+      "url": "https://research.google/pubs/from-prompt-to-probe-left-shifting-soc-debug-with-generative-ai/",
+      "title": "From Prompt to Probe: Left-Shifting SoC Debug with Generative AI",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://research.google/pubs/from-prompt-to-probe-left-shifting-soc-debug-with-generative-ai/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:08:22.239561+00:00",
+        "sha256": "d778a50ec366ac8001981b76e907f3ca725462e183f64d9f4b0b4b7e345401af",
+        "bytes": 156472,
+        "capture": "d477b9754c4fd193da1a.html",
+        "decoded_sha256": "d778a50ec366ac8001981b76e907f3ca725462e183f64d9f4b0b4b7e345401af",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 67
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "可读官网详情，但缺可核的精确当期发表日期/完整文稿身份；保留来源例外。",
+      "attempts": [
+        {
+          "url": "https://research.google/pubs/from-prompt-to-probe-left-shifting-soc-debug-with-generative-ai/",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T10:08:22.239561+00:00",
+          "sha256": "d778a50ec366ac8001981b76e907f3ca725462e183f64d9f4b0b4b7e345401af",
+          "bytes": 156472,
+          "capture": "d477b9754c4fd193da1a.html",
+          "decoded_sha256": "d778a50ec366ac8001981b76e907f3ca725462e183f64d9f4b0b4b7e345401af",
+          "transport_gzip_decoded": false,
+          "parse_complete": true,
+          "observed_link_count": 67
+        },
+        {
+          "type": "bounded_title_resolution",
+          "artifact_sha256": "59b49d6a1292482b8acd040eef01ef3d9054e5db39770e27be7f2754423efc3d",
+          "result": "no exact matching paper in returned feed"
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-framework-for-product-detection-and-context-aware-generative-ad-creation-in-broadcast-and-ott/",
+      "title": "A Framework for Product Detection and Context-Aware Generative Ad Creation in Broadcast and OTT",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://research.google/pubs/a-framework-for-product-detection-and-context-aware-generative-ad-creation-in-broadcast-and-ott/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T11:27:23.982690+00:00",
+        "sha256": "29ddbf170375c1c703a3f47e512453a7511e933112ecb69b5324dbc698518948",
+        "bytes": 149753,
+        "capture": "93ff4701102b584167c1.html",
+        "decoded_sha256": "29ddbf170375c1c703a3f47e512453a7511e933112ecb69b5324dbc698518948",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 69
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "可读官网详情，但缺可核的精确当期发表日期/完整文稿身份；保留来源例外。",
+      "attempts": [
+        {
+          "url": "https://research.google/pubs/a-framework-for-product-detection-and-context-aware-generative-ad-creation-in-broadcast-and-ott/",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T11:27:23.982690+00:00",
+          "sha256": "29ddbf170375c1c703a3f47e512453a7511e933112ecb69b5324dbc698518948",
+          "bytes": 149753,
+          "capture": "93ff4701102b584167c1.html",
+          "decoded_sha256": "29ddbf170375c1c703a3f47e512453a7511e933112ecb69b5324dbc698518948",
+          "transport_gzip_decoded": false,
+          "parse_complete": true,
+          "observed_link_count": 69
+        },
+        {
+          "type": "bounded_title_resolution",
+          "artifact_sha256": "b364c8c2fa790339c5425f1f021fa965d60fda77cea386712e45c4efb5ee2c99",
+          "result": "no exact matching paper in returned feed"
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Google",
+      "url": "https://research.google/pubs/disinfoinject-a-paired-diagnostic-study-of-evidence-poisoning-and-indirect-prompt-injection-in-fact-verification/",
+      "title": "DisInfoInject: A Paired Diagnostic Study of Evidence Poisoning and Indirect Prompt Injection in Fact Verification",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://research.google/pubs/disinfoinject-a-paired-diagnostic-study-of-evidence-poisoning-and-indirect-prompt-injection-in-fact-verification/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T11:27:24.727316+00:00",
+        "sha256": "a3b40e6f2c0ee4c5bef238ece876dc138d0aa5a13f536c7524b66e967ae38a4e",
+        "bytes": 152730,
+        "capture": "ca7af9f58716024286f9.html",
+        "decoded_sha256": "a3b40e6f2c0ee4c5bef238ece876dc138d0aa5a13f536c7524b66e967ae38a4e",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 69
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "可读官网详情，但缺可核的精确当期发表日期/完整文稿身份；保留来源例外。",
+      "attempts": [
+        {
+          "url": "https://research.google/pubs/disinfoinject-a-paired-diagnostic-study-of-evidence-poisoning-and-indirect-prompt-injection-in-fact-verification/",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T11:27:24.727316+00:00",
+          "sha256": "a3b40e6f2c0ee4c5bef238ece876dc138d0aa5a13f536c7524b66e967ae38a4e",
+          "bytes": 152730,
+          "capture": "ca7af9f58716024286f9.html",
+          "decoded_sha256": "a3b40e6f2c0ee4c5bef238ece876dc138d0aa5a13f536c7524b66e967ae38a4e",
+          "transport_gzip_decoded": false,
+          "parse_complete": true,
+          "observed_link_count": 69
+        },
+        {
+          "type": "bounded_title_resolution",
+          "artifact_sha256": "b364c8c2fa790339c5425f1f021fa965d60fda77cea386712e45c4efb5ee2c99",
+          "result": "no exact matching paper in returned feed"
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Google",
+      "url": "https://github.com/google-research/wocr",
+      "title": "google-research/wocr",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-research/wocr",
+        "description": null,
+        "created_at": "2026-12-02T22:13:02Z",
+        "pushed_at": "2026-12-14T00:12:08Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-research/wocr",
+        "url": "https://github.com/google-research/wocr",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-02T22:13:02Z",
+        "pushed_at": "2026-12-14T00:12:08Z",
+        "read_at": "2026-12-18T10:15:00.787464+00:00",
+        "status": "captured",
+        "readme_blob_sha": "e6d4d853de59de805aec99e691f31c467e223df3",
+        "source_url": "https://github.com/google-research/wocr/blob/main/README.md",
+        "sha256": "384d07bce9815882eba1942d2dee6d42e18091289efaa637a198f6b168c29939",
+        "bytes": 6399,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-research--wocr.md",
+        "arxiv_id_mentions": [
+          "2502.12404"
+        ]
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "WOCR 63语种 OCR benchmark，README citation 明示 arXiv link to be added；WMT24++ 是另一个数据集引用。",
+      "attempts": [
+        {
+          "repository": "google-research/wocr",
+          "url": "https://github.com/google-research/wocr",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-02T22:13:02Z",
+          "pushed_at": "2026-12-14T00:12:08Z",
+          "read_at": "2026-12-18T10:15:00.787464+00:00",
+          "status": "captured",
+          "readme_blob_sha": "e6d4d853de59de805aec99e691f31c467e223df3",
+          "source_url": "https://github.com/google-research/wocr/blob/main/README.md",
+          "sha256": "384d07bce9815882eba1942d2dee6d42e18091289efaa637a198f6b168c29939",
+          "bytes": 6399,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/google-research--wocr.md",
+          "arxiv_id_mentions": [
+            "2502.12404"
+          ]
+        },
+        {
+          "sha256": "cdddf34fac57cb348d324650621434c137345c4370025f7c49508f13ea1600aa",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/liveav_bench",
+      "title": "google-deepmind/liveav_bench",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "google-deepmind/liveav_bench",
+        "description": null,
+        "created_at": "2026-12-15T21:59:30Z",
+        "pushed_at": "2026-12-16T10:19:43Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "google-deepmind/liveav_bench",
+        "url": "https://github.com/google-deepmind/liveav_bench",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-15T21:59:30Z",
+        "pushed_at": "2026-12-16T10:19:43Z",
+        "read_at": "2026-12-18T10:14:57.078283+00:00",
+        "status": "captured",
+        "readme_blob_sha": "a37cb0479a9e7ab347cfad16a7d0f3642a3289f3",
+        "source_url": "https://github.com/google-deepmind/liveav_bench/blob/main/README.md",
+        "sha256": "ffc4446f9a30036caed12532a16a9e06b1e40e974e2fe3832b2fa56c0c0027d4",
+        "bytes": 10725,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--liveav_bench.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "LiveAV-Bench README 描述实时视频语音评测，固定文稿身份/首次公开日期未解析。",
+      "attempts": [
+        {
+          "repository": "google-deepmind/liveav_bench",
+          "url": "https://github.com/google-deepmind/liveav_bench",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-15T21:59:30Z",
+          "pushed_at": "2026-12-16T10:19:43Z",
+          "read_at": "2026-12-18T10:14:57.078283+00:00",
+          "status": "captured",
+          "readme_blob_sha": "a37cb0479a9e7ab347cfad16a7d0f3642a3289f3",
+          "source_url": "https://github.com/google-deepmind/liveav_bench/blob/main/README.md",
+          "sha256": "ffc4446f9a30036caed12532a16a9e06b1e40e974e2fe3832b2fa56c0c0027d4",
+          "bytes": 10725,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/google-deepmind--liveav_bench.md",
+          "arxiv_id_mentions": []
+        },
+        {
+          "sha256": "845091ef7030b1ed1b546f5d96746faf61ecbc991c29b9aa749fe93e2ff154a7",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://research.facebook.com/publications/year/2026/",
+      "title": "https://research.facebook.com/publications/year/2026/",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://research.facebook.com/publications/year/2026/",
+        "status": "source_exception_archived",
+        "blocking": false,
+        "automatic_retry": false,
+        "error_type": "HTTPError"
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "document_unavailable",
+      "reason": "固定官方年份入口/详情未取得可读内容。",
+      "attempts": [
+        {
+          "url": "https://research.facebook.com/publications/year/2026/",
+          "status": "source_exception_archived",
+          "blocking": false,
+          "automatic_retry": false,
+          "error_type": "HTTPError"
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://github.com/facebookresearch/Omnistream",
+      "title": "facebookresearch/Omnistream",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "facebookresearch/Omnistream",
+        "description": "Official code for \"Learning Transferable Interaction Capabilities in Omni-modal LLMs\" (OmniStream) data pipeline for spoken multi-turn audio-visual conversations, Verified Sampling Fine-Tuning (VSFT), and OmniStream-Bench evaluation.",
+        "created_at": "2026-12-02T00:35:50Z",
+        "pushed_at": "2026-12-04T08:00:59Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "facebookresearch/Omnistream",
+        "url": "https://github.com/facebookresearch/Omnistream",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-02T00:35:50Z",
+        "pushed_at": "2026-12-04T08:00:59Z",
+        "read_at": "2026-12-18T10:14:38.372186+00:00",
+        "status": "captured",
+        "readme_blob_sha": "739808b43b680995fdd608ccbcc57ae263e37ed9",
+        "source_url": "https://github.com/facebookresearch/Omnistream/blob/main/README.md",
+        "sha256": "4600e01d821c9bbb831fa425b9dca609c701f9b697bf470873e0cbe1ec6205b6",
+        "bytes": 6243,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--Omnistream.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "OmniStream 的 README 指向 Learning Transferable Interaction Capabilities in Omni-modal LLMs，当前题名 arXiv 检索未解析固定论文。",
+      "attempts": [
+        {
+          "repository": "facebookresearch/Omnistream",
+          "url": "https://github.com/facebookresearch/Omnistream",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-02T00:35:50Z",
+          "pushed_at": "2026-12-04T08:00:59Z",
+          "read_at": "2026-12-18T10:14:38.372186+00:00",
+          "status": "captured",
+          "readme_blob_sha": "739808b43b680995fdd608ccbcc57ae263e37ed9",
+          "source_url": "https://github.com/facebookresearch/Omnistream/blob/main/README.md",
+          "sha256": "4600e01d821c9bbb831fa425b9dca609c701f9b697bf470873e0cbe1ec6205b6",
+          "bytes": 6243,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--Omnistream.md",
+          "arxiv_id_mentions": []
+        },
+        {
+          "sha256": "ab768949bcada259412b957e146877f522798f87aafa3b70f7479acf6d6ac46b",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://github.com/facebookresearch/biollm",
+      "title": "facebookresearch/biollm",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "facebookresearch/biollm",
+        "description": "Code for the paper \"BioLLM: Synthetic Task Augmentation for User Understanding\".",
+        "created_at": "2026-12-17T19:18:21Z",
+        "pushed_at": "2026-12-18T03:49:50Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "facebookresearch/biollm",
+        "url": "https://github.com/facebookresearch/biollm",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-17T19:18:21Z",
+        "pushed_at": "2026-12-18T03:49:50Z",
+        "read_at": "2026-12-18T10:14:41.651248+00:00",
+        "status": "captured",
+        "readme_blob_sha": "6dcdc59a3f3147fe5470e8b8b8913a5ec237580c",
+        "source_url": "https://github.com/facebookresearch/biollm/blob/main/README.md",
+        "sha256": "07b23b82daa6dd815bf6b06a0d4733f33cf12b66a37c2d0889546257e086af75",
+        "bytes": 15633,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--biollm.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "BioLLM README 是公开数据 reference implementation，未附固定原始论文身份/首次公开日期。",
+      "attempts": [
+        {
+          "repository": "facebookresearch/biollm",
+          "url": "https://github.com/facebookresearch/biollm",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-17T19:18:21Z",
+          "pushed_at": "2026-12-18T03:49:50Z",
+          "read_at": "2026-12-18T10:14:41.651248+00:00",
+          "status": "captured",
+          "readme_blob_sha": "6dcdc59a3f3147fe5470e8b8b8913a5ec237580c",
+          "source_url": "https://github.com/facebookresearch/biollm/blob/main/README.md",
+          "sha256": "07b23b82daa6dd815bf6b06a0d4733f33cf12b66a37c2d0889546257e086af75",
+          "bytes": 15633,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--biollm.md",
+          "arxiv_id_mentions": []
+        },
+        {
+          "sha256": "ee3f3706797e641cd4f3baa93c121c1a440d32f1e36589b92b6e9baba1208f12",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://github.com/facebookresearch/compression_bench",
+      "title": "facebookresearch/compression_bench",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "facebookresearch/compression_bench",
+        "description": "A benchmark where agents write the smallest WebAssembly program that reproduces a real corpus byte for byte.",
+        "created_at": "2026-12-07T19:55:51Z",
+        "pushed_at": "2026-12-17T19:19:36Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "facebookresearch/compression_bench",
+        "url": "https://github.com/facebookresearch/compression_bench",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-07T19:55:51Z",
+        "pushed_at": "2026-12-17T19:19:36Z",
+        "read_at": "2026-12-18T10:14:42.808190+00:00",
+        "status": "captured",
+        "readme_blob_sha": "e1cb8dc96a781b5c17b09c2753fcc1b1264764f3",
+        "source_url": "https://github.com/facebookresearch/compression_bench/blob/main/README.md",
+        "sha256": "75c0fcea717c395b666cc837a87363516fab265e486a549400eb5e163095fb53",
+        "bytes": 2979,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--compression_bench.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "真实压缩程序 Agent benchmark README 可取，但未附固定研究论文/初次发表日期。",
+      "attempts": [
+        {
+          "repository": "facebookresearch/compression_bench",
+          "url": "https://github.com/facebookresearch/compression_bench",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-07T19:55:51Z",
+          "pushed_at": "2026-12-17T19:19:36Z",
+          "read_at": "2026-12-18T10:14:42.808190+00:00",
+          "status": "captured",
+          "readme_blob_sha": "e1cb8dc96a781b5c17b09c2753fcc1b1264764f3",
+          "source_url": "https://github.com/facebookresearch/compression_bench/blob/main/README.md",
+          "sha256": "75c0fcea717c395b666cc837a87363516fab265e486a549400eb5e163095fb53",
+          "bytes": 2979,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--compression_bench.md",
+          "arxiv_id_mentions": []
+        },
+        {
+          "sha256": "7b2337fa3f136e3e63aab64b73cc473414226f219d3d3dcf9d4f5b9086a876f1",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://github.com/facebookresearch/sara",
+      "title": "facebookresearch/sara",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "repository_event": {
+        "full_name": "facebookresearch/sara",
+        "description": "SARA is an agent for Bayesian optimization. This repository includes Lenz and experiments from the paper Agentic Bayesian Optimization through Surrogate-Augmented Autoresearch.",
+        "created_at": "2026-12-04T00:42:20Z",
+        "pushed_at": "2026-12-08T03:11:30Z",
+        "events": [
+          "created",
+          "pushed"
+        ]
+      },
+      "repository_readme_receipt": {
+        "repository": "facebookresearch/sara",
+        "url": "https://github.com/facebookresearch/sara",
+        "observed_event": [
+          "created",
+          "pushed"
+        ],
+        "created_at": "2026-12-04T00:42:20Z",
+        "pushed_at": "2026-12-08T03:11:30Z",
+        "read_at": "2026-12-18T10:14:50.900422+00:00",
+        "status": "captured",
+        "readme_blob_sha": "54226df1fa3b91d9dd0c29e7f4ed781545631941",
+        "source_url": "https://github.com/facebookresearch/sara/blob/main/README.md",
+        "sha256": "94fad6c4a434fa4d252466e863a4dd2c3a49bf59311bb093e7fd03c790be0c85",
+        "bytes": 2772,
+        "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--sara.md",
+        "arxiv_id_mentions": []
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "date_or_identity_unresolved",
+      "reason": "SARA/Lenz 优化代理 README 可取，未附精确论文身份/首发表。",
+      "attempts": [
+        {
+          "repository": "facebookresearch/sara",
+          "url": "https://github.com/facebookresearch/sara",
+          "observed_event": [
+            "created",
+            "pushed"
+          ],
+          "created_at": "2026-12-04T00:42:20Z",
+          "pushed_at": "2026-12-08T03:11:30Z",
+          "read_at": "2026-12-18T10:14:50.900422+00:00",
+          "status": "captured",
+          "readme_blob_sha": "54226df1fa3b91d9dd0c29e7f4ed781545631941",
+          "source_url": "https://github.com/facebookresearch/sara/blob/main/README.md",
+          "sha256": "94fad6c4a434fa4d252466e863a4dd2c3a49bf59311bb093e7fd03c790be0c85",
+          "bytes": 2772,
+          "capture": ".cache/nov16-dec18-closure/priority/repositories/facebookresearch--sara.md",
+          "arxiv_id_mentions": []
+        },
+        {
+          "sha256": "7986257c7ea971cc35cf7aa881d4c8bdb9baccaf6a42d8eaf8f65721ea4d3376",
+          "result": "title search captured",
+          "returned_entries": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://ai.meta.com/research/",
+      "title": "Official publication entry",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://ai.meta.com/research/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:08:18.487303+00:00",
+        "sha256": "708403f24aeb87e269d6703abe271714c4ec76eef1b6f0222fdec6bfd795e533",
+        "bytes": 460161,
+        "capture": "a9d72a37dea2e2a913eb.html",
+        "decoded_sha256": "708403f24aeb87e269d6703abe271714c4ec76eef1b6f0222fdec6bfd795e533",
+        "transport_gzip_decoded": false,
+        "parse_complete": false,
+        "observed_link_count": 0
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "document_unavailable",
+      "reason": "官网入口未返回可解析目录；替代目录已单独读取。",
+      "attempts": [
+        {
+          "url": "https://ai.meta.com/research/",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T10:08:18.487303+00:00",
+          "sha256": "708403f24aeb87e269d6703abe271714c4ec76eef1b6f0222fdec6bfd795e533",
+          "bytes": 460161,
+          "capture": "a9d72a37dea2e2a913eb.html",
+          "decoded_sha256": "708403f24aeb87e269d6703abe271714c4ec76eef1b6f0222fdec6bfd795e533",
+          "transport_gzip_decoded": false,
+          "parse_complete": false,
+          "observed_link_count": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://ai.meta.com/research/publications/",
+      "title": "Official publication entry",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://ai.meta.com/research/publications/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:08:17.820923+00:00",
+        "sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0",
+        "bytes": 45,
+        "capture": "6215fb19a98209f86f48.html",
+        "decoded_sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0",
+        "transport_gzip_decoded": false,
+        "parse_complete": false,
+        "observed_link_count": 0
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "document_unavailable",
+      "reason": "官网入口未返回可解析目录；替代目录已单独读取。",
+      "attempts": [
+        {
+          "url": "https://ai.meta.com/research/publications/",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T10:08:17.820923+00:00",
+          "sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0",
+          "bytes": 45,
+          "capture": "6215fb19a98209f86f48.html",
+          "decoded_sha256": "de23e0c264ff944ee66adb95a36d8b8613ad646ba1147b3f87d843d0d73f88a0",
+          "transport_gzip_decoded": false,
+          "parse_complete": false,
+          "observed_link_count": 0
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://ai.meta.com/results/?content_types%5B0%5D=publication&page=8",
+      "title": "Meta alternate publication directory beyond page eight",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://ai.meta.com/results/?content_types%5B0%5D=publication&page=8",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T11:26:40.594103+00:00",
+        "sha256": "ce0fbac151cf6d46d2aef1816606b42886693a9159661c3e5dbbdec04161cdbc",
+        "bytes": 279755,
+        "capture": "89300fcbd4e82de612e7.html",
+        "decoded_sha256": "ce0fbac151cf6d46d2aef1816606b42886693a9159661c3e5dbbdec04161cdbc",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 59
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "pagination_unproven",
+      "reason": "实际八页共192条不同目录链接，扩展两页详情均为历史记录；仍可见下一页且结果无可靠日期筛选，无法证明全 Meta 当期目录穷尽。",
+      "attempts": [
+        {
+          "url": "https://ai.meta.com/results/?content_types%5B0%5D=publication&page=8",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T11:26:40.594103+00:00",
+          "sha256": "ce0fbac151cf6d46d2aef1816606b42886693a9159661c3e5dbbdec04161cdbc",
+          "bytes": 279755,
+          "capture": "89300fcbd4e82de612e7.html",
+          "decoded_sha256": "ce0fbac151cf6d46d2aef1816606b42886693a9159661c3e5dbbdec04161cdbc",
+          "transport_gzip_decoded": false,
+          "parse_complete": true,
+          "observed_link_count": 59,
+          "visible_next_link": "https://ai.meta.com/results/?page=9&content_types%5B0%5D=publication"
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "Meta",
+      "url": "https://research.facebook.com/publications/",
+      "title": "Meta research archive year filter",
+      "scope_triage_completed": true,
+      "counts_as_accepted": false,
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "source_receipt": {
+        "url": "https://research.facebook.com/publications/",
+        "http_status": 200,
+        "retrieved_at": "2026-12-18T10:10:48.606585+00:00",
+        "sha256": "09ba176a3be50fe2babcf3401822e4b410c23a9d5d77163ec1d518141fbbfef3",
+        "bytes": 113993,
+        "capture": "2d960879af111a5bac61.html",
+        "decoded_sha256": "09ba176a3be50fe2babcf3401822e4b410c23a9d5d77163ec1d518141fbbfef3",
+        "transport_gzip_decoded": false,
+        "parse_complete": true,
+        "observed_link_count": 95
+      },
+      "review_status": "explicit_exception",
+      "exception_type": "pagination_unproven",
+      "reason": "替代归档首页可读取，但默认旧年份，不能证明 2026 年完整过滤。",
+      "attempts": [
+        {
+          "url": "https://research.facebook.com/publications/",
+          "http_status": 200,
+          "retrieved_at": "2026-12-18T10:10:48.606585+00:00",
+          "sha256": "09ba176a3be50fe2babcf3401822e4b410c23a9d5d77163ec1d518141fbbfef3",
+          "bytes": 113993,
+          "capture": "2d960879af111a5bac61.html",
+          "decoded_sha256": "09ba176a3be50fe2babcf3401822e4b410c23a9d5d77163ec1d518141fbbfef3",
+          "transport_gzip_decoded": false,
+          "parse_complete": true,
+          "observed_link_count": 95
+        }
+      ],
+      "reopen_when": "new fixed manuscript, authoritative date/identity or accessible pagination",
+      "fulltext_review_completed": false,
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.01467",
+      "fixed_id": "2611.01467v2",
+      "url": "https://arxiv.org/abs/2611.01467v2",
+      "title": "See, Think, Use: Diagnosing Perception and Reasoning Failures in VLMs",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.01467v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.01467v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.01467v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.02888",
+      "fixed_id": "2611.02888v2",
+      "url": "https://arxiv.org/abs/2611.02888v2",
+      "title": "A Universal Policy Wrapper With Guarantees",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.02888v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.02888v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.02888v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.07442",
+      "fixed_id": "2611.07442v2",
+      "url": "https://arxiv.org/abs/2611.07442v2",
+      "title": "Req2Rust: A Requirements-Guided Agent Harness for Project-Level C++-to-Rust Migration",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.07442v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.07442v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.07442v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.08684",
+      "fixed_id": "2611.08684v2",
+      "url": "https://arxiv.org/abs/2611.08684v2",
+      "title": "Cancellation Is Not Enough: What Retries Leave Behind in an Overloaded LLM Engine",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.08684v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.08684v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.08684v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.20794",
+      "fixed_id": "2611.20794v4",
+      "url": "https://arxiv.org/abs/2611.20794v4",
+      "title": "Regularizing Treatment Leakage for LLM-based Uplift Estimation",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.20794v4",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.20794v4",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.20794v4",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.30209",
+      "fixed_id": "2611.30209v2",
+      "url": "https://arxiv.org/abs/2611.30209v2",
+      "title": "RoboAda: Adapting Frozen Robot Policies at Test Time to Physics They Cannot See",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.30209v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.30209v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.30209v2",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2611.31451",
+      "fixed_id": "2611.31451v1",
+      "url": "https://arxiv.org/abs/2611.31451v1",
+      "title": "A multimodal foundation model for tissue proteomics and morphology in cancer",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2611.31451v1",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.31451v1",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2611.31451v1",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    },
+    {
+      "organization": "arXiv",
+      "id": "2612.04447",
+      "fixed_id": "2612.04447v3",
+      "url": "https://arxiv.org/abs/2612.04447v3",
+      "title": "Efficient Business-Controllable Autoregressive Re-ranking for Industrial Recommendation",
+      "exception_type": "document_unavailable",
+      "reason": "固定版本 HTML、PDF 与 export PDF 尝试未取得可读原文；保留已有版本与本次选题范围记录。",
+      "attempts": [
+        {
+          "url": "https://arxiv.org/html/2612.04447v3",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.04447v3",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        },
+        {
+          "url": "https://export.arxiv.org/pdf/2612.04447v3",
+          "result": "unavailable",
+          "error": "curl: (56) The requested URL returned error: 404"
+        }
+      ],
+      "counts_as_accepted": false,
+      "scope_triage_completed": true,
+      "reopen_when": "fixed revision becomes readable or new authoritative source evidence",
+      "status": "archived",
+      "blocking": false
+    }
+  ]
+}

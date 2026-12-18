@@ -7,7 +7,7 @@ hide:
 
 # 从CTR到满意度与uplift：先定义监督对象，再决定怎样共享
 
-[搜广推](../index.md) · 更新 2026-12-04 · 41 篇主题资料 / 11 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-18 · 43 篇主题资料 / 13 篇重点对照
 
 ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。
 
@@ -36,6 +36,8 @@ ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享
 | [ELBO_TDS: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems](../../../recommendation-components/2511.21032-elbo-tds/README.md) · [原始来源](https://arxiv.org/abs/2511.21032v2)<br>章节：与已有方法的关系、结果、负控与边界 | 本地L1只实现Eq3–7/Algorithm1的小型双encoder/decoder与dot-product预测器、单位高斯重参数采样和slot级增广。输入为调用者给定的分桶ID或已嵌入浮点slot：不读取生产特征或学习真实稳定因素。slot选择、各slot独立mask、MSE的元素均值是显式本地配置；没有完整字段embedding/dropout分组、时序增量trainer、MMoE、私有排序链路或公开benchmark效果比较。 | COTTI的CPC用常态/促销两视图的可微门控控制对比一致性，RW对历史距离重加权，ABA在服务logit上作促销校准。ELBO-TDS用多视图高斯prior与输入重建约束稳定因素，并把有标签任务留在原始观测上；没有ABA式上线概率修正。两者都依赖稳定语义假设，不能从对齐或重建直接推断因果可识别，也不能用不同生产A/B宣称彼此胜负。 |
 | [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../../recommendation-components/2611.35395-duoformer/README.md) · [原始来源](https://arxiv.org/abs/2611.35395v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果与负控 | 并行feature/hub/facet交互、任务低秩K/V与按前步梯度分歧路由；本地是CPU角色/梯度核。 | 不是共享expert gate或CGC抽取；未训练完整骨干，不能拿旧MMoE/PLE公开实验数字当DuoFormer的可比baseline。 |
 | [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../../recommendation-components/2612.04106-job-person-multitask/README.md) · [原始来源](https://arxiv.org/abs/2612.04106v1)<br>章节：背景与主要改动、核心公式与训练协议、同主题比较与边界、完整实验与成本决定 | 单4B+LoRA的SFT/GSPO多任务与分层线上证据审查；review-only，不实现门控/训练/scorer。 | MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。 |
+| [RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling](../../../recommendation-components/2612.15876-rolgal-cvr/README.md) · [原始来源](https://arxiv.org/abs/2612.15876v1)<br>章节：同主题比较与边界 | COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。 | 主 CTR/CVR 标签不应被本地护栏改写。 |
+| [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [原始来源](https://arxiv.org/abs/2612.04785v1)<br>章节：同主题比较与边界 | KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。 | 同模型换用户会重新算 CURE 校准。 |
 
 </div>
 
@@ -88,6 +90,18 @@ MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并
 51job在一个4B语言模型上用独立任务样本、单任务step和GSPO课程组织后训练；MMoE通过任务gate组合共享experts，改变参数共享结构。两种机制不能互相冒名，抽取改善也不能覆盖整体匹配的零增益。六教师标签融合与四独立baseline须分开；offline固定正确抽取不测online级联误差，全局AB无显著提升，posthoc无多重校正的家族子集只支持方向。完整训练高成本审查DONE，无本地operator或metrics。
 
 对照来源：[job-person-multitask](../../../recommendation-components/2612.04106-job-person-multitask/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md)
+
+### RoLGaL：CVR 软标签的时序护栏
+
+RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高风险样本分别保留软恢复标签或全部替换为参考。 y*=.5、g=.1，c=.5 时输出 .3。
+
+对照来源：[rolgal-cvr](../../../recommendation-components/2612.15876-rolgal-cvr/README.md) · [cotti](../../../recommendation-components/2611.22597-cotti/README.md)
+
+### CURE：同用户跨域奖励校准与合组
+
+CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。 因此本域 reward 相同也可得到不同优势。
+
+对照来源：[cure-coupled](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [kl-mopd](../../../recommendation-components/2610.36973-kl-mopd/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -183,9 +197,37 @@ MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并
 
     对照来源：[job-person-multitask](../../../recommendation-components/2612.04106-job-person-multitask/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md)
 
+### 与 COTTI 的修正位置差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-rolgal-cvr}
+
+??? note "展开答案与例子"
+
+    **答案：** RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高风险样本分别保留软恢复标签或全部替换为参考。
+
+    **教学例子：** 主 CTR/CVR 标签不应被本地护栏改写。 y*=.5、g=.1，c=.5 时输出 .3。
+
+    对照来源：[rolgal-cvr](../../../recommendation-components/2612.15876-rolgal-cvr/README.md) · [cotti](../../../recommendation-components/2611.22597-cotti/README.md)
+
+### 与 KL-MOPD 权重区别？ 如何用固定输入核对该差异？ {#cross-cross-closure-cure-coupled}
+
+??? note "展开答案与例子"
+
+    **答案：** CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。
+
+    **教学例子：** 同模型换用户会重新算 CURE 校准。 因此本域 reward 相同也可得到不同优势。
+
+    对照来源：[cure-coupled](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [kl-mopd](../../../recommendation-components/2610.36973-kl-mopd/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。
+
+涉及：[cure-coupled](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [kl-mopd](../../../recommendation-components/2610.36973-kl-mopd/README.md)
+
+**2026-12-18** · COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。
+
+涉及：[rolgal-cvr](../../../recommendation-components/2612.15876-rolgal-cvr/README.md) · [cotti](../../../recommendation-components/2611.22597-cotti/README.md)
 
 **2026-12-04** · 后训练任务调度不等于专家门控的正迁移保证；保留生产负/零结果与本地证据边界。
 
@@ -215,7 +257,7 @@ MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并
 
 覆盖 35 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 41 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 43 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -260,6 +302,8 @@ MMoE在共享expert的组合权重上分任务，PLE再分共享/专属expert并
 - [ELBO_TDS: Temporal Distribution Shift Generalization for Industry-Scale Recommender Systems](../../../recommendation-components/2511.21032-elbo-tds/README.md)
 - [DuoFormer: Parallel Shared and Task-Specific Modeling for Industrial Multi-Task Recommendation](../../../recommendation-components/2611.35395-duoformer/README.md)
 - [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../../recommendation-components/2612.04106-job-person-multitask/README.md)
+- [RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling](../../../recommendation-components/2612.15876-rolgal-cvr/README.md)
+- [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../../recommendation-components/2612.04785-cure-coupled/README.md)
 
 </details>
 

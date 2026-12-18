@@ -134,6 +134,7 @@
 
 ## City University of Hong Kong
 
+- 2026-10-06 · 一作：Langxi Huang · [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../2610.08106-dric-control/README.md)（`dric-control`）：自动构造视觉 benchmark 时，反复修复数据/图表/问题可能悄悄改变原始评测要求。DRIC 把 assessment version 和 adopted artifact 分开。
 - 2026-08-27 · 一作：Junjie Zhang · [RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution](../2608.27439-redevoagent/README.md)（`redevoagent`）：RedEvoAgent 不直接检索冗长攻击轨迹，而把跨案例经验蒸馏成可读技能；只归因真正决定成败的工具，并且新技能必须在留出验证集上优于 incumbent 才能晋级。
 
 ## Columbia University / Amazon internship
@@ -147,6 +148,10 @@
 ## Country Garden Services AI Lab / Omni AI
 
 - 2026-11-20 · 一作：Yaoyuan Yan · [From Acting to Learning: Experience Selection toward Continually Learning Agents](../2611.27159-acting-to-learning/README.md)（`acting-to-learning`）：论文把成功交互后的经验选择单独隔离：历史池先固定，选择规则决定训练哪些action记录，所有学生使用同一训练预算与部署executor。它不是一个新通用梯度影响公式；打分沿用LESS式优化器感知梯度，贡献是Agent学习中的严格对照，尤其把排序规则和可选择的覆盖空间交叉。
+
+## Cracken Reworr / MATS
+
+- 2026-11-09 · 一作：Dario Pasquini · [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../2611.12386-shibboleth-metrics/README.md)（`shibboleth-metrics`）：模型和运行 harness 会影响外部已观测行动。论文用不同配置的观测分布差异刻画 gate 的区分性，并独立评估分类准确率。
 
 ## Cribl AI
 
@@ -225,7 +230,9 @@
 
 ## Google
 
+- 2026-12-15 · 一作：Bing Dai · [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../2612.25352-frame-cache-replay/README.md)（`frame-cache-replay`）：Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。
 - 2026-12-12 · 一作：Koushik Ghosh · [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../2612.19555-fab-prover-verifier/README.md)（`fab-prover-verifier`）：芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- 2026-12-03 · 一作：Jingyang Lu · [StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery](../2612.06134-stagegate-rsi/README.md)（`stagegate-rsi`）：前后修订的 recall 与 specificity 会被阈值移动混淆；随机轨迹也会让候选在筛选时看起来进步。StageGate 预注册双向约束和确认重复。
 - 2026-09-08 · 一作：Yuxing Lu · [Procedural Graphs: Self-Evolving Execution Structures for LLM Agents](../2609.09153-procedural-graphs/README.md)（`procedural-graphs`）：方法把成功经验从自然语言片段提升为 procedure–relation–procedure 图。新经验先局部化为候选图编辑，再经过 held-out 验证门才写入长期结构，减少错误经验污染。
 - 2026-08-26 · 一作：Sanket Badhe · [SKILL.state: Scalable Long-Horizon Agent Skills](../2608.26263-skill-state/README.md)（`skill-state`）：普通Agent把旧观察、动作和推理反复塞回下一轮。SKILL.state把可持续的信息投影到当前执行状态，每步只传技能说明、状态和最新观察；不是在完整对话外再加一个状态块。
 - 2026-08-17 · 一作：Michele Tufano · [Grounding AI Agents in Contracts: An Empirical Evaluation of Spec-Driven Test Generation](../2608.17177-spec-driven-tests/README.md)（`spec-driven-tests`）：直接让模型编写单元测试，可能遗漏输入边界或隐含的行为约定。本文先让Agent读取修复后的源码，写出每个代码单元的描述、前置条件、后置条件与测试建议；把条件标为已测试或未测试，保存为`.spec.md`，之后才允许生成测试。
@@ -284,6 +291,7 @@
 - 2026-12-01 · 一作：Lindsay Willmore · [Accurate Scientific Dataset Curation with Gemini](../google-deepmind-20261201-scientific-dataset-curation/README.md)（`scientific-dataset-curation`）：科学数据分散于正文、跨页表格与补充工作簿。dataset-curator先与研究者确认范围和JSON schema，再检索全文/补充材料，分波并行提取，并把规范值与原文、页码或表格单元坐标配对。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11-30 · 一作：Johannes Welbl · [Checking Scientific Citations with Antigravity](../google-deepmind-20261130-citation-antigravity/README.md)（`citation-antigravity`）：书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。
 - 2026-11-23 · 一作：Nicolas Bolouri · [Habitats: A Framework for Open-Ended Evolution of Agent Objectives](../2611.31160-habitats/README.md)（`habitats`）：固定任务通常先由人定义奖励，再训练策略。Habitats同时维护奖励程序与其训练策略，让奖励目标本身成为进化对象。
+- 2026-11-19 · 一作：Meghana Aparna Sistla · [Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents](../2611.25599-tether-policy/README.md)（`tether-policy`）：Agent 跨文件和网络操作有累积信息流，单次允许/拒绝不足以跟踪历史。论文定义格上的 taint、资源标签和策略组合。
 - 2026-11-10 · 一作：Swarat Chaudhuri · [AlphaProof Code: Verifying Signal's Security at the Machine-Code Level](../alphaproof-code/README.md)（`alphaproof-code`）：人类与规格编写/审阅 Agent 先定义并批准要证明的安全性质，证明团队再处理实际 Rust 代码经标准编译器生成的 AArch64 程序。Lean 内核检查证明，gatekeeper 还要防止团队偷偷弱化规格或其依赖。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-11-06 · 一作：Sergey Shirobokov · [Discovering formally verified quantum programs with AI](../2611.09822-verified-quantum-wiki/README.md)（`verified-quantum-wiki`）：量子程序的复杂度可能远超经典模拟能力，靠若干数值样例无法证明一般正确性。研究者先在量子 Hoare 逻辑（QHL）库中冻结正确性与资源规范，异构 LLM 团队搜索程序和 Lean 证明。
 - 2026-10-15 · 一作：Maxence Faldor · [A team of Gemini 4 Argon agents beats Minecraft](../2610.22319-gemini-minecraft/README.md)（`gemini-minecraft`）：四个执行 Agent 通过编写 JavaScript 程序操纵 Mineflayer 角色；Observer 汇总世界状态，聊天和笔记传递进度。研究重点是长期协作、程序化工具与持久状态，而不是新训练目标。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -389,6 +397,7 @@
 
 ## Independent Researcher
 
+- 2026-11-09 · 一作：Julien Delaunay · [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../2611.12521-s1-logit-shap/README.md)（`s1-logit-shap`）：Typed decision model 输出概率而非自然语言，概率接近 1 时移除重要特征可能只产生很小变化，导致概率空间归因压缩。
 - 2026-09-28 · 一作：Chengguang Gan · [Certified Selective Automation of LLM Agent Evaluation](../2609.34320-certified-selective-eval/README.md)（`certified-selective-eval`）：按任务簇而非轨迹独立假设做 bootstrap，给自动判断区域的错误率建立上置信界，只有证书低于预算才自动接管。
 
 ## Institute of Automation, Chinese Academy of Sciences
@@ -725,6 +734,10 @@
 - 2026-08-27 · 一作：Dewu Zheng · [SWE-Prime: Fewer Trajectories, Better Performance](../2608.27449-swe-prime/README.md)（`swe-prime`）：成功轨迹仍可能冗余、危险或不可学习。SWE-Prime 先按过程、结果和代表性选轨迹，再按贡献、可学习性和风险选语义段；上下文完整保留，但只对选中段计算 SFT loss。
 - 2026-08-04 · 一作：Xiaolong Sun · [VerMem](../2608.03137-vermem/README.md)（`vermem`）：长期记忆、活动上下文与 episodic history 往往分开优化，轨迹奖励无法判断单次记忆操作是否正确。VerMem 用一个策略管理三类状态和七种原子操作，以 local verifier 审核状态转移、global verifier 审核证据一致性。
 
+## Tampere University
+
+- 2026-11-09 · 一作：Pekka Abrahamsson · [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../2611.12412-shared-memory-world/README.md)（`shared-memory-world`）：四 Agent 共享 store 的实验区分读到其他 Agent 当前写入值的 cross-access 与两名互依 Agent 最终都答对的 joint success。
+
 ## Tel Aviv University
 
 - 2026-11-11 · 一作：Daniela Gottesman · [MULTILOOP: Evolving Multi-Agent Harnesses for Complex Information-Seeking Tasks](../2611.15754-multiloop/README.md)（`multiloop`）：同样的底层模型，提示、工具、子Agent通信和终止策略不同，效果也可能不同。MULTILOOP检验自动coding agent能否从执行轨迹中诊断并修复多Agent系统：优化器读取训练分数、orchestrator／subagent全部轨迹以及既往代码改动，更新harness，重新评估后继续。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -827,6 +840,7 @@
 ## University College London
 
 - 2026-10-08 · 一作：Haoyu Zhao · [Memento 3: Model-Based Recursive Self-Improvement through Reflective Rulebooks](../2610.11794-memento3/README.md)（`memento3`）：冻结 LLM 将黑盒交互证据写成可修改规则册，再编译为世界模型。新代码必须同时通过语义忠实性判断和全部历史逐格回放；规划失配会触发修复。
+- 2026-03-11 · 一作：Minghe Shen · [Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach](../2604.03257-bounded-judge-cmle/README.md)（`bounded-judge-cmle`）：人工标签少但便宜 judge 标签大量存在。CMLE 联合估计真实失败率 θ、judge TPR 与 FPR，并用可辩护的区间约束后两者。
 
 ## University of British Columbia
 

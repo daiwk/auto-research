@@ -73,7 +73,8 @@
         "foundation-models:rap",
         "foundation-models:integral-deltanet",
         "foundation-models:unwrite",
-        "foundation-models:ark-attention"
+        "foundation-models:ark-attention",
+        "foundation-models:task-operators"
       ]
     },
     {
@@ -121,7 +122,8 @@
         "foundation-models:wide",
         "foundation-models:smart-model-routing",
         "foundation-models:deep-cross-attention",
-        "foundation-models:step-jepa"
+        "foundation-models:step-jepa",
+        "multimodal-models:fuxi-role"
       ]
     },
     {
@@ -246,7 +248,9 @@
         "foundation-models:frontier-replay",
         "foundation-models:duomi",
         "foundation-models:deco-attention",
-        "foundation-models:fisher-allocation"
+        "foundation-models:fisher-allocation",
+        "foundation-models:cap-track",
+        "foundation-models:kv2-cache"
       ]
     },
     {

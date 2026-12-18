@@ -66,7 +66,9 @@
         "recommendation:onequery",
         "recommendation:real-labeling",
         "recommendation:apple-music-gated",
-        "recommendation:yuanbao-utility"
+        "recommendation:yuanbao-utility",
+        "recommendation:ari-reverse",
+        "recommendation:rlef-retrieval"
       ]
     },
     {
@@ -249,7 +251,10 @@
         "recommendation:tesr",
         "recommendation:omniprerank",
         "recommendation:cc-rankmixer",
-        "recommendation:moira"
+        "recommendation:moira",
+        "recommendation:recformer-kd",
+        "recommendation:figen-cvae",
+        "recommendation:dcdn-cross"
       ]
     },
     {
@@ -339,7 +344,8 @@
         "recommendation:kuairec-v2-protocol",
         "recommendation:mt-star",
         "recommendation:gram-rr",
-        "recommendation:music-onemodel"
+        "recommendation:music-onemodel",
+        "recommendation:bad-backtrack"
       ]
     },
     {
@@ -400,7 +406,9 @@
         "recommendation:antom-3-in-1",
         "recommendation:elbo-tds",
         "recommendation:duoformer",
-        "recommendation:job-person-multitask"
+        "recommendation:job-person-multitask",
+        "recommendation:rolgal-cvr",
+        "recommendation:cure-coupled"
       ]
     },
     {
@@ -463,7 +471,8 @@
         "recommendation:rem",
         "recommendation:rada",
         "recommendation:shopee-odt",
-        "recommendation:cave-value"
+        "recommendation:cave-value",
+        "recommendation:gcr-slate"
       ]
     },
     {
@@ -508,7 +517,8 @@
         "recommendation:mars-fapo",
         "recommendation:fleet-feature-optimization",
         "recommendation:weight-coding",
-        "recommendation:aira-retail-ads"
+        "recommendation:aira-retail-ads",
+        "recommendation:gamehook-reward"
       ]
     }
   ]

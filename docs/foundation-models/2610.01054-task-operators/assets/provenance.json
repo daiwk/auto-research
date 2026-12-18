@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 4,
+  "caption": "Figure 1: Overview of the Task Operator framework: extracting per-head affine parameters (w, b) from ICL forward passes…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    101,
+    65,
+    511,
+    242
+  ],
+  "source_url": "https://arxiv.org/pdf/2610.01054v2#page=4",
+  "source_pdf_sha256": "0622b5cb3965bda1efdd179812f16f0b1ed1e6fc4c1a31c4077cc4b69f676478",
+  "asset_sha256": "564d885e6437276fcdc9883b5be22cc830984fdd75d2806e5843dd2464fab6aa",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

@@ -1,0 +1,280 @@
+{
+  "pins": [
+    {
+      "key": "flex-failure",
+      "repository": "facebookresearch/FLEx",
+      "checked_at": "2026-12-18T10:39:58.593425+00:00",
+      "url": "https://github.com/facebookresearch/FLEx",
+      "status": "captured",
+      "head": "a00ac13105e5945203ca5d71eb748c8746376f80",
+      "tree_sha256": "e015932e66f243407dd95a88fe88453e259c160123495b2139d32e9020585971",
+      "source_files": 22,
+      "file_count": 40,
+      "created_at": "2026-11-27T22:54:37Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "in-context-shapley",
+      "repository": "google-research/in-context-data-valuation",
+      "checked_at": "2026-12-18T10:39:58.599701+00:00",
+      "url": "https://github.com/google-research/in-context-data-valuation",
+      "status": "captured",
+      "head": "23fee36290d30b5ec7f1b32d8f10aee7ac2d7038",
+      "tree_sha256": "dd395967e20c3d0ff4f890c2c10aa417f6d9422943cdb84959b7c7271d178783",
+      "source_files": 14,
+      "file_count": 22,
+      "created_at": "2026-11-20T07:03:16Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "fuxi-role",
+      "repository": "facebookresearch/fuxi",
+      "checked_at": "2026-12-18T10:39:58.632103+00:00",
+      "url": "https://github.com/facebookresearch/fuxi",
+      "status": "captured",
+      "head": "d2b7a5be4655c6b38f5dacf959c28902890148b9",
+      "tree_sha256": "c927c61529bcd858831a238965ea44894ec5f4257fc358b5f6759a5d742e0649",
+      "source_files": 43,
+      "file_count": 66,
+      "created_at": "2026-12-02T00:18:00Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "loopmap-stop",
+      "repository": "facebookresearch/loopmap",
+      "checked_at": "2026-12-18T10:39:58.660230+00:00",
+      "url": "https://github.com/facebookresearch/loopmap",
+      "status": "captured",
+      "head": "6db89eaa097da4bb112fb213dc67e4c71d6359be",
+      "tree_sha256": "335d1b2f0889384acbaea1e57bab64080fc97c2b4e8aadd286d4734da9eb6857",
+      "source_files": 71,
+      "file_count": 98,
+      "created_at": "2026-12-04T14:37:25Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "cure-coupled",
+      "repository": "cpark88/CURE",
+      "checked_at": "2026-12-18T10:40:00.973723+00:00",
+      "url": "https://github.com/cpark88/CURE",
+      "status": "captured",
+      "head": "5f2359ba4d18f13940f4c527003f5472470b9365",
+      "tree_sha256": "262207e6344b4ed377dbe8f207124047f72a9d357714798e8474c99e2b17a8ab",
+      "source_files": 35,
+      "file_count": 46,
+      "created_at": "2026-09-25T23:27:06Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "task-operators",
+      "repository": "gzxiong/task_operator",
+      "checked_at": "2026-12-18T10:40:01.071653+00:00",
+      "url": "https://github.com/gzxiong/task_operator",
+      "status": "captured",
+      "head": "590464fdb62c5de6b93760cd3aa65a4f95070bb6",
+      "tree_sha256": "01c69f1b58acb80391bb7a506770cf1ac602f14020adee7d71b92cc6285f4d61",
+      "source_files": 21,
+      "file_count": 50,
+      "created_at": "2026-05-03T20:18:25Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "kv2-cache",
+      "repository": "JohannesWesch/KVsquared",
+      "checked_at": "2026-12-18T10:40:01.088939+00:00",
+      "url": "https://github.com/JohannesWesch/KVsquared",
+      "status": "captured",
+      "head": "1d7d5bd724ec7b3babebcbbe4019001e8fdd5935",
+      "tree_sha256": "84b8cde62a5279c5801bb20ce9eca0624e727b53657e01bc090a628542796a2f",
+      "source_files": 110,
+      "file_count": 145,
+      "created_at": "2026-04-20T09:54:10Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "shibboleth-metrics",
+      "repository": "SayShibboleth/Shibboleth",
+      "checked_at": "2026-12-18T10:40:01.412653+00:00",
+      "url": "https://github.com/SayShibboleth/Shibboleth",
+      "status": "unavailable",
+      "error": "gh: Git Repository is empty. (HTTP 409)\n"
+    },
+    {
+      "key": "shared-memory-world",
+      "repository": "GPT-Laboratory/emergent-echoes",
+      "checked_at": "2026-12-18T10:40:03.083797+00:00",
+      "url": "https://github.com/GPT-Laboratory/emergent-echoes",
+      "status": "captured",
+      "head": "410cd32d337c453eaf3375f2998f0074fd23abf6",
+      "tree_sha256": "36e098e5783b13785d8257d561c6f45261783f6b77e2777ecb7fa5ce7a8901ec",
+      "source_files": 31,
+      "file_count": 139,
+      "created_at": "2026-11-16T01:51:39Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "s1-logit-shap",
+      "repository": "j2launay/jev-decision-models-xai",
+      "checked_at": "2026-12-18T10:40:03.666529+00:00",
+      "url": "https://github.com/j2launay/jev-decision-models-xai",
+      "status": "captured",
+      "head": "20b560e67e79fc9c023e3c5e02ae6cf292775f29",
+      "tree_sha256": "3fcc5ea5f88ec82df633c97c26dce0347200454de424ddc74d57796b3f18d121",
+      "source_files": 27,
+      "file_count": 228,
+      "created_at": "2026-11-05T12:01:41Z",
+      "default_branch": "main"
+    },
+    {
+      "key": "gamehook-reward",
+      "repository": "RuoxuanXia/GameHook",
+      "url": "https://github.com/RuoxuanXia/GameHook",
+      "head": "63e68d5e9873ba70eadbfb71fc6a962a4916326f",
+      "status": "captured",
+      "tree_sha256": "e242e200b854b344614dd29f59db8cb2486d5ebb6a2d90ec9544daeef000b30c",
+      "file_count": 77,
+      "source_files": 2,
+      "created_at": "2026-11-30T13:31:19Z",
+      "default_branch": "main"
+    }
+  ],
+  "searches": [
+    {
+      "key": "ari-reverse",
+      "query": "\"Approximate Reverse Indexing\" ephemeral",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:06.940865+00:00"
+    },
+    {
+      "key": "bad-backtrack",
+      "query": "\"Backtracking Autoregressive Decoding\" recommendation",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:06.883599+00:00"
+    },
+    {
+      "key": "rlef-retrieval",
+      "query": "\"Reinforcement Learning from Ecosystem Feedback\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:06.940981+00:00"
+    },
+    {
+      "key": "rolgal-cvr",
+      "query": "RoLGaL guardrail",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:07.385416+00:00"
+    },
+    {
+      "key": "stagegate-rsi",
+      "query": "\"StageGate-RSI\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:07.951624+00:00"
+    },
+    {
+      "key": "tether-policy",
+      "query": "\"Tether\" \"Verified Stateful Policy Engine\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:08.032074+00:00"
+    },
+    {
+      "key": "gamehook-reward",
+      "query": "GameHook gameplay fidelity",
+      "status": "captured",
+      "sha256": "2b32e0e24d0eee1c6e966c69aad3f4b32c956a6a66a3896b76547aff34be6b35",
+      "total_count": 1,
+      "items": [
+        {
+          "full_name": "RuoxuanXia/GameHook",
+          "html_url": "https://github.com/RuoxuanXia/GameHook",
+          "description": "GameHook: Balancing Personalization and Gameplay Fidelity in Game Video Advertising"
+        }
+      ],
+      "checked_at": "2026-12-18T10:40:08.021257+00:00"
+    },
+    {
+      "key": "recformer-kd",
+      "query": "RecFormer \"Industrial Serving\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:08.179362+00:00"
+    },
+    {
+      "key": "figen-cvae",
+      "query": "FiGen \"Interaction-Enhanced Pre-Ranking\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:08.703976+00:00"
+    },
+    {
+      "key": "gcr-slate",
+      "query": "\"Generative Contextual Ranking\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:08.771454+00:00"
+    },
+    {
+      "key": "cap-track",
+      "query": "\"Cap-and-Track\" inference",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:09.294823+00:00"
+    },
+    {
+      "key": "cfa-anchors",
+      "query": "\"Content-Free Anchors\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:08.959999+00:00"
+    },
+    {
+      "key": "bounded-judge-cmle",
+      "query": "\"Boundedly Bad Judges\"",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:09.516947+00:00"
+    },
+    {
+      "key": "dric-control",
+      "query": "DRIC-Agent visual benchmark",
+      "status": "captured",
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "total_count": 0,
+      "items": [],
+      "checked_at": "2026-12-18T10:40:09.618830+00:00"
+    }
+  ],
+  "anonymous": {
+    "url": "https://anonymous.4open.science/r/selective-rl",
+    "status": "unavailable",
+    "error": "curl: (56) The requested URL returned error: 401\n"
+  }
+}

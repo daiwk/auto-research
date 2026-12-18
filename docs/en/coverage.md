@@ -4,23 +4,23 @@
 
 [English home](index.md) · [Paper catalog](papers/index.md)
 
-**1715 of 1715** Chinese site pages have a corresponding English page.
+**1744 of 1744** Chinese site pages have a corresponding English page.
 The table counts document pairs, not English catalog entries that link to Chinese text.
 
 | Source section | Pages | English counterparts | Still untranslated |
 | --- | ---: | ---: | ---: |
 | Top-level pages | 56 | 56 | 0 |
-| agent-research | 365 | 365 | 0 |
+| agent-research | 373 | 373 | 0 |
 | assets | 1 | 1 | 0 |
 | design | 14 | 14 | 0 |
 | evolution | 4 | 4 | 0 |
 | experiments | 4 | 4 | 0 |
-| foundation-models | 224 | 224 | 0 |
+| foundation-models | 227 | 227 | 0 |
 | learning | 75 | 75 | 0 |
-| multimodal-models | 50 | 50 | 0 |
+| multimodal-models | 52 | 52 | 0 |
 | paper-audits | 3 | 3 | 0 |
-| post-training | 313 | 313 | 0 |
-| recommendation-components | 62 | 62 | 0 |
+| post-training | 317 | 317 | 0 |
+| recommendation-components | 72 | 72 | 0 |
 | reproductions | 430 | 430 | 0 |
-| research-audits | 92 | 92 | 0 |
+| research-audits | 94 | 94 | 0 |
 | system-one | 22 | 22 | 0 |

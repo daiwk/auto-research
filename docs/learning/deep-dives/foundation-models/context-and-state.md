@@ -7,7 +7,7 @@ hide:
 
 # 长上下文不是一条轴：位置、读取与状态压缩
 
-[基础模型](../index.md) · 更新 2026-12-07 · 54 篇主题资料 / 28 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-18 · 55 篇主题资料 / 29 篇重点对照
 
 先问历史以什么形式存在，再问当前 token 怎样读它。RoPE 改变相对位置关系，Mamba 把历史写入递归状态，NSA 在多条读取路径间分工，OpenAttention 为未精读部分保留代理，TTR 则为当前输入求一个压缩表示。这些方法不能只按“支持多长”排成一列。 MERLIN在多个压缩状态之外保留routing key矩统计，改变段间读取权重，而不替换每段内部的递归写入。
 
@@ -53,6 +53,7 @@ hide:
 | [Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration](../../../foundation-models/2611.32063-integral-deltanet/README.md) · [原始来源](https://arxiv.org/abs/2611.32063v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界 | Integral DeltaNet保留fast delta state并新增其历史积分state；按key channel分别控制积分速度和当前/历史读出，积分state不反向改变delta更新。 | KRA维护回归系数与后验协方差，遗忘时恢复可写不确定性；Integral维护delta与它的指数加权历史。两份state不意味着同一内容：协方差不是记忆副本，积分history也不执行KRA的相关key校正。现有L1不能比较语言召回收益。 |
 | [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../../foundation-models/2612.04321-unwrite/README.md) · [原始来源](https://arxiv.org/abs/2612.04321v1)<br>章节：同主题比较与边界 | Unwrite在固定递归F旁持续执行跳过目标纪录的反事实轨迹，纪录末和每k步压缩真实差分；首次满秩删除等价纯递归回放，独立多删仍漏交互。 | Integral DeltaNet积分读过同一历史的fast state并学习双时间尺度读取；积分副本不是从未读过纪录的反事实。两份state不等于相同语义或同等开销，L1不支持语言能力比较。 |
 | [Not Every Token Deserves Softmax](../../../foundation-models/2612.06276-ark-attention/README.md) · [原始来源](https://arxiv.org/abs/2612.06276v1)<br>章节：同主题比较与边界 | Ark在写入时按层和KV组将条目送入指数缓存或共享线性状态，查询按两路的原始质量合并。 | Integral DeltaNet用积分保留同一路快速状态的过去，门控引入慢时间尺度。Ark的指数路线用显式存储换来单条评分。 |
+| [Capturing In-Context Learning Dynamics with Task Operators](../../../foundation-models/2610.01054-task-operators/README.md) · [原始来源](https://arxiv.org/abs/2610.01054v1)<br>章节：同主题比较与边界 | Unwrite 用反事实线性状态行删除记忆；Task Operators 回放的是 softmax 注意力下的示例作用，不需要假设线性记忆状态。 | 一个注入 w,b，另一个删除有界差分。 |
 
 </div>
 
@@ -195,6 +196,12 @@ Integral DeltaNet的第二状态汇总fast state的历史，用可学习逐key-c
 Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条目之后仍可经递归统计量影响输出，且与保留条目共享分母。Integral DeltaNet保留同一历史的慢状态，有独立读出门。仅知道两个模型都持有多个记忆对象，无法判断哪种模型更适合对特定条目做精确检索。
 
 对照来源：[ark-attention](../../../foundation-models/2612.06276-ark-attention/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
+
+### Task Operators：ICL 注意力的仿射参数
+
+Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 用原 attention 全量加权的投影同仿射重建比较。 两个 head 的 w=.8/.3 要分别使用。
+
+对照来源：[task-operators](../../../foundation-models/2610.01054-task-operators/README.md) · [unwrite](../../../foundation-models/2612.04321-unwrite/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -440,9 +447,23 @@ Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条�
 
     对照来源：[ark-attention](../../../foundation-models/2612.06276-ark-attention/README.md) · [integral-deltanet](../../../foundation-models/2611.32063-integral-deltanet/README.md)
 
+### 与 Unwrite 的状态不同？ 如何用固定输入核对该差异？ {#cross-cross-closure-task-operators}
+
+??? note "展开答案与例子"
+
+    **答案：** Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 用原 attention 全量加权的投影同仿射重建比较。
+
+    **教学例子：** 一个注入 w,b，另一个删除有界差分。 两个 head 的 w=.8/.3 要分别使用。
+
+    对照来源：[task-operators](../../../foundation-models/2610.01054-task-operators/README.md) · [unwrite](../../../foundation-models/2612.04321-unwrite/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · Unwrite 用反事实线性状态行删除记忆；Task Operators 回放的是 softmax 注意力下的示例作用，不需要假设线性记忆状态。
+
+涉及：[task-operators](../../../foundation-models/2610.01054-task-operators/README.md) · [unwrite](../../../foundation-models/2612.04321-unwrite/README.md)
 
 **2026-12-07** · 加入 Ark 的逐条目硬路由和共享分母，对照 Integral DeltaNet 的历史状态积分，注明训练和吞吐未复现。
 
@@ -532,7 +553,7 @@ Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条�
 
 覆盖 31 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 54 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 55 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -590,6 +611,7 @@ Ark将能否单独访问旧条目的决策放在写入阶段。被压缩的条�
 - [Integral DeltaNet: Improved Linear Attention with Adaptive Memory Integration](../../../foundation-models/2611.32063-integral-deltanet/README.md)
 - [Unwrite: Deleting Records from Linear Attention Memory without Replay](../../../foundation-models/2612.04321-unwrite/README.md)
 - [Not Every Token Deserves Softmax](../../../foundation-models/2612.06276-ark-attention/README.md)
+- [Capturing In-Context Learning Dynamics with Task Operators](../../../foundation-models/2610.01054-task-operators/README.md)
 
 </details>
 

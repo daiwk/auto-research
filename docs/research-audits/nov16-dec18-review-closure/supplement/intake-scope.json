@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-18-selection-review-closeout-supplement",
+  "reviewed_on": "2026-12-18",
+  "base_commit": "3a49a61949aaaa1792aeb7171ec0ba1307fd0051",
+  "accepted_papers": [
+    "recommendation:dcdn-cross",
+    "agent-research:frame-cache-replay"
+  ],
+  "review_only_papers": [],
+  "documentation_corrections": [],
+  "selected_scope_complete": false,
+  "all_sources_exhaustive": false,
+  "scope": "Two additional actually tested CPU mechanism components identified in protected original-source review."
+}

@@ -1,82 +1,88 @@
 {
   "schema_version": 2,
   "policy": "review-with-coverage-and-archived-exceptions-v2",
-  "checked_on": "2026-11-18",
+  "checked_on": "2026-12-18",
   "user_authorized_exceptions": true,
-  "authorization_record": "Continuing user authorization: Nov11 explicit P2 selection approval; Nov18 request to complete this subsequent review window under the existing review semantics.",
+  "authorization_record": "User request to complete Nov16–Dec18 under the previously approved Nov11 P2 selection semantics, implementing affordable accepted components and closing high-cost work.",
   "window": {
-    "start": "2026-11-10",
-    "end": "2026-11-15"
+    "start": "2026-11-16",
+    "end": "2026-12-18"
   },
-  "review_watermark": "2026-11-15",
-  "review_as_of": "2026-11-18T12:40:05.792650+08:00",
+  "review_watermark": "2026-12-18",
+  "review_as_of": "2026-12-18T19:47:55.140335+08:00",
   "review_semantics": "selection-screening-with-protected-primary-review",
   "selection_review_complete": true,
   "method_review_complete": false,
   "all_sources_exhaustive": false,
   "implementation_complete": false,
-  "selection_policy": "research-audits/nov15-review-closure/p2-selection-policy.json",
-  "candidate_register": "research-audits/nov15-review-closure/paper-register.json",
+  "selection_policy": "research-audits/nov16-dec18-review-closure/p2-selection-policy.json",
+  "candidate_register": "research-audits/nov16-dec18-review-closure/paper-register.json",
+  "protected_primary_selection": {
+    "reviews": "research-audits/nov16-dec18-review-closure/protected-primary-reviews.json",
+    "reviews_sha256": "98823eab451c743a34adaffe1ab1dca808eb76c28498fa46a91fe4a34883685f",
+    "sources": "research-audits/nov16-dec18-review-closure/protected-source-receipts.json",
+    "sources_sha256": "5a13ec837aae0e9ce24eae5e68db089dd865ddbd2c715e63674185ea54bfdb27"
+  },
   "retrieval_receipts": [
     {
       "track": "recommendation",
       "mode": "submission-window",
-      "artifact": "research-audits/nov15-review-closure/recommendation-submission-window-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/recommendation-submission-window-retrieval.json"
     },
     {
       "track": "recommendation",
       "mode": "late-index",
-      "artifact": "research-audits/nov15-review-closure/recommendation-late-index-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/recommendation-late-index-retrieval.json"
     },
     {
       "track": "foundation-model",
       "mode": "submission-window",
-      "artifact": "research-audits/nov15-review-closure/foundation-model-submission-window-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/foundation-model-submission-window-retrieval.json"
     },
     {
       "track": "foundation-model",
       "mode": "late-index",
-      "artifact": "research-audits/nov15-review-closure/foundation-model-late-index-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/foundation-model-late-index-retrieval.json"
     },
     {
       "track": "post-training",
       "mode": "submission-window",
-      "artifact": "research-audits/nov15-review-closure/post-training-submission-window-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/post-training-submission-window-retrieval.json"
     },
     {
       "track": "post-training",
       "mode": "late-index",
-      "artifact": "research-audits/nov15-review-closure/post-training-late-index-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/post-training-late-index-retrieval.json"
     },
     {
       "track": "agent",
       "mode": "submission-window",
-      "artifact": "research-audits/nov15-review-closure/agent-submission-window-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/agent-submission-window-retrieval.json"
     },
     {
       "track": "agent",
       "mode": "late-index",
-      "artifact": "research-audits/nov15-review-closure/agent-late-index-retrieval.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/agent-late-index-retrieval.json"
     }
   ],
   "source_reviews": [
     {
       "organization": "Google",
-      "artifact": "research-audits/nov15-review-closure/google-source-review.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/google-source-review.json"
     },
     {
       "organization": "Google DeepMind",
-      "artifact": "research-audits/nov15-review-closure/google-deepmind-source-review.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/google-deepmind-source-review.json"
     },
     {
       "organization": "Meta",
-      "artifact": "research-audits/nov15-review-closure/meta-source-review.json"
+      "artifact": "research-audits/nov16-dec18-review-closure/meta-source-review.json"
     }
   ],
-  "exception_archive": "research-audits/nov15-review-closure/exception-archive.json",
-  "previous_review_state": "research-audits/nov09-review-closure/closed-watermark-proposal.json",
-  "previous_review_state_sha256": "632e9c534cf58011312950707623b3c3e6eb77d8ed9648c700f91c3fa12b4492",
-  "next_scan_start_with_overlap": "2026-11-14",
+  "exception_archive": "research-audits/nov16-dec18-review-closure/exception-archive.json",
+  "previous_review_state": "research-audits/nov15-review-closure/closed-watermark-proposal.json",
+  "previous_review_state_sha256": "6b77fb8135eea58a0b391fe528b8388dd06a351d2719e5ec131cb0fb8c185265",
+  "next_scan_start_with_overlap": "2026-12-17",
   "exception_reopening_policy": "new evidence only; no automatic retries",
   "coverage_scope": {
     "tracks": [
@@ -92,39 +98,50 @@
     "official_sources": [
       {
         "organization": "Google",
-        "records": 329,
-        "pages": 48
+        "records": 119,
+        "pages": 51
       },
       {
         "organization": "Google DeepMind",
-        "records": 10,
-        "pages": 7
+        "records": 127,
+        "pages": 13
       },
       {
         "organization": "Meta",
-        "records": 7,
+        "records": 206,
         "pages": 11
       }
     ],
     "counts": {
-      "raw_unique_identities": 9178,
-      "outside_window_date_only": 7922,
-      "registered_unique_identities": 1256,
-      "primary_decisions": 72,
-      "p2_selection_only_closed": 1138,
-      "inherited_terminal": 46,
-      "high_cost_review_done": 24,
-      "accepted_low_cost_not_implemented": 14,
+      "raw_unique_arxiv_identities": 11824,
+      "outside_window_date_only": 2714,
+      "registered_arxiv_identities": 9110,
+      "independent_official_papers": 1,
+      "registered_unique_identities": 9111,
+      "matrix_unique_identities": 11670,
+      "supplemental_unique_arxiv_identities": 154,
+      "primary_decisions": 1114,
+      "primary_source_captured": 1106,
+      "primary_source_exceptions": 8,
+      "inherited_terminal": 176,
+      "p2_selection_only_closed": 7820,
+      "protected_primary_selection_closed": 891,
+      "review_only_high_cost": 94,
+      "review_only_private_resource": 37,
+      "protected_gate_or_scope_closed": 58,
+      "accepted_low_cost_not_implemented": 0,
       "protected_pending": 0,
-      "implementations": 0,
-      "gpu_runs": 0
+      "implementations": 27,
+      "gpu_runs": 0,
+      "archived_source_exceptions_total": 22
     },
     "limitations": [
-      "Selection screening plus protected primary-source review, not verification or implementation of every method.",
-      "Containing Nov16 Actions captures and actual split-query replacements; no all-web or all-institution historical exhaustiveness.",
-      "Original first publication, later revision, source discovery and review date are distinct; outside-window date filtering is not method review.",
-      "High-cost full experiments are review DONE/not reproduced; no training, GPU runs or executable evolve promotion.",
-      "Official sources have per-record and pagination/date exceptions archived with actual attempts; no access failure means no-paper inference."
+      "Four discovery tracks × two channels × three actual exhausted Actions captures plus bounded official-source supplements; no all-web or organization exhaustiveness.",
+      "Window uses Shanghai publication/update days, observed through the captured Dec18 data, not unseen later announcements or future revisions.",
+      "Authorized P2 selection-only and fixed original-source protected screening. Only selected or explicitly assessed cost/gate sections support substantive conclusions.",
+      "The broad Atom response echoed submittedDate on update queries; older revisions are covered by the independent late-index matrix and observed supplements within their finite recall, not universally.",
+      "High-cost and unavailable private campaigns are review DONE / not reproduced. The 27 CPU components are bounded mechanism evidence, without full model or Evolve acceptance.",
+      "Official publication directories have finite pagination and repository-event scope. Unavailable manuscripts or unresolved publication dates/identity are explicit non-blocking exceptions, reopened on new evidence."
     ]
   }
 }

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2026-11-16",
+    "end": "2026-12-18"
+  },
+  "counts": {
+    "raw_unique_arxiv_identities": 11824,
+    "outside_window_date_only": 2714,
+    "registered_arxiv_identities": 9110,
+    "independent_official_papers": 1,
+    "registered_unique_identities": 9111,
+    "matrix_unique_identities": 11670,
+    "supplemental_unique_arxiv_identities": 154,
+    "primary_decisions": 1114,
+    "primary_source_captured": 1106,
+    "primary_source_exceptions": 8,
+    "inherited_terminal": 176,
+    "p2_selection_only_closed": 7820,
+    "protected_primary_selection_closed": 891,
+    "review_only_high_cost": 94,
+    "review_only_private_resource": 37,
+    "protected_gate_or_scope_closed": 58,
+    "accepted_low_cost_not_implemented": 0,
+    "protected_pending": 0,
+    "implementations": 27,
+    "gpu_runs": 0,
+    "archived_source_exceptions_total": 22
+  },
+  "candidate_review_complete": true,
+  "review_watermark_advanced": true,
+  "all_sources_exhaustive": false
+}

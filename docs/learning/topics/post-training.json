@@ -149,7 +149,9 @@
         "post-training:sampler-replay",
         "post-training:trait-selection-decomposition",
         "post-training:commitment-tuning",
-        "post-training:self-training-efficiency"
+        "post-training:self-training-efficiency",
+        "post-training:cfa-anchors",
+        "post-training:selective-rl-transfer"
       ]
     },
     {
@@ -372,7 +374,8 @@
         "post-training:care-opd",
         "post-training:elpsd",
         "post-training:react-opsd",
-        "post-training:cox-opd"
+        "post-training:cox-opd",
+        "post-training:flex-failure"
       ]
     },
     {
@@ -436,7 +439,8 @@
         "post-training:tailroll",
         "post-training:colir-replay",
         "post-training:ctrl",
-        "post-training:feast"
+        "post-training:feast",
+        "post-training:in-context-shapley"
       ]
     }
   ]

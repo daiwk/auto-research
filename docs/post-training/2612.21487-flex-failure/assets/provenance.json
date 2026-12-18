@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 2,
+  "caption": "Figure 1 By default, FLEx decodes a fresh attempt away from the model’s own failures. The same model…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    63,
+    62,
+    550,
+    247
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.21487v1#page=2",
+  "source_pdf_sha256": "b49a1770b6977b4a8476e9944573a9641656b8a1e8aeca727620fd34b7e5e44a",
+  "asset_sha256": "8b57b31ccd9d40a5f8d05817a14418704243f00c1f33bb19d44bbefd2b456c7f",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

@@ -272,7 +272,7 @@ def build(root=ROOT):
         "preserved_dec01_raw_inventory": reference(root, Path(".cache/dec01-latest/announcement-pool.json")),
         "semantics": "Nine failed400 requests produced no successful bulletin inventory. Null counts are unknown, not zero announced papers. Keep Dec2 and Dec1 successful records; neither their absence here nor API capture dates establishes withdrawal, original publication or announcement dates."}
     selected = _selected_scope(root, audit)
-    if load(root / "docs/paper-discovery-watermark.json")["review_watermark"] != "2026-11-15":
+    if load(root / "docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")["review_watermark"] != "2026-11-15":
         raise ValueError("review watermark changed outside this bounded index task")
     coverage = {"schema_version": 1, "reviewed_on": "2026-12-04", "capture_as_of_utc": captured_at,
         "window": {"start": "2026-12-02", "end": "2026-12-04"}, "metadata_requested_window": combined["requested_window"],

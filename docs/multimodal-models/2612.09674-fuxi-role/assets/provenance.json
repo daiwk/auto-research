@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 3",
+  "page": 4,
+  "caption": "Figure 3 Overview of Fuxi. All tokens share one sequence and one backbone, and each token carries an…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    65,
+    57,
+    547,
+    312
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.09674v1#page=4",
+  "source_pdf_sha256": "6b418d3aa2b473c7c53a24b1a8a7dada18236431668983777b4bfe3517943603",
+  "asset_sha256": "fcdd0c9419174d0db7b61e4138c03141ff6bc51a8255bb14af09c8295ddfad37",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

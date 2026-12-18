@@ -33,6 +33,77 @@ def partition_archived_official_reviews(queue: list[dict], archive: dict) -> tup
     return active, archived
 
 
+
+def validated_protected_selections(docs: Path, state: dict, register: dict) -> dict[str, dict]:
+    """Admit primary-source selection baselines without promoting method evidence."""
+    papers = [p for p in register["papers"] if p.get("status") == "protected_selection_screened"]
+    if not papers:
+        return {}
+    reference = state["protected_primary_selection"]
+
+    def pinned(name: str) -> dict:
+        path = (docs / reference[name]).resolve()
+        if not path.is_relative_to(docs.resolve()):
+            raise ValueError("protected selection provenance escapes docs")
+        raw = path.read_bytes()
+        if sha256(raw).hexdigest() != reference[name + "_sha256"]:
+            raise ValueError("protected selection provenance changed")
+        artifact = json.loads(raw)
+        if artifact["window"] != state["window"]:
+            raise ValueError("protected selection belongs to another window")
+        return artifact
+
+    reviewed = pinned("reviews")["reviews"]
+    captured = pinned("sources")["records"]
+    reviews = {r["id"]: r for r in reviewed}
+    receipts = {r["id"]: r for r in captured}
+    if len(reviews) != len(reviewed) or len(receipts) != len(captured):
+        raise ValueError("duplicate protected source identity")
+    expected = {r["id"] for r in reviews.values() if r.get("resolution") == "primary_source_selection_not_prioritized"}
+    if expected != {p["id"] for p in papers} or len(expected) != len(papers):
+        raise ValueError("protected selection/register mismatch")
+    result = {}
+    for paper in papers:
+        identity = paper["id"]
+        review = reviews[identity]
+        source = receipts[identity]
+        fingerprint = review.get("source_sha256", "")
+        if (
+            paper.get("reviews") != [review]
+            or paper.get("review_scope") != "protected_primary_source_selection"
+            or paper.get("selection_review_done") is not True
+            or paper.get("method_review_completed") is not False
+            or paper.get("originality_not_rejected") is not True
+            or paper.get("implementation_status") != "not_changed_by_review"
+            or paper.get("automatic_implementation_queue") is not False
+            or review.get("decision") != "reviewed_deferred"
+            or review.get("primary_source_selection_completed") is not True
+            or review.get("review_done") is not True
+            or review.get("method_review_completed") is not False
+            or review.get("fulltext_review_completed") is not False
+            or review.get("automatic_retry") is not False
+            or review.get("automatic_implementation_queue") is not False
+            or review.get("cost_assessment")
+            or any(paper.get(k) != review.get(k) for k in ("id", "revision", "metadata_sha256", "title", "published"))
+            or len(fingerprint) != 64 or any(c not in "0123456789abcdef" for c in fingerprint)
+            or fingerprint != source.get("sha256")
+            or review.get("source_url") != source.get("url")
+            or source.get("fixed_id") != f"{identity}v{paper['revision']}"
+            or not source.get("section_count") or source["section_count"] != len(source.get("section_index", []))
+            or not review.get("locations") or not review.get("reason")
+        ):
+            raise ValueError("invalid protected primary-source selection: " + identity)
+        result[identity] = {
+            "arxiv_id": identity, "revision": review["revision"], "metadata_sha256": review["metadata_sha256"],
+            "repository_status": "selection-reviewed", "selection_only": True, "catalogued": False,
+            "selection_review_done": True, "method_review_completed": False, "fulltext_review_completed": False,
+            "originality_not_rejected": True, "primary_source_selection_completed": True,
+            "implementation_status": "not_implemented_by_selection", "automatic_implementation_queue": False,
+            "review_scope": "protected-primary-source-selection", "selection_artifact": reference["reviews"],
+        }
+    return result
+
+
 def audit_review_watermark(root: Path) -> list[str]:
     path = root / "docs/paper-discovery-watermark.json"
     if not path.exists():
@@ -137,6 +208,7 @@ def audit_review_watermark(root: Path) -> list[str]:
                         and paper.get("revision") == row.get("revision")
                         and bool(row.get("title_witness")) and bool(row.get("abstract_witness"))
                         and bool(paper.get("reason")), f"{paper['id']}: selection lacks pinned metadata evidence")
+        validated_protected_selections(root / "docs", state, register)
         receipts = state.get("retrieval_receipts", [])
         expected = {(track, mode) for track in ("recommendation", "foundation-model", "post-training", "agent")
                     for mode in ("submission-window", "late-index")}

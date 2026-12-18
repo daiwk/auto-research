@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 2",
+  "page": 3,
+  "caption": "Figure 2: Overview of BAD. (a) Training of BAD: a lightweight backtracking head learns backtracking probabilities to identify…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    49,
+    62,
+    563,
+    348
+  ],
+  "source_url": "https://arxiv.org/pdf/2612.07775v1#page=3",
+  "source_pdf_sha256": "b2d5e8deeeff193fc3f6dd2b9fd9089a40b69d80e87a2a026b04326257f51fa1",
+  "asset_sha256": "0d767d80c24f0c6d1252f3980beae3c34a2634af2f5423270f2ca2f3635f2efd",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

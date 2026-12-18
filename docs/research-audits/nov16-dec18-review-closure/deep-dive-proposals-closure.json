@@ -1,0 +1,1531 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-18",
+  "proposals": [
+    {
+      "paper": "post-training:flex-failure",
+      "target_card": "post-training/teacher-and-context",
+      "source_revisions": {
+        "post-training:flex-failure": "f78592d4a96ac65d71b9c35654bf61f28df667242ca1d281be06e375aa20ea95",
+        "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238"
+      },
+      "english_source_revisions": {
+        "post-training:flex-failure": "49a699d4cd268ea862df8196a420a0ba43153281f0aec66ca6d065b531c14bcb",
+        "post-training:react-opsd": "c66d6baafea190c6b19238ec65f291d8f3abb1a661dedb7eef699f0be3598d59"
+      },
+      "comparison": {
+        "position": "React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。",
+        "tradeoff": "失败 token 不要求更新 FLEx 权重。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "FLEx：从失败上下文反向外推 logits",
+        "body": "FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。 clean logits。使用失败路门槛会允许原本极不可信 token。 clean=-20、failed=100 的 token 仍可能被屏蔽。",
+        "papers": [
+          "post-training:flex-failure",
+          "post-training:react-opsd"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-flex-failure",
+        "question": "FLEx 与 React-OPSD 的更新时间？ 如何用固定输入核对该差异？",
+        "answer": "FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。 clean logits。使用失败路门槛会允许原本极不可信 token。",
+        "example": "失败 token 不要求更新 FLEx 权重。 clean=-20、failed=100 的 token 仍可能被屏蔽。",
+        "papers": [
+          "post-training:flex-failure",
+          "post-training:react-opsd"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "post-training:flex-failure",
+          "post-training:react-opsd"
+        ],
+        "summary": "React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。"
+      },
+      "english": {
+        "comparison": {
+          "position": "React-OPSD restores action-level teacher supervision under reflection markers; FLEx changes test-time token scores using past failed attempts.",
+          "tradeoff": "FLEx does not require a weight update for a failed attempt."
+        },
+        "analysis": {
+          "title": "FLEx: extrapolate logits from failed attempts",
+          "body": "FLEx uses failure at inference; React-OPSD converts reflection into training supervision. The clean logits still set the threshold. A token with clean −20 and failure 100 may remain blocked."
+        },
+        "question": {
+          "question": "When do FLEx and React-OPSD intervene? How would a fixed-input check distinguish the two?",
+          "answer": "FLEx uses failure at inference; React-OPSD converts reflection into training supervision. The clean logits still set the threshold.",
+          "example": "FLEx does not require a weight update for a failed attempt. A token with clean −20 and failure 100 may remain blocked."
+        },
+        "update": "React-OPSD restores action-level teacher supervision under reflection markers; FLEx changes test-time token scores using past failed attempts."
+      }
+    },
+    {
+      "paper": "recommendation:ari-reverse",
+      "target_card": "recommendation/retrieval-matching",
+      "source_revisions": {
+        "recommendation:ari-reverse": "5353bda05b54a3c3b088102c25164fd44879786a8abcc0941a5cbfbdaa47c147",
+        "recommendation:lser-serving": "a5c7a66bc0a8ea182fe5b30352e5ffd8abea26b977f7510bd2ac3f1c4060e5d8"
+      },
+      "english_source_revisions": {
+        "recommendation:ari-reverse": "d89e7cbde99ff160fb37b334ab357b348c4baaf415279052bf5d31966f8c4d7b",
+        "recommendation:lser-serving": "a3aea6cfb2e33703f440124a79a19573edfb6d93eab60d029c30227517f8d855"
+      },
+      "comparison": {
+        "position": "LSER 把较重的用户向量 nearline 计算并读取最近完成值，ARI 把新内容的检索工作移到发布路径。两者均要版本一致，但缓存对象不同。",
+        "tradeoff": "开播更新影响 ARI；用户新会话影响 LSER。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "ARI：短时直播内容的两跳逆索引",
+        "body": "ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 相似度正确也无法保证候选还在播，结束身份需由调用者提供。 排名第一的结束直播被删除，下一项晋升。",
+        "papers": [
+          "recommendation:ari-reverse",
+          "recommendation:lser-serving"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-ari-reverse",
+        "question": "ARI 与 LSER 缓存哪一侧？ 如何用固定输入核对该差异？",
+        "answer": "ARI 缓存短时内容的 seed posting，LSER 缓存用户侧较重向量。 相似度正确也无法保证候选还在播，结束身份需由调用者提供。",
+        "example": "开播更新影响 ARI；用户新会话影响 LSER。 排名第一的结束直播被删除，下一项晋升。",
+        "papers": [
+          "recommendation:ari-reverse",
+          "recommendation:lser-serving"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:ari-reverse",
+          "recommendation:lser-serving"
+        ],
+        "summary": "LSER 把较重的用户向量 nearline 计算并读取最近完成值，ARI 把新内容的检索工作移到发布路径。两者均要版本一致，但缓存对象不同。"
+      },
+      "english": {
+        "comparison": {
+          "position": "LSER precomputes user representations nearline and serves completed vectors; ARI shifts new-content search to publishing. Both need version consistency, with different cached objects.",
+          "tradeoff": "A new broadcast changes ARI; a new session changes LSER."
+        },
+        "analysis": {
+          "title": "ARI: two-hop reverse indexing for ephemeral live streams",
+          "body": "ARI caches ephemeral content postings; LSER caches expensive user-side representations. Similarity alone cannot establish that a stream remains live. The caller supplies ended IDs. The highest-scoring ended stream is removed and the next item advances."
+        },
+        "question": {
+          "question": "Which side is cached by ARI versus LSER? How would a fixed-input check distinguish the two?",
+          "answer": "ARI caches ephemeral content postings; LSER caches expensive user-side representations. Similarity alone cannot establish that a stream remains live. The caller supplies ended IDs.",
+          "example": "A new broadcast changes ARI; a new session changes LSER. The highest-scoring ended stream is removed and the next item advances."
+        },
+        "update": "LSER precomputes user representations nearline and serves completed vectors; ARI shifts new-content search to publishing. Both need version consistency, with different cached objects."
+      }
+    },
+    {
+      "paper": "post-training:in-context-shapley",
+      "target_card": "post-training/data-and-budget",
+      "source_revisions": {
+        "post-training:in-context-shapley": "d2b1406efb044311556ca995b1cb9c464a9264d52eb5a67ebc65dcfddaedc98b",
+        "post-training:feast": "676d734ea3ecc3a226000a6fb7e6cc653eaf182363f55077b2723190780448b3"
+      },
+      "english_source_revisions": {
+        "post-training:in-context-shapley": "0a6bfc3763242c08fd9df10ab4c1d3d5238e69a33de09b7f9ee3e3917281852c",
+        "post-training:feast": "c024cc12650fb1efbcc1d8ef38a79d8e02a0a14905e912eb126b8341668dc6b6"
+      },
+      "comparison": {
+        "position": "FEAST 以训练历史与当前聚类分配 rollout 预算；此法用固定预测影响识别有害或稀有数据，从而给数据策展独立证据。",
+        "tradeoff": "罕见 OOK 高的数据未必应移除。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "一阶 ICL Shapley：有向样本影响图",
+        "body": "FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 原文定义无出边为 undefined。强行设零会虚构中性贡献。 入度 2 出度 0，OOK=1 且 δ=NaN。",
+        "papers": [
+          "post-training:in-context-shapley",
+          "post-training:feast"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-in-context-shapley",
+        "question": "与 FEAST 的预算对象差异？ 如何用固定输入核对该差异？",
+        "answer": "FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 原文定义无出边为 undefined。强行设零会虚构中性贡献。",
+        "example": "罕见 OOK 高的数据未必应移除。 入度 2 出度 0，OOK=1 且 δ=NaN。",
+        "papers": [
+          "post-training:in-context-shapley",
+          "post-training:feast"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "post-training:in-context-shapley",
+          "post-training:feast"
+        ],
+        "summary": "FEAST 以训练历史与当前聚类分配 rollout 预算；此法用固定预测影响识别有害或稀有数据，从而给数据策展独立证据。"
+      },
+      "english": {
+        "comparison": {
+          "position": "FEAST allocates rollout budget from training history and current clusters. First-order influence instead gives evidence for data curation from fixed prediction changes.",
+          "tradeoff": "Rare high-OOK records may deserve protection."
+        },
+        "analysis": {
+          "title": "First-order in-context Shapley: a directed sample influence graph",
+          "body": "FEAST allocates current training samples; the graph audits already collected data. The paper leaves it undefined; zero would invent neutral contribution. Indegree two, outdegree zero gives OOK=1 and undefined δ."
+        },
+        "question": {
+          "question": "How does this differ from FEAST's allocation? How would a fixed-input check distinguish the two?",
+          "answer": "FEAST allocates current training samples; the graph audits already collected data. The paper leaves it undefined; zero would invent neutral contribution.",
+          "example": "Rare high-OOK records may deserve protection. Indegree two, outdegree zero gives OOK=1 and undefined δ."
+        },
+        "update": "FEAST allocates rollout budget from training history and current clusters. First-order influence instead gives evidence for data curation from fixed prediction changes."
+      }
+    },
+    {
+      "paper": "recommendation:bad-backtrack",
+      "target_card": "recommendation/generative-retrieval-reasoning",
+      "source_revisions": {
+        "recommendation:bad-backtrack": "1132188d49c8adc09d17a4939f54807534528cc2f75e6146d56032f18a689d81",
+        "recommendation:gram-rr": "014d8a890da84037f6ff9704448a10a96f8577c26cb659f94246dd49d4c18c89"
+      },
+      "english_source_revisions": {
+        "recommendation:bad-backtrack": "57f6df2673a5ca5e95bfb8dfa3542ce9706ba6e8288256ce634c34b57113ca79",
+        "recommendation:gram-rr": "569d649d63f893f8dc3d87d5e46eb9764e9c233a9bd39ccb60ed008452a398e7"
+      },
+      "comparison": {
+        "position": "GRAM-RR 在检索表示训练中对齐意图 rationale 与点击/负例；BAD 改变生成 ID 解码时每个前缀的子节点分数。",
+        "tradeoff": "同一训练好的推荐器可先保持表示再加 BAD。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "BAD：用平稳分布替代显式回退",
+        "body": "前者改生成路径分数，后者改意图监督下的检索表示。 构造父子转移矩阵并检查 πP=π，保留父节点质量。 两子节点 p=.7/.3、q=.8/.1，第二项反超。",
+        "papers": [
+          "recommendation:bad-backtrack",
+          "recommendation:gram-rr"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-bad-backtrack",
+        "question": "BAD 与 GRAM-RR 改哪里？ 如何用固定输入核对该差异？",
+        "answer": "前者改生成路径分数，后者改意图监督下的检索表示。 构造父子转移矩阵并检查 πP=π，保留父节点质量。",
+        "example": "同一训练好的推荐器可先保持表示再加 BAD。 两子节点 p=.7/.3、q=.8/.1，第二项反超。",
+        "papers": [
+          "recommendation:bad-backtrack",
+          "recommendation:gram-rr"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:bad-backtrack",
+          "recommendation:gram-rr"
+        ],
+        "summary": "GRAM-RR 在检索表示训练中对齐意图 rationale 与点击/负例；BAD 改变生成 ID 解码时每个前缀的子节点分数。"
+      },
+      "english": {
+        "comparison": {
+          "position": "GRAM-RR aligns intent rationales with clicked and negative items during representation training; BAD changes child-token scores at each semantic-ID decoding prefix.",
+          "tradeoff": "A frozen recommender can receive the BAD head without retraining its representation."
+        },
+        "analysis": {
+          "title": "BAD: stationary scoring instead of explicit backtracking",
+          "body": "BAD changes decoding-path scores, while GRAM-RR changes retrieval representations. Build the parent-child transition matrix and check πP=π including the parent. For p=.7/.3 and q=.8/.1, the second child overtakes the first."
+        },
+        "question": {
+          "question": "Where do BAD and GRAM-RR intervene? How would a fixed-input check distinguish the two?",
+          "answer": "BAD changes decoding-path scores, while GRAM-RR changes retrieval representations. Build the parent-child transition matrix and check πP=π including the parent.",
+          "example": "A frozen recommender can receive the BAD head without retraining its representation. For p=.7/.3 and q=.8/.1, the second child overtakes the first."
+        },
+        "update": "GRAM-RR aligns intent rationales with clicked and negative items during representation training; BAD changes child-token scores at each semantic-ID decoding prefix."
+      }
+    },
+    {
+      "paper": "recommendation:rlef-retrieval",
+      "target_card": "recommendation/retrieval-matching",
+      "source_revisions": {
+        "recommendation:rlef-retrieval": "e6c7c21f0719cac35d7b3557ea72f940420d07e8153b429cf437b2432f1a45ce",
+        "recommendation:yuanbao-utility": "4149df76341f92dfa111c2f174c64fcba805d5c977cbe839373713fc1193d298"
+      },
+      "english_source_revisions": {
+        "recommendation:rlef-retrieval": "47ea1a360257a9b70bed934802fd711798912b507a98431a619b493a609ba2e4",
+        "recommendation:yuanbao-utility": "7e303fb3ae5c4d0410f5446b8f2317b22725b6a4a32882e492831e01ed4d05e8"
+      },
+      "comparison": {
+        "position": "Yuanbao Search 将集合效用用于检索、排序与证据选择；RLEF 的奖励来自固定 app 索引中生态反馈加权的目标排名。",
+        "tradeoff": "同样相关的重复片段可能不增加 Yuanbao 的集合效用。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "RLEF：冻结索引上的生态反馈奖励",
+        "body": "RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 把缺失目标当零可能隐藏截断造成的收益偏差。 传入只有前两项而目标在第 3 项时，应显式报错。",
+        "papers": [
+          "recommendation:rlef-retrieval",
+          "recommendation:yuanbao-utility"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-rlef-retrieval",
+        "question": "与 Yuanbao 的效用差异？ 如何用固定输入核对该差异？",
+        "answer": "RLEF 折扣目标排序；Yuanbao 关注证据集合对答案的 utility。 把缺失目标当零可能隐藏截断造成的收益偏差。",
+        "example": "同样相关的重复片段可能不增加 Yuanbao 的集合效用。 传入只有前两项而目标在第 3 项时，应显式报错。",
+        "papers": [
+          "recommendation:rlef-retrieval",
+          "recommendation:yuanbao-utility"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:rlef-retrieval",
+          "recommendation:yuanbao-utility"
+        ],
+        "summary": "Yuanbao Search 将集合效用用于检索、排序与证据选择；RLEF 的奖励来自固定 app 索引中生态反馈加权的目标排名。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Yuanbao uses collection utility across retrieval, ranking and evidence selection; RLEF rewards ecosystem-weighted target ranks in a fixed app index.",
+          "tradeoff": "Repeated relevant snippets may add no answer utility."
+        },
+        "analysis": {
+          "title": "RLEF: ecosystem feedback over a frozen retrieval index",
+          "body": "RLEF discounts ranked target gains; Yuanbao values a set of evidence for the final answer. Silently dropping a target would hide truncation-induced reward bias. If the ranking omits a known target at rank three, report an invalid input."
+        },
+        "question": {
+          "question": "How does it differ from Yuanbao utility? How would a fixed-input check distinguish the two?",
+          "answer": "RLEF discounts ranked target gains; Yuanbao values a set of evidence for the final answer. Silently dropping a target would hide truncation-induced reward bias.",
+          "example": "Repeated relevant snippets may add no answer utility. If the ranking omits a known target at rank three, report an invalid input."
+        },
+        "update": "Yuanbao uses collection utility across retrieval, ranking and evidence selection; RLEF rewards ecosystem-weighted target ranks in a fixed app index."
+      }
+    },
+    {
+      "paper": "recommendation:rolgal-cvr",
+      "target_card": "recommendation/feedback-multitask-causality",
+      "source_revisions": {
+        "recommendation:rolgal-cvr": "ff62b17921b73b509111e9f20c3e8afaad3809ad1bdbb0dc32f862208d7b4824",
+        "recommendation:cotti": "98ca63f3d54543ec2dc479a6fd25bfefadfbe21f01c96dc95ca8bcc2f4b03abc"
+      },
+      "english_source_revisions": {
+        "recommendation:rolgal-cvr": "d517f09c6f589e60728a401339b44fd4cd61e42a202ac91e7155201a3bade135",
+        "recommendation:cotti": "50b3d251fb9fc7869b21e5f04d84e798e123be1b576079a4378dc442cc83665b"
+      },
+      "comparison": {
+        "position": "COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。",
+        "tradeoff": "主 CTR/CVR 标签不应被本地护栏改写。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "RoLGaL：CVR 软标签的时序护栏",
+        "body": "RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高风险样本分别保留软恢复标签或全部替换为参考。 y*=.5、g=.1，c=.5 时输出 .3。",
+        "papers": [
+          "recommendation:rolgal-cvr",
+          "recommendation:cotti"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-rolgal-cvr",
+        "question": "与 COTTI 的修正位置差异？ 如何用固定输入核对该差异？",
+        "answer": "RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高风险样本分别保留软恢复标签或全部替换为参考。",
+        "example": "主 CTR/CVR 标签不应被本地护栏改写。 y*=.5、g=.1，c=.5 时输出 .3。",
+        "papers": [
+          "recommendation:rolgal-cvr",
+          "recommendation:cotti"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:rolgal-cvr",
+          "recommendation:cotti"
+        ],
+        "summary": "COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。"
+      },
+      "english": {
+        "comparison": {
+          "position": "COTTI separates regular/promotion preference training from frozen-logit adjustments in serving; RoLGaL corrects an auxiliary training target.",
+          "tradeoff": "The main CVR label is not overwritten by this operator."
+        },
+        "analysis": {
+          "title": "RoLGaL: temporal guardrails for corrected CVR labels",
+          "body": "RoLGaL corrects auxiliary training labels; COTTI's ABA adjusts frozen serving logits. Risky samples retain the recovered target or use the guardrail entirely. For y*=.5 and g=.1, c=.5 yields .3."
+        },
+        "question": {
+          "question": "Where does RoLGaL differ from COTTI? How would a fixed-input check distinguish the two?",
+          "answer": "RoLGaL corrects auxiliary training labels; COTTI's ABA adjusts frozen serving logits. Risky samples retain the recovered target or use the guardrail entirely.",
+          "example": "The main CVR label is not overwritten by this operator. For y*=.5 and g=.1, c=.5 yields .3."
+        },
+        "update": "COTTI separates regular/promotion preference training from frozen-logit adjustments in serving; RoLGaL corrects an auxiliary training target."
+      }
+    },
+    {
+      "paper": "agent-research:stagegate-rsi",
+      "target_card": "agent-research/harness-and-self-improvement",
+      "source_revisions": {
+        "agent-research:stagegate-rsi": "28e54b8e6bb2808b645ff4a6edf0393c9fbfcc5ad4d2e716795bfcbdf3f71f9c",
+        "agent-research:proofevolve": "8195688c2f5aab7394be0c0f0e6efb884d737d9b55a46c84992d037705bac169"
+      },
+      "english_source_revisions": {
+        "agent-research:stagegate-rsi": "c062f97fb55b8417e00710db12e749b5d2bca281b1cac66504e219c87dcbdb82",
+        "agent-research:proofevolve": "298f7b66bcabb1453072f798ac082bff3a7c96b17fe9a63af82923c7c48e897f"
+      },
+      "comparison": {
+        "position": "ProofEvolve 用证据验证的 DAG 计算搜索前沿增益；StageGate 用重复、有界效应和两类指标监管候选晋级。",
+        "tradeoff": "一次符号证明通过不等于统计提升。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "StageGate-RSI：配对评测的六道晋级门",
+        "body": "ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 还需独立确认重复，确认均值过 G4/G5。 首次 .65、重复 .55 对 .60 baseline 均值无效应。",
+        "papers": [
+          "agent-research:stagegate-rsi",
+          "agent-research:proofevolve"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-stagegate-rsi",
+        "question": "与 ProofEvolve 的验收差异？ 如何用固定输入核对该差异？",
+        "answer": "ProofEvolve 的证据依赖可闭合证明；StageGate 的效应依赖重复评估。 还需独立确认重复，确认均值过 G4/G5。",
+        "example": "一次符号证明通过不等于统计提升。 首次 .65、重复 .55 对 .60 baseline 均值无效应。",
+        "papers": [
+          "agent-research:stagegate-rsi",
+          "agent-research:proofevolve"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:stagegate-rsi",
+          "agent-research:proofevolve"
+        ],
+        "summary": "ProofEvolve 用证据验证的 DAG 计算搜索前沿增益；StageGate 用重复、有界效应和两类指标监管候选晋级。"
+      },
+      "english": {
+        "comparison": {
+          "position": "ProofEvolve operates on an externally verified proof DAG; StageGate governs candidate promotion with replicated effects and two class-specific rates.",
+          "tradeoff": "A single formal proof passing is different from a statistically confirmed gain."
+        },
+        "analysis": {
+          "title": "StageGate-RSI: six promotion gates for paired evaluation",
+          "body": "ProofEvolve depends on proof closure; StageGate depends on replicated evaluation effects. It needs independent confirmation whose mean passes G4/G5. Scores .65 and .55 average to .60 against a .60 baseline."
+        },
+        "question": {
+          "question": "How does this differ from ProofEvolve admission? How would a fixed-input check distinguish the two?",
+          "answer": "ProofEvolve depends on proof closure; StageGate depends on replicated evaluation effects. It needs independent confirmation whose mean passes G4/G5.",
+          "example": "A single formal proof passing is different from a statistically confirmed gain. Scores .65 and .55 average to .60 against a .60 baseline."
+        },
+        "update": "ProofEvolve operates on an externally verified proof DAG; StageGate governs candidate promotion with replicated effects and two class-specific rates."
+      }
+    },
+    {
+      "paper": "agent-research:tether-policy",
+      "target_card": "agent-research/tools-and-collaboration",
+      "source_revisions": {
+        "agent-research:tether-policy": "bc2b8b7e0b20077137f908c78b869cc8d8de27d3732b4348926cd9fcc91fad33",
+        "agent-research:compaction-authorization": "8e862328844a5879a00c8bbaa7c3ffa9cd8613849f9ec63fe4f8a71b983e2d59"
+      },
+      "english_source_revisions": {
+        "agent-research:tether-policy": "90e5d81e5d8ae6a1fed0d341d395fbfcf5691068bd29cd7a3c06875efb9eda27",
+        "agent-research:compaction-authorization": "feef394027af64f8b6ec035cbc6514b3fb15761f7d6cfa68c410df5ae3c64ebc"
+      },
+      "comparison": {
+        "position": "Compaction authorization 保护原请求与可信入口计数；Tether 累积标签并在同一状态评价抽象动作。两者处理不同授权信息。",
+        "tradeoff": "摘要压缩与写后标签传播分别核对。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Tether：状态敏感的抽象策略语义",
+        "body": "Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 返回完全原状态，不修改资源或 taint。 拒绝 delete 时原标签仍在。",
+        "papers": [
+          "agent-research:tether-policy",
+          "agent-research:compaction-authorization"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-tether-policy",
+        "question": "与 compaction authorization 的边界？ 如何用固定输入核对该差异？",
+        "answer": "Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 返回完全原状态，不修改资源或 taint。",
+        "example": "摘要压缩与写后标签传播分别核对。 拒绝 delete 时原标签仍在。",
+        "papers": [
+          "agent-research:tether-policy",
+          "agent-research:compaction-authorization"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:tether-policy",
+          "agent-research:compaction-authorization"
+        ],
+        "summary": "Compaction authorization 保护原请求与可信入口计数；Tether 累积标签并在同一状态评价抽象动作。两者处理不同授权信息。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Compaction authorization preserves the original request and trusted entry counters; Tether evaluates abstract actions against accumulated labels.",
+          "tradeoff": "Summary compaction and write-induced label propagation require different checks."
+        },
+        "analysis": {
+          "title": "Tether: state-aware abstract policy semantics",
+          "body": "Tether tracks resource labels; compaction authorization preserves request witnesses. Return the identical abstract state. A denied deletion leaves the label intact."
+        },
+        "question": {
+          "question": "How does it differ from compaction authorization? How would a fixed-input check distinguish the two?",
+          "answer": "Tether tracks resource labels; compaction authorization preserves request witnesses. Return the identical abstract state.",
+          "example": "Summary compaction and write-induced label propagation require different checks. A denied deletion leaves the label intact."
+        },
+        "update": "Compaction authorization preserves the original request and trusted entry counters; Tether evaluates abstract actions against accumulated labels."
+      }
+    },
+    {
+      "paper": "multimodal-models:fuxi-role",
+      "target_card": "foundation-models/conditional-compute",
+      "source_revisions": {
+        "multimodal-models:fuxi-role": "1a1fe908b6b5e9a7291368d67a3d281dc632c5437ec4696fd851a968c1db912e",
+        "foundation-models:deep-cross-attention": "a04f520759d0914ba4c5d624ec21617660ef1c3f52a39aec22b8430f772ac2d3"
+      },
+      "english_source_revisions": {
+        "multimodal-models:fuxi-role": "670df6fce31f8a879de5a5b13164d03292f72aa537da327ddad0f9634ad504fc",
+        "foundation-models:deep-cross-attention": "2fbfb455ce76747b96886831296af511a6540fac55ebaee2d621d2633338ff65"
+      },
+      "comparison": {
+        "position": "DeepCrossAttention 分别用深度历史构造 Q/K/V；Fuxi 深度机制由 token 角色查询残差源并保持原值。",
+        "tradeoff": "目标 role 改变时 Fuxi source 权重可反转。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Fuxi：角色条件化的深度残差读出",
+        "body": "Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。 所有 source logit 同值，混合应为原值均值。 两源 [3,0] 与 [0,2] 得 [1.5,1]。",
+        "papers": [
+          "multimodal-models:fuxi-role",
+          "foundation-models:deep-cross-attention"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-fuxi-role",
+        "question": "和 DeepCrossAttention 的读出差异？ 如何用固定输入核对该差异？",
+        "answer": "Fuxi 角色 query 权重混合原值；DeepCrossAttention 组织 Q/K/V 各自的深度输入。 所有 source logit 同值，混合应为原值均值。",
+        "example": "目标 role 改变时 Fuxi source 权重可反转。 两源 [3,0] 与 [0,2] 得 [1.5,1]。",
+        "papers": [
+          "multimodal-models:fuxi-role",
+          "foundation-models:deep-cross-attention"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "multimodal-models:fuxi-role",
+          "foundation-models:deep-cross-attention"
+        ],
+        "summary": "DeepCrossAttention 分别用深度历史构造 Q/K/V；Fuxi 深度机制由 token 角色查询残差源并保持原值。"
+      },
+      "english": {
+        "comparison": {
+          "position": "DeepCrossAttention constructs separate Q/K/V from depth history. Fuxi selects residual sources according to token role and retains raw values.",
+          "tradeoff": "A changed role can reverse Fuxi's source preference."
+        },
+        "analysis": {
+          "title": "Fuxi: role-conditioned depth residual readout",
+          "body": "Fuxi uses role queries to mix raw values; DeepCrossAttention constructs depth inputs for Q/K/V. All source logits tie, so output is the mean of raw values. [3,0] and [0,2] yield [1.5,1]."
+        },
+        "question": {
+          "question": "How does the depth readout differ from DeepCrossAttention? How would a fixed-input check distinguish the two?",
+          "answer": "Fuxi uses role queries to mix raw values; DeepCrossAttention constructs depth inputs for Q/K/V. All source logits tie, so output is the mean of raw values.",
+          "example": "A changed role can reverse Fuxi's source preference. [3,0] and [0,2] yield [1.5,1]."
+        },
+        "update": "DeepCrossAttention constructs separate Q/K/V from depth history. Fuxi selects residual sources according to token role and retains raw values."
+      }
+    },
+    {
+      "paper": "multimodal-models:loopmap-stop",
+      "target_card": "multimodal-models/world-state-actions",
+      "source_revisions": {
+        "multimodal-models:loopmap-stop": "31839402ea7825ad8ad40943503b09ca0e64ad6e4e77787519abaf1a6a42acdb",
+        "foundation-models:scale4d": "cb38ad7ef95f4b7e4a58766fb89dc1855c1b18b74bd76c91c21324bffd69a0eb"
+      },
+      "english_source_revisions": {
+        "multimodal-models:loopmap-stop": "b0820cf7acf8e48782090732924cff5ce7dcdcc88602fd4d29ed57f460b2d706",
+        "foundation-models:scale4d": "49d389dffa480e20fe892eef44b726a469bb3de2282cbfc4213592f98a114c46"
+      },
+      "comparison": {
+        "position": "SCALE4D 面向时空轨迹和米制尺度读出；LoopMap 针对多视角重建的同一 latent solver 自适应迭代数。",
+        "tradeoff": "下一轮 latent 差不是尺度真值误差。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "LoopMap：相机与图像 latent 的自适应停机",
+        "body": "LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。 原式严格小于 γ；相等继续直至满足阈值或 Kmax。 δ2=.2、δ3=.1 时停 3。",
+        "papers": [
+          "multimodal-models:loopmap-stop",
+          "foundation-models:scale4d"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-loopmap-stop",
+        "question": "与 SCALE4D 的目标差异？ 如何用固定输入核对该差异？",
+        "answer": "LoopMap 通过循环改善多视角重建；SCALE4D 学点–时间坐标。 原式严格小于 γ；相等继续直至满足阈值或 Kmax。",
+        "example": "下一轮 latent 差不是尺度真值误差。 δ2=.2、δ3=.1 时停 3。",
+        "papers": [
+          "multimodal-models:loopmap-stop",
+          "foundation-models:scale4d"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "multimodal-models:loopmap-stop",
+          "foundation-models:scale4d"
+        ],
+        "summary": "SCALE4D 面向时空轨迹和米制尺度读出；LoopMap 针对多视角重建的同一 latent solver 自适应迭代数。"
+      },
+      "english": {
+        "comparison": {
+          "position": "SCALE4D targets spacetime trajectories and metric-scale readout; LoopMap adapts the iteration count of a latent multi-view solver.",
+          "tradeoff": "Latent change is not metric-scale error."
+        },
+        "analysis": {
+          "title": "LoopMap: adaptive stopping from camera and image latents",
+          "body": "LoopMap refines multi-view reconstruction recurrently; SCALE4D predicts point-time coordinates. The rule uses a strict inequality; equality continues until threshold or cap. δ2=.2, δ3=.1 stop at three."
+        },
+        "question": {
+          "question": "How does this differ from SCALE4D? How would a fixed-input check distinguish the two?",
+          "answer": "LoopMap refines multi-view reconstruction recurrently; SCALE4D predicts point-time coordinates. The rule uses a strict inequality; equality continues until threshold or cap.",
+          "example": "Latent change is not metric-scale error. δ2=.2, δ3=.1 stop at three."
+        },
+        "update": "SCALE4D targets spacetime trajectories and metric-scale readout; LoopMap adapts the iteration count of a latent multi-view solver."
+      }
+    },
+    {
+      "paper": "recommendation:gamehook-reward",
+      "target_card": "recommendation/research-serving-loop",
+      "source_revisions": {
+        "recommendation:gamehook-reward": "91cec3d557bffddbc9112a2407b4de634c75a0b4276caf8c77aa6c29fdbd7604",
+        "recommendation:cutagent": "b11b921cd5dee3b6454f0a0b56dffddb338bab85d7fe85e16b6ffc44f5defec6"
+      },
+      "english_source_revisions": {
+        "recommendation:gamehook-reward": "aff105baaea6cd50adbb10c6d8b1ab81abbefed9ec003e82d81aff50f0a70792",
+        "recommendation:cutagent": "bcc6f944885befde87c691100fd62fc1b06ef0004a41322cd0e438fe8684b550"
+      },
+      "comparison": {
+        "position": "CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。",
+        "tradeoff": "脚本有效性未通过的 hook 不进入高分。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "GameHook：真实玩法约束下的广告奖励",
+        "body": "CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。 均值相减全为零，分母稳定项防止零除。 四个均为 0 的样本无区分信号。",
+        "papers": [
+          "recommendation:gamehook-reward",
+          "recommendation:cutagent"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-gamehook-reward",
+        "question": "与 CutAgent 侧重点？ 如何用固定输入核对该差异？",
+        "answer": "CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。 均值相减全为零，分母稳定项防止零除。",
+        "example": "脚本有效性未通过的 hook 不进入高分。 四个均为 0 的样本无区分信号。",
+        "papers": [
+          "recommendation:gamehook-reward",
+          "recommendation:cutagent"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:gamehook-reward",
+          "recommendation:cutagent"
+        ],
+        "summary": "CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CutAgent organizes creative genes and video repair. GameHook places gameplay-related script validity before its two-objective reward.",
+          "tradeoff": "An invalid hook cannot earn a high score."
+        },
+        "analysis": {
+          "title": "GameHook: reward for gameplay-grounded video ads",
+          "body": "CutAgent organizes creative production; GameHook makes grounded validity part of planning reward. Centering yields zeros and the stability constant avoids division by zero. Four zero rewards provide no relative signal."
+        },
+        "question": {
+          "question": "How does this differ from CutAgent? How would a fixed-input check distinguish the two?",
+          "answer": "CutAgent organizes creative production; GameHook makes grounded validity part of planning reward. Centering yields zeros and the stability constant avoids division by zero.",
+          "example": "An invalid hook cannot earn a high score. Four zero rewards provide no relative signal."
+        },
+        "update": "CutAgent organizes creative genes and video repair. GameHook places gameplay-related script validity before its two-objective reward."
+      }
+    },
+    {
+      "paper": "recommendation:recformer-kd",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:recformer-kd": "0ec3d735fba41979f95f4f094538752e57473c4256382037a4d52ce9472a71a1",
+        "recommendation:cc-rankmixer": "0ed94a650f74cbacbfc9ca23b1372dad5e78cc5de1fa5a8200414336a25fd971"
+      },
+      "english_source_revisions": {
+        "recommendation:recformer-kd": "5dd4a862a3490577379a993b5234ad5173ec3d6faae26edd099e00b54d2280ec",
+        "recommendation:cc-rankmixer": "39392dd8af53fb10af4ff78b96079a5723b2c1ae9f90abe4c8351904b4ff5cad"
+      },
+      "comparison": {
+        "position": "CC-RankMixer 在训练阶段共享 FFN 中心并在服务折叠；RecFormer 蒸馏通过训练专用 hidden 支路向主骨干传信号。",
+        "tradeoff": "上线不执行教师 query decoder。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "RecFormer：缓存教师的多通道蒸馏",
+        "body": "CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。 无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。 改动 mask=false 的学生预测不改变 loss。",
+        "papers": [
+          "recommendation:recformer-kd",
+          "recommendation:cc-rankmixer"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-recformer-kd",
+        "question": "与 CC-RankMixer 服务边界？ 如何用固定输入核对该差异？",
+        "answer": "CC-RankMixer 精确折叠权重；RecFormer 去掉蒸馏支路，仅保留主塔。 无有效标签的任务对 logit KL 不贡献；其他位置仍按裁剪概率计算。",
+        "example": "上线不执行教师 query decoder。 改动 mask=false 的学生预测不改变 loss。",
+        "papers": [
+          "recommendation:recformer-kd",
+          "recommendation:cc-rankmixer"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:recformer-kd",
+          "recommendation:cc-rankmixer"
+        ],
+        "summary": "CC-RankMixer 在训练阶段共享 FFN 中心并在服务折叠；RecFormer 蒸馏通过训练专用 hidden 支路向主骨干传信号。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CC-RankMixer shares FFN centers during training and folds them for serving. RecFormer transfers teacher information through train-only hidden branches.",
+          "tradeoff": "The teacher query decoders are absent during online scoring."
+        },
+        "analysis": {
+          "title": "RecFormer: cached-teacher multi-channel distillation",
+          "body": "CC-RankMixer folds trained weights, while RecFormer drops distillation branches. Invalid tasks contribute nothing to logit KL; valid positions use clipped log ratios. Changing a masked student prediction leaves the loss unchanged."
+        },
+        "question": {
+          "question": "How does its serving boundary differ from CC-RankMixer? How would a fixed-input check distinguish the two?",
+          "answer": "CC-RankMixer folds trained weights, while RecFormer drops distillation branches. Invalid tasks contribute nothing to logit KL; valid positions use clipped log ratios.",
+          "example": "The teacher query decoders are absent during online scoring. Changing a masked student prediction leaves the loss unchanged."
+        },
+        "update": "CC-RankMixer shares FFN centers during training and folds them for serving. RecFormer transfers teacher information through train-only hidden branches."
+      }
+    },
+    {
+      "paper": "recommendation:cure-coupled",
+      "target_card": "recommendation/feedback-multitask-causality",
+      "source_revisions": {
+        "recommendation:cure-coupled": "16a61fd45c3f2322c4558319135ad3cb28e88746cff0228fb3c04593d0cc4b13",
+        "recommendation:kl-mopd": "32d21d9bb6b5b4edd04ddc4866523e424f3a1b27fe9d109d610240bf4da3c672"
+      },
+      "english_source_revisions": {
+        "recommendation:cure-coupled": "ecc3a5e650e300a2ead92b31ce7d7603f62bae8bf07d8e2169752556cbb65d16",
+        "recommendation:kl-mopd": "7e41291bb299728f63446232cb9ba5f1e65e449889a68ec4c724f7485255b057"
+      },
+      "comparison": {
+        "position": "KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。",
+        "tradeoff": "同模型换用户会重新算 CURE 校准。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "CURE：同用户跨域奖励校准与合组",
+        "body": "CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。 因此本域 reward 相同也可得到不同优势。",
+        "papers": [
+          "recommendation:cure-coupled",
+          "recommendation:kl-mopd"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-cure-coupled",
+        "question": "与 KL-MOPD 权重区别？ 如何用固定输入核对该差异？",
+        "answer": "CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。",
+        "example": "同模型换用户会重新算 CURE 校准。 因此本域 reward 相同也可得到不同优势。",
+        "papers": [
+          "recommendation:cure-coupled",
+          "recommendation:kl-mopd"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:cure-coupled",
+          "recommendation:kl-mopd"
+        ],
+        "summary": "KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。"
+      },
+      "english": {
+        "comparison": {
+          "position": "KL-MOPD fixes teacher mixture weights using initial student KL; CURE dynamically calibrates cross-domain rewards within the current user's rollout group.",
+          "tradeoff": "Changing the user recomputes CURE calibration."
+        },
+        "analysis": {
+          "title": "CURE: cross-domain reward calibration within one user group",
+          "body": "CURE uses per-user reward moments, while KL-MOPD sets teacher weights. Yes, pooled variance changes even if the mean is aligned. Constant cross-domain rewards change the scale of identical in-domain rewards."
+        },
+        "question": {
+          "question": "How does this differ from KL-MOPD weights? How would a fixed-input check distinguish the two?",
+          "answer": "CURE uses per-user reward moments, while KL-MOPD sets teacher weights. Yes, pooled variance changes even if the mean is aligned.",
+          "example": "Changing the user recomputes CURE calibration. Constant cross-domain rewards change the scale of identical in-domain rewards."
+        },
+        "update": "KL-MOPD fixes teacher mixture weights using initial student KL; CURE dynamically calibrates cross-domain rewards within the current user's rollout group."
+      }
+    },
+    {
+      "paper": "recommendation:figen-cvae",
+      "target_card": "recommendation/history-ranking-backbones",
+      "source_revisions": {
+        "recommendation:figen-cvae": "200edf8355bb9b2595b7ca61cbd915ef9d5555bb33e5d5e61c59e9b0b0ad72f2",
+        "recommendation:omniprerank": "9720cf185ed69bef3d59cd827e3878702d613430d3aab8c2539a0a2584e31fa7"
+      },
+      "english_source_revisions": {
+        "recommendation:figen-cvae": "b39fa1c006a8da659b560d813ac477d23053e90a02ae004b91acda996f0bd098",
+        "recommendation:omniprerank": "ffc5aab3c2b5e0b5c0bb5468df18ef53e7069aa5fffdd7451cf1a462cbe7747c"
+      },
+      "comparison": {
+        "position": "OmniPreRank 在粗排与精排权重/状态之间复用计算；FiGen 在塔间用条件生成并做轻量目标交互。",
+        "tradeoff": "两者减少在线开销的机制不同。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "FiGen：双向条件生成与目标感知聚合",
+        "body": "OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。 每个请求的目标决定候选混合权重，不能沿 batch 混合。 query 与第 1 个 key 接近时，第 1 个 value 权重更大。",
+        "papers": [
+          "recommendation:figen-cvae",
+          "recommendation:omniprerank"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-figen-cvae",
+        "question": "与 OmniPreRank 的区别？ 如何用固定输入核对该差异？",
+        "answer": "OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。 每个请求的目标决定候选混合权重，不能沿 batch 混合。",
+        "example": "两者减少在线开销的机制不同。 query 与第 1 个 key 接近时，第 1 个 value 权重更大。",
+        "papers": [
+          "recommendation:figen-cvae",
+          "recommendation:omniprerank"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:figen-cvae",
+          "recommendation:omniprerank"
+        ],
+        "summary": "OmniPreRank 在粗排与精排权重/状态之间复用计算；FiGen 在塔间用条件生成并做轻量目标交互。"
+      },
+      "english": {
+        "comparison": {
+          "position": "OmniPreRank reuses computation between early and late ranking; FiGen adds conditional generated interactions between the towers.",
+          "tradeoff": "They address serving costs at different points."
+        },
+        "analysis": {
+          "title": "FiGen: bidirectional conditional generation and target-aware pooling",
+          "body": "OmniPreRank reuses computation across ranking stages; FiGen generates cross-tower interaction signals. The target query specifies a mixture for its own request. If the query matches the first key, its value receives more weight."
+        },
+        "question": {
+          "question": "How does FiGen differ from OmniPreRank? How would a fixed-input check distinguish the two?",
+          "answer": "OmniPreRank reuses computation across ranking stages; FiGen generates cross-tower interaction signals. The target query specifies a mixture for its own request.",
+          "example": "They address serving costs at different points. If the query matches the first key, its value receives more weight."
+        },
+        "update": "OmniPreRank reuses computation between early and late ranking; FiGen adds conditional generated interactions between the towers."
+      }
+    },
+    {
+      "paper": "recommendation:gcr-slate",
+      "target_card": "recommendation/slates-business-value",
+      "source_revisions": {
+        "recommendation:gcr-slate": "a7603e14fb0a34282acc735237f7fafdc7d20b48895d5e5bd13d973376a75504",
+        "recommendation:shopee-odt": "093bd024bda1f4498f0e384d6ed8241a6cec7d7101bd2cc17c059c1187acafce"
+      },
+      "english_source_revisions": {
+        "recommendation:gcr-slate": "a36760f7be122f0db8121c0e9e8c441ffdce9b4ae73fa106cabfea45acd16524",
+        "recommendation:shopee-odt": "2530462b791a337061ae964baeebf43829c483c3882f039bc4cd37c2c8ae6fdc"
+      },
+      "comparison": {
+        "position": "Shopee ODT 为逐项重排保留 KV 与业务 mask；GCR 明确预测随已选列表改变，并将策略层置于同一个服务图。",
+        "tradeoff": "前缀换成相似内容后 GCR 可降低下一候选分。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "GCR：前缀条件化的请求级重排",
+        "body": "两者逐项选且有业务控制；GCR 强调每步的条件预测，ODT 明确 KV 续算结构。 选一项后构造反转顺序的后续回调并核对不重复。 初始 0>1>2，选 0 后 2>1，输出 [0,2,1]。",
+        "papers": [
+          "recommendation:gcr-slate",
+          "recommendation:shopee-odt"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-gcr-slate",
+        "question": "和 Shopee ODT 哪个更关注？ 如何用固定输入核对该差异？",
+        "answer": "两者逐项选且有业务控制；GCR 强调每步的条件预测，ODT 明确 KV 续算结构。 选一项后构造反转顺序的后续回调并核对不重复。",
+        "example": "前缀换成相似内容后 GCR 可降低下一候选分。 初始 0>1>2，选 0 后 2>1，输出 [0,2,1]。",
+        "papers": [
+          "recommendation:gcr-slate",
+          "recommendation:shopee-odt"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "recommendation:gcr-slate",
+          "recommendation:shopee-odt"
+        ],
+        "summary": "Shopee ODT 为逐项重排保留 KV 与业务 mask；GCR 明确预测随已选列表改变，并将策略层置于同一个服务图。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Shopee ODT preserves explicit scores, KV and business masks in autoregressive reranking. GCR emphasizes prefix-conditioned predictions and an integrated policy graph.",
+          "tradeoff": "A similar prefix can lower a GCR candidate's later score."
+        },
+        "analysis": {
+          "title": "GCR: prefix-conditioned request-level slate construction",
+          "body": "Both select incrementally under business constraints. GCR stresses conditional utility; ODT specifies KV reuse. Supply a callback that reverses later ordering after the first selection and check uniqueness. Initial 0>1>2 becomes 2>1 after selecting 0, yielding [0,2,1]."
+        },
+        "question": {
+          "question": "What is the distinction from Shopee ODT? How would a fixed-input check distinguish the two?",
+          "answer": "Both select incrementally under business constraints. GCR stresses conditional utility; ODT specifies KV reuse. Supply a callback that reverses later ordering after the first selection and check uniqueness.",
+          "example": "A similar prefix can lower a GCR candidate's later score. Initial 0>1>2 becomes 2>1 after selecting 0, yielding [0,2,1]."
+        },
+        "update": "Shopee ODT preserves explicit scores, KV and business masks in autoregressive reranking. GCR emphasizes prefix-conditioned predictions and an integrated policy graph."
+      }
+    },
+    {
+      "paper": "foundation-models:cap-track",
+      "target_card": "foundation-models/compression-and-cache",
+      "source_revisions": {
+        "foundation-models:cap-track": "d13a5166da9b9df890958b9569fe9aceb777dfaeb58bf1d0922239b135f72b32",
+        "foundation-models:loopcache-interface": "3153657fd45239f535a445cbd69fdbac58199463917094ff51fa0606112fbf90"
+      },
+      "english_source_revisions": {
+        "foundation-models:cap-track": "912b8b2886e884d3afb3dc61c4dce00383811c69744fcf510f3183005f4a3af8",
+        "foundation-models:loopcache-interface": "5beeeaa16b8cf700f74172eb91627b2be808fd64bf655cf477a26e62d93ebb1c"
+      },
+      "comparison": {
+        "position": "LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。",
+        "tradeoff": "同一个模型 rollout 速度和域级入流可分别变化。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "CAP-AND-TRACK：由明确拒绝反馈跟踪容量",
+        "body": "TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。 实际速率只有目标一半，即使零 429 也不升。",
+        "papers": [
+          "foundation-models:cap-track",
+          "foundation-models:loopcache-interface"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-cap-track",
+        "question": "与 LoopCache 的优化对象？ 如何用固定输入核对该差异？",
+        "answer": "TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复用。 低实际 dispatch 下零拒绝未揭示容量上限，盲目上爬会恢复流量时过冲。",
+        "example": "同一个模型 rollout 速度和域级入流可分别变化。 实际速率只有目标一半，即使零 429 也不升。",
+        "papers": [
+          "foundation-models:cap-track",
+          "foundation-models:loopcache-interface"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "foundation-models:cap-track",
+          "foundation-models:loopcache-interface"
+        ],
+        "summary": "LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。"
+      },
+      "english": {
+        "comparison": {
+          "position": "LoopCache optimizes draft/KV paths inside a model; CAP-AND-TRACK changes request dispatch rate across a capacity domain.",
+          "tradeoff": "Per-model speed and domain arrival rate can change independently."
+        },
+        "analysis": {
+          "title": "CAP-AND-TRACK: refusal-driven capacity tracking",
+          "body": "TRACK controls fleet dispatch; LoopCache changes model-internal inference reuse. Low dispatch with no refusals does not reveal the capacity ceiling. At half the target rate, no refusals still yields no increase."
+        },
+        "question": {
+          "question": "How does this differ from LoopCache? How would a fixed-input check distinguish the two?",
+          "answer": "TRACK controls fleet dispatch; LoopCache changes model-internal inference reuse. Low dispatch with no refusals does not reveal the capacity ceiling.",
+          "example": "Per-model speed and domain arrival rate can change independently. At half the target rate, no refusals still yields no increase."
+        },
+        "update": "LoopCache optimizes draft/KV paths inside a model; CAP-AND-TRACK changes request dispatch rate across a capacity domain."
+      }
+    },
+    {
+      "paper": "post-training:cfa-anchors",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:cfa-anchors": "00d829dfef668b9f6d32d48d30acd1ca5b8d7c66076a4f0c003e9a8b82ffd7b4",
+        "post-training:commitment-tuning": "e18f9fdd8854601f620d07522cd785f2b375a850b282033101a5c26a871c3ebb"
+      },
+      "english_source_revisions": {
+        "post-training:cfa-anchors": "3924bc2454243f4f94bc68edc37c7d5f9d164e7d8f8639880793a531c22b90ea",
+        "post-training:commitment-tuning": "0e9407e028cba7a49d39d592fd158f789a6abc2352c3aef9c4871154a542a554"
+      },
+      "comparison": {
+        "position": "Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。",
+        "tradeoff": "两个项可单独计算，不能混作同一效应。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "CFA：内容无关锚点上的分布保持",
+        "body": "CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。 将 [.8,.2] 对调，非零损失。",
+        "papers": [
+          "post-training:cfa-anchors",
+          "post-training:commitment-tuning"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-cfa-anchors",
+        "question": "CFA 与 commitment tuning 的目标？ 如何用固定输入核对该差异？",
+        "answer": "CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监督损失。 特征差为 0，MMD 为 0；移动有权重的概率会产生正损失。",
+        "example": "两个项可单独计算，不能混作同一效应。 将 [.8,.2] 对调，非零损失。",
+        "papers": [
+          "post-training:cfa-anchors",
+          "post-training:commitment-tuning"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "post-training:cfa-anchors",
+          "post-training:commitment-tuning"
+        ],
+        "summary": "Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Commitment tuning reshapes gradients for low-success reasoning samples; CFA adds a separate anchor regularizer to limit drift outside the training domain.",
+          "tradeoff": "The two terms can be computed independently."
+        },
+        "analysis": {
+          "title": "CFA: retaining distributions with content-free anchors",
+          "body": "CFA is a retention regularizer; commitment tuning changes the supervision objective. Equal expectations yield zero MMD; perturbing a weighted position yields positive loss. Swapping [.8,.2] produces a nonzero loss."
+        },
+        "question": {
+          "question": "How does CFA differ in objective from commitment tuning? How would a fixed-input check distinguish the two?",
+          "answer": "CFA is a retention regularizer; commitment tuning changes the supervision objective. Equal expectations yield zero MMD; perturbing a weighted position yields positive loss.",
+          "example": "The two terms can be computed independently. Swapping [.8,.2] produces a nonzero loss."
+        },
+        "update": "Commitment tuning reshapes gradients for low-success reasoning samples; CFA adds a separate anchor regularizer to limit drift outside the training domain."
+      }
+    },
+    {
+      "paper": "agent-research:bounded-judge-cmle",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:bounded-judge-cmle": "934d902b73b7cea0b5cea86cf6ff3f98b48cfc8a38ee51c059a2102f4e3a3f18",
+        "agent-research:rankcert": "dffca0a1e1ab906b8a5c0a11050673ff4d1e1c7fc5d57723ff5afe539cea7665"
+      },
+      "english_source_revisions": {
+        "agent-research:bounded-judge-cmle": "28909f1d98d0f0b162ee679e8eb3955f4a5a03f431bf725d8d734586a2123b00",
+        "agent-research:rankcert": "485787bafdf47d060691cfcc274deb65257eac0e2e8210183f3b1bc137df388d"
+      },
+      "comparison": {
+        "position": "RankCert 使用同时区间和弱裁判审计给比较部分序；CMLE 为单一失败率及 judge error 做受约束点估计。",
+        "tradeoff": "高似然点估计不等于显著排名。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "CMLE：带裁判误差约束的评估估计",
+        "body": "CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 边际 q 同时依赖三参数，漏链式项会改变投影优化。 在内部点用中心有限差分对照三方向。",
+        "papers": [
+          "agent-research:bounded-judge-cmle",
+          "agent-research:rankcert"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-bounded-judge-cmle",
+        "question": "与 RankCert 的输出差异？ 如何用固定输入核对该差异？",
+        "answer": "CMLE 是失败率及误差率点估计；RankCert 给比较置信界与部分序。 边际 q 同时依赖三参数，漏链式项会改变投影优化。",
+        "example": "高似然点估计不等于显著排名。 在内部点用中心有限差分对照三方向。",
+        "papers": [
+          "agent-research:bounded-judge-cmle",
+          "agent-research:rankcert"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:bounded-judge-cmle",
+          "agent-research:rankcert"
+        ],
+        "summary": "RankCert 使用同时区间和弱裁判审计给比较部分序；CMLE 为单一失败率及 judge error 做受约束点估计。"
+      },
+      "english": {
+        "comparison": {
+          "position": "RankCert produces a partial order via simultaneous bounds and weak-judge audits; CMLE gives constrained point estimates for failure and judge error.",
+          "tradeoff": "A likelihood estimate alone does not certify a rank."
+        },
+        "analysis": {
+          "title": "CMLE: evaluation with constrained judge error rates",
+          "body": "CMLE produces parameter estimates; RankCert returns comparison bounds and a partial order. The judge marginal depends on all three parameters; omitting a chain-rule term changes optimization. Compare each direction to central finite differences at an interior point."
+        },
+        "question": {
+          "question": "How does its output differ from RankCert? How would a fixed-input check distinguish the two?",
+          "answer": "CMLE produces parameter estimates; RankCert returns comparison bounds and a partial order. The judge marginal depends on all three parameters; omitting a chain-rule term changes optimization.",
+          "example": "A likelihood estimate alone does not certify a rank. Compare each direction to central finite differences at an interior point."
+        },
+        "update": "RankCert produces a partial order via simultaneous bounds and weak-judge audits; CMLE gives constrained point estimates for failure and judge error."
+      }
+    },
+    {
+      "paper": "foundation-models:task-operators",
+      "target_card": "foundation-models/context-and-state",
+      "source_revisions": {
+        "foundation-models:task-operators": "3217d6303deb62b7c882cc20d03672a90b3ca9ca1a07a297069121c686215c2d",
+        "foundation-models:unwrite": "2f3413237827514025e6eaa66308e2cd655c2d64c616a91fcd54ad9ed060ee85"
+      },
+      "english_source_revisions": {
+        "foundation-models:task-operators": "eb814ffbd27292853b12ed8a4c38a0921b5974693c6324c9c860f65ada9df420",
+        "foundation-models:unwrite": "8c17bbdffcf31a21bef93b330e3406d48459fe45ed2e0ad05e9c2b7ed9f0f30e"
+      },
+      "comparison": {
+        "position": "Unwrite 用反事实线性状态行删除记忆；Task Operators 回放的是 softmax 注意力下的示例作用，不需要假设线性记忆状态。",
+        "tradeoff": "一个注入 w,b，另一个删除有界差分。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Task Operators：ICL 注意力的仿射参数",
+        "body": "Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 用原 attention 全量加权的投影同仿射重建比较。 两个 head 的 w=.8/.3 要分别使用。",
+        "papers": [
+          "foundation-models:task-operators",
+          "foundation-models:unwrite"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-task-operators",
+        "question": "与 Unwrite 的状态不同？ 如何用固定输入核对该差异？",
+        "answer": "Task Operators 改新输入 head 投影；Unwrite 改线性递归记忆记录。 用原 attention 全量加权的投影同仿射重建比较。",
+        "example": "一个注入 w,b，另一个删除有界差分。 两个 head 的 w=.8/.3 要分别使用。",
+        "papers": [
+          "foundation-models:task-operators",
+          "foundation-models:unwrite"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "foundation-models:task-operators",
+          "foundation-models:unwrite"
+        ],
+        "summary": "Unwrite 用反事实线性状态行删除记忆；Task Operators 回放的是 softmax 注意力下的示例作用，不需要假设线性记忆状态。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Unwrite propagates counterfactual linear-memory rows to delete a record; Task Operators replays demonstrations through softmax-attention factors.",
+          "tradeoff": "One injects w,b; the other subtracts a propagated difference."
+        },
+        "analysis": {
+          "title": "Task Operators: affine ICL attention parameters",
+          "body": "Task Operators modify new head projections; Unwrite removes a linear-memory contribution. Compare the projected full-attention output against affine reconstruction. Two heads with masses .8/.3 must retain distinct factors."
+        },
+        "question": {
+          "question": "How does this differ from Unwrite's state? How would a fixed-input check distinguish the two?",
+          "answer": "Task Operators modify new head projections; Unwrite removes a linear-memory contribution. Compare the projected full-attention output against affine reconstruction.",
+          "example": "One injects w,b; the other subtracts a propagated difference. Two heads with masses .8/.3 must retain distinct factors."
+        },
+        "update": "Unwrite propagates counterfactual linear-memory rows to delete a record; Task Operators replays demonstrations through softmax-attention factors."
+      }
+    },
+    {
+      "paper": "foundation-models:kv2-cache",
+      "target_card": "foundation-models/compression-and-cache",
+      "source_revisions": {
+        "foundation-models:kv2-cache": "7c4a522330c48cd0132f515d50692bcd28f88fec46d4fd997c535eb9db2932e7",
+        "foundation-models:loopcache-interface": "3153657fd45239f535a445cbd69fdbac58199463917094ff51fa0606112fbf90"
+      },
+      "english_source_revisions": {
+        "foundation-models:kv2-cache": "f542fd8c93be25b8b7bf2003a3380400116e37b78948d2011928d7111b15f118",
+        "foundation-models:loopcache-interface": "5beeeaa16b8cf700f74172eb91627b2be808fd64bf655cf477a26e62d93ebb1c"
+      },
+      "comparison": {
+        "position": "LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。",
+        "tradeoff": "两者可各自影响内存和时延。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "KV²：稀疏重构查询与局部 eviction 分数",
+        "body": "KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。 keep=2、sink=1，只额外保留最佳非 sink。",
+        "papers": [
+          "foundation-models:kv2-cache",
+          "foundation-models:loopcache-interface"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-kv2-cache",
+        "question": "与 LoopCache 路径差异？ 如何用固定输入核对该差异？",
+        "answer": "KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。",
+        "example": "两者可各自影响内存和时延。 keep=2、sink=1，只额外保留最佳非 sink。",
+        "papers": [
+          "foundation-models:kv2-cache",
+          "foundation-models:loopcache-interface"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "foundation-models:kv2-cache",
+          "foundation-models:loopcache-interface"
+        ],
+        "summary": "LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。"
+      },
+      "english": {
+        "comparison": {
+          "position": "LoopCache controls stale draft tokens and loop KV paths; KV² chooses which prefetched cache entries to keep.",
+          "tradeoff": "Each can affect memory and latency independently."
+        },
+        "analysis": {
+          "title": "KV²: sparse reconstruction probes and local eviction scores",
+          "body": "KV² compresses existing context; LoopCache handles loop-specific draft caches. Allocate the sink budget before selecting global high scores. keep=2 and sink=1 leave one additional retained entry."
+        },
+        "question": {
+          "question": "How does it differ from LoopCache? How would a fixed-input check distinguish the two?",
+          "answer": "KV² compresses existing context; LoopCache handles loop-specific draft caches. Allocate the sink budget before selecting global high scores.",
+          "example": "Each can affect memory and latency independently. keep=2 and sink=1 leave one additional retained entry."
+        },
+        "update": "LoopCache controls stale draft tokens and loop KV paths; KV² chooses which prefetched cache entries to keep."
+      }
+    },
+    {
+      "paper": "agent-research:dric-control",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:dric-control": "c3b5bfffbfbba51022d35a2ae48030189bff39c6303352ec09cda3843e0eeabb",
+        "agent-research:scientific-dataset-curation": "e8364c36113aed810d752333242bb40247e0b83c840cd8b134b02bd339727cc1"
+      },
+      "english_source_revisions": {
+        "agent-research:dric-control": "a31df047e27fd86b59fe43b1520637fc24b7d9bd12d3eb16c23d8fd427577be3",
+        "agent-research:scientific-dataset-curation": "a0dcaffcb0954d313a1abcc6cc0bbecf504eb27b48c1149ba400412c192dc6e9"
+      },
+      "comparison": {
+        "position": "Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。",
+        "tradeoff": "修改 question 前先检查约束版本。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "DRIC-Agent：固定评测条件下的数据修复",
+        "body": "Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 局部未执行旧失败可被假装已修复，原文要求重新评价。 complete=false 时即使候选失败集空也保留旧。",
+        "papers": [
+          "agent-research:dric-control",
+          "agent-research:scientific-dataset-curation"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-dric-control",
+        "question": "与 Scientific Dataset Curation 的侧重？ 如何用固定输入核对该差异？",
+        "answer": "Curation 审计来源和 schema；DRIC 控制修复过程是否偏离最初诊断要求。 局部未执行旧失败可被假装已修复，原文要求重新评价。",
+        "example": "修改 question 前先检查约束版本。 complete=false 时即使候选失败集空也保留旧。",
+        "papers": [
+          "agent-research:dric-control",
+          "agent-research:scientific-dataset-curation"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:dric-control",
+          "agent-research:scientific-dataset-curation"
+        ],
+        "summary": "Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Scientific Dataset Curation records field provenance and schema. DRIC adds constraints on assessment versions and failure-set changes during iterative repair.",
+          "tradeoff": "Check the assessment version before adopting edits."
+        },
+        "analysis": {
+          "title": "DRIC-Agent: data repair under fixed assessment conditions",
+          "body": "Curation audits sources and schema; DRIC guards iterative repair against assessment drift. An omitted old failure could look repaired without evidence. Reject an empty failure set when complete=false."
+        },
+        "question": {
+          "question": "How does DRIC differ from Scientific Dataset Curation? How would a fixed-input check distinguish the two?",
+          "answer": "Curation audits sources and schema; DRIC guards iterative repair against assessment drift. An omitted old failure could look repaired without evidence.",
+          "example": "Check the assessment version before adopting edits. Reject an empty failure set when complete=false."
+        },
+        "update": "Scientific Dataset Curation records field provenance and schema. DRIC adds constraints on assessment versions and failure-set changes during iterative repair."
+      }
+    },
+    {
+      "paper": "post-training:selective-rl-transfer",
+      "target_card": "post-training/policy-optimization",
+      "source_revisions": {
+        "post-training:selective-rl-transfer": "b1a6325776997adb51b7e97d83ea9d7632533f746ea9990b76cc9f3168d09e49",
+        "post-training:trait-selection-decomposition": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee"
+      },
+      "english_source_revisions": {
+        "post-training:selective-rl-transfer": "c7deba36a11bc60cadfae446615ae15fc3c37f5161ced2bef950ff493f6e9cb4",
+        "post-training:trait-selection-decomposition": "99a3daab8dfb9147da92a6297b050faa74f4a6baa2cbaf93292fa11c8757de83"
+      },
+      "comparison": {
+        "position": "Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。",
+        "tradeoff": "无需 recipient 梯度训练。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Selective RL Transfer：隔离与选取谱更新",
+        "body": "前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。 两路 β 相同，结果之差应为 αΓ。",
+        "papers": [
+          "post-training:selective-rl-transfer",
+          "post-training:trait-selection-decomposition"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-selective-rl-transfer",
+        "question": "与 Trait Selection Decomposition 的输入差异？ 如何用固定输入核对该差异？",
+        "answer": "前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。",
+        "example": "无需 recipient 梯度训练。 两路 β 相同，结果之差应为 αΓ。",
+        "papers": [
+          "post-training:selective-rl-transfer",
+          "post-training:trait-selection-decomposition"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "post-training:selective-rl-transfer",
+          "post-training:trait-selection-decomposition"
+        ],
+        "summary": "Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。"
+      },
+      "english": {
+        "comparison": {
+          "position": "Trait Selection Decomposition analyzes behavioral change through training gradients; this method separates staged weight displacement and spectral directions at the endpoints.",
+          "tradeoff": "No recipient gradient training is required."
+        },
+        "analysis": {
+          "title": "Selective RL transfer: isolate and select spectral updates",
+          "body": "TSD uses training gradients and reward groups; spectral transfer uses fixed endpoint matrices. Direct transfer omits initialization displacement. With the same β, the difference between routes equals αΓ."
+        },
+        "question": {
+          "question": "How do the inputs differ from Trait Selection Decomposition? How would a fixed-input check distinguish the two?",
+          "answer": "TSD uses training gradients and reward groups; spectral transfer uses fixed endpoint matrices. Direct transfer omits initialization displacement.",
+          "example": "No recipient gradient training is required. With the same β, the difference between routes equals αΓ."
+        },
+        "update": "Trait Selection Decomposition analyzes behavioral change through training gradients; this method separates staged weight displacement and spectral directions at the endpoints."
+      }
+    },
+    {
+      "paper": "agent-research:shibboleth-metrics",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:shibboleth-metrics": "d44ebc14e8f55e24c93506c6645d85ef853301dd021e91c0a116a264b3279abf",
+        "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029"
+      },
+      "english_source_revisions": {
+        "agent-research:shibboleth-metrics": "043beb3eeb87e0a0bb83d33964cb97494fc4ade7794ab8cbde27e31d85e6aa58",
+        "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d"
+      },
+      "comparison": {
+        "position": "CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。",
+        "tradeoff": "两者均需隔离用于学习的观测和评价。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Shibboleth：外部遥测的被动区分性评估",
+        "body": "CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归一化分布的 TV 为 1。 组一只有 a、组二只有 b。",
+        "papers": [
+          "agent-research:shibboleth-metrics",
+          "agent-research:crossirt"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-shibboleth-metrics",
+        "question": "与 CrossIRT 的数据对象？ 如何用固定输入核对该差异？",
+        "answer": "CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归一化分布的 TV 为 1。",
+        "example": "两者均需隔离用于学习的观测和评价。 组一只有 a、组二只有 b。",
+        "papers": [
+          "agent-research:shibboleth-metrics",
+          "agent-research:crossirt"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:shibboleth-metrics",
+          "agent-research:crossirt"
+        ],
+        "summary": "CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CrossIRT studies transfer of benchmark evidence across model results; Shibboleth's passive scope scores observed anonymous configuration outcomes.",
+          "tradeoff": "Both require isolation of fitted and evaluated observations."
+        },
+        "analysis": {
+          "title": "Shibboleth: passive evaluation of observed telemetry",
+          "body": "CrossIRT uses model benchmark measurements; this component uses anonymous categorical observations. For normalized distributions it is one. One group contains only a and the other only b."
+        },
+        "question": {
+          "question": "How does this differ from CrossIRT's data? How would a fixed-input check distinguish the two?",
+          "answer": "CrossIRT uses model benchmark measurements; this component uses anonymous categorical observations. For normalized distributions it is one.",
+          "example": "Both require isolation of fitted and evaluated observations. One group contains only a and the other only b."
+        },
+        "update": "CrossIRT studies transfer of benchmark evidence across model results; Shibboleth's passive scope scores observed anonymous configuration outcomes."
+      }
+    },
+    {
+      "paper": "agent-research:shared-memory-world",
+      "target_card": "agent-research/memory-and-skills",
+      "source_revisions": {
+        "agent-research:shared-memory-world": "85ace519f1d3bb7814c64f6bc51a2b099b3330d51249aebd70a0c140dae85872",
+        "agent-research:memfolder": "d734549ed4d09f71761fbb06873671b0677c35cd80f31b200c16d77ec4e4b392"
+      },
+      "english_source_revisions": {
+        "agent-research:shared-memory-world": "10e7ed2c40ef4097be287e9a7e52852d6cde749773538c0055f06b3a330b4a0d",
+        "agent-research:memfolder": "95d363b73e6dba150d081c96472485b1d66f561ab69f0bc5b6e4ae54acab8d4d"
+      },
+      "comparison": {
+        "position": "MemFolder 研究记忆检索和折叠的证据保真；共享 store 实验研究不同 Agent 可见性改变时的交互结果。二者不能用同一准确率解释。",
+        "tradeoff": "一个高记忆命中不保证两 Agent 协同成功。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "Shared Memory：有效 world 与协作外部评分",
+        "body": "前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。 排除可能系统性偏置，全部排除取失败或取成功形成界。 3 launched、2 valid 协作，界为 [2/3,1]。",
+        "papers": [
+          "agent-research:shared-memory-world",
+          "agent-research:memfolder"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-shared-memory-world",
+        "question": "与 MemFolder 的评估差异？ 如何用固定输入核对该差异？",
+        "answer": "前者看记忆折叠后的可恢复性，协作研究看共享可见性改变的联合结果。 排除可能系统性偏置，全部排除取失败或取成功形成界。",
+        "example": "一个高记忆命中不保证两 Agent 协同成功。 3 launched、2 valid 协作，界为 [2/3,1]。",
+        "papers": [
+          "agent-research:shared-memory-world",
+          "agent-research:memfolder"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:shared-memory-world",
+          "agent-research:memfolder"
+        ],
+        "summary": "MemFolder 研究记忆检索和折叠的证据保真；共享 store 实验研究不同 Agent 可见性改变时的交互结果。二者不能用同一准确率解释。"
+      },
+      "english": {
+        "comparison": {
+          "position": "MemFolder concerns retrieval/folding fidelity; this shared-store experiment concerns outcomes under cross-agent visibility. Their evaluators cover different phenomena.",
+          "tradeoff": "A memory hit does not guarantee two-agent correctness."
+        },
+        "analysis": {
+          "title": "Shared memory: external valid-world coordination scoring",
+          "body": "MemFolder evaluates recoverability after folding; shared memory evaluates joint outcomes under visibility. Excluded cases can be systematically different. Treat all as failures or successes to form bounds. Three launched and two valid coordinating gives [2/3,1]."
+        },
+        "question": {
+          "question": "How does it differ from MemFolder evaluation? How would a fixed-input check distinguish the two?",
+          "answer": "MemFolder evaluates recoverability after folding; shared memory evaluates joint outcomes under visibility. Excluded cases can be systematically different. Treat all as failures or successes to form bounds.",
+          "example": "A memory hit does not guarantee two-agent correctness. Three launched and two valid coordinating gives [2/3,1]."
+        },
+        "update": "MemFolder concerns retrieval/folding fidelity; this shared-store experiment concerns outcomes under cross-agent visibility. Their evaluators cover different phenomena."
+      }
+    },
+    {
+      "paper": "agent-research:s1-logit-shap",
+      "target_card": "agent-research/evaluation-and-reliability",
+      "source_revisions": {
+        "agent-research:s1-logit-shap": "86123a7876918479106554777a54aedfa754c77e51c5af35521eba94799c3bb9",
+        "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029"
+      },
+      "english_source_revisions": {
+        "agent-research:s1-logit-shap": "d3dfb79966666f5507f32af02081345e8586b3360c3a982d0b06da922ef308b1",
+        "agent-research:crossirt": "24c8462ca098713e3f6c0e1f26ba6f0c350adae7f2601ae1c003a73147511b6d"
+      },
+      "comparison": {
+        "position": "CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。",
+        "tradeoff": "不能用前者分数解释单题特征。",
+        "sections": [
+          "同主题比较与边界"
+        ]
+      },
+      "analysis": {
+        "title": "S1-SHAP：概率饱和时的 logit-link 归因",
+        "body": "CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。 三个特征只有空/全和一个 singleton 时应报不足。",
+        "papers": [
+          "agent-research:s1-logit-shap",
+          "agent-research:crossirt"
+        ]
+      },
+      "question": {
+        "id": "cross-closure-s1-logit-shap",
+        "question": "与 CrossIRT 的观测粒度？ 如何用固定输入核对该差异？",
+        "answer": "CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。",
+        "example": "不能用前者分数解释单题特征。 三个特征只有空/全和一个 singleton 时应报不足。",
+        "papers": [
+          "agent-research:s1-logit-shap",
+          "agent-research:crossirt"
+        ]
+      },
+      "update": {
+        "date": "2026-12-18",
+        "papers": [
+          "agent-research:s1-logit-shap",
+          "agent-research:crossirt"
+        ],
+        "summary": "CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。"
+      },
+      "english": {
+        "comparison": {
+          "position": "CrossIRT studies transfer across model benchmark observations; S1-SHAP estimates local feature attribution from fixed coalitions of one decision.",
+          "tradeoff": "A transferred model score is not a local feature effect."
+        },
+        "analysis": {
+          "title": "S1-SHAP: logit-link attribution under probability saturation",
+          "body": "CrossIRT uses model-level benchmark results; S1-SHAP uses coalitions of one decision. Even with endpoints, the measurements can be insufficient to identify all features. With three features, empty/full and one singleton are insufficient."
+        },
+        "question": {
+          "question": "How does its observation granularity differ from CrossIRT? How would a fixed-input check distinguish the two?",
+          "answer": "CrossIRT uses model-level benchmark results; S1-SHAP uses coalitions of one decision. Even with endpoints, the measurements can be insufficient to identify all features.",
+          "example": "A transferred model score is not a local feature effect. With three features, empty/full and one singleton are insufficient."
+        },
+        "update": "CrossIRT studies transfer across model benchmark observations; S1-SHAP estimates local feature attribution from fixed coalitions of one decision."
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "papers": {
+    "recommendation:dcdn-cross": {
+      "questions": [
+        {
+          "id": "dcdn-cross-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么可以删人工比值？",
+          "answer": "分子分母保留为原始特征，通过倒数分支实现显式比值。",
+          "example": "点击 6、曝光 3，倒数交叉可产生 2。"
+        },
+        {
+          "id": "dcdn-cross-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "近零分母如何控制？",
+          "answer": "倒数分母绝对值至少 .01，并保留原符号；非法维掩码为零。",
+          "example": "-0.001 的有效倒数为 -100。"
+        },
+        {
+          "id": "dcdn-cross-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 DCN-V2 的交叉族差异是什么？",
+          "answer": "DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。",
+          "example": "两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。"
+        },
+        {
+          "id": "dcdn-cross-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "怎样控制浮点和掩码错误？",
+          "answer": "固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。",
+          "example": "禁用所有分母时只应得到乘积交叉和残差。"
+        }
+      ]
+    },
+    "agent-research:frame-cache-replay": {
+      "questions": [
+        {
+          "id": "frame-cache-replay-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "论文离线与线上效果"
+          ],
+          "added": "2026-12-18",
+          "question": "为什么高命中率仍可能花费高？",
+          "answer": "写入的单位价格远高于读取，少量大额写入可能占主要输入成本。",
+          "example": "1000 个热读按 .1 计 100，而 100 次长 TTL 写入计 200。"
+        },
+        {
+          "id": "frame-cache-replay-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "auto 在什么情况下有用？",
+          "answer": "首次短 TTL，近一小时再次调用时选择长 TTL；后续间隔复用摊薄写费。",
+          "example": "固定 100-token 前缀在第 0、12、20 分钟调用，共 125+200+10。"
+        },
+        {
+          "id": "frame-cache-replay-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "同主题比较与边界"
+          ],
+          "added": "2026-12-18",
+          "question": "与 AKV 的缓存状态区别是什么？",
+          "answer": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。",
+          "example": "逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。"
+        },
+        {
+          "id": "frame-cache-replay-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "数据协议与代码映射",
+            "核心公式"
+          ],
+          "added": "2026-12-18",
+          "question": "如何测试热 5m entry 不被误升级？",
+          "answer": "固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。",
+          "example": "使用新 effort 即使字节相同也必须重新写入。"
+        }
+      ]
+    }
+  },
+  "english_question_units": {
+    "qa/recommendation:dcdn-cross/dcdn-cross-basics": {
+      "source_sha256": "02ecd3c238ecf4a5b63074c29de5194550fc8e0109a1efe5eb9c828ef4029f82",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can engineered ratios be removed?",
+        "answer": "Numerator and denominator remain and a reciprocal cross can express their ratio.",
+        "example": "Six clicks over three impressions can yield two."
+      }
+    },
+    "qa/recommendation:dcdn-cross/dcdn-cross-mechanism": {
+      "source_sha256": "8644e27285149bc57ee941d16550a6a306e968a261977709559e5f7d075d0a14",
+      "reviewed": true,
+      "fields": {
+        "question": "How are near-zero denominators controlled?",
+        "answer": "Clamp the absolute denominator to .01, preserve sign and mask ineligible coordinates.",
+        "example": "The stabilized reciprocal of -.001 is -100."
+      }
+    },
+    "qa/recommendation:dcdn-cross/dcdn-cross-comparison": {
+      "source_sha256": "319ff1bfe5c0d16346c7dd197d413d1e9c836b7880056fa1bd844e28fedb0d82",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the cross families differ?",
+        "answer": "Standard DCN-V2 crosses increase nonnegative exponents; DCDN can decrement a coordinate exponent.",
+        "example": "Both express x_a x_b; DCDN also represents x_a/x_b."
+      }
+    },
+    "qa/recommendation:dcdn-cross/dcdn-cross-implementation": {
+      "source_sha256": "78ad1d574eb6551deb8ebc34bb4b5835c4cb48d1f73d4d198b92e623b3816823",
+      "reviewed": true,
+      "fields": {
+        "question": "How can numerical and mask errors be caught?",
+        "answer": "Use fixed current and original features and check each branch plus residual, with a reciprocal-off case.",
+        "example": "With all denominators masked, only product crossing and the residual remain."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-basics": {
+      "source_sha256": "1f57388f7d1198f517bc9aceda02ccd73cdcb6db1bae9657471799629ec715f4",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can high hit rates still cost a lot?",
+        "answer": "Writes have much higher unit prices than reads and a small write fraction can dominate spend.",
+        "example": "1,000 hot reads at .1 cost 100; 100 long-TTL writes cost 200."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-mechanism": {
+      "source_sha256": "81531fb140fd8da4fcadfce8bed0741fdf96d2028fde1eb5bea7d6747674e9bd",
+      "reviewed": true,
+      "fields": {
+        "question": "When does auto help?",
+        "answer": "Start with a short TTL, then choose a long TTL after recent reuse. Later reads amortize the write premium.",
+        "example": "A 100-token prefix called at minutes 0, 12 and 20 costs 125+200+10 units."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-comparison": {
+      "source_sha256": "d9b5f86a1b2fd1f2c31d9070fb801b09e2da9b3a4914164db70baae807f30358",
+      "reviewed": true,
+      "fields": {
+        "question": "How does cache state differ from AKV?",
+        "answer": "AKV manipulates active model KV; Frames tracks request prefix bytes, parameters and cost.",
+        "example": "Different operation histories matter for AKV; changed tools or effort affect Frames reuse."
+      }
+    },
+    "qa/agent-research:frame-cache-replay/frame-cache-replay-implementation": {
+      "source_sha256": "aae70108190f9d32f90cadb2c8ae35d0c132769c71512623005f1a9dc54c5dc5",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a warm 5m entry's lifetime be tested?",
+        "answer": "Send an auto marker at 60 seconds on the same key and check that the entry retains a 300-second TTL.",
+        "example": "A changed effort must miss even when the bytes are identical."
+      }
+    }
+  }
+}

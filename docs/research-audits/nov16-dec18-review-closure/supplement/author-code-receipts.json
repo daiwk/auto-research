@@ -1,0 +1,21 @@
+{
+  "pins": [
+    {
+      "key": "dcdn-cross",
+      "url": "https://github.com/rw404/DCDN",
+      "head": "fcc5926db2a7a4ca1683340e4d4bc930b7d29ccb",
+      "status": "captured",
+      "source_files": 45,
+      "tree_sha256": "7dba36bdf76e25ccd4c1b5e115749bfd014772ce7dae2a99e617539fae4fcf94",
+      "readme_sha256": "d8cdd382b63c9638c5a615eb5f98cf1c6a4d7088f9ec1a686b3afbf7b04a49e6"
+    }
+  ],
+  "searches": [
+    {
+      "key": "frame-cache-replay",
+      "query": "\"Frames\" \"prompt cache\" in:name,description,readme",
+      "returned": 20,
+      "outcome": "no verified paper-author method repository among the returned repositories or fixed manuscript"
+    }
+  ]
+}

@@ -79,7 +79,7 @@ def test_fresh_metadata_and_old_bulletin_are_not_conflated():
     assert coverage["first_releases_in_requested_window"]==0
     assert coverage["announcement_identity_delta_from_previous_batch"]==0
     assert coverage["watermark_advanced"] is coverage["all_sources_exhaustive"] is False
-    assert load(ROOT/"docs/paper-discovery-watermark.json")["review_watermark"]=="2026-11-15"
+    assert load(ROOT/"docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")["review_watermark"]=="2026-11-15"
 
 
 def test_google_priority_and_source_exceptions_are_explicit():

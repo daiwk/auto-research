@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-18-selection-review-closeout-supplement",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_dec18_review_supplement.py": "6b2e9c7d2085adca7097ddcf8e1afff77fb5b277f6e04865829bf67663f8dadd",
+    "scripts/run_nov18_latest_components.py": "0fe50e8e554f6663b3c8c179654400d10bfbb557ceb9cefb9880da78f164b7c1",
+    "scripts/oct18_frozen_sources.py": "da08355049c1f6b5184ee659643c9be9decedf2041ef6a87a3dce2e4582e385a",
+    "docs/research-audits/nov16-dec18-review-closure/supplement/preflight.json": "053832ef9e5024e0b4f8f5260014eb2fcdfba4cd4ff5ea58a2a957abce122559",
+    "src/auto_research/reproductions/cross_division.py": "ba9cf5e42447f0aaee16a5b20ec4b0ee43b74656efb68d503efd296a0e0deaed",
+    "src/auto_research/agent_research/frame_cache_replay.py": "f9fa8dbc16f5bf09ced86b55c8ab5ea09fc2c924c99f803bea8e290da67f9c4d"
+  },
+  "code_commit": "a19ffb37fc025eb9444b799116cae20be7b6995e",
+  "components": {
+    "dcdn-cross": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "product": true,
+            "ratio": true,
+            "signed_clamp": true,
+            "denominator_mask": true,
+            "zero_weights_residual": true
+          },
+          "metrics": {
+            "positive_ratio": 2.1609340728339452
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "product": true,
+            "ratio": true,
+            "signed_clamp": true,
+            "denominator_mask": true,
+            "zero_weights_residual": true
+          },
+          "metrics": {
+            "positive_ratio": 1.978448894051366
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "product": true,
+            "ratio": true,
+            "signed_clamp": true,
+            "denominator_mask": true,
+            "zero_weights_residual": true
+          },
+          "metrics": {
+            "positive_ratio": 1.1838482645108073
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    },
+    "frame-cache-replay": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "auto_cold_then_upgrade": true,
+            "third_call_break_even": true,
+            "warm_read_retains_short_ttl": true,
+            "nontext_parameter_miss": true,
+            "byte_mutation_miss": true,
+            "priced_token_ledger": true
+          },
+          "metrics": {
+            "fixed_short_cost": 500.0,
+            "auto_cost": 345.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "auto_cold_then_upgrade": true,
+            "third_call_break_even": true,
+            "warm_read_retains_short_ttl": true,
+            "nontext_parameter_miss": true,
+            "byte_mutation_miss": true,
+            "priced_token_ledger": true
+          },
+          "metrics": {
+            "fixed_short_cost": 500.0,
+            "auto_cost": 345.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "auto_cold_then_upgrade": true,
+            "third_call_break_even": true,
+            "warm_read_retains_short_ttl": true,
+            "nontext_parameter_miss": true,
+            "byte_mutation_miss": true,
+            "priced_token_ledger": true
+          },
+          "metrics": {
+            "fixed_short_cost": 500.0,
+            "auto_cost": 345.0
+          },
+          "execution_device": "cpu",
+          "execution_accelerator": "CPU"
+        }
+      ],
+      "evaluation_tier": "l1_mechanism"
+    }
+  },
+  "elapsed_seconds": 0.05597862508147955,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

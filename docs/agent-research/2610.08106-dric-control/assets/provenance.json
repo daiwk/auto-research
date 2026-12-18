@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 3,
+  "caption": "Figure 1. Drift-controlled visual benchmark construction. (a) The error-taxonomy target and difficulty guide construction from re- quirements and…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    53,
+    65,
+    558,
+    332
+  ],
+  "source_url": "https://arxiv.org/pdf/2610.08106v3#page=3",
+  "source_pdf_sha256": "d1ca5c478a270b7041e0747af48a00a8be4ee1c224ae40c722bf1e9b3adce547",
+  "asset_sha256": "2fdd4bc8950cd395eadc6e4a93d681ec067b7706758f91b709f3a2ce70fcd9ea",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

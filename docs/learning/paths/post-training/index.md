@@ -15,7 +15,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="policy-optimization/">策略优化：谁在采样，谁在被更新</a></h2>
 <p>在线采样、旧策略概率与当前策略更新之间，哪些量必须分开？</p>
-<p class="ar-learning-topic-meta">296 个问题 · 74 篇论文</p>
+<p class="ar-learning-topic-meta">304 个问题 · 76 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="reward-and-credit/">奖励与信用：正确结果该奖励哪些步骤</a></h2>
@@ -30,12 +30,12 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="teacher-and-context/">教师与纠错：额外信息何时能帮到学生</a></h2>
 <p>教师看到了答案、图像证据或专长提示，怎样把帮助传给没有这些信息的学生？</p>
-<p class="ar-learning-topic-meta">244 个问题 · 61 篇论文</p>
+<p class="ar-learning-topic-meta">248 个问题 · 62 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="data-and-budget/">数据与预算：下一份算力花在哪里</a></h2>
 <p>预算有限时，应该多生成问题、多做rollout，还是把监督集中在更有价值的位置？</p>
-<p class="ar-learning-topic-meta">176 个问题 · 44 篇论文</p>
+<p class="ar-learning-topic-meta">180 个问题 · 45 篇论文</p>
 </article>
 </div>
 

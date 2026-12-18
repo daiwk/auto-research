@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "image": "paper-figure-01.png",
+  "figure": "Figure 1",
+  "page": 2,
+  "caption": "Figure 1: Pareto frontiers, in-domain vs. OOD retention. Navigation accuracy vs. CountBenchQA accuracy, Qwen3-VL-2B. CFA reaches ≥80% Navigation…",
+  "caption_scope": "short original caption excerpt",
+  "crop_pdf_points": [
+    298,
+    392,
+    510,
+    531
+  ],
+  "source_url": "https://arxiv.org/pdf/2611.39202v2#page=2",
+  "source_pdf_sha256": "e59679a940506e4cb1c6cb43bf1bbbf5d1b06860bd98e7d4da3b86064d596ed1",
+  "asset_sha256": "3d9aa82afbd69158199bb24c76175d5237f9638d7cdcf8fc7a72f31eaa0fec1b",
+  "extraction": "original_source_reviewed",
+  "copyright": "Original paper authors"
+}

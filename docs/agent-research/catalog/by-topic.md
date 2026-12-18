@@ -420,6 +420,7 @@
 
 ### Harness 与自我改进
 
+- [StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery](../2612.06134-stagegate-rsi/README.md)（`stagegate-rsi`）：前后修订的 recall 与 specificity 会被阈值移动混淆；随机轨迹也会让候选在筛选时看起来进步。StageGate 预注册双向约束和确认重复。
 - [Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs](../2611.41181-branchcert/README.md)（`branchcert`）：每轮有一个 parent 和 K 个固定候选，要在 Q 个目标上满足总分差要求。逐候选重新评 parent 会重复付款；固定样本上反复查看普通置信区间又不能任意停时。
 - [TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees](../2611.40416-tame/README.md)（`tame`）：平均分上升不能保证每类任务不退化；每步只和当前版本比较，也可能把许多小退化累积成大损失。TAME将接纳规则拆成容忍度、锚点、平均增益margin和评估数据四个选择。
 - [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](../2611.34778-x-harness/README.md)（`x-harness`）：VLM 能解释场景却不擅长直接输出精确 3D gripper poses；VLA/WAM 能平滑控制，但容易在记忆、推理及分布偏移下失效。论文研究连接二者的 policy harness：输入上下文、感知/动作工具、策略代码形式、测试前代码演化和运行时 VLM 介入。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -643,6 +644,7 @@
 
 ### 上下文、状态与分支管理
 
+- [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../2612.25352-frame-cache-replay/README.md)（`frame-cache-replay`）：Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。
 - [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../2612.16519-in-context-continual-learning/README.md)（`in-context-continual-learning`）：环境变化后，模型可能错过切换、继续依赖旧段信息，或在新段内学得太慢。论文在外生 bandit 和外生石头剪刀布中，用同局配对条件拆分这三种误差来源。
 - [When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory](../2611.35443-memory-descendant/README.md)（`memory-descendant`）：源事实修正后，历史上依赖它的结论可能无需改变；反过来，原先算错的stored value可能在真值不变时仍需修复。论文分开结构后代、当前修正敏感后代与真正过时的存储后代，研究在固定reachability修复算子下，究竟需要哪些provenance边。
 - [Cache Engineering for Agents](../2610.28577-cache-engineering/README.md)（`cache-engineering`）：删改早期对话文本会使后续KV失效，重prefill又产生费用。作者保留逻辑文本，直接drop旧工具响应的KV，必要时repos重设保留键的位置；缓存状态取决于操作发生的历史，不能只根据最终token前缀判断是否可复用。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -680,28 +682,27 @@
 
 - [Maximising Transparency in Context Compaction Improves Retention of Facts and Commitments for Lightweight Coding Agents](../2610.20116-transparent-compact/README.md)（`transparent-compact`）：长会话压缩通常依赖模型重写摘要，可能丢失只在对话出现的承诺或悄悄改变其措辞。本方法保留用户与助手原话，将思考和工具输出移出活跃上下文，留下明确删减标记，并提供到完整原始会话的恢复路径。
 
-## 工具使用与多 Agent 协作
-
-### 多 Agent 协作与通信
-
-- [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../2611.34211-budgeted-submapl/README.md)（`budgeted-submapl`）：协作覆盖的重叠贡献具有边际递减性，但更新每个agent每个action的收益可能超在线预算。论文在看当前收益之前，只用当前分类策略与查询预算分配包含概率，再用固定基数依赖舍入精确选$Q$个agent-action。
-
 ## 评测、安全与可靠性
+
+### 主动评测与性能估计
+
+- [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../2612.04148-crossirt/README.md)（`crossirt`）：异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。
+- [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../2611.12521-s1-logit-shap/README.md)（`s1-logit-shap`）：Typed decision model 输出概率而非自然语言，概率接近 1 时移除重要特征可能只产生很小变化，导致概率空间归因压缩。
+- [Robust LLM Evaluation with Boundedly Bad Judges: A Constrained Maximum Likelihood Approach](../2604.03257-bounded-judge-cmle/README.md)（`bounded-judge-cmle`）：人工标签少但便宜 judge 标签大量存在。CMLE 联合估计真实失败率 θ、judge TPR 与 FPR，并用可辩护的区间约束后两者。
 
 ### 证据定位与科学评测
 
 - [Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?](../mini-frontier-lab/README.md)（`mini-frontier-lab`）：基准给定初始模型或权重、公开训练栈、数据与预算，让 Agent 自主选择研究方法，提交 checkpoint、数据或代码。评分器在隔离环境中用留出指标批阅提交物。
 - [CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation](../2612.08376-creative-trace/README.md)（`creative-trace`）：多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。
 - [Checking Scientific Citations with Antigravity](../google-deepmind-20261130-citation-antigravity/README.md)（`citation-antigravity`）：书目信息存在、引用归因范围与被引原文蕴含是三件事。系统分解为引用/claim提取、CrossRef/OpenAlex及web匹配、全文获取、带句子坐标的NLI、确定性provenance校验与交互展示。
+- [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../2610.08106-dric-control/README.md)（`dric-control`）：自动构造视觉 benchmark 时，反复修复数据/图表/问题可能悄悄改变原始评测要求。DRIC 把 assessment version 和 adopted artifact 分开。
 
 ### 安全与权限边界
 
 - [AI Agents Can Self-Govern](../2612.07908-peer-governance/README.md)（`peer-governance`）：论文研究共享数学证明库的治理。人设定基础规则和权限，参与者提交有证据的撤回或制裁提案，由抽取的非当事人陪审团作裁决。
 - [LLM Agent Authorization Across Context Compaction](../2611.32194-compaction-authorization/README.md)（`compaction-authorization`）：request-derived authorizer假定request slot是用户所说，压缩却可能把模型对用户、工具和注入文本的转述放回user角色。更强的摘要器不能凭字面区分格式一致的真/伪记录。
-
-### 主动评测与性能估计
-
-- [CrossIRT: From Fragmented Agent Leaderboards to Transferable Process Signals](../2612.04148-crossirt/README.md)（`crossirt`）：异质 Agent benchmark 的末分衡量不同任务，不应把排行榜相关性直接当共同能力。CrossIRT 用共同模型作 respondent，固定信号表示后分别检查局部有效性与跨 benchmark 留出预测。
+- [Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents](../2611.25599-tether-policy/README.md)（`tether-policy`）：Agent 跨文件和网络操作有累积信息流，单次允许/拒绝不足以跟踪历史。论文定义格上的 taint、资源标签和策略组合。
+- [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../2611.12386-shibboleth-metrics/README.md)（`shibboleth-metrics`）：模型和运行 harness 会影响外部已观测行动。论文用不同配置的观测分布差异刻画 gate 的区分性，并独立评估分类准确率。
 
 ### 独立校验与部署门
 
@@ -710,3 +711,10 @@
 ### 自主软件缺陷发现与修复
 
 - [SWE-sweep: Can Agents Autonomously Find and Fix Bugs?](../2611.35250-swe-sweep/README.md)（`swe-sweep`）：常见代码评测直接给issue；SWE-sweep只给仓库，要求Agent自己发现值得修的缺陷并修复多个共存bug。构建侧从真实issue–PR对提取修复及测试，用SZZ估计bug存续区间，再选择可同时复现最多bug的base commit。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+## 工具使用与多 Agent 协作
+
+### 多 Agent 协作与通信
+
+- [Compute-Aware Submodular Online Learning in Open Multi-Agent Systems](../2611.34211-budgeted-submapl/README.md)（`budgeted-submapl`）：协作覆盖的重叠贡献具有边际递减性，但更新每个agent每个action的收益可能超在线预算。论文在看当前收益之前，只用当前分类策略与查询预算分配包含概率，再用固定基数依赖舍入精确选$Q$个agent-action。
+- [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../2611.12412-shared-memory-world/README.md)（`shared-memory-world`）：四 Agent 共享 store 的实验区分读到其他 Agent 当前写入值的 cross-access 与两名互依 Agent 最终都答对的 joint success。

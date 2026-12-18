@@ -7,7 +7,7 @@ hide:
 
 # 自动研究与高效上线
 
-[搜广推](index.md) / 100 个问题 · 25 篇论文
+[搜广推](index.md) / 104 个问题 · 26 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">100 个问题 · 25 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">104 个问题 · 26 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gamehook-reward" data-paper-title="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising 搜广推与 LLM 应用 University of Science and Technology of China / Kuaishou Technology 2026-12-15 在已有真实游戏素材上加入个性化生成 hook，可以避免纯生成视频把不存在的玩法当广告。规划阶段同时优化点击与有效观看。 完整实验成本过高，不复现（审查 DONE）。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。  GameHook research-serving-loop 搜广推 自动研究与高效上线 为什么高点击估计仍可能零分？ 玩法脚本不合格时 H=0，奖励头再高也不给分。 .99/.99 且无效，R=0。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-gamehook-reward-8e9e4053" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e4329f466f6c6d19">为什么高点击估计仍可能零分？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agamehook-reward">Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Science and Technology of China / Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>玩法脚本不合格时 H=0，奖励头再高也不给分。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>.99/.99 且无效，R=0。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.23903v1">原论文</a> · <a href="../../../../recommendation-components/2612.23903-gamehook-reward/">实现解读</a> · <a href="#qa-e4329f466f6c6d19">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gamehook-reward" data-paper-title="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising 搜广推与 LLM 应用 University of Science and Technology of China / Kuaishou Technology 2026-12-15 在已有真实游戏素材上加入个性化生成 hook，可以避免纯生成视频把不存在的玩法当广告。规划阶段同时优化点击与有效观看。 完整实验成本过高，不复现（审查 DONE）。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。  GameHook research-serving-loop 搜广推 自动研究与高效上线 两种广告信号如何结合？ 有效脚本的 click 和 effective-view 概率取均值。 0.7、0.3 得 0.5。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-45eb167fc793bbc2">两种广告信号如何结合？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agamehook-reward">Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Science and Technology of China / Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>有效脚本的 click 和 effective-view 概率取均值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>0.7、0.3 得 0.5。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.23903v1">原论文</a> · <a href="../../../../recommendation-components/2612.23903-gamehook-reward/">实现解读</a> · <a href="#qa-45eb167fc793bbc2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gamehook-reward" data-paper-title="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising 搜广推与 LLM 应用 University of Science and Technology of China / Kuaishou Technology 2026-12-15 在已有真实游戏素材上加入个性化生成 hook，可以避免纯生成视频把不存在的玩法当广告。规划阶段同时优化点击与有效观看。 完整实验成本过高，不复现（审查 DONE）。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。  GameHook research-serving-loop 搜广推 自动研究与高效上线 与 CutAgent 侧重点？ CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。 脚本有效性未通过的 hook 不进入高分。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f112e97fabbc6530">与 CutAgent 侧重点？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agamehook-reward">Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Science and Technology of China / Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>脚本有效性未通过的 hook 不进入高分。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.23903v1">原论文</a> · <a href="../../../../recommendation-components/2612.23903-gamehook-reward/">实现解读</a> · <a href="#qa-f112e97fabbc6530">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gamehook-reward" data-paper-title="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising 搜广推与 LLM 应用 University of Science and Technology of China / Kuaishou Technology 2026-12-15 在已有真实游戏素材上加入个性化生成 hook，可以避免纯生成视频把不存在的玩法当广告。规划阶段同时优化点击与有效观看。 完整实验成本过高，不复现（审查 DONE）。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。  GameHook research-serving-loop 搜广推 自动研究与高效上线 整组同分时如何处理优势？ 均值相减全为零，分母稳定项防止零除。 四个均为 0 的样本无区分信号。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-bdf8fcc39d539b5b">整组同分时如何处理优势？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Agamehook-reward">Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · University of Science and Technology of China / Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>均值相减全为零，分母稳定项防止零除。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四个均为 0 的样本无区分信号。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.23903v1">原论文</a> · <a href="../../../../recommendation-components/2612.23903-gamehook-reward/">实现解读</a> · <a href="#qa-bdf8fcc39d539b5b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:aira-retail-ads" data-paper-title="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising 搜广推与 LLM 应用 Google 2026-12-12 商品广告的标题需要适配查询，实时调用 LLM 会增加拍卖延迟。AIRA 把多角色提示词辩论 MAD、Oracle 蒸馏与 PASS 预计算放到离线，在线对候选标题和原商家标题用精确查询重打分。MAD 用独立盲评选择提示；连续停滞时从局部遣词改向结构重写。 成本过高，不复现（审查 DONE）。CPU L1：盲评胜率驱动的三连败熔断，以及公开的 pCTR/pLPE 计分臂。成本过高，不复现（审查 DONE）。PromptState 与 observe_prompt 保存当前提示 ID 和外部盲评胜率，严格提升才更新。三连败发出结构重写标志；实现选择在标志发出后清零计数，避免重复发同一停滞事件。public_title_scores 接收已给定预测概率，输出三个披露臂。完整标题生成、盲评专家、PASS 实时服务与私有部署变换在本地范围之外。  标题与展示内容优化 研究与服务闭环 搜广推 自动研究与高效上线 为什么 AIRA 先生产商品标题资产？ 离线可反复生成、校验并按查询簇预计算候选，把在线精确查询的判别留在毫秒级路径。 一个咖啡磨豆机先生成多种规格标题，查询到达后只对短名单重评分。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
 <span id="paper-recommendation-aira-retail-ads-127b0fa2" class="ar-learning-paper-anchor"></span>

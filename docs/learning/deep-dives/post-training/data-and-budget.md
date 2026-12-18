@@ -7,7 +7,7 @@ hide:
 
 # 省掉哪一份算力：选问题、少生成、分枝与有条件重放
 
-[LLM 后训练](../index.md) · 更新 2026-11-26 · 44 篇主题资料 / 12 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-18 · 45 篇主题资料 / 13 篇重点对照
 
 数据与预算方法改变的是训练链路的不同位置。课程重估当前难度，LESSER降低筛选特征成本，STOPD随机少生成并校正，BranchOPD增加关键分枝，Lightning缓存教师，TAR召回被压制的正确模式；少调用一次教师不等于整个训练更便宜。
 
@@ -37,6 +37,7 @@ hide:
 | [Policy Improvement-Guided Replay for Continual Reinforcement Learning](../../../post-training/2611.25989-colir-replay/README.md) · [原始来源](https://arxiv.org/abs/2611.25989v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 显式缓存的四组cross-policy序列log-likelihood、候选资格、每任务top-B、任务均匀/任务内均匀抽样和回放KL token门控。保留精确并列时的输入顺序；跨任务抽样本组件显式用有放回策略，论文未指定替换规则。没有VLM评分器、MRCL训练器、GSPO更新或能力评测，不能称为Evolve已接入。 | TAR先从base正确响应构建分散原型bank，按当前策略相对base的压制程度，对旧轨迹和token做门控加权NLL；CoLiR用初始错误与最终正确响应的cross-policy似然变化筛选历史prompt，后续由当前策略生成新响应，并只对replay施加KL。两者都分配历史回放预算，但单位是旧响应行为与历史问题，筛选依据是当前压制与原任务策略改进。比较成本必须分别计入TAR建bank、CoLiR补评分以及后续新rollout；CoLiR构建记忆免额外生成，不等于训练全程不再生成。 |
 | [CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency](../../../post-training/2611.27119-ctrl/README.md) · [原始来源](https://arxiv.org/abs/2611.27119v1)<br>章节：背景与主要改动、与已有方法的关系、结果、负控与边界 | 本篇仅收录和成本审查：没有本地CTRL实现、CUDA路径、benchmark、指标回执或Evolve算子。未将paper公式或CPU时序fixture宣传为CUDA共驻留系统。保存固定版本事实、机制、原图及失败/不占优条件，不生成伪实验metrics。 | CoLiR选择应回放哪些历史prompt、后续由当前策略生成新响应；CTRL决定同一批训练与生成怎样共享硬件和发布时间。一个是数据预算/记忆选择，一个是系统布局/版本合同，互不替代。免额外生成来构建CoLiR记忆也不消除训练rollout成本，不能据此把CTRL系统加速直接叠乘。 |
 | [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](../../../post-training/2611.33827-feast/README.md) · [原始来源](https://arxiv.org/abs/2611.33827v1)<br>章节：核心公式、与已有方法的关系、结果、负控与边界 | 固定atomic历史、当前policy/PCA/GMM重聚类、正priority与曝光欠额、选中簇预算保护，再以累计reward方差2/4/16晋级；外部表示不以task标签替代。 | RAIL以shadow-to-live干预后的recoverability收益学习contextual bandit，控制帮助位置和方式；FEAST分配学习机会与计算，未学习干预策略。簇内variance selector单独存在不等于FEAST，旧RAIL mini-suite亦不构成共同能力对照。 |
+| [First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation](../../../post-training/2607.22766-in-context-shapley/README.md) · [原始来源](https://arxiv.org/abs/2607.22766v1)<br>章节：同主题比较与边界 | FEAST 以训练历史与当前聚类分配 rollout 预算；此法用固定预测影响识别有害或稀有数据，从而给数据策展独立证据。 | 罕见 OOK 高的数据未必应移除。 |
 
 </div>
 
@@ -89,6 +90,12 @@ CoLiR选择应回放哪些历史prompt、后续由当前策略生成新响应；
 实际重读RAIL README，其定义对象为干预状态/动作与恢复收益。FEAST处理的是内生学习信号导致的长期机会分配；每个原子的m/u/trend/shortfall不因当前policy重聚类而重置。共同pilot给prompt等权反馈，全部rollout计入曝光，selected cluster预算不可在后续晋级时跨簇流走。本地运行真实KMeans++/PCA/GMM-EM/BIC、history和quota组件，但随机向量及Bernoulli callback只作诊断，不是LLM或公平性能力实验。最小单臂约6.07A100小时不代表完整多臂矩阵可负担。
 
 对照来源：[feast](../../../post-training/2611.33827-feast/README.md) · [rail](../../../post-training/2608.05080-rail/README.md)
+
+### 一阶 ICL Shapley：有向样本影响图
+
+FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 原文定义无出边为 undefined。强行设零会虚构中性贡献。 入度 2 出度 0，OOK=1 且 δ=NaN。
+
+对照来源：[in-context-shapley](../../../post-training/2607.22766-in-context-shapley/README.md) · [feast](../../../post-training/2611.33827-feast/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -184,9 +191,23 @@ CoLiR选择应回放哪些历史prompt、后续由当前策略生成新响应；
 
     对照来源：[feast](../../../post-training/2611.33827-feast/README.md) · [rail](../../../post-training/2608.05080-rail/README.md)
 
+### 与 FEAST 的预算对象差异？ 如何用固定输入核对该差异？ {#cross-cross-closure-in-context-shapley}
+
+??? note "展开答案与例子"
+
+    **答案：** FEAST 分配当前训练采样；影响图筛查已存在样本贡献。 原文定义无出边为 undefined。强行设零会虚构中性贡献。
+
+    **教学例子：** 罕见 OOK 高的数据未必应移除。 入度 2 出度 0，OOK=1 且 δ=NaN。
+
+    对照来源：[in-context-shapley](../../../post-training/2607.22766-in-context-shapley/README.md) · [feast](../../../post-training/2611.33827-feast/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-18** · FEAST 以训练历史与当前聚类分配 rollout 预算；此法用固定预测影响识别有害或稀有数据，从而给数据策展独立证据。
+
+涉及：[in-context-shapley](../../../post-training/2607.22766-in-context-shapley/README.md) · [feast](../../../post-training/2611.33827-feast/README.md)
 
 **2026-11-26** · 实际重读RAIL README并对照FEAST固定v1 Section4/AppendixA.2–A.3，新增recoverability干预与持久机会/配额保护的区别，保留pilot等权、全部曝光和聚类不重置历史的边界。CPU组件不作学习能力比较，完整LLM矩阵成本DONE。
 
@@ -216,7 +237,7 @@ CoLiR选择应回放哪些历史prompt、后续由当前策略生成新响应；
 
 覆盖 38 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 44 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -264,6 +285,7 @@ CoLiR选择应回放哪些历史prompt、后续由当前策略生成新响应；
 - [Policy Improvement-Guided Replay for Continual Reinforcement Learning](../../../post-training/2611.25989-colir-replay/README.md)
 - [CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency](../../../post-training/2611.27119-ctrl/README.md)
 - [FEAST: Fair and Efficient Adaptive Sampling for Task-Free On-Policy Learning](../../../post-training/2611.33827-feast/README.md)
+- [First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation](../../../post-training/2607.22766-in-context-shapley/README.md)
 
 </details>
 

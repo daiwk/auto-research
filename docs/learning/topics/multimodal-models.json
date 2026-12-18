@@ -157,7 +157,8 @@
         "multimodal-models:frozen-forecasting",
         "multimodal-models:gemini-4-audio",
         "foundation-models:gazewam",
-        "foundation-models:mage-rulers"
+        "foundation-models:mage-rulers",
+        "multimodal-models:loopmap-stop"
       ]
     },
     {

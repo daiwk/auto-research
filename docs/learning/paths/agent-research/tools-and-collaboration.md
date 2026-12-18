@@ -7,7 +7,7 @@ hide:
 
 # 工具与协作执行：把计划变成可检查的动作
 
-[Agent](index.md) / 225 个问题 · 56 篇论文
+[Agent](index.md) / 229 个问题 · 57 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,7 +26,7 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">225 个问题 · 56 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">229 个问题 · 57 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:fab-prover-verifier" data-paper-title="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing Agent Google 2026-12-12 芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。接受、拒绝和挑战均进入审计轨迹，挑战可回到 Prover 修订。 成本过高，不复现（审查 DONE）。资料收录：固定论文中的角色协议、合成实验及成本审查。成本过高，不复现（审查 DONE）。正式交付原文方法、统计单元、评测分母和来源记录。独立统计工具的存在不足以替代生成假设的 LLM、代码执行和挑战迭代。原作者未给可核验的完整生成器与专用运行源码，保留资料键。  工具使用与路由 独立验证 Agent 工具与协作执行：把计划变成可检查的动作 为何全体准确率和故障子集都要看？ 测试中正常 lot 多于故障 lot，正确回答 None 会抬高全体准确率；真正定位能力要观察故障子集。 若 100 个 lot 中 90 个正常，一律说无故障已经有 90% 全体准确率，却定位不到故障。 2026-12-18">
@@ -239,6 +239,59 @@ hide:
 <p class="ar-learning-example"><strong>教学例子：</strong>教学例：Agent若可直接调用ingest并传USER，等于拿到签发权，破坏论文前提；私有字段命名不构成沙箱。</p>
 <p class="ar-learning-sources">依据：背景与主要改动、核心公式、论文离线与线上效果、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定；例子用于解释机制。</p>
 <p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.32194v1">原论文</a> · <a href="../../../../agent-research/2611.32194-compaction-authorization/">实现解读</a> · <a href="#qa-3e337e7065fb1ae1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tether-policy" data-paper-title="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents Agent Google DeepMind 2026-11-19 Agent 跨文件和网络操作有累积信息流，单次允许/拒绝不足以跟踪历史。论文定义格上的 taint、资源标签和策略组合。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 选择一个有限乘积格实现 abstract content 的 read/write/delete/copy 与已有布尔决定组合；不运行 OS action、完整 DSL 或作为部署安全工具。  Tether tools-and-collaboration Agent 工具与协作执行：把计划变成可检查的动作 读操作为何改变 taint？ 格 join 把所读资源的标签并入上下文。 (0,0) 读 (2,0) 后 taint=(2,0)。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<span id="paper-agent-research-tether-policy-c94da117" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ce998f07b9f503c1">读操作为何改变 taint？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atether-policy">Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>格 join 把所读资源的标签并入上下文。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>(0,0) 读 (2,0) 后 taint=(2,0)。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、论文离线与线上效果；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.25599v1">原论文</a> · <a href="../../../../agent-research/2611.25599-tether-policy/">实现解读</a> · <a href="#qa-ce998f07b9f503c1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tether-policy" data-paper-title="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents Agent Google DeepMind 2026-11-19 Agent 跨文件和网络操作有累积信息流，单次允许/拒绝不足以跟踪历史。论文定义格上的 taint、资源标签和策略组合。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 选择一个有限乘积格实现 abstract content 的 read/write/delete/copy 与已有布尔决定组合；不运行 OS action、完整 DSL 或作为部署安全工具。  Tether tools-and-collaboration Agent 工具与协作执行：把计划变成可检查的动作 grant 能否推翻匹配 deny？ 不能，grant 只参与无规则匹配的 fallback。 匹配 deny 时 grant=true 仍拒绝。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-29023c58019a8df9">grant 能否推翻匹配 deny？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atether-policy">Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不能，grant 只参与无规则匹配的 fallback。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>匹配 deny 时 grant=true 仍拒绝。</p>
+<p class="ar-learning-sources">依据：核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.25599v1">原论文</a> · <a href="../../../../agent-research/2611.25599-tether-policy/">实现解读</a> · <a href="#qa-29023c58019a8df9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tether-policy" data-paper-title="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents Agent Google DeepMind 2026-11-19 Agent 跨文件和网络操作有累积信息流，单次允许/拒绝不足以跟踪历史。论文定义格上的 taint、资源标签和策略组合。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 选择一个有限乘积格实现 abstract content 的 read/write/delete/copy 与已有布尔决定组合；不运行 OS action、完整 DSL 或作为部署安全工具。  Tether tools-and-collaboration Agent 工具与协作执行：把计划变成可检查的动作 与 compaction authorization 的边界？ Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。 摘要压缩与写后标签传播分别核对。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3a0ad6c109bf88d9">与 compaction authorization 的边界？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atether-policy">Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Tether 维护资源标签，compaction authorization 保证授权器看到原始请求。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>摘要压缩与写后标签传播分别核对。</p>
+<p class="ar-learning-sources">依据：同主题比较与边界；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.25599v1">原论文</a> · <a href="../../../../agent-research/2611.25599-tether-policy/">实现解读</a> · <a href="#qa-3a0ad6c109bf88d9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:tether-policy" data-paper-title="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents Agent Google DeepMind 2026-11-19 Agent 跨文件和网络操作有累积信息流，单次允许/拒绝不足以跟踪历史。论文定义格上的 taint、资源标签和策略组合。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。CPU L1，Tether：状态敏感的抽象策略语义的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 选择一个有限乘积格实现 abstract content 的 read/write/delete/copy 与已有布尔决定组合；不运行 OS action、完整 DSL 或作为部署安全工具。  Tether tools-and-collaboration Agent 工具与协作执行：把计划变成可检查的动作 拒绝动作的负控是什么？ 返回完全原状态，不修改资源或 taint。 拒绝 delete 时原标签仍在。 2026-12-18">
+<p class="ar-learning-card__domain"><a href="./">Agent / 工具与协作执行：把计划变成可检查的动作</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-fe9fa8a745c04251">拒绝动作的负控是什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Atether-policy">Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-18 · Google DeepMind</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>返回完全原状态，不修改资源或 taint。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>拒绝 delete 时原标签仍在。</p>
+<p class="ar-learning-sources">依据：数据协议与代码映射、核心公式；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2611.25599v1">原论文</a> · <a href="../../../../agent-research/2611.25599-tether-policy/">实现解读</a> · <a href="#qa-fe9fa8a745c04251">问题链接</a></p>
 </details>
 </article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:caplite" data-paper-title="CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/tools-and-collaboration" data-search="CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts Agent The University of Tokyo 2026-11-12 小模型既可能被提示注入欺骗，也可能生成本就错误的权限策略。CapLite把安全决策从模型生成物中移出：可信用户请求与工具schema决定权限，Planner在看到任何工具结果前提交写调用，之后模型只能从提取出的候选ID里绑定authority值，代码在真实副作用前再次校验。读写分类使用工具名及docstring的首个动词：两者都是read verb才是只读，任一为effect verb则写，未知拒绝。写参数默认authority，但正文载荷、时间和enum／bool控制项分开； 成本过高，不复现（审查 DONE）；component_only／L1确定性机制诊断，不是完整Agent防御评测。component_only／L1确定性机制诊断，不是完整Agent防御评测。完整实验高成本不复现（审查 DONE）。本地只支持显式平面schema的受限执行核，不声称通用安全保证。ToolPolicy冻结可信schema，拒绝未知操作及不支持的嵌套object。grounding_set执行显式Unicode词ngram和标识符抽取；不是语义指代解析。Candidate保留ID／来源，bind_candidates只筛既有候选；不会生成绑定。  工具与协作 提示注入与写入权限 Agent 工具与协作执行：把计划变成可检查的动作 CapLite的写入完整性意味着邮件正文也不会被注入影响吗？ 不意味着。它约束收件人、金额、对象、目的地等authority值及预提交写序列。自由payload、时间、最终答案和读内容不在同一保证内。 教学例：收件人必须是用户指定邮箱，但正文可能仍夹带错误文本；不应因此宣称整封邮件安全。 2026-11-15">

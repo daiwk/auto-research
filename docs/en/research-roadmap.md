@@ -1,5 +1,9 @@
 # Unified roadmap and TODOs
 
+## December 18: Window-level review and affordable components
+
+The [selection-review closeout](research-audits/nov16-dec18-review-closure/README.md) advances the unified [review watermark](../paper-discovery-watermark.json) from **November 15 to December 18, 2026**. The next overlapping scan starts on December 17. The window contains 9,111 registered identities and 27 selected CPU L1 components with verified controls at seeds 42, 43 and 44, including seven previously accepted opportunities. Ninety-four review-only high-cost campaigns and 37 unavailable-original-resource cases are closed, with 22 nonblocking source exceptions. The register preserves scope and P2 selection decisions, and the following older watermark statements are historical snapshots.
+
 ## November 12: Official recheck and SensorWM backfill
 
 [One Google backfill and source-priority repair](research-audits/nov12-refresh/README.md): announcement pages are unchanged, so the same papers are not recounted as new. Verified Google affiliations and methods reopen SensorWM's old P2 selection. This delivery provides only a CPU individual-effort/conditional-benefit ranking kernel, not a world model, medical advice, or clinical validation. Private large-scale training and expert/model review are closed as high cost and not reproduced, without automatic retries. Reviewed bilingual pages, the original figure, four-level questions, and the topic deep dive are included. The watermark remains **November 9, 2026**.
@@ -25,7 +29,7 @@ Selection dispositions, substantive method/cost decisions, and implementation ev
 The next scan overlaps from **November 8** through its new cutoff, prioritizing Google/Meta and applying the cost gate to suitable new papers.
 The batch descriptions below retain their historical snapshots; older watermark text does not override the [current unified state](../paper-discovery-watermark.json).
 
-<!-- source-sha256: 5966dda56a43d38e19cbac90cfa7e7c9dc225e58620912724e2536c6649b34ea -->
+<!-- source-sha256: 3b57fc1578124fd5b43bc3f0f0051695a47a040aa0faf690ee7596ed29da7e80 -->
 
 [简体中文](../research-roadmap.md)
 

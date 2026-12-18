@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "units": {
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:dcdn-cross": {
+      "source_sha256": "38758b484de583ef046e8c37d8f021d8341480a30e22ae0c12a4398388e7c80a",
+      "reviewed": true,
+      "fields": {
+        "position": "DCN-V2 uses low-rank expert crosses to produce polynomial terms. DCDN adds controlled negative powers of the original anchor, permitting x_a/x_b directly.",
+        "tradeoff": "Both express x_a x_b; DCDN also represents x_a/x_b."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/12": {
+      "source_sha256": "53799b06a2000f843e528a201f437e74091b6e44a3cc567199c0740880c40f49",
+      "reviewed": true,
+      "fields": {
+        "title": "DCDN: product and ratio feature crosses",
+        "body": "Standard DCN-V2 crosses increase nonnegative exponents; DCDN can decrement a coordinate exponent. Use fixed current and original features and check each branch plus residual, with a reciprocal-off case. With all denominators masked, only product crossing and the residual remain."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/cross-closure-dcdn-cross": {
+      "source_sha256": "7ca9db6f7b40cb7aebfe2d83c02bf78ea042660486cb946158dab57d63a3497e",
+      "reviewed": true,
+      "fields": {
+        "question": "How do the cross families differ? How would a fixed-input check distinguish the two?",
+        "answer": "Standard DCN-V2 crosses increase nonnegative exponents; DCDN can decrement a coordinate exponent. Use fixed current and original features and check each branch plus residual, with a reciprocal-off case.",
+        "example": "Both express x_a x_b; DCDN also represents x_a/x_b. With all denominators masked, only product crossing and the residual remain."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-18/12": {
+      "source_sha256": "8d1e06e2f1f76e4212fd8f9db93dc492b179ff3c6cf41689bbfa4c4b669256fb",
+      "reviewed": true,
+      "fields": {
+        "summary": "DCN-V2 uses low-rank expert crosses to produce polynomial terms. DCDN adds controlled negative powers of the original anchor, permitting x_a/x_b directly."
+      }
+    },
+    "dive/agent-research/memory-and-skills/comparison/agent-research:frame-cache-replay": {
+      "source_sha256": "66864d3583a23be26f2822984dbeb0e89fd8f3535b1cb03f01a3549127d60d5e",
+      "reviewed": true,
+      "fields": {
+        "position": "Cache Engineering (AKV) changes active KV via drop and repos and tracks operation history. Frames govern client-side prefix stability and TTL, without touching model K/V tensors.",
+        "tradeoff": "Different operation histories matter for AKV; changed tools or effort affect Frames reuse."
+      }
+    },
+    "dive/agent-research/memory-and-skills/analysis/17": {
+      "source_sha256": "aaaa268d7fc44d535f6048f17e24c6538816c8ba96bacd9613e8eae565ebdea5",
+      "reviewed": true,
+      "fields": {
+        "title": "Frames: versioned shared-prefix accounting for agents",
+        "body": "AKV manipulates active model KV; Frames tracks request prefix bytes, parameters and cost. Send an auto marker at 60 seconds on the same key and check that the entry retains a 300-second TTL. A changed effort must miss even when the bytes are identical."
+      }
+    },
+    "dive/agent-research/memory-and-skills/question/cross-closure-frame-cache-replay": {
+      "source_sha256": "7b938b8185680f4128f19d5f6e0d9a7c006c417b43350409196dcf1e0fed4ee2",
+      "reviewed": true,
+      "fields": {
+        "question": "How does cache state differ from AKV? How would a fixed-input check distinguish the two?",
+        "answer": "AKV manipulates active model KV; Frames tracks request prefix bytes, parameters and cost. Send an auto marker at 60 seconds on the same key and check that the entry retains a 300-second TTL.",
+        "example": "Different operation histories matter for AKV; changed tools or effort affect Frames reuse. A changed effort must miss even when the bytes are identical."
+      }
+    },
+    "dive/agent-research/memory-and-skills/update/2026-12-18/16": {
+      "source_sha256": "82481123040d9603f9caf60233bb81a22efa70622f3e687666e3cd0d4ee9684f",
+      "reviewed": true,
+      "fields": {
+        "summary": "Cache Engineering (AKV) changes active KV via drop and repos and tracks operation history. Frames govern client-side prefix stability and TTL, without touching model K/V tensors."
+      }
+    }
+  }
+}

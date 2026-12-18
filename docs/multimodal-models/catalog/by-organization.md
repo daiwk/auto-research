@@ -75,6 +75,10 @@
 
 - 2026-10-08 · [Unsupervised Multimodal Reward Modeling](../../reproductions/2610.12707-umrm/README.md)（`umrm`）：偏好pair昂贵，reward benchmark名次也不必代表部署选择效用。作者冻结Qwen3-VL，在中间language层只均值池化response tokens，再训练无bias线性reward head；公开caption为positive，同一caption的颜色/数量/尺寸/方位单span变化、tail splice、clause shuffle及cross-image caption为negative，不需人工偏好标注。
 
+## Meta Reality Labs
+
+- 2026-12-07 · [Structure-from-Motion by Looping a Feedforward Transformer](../../multimodal-models/2612.10865-loopmap-stop/README.md)（`loopmap-stop`）：循环式 SfM 在难场景需要多轮推理，容易场景可以提前停。LoopMap 用相邻 latent 变化确定实际轮数，无需每轮解码几何。
+
 ## Meta Superintelligence Labs
 
 - 2026-10-31 · [GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling](../../multimodal-models/2611.01143-gslm2/README.md)（`gslm2`）：单流口语语言模型通常只量化一个编码器层，可能漏掉其他层的音位和语义信息。GSLM2 的 SpidR 2.0 用可微预测头训练多层语音单元。语言侧先对齐各层在相同音频帧上的单元，再保留任一流变化的位置；各流 embedding 的平均输入共享时序 Transformer。单流输出头只使用过去的多流历史，对本流下个单元打分；生成头另外按顺序生成同一时间位置的多个流，后生成的流可依赖本位置先生成的流。原文训练结合单流损失、转移级自蒸馏与多流生成损失，三项均不在本地切片中。
@@ -122,6 +126,10 @@
 ## UC Berkeley
 
 - 2026-10-21 · [Agentic World Action Models](../../multimodal-models/2610.30136-aw0/README.md)（`aw0`）：世界动作模型能预测未来视觉和控制轨迹，但通常缺少可组合的技能结构；代码型机器人 Agent 能重用程序，却未必把计划与物理动态预测统一起来。AW-0 在 Mixture-of-Transformers 中组合三个专家：代码专家产生参数化程序片段，视频专家预测未来场景，动作专家产生连续控制。程序既能约束预测，也可在可选执行模式中调用技能库。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+## University of Hong Kong
+
+- 2026-12-06 · [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](../../multimodal-models/2612.09674-fuxi-role/README.md)（`fuxi-role`）：统一理解与生成模型同用骨干时，token 角色对不同深度信息的需求不同。Fuxi 在深度、宽度、表示三层协调，深度支路按角色学习 source 权重。
 
 ## University of Modena and Reggio Emilia
 

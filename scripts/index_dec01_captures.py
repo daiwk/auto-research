@@ -247,7 +247,7 @@ def build():
     cpu_count = len(preflight["components"])
     if cpu_count != 11 or any(row["cuda"] for row in preflight["components"].values()):
         raise ValueError("CPU-only accepted scope changed")
-    watermark = load(ROOT / "docs/paper-discovery-watermark.json")["review_watermark"]
+    watermark = load(ROOT / "docs/research-audits/nov15-review-closure/closed-watermark-proposal.json")["review_watermark"]
     if watermark != "2026-11-15":
         raise ValueError("this bounded batch does not authorize advancing the review watermark")
     coverage = {
