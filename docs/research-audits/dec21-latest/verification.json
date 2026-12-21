@@ -21,7 +21,16 @@
     "mkdocs": "passed: mkdocs build --strict; generated site removed with cleanup receipt"
   },
   "watermark": "unchanged at 2026-12-18",
-  "remote_ci": "pending PR",
+  "remote_ci": {
+    "pr": "https://github.com/daiwk/auto-research/pull/282",
+    "state": "passed",
+    "checks": {
+      "Documentation/build": "passed",
+      "Python quality/minimal-install": "passed",
+      "Python quality/contracts": "passed"
+    },
+    "head": "5a2d34360b3e0ee7dc47f8caeeebd43b34b6b7fd"
+  },
   "full_tests": "10542 passed, 13 skipped, 24 warnings in 599.84s",
   "full_tests_log": ".cache/dec21-latest/full-tests-local.log",
   "cleanup_artifact": ".cache/dec21-latest/cleanup.json"
