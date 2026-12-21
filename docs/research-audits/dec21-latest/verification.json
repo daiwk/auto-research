@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-21",
+  "selected_components": 6,
+  "actual_seed_diagnostics": 18,
+  "raw_cpu_elapsed_seconds": 0.1782780410721898,
+  "targeted_tests": "154 passed across component, learning, English documentation, discovery audit and paper-page contracts",
+  "local_checks": {
+    "ruff": "passed: All checks passed",
+    "compileall": "passed: src, scripts and tests",
+    "paper_specs_check": "passed: check and validate",
+    "manifest_and_catalog_generators": "passed: manifest --check and catalogs --check",
+    "learning_cards": "passed: --require-questions --require-deep-dives --check",
+    "english_docs": "passed: --require-complete",
+    "paper_coverage": "passed: audit_paper_coverage.py --strict closed",
+    "discovery_reconcile": "passed: catalogued 27",
+    "fidelity_boundaries": "passed: inventory 183 files",
+    "metric_schema_v2": "passed: 1380 audited, 0 updates required",
+    "gpu_evidence": "passed: no new CUDA path; repository evidence validator passed",
+    "public_experiment_dashboard": "passed: 1333 public experiments",
+    "mkdocs": "passed: mkdocs build --strict; generated site removed with cleanup receipt"
+  },
+  "watermark": "unchanged at 2026-12-18",
+  "remote_ci": {
+    "pr": "https://github.com/daiwk/auto-research/pull/282",
+    "state": "passed",
+    "checks": {
+      "Documentation/build": "passed",
+      "Python quality/minimal-install": "passed",
+      "Python quality/contracts": "passed"
+    },
+    "head": "5a2d34360b3e0ee7dc47f8caeeebd43b34b6b7fd"
+  },
+  "full_tests": "10542 passed, 13 skipped, 24 warnings in 599.84s",
+  "full_tests_log": ".cache/dec21-latest/full-tests-local.log",
+  "cleanup_artifact": ".cache/dec21-latest/cleanup.json"
+}

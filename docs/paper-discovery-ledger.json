@@ -218570,6 +218570,106 @@
           ]
         }
       ]
+    },
+    {
+      "batch": "latest-20261221-paper-intake",
+      "scope_kind": "latest-paper-intake",
+      "checked_at": "2026-12-21T13:30:00+08:00",
+      "window": "2026-12-17 through 2026-12-21",
+      "sources": [
+        "three successful scheduled paper-discovery Actions runs",
+        "arXiv official API and announcement pages",
+        "fixed arXiv PDF primary sources"
+      ],
+      "required_tracks": [
+        "recommendation",
+        "foundation-model",
+        "post-training",
+        "agent"
+      ],
+      "coverage": {
+        "arxiv_api": "three scheduled captures exhausted configured query matrices",
+        "announcement_pages": "parsed through 2026-12-18; no later records returned",
+        "coverage_complete": false,
+        "watermark_advanced": false,
+        "watermark": "2026-12-18",
+        "overlap_start": "2026-12-17",
+        "source_artifact": "research-audits/dec21-latest/source-coverage.json"
+      },
+      "candidates": [
+        {
+          "id": "2612.27849",
+          "priority": "P1",
+          "track": "recommendation",
+          "status": "implemented",
+          "key": "agre-rank",
+          "doc": "recommendation-components/2612.27849-agre-rank/README.md"
+        },
+        {
+          "id": "2612.28864",
+          "priority": "P1",
+          "track": "post-training",
+          "status": "implemented",
+          "key": "apex-projection",
+          "doc": "post-training/2612.28864-apex-projection/README.md"
+        },
+        {
+          "id": "2612.27979",
+          "priority": "P1",
+          "track": "foundation-model",
+          "status": "implemented",
+          "key": "rebasis-compression",
+          "doc": "foundation-models/2612.27979-rebasis-compression/README.md"
+        },
+        {
+          "id": "2612.29081",
+          "priority": "P1",
+          "track": "agent",
+          "status": "implemented",
+          "key": "vam-memory-selection",
+          "doc": "agent-research/2612.29081-vam-memory-selection/README.md"
+        },
+        {
+          "id": "2612.29384",
+          "priority": "P1",
+          "track": "agent",
+          "status": "implemented",
+          "key": "livelock-governor",
+          "doc": "agent-research/2612.29384-livelock-governor/README.md"
+        },
+        {
+          "id": "2612.29403",
+          "priority": "P0",
+          "track": "post-training",
+          "status": "implemented",
+          "key": "curse-corpus",
+          "doc": "post-training/2612.29403-curse-corpus/README.md"
+        },
+        {
+          "id": "2612.28288",
+          "priority": "P0",
+          "track": "agent",
+          "status": "deferred",
+          "key": "google-nmr",
+          "reason": "High-cost full configuration; review DONE without local reproduction."
+        },
+        {
+          "id": "2612.28085",
+          "priority": "P1",
+          "track": "foundation-model",
+          "status": "deferred",
+          "key": "closed-book-thinking",
+          "reason": "High-cost full configuration; review DONE without local reproduction."
+        },
+        {
+          "id": "2612.27983",
+          "priority": "P1",
+          "track": "foundation-model",
+          "status": "deferred",
+          "key": "contention-aware-kv",
+          "reason": "High-cost full configuration; review DONE without local reproduction."
+        }
+      ]
     }
   ]
 }

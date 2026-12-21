@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-18",
+      "updated": "2026-12-21",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -711,7 +711,9 @@
         "post-training:commitment-tuning",
         "post-training:self-training-efficiency",
         "post-training:cfa-anchors",
-        "post-training:selective-rl-transfer"
+        "post-training:selective-rl-transfer",
+        "post-training:apex-projection",
+        "post-training:curse-corpus"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -1007,6 +1009,24 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "post-training:apex-projection",
+          "position": "APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "post-training:curse-corpus",
+          "position": "Curse of Corpus: Do Models Reason Beyond Counting and Composition? adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -1195,6 +1215,22 @@
           "papers": [
             "post-training:selective-rl-transfer",
             "post-training:trait-selection-decomposition"
+          ]
+        },
+        {
+          "title": "APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR in this batch",
+          "body": "Verifier labels define a reference-supported accuracy projection. APEX uses the KL reward-policy coordinate and a prompt-level normalizer to estimate the density-ratio target. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "post-training:apex-projection",
+            "post-training:rcea"
+          ]
+        },
+        {
+          "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition? in this batch",
+          "body": "A_hazard restricts first-error comparisons to the same corpus, position and solution length so corpus and position shortcuts score 0.5. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "post-training:curse-corpus",
+            "post-training:rcea"
           ]
         }
       ],
@@ -1440,6 +1476,26 @@
           "papers": [
             "post-training:selective-rl-transfer",
             "post-training:trait-selection-decomposition"
+          ]
+        },
+        {
+          "id": "dec21-apex-projection",
+          "question": "What should be checked before transferring apex-projection into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "post-training:apex-projection",
+            "post-training:rcea"
+          ]
+        },
+        {
+          "id": "dec21-curse-corpus",
+          "question": "What should be checked before transferring curse-corpus into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "post-training:curse-corpus",
+            "post-training:rcea"
           ]
         }
       ],
@@ -1830,6 +1886,26 @@
           "source_revisions": {
             "post-training:selective-rl-transfer": "b1a6325776997adb51b7e97d83ea9d7632533f746ea9990b76cc9f3168d09e49",
             "post-training:trait-selection-decomposition": "38c6c66de1e449d36711145afb6397138895c981ccfb38839931c1a108a75bee"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "post-training:apex-projection"
+          ],
+          "summary": "Added APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "post-training:apex-projection": "0a4ea59a8f28dd11e4527c52a7df7cbb9c73e2bcdd7a49d51237584895ea5938"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "post-training:curse-corpus"
+          ],
+          "summary": "Added Curse of Corpus: Do Models Reason Beyond Counting and Composition? with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "post-training:curse-corpus": "cbde6c4c57cddfffccab8aad78d2bf51ded9cdb95d63470c100a5d5595a3b0f5"
           }
         }
       ]

@@ -182,6 +182,102 @@
       "fields": {
         "summary": "Reviewed FoldBias's constrained direction, rank-one key displacement, bf16 before value refitting, and same-value bound. Distinguished interface compatibility from structural GQA compression and retained future query drift caveats."
       }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:rebasis-compression": {
+      "source_sha256": "a3b06312a779f3f6c0397da3561b26afac50cd118b3682788244e274659f5749",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/18": {
+      "source_sha256": "97e897a3366ae088d0ff9d6f541d49d042523d0940f4b1cececd71a756cc0438",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/dec21-rebasis-compression": {
+      "source_sha256": "45b65d32d4cfb45a3526dede026645e967445a9b668e0e0d01b44205f685ccf0",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-12-21/18": {
+      "source_sha256": "96ab7913e089e73c960ade43fdd7382687ead243353a65a46395706eb0a3fa79",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:closed-book-thinking": {
+      "source_sha256": "9f3e79caa2ea0ecdf4f42ef277bc52c22819e6f9d189d817b745246a766bace5",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/19": {
+      "source_sha256": "d61660d5b79c4f3b14ad1358fb9ee47e7b045966a9371182f5774d05a80d1ef4",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/dec21-closed-book-thinking": {
+      "source_sha256": "607dd1cceb82989bec6e9ead287c7846ae1b2a896021ec3cc881ed9dfe7aad16",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-12-21/19": {
+      "source_sha256": "fb49d1ef79e38ab13e4982efdbc0350a781252382289373cebdf62f75e448d04",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:contention-aware-kv": {
+      "source_sha256": "a4d9aff68028b7f5af3e245c46de0d2513d86ae2ef3198b4ec46ce0b360560d1",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/20": {
+      "source_sha256": "7ca3662a25fc7ce79165d2dc38f3a5180d30f02e39711098eb2b9d2fabf41fe6",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/dec21-contention-aware-kv": {
+      "source_sha256": "4b9b39243f535e77e8f5abcd969be9125af91273ad5f4550eb1bf12acf8dfa53",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-12-21/20": {
+      "source_sha256": "66b160cbcfe3c500ccf55c71dc6a6cb6945754db4d24280ed4174b02e5186afe",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
     }
   }
 }

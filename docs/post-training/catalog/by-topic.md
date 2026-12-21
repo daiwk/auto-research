@@ -187,6 +187,10 @@
 - [Margin Dynamics for Large Language Model Alignment](../2611.21766-margin-dynamics-tpo/README.md)（`margin-dynamics-tpo`）：普通sigmoid偏好loss的margin可持续增大；容易样本梯度饱和后，困难样本间干扰会集中。TPO希望保留目标附近恢复力并限制远端梯度。
 - [Teaching Language Models to Adapt Answer Granularity to Their Confidence](../2611.21211-confidence-adaptive-granularity/README.md)（`confidence-adaptive-granularity`）：在该任务定义中可以，但应返回模型可靠支持的最细层级，而不是无限泛化。utility按剩余不确定性衡量正确信息，错误记-1，拒答记0。
 
+### offline RLVR
+
+- [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../2612.28864-apex-projection/README.md)（`apex-projection`）：APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。
+
 ### 策略优化与稳定性
 
 - [A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets](../2611.14467-apmd-reference-reset/README.md)（`apmd-reference-reset`）：奖励上升不保证最优响应仍容易采到。本文给出固定 reference 下 REINFORCE 发生 coverage collapse 的构造，并用 APMD 将 KL reference 周期性重置到最新策略：每个内层子问题有较强局部约束，外层重置则允许持续前进。
@@ -278,6 +282,10 @@
 ### 多语言后训练
 
 - [Large Reasoning Models Struggle to Transfer Parametric Knowledge Across Scripts](../2603.17070-cross-script-knowledge-transfer/README.md)（`cross-script-knowledge-transfer`）：Sec.4–6与Appendix A/H：观察性回归、训练专用entity提示干预和真实LoRA是定义性路径。不能把正则音译、手工插提示或小分类器当成其LLM知识检索机制。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
+### process reward models
+
+- [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../2612.29403-curse-corpus/README.md)（`curse-corpus`）：A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。
 
 ### RLHF / RLVR
 

@@ -4,20 +4,29 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1422 entries from the shared research manifest. English write-ups available: 1422.
+The catalog lists 1431 entries from the shared research manifest. English write-ups available: 1431.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 378 catalog entries, 378 English write-ups
-- [Foundation models](foundation-models.md): 298 catalog entries, 298 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 379 catalog entries, 379 English write-ups
+- [Foundation models](foundation-models.md): 301 catalog entries, 301 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 45 catalog entries, 45 English write-ups
-- [LLM post-training](post-training.md): 322 catalog entries, 322 English write-ups
-- [Agents](agent-research.md): 368 catalog entries, 368 English write-ups
+- [LLM post-training](post-training.md): 324 catalog entries, 324 English write-ups
+- [Agents](agent-research.md): 371 catalog entries, 371 English write-ups
 
 ## Read in English
 
+- [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../foundation-models/2612.27979-rebasis-compression/README-en.md)
+- [Self-Induced Livelock in LLM Agent Harnesses](../../agent-research/2612.29384-livelock-governor/README-en.md)
 - [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README-en.md)
+- [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../../agent-research/2612.29081-vam-memory-selection/README-en.md)
+- [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../../post-training/2612.29403-curse-corpus/README-en.md)
+- [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../foundation-models/2612.27983-contention-aware-kv/README-en.md)
+- [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../recommendation-components/2612.27849-agre-rank/README-en.md)
+- [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../foundation-models/2612.28085-closed-book-thinking/README-en.md)
+- [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../../agent-research/2612.28288-google-nmr/README-en.md)
+- [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../../post-training/2612.28864-apex-projection/README-en.md)
 - [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README-en.md)
 - [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../recommendation-components/2612.26106-recformer-kd/README-en.md)
 - [DeFormer: Latent-Based Music Source Separation Beyond Four Stems](../../multimodal-models/2612.27220-deformer/README-en.md)

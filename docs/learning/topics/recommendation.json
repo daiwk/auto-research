@@ -518,7 +518,8 @@
         "recommendation:fleet-feature-optimization",
         "recommendation:weight-coding",
         "recommendation:aira-retail-ads",
-        "recommendation:gamehook-reward"
+        "recommendation:gamehook-reward",
+        "recommendation:agre-rank"
       ]
     }
   ]

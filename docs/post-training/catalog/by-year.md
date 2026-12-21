@@ -4,6 +4,8 @@
 
 ## 2026
 
+- 2026-12 · [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../2612.28864-apex-projection/README.md)（`apex-projection`）：APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。
+- 2026-12 · [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../2612.29403-curse-corpus/README.md)（`curse-corpus`）：A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。
 - 2026-12 · [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../2612.21487-flex-failure/README.md)（`flex-failure`）：重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。
 - 2026-12 · [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../2612.12553-cox-opd/README.md)（`cox-opd`）：标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。
 - 2026-12 · [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](../2612.09450-rtr-davpo/README.md)（`rtr-davpo`）：RTR 先在未蒸馏的教师上全参微调，将教师更新量作为任务向量迁移到少步学生。第二阶段使用 DAVPO。

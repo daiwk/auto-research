@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "2612.28288",
+      "paper": "agent-research:google-nmr",
+      "resolution": "not_reproduced_high_cost",
+      "decision": "reviewed_deferred",
+      "reason": "原文披露的模型/API、长上下文训练或移动运行时超出一张 A100/A30 或本地 Mac 的低成本范围；审查 DONE，不进入自动重试。"
+    },
+    {
+      "id": "2612.28085",
+      "paper": "foundation-models:closed-book-thinking",
+      "resolution": "not_reproduced_high_cost",
+      "decision": "reviewed_deferred",
+      "reason": "原文披露的模型/API、长上下文训练或移动运行时超出一张 A100/A30 或本地 Mac 的低成本范围；审查 DONE，不进入自动重试。"
+    },
+    {
+      "id": "2612.27983",
+      "paper": "foundation-models:contention-aware-kv",
+      "resolution": "not_reproduced_high_cost",
+      "decision": "reviewed_deferred",
+      "reason": "原文披露的模型/API、长上下文训练或移动运行时超出一张 A100/A30 或本地 Mac 的低成本范围；审查 DONE，不进入自动重试。"
+    }
+  ]
+}

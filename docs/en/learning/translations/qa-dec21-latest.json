@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:agre-rank/agre-rank-0": {
+      "source_sha256": "87f7038392db76b4bd1d620aa7f7332f778943771e1c9931de85bb03bc35d965",
+      "reviewed": true,
+      "fields": {
+        "question": "What makes a consensus anchor safer than a single retriever top result?",
+        "answer": "An anchor must clear the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion.",
+        "example": "A dense-only high scorer is not an anchor in the diagnostic."
+      }
+    },
+    "qa/recommendation:agre-rank/agre-rank-1": {
+      "source_sha256": "2b7d44ad24b8b6cd1607eb39e41df84ce1decdba2efd86a2c3f0b5fb94c3c674",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the expanded query retain the original query vector?",
+        "answer": "The centroid captures verified anchors, while alpha preserves the original intent and limits drift.",
+        "example": "Alpha 0.65 gives the original query more weight than the anchor centroid."
+      }
+    },
+    "qa/recommendation:agre-rank/agre-rank-2": {
+      "source_sha256": "07b72df485c8151c74807acb5f5805c51a418926bc994c044d072f928c3cf433",
+      "reviewed": true,
+      "fields": {
+        "question": "How does geometric gating change cascade cost?",
+        "answer": "Candidates that diverge from the original query direction are blocked before the expensive cross-encoder stage.",
+        "example": "The CPU code checks the gate but does not run a cross-encoder or TREC."
+      }
+    },
+    "qa/recommendation:agre-rank/agre-rank-3": {
+      "source_sha256": "b4093e09918cadd62156067481a6c3dedd2c38ba19ec8b900537bddf9cbf5853",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the local AgreRank diagnostic prove?",
+        "answer": "It proves deterministic percentile, anchor, centroid and gating controls on fixed vectors only.",
+        "example": "It provides no retrieval-quality or production claim."
+      }
+    },
+    "qa/post-training:apex-projection/apex-projection-0": {
+      "source_sha256": "34503ad3c83dd13ad703b370f52d1c6aca59f036dcb1d4cf8a845f5f1fc97082",
+      "reviewed": true,
+      "fields": {
+        "question": "What does a verifier label contribute to APEX?",
+        "answer": "A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection.",
+        "example": "With reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass."
+      }
+    },
+    "qa/post-training:apex-projection/apex-projection-1": {
+      "source_sha256": "e36936e8f22b2349a8426ede5b7630abb78ac385b6d4c42d66b911a99b5f6e2f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is the normalizer prompt-level?",
+        "answer": "The sampled normalizer summarizes the logged response group and leaves within-prompt reference-relative ratios intact.",
+        "example": "It is computed once from the group, rather than independently for each response."
+      }
+    },
+    "qa/post-training:apex-projection/apex-projection-2": {
+      "source_sha256": "70a7ba15dcf09cde2eba9d60c261b2b2291716d83347a7e0d2d946f6b7706b92",
+      "reviewed": true,
+      "fields": {
+        "question": "How is APEX different from rejection sampling?",
+        "answer": "APEX fits a KL-coordinate density-ratio objective and uses both correct and incorrect labels, rather than only keeping correct samples.",
+        "example": "The local code computes the coordinate, not SFT or RL."
+      }
+    },
+    "qa/post-training:apex-projection/apex-projection-3": {
+      "source_sha256": "b6e7460e95d2ae811278dcfa2330af5c65af474c06922fb0f70ddb5cbcf62f28",
+      "reviewed": true,
+      "fields": {
+        "question": "What is the local fidelity boundary?",
+        "answer": "The CPU code checks projection and logistic loss with explicit probabilities.",
+        "example": "It does not train a language model or measure GSM8K or Search-R1 accuracy."
+      }
+    },
+    "qa/foundation-models:rebasis-compression/rebasis-compression-0": {
+      "source_sha256": "15eaaf59af13ac23eb37d6dd245cf538a440b2f2b751d6408d6a524209f44538",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can one new write add at most one basis direction?",
+        "answer": "The recurrent update is a decayed old state plus a rank-one write, so the span grows by at most one direction.",
+        "example": "The expanded basis has r+1 columns before truncation."
+      }
+    },
+    "qa/foundation-models:rebasis-compression/rebasis-compression-1": {
+      "source_sha256": "481c05e313c8ec218d6b8b4215ac141dc118b09d5ba5a423af9d4184a5fdae38",
+      "reviewed": true,
+      "fields": {
+        "question": "Why read before truncating?",
+        "answer": "The current token is computed from the expanded state before the least-energy direction is discarded.",
+        "example": "Reading after truncation would hide the new write from the current token."
+      }
+    },
+    "qa/foundation-models:rebasis-compression/rebasis-compression-2": {
+      "source_sha256": "49bb6ffda59e45161b731296d5d9ec9bc643258d025306fb1d19d8f2e1d7117d",
+      "reviewed": true,
+      "fields": {
+        "question": "What distinguishes ReBasis from a fixed basis?",
+        "answer": "ReBasis adapts the basis every token instead of refreshing a prompt-end or offline basis periodically.",
+        "example": "The local code does not benchmark fixed bases."
+      }
+    },
+    "qa/foundation-models:rebasis-compression/rebasis-compression-3": {
+      "source_sha256": "d84fce404d86dbc4010fd09f04b5256e2c147145568eca79e332f78ccff213a9",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the CPU mechanism omit?",
+        "answer": "It tests factorized state updates and small Gram truncation.",
+        "example": "It does not run a hybrid LLM, fused kernel or GPU latency experiment."
+      }
+    },
+    "qa/agent-research:vam-memory-selection/vam-memory-selection-0": {
+      "source_sha256": "5490786b37a4f7e3baa493e92ec4743f1562af472052d9a6ce6e5374994a9c5d",
+      "reviewed": true,
+      "fields": {
+        "question": "How does VAM define memory value?",
+        "answer": "It is the mean outcome for trajectories containing a memory minus the mean without it.",
+        "example": "A high score can still reflect logged association and the paper’s trajectory assumptions."
+      }
+    },
+    "qa/agent-research:vam-memory-selection/vam-memory-selection-1": {
+      "source_sha256": "83f4d0d6889d6e2bba1373761a3a2caa94144133ea46517d683e8164ebece06b",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can VAM avoid a learned selector?",
+        "answer": "It reuses logged execution outcomes and ranks memory units directly.",
+        "example": "No generated memory or selector call is needed in the local mechanism."
+      }
+    },
+    "qa/agent-research:vam-memory-selection/vam-memory-selection-2": {
+      "source_sha256": "dd268416f7573a234bf4228ddbc93582e43436d84b7afb4b77204cbac30d8ec3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is presence versus absence not automatically causal?",
+        "answer": "A logged association can be confounded by which trajectories used the memory.",
+        "example": "The paper’s intervention and evidence conditions are separate from this estimator."
+      }
+    },
+    "qa/agent-research:vam-memory-selection/vam-memory-selection-3": {
+      "source_sha256": "b7f2b1cea3749154b20af95445df1fbbaa4d22f1b63a1c15c4cc0dc6b35adda9",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the Agent see a held-out answer in this diagnostic?",
+        "answer": "No. The local input is an explicit presence matrix and outcome vector.",
+        "example": "The diagnostic never reads gold plans or calls a model."
+      }
+    },
+    "qa/agent-research:livelock-governor/livelock-governor-0": {
+      "source_sha256": "79aa21df11f71a906e1c33f64677602f93cb9ea2ee474ef01bd66f4b6d15e05c",
+      "reviewed": true,
+      "fields": {
+        "question": "What makes a compaction cycle a self-induced livelock?",
+        "answer": "The harness discards information needed by the next step and the cooperative model repeatedly requests it.",
+        "example": "The total context may fit while the working set above the compaction floor does not."
+      }
+    },
+    "qa/agent-research:livelock-governor/livelock-governor-1": {
+      "source_sha256": "4b99f87597133f4d84f000edbbbc837cfd2a16fbc1515239aea127fb859a604c",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the governor observe?",
+        "answer": "It looks for new output or tool activity that passes a minimum new-content rule and resets the counter only on progress.",
+        "example": "Repeated identical summaries do not reset the counter."
+      }
+    },
+    "qa/agent-research:livelock-governor/livelock-governor-2": {
+      "source_sha256": "dc7b16c88dd652d9b7c905f55014870a3b9a3f27c759b52bd86de591201cfdb2",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is a bounded stop not a capability result?",
+        "answer": "It limits wasted requests and diagnoses a liveness condition.",
+        "example": "It does not show that an Agent solved the task or avoided all real harness failures."
+      }
+    },
+    "qa/agent-research:livelock-governor/livelock-governor-3": {
+      "source_sha256": "4d49afa2ee341cd984c788f05bd67e45f77e0021ac6ee9727238fddd3262a083",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the local trace test execute?",
+        "answer": "It executes a synthetic event stream and checks the bounded no-progress governor.",
+        "example": "Released harnesses, GPT-5-mini and real tool calls are outside the scope."
+      }
+    },
+    "qa/post-training:curse-corpus/curse-corpus-0": {
+      "source_sha256": "5c1c4001e22ad148021cabece16186f7b872b27d0aa321b6029391ffea83fdf0",
+      "reviewed": true,
+      "fields": {
+        "question": "What shortcut does pooled AUROC allow under absorbing labels?",
+        "answer": "Corpus identity and step position can predict labels without reading reasoning text.",
+        "example": "A position-only score can look strong when most pairs cross positions or corpora."
+      }
+    },
+    "qa/post-training:curse-corpus/curse-corpus-1": {
+      "source_sha256": "a1d7864ef0e7a2d1c21b8beff15e870b2ad924bb4bbd0a3758f325c6e0153302",
+      "reviewed": true,
+      "fields": {
+        "question": "What does A_hazard restrict?",
+        "answer": "It compares a first error only with correct steps from the same corpus, position and solution length.",
+        "example": "A shortcut using only those strata scores 0.5 by construction."
+      }
+    },
+    "qa/post-training:curse-corpus/curse-corpus-2": {
+      "source_sha256": "b3b714f527d3bc46860ce451381f93f1211c743aec9d5fed4bfffc9aff031bf6",
+      "reviewed": true,
+      "fields": {
+        "question": "Why report pooled and hazard metrics together?",
+        "answer": "Pooled AUROC exposes aggregate behavior while A_hazard tests first-error discrimination under controlled strata.",
+        "example": "They answer different estimands and should not be merged."
+      }
+    },
+    "qa/post-training:curse-corpus/curse-corpus-3": {
+      "source_sha256": "e67c3fd029a336520eadf903c61af0e169212f7c2b77b29f41eeabb0b357484d",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the local control demonstrate?",
+        "answer": "A synthetic position/corpus shortcut has pooled AUROC 0.75 but hazard AUROC 0.5.",
+        "example": "It does not train a verifier or reproduce the paper’s 31B comparison."
+      }
+    },
+    "qa/agent-research:google-nmr/google-nmr-0": {
+      "source_sha256": "fc3124117beb592a70eea1736a83b89556e5e24bfd97693e37d2050a3f291058",
+      "reviewed": true,
+      "fields": {
+        "question": "What closes the chemistry-agent loop?",
+        "answer": "A candidate structure is forward-simulated and compared with experimental NMR evidence before acceptance.",
+        "example": "The verifier is a chemistry computation, not free-form self-critique."
+      }
+    },
+    "qa/agent-research:google-nmr/google-nmr-1": {
+      "source_sha256": "dbc17fa245804aac0a78791f6ec27c2a1b80daf7b0860db47b62295e0b92e125",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is this review-only?",
+        "answer": "The paper uses Gemini, chemistry simulators and experimental compounds beyond the local budget.",
+        "example": "No local API call or chemistry model was run."
+      }
+    },
+    "qa/agent-research:google-nmr/google-nmr-2": {
+      "source_sha256": "2df0b980854226e3b7857c417206c360b5f8985c3c1bd740bd96e05eb37f205a",
+      "reviewed": true,
+      "fields": {
+        "question": "What is the important boundary?",
+        "answer": "A forward simulator can validate a candidate spectrum, but it does not make this repository chemistry-capable.",
+        "example": "The review records source and cost only."
+      }
+    },
+    "qa/agent-research:google-nmr/google-nmr-3": {
+      "source_sha256": "74a928c59959d358c7ef7c482234673c9e8c2ae213ea58fc2ed1d793e0e2940e",
+      "reviewed": true,
+      "fields": {
+        "question": "Was a local operator added?",
+        "answer": "No. The entry is review-only and has no adapter or execution artifact.",
+        "example": "It is excluded from automatic implementation and retry queues."
+      }
+    },
+    "qa/foundation-models:closed-book-thinking/closed-book-thinking-0": {
+      "source_sha256": "f54b281307a38572bfa4f3ad45997e53bfe318895eb35aabae161b1b5f66849e",
+      "reviewed": true,
+      "fields": {
+        "question": "What changes after the note-taking boundary?",
+        "answer": "The document KV blocks are hidden and later reasoning reads notes instead of rereading the document.",
+        "example": "The protocol changes visibility and KV cost, not only reply length."
+      }
+    },
+    "qa/foundation-models:closed-book-thinking/closed-book-thinking-1": {
+      "source_sha256": "f21ffe353e17dc5aaa74424e0f2a0115751964096599cd696193eb3359f3fa58",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is it high cost?",
+        "answer": "The paper trains 27B and 31B models with SFT and RL and evaluates KV-read kernels.",
+        "example": "That exceeds the bounded CPU mechanism scope."
+      }
+    },
+    "qa/foundation-models:closed-book-thinking/closed-book-thinking-2": {
+      "source_sha256": "942281a9b1000fd7a6ddc069b2aead2e7fbb5d9722426cc3d86629ef0667dc3e",
+      "reviewed": true,
+      "fields": {
+        "question": "What is not a local result?",
+        "answer": "The reported 0.14–0.42 decode-time ratios are paper results, not local measurements.",
+        "example": "No model or KV kernel was run here."
+      }
+    },
+    "qa/foundation-models:closed-book-thinking/closed-book-thinking-3": {
+      "source_sha256": "16393c7ccf5dbffe4a8d2fb9bf99bbae0919c6c10a92414a406f6d56fcba62f0",
+      "reviewed": true,
+      "fields": {
+        "question": "How is the paper represented in this batch?",
+        "answer": "It is a fixed source and cost review with no implementation.",
+        "example": "It is review DONE and not an automatic retry."
+      }
+    },
+    "qa/foundation-models:contention-aware-kv/contention-aware-kv-0": {
+      "source_sha256": "92e0835abea6ccbebe28d232a49cb92fa5fd12ab35d1d526de23b5920fb8fafc",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the quality-cost function gate?",
+        "answer": "It chooses among KV compression policies while refusing compression when predicted quality loss is too high.",
+        "example": "The decision is conditioned on co-runner contention and quality estimates."
+      }
+    },
+    "qa/foundation-models:contention-aware-kv/contention-aware-kv-1": {
+      "source_sha256": "025d9ab9f1e06ba65d090f627857c158ddeb8213a36a887e7b354db8d8fead66",
+      "reviewed": true,
+      "fields": {
+        "question": "Why is mobile runtime integration material?",
+        "answer": "The paper measures Galaxy S25 co-runners, IPC and GPU contention that a CPU tensor fixture cannot represent.",
+        "example": "A scalar CPU policy would not preserve the deployment mechanism."
+      }
+    },
+    "qa/foundation-models:contention-aware-kv/contention-aware-kv-2": {
+      "source_sha256": "f7824c29f9a10c47b05f06f810dcf77a152ae928f2660a7d58364e2c059777f9",
+      "reviewed": true,
+      "fields": {
+        "question": "What does the cost close?",
+        "answer": "It closes the full on-device runtime experiment under the one-card or Mac budget.",
+        "example": "It does not claim that the method is ineffective."
+      }
+    },
+    "qa/foundation-models:contention-aware-kv/contention-aware-kv-3": {
+      "source_sha256": "f4e16929828f041294c65b006843ed72fcd18a08e14280641a9985174483d773",
+      "reviewed": true,
+      "fields": {
+        "question": "Was GPU validation required?",
+        "answer": "No local CUDA path was advertised or run, so the paper remains review-only.",
+        "example": "The source, cost witness and exception are recorded."
+      }
+    }
+  }
+}

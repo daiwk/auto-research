@@ -7,7 +7,7 @@ hide:
 
 # 评测与可靠性：如何知道真的做对了
 
-[Agent](index.md) / 260 个问题 · 65 篇论文
+[Agent](index.md) / 268 个问题 · 67 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">260 个问题 · 65 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">268 个问题 · 67 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 What closes the chemistry agent loop? A candidate structure is forward-simulated and compared with experimental NMR evidence before the agent accepts it. The verifier is a chemistry computation, not a free-form self-critique. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-google-nmr-be9a2e47" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b2ad719dbfd62f8d">What closes the chemistry agent loop?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A candidate structure is forward-simulated and compared with experimental NMR evidence before the agent accepts it.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The verifier is a chemistry computation, not a free-form self-critique.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-b2ad719dbfd62f8d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 Why is this review-only? The paper uses Gemini, chemistry simulators and experimental compound evaluation beyond the low-cost local budget. No local API call or chemistry model was run. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-38793e4dd4dc6079">Why is this review-only?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper uses Gemini, chemistry simulators and experimental compound evaluation beyond the low-cost local budget.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>No local API call or chemistry model was run.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-38793e4dd4dc6079">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 What is the important boundary? A forward simulator can validate a candidate spectrum, but it does not make the local repository a chemistry-capable Agent. The review records the source and cost only. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f1d6e2950d18ce2a">What is the important boundary?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A forward simulator can validate a candidate spectrum, but it does not make the local repository a chemistry-capable Agent.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The review records the source and cost only.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-f1d6e2950d18ce2a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 Was a local operator added? No. The entry is review-only and has no adapter or execution artifact. It is excluded from automatic implementation and retry queues. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-73a49fdeeaa87b17">Was a local operator added?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>No. The entry is review-only and has no adapter or execution artifact.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It is excluded from automatic implementation and retry queues.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-73a49fdeeaa87b17">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 What makes a compaction cycle a self-induced livelock? The harness repeatedly discards information needed by the next step, and the cooperative model keeps requesting the missing information. The context may have enough total budget while the working set above the compaction floor does not fit. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-livelock-governor-acb787cc" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e85f5e291505bc36">What makes a compaction cycle a self-induced livelock?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The harness repeatedly discards information needed by the next step, and the cooperative model keeps requesting the missing information.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The context may have enough total budget while the working set above the compaction floor does not fit.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-e85f5e291505bc36">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 What does the governor observe? It looks for new output or tool activity that passes a minimum new-content rule and resets its no-progress counter only on progress. Repeated identical summaries do not reset the counter. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b48f3542e696b57c">What does the governor observe?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It looks for new output or tool activity that passes a minimum new-content rule and resets its no-progress counter only on progress.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>Repeated identical summaries do not reset the counter.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-b48f3542e696b57c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 Why is a bounded stop not a capability result? It limits wasted requests and diagnoses a liveness condition. It does not show that an Agent solved the task or avoided all real harness failures. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3f05042497f74da4">Why is a bounded stop not a capability result?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It limits wasted requests and diagnoses a liveness condition.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not show that an Agent solved the task or avoided all real harness failures.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-3f05042497f74da4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 What does the local trace test execute? It executes a synthetic event stream and checks the bounded no-progress governor. Released harnesses, GPT-5-mini and real tool calls are outside the scope. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-944fad0aed69a951">What does the local trace test execute?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It executes a synthetic event stream and checks the bounded no-progress governor.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>Released harnesses, GPT-5-mini and real tool calls are outside the scope.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-944fad0aed69a951">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:creative-trace" data-paper-title="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation Agent Google DeepMind / King’s College London 2026-12-04 多人讨论中首次提及一个主意、第一次为它理由辩护、后来衍生的版本与最后决定可能属于不同说话者。CreativeTrace 在 246 场真实会议的 8,667 个 idea unit 上标注了提及、起源、谱系、评价和结局，并由标注确定性产生题目。参考答案留在外部评分器。 成本过高，不复现（审查 DONE）。固定种子诊断构造 12 个正确核心题、一个漏元素集合、一个解析失败路径和一个核心外题，核对核心分 12/14、解析失败率 1/15 与负 headroom。CPU L1：已解析答案的严格评分、核心族汇总及基线以上余量。成本过高，不复现（审查 DONE）。exact_match 接收调用方已经解析的标识、集合、路径或角色结构，core_summary 要求 12 个核心族均有输入并积累正确数与总数，headroom 保留低于基线的负值。ABSTAIN 为本地的类型化标记，模型原始文本解析、标签词表校验与语义判断留给外部协议。  Agent评测 长上下文与证据定位 Agent 评测与可靠性：如何知道真的做对了 首次命名和首次论证为什么分成两题？ 参与者可能先随口提到一个设想，另一人后来给出可实行理由；两种信用分别对应不同的 turn。 A 在第 4 轮提到可充电电池，B 在第 12 轮解释如何实现，两个答案可以是 4 与 12。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-creative-trace-61bf7450" class="ar-learning-paper-anchor"></span>

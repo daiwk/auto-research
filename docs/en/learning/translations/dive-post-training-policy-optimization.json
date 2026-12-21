@@ -110,6 +110,70 @@
       "fields": {
         "summary": "Initial edition: compares GRPO/Dr. GRPO/DAPO advantages and normalization, GSPO sequence ratios, and TIS/IcePop engine correction; 54 abstracts reviewed and six papers read closely."
       }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:apex-projection": {
+      "source_sha256": "25d1ca84d296c1d68d618d1048684d3a7be86fc64dff3559b7a51ac056e3b76a",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/23": {
+      "source_sha256": "4496c1fad6156cad6a0312f78db2a292aed488f1cc024da3e6e260c99a511dbe",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/post-training/policy-optimization/question/dec21-apex-projection": {
+      "source_sha256": "524e4e2056957d5d88b70830048e790cb1c063cdc87557e4f2b5aa87825aebf5",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-21/23": {
+      "source_sha256": "432185f89bee4503340a7d2769dea34c781f03a86e5792eb79a4c573ac17fca7",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:curse-corpus": {
+      "source_sha256": "d6246ac540cc266a747ea2127b234df67872e99d9fbfdd6bf6f71b54436bc722",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/24": {
+      "source_sha256": "c9ed4651604bfb0654afd0a5417b0eb09249cde9d8729f046e4b7b730895d50b",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/post-training/policy-optimization/question/dec21-curse-corpus": {
+      "source_sha256": "88b22fbe10dc119859936d7085cc147a47045e2edaf191c9fefc886b817cc0ff",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-21/24": {
+      "source_sha256": "6a646d01480968f3d9d3b9a5cbf723eaeca3789ba093df9f6b17fa0006a19e90",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
     }
   }
 }

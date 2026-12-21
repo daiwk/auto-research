@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-21-latest-and-official-release-papers",
+  "reviewed_on": "2026-12-21",
+  "base_commit": "167d7f7dce53230b18f6d589c1ba21da8106ead3",
+  "accepted_papers": [
+    "recommendation:agre-rank",
+    "post-training:apex-projection",
+    "foundation-models:rebasis-compression",
+    "agent-research:vam-memory-selection",
+    "agent-research:livelock-governor",
+    "post-training:curse-corpus"
+  ],
+  "review_only_papers": [
+    "agent-research:google-nmr",
+    "foundation-models:closed-book-thinking",
+    "foundation-models:contention-aware-kv"
+  ],
+  "groups": [
+    "google",
+    "meta",
+    "industry"
+  ],
+  "group_semantics": "Grouping for source and authorship review, separate from fixed affiliations.",
+  "review_watermark_unchanged": "2026-12-18",
+  "watermark_advanced": false,
+  "selected_scope_complete": true,
+  "all_sources_exhaustive": false,
+  "scope": "Six CPU L1 mechanisms and three high-cost source/cost reviews from the Dec17 arXiv publication day observed by the Dec18 announcement pages.",
+  "source_runs": [
+    50424385510,
+    50564117135,
+    50707188613
+  ]
+}

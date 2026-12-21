@@ -111,6 +111,38 @@
       "fields": {
         "summary": "Initial version: compared ROCS, Rec-Distill, Effective Training Time, FORTE, and Self-Evolving RecSys. Added analysis and questions on the stages where costs occur and the dependencies that must remain consistent for sharing or deletion."
       }
+    },
+    "dive/recommendation/research-serving-loop/comparison/recommendation:agre-rank": {
+      "source_sha256": "30ea4bf82b8f5fac5e8b90e99d8a50d92304d8c82b9d28b84486ac96d471feea",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/recommendation/research-serving-loop/analysis/9": {
+      "source_sha256": "1de07b96ea259a94b9011d0022e768d8919501849c6493b65ffa46f5fdabc249",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/recommendation/research-serving-loop/question/dec21-agre-rank": {
+      "source_sha256": "188e6ee6c9b92f7cb0c459d0d018be28b9338e4f32d9c888412f74eaecd28eb2",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/recommendation/research-serving-loop/update/2026-12-21/8": {
+      "source_sha256": "015ca0b6145b19bb2babdd398307a0ace81a8e883e560fef2c07b2840f448df7",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
     }
   }
 }

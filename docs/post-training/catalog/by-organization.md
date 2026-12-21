@@ -235,6 +235,10 @@
 
 - 2026-10-08 · 一作：Hexuan Deng · [GRPODropout: Less is More for Online Reinforcement Learning Rollouts](../2610.11854-grpo-dropout/README.md)（`grpo-dropout`）：从同一 prompt 的 GRPO 响应组中筛除部分高概率、正优势响应，并用旧策略概率重新中心化保留响应的优势。不是随机 dropout，也不改变生成预算。
 
+## Hong Kong University of Science and Technology (Guangzhou)
+
+- 2026-12-17 · 一作：Junbin Qiu · [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../2612.28864-apex-projection/README.md)（`apex-projection`）：APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。
+
 ## Huawei Noah’s Ark Lab
 
 - 2026-09-29 · 一作：Matthieu Zimmer · [The Weakest Link: Distilling LLM Reasoning with Worst-Case Constrained Reinforcement Learning](../2610.00332-weakest-link/README.md)（`weakest-link`）：把教师对学生采样 token 的负对数概率当作成本，约束每个生成前缀的平均成本。一旦某个前缀越界，后续进入吸收惩罚状态，防止“先生成坏推理、再靠容易 token 拉低平均成本”；同时把即时奖励的全词表期望精确求导，降低只采样当前动作的方差。
@@ -347,6 +351,10 @@
 ## Meituan
 
 - 2026-02-05 · 一作：Fanfan Liu · [LUSPO](../2602.05261-luspo/README.md)（`luspo`）：论文从目标函数分解解释不同 RLVR 算法为何产生不同的响应长度轨迹，并指出 GSPO 的 sequence ratio 仍含长度偏置。LUSPO 对 sequence log-probability 作长度无偏归一化，避免训练中的长度坍塌。
+
+## Meta
+
+- 2026-12-17 · 一作：Subrata Ashe · [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../2612.29403-curse-corpus/README.md)（`curse-corpus`）：A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。
 
 ## Meta AI
 

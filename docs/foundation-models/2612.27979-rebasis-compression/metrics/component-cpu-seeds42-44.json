@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "method": "rebasis-compression",
+  "manifest_ref": "foundation-models:rebasis-compression",
+  "dataset": {
+    "id": "synthetic:dec21-rebasis-compression-component-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:c32efafcf7660600643a07e3d5ac5a5b76f12905c6a8e3df0ae824486eebc8c9",
+    "public_capability_benchmark": false,
+    "source": "Seeded deterministic mechanism controls; no pretrained output or public capability measurement"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluation_tier": "l1_mechanism",
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "rank_preserved": true,
+        "orthonormal_basis": true,
+        "read_before_truncation": true,
+        "nonnegative_truncation": true
+      },
+      "metrics": {
+        "rank": 2.0,
+        "truncation_error": 1.0989488146472518e-16
+      }
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "rank_preserved": true,
+        "orthonormal_basis": true,
+        "read_before_truncation": true,
+        "nonnegative_truncation": true
+      },
+      "metrics": {
+        "rank": 2.0,
+        "truncation_error": 1.0989488146472518e-16
+      }
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "rank_preserved": true,
+        "orthonormal_basis": true,
+        "read_before_truncation": true,
+        "nonnegative_truncation": true
+      },
+      "metrics": {
+        "rank": 2.0,
+        "truncation_error": 1.0989488146472518e-16
+      }
+    }
+  ],
+  "metrics": {
+    "rank": 2.0,
+    "truncation_error": 1.0989488146472518e-16
+  },
+  "fixture_demo": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Mechanism controls only; not a complete model, agent, public benchmark or production comparison"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "219061287c8518325114e9c4fe9e23f34d0613c4",
+    "accelerator": "CPU",
+    "artifact_path": "docs/foundation-models/2612.27979-rebasis-compression/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec21_latest_components.py": "22335943a256de89c34c881db33ffbf4fe72aaceb640c49f62bd713bcaecaa01",
+      "docs/research-audits/dec21-latest/preflight.json": "0a6c54059e46307f1b731e6c5728acbdf9fce5186df3ff146624bd80a42ba06e",
+      "src/auto_research/reproductions/agre_rank.py": "c5641b7247df99214fbc6db4fcfa0d26c999765c7bfc3e9e5717c913c05c94b8",
+      "src/auto_research/post_training/apex_projection.py": "22f6c55242bc5152a0c167068e502e2aa1337aa2bfcff1f2f7c1991479e64937",
+      "src/auto_research/foundation_models/rebasis_compression.py": "3a9d5caedee9c39e378c90e10d3f61c6faa1336735b5af01665414538f57a3bb",
+      "src/auto_research/agent_research/vam_memory_selection.py": "d4093ba1d22d363d749bbf17c4ebf38cff97faf58514e2dbddf168e82b2fbca9",
+      "src/auto_research/agent_research/livelock_governor.py": "223fdc2951a532e19187ca00309cd7a9ac955b77667096c38a3c54238bd3eb6c",
+      "src/auto_research/post_training/curse_corpus_audit.py": "c60f552fee1630cbb3ee5025b6f4d18eca7eb095f20f3be2ca6afec8e5011036"
+    },
+    "raw_runner_artifact_sha256": "89ba5b06e4741edc1f4845ade31e5deec16190c57766af345175cacdfdcd64ae",
+    "dataset_fingerprint": "not recorded in historical artifact"
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "recommendation:agre-rank": {
+      "questions": [
+        {
+          "id": "agre-rank-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What makes a consensus anchor safer than a single retriever top result?",
+          "answer": "The anchor must exceed the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion.",
+          "example": "A document ranked high by dense retrieval but low by sparse retrieval is not an anchor in the diagnostic."
+        },
+        {
+          "id": "agre-rank-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why does the expanded query retain the original query vector?",
+          "answer": "The centroid captures verified anchors, while alpha preserves the original intent and limits drift.",
+          "example": "alpha=0.65 gives the original query more weight than the anchor centroid."
+        },
+        {
+          "id": "agre-rank-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "How does geometric gating change the cascade cost?",
+          "answer": "Candidates that diverge from the original query direction are blocked before the expensive cross-encoder stage.",
+          "example": "The CPU implementation checks the gate but does not run a cross-encoder or TREC."
+        },
+        {
+          "id": "agre-rank-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the local AgreRank diagnostic prove?",
+          "answer": "It proves deterministic percentile, anchor, centroid and gating controls on fixed vectors only.",
+          "example": "It provides no retrieval quality or production claim."
+        }
+      ]
+    },
+    "post-training:apex-projection": {
+      "questions": [
+        {
+          "id": "apex-projection-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does a verifier label contribute to APEX?",
+          "answer": "A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection.",
+          "example": "For reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass."
+        },
+        {
+          "id": "apex-projection-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why is the normalizer prompt-level?",
+          "answer": "The sampled normalizer summarizes the logged response group and leaves within-prompt reference-relative ratios intact.",
+          "example": "It is computed once from the group, not independently for every response."
+        },
+        {
+          "id": "apex-projection-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "How is APEX different from rejection sampling?",
+          "answer": "APEX fits a KL-coordinate density-ratio objective and uses both correct and incorrect labels, rather than only keeping correct samples.",
+          "example": "The local code computes the coordinate, not SFT or RL."
+        },
+        {
+          "id": "apex-projection-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What is the local fidelity boundary?",
+          "answer": "The CPU code checks projection and logistic loss with explicit probabilities.",
+          "example": "It does not train a language model or measure GSM8K/Search-R1 accuracy."
+        }
+      ]
+    },
+    "foundation-models:rebasis-compression": {
+      "questions": [
+        {
+          "id": "rebasis-compression-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why can one new write add at most one basis direction?",
+          "answer": "The recurrent update is a decayed old state plus a rank-one write. The new span therefore grows by at most one direction.",
+          "example": "The expanded basis has r+1 columns before truncation."
+        },
+        {
+          "id": "rebasis-compression-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why read before truncating?",
+          "answer": "The paper computes the current token output from the expanded state before discarding the least-energy direction.",
+          "example": "Reading after truncation would lose the new write before the current token sees it."
+        },
+        {
+          "id": "rebasis-compression-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What distinguishes ReBasis from a fixed basis?",
+          "answer": "ReBasis adapts the basis every token instead of refreshing a prompt-end or offline basis periodically.",
+          "example": "The local code does not benchmark fixed bases."
+        },
+        {
+          "id": "rebasis-compression-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the CPU mechanism test omit?",
+          "answer": "It tests factorized state updates and small Gram truncation.",
+          "example": "It does not run a hybrid LLM, fused kernel or GPU latency experiment."
+        }
+      ]
+    },
+    "agent-research:vam-memory-selection": {
+      "questions": [
+        {
+          "id": "vam-memory-selection-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "How does VAM define memory value?",
+          "answer": "It is the mean trajectory outcome when a memory is present minus the mean when it is absent.",
+          "example": "A memory can score high because its logged presence is associated with better outcomes, subject to the paper’s trajectory assumptions."
+        },
+        {
+          "id": "vam-memory-selection-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why can VAM avoid a learned selector?",
+          "answer": "The value estimate reuses logged execution outcomes and ranks the memory units directly.",
+          "example": "No generated memory or selector call is needed in the local mechanism."
+        },
+        {
+          "id": "vam-memory-selection-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why is presence–absence not automatically causal?",
+          "answer": "A logged association can be confounded by which trajectories used a memory.",
+          "example": "The paper’s intervention and evidence conditions are separate from the CPU estimator."
+        },
+        {
+          "id": "vam-memory-selection-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Can the Agent see the held-out answer in this diagnostic?",
+          "answer": "No. The local input is an explicit presence matrix and outcome vector.",
+          "example": "The diagnostic never reads gold plans or calls a model."
+        }
+      ]
+    },
+    "agent-research:livelock-governor": {
+      "questions": [
+        {
+          "id": "livelock-governor-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What makes a compaction cycle a self-induced livelock?",
+          "answer": "The harness repeatedly discards information needed by the next step, and the cooperative model keeps requesting the missing information.",
+          "example": "The context may have enough total budget while the working set above the compaction floor does not fit."
+        },
+        {
+          "id": "livelock-governor-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the governor observe?",
+          "answer": "It looks for new output or tool activity that passes a minimum new-content rule and resets its no-progress counter only on progress.",
+          "example": "Repeated identical summaries do not reset the counter."
+        },
+        {
+          "id": "livelock-governor-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why is a bounded stop not a capability result?",
+          "answer": "It limits wasted requests and diagnoses a liveness condition.",
+          "example": "It does not show that an Agent solved the task or avoided all real harness failures."
+        },
+        {
+          "id": "livelock-governor-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the local trace test execute?",
+          "answer": "It executes a synthetic event stream and checks the bounded no-progress governor.",
+          "example": "Released harnesses, GPT-5-mini and real tool calls are outside the scope."
+        }
+      ]
+    },
+    "post-training:curse-corpus": {
+      "questions": [
+        {
+          "id": "curse-corpus-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What shortcut does pooled AUROC allow under absorbing labels?",
+          "answer": "Corpus identity and step position can predict labels without reading reasoning text.",
+          "example": "A position-only score can appear strong when most pairs compare different positions or corpora."
+        },
+        {
+          "id": "curse-corpus-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does A_hazard restrict?",
+          "answer": "It compares a first error only with correct steps from the same corpus, position and solution length.",
+          "example": "A shortcut that uses only those strata scores 0.5 by construction."
+        },
+        {
+          "id": "curse-corpus-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why should pooled and hazard metrics both be reported?",
+          "answer": "Pooled AUROC exposes aggregate behavior while A_hazard tests whether the verifier distinguishes the first error under controlled strata.",
+          "example": "They answer different estimands and should not be merged into one number."
+        },
+        {
+          "id": "curse-corpus-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the local control demonstrate?",
+          "answer": "A synthetic position/corpus shortcut has pooled AUROC .75 but hazard AUROC .5.",
+          "example": "It does not train a verifier or reproduce the paper’s 31B model comparison."
+        }
+      ]
+    },
+    "agent-research:google-nmr": {
+      "questions": [
+        {
+          "id": "google-nmr-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What closes the chemistry agent loop?",
+          "answer": "A candidate structure is forward-simulated and compared with experimental NMR evidence before the agent accepts it.",
+          "example": "The verifier is a chemistry computation, not a free-form self-critique."
+        },
+        {
+          "id": "google-nmr-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why is this review-only?",
+          "answer": "The paper uses Gemini, chemistry simulators and experimental compound evaluation beyond the low-cost local budget.",
+          "example": "No local API call or chemistry model was run."
+        },
+        {
+          "id": "google-nmr-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What is the important boundary?",
+          "answer": "A forward simulator can validate a candidate spectrum, but it does not make the local repository a chemistry-capable Agent.",
+          "example": "The review records the source and cost only."
+        },
+        {
+          "id": "google-nmr-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Was a local operator added?",
+          "answer": "No. The entry is review-only and has no adapter or execution artifact.",
+          "example": "It is excluded from automatic implementation and retry queues."
+        }
+      ]
+    },
+    "foundation-models:closed-book-thinking": {
+      "questions": [
+        {
+          "id": "closed-book-thinking-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What changes after the note-taking boundary?",
+          "answer": "The document’s KV blocks are hidden and later reasoning reads the recorded notes instead of rereading the document.",
+          "example": "The protocol changes visibility and KV cost, not just reply length."
+        },
+        {
+          "id": "closed-book-thinking-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why is it high cost?",
+          "answer": "The paper trains 27B/31B models with SFT and RL and evaluates KV-read kernels.",
+          "example": "That exceeds the local bounded CPU mechanism scope."
+        },
+        {
+          "id": "closed-book-thinking-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What is not a local result?",
+          "answer": "The reported 0.14–0.42 decode-time ratios are paper results, not local measurements.",
+          "example": "No model or KV kernel was run here."
+        },
+        {
+          "id": "closed-book-thinking-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "How is the paper represented in this batch?",
+          "answer": "As a fixed source and cost review with no implementation.",
+          "example": "It is review DONE and not an automatic retry."
+        }
+      ]
+    },
+    "foundation-models:contention-aware-kv": {
+      "questions": [
+        {
+          "id": "contention-aware-kv-0",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the quality-cost function gate?",
+          "answer": "It chooses among KV compression policies while refusing compression when predicted quality loss is too high.",
+          "example": "The decision is conditioned on co-runner contention and quality estimates."
+        },
+        {
+          "id": "contention-aware-kv-1",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Why is mobile runtime integration material?",
+          "answer": "The paper measures Galaxy S25 co-runners, IPC and GPU contention, which a CPU tensor fixture cannot represent.",
+          "example": "A local scalar policy would not preserve the paper’s deployment mechanism."
+        },
+        {
+          "id": "contention-aware-kv-2",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "What does the cost close?",
+          "answer": "It closes the full on-device runtime experiment under the one-card/Mac budget.",
+          "example": "It does not claim that the method is ineffective."
+        },
+        {
+          "id": "contention-aware-kv-3",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-21",
+          "question": "Was GPU validation required?",
+          "answer": "No local CUDA path was advertised or run; the paper remains review-only.",
+          "example": "The source, cost witness and exception are recorded."
+        }
+      ]
+    }
+  }
+}

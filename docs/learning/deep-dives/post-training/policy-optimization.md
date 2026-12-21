@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-12-18 · 76 篇主题资料 / 28 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-21 · 78 篇主题资料 / 30 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -53,6 +53,8 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../../post-training/2612.10086-self-training-efficiency/README.md) · [原始来源](https://arxiv.org/abs/2612.10086v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、同主题比较与边界 | 静态库以 A 半推断难度、B 半估计奖励方差每生成 token，识别题数与 token 成本口径差异。 | DAPO 训练时动态剔除零方差组并按保留 token 求损失。分半估计在生成后衡量生成成本，读数不能替代训练更新。 |
 | [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](../../../post-training/2611.39202-cfa-anchors/README.md) · [原始来源](https://arxiv.org/abs/2611.39202v1)<br>章节：同主题比较与边界 | Commitment tuning 重塑低成功率推理样本的训练梯度；CFA 通过另一组固定锚点约束 RL 对未训练能力的漂移。 | 两个项可单独计算，不能混作同一效应。 |
 | [Selective Transfer of RL Updates for Visual Reasoning](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [原始来源](https://arxiv.org/abs/2610.08659v1)<br>章节：同主题比较与边界 | Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。 | 无需 recipient 梯度训练。 |
+| [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../../../post-training/2612.28864-apex-projection/README.md) · [原始来源](https://arxiv.org/abs/2612.28864v1)<br>章节：背景与主要改动、本地复现 | APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../../../post-training/2612.29403-curse-corpus/README.md) · [原始来源](https://arxiv.org/abs/2612.29403v1)<br>章节：背景与主要改动、本地复现 | Curse of Corpus: Do Models Reason Beyond Counting and Composition? adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 
 </div>
 
@@ -195,6 +197,18 @@ CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监�
 前者从训练梯度和奖励分组解释更新；此法使用固定端点矩阵。 不迁移初始化位移，仅加 RL 来源选定的增量。 两路 β 相同，结果之差应为 αΓ。
 
 对照来源：[selective-rl-transfer](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
+
+### APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR in this batch
+
+Verifier labels define a reference-supported accuracy projection. APEX uses the KL reward-policy coordinate and a prompt-level normalizer to estimate the density-ratio target. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[apex-projection](../../../post-training/2612.28864-apex-projection/README.md) · [rcea](../../../post-training/2611.09448-rcea/README.md)
+
+### Curse of Corpus: Do Models Reason Beyond Counting and Composition? in this batch
+
+A_hazard restricts first-error comparisons to the same corpus, position and solution length so corpus and position shortcuts score 0.5. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[curse-corpus](../../../post-training/2612.29403-curse-corpus/README.md) · [rcea](../../../post-training/2611.09448-rcea/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -440,9 +454,37 @@ CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监�
 
     对照来源：[selective-rl-transfer](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [trait-selection-decomposition](../../../post-training/2612.04323-trait-selection-decomposition/README.md)
 
+### What should be checked before transferring apex-projection into a production or capability claim? {#cross-dec21-apex-projection}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[apex-projection](../../../post-training/2612.28864-apex-projection/README.md) · [rcea](../../../post-training/2611.09448-rcea/README.md)
+
+### What should be checked before transferring curse-corpus into a production or capability claim? {#cross-dec21-curse-corpus}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[curse-corpus](../../../post-training/2612.29403-curse-corpus/README.md) · [rcea](../../../post-training/2611.09448-rcea/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-21** · Added Curse of Corpus: Do Models Reason Beyond Counting and Composition? with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[curse-corpus](../../../post-training/2612.29403-curse-corpus/README.md)
+
+**2026-12-21** · Added APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[apex-projection](../../../post-training/2612.28864-apex-projection/README.md)
 
 **2026-12-18** · Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。
 
@@ -536,7 +578,7 @@ CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监�
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 76 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 78 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -616,6 +658,8 @@ CFA 是独立 retention 正则项；commitment tuning 改已训练任务的监�
 - [Sample-Efficient Self-Training and Self-Play for Large Language Models](../../../post-training/2612.10086-self-training-efficiency/README.md)
 - [CFA: Mitigating Forgetting in RL Post-Training with Content-Free Anchors](../../../post-training/2611.39202-cfa-anchors/README.md)
 - [Selective Transfer of RL Updates for Visual Reasoning](../../../post-training/2610.08659-selective-rl-transfer/README.md)
+- [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../../../post-training/2612.28864-apex-projection/README.md)
+- [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../../../post-training/2612.29403-curse-corpus/README.md)
 
 </details>
 

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2026-12-17",
+    "end": "2026-12-21"
+  },
+  "records": [
+    {
+      "arxiv_id": "2612.27849",
+      "fixed_version": "2612.27849v1",
+      "source_url": "https://arxiv.org/pdf/2612.27849v1",
+      "sha256": "ef3c7331edc60a85d37ba6622db69fec4ea1cb008dbbdd68f0ea5fdab74b4c5c",
+      "bytes": 1270906,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.28864",
+      "fixed_version": "2612.28864v1",
+      "source_url": "https://arxiv.org/pdf/2612.28864v1",
+      "sha256": "a3a612b686bcd0242117c5e734a51bc98e5feae8f323a099f27ec3a5a595b437",
+      "bytes": 835610,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.27979",
+      "fixed_version": "2612.27979v1",
+      "source_url": "https://arxiv.org/pdf/2612.27979v1",
+      "sha256": "2dcdec365932f02917ec3613348409361d39fe8fcff3a91f8b5ad37f1cf91c95",
+      "bytes": 544063,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.29081",
+      "fixed_version": "2612.29081v1",
+      "source_url": "https://arxiv.org/pdf/2612.29081v1",
+      "sha256": "42e6413137645bffa53b809c1e6febfc09fb4e2e1de9aef324d4154b64b90eb8",
+      "bytes": 3302094,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.29384",
+      "fixed_version": "2612.29384v1",
+      "source_url": "https://arxiv.org/pdf/2612.29384v1",
+      "sha256": "e2001b068aace46bb116a56d08b5f016a00b910e7264877de51f765f3d35325f",
+      "bytes": 847220,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.29403",
+      "fixed_version": "2612.29403v1",
+      "source_url": "https://arxiv.org/pdf/2612.29403v1",
+      "sha256": "c2d0dbe740dd361782e1c915f94e0dac22d2cd30d116cbdb599f571e59708a29",
+      "bytes": 384184,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.28288",
+      "fixed_version": "2612.28288v1",
+      "source_url": "https://arxiv.org/pdf/2612.28288v1",
+      "sha256": "e8269d3d9bb8ad845c86e1da926d32f0367915b0d09e879940e1521c32d88482",
+      "bytes": 6030199,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.28085",
+      "fixed_version": "2612.28085v1",
+      "source_url": "https://arxiv.org/pdf/2612.28085v1",
+      "sha256": "c7e75d9f15391bd6e3f9cb420e0ed95fd6d3a940a65faabae62087adfc6df15a",
+      "bytes": 1638692,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    },
+    {
+      "arxiv_id": "2612.27983",
+      "fixed_version": "2612.27983v1",
+      "source_url": "https://arxiv.org/pdf/2612.27983v1",
+      "sha256": "7873738bc57c8f7d5a4a115981a5ed7f8a428f9af402e7d5551d3fe80581b8be",
+      "bytes": 2014889,
+      "retrieved": "2026-12-21",
+      "source_kind": "arxiv_pdf",
+      "read_scope": "abstract, method, experiment/cost sections and fixed figure/table page"
+    }
+  ]
+}

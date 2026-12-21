@@ -7,7 +7,7 @@ hide:
 
 # 评测追问四件事：完成了、稳健吗、靠什么、花多少
 
-[Agent](../index.md) · 更新 2026-12-18 · 65 篇主题资料 / 29 篇重点对照
+[Agent](../index.md) · 更新 2026-12-21 · 67 篇主题资料 / 31 篇重点对照
 
 GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy Bench检查用户模拟是否偷省信息获取；AlphaDiana完整记录失败与重试，HDA拆解harness涨分来源，选择性评测则约束自动裁判的错误区域。高分只有在这些协议讲清后才有可解释性。
 
@@ -54,6 +54,8 @@ GAIA测最终任务回答，AgentPerturb检查单目标输入扰动，User Proxy
 | [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../../../agent-research/2610.08106-dric-control/README.md) · [原始来源](https://arxiv.org/abs/2610.08106v1)<br>章节：同主题比较与边界 | Scientific Dataset Curation 保存来源字段 provenance 与 schema；DRIC 额外约束反复修复时 assessment version 和失败集的变更。 | 修改 question 前先检查约束版本。 |
 | [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../../../agent-research/2611.12386-shibboleth-metrics/README.md) · [原始来源](https://arxiv.org/abs/2611.12386v1)<br>章节：同主题比较与边界 | CrossIRT 用已有 benchmark 分列结果研究模型结果信号的可迁移性；Shibboleth 的被动评分对象是外部匿名配置观测。 | 两者均需隔离用于学习的观测和评价。 |
 | [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [原始来源](https://arxiv.org/abs/2611.12521v1)<br>章节：同主题比较与边界 | CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。 | 不能用前者分数解释单题特征。 |
+| [Self-Induced Livelock in LLM Agent Harnesses](../../../agent-research/2612.29384-livelock-governor/README.md) · [原始来源](https://arxiv.org/abs/2612.29384v1)<br>章节：背景与主要改动、本地复现 | Self-Induced Livelock in LLM Agent Harnesses adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../../../agent-research/2612.28288-google-nmr/README.md) · [原始来源](https://arxiv.org/abs/2612.28288v1)<br>章节：背景与主要改动、本地复现 | Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 
 </div>
 
@@ -208,6 +210,18 @@ CrossIRT 读模型 benchmark 测量；此处读外部匿名类别统计。 归�
 CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 端点加权约束仍可能不足以识别所有特征，不能任意选一个归因。 三个特征只有空/全和一个 singleton 时应报不足。
 
 对照来源：[s1-logit-shap](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
+
+### Self-Induced Livelock in LLM Agent Harnesses in this batch
+
+The liveness governor detects repeated compaction without measurable progress and bounds forwarding epochs instead of relying on the model to escape the cycle. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[livelock-governor](../../../agent-research/2612.29384-livelock-governor/README.md) · [physical-engineering-exam](../../../agent-research/2610.30537-physical-engineering-exam/README.md)
+
+### Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data in this batch
+
+Google-authored chemistry agent with a forward-simulation verifier and adaptive NMR search loop. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[google-nmr](../../../agent-research/2612.28288-google-nmr/README.md) · [physical-engineering-exam](../../../agent-research/2610.30537-physical-engineering-exam/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -473,9 +487,37 @@ CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 �
 
     对照来源：[s1-logit-shap](../../../agent-research/2611.12521-s1-logit-shap/README.md) · [crossirt](../../../agent-research/2612.04148-crossirt/README.md)
 
+### What should be checked before transferring livelock-governor into a production or capability claim? {#cross-dec21-livelock-governor}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[livelock-governor](../../../agent-research/2612.29384-livelock-governor/README.md) · [physical-engineering-exam](../../../agent-research/2610.30537-physical-engineering-exam/README.md)
+
+### What should be checked before transferring google-nmr into a production or capability claim? {#cross-dec21-google-nmr}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[google-nmr](../../../agent-research/2612.28288-google-nmr/README.md) · [physical-engineering-exam](../../../agent-research/2610.30537-physical-engineering-exam/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-21** · Added Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[google-nmr](../../../agent-research/2612.28288-google-nmr/README.md)
+
+**2026-12-21** · Added Self-Induced Livelock in LLM Agent Harnesses with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[livelock-governor](../../../agent-research/2612.29384-livelock-governor/README.md)
 
 **2026-12-18** · CrossIRT 从外部模型榜单结果估计可迁移测量关系；S1-SHAP 从固定单题 coalition 输出估计局部特征归因。
 
@@ -573,7 +615,7 @@ CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 �
 
 覆盖 43 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 65 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 67 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -642,6 +684,8 @@ CrossIRT 读多模型 benchmark 表；S1-SHAP 读固定决策的 coalition。 �
 - [DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications](../../../agent-research/2610.08106-dric-control/README.md)
 - [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](../../../agent-research/2611.12386-shibboleth-metrics/README.md)
 - [Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models](../../../agent-research/2611.12521-s1-logit-shap/README.md)
+- [Self-Induced Livelock in LLM Agent Harnesses](../../../agent-research/2612.29384-livelock-governor/README.md)
+- [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../../../agent-research/2612.28288-google-nmr/README.md)
 
 </details>
 

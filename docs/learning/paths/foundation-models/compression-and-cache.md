@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩：权重、KV 缓存与服务带宽
 
-[基础模型](index.md) / 188 个问题 · 47 篇论文
+[基础模型](index.md) / 200 个问题 · 50 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,168 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">188 个问题 · 47 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">200 个问题 · 50 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 What changes after the note-taking boundary? The document’s KV blocks are hidden and later reasoning reads the recorded notes instead of rereading the document. The protocol changes visibility and KV cost, not just reply length. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-closed-book-thinking-c0bc600d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8ea4b7797090e8d1">What changes after the note-taking boundary?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The document’s KV blocks are hidden and later reasoning reads the recorded notes instead of rereading the document.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The protocol changes visibility and KV cost, not just reply length.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-8ea4b7797090e8d1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why is it high cost? The paper trains 27B/31B models with SFT and RL and evaluates KV-read kernels. That exceeds the local bounded CPU mechanism scope. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3d891861568e4e39">Why is it high cost?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper trains 27B/31B models with SFT and RL and evaluates KV-read kernels.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>That exceeds the local bounded CPU mechanism scope.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-3d891861568e4e39">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 What is not a local result? The reported 0.14–0.42 decode-time ratios are paper results, not local measurements. No model or KV kernel was run here. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-bf50c242e6886a2f">What is not a local result?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The reported 0.14–0.42 decode-time ratios are paper results, not local measurements.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>No model or KV kernel was run here.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-bf50c242e6886a2f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 How is the paper represented in this batch? As a fixed source and cost review with no implementation. It is review DONE and not an automatic retry. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ce9feb8676263cff">How is the paper represented in this batch?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>As a fixed source and cost review with no implementation.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It is review DONE and not an automatic retry.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-ce9feb8676263cff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 What does the quality-cost function gate? It chooses among KV compression policies while refusing compression when predicted quality loss is too high. The decision is conditioned on co-runner contention and quality estimates. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-contention-aware-kv-4774cecf" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8d4d4cbe5d7e920a">What does the quality-cost function gate?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It chooses among KV compression policies while refusing compression when predicted quality loss is too high.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The decision is conditioned on co-runner contention and quality estimates.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-8d4d4cbe5d7e920a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why is mobile runtime integration material? The paper measures Galaxy S25 co-runners, IPC and GPU contention, which a CPU tensor fixture cannot represent. A local scalar policy would not preserve the paper’s deployment mechanism. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c1b00c4518cf54db">Why is mobile runtime integration material?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper measures Galaxy S25 co-runners, IPC and GPU contention, which a CPU tensor fixture cannot represent.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A local scalar policy would not preserve the paper’s deployment mechanism.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-c1b00c4518cf54db">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 What does the cost close? It closes the full on-device runtime experiment under the one-card/Mac budget. It does not claim that the method is ineffective. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-063ccec86c19b9dc">What does the cost close?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It closes the full on-device runtime experiment under the one-card/Mac budget.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not claim that the method is ineffective.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-063ccec86c19b9dc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 Was GPU validation required? No local CUDA path was advertised or run; the paper remains review-only. The source, cost witness and exception are recorded. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9885135e7ff2636e">Was GPU validation required?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>No local CUDA path was advertised or run; the paper remains review-only.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The source, cost witness and exception are recorded.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-9885135e7ff2636e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why can one new write add at most one basis direction? The recurrent update is a decayed old state plus a rank-one write. The new span therefore grows by at most one direction. The expanded basis has r+1 columns before truncation. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-rebasis-compression-791e5fdd" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a9ed6a5ff8ac0426">Why can one new write add at most one basis direction?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The recurrent update is a decayed old state plus a rank-one write. The new span therefore grows by at most one direction.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The expanded basis has r+1 columns before truncation.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-a9ed6a5ff8ac0426">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why read before truncating? The paper computes the current token output from the expanded state before discarding the least-energy direction. Reading after truncation would lose the new write before the current token sees it. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1f5ffe92f8e47322">Why read before truncating?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper computes the current token output from the expanded state before discarding the least-energy direction.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>Reading after truncation would lose the new write before the current token sees it.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-1f5ffe92f8e47322">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 What distinguishes ReBasis from a fixed basis? ReBasis adapts the basis every token instead of refreshing a prompt-end or offline basis periodically. The local code does not benchmark fixed bases. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-183b7101eb62ce87">What distinguishes ReBasis from a fixed basis?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ReBasis adapts the basis every token instead of refreshing a prompt-end or offline basis periodically.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The local code does not benchmark fixed bases.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-183b7101eb62ce87">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 What does the CPU mechanism test omit? It tests factorized state updates and small Gram truncation. It does not run a hybrid LLM, fused kernel or GPU latency experiment. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a16df6d520718811">What does the CPU mechanism test omit?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It tests factorized state updates and small Gram truncation.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not run a hybrid LLM, fused kernel or GPU latency experiment.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-a16df6d520718811">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:fisher-allocation" data-paper-title="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models 基础模型 University of Twente 2026-11-26 同一个低秩、稀疏或量化压缩器可以给不同层不同预算。本文用校准损失的逐样本梯度平方估计经验Fisher；DIFW_Fair按FI份额闭式分配，DTFMW根据Fisher加权谱的保留收益分配rank。压缩primitive和分配器必须区分。二阶损失解释依赖局部极小、Fisher/Hessian、块对角与输入侧近似，不是任意激进压缩保证。 成本过高，不复现（审查 DONE）。复现级别：CPU L1 数值机制诊断。复现级别：CPU L1 数值机制诊断。实现FI统计和分配，不加载或压缩LLM，不提供PPL/速度改善证据。observed_fisher读取显式逐样本梯度；difw_ratios分Fair/Total；weighted_spectrum执行输入侧加权SVD；dtfmw实现附录A Algorithm 1。只接给定数值，不包含校准语料、LLM反传、SVD-LLM/Wanda/GPTQ或block-level自适应曲线。外部FI若来自test调参会污染评测，本地fixture不提供这样做的许可。  层间压缩预算 Fisher信息 低秩分配 量化与稀疏 基础模型 推理压缩：权重、KV 缓存与服务带宽 Fisher分配器改变的是量化器本身吗？ 不是。它决定各层分到多少rank、密度或bit预算，底层压缩primitive仍可保持不变；只有固定同一primitive和匹配总大小，才能把质量差异归因于分配。 教学例：同一SVD压缩器给第一层rank2、第二层rank4，与每层都rank3，是预算安排变化，不是换了新的SVD。 2026-11-30">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
 <span id="paper-foundation-models-fisher-allocation-915cdee5" class="ar-learning-paper-anchor"></span>

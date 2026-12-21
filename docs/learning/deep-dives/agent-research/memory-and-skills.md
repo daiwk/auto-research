@@ -7,7 +7,7 @@ hide:
 
 # 经验进入长期系统前，要解决存取、价值与准入
 
-[Agent](../index.md) · 更新 2026-12-18 · 71 篇主题资料 / 22 篇重点对照
+[Agent](../index.md) · 更新 2026-12-21 · 72 篇主题资料 / 23 篇重点对照
 
 MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，CMP 管效用如何识别；Voyager 把成功程序变技能，VaG 管技能进入库的风险，SkillRise 用后续任务检验整理价值。存得下、相关、合法和能帮助未来，是四个不同问题。 EMMA再把结构化记忆分配给controller、agent与skill，按失败scope限制单次编辑及下一次实际使用义务。
 
@@ -47,6 +47,7 @@ MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，C
 | [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../../../post-training/2611.41420-suffice/README.md) · [原始来源](https://arxiv.org/abs/2611.41420v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 延迟应用summary，在原历史采三步参考后缀，再于压缩历史仅评分同样动作；按动作token均值再平均的loglikelihood差奖励summary，分组归一化并分离outcome与budget。 | 不是。AutoCompact的judge直接纠正decision/summary/nextaction后学习；SuffiCE不依赖该judge，以延迟自策略后缀评分给summary局部奖励。显式纠错与相对likelihood提供不同监督，不能互换能力结论。 |
 | [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../../../agent-research/2611.12412-shared-memory-world/README.md) · [原始来源](https://arxiv.org/abs/2611.12412v1)<br>章节：同主题比较与边界 | MemFolder 研究记忆检索和折叠的证据保真；共享 store 实验研究不同 Agent 可见性改变时的交互结果。二者不能用同一准确率解释。 | 一个高记忆命中不保证两 Agent 协同成功。 |
 | [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../../../agent-research/2612.25352-frame-cache-replay/README.md) · [原始来源](https://arxiv.org/abs/2612.25352v1)<br>章节：同主题比较与边界 | Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。 | 逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。 |
+| [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../../../agent-research/2612.29081-vam-memory-selection/README.md) · [原始来源](https://arxiv.org/abs/2612.29081v1)<br>章节：背景与主要改动、本地复现 | From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 
 </div>
 
@@ -159,6 +160,12 @@ SuffiCE的延迟应用让参考后缀来自原历史，再用压缩历史评分�
 AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。 使用新 effort 即使字节相同也必须重新写入。
 
 对照来源：[frame-cache-replay](../../../agent-research/2612.25352-frame-cache-replay/README.md) · [cache-engineering](../../../agent-research/2610.28577-cache-engineering/README.md)
+
+### From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents in this batch
+
+VAM estimates memory value as the outcome difference between trajectories containing a memory and trajectories without it, then selects top-K without a learned selector. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[vam-memory-selection](../../../agent-research/2612.29081-vam-memory-selection/README.md) · [cache-engineering](../../../agent-research/2610.28577-cache-engineering/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -354,9 +361,23 @@ AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 �
 
     对照来源：[frame-cache-replay](../../../agent-research/2612.25352-frame-cache-replay/README.md) · [cache-engineering](../../../agent-research/2610.28577-cache-engineering/README.md)
 
+### What should be checked before transferring vam-memory-selection into a production or capability claim? {#cross-dec21-vam-memory-selection}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[vam-memory-selection](../../../agent-research/2612.29081-vam-memory-selection/README.md) · [cache-engineering](../../../agent-research/2610.28577-cache-engineering/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-21** · Added From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[vam-memory-selection](../../../agent-research/2612.29081-vam-memory-selection/README.md)
 
 **2026-12-18** · Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。
 
@@ -426,7 +447,7 @@ AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 �
 
 覆盖 55 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 71 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 72 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -501,6 +522,7 @@ AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 �
 - [SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation](../../../post-training/2611.41420-suffice/README.md)
 - [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../../../agent-research/2611.12412-shared-memory-world/README.md)
 - [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../../../agent-research/2612.25352-frame-cache-replay/README.md)
+- [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../../../agent-research/2612.29081-vam-memory-selection/README.md)
 
 </details>
 

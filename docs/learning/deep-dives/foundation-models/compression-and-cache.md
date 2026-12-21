@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩先找瓶颈：权重、KV 内容与缓存层级
 
-[基础模型](../index.md) · 更新 2026-12-18 · 47 篇主题资料 / 24 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-21 · 50 篇主题资料 / 27 篇重点对照
 
 AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM 管可执行历史视图，Remote KV Tiers 解决跨层级加载。它们可以组合，但不能用一个“压缩率”解释质量、可恢复性和端到端速度。 FoldBias另解决压缩缓存的接口障碍：把静态bias折进同维key，但未来query漂移仍会引入误差。
 
@@ -49,6 +49,9 @@ AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM
 | [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../../foundation-models/2611.35589-fisher-allocation/README.md) · [原始来源](https://arxiv.org/abs/2611.35589v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 按经验Fisher分层分配压缩率或Fisher谱rank；保持底层压缩primitive不变。 | AWQ在层内保护通道量化重建，本方法决定层间预算。Fair不精确匹配参数总量，Total才匹配；异成本整数heap并非全局最优。CPU分配不验证真实LLM质量或低位部署。 |
 | [Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity](../../../foundation-models/2611.24891-cap-track/README.md) · [原始来源](https://arxiv.org/abs/2611.24891v1)<br>章节：同主题比较与边界 | LoopCache 优化模型内部草稿和 KV 路径；CAP-AND-TRACK 优化跨请求发送速率。两者可在不同服务层独立验证。 | 同一个模型 rollout 速度和域级入流可分别变化。 |
 | [KV$^2$: A Self-Refining KV Cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [原始来源](https://arxiv.org/abs/2610.03198v1)<br>章节：同主题比较与边界 | LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。 | 两者可各自影响内存和时延。 |
+| [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../../foundation-models/2612.27979-rebasis-compression/README.md) · [原始来源](https://arxiv.org/abs/2612.27979v1)<br>章节：背景与主要改动、本地复现 | Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../../foundation-models/2612.28085-closed-book-thinking/README.md) · [原始来源](https://arxiv.org/abs/2612.28085v1)<br>章节：背景与主要改动、本地复现 | Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../../foundation-models/2612.27983-contention-aware-kv/README.md) · [原始来源](https://arxiv.org/abs/2612.27983v1)<br>章节：背景与主要改动、本地复现 | Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 
 </div>
 
@@ -161,6 +164,24 @@ TRACK 控制 fleet 发送速率；LoopCache 优化单模型推理中的 KV 复�
 KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache。 每 head budget 先计入 sink，再跨 chunk 选剩余高分。 keep=2、sink=1，只额外保留最佳非 sink。
 
 对照来源：[kv2-cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
+
+### Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs in this batch
+
+ReBasis expands a factorized recurrent state with one new write direction, reads before truncation and compresses the small Gram matrix back to rank r. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[rebasis-compression](../../../foundation-models/2612.27979-rebasis-compression/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
+
+### Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes in this batch
+
+A reading protocol hides document KV blocks after recording notes, reducing later decode cost. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[closed-book-thinking](../../../foundation-models/2612.28085-closed-book-thinking/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
+
+### Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression in this batch
+
+A quality-cost function selects KV compression under co-runner contention and refuses unsafe compression. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[contention-aware-kv](../../../foundation-models/2612.27983-contention-aware-kv/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -356,9 +377,51 @@ KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache
 
     对照来源：[kv2-cache](../../../foundation-models/2610.03198-kv2-cache/README.md) · [loopcache-interface](../../../foundation-models/2611.24301-loopcache-interface/README.md)
 
+### What should be checked before transferring rebasis-compression into a production or capability claim? {#cross-dec21-rebasis-compression}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[rebasis-compression](../../../foundation-models/2612.27979-rebasis-compression/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
+
+### What should be checked before transferring closed-book-thinking into a production or capability claim? {#cross-dec21-closed-book-thinking}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[closed-book-thinking](../../../foundation-models/2612.28085-closed-book-thinking/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
+
+### What should be checked before transferring contention-aware-kv into a production or capability claim? {#cross-dec21-contention-aware-kv}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[contention-aware-kv](../../../foundation-models/2612.27983-contention-aware-kv/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-21** · Added Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[contention-aware-kv](../../../foundation-models/2612.27983-contention-aware-kv/README.md)
+
+**2026-12-21** · Added Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[closed-book-thinking](../../../foundation-models/2612.28085-closed-book-thinking/README.md)
+
+**2026-12-21** · Added Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[rebasis-compression](../../../foundation-models/2612.27979-rebasis-compression/README.md)
 
 **2026-12-18** · LoopCache 控制草稿过时 token 与 loop KV 路径；KV² 决定哪些 prefill cache 位置保留。两者作用于不同阶段。
 
@@ -432,7 +495,7 @@ KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache
 
 覆盖 29 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 47 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 50 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -483,6 +546,9 @@ KV² 压缩已有 context cache；LoopCache 用迭代 draft 与正确 loop cache
 - [Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models](../../../foundation-models/2611.35589-fisher-allocation/README.md)
 - [Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity](../../../foundation-models/2611.24891-cap-track/README.md)
 - [KV$^2$: A Self-Refining KV Cache](../../../foundation-models/2610.03198-kv2-cache/README.md)
+- [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../../foundation-models/2612.27979-rebasis-compression/README.md)
+- [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../../foundation-models/2612.28085-closed-book-thinking/README.md)
+- [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../../foundation-models/2612.27983-contention-aware-kv/README.md)
 
 </details>
 

@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| hybrid retrieval | [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../recommendation-components/2612.27849-agre-rank/README.md) | University of Delaware; Microsoft，2026-12-17 | [原作者入口](https://github.com/Nischal1011/agrerank-retrieval)；Public author source located and linked. | `agre-rank`：仅低成本组件，完整实验不复现 |
 | 召回与匹配 | [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README.md) | Tencent Inc.，2026-12-17 | 未发现官方代码 | `yuanbao-utility`：仅低成本组件，完整实验不复现 |
 | RecFormer | [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../recommendation-components/2612.26106-recformer-kd/README.md) | Tencent Inc.，2026-12-16 | 未发现官方代码 | `recformer-kd`：仅低成本组件，完整实验不复现 |
 | 搜索、召回与长期价值 | [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README.md) | Apple，2026-12-16 | 未发现官方代码 | `apple-music-gated`：仅低成本组件，完整实验不复现 |

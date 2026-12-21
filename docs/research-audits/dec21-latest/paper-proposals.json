@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "accepted": [
+    "recommendation:agre-rank",
+    "post-training:apex-projection",
+    "foundation-models:rebasis-compression",
+    "agent-research:vam-memory-selection",
+    "agent-research:livelock-governor",
+    "post-training:curse-corpus"
+  ],
+  "review_only": [
+    "agent-research:google-nmr",
+    "foundation-models:closed-book-thinking",
+    "foundation-models:contention-aware-kv"
+  ],
+  "proposals": [
+    {
+      "paper": "recommendation:agre-rank",
+      "decision": "component_only",
+      "source_revision": "2612.27849v1"
+    },
+    {
+      "paper": "post-training:apex-projection",
+      "decision": "component_only",
+      "source_revision": "2612.28864v1"
+    },
+    {
+      "paper": "foundation-models:rebasis-compression",
+      "decision": "component_only",
+      "source_revision": "2612.27979v1"
+    },
+    {
+      "paper": "agent-research:vam-memory-selection",
+      "decision": "component_only",
+      "source_revision": "2612.29081v1"
+    },
+    {
+      "paper": "agent-research:livelock-governor",
+      "decision": "component_only",
+      "source_revision": "2612.29384v1"
+    },
+    {
+      "paper": "post-training:curse-corpus",
+      "decision": "component_only",
+      "source_revision": "2612.29403v1"
+    },
+    {
+      "paper": "agent-research:google-nmr",
+      "decision": "review_only",
+      "source_revision": "2612.28288v1"
+    },
+    {
+      "paper": "foundation-models:closed-book-thinking",
+      "decision": "review_only",
+      "source_revision": "2612.28085v1"
+    },
+    {
+      "paper": "foundation-models:contention-aware-kv",
+      "decision": "review_only",
+      "source_revision": "2612.27983v1"
+    }
+  ]
+}

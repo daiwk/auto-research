@@ -70,9 +70,486 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5698 个问题 · 1422 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5734 个问题 · 1431 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 What closes the chemistry agent loop? A candidate structure is forward-simulated and compared with experimental NMR evidence before the agent accepts it. The verifier is a chemistry computation, not a free-form self-critique. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-google-nmr-be9a2e47" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b2ad719dbfd62f8d">What closes the chemistry agent loop?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A candidate structure is forward-simulated and compared with experimental NMR evidence before the agent accepts it.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The verifier is a chemistry computation, not a free-form self-critique.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-b2ad719dbfd62f8d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 Why is this review-only? The paper uses Gemini, chemistry simulators and experimental compound evaluation beyond the low-cost local budget. No local API call or chemistry model was run. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-38793e4dd4dc6079">Why is this review-only?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper uses Gemini, chemistry simulators and experimental compound evaluation beyond the low-cost local budget.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>No local API call or chemistry model was run.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-38793e4dd4dc6079">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 What is the important boundary? A forward simulator can validate a candidate spectrum, but it does not make the local repository a chemistry-capable Agent. The review records the source and cost only. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f1d6e2950d18ce2a">What is the important boundary?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A forward simulator can validate a candidate spectrum, but it does not make the local repository a chemistry-capable Agent.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The review records the source and cost only.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-f1d6e2950d18ce2a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 Was a local operator added? No. The entry is review-only and has no adapter or execution artifact. It is excluded from automatic implementation and retry queues. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-73a49fdeeaa87b17">Was a local operator added?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Agoogle-nmr">Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>No. The entry is review-only and has no adapter or execution artifact.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It is excluded from automatic implementation and retry queues.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28288v1">原论文</a> · <a href="../../agent-research/2612.28288-google-nmr/">实现解读</a> · <a href="#qa-73a49fdeeaa87b17">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 What makes a compaction cycle a self-induced livelock? The harness repeatedly discards information needed by the next step, and the cooperative model keeps requesting the missing information. The context may have enough total budget while the working set above the compaction floor does not fit. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<span id="paper-agent-research-livelock-governor-acb787cc" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e85f5e291505bc36">What makes a compaction cycle a self-induced livelock?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The harness repeatedly discards information needed by the next step, and the cooperative model keeps requesting the missing information.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The context may have enough total budget while the working set above the compaction floor does not fit.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-e85f5e291505bc36">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 What does the governor observe? It looks for new output or tool activity that passes a minimum new-content rule and resets its no-progress counter only on progress. Repeated identical summaries do not reset the counter. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b48f3542e696b57c">What does the governor observe?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It looks for new output or tool activity that passes a minimum new-content rule and resets its no-progress counter only on progress.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>Repeated identical summaries do not reset the counter.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-b48f3542e696b57c">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 Why is a bounded stop not a capability result? It limits wasted requests and diagnoses a liveness condition. It does not show that an Agent solved the task or avoided all real harness failures. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-3f05042497f74da4">Why is a bounded stop not a capability result?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It limits wasted requests and diagnoses a liveness condition.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not show that an Agent solved the task or avoided all real harness failures.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-3f05042497f74da4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:livelock-governor" data-paper-title="Self-Induced Livelock in LLM Agent Harnesses" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Self-Induced Livelock in LLM Agent Harnesses Agent Carnegie Mellon University; San Francisco State University 2026-12-17 反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。CPU L1，Self-Induced Livelock in LLM Agent Harnesses 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。The local diagnostic runs synthetic event traces and the governor contract. It does not run released harnesses or language models.  agent harness livelock Agent 评测与可靠性：如何知道真的做对了 What does the local trace test execute? It executes a synthetic event stream and checks the bounded no-progress governor. Released harnesses, GPT-5-mini and real tool calls are outside the scope. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-944fad0aed69a951">What does the local trace test execute?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Alivelock-governor">Self-Induced Livelock in LLM Agent Harnesses</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Carnegie Mellon University; San Francisco State University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It executes a synthetic event stream and checks the bounded no-progress governor.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>Released harnesses, GPT-5-mini and real tool calls are outside the scope.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29384v1">原论文</a> · <a href="../../agent-research/2612.29384-livelock-governor/">实现解读</a> · <a href="#qa-944fad0aed69a951">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 How does VAM define memory value? It is the mean trajectory outcome when a memory is present minus the mean when it is absent. A memory can score high because its logged presence is associated with better outcomes, subject to the paper’s trajectory assumptions. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-vam-memory-selection-9ca3cdf6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d5b7268330745b0d">How does VAM define memory value?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It is the mean trajectory outcome when a memory is present minus the mean when it is absent.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A memory can score high because its logged presence is associated with better outcomes, subject to the paper’s trajectory assumptions.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-d5b7268330745b0d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 Why can VAM avoid a learned selector? The value estimate reuses logged execution outcomes and ranks the memory units directly. No generated memory or selector call is needed in the local mechanism. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-917f464f5228040a">Why can VAM avoid a learned selector?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The value estimate reuses logged execution outcomes and ranks the memory units directly.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>No generated memory or selector call is needed in the local mechanism.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-917f464f5228040a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 Why is presence–absence not automatically causal? A logged association can be confounded by which trajectories used a memory. The paper’s intervention and evidence conditions are separate from the CPU estimator. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-9c0c62017c34d6e0">Why is presence–absence not automatically causal?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A logged association can be confounded by which trajectories used a memory.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The paper’s intervention and evidence conditions are separate from the CPU estimator.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-9c0c62017c34d6e0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 Can the Agent see the held-out answer in this diagnostic? No. The local input is an explicit presence matrix and outcome vector. The diagnostic never reads gold plans or calls a model. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-d22a62b7559a27e5">Can the Agent see the held-out answer in this diagnostic?</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>No. The local input is an explicit presence matrix and outcome vector.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The diagnostic never reads gold plans or calls a model.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-d22a62b7559a27e5">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 What changes after the note-taking boundary? The document’s KV blocks are hidden and later reasoning reads the recorded notes instead of rereading the document. The protocol changes visibility and KV cost, not just reply length. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-closed-book-thinking-c0bc600d" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8ea4b7797090e8d1">What changes after the note-taking boundary?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The document’s KV blocks are hidden and later reasoning reads the recorded notes instead of rereading the document.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The protocol changes visibility and KV cost, not just reply length.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-8ea4b7797090e8d1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why is it high cost? The paper trains 27B/31B models with SFT and RL and evaluates KV-read kernels. That exceeds the local bounded CPU mechanism scope. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3d891861568e4e39">Why is it high cost?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper trains 27B/31B models with SFT and RL and evaluates KV-read kernels.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>That exceeds the local bounded CPU mechanism scope.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-3d891861568e4e39">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 What is not a local result? The reported 0.14–0.42 decode-time ratios are paper results, not local measurements. No model or KV kernel was run here. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-bf50c242e6886a2f">What is not a local result?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The reported 0.14–0.42 decode-time ratios are paper results, not local measurements.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>No model or KV kernel was run here.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-bf50c242e6886a2f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 How is the paper represented in this batch? As a fixed source and cost review with no implementation. It is review DONE and not an automatic retry. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ce9feb8676263cff">How is the paper represented in this batch?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aclosed-book-thinking">Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Author affiliations in fixed PDF</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>As a fixed source and cost review with no implementation.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It is review DONE and not an automatic retry.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28085v1">原论文</a> · <a href="../../foundation-models/2612.28085-closed-book-thinking/">实现解读</a> · <a href="#qa-ce9feb8676263cff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 What does the quality-cost function gate? It chooses among KV compression policies while refusing compression when predicted quality loss is too high. The decision is conditioned on co-runner contention and quality estimates. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-contention-aware-kv-4774cecf" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8d4d4cbe5d7e920a">What does the quality-cost function gate?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It chooses among KV compression policies while refusing compression when predicted quality loss is too high.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The decision is conditioned on co-runner contention and quality estimates.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-8d4d4cbe5d7e920a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why is mobile runtime integration material? The paper measures Galaxy S25 co-runners, IPC and GPU contention, which a CPU tensor fixture cannot represent. A local scalar policy would not preserve the paper’s deployment mechanism. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-c1b00c4518cf54db">Why is mobile runtime integration material?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper measures Galaxy S25 co-runners, IPC and GPU contention, which a CPU tensor fixture cannot represent.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A local scalar policy would not preserve the paper’s deployment mechanism.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-c1b00c4518cf54db">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 What does the cost close? It closes the full on-device runtime experiment under the one-card/Mac budget. It does not claim that the method is ineffective. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-063ccec86c19b9dc">What does the cost close?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It closes the full on-device runtime experiment under the one-card/Mac budget.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not claim that the method is ineffective.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-063ccec86c19b9dc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:contention-aware-kv" data-paper-title="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression 基础模型 Samsung Research / mobile systems authors 2026-12-17 质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  on-device inference KV cache 基础模型 推理压缩：权重、KV 缓存与服务带宽 Was GPU validation required? No local CUDA path was advertised or run; the paper remains review-only. The source, cost witness and exception are recorded. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9885135e7ff2636e">Was GPU validation required?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acontention-aware-kv">Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research / mobile systems authors</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>No local CUDA path was advertised or run; the paper remains review-only.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The source, cost witness and exception are recorded.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27983v1">原论文</a> · <a href="../../foundation-models/2612.27983-contention-aware-kv/">实现解读</a> · <a href="#qa-9885135e7ff2636e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why can one new write add at most one basis direction? The recurrent update is a decayed old state plus a rank-one write. The new span therefore grows by at most one direction. The expanded basis has r+1 columns before truncation. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-rebasis-compression-791e5fdd" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a9ed6a5ff8ac0426">Why can one new write add at most one basis direction?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The recurrent update is a decayed old state plus a rank-one write. The new span therefore grows by at most one direction.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The expanded basis has r+1 columns before truncation.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-a9ed6a5ff8ac0426">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 Why read before truncating? The paper computes the current token output from the expanded state before discarding the least-energy direction. Reading after truncation would lose the new write before the current token sees it. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1f5ffe92f8e47322">Why read before truncating?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The paper computes the current token output from the expanded state before discarding the least-energy direction.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>Reading after truncation would lose the new write before the current token sees it.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-1f5ffe92f8e47322">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 What distinguishes ReBasis from a fixed basis? ReBasis adapts the basis every token instead of refreshing a prompt-end or offline basis periodically. The local code does not benchmark fixed bases. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-183b7101eb62ce87">What distinguishes ReBasis from a fixed basis?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>ReBasis adapts the basis every token instead of refreshing a prompt-end or offline basis periodically.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The local code does not benchmark fixed bases.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-183b7101eb62ce87">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rebasis-compression" data-paper-title="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 基础模型 POSTECH 2026-12-17 ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。CPU L1，Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  state compression hybrid LLMs 基础模型 推理压缩：权重、KV 缓存与服务带宽 What does the CPU mechanism test omit? It tests factorized state updates and small Gram truncation. It does not run a hybrid LLM, fused kernel or GPU latency experiment. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-a16df6d520718811">What does the CPU mechanism test omit?</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Arebasis-compression">Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · POSTECH</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It tests factorized state updates and small Gram truncation.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not run a hybrid LLM, fused kernel or GPU latency experiment.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27979v1">原论文</a> · <a href="../../foundation-models/2612.27979-rebasis-compression/">实现解读</a> · <a href="#qa-a16df6d520718811">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 What does a verifier label contribute to APEX? A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection. For reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-apex-projection-8489d4d1" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9aab3783c6942f62">What does a verifier label contribute to APEX?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>For reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-9aab3783c6942f62">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 Why is the normalizer prompt-level? The sampled normalizer summarizes the logged response group and leaves within-prompt reference-relative ratios intact. It is computed once from the group, not independently for every response. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1c736d038bb1f2a4">Why is the normalizer prompt-level?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The sampled normalizer summarizes the logged response group and leaves within-prompt reference-relative ratios intact.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It is computed once from the group, not independently for every response.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-1c736d038bb1f2a4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 How is APEX different from rejection sampling? APEX fits a KL-coordinate density-ratio objective and uses both correct and incorrect labels, rather than only keeping correct samples. The local code computes the coordinate, not SFT or RL. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-85f63832551cd786">How is APEX different from rejection sampling?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>APEX fits a KL-coordinate density-ratio objective and uses both correct and incorrect labels, rather than only keeping correct samples.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The local code computes the coordinate, not SFT or RL.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-85f63832551cd786">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 What is the local fidelity boundary? The CPU code checks projection and logistic loss with explicit probabilities. It does not train a language model or measure GSM8K/Search-R1 accuracy. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-887560d0282c9ffb">What is the local fidelity boundary?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The CPU code checks projection and logistic loss with explicit probabilities.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not train a language model or measure GSM8K/Search-R1 accuracy.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-887560d0282c9ffb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 What shortcut does pooled AUROC allow under absorbing labels? Corpus identity and step position can predict labels without reading reasoning text. A position-only score can appear strong when most pairs compare different positions or corpora. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-curse-corpus-651d8af8" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9ea5eaaf1921bcbc">What shortcut does pooled AUROC allow under absorbing labels?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Corpus identity and step position can predict labels without reading reasoning text.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A position-only score can appear strong when most pairs compare different positions or corpora.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-9ea5eaaf1921bcbc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 What does A_hazard restrict? It compares a first error only with correct steps from the same corpus, position and solution length. A shortcut that uses only those strata scores 0.5 by construction. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-143736889e57fbbc">What does A_hazard restrict?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It compares a first error only with correct steps from the same corpus, position and solution length.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A shortcut that uses only those strata scores 0.5 by construction.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-143736889e57fbbc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 Why should pooled and hazard metrics both be reported? Pooled AUROC exposes aggregate behavior while A_hazard tests whether the verifier distinguishes the first error under controlled strata. They answer different estimands and should not be merged into one number. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-5ef70b1643829c13">Why should pooled and hazard metrics both be reported?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Pooled AUROC exposes aggregate behavior while A_hazard tests whether the verifier distinguishes the first error under controlled strata.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>They answer different estimands and should not be merged into one number.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-5ef70b1643829c13">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 What does the local control demonstrate? A synthetic position/corpus shortcut has pooled AUROC .75 but hazard AUROC .5. It does not train a verifier or reproduce the paper’s 31B model comparison. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f934972cc59c44c6">What does the local control demonstrate?</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A synthetic position/corpus shortcut has pooled AUROC .75 but hazard AUROC .5.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not train a verifier or reproduce the paper’s 31B model comparison.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-f934972cc59c44c6">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 What makes a consensus anchor safer than a single retriever top result? The anchor must exceed the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion. A document ranked high by dense retrieval but low by sparse retrieval is not an anchor in the diagnostic. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-agre-rank-0b4160e6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-eddef80174bb5545">What makes a consensus anchor safer than a single retriever top result?</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The anchor must exceed the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A document ranked high by dense retrieval but low by sparse retrieval is not an anchor in the diagnostic.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-eddef80174bb5545">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 Why does the expanded query retain the original query vector? The centroid captures verified anchors, while alpha preserves the original intent and limits drift. alpha=0.65 gives the original query more weight than the anchor centroid. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-da02efdfef54f05f">Why does the expanded query retain the original query vector?</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The centroid captures verified anchors, while alpha preserves the original intent and limits drift.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>alpha=0.65 gives the original query more weight than the anchor centroid.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-da02efdfef54f05f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 How does geometric gating change the cascade cost? Candidates that diverge from the original query direction are blocked before the expensive cross-encoder stage. The CPU implementation checks the gate but does not run a cross-encoder or TREC. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-d1c43597f658adbc">How does geometric gating change the cascade cost?</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Candidates that diverge from the original query direction are blocked before the expensive cross-encoder stage.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The CPU implementation checks the gate but does not run a cross-encoder or TREC.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-d1c43597f658adbc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 What does the local AgreRank diagnostic prove? It proves deterministic percentile, anchor, centroid and gating controls on fixed vectors only. It provides no retrieval quality or production claim. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-77582665454ad473">What does the local AgreRank diagnostic prove?</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It proves deterministic percentile, anchor, centroid and gating controls on fixed vectors only.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It provides no retrieval quality or production claim.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-77582665454ad473">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:yuanbao-utility" data-paper-title="From Relevance to Utility: Yuanbao Search for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/retrieval-matching" data-search="From Relevance to Utility: Yuanbao Search for LLM Agents 搜广推与 LLM 应用 Tencent Inc. 2026-12-17 供 Agent 回答使用的搜到文档需要提供具体可用证据，逐条相关性排序不能表达互补性与冲突。新版 Yuanbao Search 将查询拆成带权主标准和可独立判断的子标准，统一生成文档标签与集合监督，再训练 retriever、FineGist ranker 和 Gist Selector。 成本过高，不复现（审查 DONE）。CPU L1：显式子标准覆盖、新鲜度权威加权、质量否决与集合冲突/冗余扣分。成本过高，不复现（审查 DONE）。Rubric 接收正且归一的主权重、子标准数、必需项索引、权威/新鲜度要求及显式阈值。DocumentEvidence 提供文档 ID、匹配和冲突布尔向量、来源 bonus、证据年龄与质量判定。document_utility 和 set_utility 执行式 (1)–(9)，唯一文档 ID 避免同一文档重复选择。日期未知时须由外部明确给出保守年龄；语义标注和 corroborated value 判定不由局部计分器生成。  召回与匹配 查询特定证据效用 搜广推 候选生成与搜索匹配 为什么 Agent 搜索的集合得分不能只把单文档效用相加？ 多文档可提供互补证据，也可能重复相同事实或相互矛盾。按子标准集合覆盖并扣分适合衡量上下文价值。 一篇价格页加一篇性能评测可以互补；两篇相同价格页只覆盖一次价格。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="../paths/recommendation/retrieval-matching/">搜广推 / 候选生成与搜索匹配</a></p>
 <span id="paper-recommendation-yuanbao-utility-3d1a8ad6" class="ar-learning-paper-anchor"></span>

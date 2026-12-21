@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-21-latest-components",
+  "seeds": [42, 43, 44],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 0,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "diagnostic_only": true,
+  "components": {
+    "agre-rank": {"domain": "recommendation", "module": "reproductions/agre_rank.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "apex-projection": {"domain": "post-training", "module": "post_training/apex_projection.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "rebasis-compression": {"domain": "foundation-models", "module": "foundation_models/rebasis_compression.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "vam-memory-selection": {"domain": "agent-research", "module": "agent_research/vam_memory_selection.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "livelock-governor": {"domain": "agent-research", "module": "agent_research/livelock_governor.py", "evaluation_tier": "l1_mechanism", "cuda": false},
+    "curse-corpus": {"domain": "post-training", "module": "post_training/curse_corpus_audit.py", "evaluation_tier": "l1_mechanism", "cuda": false}
+  }
+}

@@ -8,6 +8,8 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](<https://arxiv.org/abs/2612.29403v1>) | 2026-12-17 | [English](../../post-training/2612.29403-curse-corpus/README-en.md) · [Chinese](../../post-training/2612.29403-curse-corpus/README.md) |
+| [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](<https://arxiv.org/abs/2612.28864v1>) | 2026-12-17 | [English](../../post-training/2612.28864-apex-projection/README-en.md) · [Chinese](../../post-training/2612.28864-apex-projection/README.md) |
 | [Thanks for Failing: Better Test-Time Search from Wrong Attempts](<https://arxiv.org/abs/2612.21487v1>) | 2026-12-14 | [English](../../post-training/2612.21487-flex-failure/README-en.md) · [Chinese](../../post-training/2612.21487-flex-failure/README.md) |
 | [Match While Alive: A Survival View of On-Policy Trajectory Distillation](<https://arxiv.org/abs/2612.12553v2>) | 2026-12-08 | [English](../../post-training/2612.12553-cox-opd/README-en.md) · [Chinese](../../post-training/2612.12553-cox-opd/README.md) |
 | [Sample-Efficient Self-Training and Self-Play for Large Language Models](<https://arxiv.org/abs/2612.10086v1>) | 2026-12-06 | [English](../../post-training/2612.10086-self-training-efficiency/README-en.md) · [Chinese](../../post-training/2612.10086-self-training-efficiency/README.md) |

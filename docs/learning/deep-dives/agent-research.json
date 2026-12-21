@@ -759,6 +759,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:vam-memory-selection",
+          "position": "From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -905,6 +914,14 @@
           "body": "AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 固定同一键，在 60 秒发 auto marker，再检查 entry 保持 300 秒 TTL。 使用新 effort 即使字节相同也必须重新写入。",
           "papers": [
             "agent-research:frame-cache-replay",
+            "agent-research:cache-engineering"
+          ]
+        },
+        {
+          "title": "From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents in this batch",
+          "body": "VAM estimates memory value as the outcome difference between trajectories containing a memory and trajectories without it, then selects top-K without a learned selector. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "agent-research:vam-memory-selection",
             "agent-research:cache-engineering"
           ]
         }
@@ -1099,9 +1116,19 @@
             "agent-research:frame-cache-replay",
             "agent-research:cache-engineering"
           ]
+        },
+        {
+          "id": "dec21-vam-memory-selection",
+          "question": "What should be checked before transferring vam-memory-selection into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "agent-research:vam-memory-selection",
+            "agent-research:cache-engineering"
+          ]
         }
       ],
-      "updated": "2026-12-18",
+      "updated": "2026-12-21",
       "reviewed_papers": [
         "agent-research:cache-engineering",
         "agent-research:tokenworth",
@@ -1173,7 +1200,8 @@
         "agent-research:memory-descendant",
         "post-training:suffice",
         "agent-research:shared-memory-world",
-        "agent-research:frame-cache-replay"
+        "agent-research:frame-cache-replay",
+        "agent-research:vam-memory-selection"
       ],
       "updates": [
         {
@@ -1478,6 +1506,16 @@
           "source_revisions": {
             "agent-research:frame-cache-replay": "ccedf0148efe8a3274b3d49172179259625c2b6af0c72476b57d1624ba77393a",
             "agent-research:cache-engineering": "ad57cfde13d4b4bbb9bb4c0b53a9d0689cb150e5c230648f3f5addb3dd77a5c3"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "agent-research:vam-memory-selection"
+          ],
+          "summary": "Added From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "agent-research:vam-memory-selection": "65a351496d0085abc5668b3189569a1508be0dfd749cf34e4d690fb1d4d774bb"
           }
         }
       ]
@@ -5309,6 +5347,24 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:livelock-governor",
+          "position": "Self-Induced Livelock in LLM Agent Harnesses adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "agent-research:google-nmr",
+          "position": "Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -5513,6 +5569,22 @@
           "papers": [
             "agent-research:s1-logit-shap",
             "agent-research:crossirt"
+          ]
+        },
+        {
+          "title": "Self-Induced Livelock in LLM Agent Harnesses in this batch",
+          "body": "The liveness governor detects repeated compaction without measurable progress and bounds forwarding epochs instead of relying on the model to escape the cycle. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "agent-research:livelock-governor",
+            "agent-research:physical-engineering-exam"
+          ]
+        },
+        {
+          "title": "Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data in this batch",
+          "body": "Google-authored chemistry agent with a forward-simulation verifier and adaptive NMR search loop. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "agent-research:google-nmr",
+            "agent-research:physical-engineering-exam"
           ]
         }
       ],
@@ -5778,9 +5850,29 @@
             "agent-research:s1-logit-shap",
             "agent-research:crossirt"
           ]
+        },
+        {
+          "id": "dec21-livelock-governor",
+          "question": "What should be checked before transferring livelock-governor into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "agent-research:livelock-governor",
+            "agent-research:physical-engineering-exam"
+          ]
+        },
+        {
+          "id": "dec21-google-nmr",
+          "question": "What should be checked before transferring google-nmr into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "agent-research:google-nmr",
+            "agent-research:physical-engineering-exam"
+          ]
         }
       ],
-      "updated": "2026-12-18",
+      "updated": "2026-12-21",
       "reviewed_papers": [
         "agent-research:physical-engineering-exam",
         "agent-research:scope-replay",
@@ -5846,7 +5938,9 @@
         "agent-research:bounded-judge-cmle",
         "agent-research:dric-control",
         "agent-research:shibboleth-metrics",
-        "agent-research:s1-logit-shap"
+        "agent-research:s1-logit-shap",
+        "agent-research:livelock-governor",
+        "agent-research:google-nmr"
       ],
       "updates": [
         {
@@ -6231,6 +6325,26 @@
           "source_revisions": {
             "agent-research:s1-logit-shap": "86123a7876918479106554777a54aedfa754c77e51c5af35521eba94799c3bb9",
             "agent-research:crossirt": "d90747667fb21ca8cf616313f8382c08348a70b7a7a23a0d802d0a57f2f61029"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "agent-research:livelock-governor"
+          ],
+          "summary": "Added Self-Induced Livelock in LLM Agent Harnesses with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "agent-research:livelock-governor": "b00c02143d1af8b9edf448ded857b5edc4aed0f0ca071853cd358c8a5f081c33"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "agent-research:google-nmr"
+          ],
+          "summary": "Added Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "agent-research:google-nmr": "9bf299e0b5957b780cd925707444fbbf660c92da1110b84186c82803e33ab452"
           }
         }
       ]

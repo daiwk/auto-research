@@ -397,6 +397,9 @@ POST_TRAINING_REPRODUCTION_KEYS = {
     "sis",
 }
 FOUNDATION_TOPIC_HIERARCHY = {
+    "rebasis-compression": ("注意力与长上下文", "循环状态与低秩压缩"),
+    "closed-book-thinking": ("推理与系统效率", "长上下文与可见性控制"),
+    "contention-aware-kv": ("推理与系统效率", "KV cache 与上下文压缩"),
     "function-coordinate-forecast": ("预训练与数据", "训练预算与扩展规律"),
     "ark-attention": ("注意力与长上下文", "线性注意力与状态空间"),
     "grid-masked-decoding": ("推理与系统效率", "扩散解码与缓存"),
@@ -1015,6 +1018,9 @@ def foundation_rows() -> list[dict[str, str]]:
             }
         )
     extra = manifest_domain_rows("foundation-models", {
+        "rebasis-compression": FOUNDATION_TOPIC_HIERARCHY["rebasis-compression"],
+        "closed-book-thinking": FOUNDATION_TOPIC_HIERARCHY["closed-book-thinking"],
+        "contention-aware-kv": FOUNDATION_TOPIC_HIERARCHY["contention-aware-kv"],
         "cap-track": ("推理与系统效率", "推测解码与 KV cache"),
         "kv2-cache": ("推理与系统效率", "推测解码与 KV cache"),
         "task-operators": ("注意力与长上下文", "稀疏、门控与动态注意力"),
