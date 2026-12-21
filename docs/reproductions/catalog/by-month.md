@@ -460,6 +460,7 @@
 - [SPADE: Spatiotemporal Preference Alignment and Diversity Enhancement for Local Search](../../recommendation-components/2611.04662-spade-local-search/README.md)：OA-BPE用业务价值加权token-pair计数，STAR以软门控编码时空位置，MARS-DPO对齐生产偏好，SDBS按父beam排序给予有界sigmoid奖励。本地只实现分词/解码算子；首beam自身零奖励不意味着任意参数下top1永不被其他beam超过。
 
 ## 2026-12
+- [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../recommendation-components/2612.27849-agre-rank/README.md)：论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。
 - [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README.md)：实现新稿文档与集合效用 Eq. (1)–(9) 的确定性运算，沿用调用者提供的合格证据状态。
 - [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../recommendation-components/2612.26106-recformer-kd/README.md)：CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。
 - [Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search](../../recommendation-components/2612.26242-apple-music-gated/README.md)：按近期历史均值与给定基础相关性信号实现 Eq. (1)–(3) 的四区门控、发现项及历史匹配饱和。

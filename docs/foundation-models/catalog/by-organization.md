@@ -27,6 +27,10 @@
 
 - 2026-10-22 · [Inside-JEPA: From Prediction to Relational Grounding in Latent World Models](../../foundation-models/2610.31194-inside-jepa/README.md)（`inside-jepa`）：普通 JEPA 能预测潜在状态，但潜变量未必对应可解释关系。本文把每个有序实体对的关系通道直接拼入动态状态，并要求逆动态头根据前后关系通道恢复动作；预测损失的未来目标仍由 EMA 编码器提供，而逆动态的未来状态必须来自**可反传的 online 编码器**。仅预测、读全部状态、只读实体和打乱动作标签的对照用于区分信号来自哪里。[原文 §3](https://arxiv.org/html/2610.31194v1#S3)
 
+## Author affiliations in fixed PDF
+
+- 2026-12-17 · [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../foundation-models/2612.28085-closed-book-thinking/README.md)（`closed-book-thinking`）：阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ## Authors did not disclose affiliation
 
 - 2026-07-31 · [TransMem: Transforming Hidden States into Memory for Large Language Models](../../reproductions/2607.29032-transmem/README.md)（`transmem`）：将冻结骨干的稀疏历史 hidden states 变换成可复用参数记忆，并用 evidence-conditioned self-distillation 学门控。
@@ -475,6 +479,10 @@
 
 - 2021-02-26 · [Learning Transferable Visual Models From Natural Language Supervision](../../reproductions/2103.00020-clip/README.md)（`clip`）：用独立图像/文本 encoder 将配对样本映射到同一单位球面，通过双向 batch contrastive objective 学习可迁移零样本表示。
 
+## POSTECH
+
+- 2026-12-17 · [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../foundation-models/2612.27979-rebasis-compression/README.md)（`rebasis-compression`）：ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。
+
 ## Peking University
 
 - 2026-11-18 · [LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers](../../foundation-models/2611.24301-loopcache-interface/README.md)（`loopcache-interface`）：固定深度的draft可能沿过时轨迹继续推进。LoopCache用新候选相对旧候选的logit差控制替换，并清除依赖旧token的所有后代。推测路径轮转读取同一loop cache，独立KV分支再以正确loop缓存重算；浅层差异较大时才单独读取对应loop的cache。 [Fixed-v1 source](https://arxiv.org/pdf/2611.24301v1).
@@ -519,6 +527,10 @@
 ## Salesforce Research
 
 - 2023-01-30 · [BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models](../../reproductions/2301.12597-blip2/README.md)（`blip2`）：BLIP-2 冻结已有视觉 encoder 和 LLM，只训练轻量 Q-Former。固定数量的可学习 query 通过 cross-attention 从视觉 token 提取与语言最相关的信息；第一阶段做图文表征学习，第二阶段将 query 输出投影成冻结 LLM 的 soft visual prompt。
+
+## Samsung Research
+
+- 2026-12-17 · [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../foundation-models/2612.27983-contention-aware-kv/README.md)（`contention-aware-kv`）：质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ## SenseTime Research
 

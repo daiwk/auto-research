@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-21-latest",
+  "workflow_runs": [
+    {
+      "id": 50424385510,
+      "url": "https://github.com/daiwk/auto-research/actions/runs/50424385510",
+      "status": "success"
+    },
+    {
+      "id": 50564117135,
+      "url": "https://github.com/daiwk/auto-research/actions/runs/50564117135",
+      "status": "success"
+    },
+    {
+      "id": 50707188613,
+      "url": "https://github.com/daiwk/auto-research/actions/runs/50707188613",
+      "status": "success"
+    }
+  ],
+  "coverage": {
+    "tracks": [
+      "recommendation",
+      "foundation-model",
+      "post-training",
+      "agent"
+    ],
+    "recall_modes": [
+      "submission-window",
+      "late-index"
+    ],
+    "requested_start": "2026-12-07",
+    "overlap_start": "2026-12-17",
+    "requested_end": "2026-12-21",
+    "last_observed_arxiv_publication": "2026-12-17",
+    "last_observed_announcement": "2026-12-18",
+    "arxiv_query_matrices_exhausted": true,
+    "announcement_pages_parsed": true,
+    "later_days_returned_no_records": true,
+    "official_sources": "Google/Meta title queues retained from all three runs; exact title identity and affiliation require fixed primary review"
+  },
+  "limitations": [
+    "The successful scheduled captures returned arXiv publications through Dec17 and announcements on Dec18; no unseen future announcements are inferred.",
+    "Official directory title matches are recall signals until the fixed paper byline and body are checked.",
+    "This batch is a latest-paper intake; the global selection watermark remains 2026-12-18 until a full protected selection closure is performed."
+  ]
+}

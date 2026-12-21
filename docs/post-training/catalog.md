@@ -10,6 +10,8 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| offline RLVR | [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](2612.28864-apex-projection/README.md) | Hong Kong University of Science and Technology (Guangzhou)，2026-12-17 | 未发现官方代码 | `apex-projection`：仅低成本组件，完整实验不复现 |
+| process reward models | [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](2612.29403-curse-corpus/README.md) | Meta，2026-12-17 | 未发现官方代码 | `curse-corpus`：仅低成本组件，完整实验不复现 |
 | FLEx | [Thanks for Failing: Better Test-Time Search from Wrong Attempts](2612.21487-flex-failure/README.md) | Meta Superintelligence Labs / UC Berkeley，2026-12-14 | [原作者入口](https://github.com/facebookresearch/FLEx)；[Public author source](https://github.com/facebookresearch/FLEx/tree/a00ac13105e5945203ca5d71eb748c8746376f80); commit and source tree verified. | `flex-failure`：仅低成本组件，完整实验不复现 |
 | On-policy distillation | [Match While Alive: A Survival View of On-Policy Trajectory Distillation](2612.12553-cox-opd/README.md) | University of Texas at Austin，2026-12-08 | [原作者入口](https://github.com/xinyangATK/TrajMatchingAlive/tree/7a9bdf89aeb6a7b81918e4c96617a1082184dea4)；The linked MIT author repository has rollout, survival-weighted training and evaluation entry points. | `cox-opd`：仅低成本组件，完整实验不复现 |
 | 奖励与信用分配 | [Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction](2612.09450-rtr-davpo/README.md) | Decart.ai，2026-12-06 | 未发现官方代码 | `rtr-davpo`：仅低成本组件，完整实验不复现 |

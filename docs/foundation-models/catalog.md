@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 推理与系统效率 | [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](2612.28085-closed-book-thinking/README.md) | Author affiliations in fixed PDF，2026-12-17 | 未发现官方代码 | 资料键 `closed-book-thinking`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| 推理与系统效率 | [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](2612.27983-contention-aware-kv/README.md) | Samsung Research / mobile systems authors，2026-12-17 | 未发现官方代码 | 资料键 `contention-aware-kv`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| 注意力与长上下文 | [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](2612.27979-rebasis-compression/README.md) | POSTECH，2026-12-17 | 未发现官方代码 | `rebasis-compression`：仅低成本组件，完整实验不复现 |
 | 多模态基础模型 | [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](2612.17342-mage-rulers/README.md) | Google DeepMind，2026-12-10 | 未发现官方代码 | `mage-rulers`：仅低成本组件，完整实验不复现 |
 | 多模态嵌入 | [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](2612.11604-anycontrast/README.md) | University of Central Florida，2026-12-07 | 未发现官方代码 | `anycontrast`：仅低成本组件，完整实验不复现 |
 | JEPA与世界模型 | [GazeWAM: Intent-Aware Egocentric World Action Models](2612.06653-gazewam/README.md) | Meta; Georgia Institute of Technology，2026-12-04 | [原作者入口](https://github.com/facebookresearch/GazeWAM)；Author code CC BY-NC 4.0. Initial repository commit Dec4. Dec8 pinned update includes frozen indexes and the motion metric encoder; generator checkpoint is marked coming soon. | `gazewam`：仅低成本组件，完整实验不复现 |

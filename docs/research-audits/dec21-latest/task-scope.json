@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-21-latest-components",
+  "papers": [
+    {
+      "id": "recommendation:agre-rank",
+      "key": "agre-rank",
+      "domain": "recommendation",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "execution_artifact": "docs/recommendation-components/2612.27849-agre-rank/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "post-training:apex-projection",
+      "key": "apex-projection",
+      "domain": "post-training",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "execution_artifact": "docs/post-training/2612.28864-apex-projection/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "foundation-models:rebasis-compression",
+      "key": "rebasis-compression",
+      "domain": "foundation-models",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "execution_artifact": "docs/foundation-models/2612.27979-rebasis-compression/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "agent-research:vam-memory-selection",
+      "key": "vam-memory-selection",
+      "domain": "agent-research",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "execution_artifact": "docs/agent-research/2612.29081-vam-memory-selection/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "agent-research:livelock-governor",
+      "key": "livelock-governor",
+      "domain": "agent-research",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "execution_artifact": "docs/agent-research/2612.29384-livelock-governor/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "post-training:curse-corpus",
+      "key": "curse-corpus",
+      "domain": "post-training",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "execution_artifact": "docs/post-training/2612.29403-curse-corpus/metrics/component-cpu-seeds42-44.json"
+    }
+  ],
+  "selected_scope_complete": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false
+}

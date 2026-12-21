@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 304 个问题 · 76 篇论文
+[LLM 后训练](index.md) / 312 个问题 · 78 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">304 个问题 · 76 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">312 个问题 · 78 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 What does a verifier label contribute to APEX? A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection. For reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-apex-projection-8489d4d1" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9aab3783c6942f62">What does a verifier label contribute to APEX?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>For reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-9aab3783c6942f62">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 Why is the normalizer prompt-level? The sampled normalizer summarizes the logged response group and leaves within-prompt reference-relative ratios intact. It is computed once from the group, not independently for every response. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1c736d038bb1f2a4">Why is the normalizer prompt-level?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The sampled normalizer summarizes the logged response group and leaves within-prompt reference-relative ratios intact.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It is computed once from the group, not independently for every response.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-1c736d038bb1f2a4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 How is APEX different from rejection sampling? APEX fits a KL-coordinate density-ratio objective and uses both correct and incorrect labels, rather than only keeping correct samples. The local code computes the coordinate, not SFT or RL. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-85f63832551cd786">How is APEX different from rejection sampling?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>APEX fits a KL-coordinate density-ratio objective and uses both correct and incorrect labels, rather than only keeping correct samples.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The local code computes the coordinate, not SFT or RL.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-85f63832551cd786">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 What is the local fidelity boundary? The CPU code checks projection and logistic loss with explicit probabilities. It does not train a language model or measure GSM8K/Search-R1 accuracy. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-887560d0282c9ffb">What is the local fidelity boundary?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aapex-projection">APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Hong Kong University of Science and Technology (Guangzhou)</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The CPU code checks projection and logistic loss with explicit probabilities.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not train a language model or measure GSM8K/Search-R1 accuracy.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.28864v1">原论文</a> · <a href="../../../../post-training/2612.28864-apex-projection/">实现解读</a> · <a href="#qa-887560d0282c9ffb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 What shortcut does pooled AUROC allow under absorbing labels? Corpus identity and step position can predict labels without reading reasoning text. A position-only score can appear strong when most pairs compare different positions or corpora. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-curse-corpus-651d8af8" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9ea5eaaf1921bcbc">What shortcut does pooled AUROC allow under absorbing labels?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Corpus identity and step position can predict labels without reading reasoning text.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A position-only score can appear strong when most pairs compare different positions or corpora.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-9ea5eaaf1921bcbc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 What does A_hazard restrict? It compares a first error only with correct steps from the same corpus, position and solution length. A shortcut that uses only those strata scores 0.5 by construction. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-143736889e57fbbc">What does A_hazard restrict?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It compares a first error only with correct steps from the same corpus, position and solution length.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A shortcut that uses only those strata scores 0.5 by construction.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-143736889e57fbbc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 Why should pooled and hazard metrics both be reported? Pooled AUROC exposes aggregate behavior while A_hazard tests whether the verifier distinguishes the first error under controlled strata. They answer different estimands and should not be merged into one number. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-5ef70b1643829c13">Why should pooled and hazard metrics both be reported?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Pooled AUROC exposes aggregate behavior while A_hazard tests whether the verifier distinguishes the first error under controlled strata.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>They answer different estimands and should not be merged into one number.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-5ef70b1643829c13">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:curse-corpus" data-paper-title="Curse of Corpus: Do Models Reason Beyond Counting and Composition?" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Curse of Corpus: Do Models Reason Beyond Counting and Composition? LLM 后训练 Meta 2026-12-17 A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。CPU L1，Curse of Corpus: Do Models Reason Beyond Counting and Composition? 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  process reward models verifier evaluation LLM 后训练 策略优化：谁在采样，谁在被更新 What does the local control demonstrate? A synthetic position/corpus shortcut has pooled AUROC .75 but hazard AUROC .5. It does not train a verifier or reproduce the paper’s 31B model comparison. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f934972cc59c44c6">What does the local control demonstrate?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acurse-corpus">Curse of Corpus: Do Models Reason Beyond Counting and Composition?</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A synthetic position/corpus shortcut has pooled AUROC .75 but hazard AUROC .5.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It does not train a verifier or reproduce the paper’s 31B model comparison.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29403v1">原论文</a> · <a href="../../../../post-training/2612.29403-curse-corpus/">实现解读</a> · <a href="#qa-f934972cc59c44c6">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:self-training-efficiency" data-paper-title="Sample-Efficient Self-Training and Self-Play for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Sample-Efficient Self-Training and Self-Play for Large Language Models LLM 后训练 Google 2026-12-06 同样是删去一个题目的 rollout，节约的生成 token 数取决于题目难度和生成长度。论文提出按生成 token 分析自训练各阶段的信号与成本，并以固定 rollout 库检验两个假设。第一项在独立分半下考察每 token 奖励方差与通过率的关系。第二项考察不同评审模型的误判是否相关。本地实现聚焦第一项的单次分半估计。 完整采样与判分实验成本过高，不复现（审查 DONE）。未执行论文的 500 次题目 bootstrap、自训练流程、模型采样、评审协议或验证集选参。CPU L1 离线统计核。实现论文的 8/8 分半方差每 token 估计和独立伯努利混合组概率。完整采样与判分实验成本过高，不复现（审查 DONE）。split_half_frontier 接收 16 列布尔或 0/1 整数结果、对齐的非负整数输出 token 数和逐题的 8/8 布尔划分。输入应为固定历史记录，并由调用方事先独立划分。空箱不输出，已有样本但 B 半平均 token 数为零时拒绝计算。  策略优化 rollout 预算分配 LLM 后训练 策略优化：谁在采样，谁在被更新 为什么单看筛掉的题目比例会高估节约的生成预算？ 输出长度随题目和生成器而变。作者库里的全对组比混合组短，删掉相同比例的题目不代表删掉相同比例的 token。 教学例：一组全对生成 500 token，一组混合生成 1,500 token。删掉前一组减少一半题目，只节省四分之一输出 token。 2026-12-09">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-self-training-efficiency-c3b8c927" class="ar-learning-paper-anchor"></span>

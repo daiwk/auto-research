@@ -7,7 +7,7 @@ hide:
 
 # 自动研究与高效上线
 
-[搜广推](index.md) / 104 个问题 · 26 篇论文
+[搜广推](index.md) / 108 个问题 · 27 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">104 个问题 · 26 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">108 个问题 · 27 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 What makes a consensus anchor safer than a single retriever top result? The anchor must exceed the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion. A document ranked high by dense retrieval but low by sparse retrieval is not an anchor in the diagnostic. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-agre-rank-0b4160e6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-eddef80174bb5545">What makes a consensus anchor safer than a single retriever top result?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The anchor must exceed the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A document ranked high by dense retrieval but low by sparse retrieval is not an anchor in the diagnostic.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-eddef80174bb5545">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 Why does the expanded query retain the original query vector? The centroid captures verified anchors, while alpha preserves the original intent and limits drift. alpha=0.65 gives the original query more weight than the anchor centroid. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-da02efdfef54f05f">Why does the expanded query retain the original query vector?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The centroid captures verified anchors, while alpha preserves the original intent and limits drift.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>alpha=0.65 gives the original query more weight than the anchor centroid.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-da02efdfef54f05f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 How does geometric gating change the cascade cost? Candidates that diverge from the original query direction are blocked before the expensive cross-encoder stage. The CPU implementation checks the gate but does not run a cross-encoder or TREC. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-d1c43597f658adbc">How does geometric gating change the cascade cost?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>Candidates that diverge from the original query direction are blocked before the expensive cross-encoder stage.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The CPU implementation checks the gate but does not run a cross-encoder or TREC.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-d1c43597f658adbc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 What does the local AgreRank diagnostic prove? It proves deterministic percentile, anchor, centroid and gating controls on fixed vectors only. It provides no retrieval quality or production claim. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-77582665454ad473">What does the local AgreRank diagnostic prove?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aagre-rank">Consensus-Anchored Expansion for Noise-Resilient Re-ranking</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · University of Delaware; Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It proves deterministic percentile, anchor, centroid and gating controls on fixed vectors only.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>It provides no retrieval quality or production claim.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.27849v1">原论文</a> · <a href="../../../../recommendation-components/2612.27849-agre-rank/">实现解读</a> · <a href="#qa-77582665454ad473">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:gamehook-reward" data-paper-title="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising 搜广推与 LLM 应用 University of Science and Technology of China / Kuaishou Technology 2026-12-15 在已有真实游戏素材上加入个性化生成 hook，可以避免纯生成视频把不存在的玩法当广告。规划阶段同时优化点击与有效观看。 完整实验成本过高，不复现（审查 DONE）。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。CPU L1，GameHook：真实玩法约束下的广告奖励的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。只接受两个概率及外部布尔有效性，计算奖励和组优势。没有生成广告、训练 URM 或把固定验收当作可运行 Agent。  GameHook research-serving-loop 搜广推 自动研究与高效上线 为什么高点击估计仍可能零分？ 玩法脚本不合格时 H=0，奖励头再高也不给分。 .99/.99 且无效，R=0。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
 <span id="paper-recommendation-gamehook-reward-8e9e4053" class="ar-learning-paper-anchor"></span>

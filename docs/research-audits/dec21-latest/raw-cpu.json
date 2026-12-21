@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "batch": "2026-12-21-latest-components",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "accelerator": "CPU",
+  "source_sha256": {
+    "scripts/run_dec21_latest_components.py": "22335943a256de89c34c881db33ffbf4fe72aaceb640c49f62bd713bcaecaa01",
+    "docs/research-audits/dec21-latest/preflight.json": "0a6c54059e46307f1b731e6c5728acbdf9fce5186df3ff146624bd80a42ba06e",
+    "src/auto_research/reproductions/agre_rank.py": "c5641b7247df99214fbc6db4fcfa0d26c999765c7bfc3e9e5717c913c05c94b8",
+    "src/auto_research/post_training/apex_projection.py": "22f6c55242bc5152a0c167068e502e2aa1337aa2bfcff1f2f7c1991479e64937",
+    "src/auto_research/foundation_models/rebasis_compression.py": "3a9d5caedee9c39e378c90e10d3f61c6faa1336735b5af01665414538f57a3bb",
+    "src/auto_research/agent_research/vam_memory_selection.py": "d4093ba1d22d363d749bbf17c4ebf38cff97faf58514e2dbddf168e82b2fbca9",
+    "src/auto_research/agent_research/livelock_governor.py": "223fdc2951a532e19187ca00309cd7a9ac955b77667096c38a3c54238bd3eb6c",
+    "src/auto_research/post_training/curse_corpus_audit.py": "c60f552fee1630cbb3ee5025b6f4d18eca7eb095f20f3be2ca6afec8e5011036"
+  },
+  "code_commit": "219061287c8518325114e9c4fe9e23f34d0613c4",
+  "components": {
+    "agre-rank": {
+      "evaluation_tier": "l1_mechanism",
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "consensus_anchors": true,
+            "query_intent_retained": true,
+            "geometric_gate_blocks_drift": true,
+            "stable_reorder": true
+          },
+          "metrics": {
+            "anchor_count": 2.0,
+            "top_alignment": 1.0
+          }
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "consensus_anchors": true,
+            "query_intent_retained": true,
+            "geometric_gate_blocks_drift": true,
+            "stable_reorder": true
+          },
+          "metrics": {
+            "anchor_count": 2.0,
+            "top_alignment": 1.0
+          }
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "consensus_anchors": true,
+            "query_intent_retained": true,
+            "geometric_gate_blocks_drift": true,
+            "stable_reorder": true
+          },
+          "metrics": {
+            "anchor_count": 2.0,
+            "top_alignment": 1.0
+          }
+        }
+      ]
+    },
+    "apex-projection": {
+      "evaluation_tier": "l1_mechanism",
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "incorrect_mass_removed": true,
+            "correct_mass_normalized": true,
+            "coordinate_finite": true,
+            "loss_finite": true
+          },
+          "metrics": {
+            "projected_accuracy_mass": 1.0,
+            "apex_loss": 0.612259283453336
+          }
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "incorrect_mass_removed": true,
+            "correct_mass_normalized": true,
+            "coordinate_finite": true,
+            "loss_finite": true
+          },
+          "metrics": {
+            "projected_accuracy_mass": 1.0,
+            "apex_loss": 0.612259283453336
+          }
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "incorrect_mass_removed": true,
+            "correct_mass_normalized": true,
+            "coordinate_finite": true,
+            "loss_finite": true
+          },
+          "metrics": {
+            "projected_accuracy_mass": 1.0,
+            "apex_loss": 0.612259283453336
+          }
+        }
+      ]
+    },
+    "rebasis-compression": {
+      "evaluation_tier": "l1_mechanism",
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "rank_preserved": true,
+            "orthonormal_basis": true,
+            "read_before_truncation": true,
+            "nonnegative_truncation": true
+          },
+          "metrics": {
+            "rank": 2.0,
+            "truncation_error": 1.0989488146472518e-16
+          }
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "rank_preserved": true,
+            "orthonormal_basis": true,
+            "read_before_truncation": true,
+            "nonnegative_truncation": true
+          },
+          "metrics": {
+            "rank": 2.0,
+            "truncation_error": 1.0989488146472518e-16
+          }
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "rank_preserved": true,
+            "orthonormal_basis": true,
+            "read_before_truncation": true,
+            "nonnegative_truncation": true
+          },
+          "metrics": {
+            "rank": 2.0,
+            "truncation_error": 1.0989488146472518e-16
+          }
+        }
+      ]
+    },
+    "vam-memory-selection": {
+      "evaluation_tier": "l1_mechanism",
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "presence_absence_difference": true,
+            "top_k_bounded": true,
+            "reliability_fallback": true,
+            "no_learned_selector": true
+          },
+          "metrics": {
+            "selected_count": 2.0,
+            "best_value": 1.0
+          }
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "presence_absence_difference": true,
+            "top_k_bounded": true,
+            "reliability_fallback": true,
+            "no_learned_selector": true
+          },
+          "metrics": {
+            "selected_count": 2.0,
+            "best_value": 1.0
+          }
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "presence_absence_difference": true,
+            "top_k_bounded": true,
+            "reliability_fallback": true,
+            "no_learned_selector": true
+          },
+          "metrics": {
+            "selected_count": 2.0,
+            "best_value": 1.0
+          }
+        }
+      ]
+    },
+    "livelock-governor": {
+      "evaluation_tier": "l1_mechanism",
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "working_set_over_floor_predicts_loop": true,
+            "governor_stops_no_progress": true,
+            "progress_keeps_control_running": true,
+            "bounded_epochs": true
+          },
+          "metrics": {
+            "loop_stop_epoch": 3.0,
+            "control_epochs": 2.0
+          }
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "working_set_over_floor_predicts_loop": true,
+            "governor_stops_no_progress": true,
+            "progress_keeps_control_running": true,
+            "bounded_epochs": true
+          },
+          "metrics": {
+            "loop_stop_epoch": 3.0,
+            "control_epochs": 2.0
+          }
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "working_set_over_floor_predicts_loop": true,
+            "governor_stops_no_progress": true,
+            "progress_keeps_control_running": true,
+            "bounded_epochs": true
+          },
+          "metrics": {
+            "loop_stop_epoch": 3.0,
+            "control_epochs": 2.0
+          }
+        }
+      ]
+    },
+    "curse-corpus": {
+      "evaluation_tier": "l1_mechanism",
+      "per_seed": [
+        {
+          "seed": 42,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "restricted_metric_finite": true,
+            "pooled_metric_finite": true,
+            "same_stratum_shortcut_neutral": true,
+            "pooled_shortcut_can_look_strong": true
+          },
+          "metrics": {
+            "hazard_auc": 0.5,
+            "pooled_auc": 0.75
+          }
+        },
+        {
+          "seed": 43,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "restricted_metric_finite": true,
+            "pooled_metric_finite": true,
+            "same_stratum_shortcut_neutral": true,
+            "pooled_shortcut_can_look_strong": true
+          },
+          "metrics": {
+            "hazard_auc": 0.5,
+            "pooled_auc": 0.75
+          }
+        },
+        {
+          "seed": 44,
+          "device": "cpu",
+          "diagnostic_only": true,
+          "evaluation_tier": "l1_mechanism",
+          "checks": {
+            "restricted_metric_finite": true,
+            "pooled_metric_finite": true,
+            "same_stratum_shortcut_neutral": true,
+            "pooled_shortcut_can_look_strong": true
+          },
+          "metrics": {
+            "hazard_auc": 0.5,
+            "pooled_auc": 0.75
+          }
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 0.1782780410721898,
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "full_experiments_executed": false,
+  "pretrained_model_calls": 0,
+  "api_calls": 0,
+  "automatic_retry": false
+}

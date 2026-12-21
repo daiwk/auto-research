@@ -7,7 +7,7 @@ hide:
 
 # 记忆与技能：让经验可取回、可失效
 
-[Agent](index.md) / 284 个问题 · 71 篇论文
+[Agent](index.md) / 288 个问题 · 72 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">284 个问题 · 71 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">288 个问题 · 72 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 How does VAM define memory value? It is the mean trajectory outcome when a memory is present minus the mean when it is absent. A memory can score high because its logged presence is associated with better outcomes, subject to the paper’s trajectory assumptions. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-vam-memory-selection-9ca3cdf6" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d5b7268330745b0d">How does VAM define memory value?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>It is the mean trajectory outcome when a memory is present minus the mean when it is absent.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A memory can score high because its logged presence is associated with better outcomes, subject to the paper’s trajectory assumptions.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-d5b7268330745b0d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 Why can VAM avoid a learned selector? The value estimate reuses logged execution outcomes and ranks the memory units directly. No generated memory or selector call is needed in the local mechanism. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-917f464f5228040a">Why can VAM avoid a learned selector?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>The value estimate reuses logged execution outcomes and ranks the memory units directly.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>No generated memory or selector call is needed in the local mechanism.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-917f464f5228040a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 Why is presence–absence not automatically causal? A logged association can be confounded by which trajectories used a memory. The paper’s intervention and evidence conditions are separate from the CPU estimator. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-9c0c62017c34d6e0">Why is presence–absence not automatically causal?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>A logged association can be confounded by which trajectories used a memory.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The paper’s intervention and evidence conditions are separate from the CPU estimator.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-9c0c62017c34d6e0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 Can the Agent see the held-out answer in this diagnostic? No. The local input is an explicit presence matrix and outcome vector. The diagnostic never reads gold plans or calls a model. 2026-12-21">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-d22a62b7559a27e5">Can the Agent see the held-out answer in this diagnostic?</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Avam-memory-selection">From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-21 · Samsung Research America; Samsung Electronics</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>No. The local input is an explicit presence matrix and outcome vector.</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>The diagnostic never reads gold plans or calls a model.</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.29081v1">原论文</a> · <a href="../../../../agent-research/2612.29081-vam-memory-selection/">实现解读</a> · <a href="#qa-d22a62b7559a27e5">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:frame-cache-replay" data-paper-title="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills Agent Google 2026-12-15 Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。CPU L1，Frames：按版本管理 Agent 的可共享前缀成本的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入合成的固定前缀字节、工具、非文本键、时刻及 token 数，只回放一段共享前缀；不读用户会话、不调用模型或真实提供商，也不模拟容量驱逐、lookback 和质量门控。  Frames memory-and-skills Agent 记忆与技能：让经验可取回、可失效 为什么高命中率仍可能花费高？ 写入的单位价格远高于读取，少量大额写入可能占主要输入成本。 1000 个热读按 .1 计 100，而 100 次长 TTL 写入计 200。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
 <span id="paper-agent-research-frame-cache-replay-f91463f0" class="ar-learning-paper-anchor"></span>

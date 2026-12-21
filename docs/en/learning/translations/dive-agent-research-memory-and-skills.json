@@ -174,6 +174,38 @@
       "fields": {
         "summary": "Reviewed EMMA's three ownership levels, single edits by scope, overflow, and required exercise on the next attempt. Distinguished these from DiscernMem's paired attribution and dual-baseline repair gate and preserved the boundary around unimplemented semantic services."
       }
+    },
+    "dive/agent-research/memory-and-skills/comparison/agent-research:vam-memory-selection": {
+      "source_sha256": "302d10f89d1bf068f7012391c756b01d002b1746ce29baf4c55a9677e434cb62",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/agent-research/memory-and-skills/analysis/18": {
+      "source_sha256": "2af426d646b9acafb9c79982ad12236c8b10a4372947ad2cb5dae4d93ec3002f",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/agent-research/memory-and-skills/question/dec21-vam-memory-selection": {
+      "source_sha256": "a4204810c14732904cd5b63bb326224dd3a3f5bff1306f5bb638fcb8ed3a060f",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/agent-research/memory-and-skills/update/2026-12-21/17": {
+      "source_sha256": "b549c50d6928b7d988758903e4e3bd7ef3684574ec5344c7da46d8a6a8c7b0a0",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
     }
   }
 }

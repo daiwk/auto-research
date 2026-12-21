@@ -151,7 +151,9 @@
         "post-training:commitment-tuning",
         "post-training:self-training-efficiency",
         "post-training:cfa-anchors",
-        "post-training:selective-rl-transfer"
+        "post-training:selective-rl-transfer",
+        "post-training:apex-projection",
+        "post-training:curse-corpus"
       ]
     },
     {

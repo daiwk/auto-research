@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| scientific agents | [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](2612.28288-google-nmr/README.md) | Google，2026-12-17 | 未发现官方代码 | 资料键 `google-nmr`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| agent memory | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](2612.29081-vam-memory-selection/README.md) | Samsung Research America; Samsung Electronics，2026-12-17 | 未发现官方代码 | `vam-memory-selection`：仅低成本组件，完整实验不复现 |
+| agent harness | [Self-Induced Livelock in LLM Agent Harnesses](2612.29384-livelock-governor/README.md) | Carnegie Mellon University; San Francisco State University，2026-12-17 | 未发现官方代码 | `livelock-governor`：仅低成本组件，完整实验不复现 |
 | Frames | [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](2612.25352-frame-cache-replay/README.md) | Google，2026-12-15 | 未发现官方代码 | `frame-cache-replay`：仅低成本组件，完整实验不复现 |
 | Agent RL | [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](2612.21970-artrl-online/README.md) | UC Berkeley / Meta Superintelligence Labs，2026-12-14 | [原作者入口](https://github.com/facebookresearch/ArtRL)；[Public author repository](https://github.com/facebookresearch/ArtRL/tree/3c65dcabdcdcffff224c5289b4354e20254a817d). Public repository created 2026-12-11T01:39:15Z; source paths and README verified at the pinned commit. | `artrl-online`：仅低成本组件，完整实验不复现 |
 | 工具使用与路由 | [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](2612.19555-fab-prover-verifier/README.md) | Google，2026-12-12 | 未发现官方代码 | 计划键 `fab-prover-verifier`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |

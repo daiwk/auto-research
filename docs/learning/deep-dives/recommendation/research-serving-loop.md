@@ -7,7 +7,7 @@ hide:
 
 # 从更便宜的一次前向，到可验证的长期研究闭环
 
-[搜广推](../index.md) · 更新 2026-12-18 · 26 篇主题资料 / 12 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-21 · 27 篇主题资料 / 13 篇重点对照
 
 ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。
 
@@ -37,6 +37,7 @@ ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练�
 | [Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents](../../../recommendation-components/2611.29613-weight-coding/README.md) · [原始来源](https://arxiv.org/abs/2611.29613v1)<br>章节：与已有方法的关系、结果、负控与边界 | 本地CPU参考只实现Table1的缩放、显式reference重置、投影置零、插值、方向平移，以及§3.4反向配对Gaussian ES、centered rank、Adam上升和validation选步。没有compression、LLM假设生成、缓存生产引擎、TorchScript编辑、真实检索模型或线上A/B。原文未公布Adam细节和ties规则，本地显式采用(.9,.999)、epsilon=1e-8和平均并列rank；不能声称恢复私有实现。每seed20步×16对，synthetic quadratic仅查机制；不接Evolve晋级。 | EvoPilot强调比较证据的完整性：共同base、数据、评测器、有效输出深度和唯一treatment都要匹配，再由人工审核接纳。Weight Coding则规定了可搜索对象：固定架构/服务上的权重数值和少量row scales。验证协议与搜索算子互补、不能互相替代；本地ES不等于已经完成自主研究或部署。原论文直接叠加编辑会退化、重新搜索可恢复，这不意味着任意两个本地算子组合必然有收益。 |
 | [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../../recommendation-components/2612.19625-aira-retail-ads/README.md) · [原始来源](https://arxiv.org/abs/2612.19625v1)<br>章节：同主题比较与边界 | AIRA 在目录层离线迭代提示并验证多标题资产，在线通过冻结规则择一。 | PG 优先保障生成检索训练/服务特征解释一致，AIRA 的盲评与在线质量指标决定两个不同阶段的改进。 |
 | [Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising](../../../recommendation-components/2612.23903-gamehook-reward/README.md) · [原始来源](https://arxiv.org/abs/2612.23903v1)<br>章节：同主题比较与边界 | CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。 | 脚本有效性未通过的 hook 不进入高分。 |
+| [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../../recommendation-components/2612.27849-agre-rank/README.md) · [原始来源](https://arxiv.org/abs/2612.27849v1)<br>章节：背景与主要改动、本地复现 | Consensus-Anchored Expansion for Noise-Resilient Re-ranking adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 
 </div>
 
@@ -95,6 +96,12 @@ EvoPilot强调比较证据的完整性：共同base、数据、评测器、有�
 CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩法真实性与吞吐奖励。 均值相减全为零，分母稳定项防止零除。 四个均为 0 的样本无区分信号。
 
 对照来源：[gamehook-reward](../../../recommendation-components/2612.23903-gamehook-reward/README.md) · [cutagent](../../../recommendation-components/2611.22418-cutagent/README.md)
+
+### Consensus-Anchored Expansion for Noise-Resilient Re-ranking in this batch
+
+Sparse–dense consensus seeds anchors, expands the query by a weighted centroid and gates candidates against the original query direction before neural refinement. This update keeps the source result separate from the local diagnostic or cost decision.
+
+对照来源：[agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md) · [agentic-rec-tune](../../../reproductions/2604.26969-agentic-rec-tune/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -210,9 +217,23 @@ CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩�
 
     对照来源：[gamehook-reward](../../../recommendation-components/2612.23903-gamehook-reward/README.md) · [cutagent](../../../recommendation-components/2611.22418-cutagent/README.md)
 
+### What should be checked before transferring agre-rank into a production or capability claim? {#cross-dec21-agre-rank}
+
+??? note "展开答案与例子"
+
+    **答案：** Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.
+
+    **教学例子：** A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.
+
+    对照来源：[agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md) · [agentic-rec-tune](../../../reproductions/2604.26969-agentic-rec-tune/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-21** · Added Consensus-Anchored Expansion for Noise-Resilient Re-ranking with its fixed source, mechanism/cost boundary and local review scope.
+
+涉及：[agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md)
 
 **2026-12-18** · CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。
 
@@ -246,7 +267,7 @@ CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩�
 
 覆盖 19 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 26 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 27 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -276,6 +297,7 @@ CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩�
 - [Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents](../../../recommendation-components/2611.29613-weight-coding/README.md)
 - [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../../recommendation-components/2612.19625-aira-retail-ads/README.md)
 - [Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising](../../../recommendation-components/2612.23903-gamehook-reward/README.md)
+- [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../../recommendation-components/2612.27849-agre-rank/README.md)
 
 </details>
 

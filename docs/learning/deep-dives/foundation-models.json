@@ -2538,6 +2538,33 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:rebasis-compression",
+          "position": "Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "foundation-models:closed-book-thinking",
+          "position": "Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "foundation-models:contention-aware-kv",
+          "position": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -2690,6 +2717,30 @@
           "papers": [
             "foundation-models:kv2-cache",
             "foundation-models:loopcache-interface"
+          ]
+        },
+        {
+          "title": "Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs in this batch",
+          "body": "ReBasis expands a factorized recurrent state with one new write direction, reads before truncation and compresses the small Gram matrix back to rank r. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "foundation-models:rebasis-compression",
+            "foundation-models:agentkv"
+          ]
+        },
+        {
+          "title": "Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes in this batch",
+          "body": "A reading protocol hides document KV blocks after recording notes, reducing later decode cost. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "foundation-models:closed-book-thinking",
+            "foundation-models:agentkv"
+          ]
+        },
+        {
+          "title": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression in this batch",
+          "body": "A quality-cost function selects KV compression under co-runner contention and refuses unsafe compression. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "foundation-models:contention-aware-kv",
+            "foundation-models:agentkv"
           ]
         }
       ],
@@ -2885,9 +2936,39 @@
             "foundation-models:kv2-cache",
             "foundation-models:loopcache-interface"
           ]
+        },
+        {
+          "id": "dec21-rebasis-compression",
+          "question": "What should be checked before transferring rebasis-compression into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "foundation-models:rebasis-compression",
+            "foundation-models:agentkv"
+          ]
+        },
+        {
+          "id": "dec21-closed-book-thinking",
+          "question": "What should be checked before transferring closed-book-thinking into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "foundation-models:closed-book-thinking",
+            "foundation-models:agentkv"
+          ]
+        },
+        {
+          "id": "dec21-contention-aware-kv",
+          "question": "What should be checked before transferring contention-aware-kv into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "foundation-models:contention-aware-kv",
+            "foundation-models:agentkv"
+          ]
         }
       ],
-      "updated": "2026-12-18",
+      "updated": "2026-12-21",
       "reviewed_papers": [
         "foundation-models:agentkv",
         "foundation-models:e-means",
@@ -2935,7 +3016,10 @@
         "foundation-models:deco-attention",
         "foundation-models:fisher-allocation",
         "foundation-models:cap-track",
-        "foundation-models:kv2-cache"
+        "foundation-models:kv2-cache",
+        "foundation-models:rebasis-compression",
+        "foundation-models:closed-book-thinking",
+        "foundation-models:contention-aware-kv"
       ],
       "updates": [
         {
@@ -3202,6 +3286,36 @@
           "source_revisions": {
             "foundation-models:kv2-cache": "7c4a522330c48cd0132f515d50692bcd28f88fec46d4fd997c535eb9db2932e7",
             "foundation-models:loopcache-interface": "3153657fd45239f535a445cbd69fdbac58199463917094ff51fa0606112fbf90"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "foundation-models:rebasis-compression"
+          ],
+          "summary": "Added Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "foundation-models:rebasis-compression": "ee2122249b451838087351ff166f3b65358ec55d3c8896eda8f02a5073810db8"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "foundation-models:closed-book-thinking"
+          ],
+          "summary": "Added Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "foundation-models:closed-book-thinking": "0ceefc8f5d418671d834b52342a0c47b1bf5dd537ccc906d0eb79d5640abeb3a"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "foundation-models:contention-aware-kv"
+          ],
+          "summary": "Added Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "foundation-models:contention-aware-kv": "1fba52fdcb71503ef4a3e244f298b2cf8799c9ffe246b370f897cb5de47a86db"
           }
         }
       ]

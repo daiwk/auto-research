@@ -110,6 +110,70 @@
       "fields": {
         "summary": "Initial version: compared endpoint capability, single-target perturbations, user contracts, failure/retry accounting, four-arm attribution, and cluster-level selective certification."
       }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:livelock-governor": {
+      "source_sha256": "8ffbe583a70d4ae7b2c9083d25c463b00da969e850edf5ddc01fc2fcfd16b9b1",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/25": {
+      "source_sha256": "520f988ab886c3c481daca96627267a4061aef28526f26b40d5911b421e5731a",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/dec21-livelock-governor": {
+      "source_sha256": "78bc835edc9f240c7a9a43b175256cf92fe35b2130f2ea5a025865242b28dce5",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-21/24": {
+      "source_sha256": "88770ed8fa591e40b27d497d796f9f8a344693e38e1867726fc364af516620a5",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/comparison/agent-research:google-nmr": {
+      "source_sha256": "e2e3805452d531da15f6ce1908598c68b360a55386a8258c9fc0b25cb5c83ec2",
+      "reviewed": true,
+      "fields": {
+        "position": "This batch adds a fixed mechanism or review boundary to the topic.",
+        "tradeoff": "The source and local fidelity tier remain separate from full-model and production evidence."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/analysis/26": {
+      "source_sha256": "9d1ad76c2af7d0eee02f587b59a0fd0fffbe05a1bed72a3b3c95259fd60bd1eb",
+      "reviewed": true,
+      "fields": {
+        "title": "New mechanism in this batch",
+        "body": "The fixed source and local boundary are recorded together, without turning a diagnostic into a capability claim."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/question/dec21-google-nmr": {
+      "source_sha256": "2ba717397b5aa562ec7775407370d1e97890dcab78f16f424493651417b46a42",
+      "reviewed": true,
+      "fields": {
+        "question": "What should be checked before transferring this paper into a capability or production claim?",
+        "answer": "Check the source protocol, local fidelity tier, data and model boundaries, and independent validation required by the paper.",
+        "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured."
+      }
+    },
+    "dive/agent-research/evaluation-and-reliability/update/2026-12-21/25": {
+      "source_sha256": "2a256f78c681ee2b0e0efd6ff8636aed50a311e2f402f4dfec7a67952cb0c2dc",
+      "reviewed": true,
+      "fields": {
+        "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
+      }
     }
   }
 }

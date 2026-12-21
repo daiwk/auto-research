@@ -4,6 +4,9 @@
 
 ## 2026
 
+- 2026-12 · [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../2612.28288-google-nmr/README.md)（`google-nmr`）：化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- 2026-12 · [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../2612.29081-vam-memory-selection/README.md)（`vam-memory-selection`）：VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。
+- 2026-12 · [Self-Induced Livelock in LLM Agent Harnesses](../2612.29384-livelock-governor/README.md)（`livelock-governor`）：反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。
 - 2026-12 · [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../2612.25352-frame-cache-replay/README.md)（`frame-cache-replay`）：Agent 的前缀按字节、工具与提供商缓存参数复用。Frames 将稳定块编译为命名前缀，波动状态放到尾部，再按调用日志核算 TTL 和费用。
 - 2026-12 · [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../2612.21970-artrl-online/README.md)（`artrl-online`）：固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。
 - 2026-12 · [A Multi-Agent Prover–Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing](../2612.19555-fab-prover-verifier/README.md)（`fab-prover-verifier`）：芯片工艺故障需要把下游测量异常定位到设备和传感器。Prover 先读结构化遥测并生成候选根因，再写代码检查该假设；Verifier 独立读取原始遥测，使用 ANOVA、控制图、相关性和卡方等统计工具处理证据。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**

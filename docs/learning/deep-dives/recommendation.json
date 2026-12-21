@@ -3778,7 +3778,7 @@
     "research-serving-loop": {
       "title": "从更便宜的一次前向，到可验证的长期研究闭环",
       "thesis": "ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。",
-      "updated": "2026-12-18",
+      "updated": "2026-12-21",
       "axes": [
         "成本属于训练、请求内推理还是长期研发生命周期",
         "复用与删除要求哪些依赖/消费者保持一致",
@@ -3901,6 +3901,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:agre-rank",
+          "position": "Consensus-Anchored Expansion for Noise-Resilient Re-ranking adds a dated mechanism or review boundary to this topic.",
+          "tradeoff": "The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate.",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -3976,6 +3985,14 @@
           "papers": [
             "recommendation:gamehook-reward",
             "recommendation:cutagent"
+          ]
+        },
+        {
+          "title": "Consensus-Anchored Expansion for Noise-Resilient Re-ranking in this batch",
+          "body": "Sparse–dense consensus seeds anchors, expands the query by a weighted centroid and gates candidates against the original query direction before neural refinement. This update keeps the source result separate from the local diagnostic or cost decision.",
+          "papers": [
+            "recommendation:agre-rank",
+            "recommendation:agentic-rec-tune"
           ]
         }
       ],
@@ -4089,6 +4106,16 @@
             "recommendation:gamehook-reward",
             "recommendation:cutagent"
           ]
+        },
+        {
+          "id": "dec21-agre-rank",
+          "question": "What should be checked before transferring agre-rank into a production or capability claim?",
+          "answer": "Check the paper protocol, local fidelity tier, data and model boundaries, and the independent validation required by the source.",
+          "example": "A passing CPU control can verify a formula or state transition while leaving model quality and production impact unmeasured.",
+          "papers": [
+            "recommendation:agre-rank",
+            "recommendation:agentic-rec-tune"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -4117,7 +4144,8 @@
         "recommendation:fleet-feature-optimization",
         "recommendation:weight-coding",
         "recommendation:aira-retail-ads",
-        "recommendation:gamehook-reward"
+        "recommendation:gamehook-reward",
+        "recommendation:agre-rank"
       ],
       "updates": [
         {
@@ -4248,6 +4276,16 @@
           "source_revisions": {
             "recommendation:gamehook-reward": "91cec3d557bffddbc9112a2407b4de634c75a0b4276caf8c77aa6c29fdbd7604",
             "recommendation:cutagent": "b11b921cd5dee3b6454f0a0b56dffddb338bab85d7fe85e16b6ffc44f5defec6"
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "papers": [
+            "recommendation:agre-rank"
+          ],
+          "summary": "Added Consensus-Anchored Expansion for Noise-Resilient Re-ranking with its fixed source, mechanism/cost boundary and local review scope.",
+          "source_revisions": {
+            "recommendation:agre-rank": "7d7d89af9e8313b75d40ccd28e47b326e913aa02c2415dea8402d47ddd99fa16"
           }
         }
       ]

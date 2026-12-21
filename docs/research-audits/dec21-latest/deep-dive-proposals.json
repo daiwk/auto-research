@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-21",
+  "proposals": [
+    {
+      "paper": "recommendation:agre-rank",
+      "target_card": "recommendation/research-serving-loop",
+      "decision": "component_only"
+    },
+    {
+      "paper": "post-training:apex-projection",
+      "target_card": "post-training/policy-optimization",
+      "decision": "component_only"
+    },
+    {
+      "paper": "foundation-models:rebasis-compression",
+      "target_card": "foundation-models/compression-and-cache",
+      "decision": "component_only"
+    },
+    {
+      "paper": "agent-research:vam-memory-selection",
+      "target_card": "agent-research/memory-and-skills",
+      "decision": "component_only"
+    },
+    {
+      "paper": "agent-research:livelock-governor",
+      "target_card": "agent-research/memory-and-skills",
+      "decision": "component_only"
+    },
+    {
+      "paper": "post-training:curse-corpus",
+      "target_card": "post-training/policy-optimization",
+      "decision": "component_only"
+    },
+    {
+      "paper": "agent-research:google-nmr",
+      "target_card": "agent-research/memory-and-skills",
+      "decision": "review_only"
+    },
+    {
+      "paper": "foundation-models:closed-book-thinking",
+      "target_card": "foundation-models/compression-and-cache",
+      "decision": "review_only"
+    },
+    {
+      "paper": "foundation-models:contention-aware-kv",
+      "target_card": "foundation-models/compression-and-cache",
+      "decision": "review_only"
+    }
+  ]
+}

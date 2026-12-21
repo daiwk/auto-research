@@ -250,7 +250,10 @@
         "foundation-models:deco-attention",
         "foundation-models:fisher-allocation",
         "foundation-models:cap-track",
-        "foundation-models:kv2-cache"
+        "foundation-models:kv2-cache",
+        "foundation-models:rebasis-compression",
+        "foundation-models:closed-book-thinking",
+        "foundation-models:contention-aware-kv"
       ]
     },
     {

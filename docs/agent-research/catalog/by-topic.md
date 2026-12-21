@@ -216,6 +216,10 @@
 
 - [It Takes Workflows to Evolve Better Workflows](../2610.01026-flowright/README.md)（`flowright`）：利用 workflow 拓扑把稀疏结果拆为层级、结构感知的 role credit，使单角色自进化、上下游协同或多 Agent co-evolution 可共用一个 harness。
 
+### scientific agents
+
+- [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../2612.28288-google-nmr/README.md)（`google-nmr`）：化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+
 ### Agent 记忆
 
 - [Mem++: Non-Destructive Memory for Long-Term Organizational LLM Agents](../2610.02002-mem-plus-plus/README.md)（`mem-plus-plus`）：写入时完整保留文档、日期和作者，不调用生成模型做不可逆摘要；读取时先按问题时间过滤，再融合 lexical 与 semantic ranking。
@@ -252,6 +256,10 @@
 ### Jev
 
 - [JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces](../2610.00437-jev-spawn/README.md)（`jev-spawn`）：先从自然语言任务构造有限 compositional action space，以 Jev 分布并行保留多个分支；反馈更新后验并保留备选以支持恢复。
+
+### agent harness
+
+- [Self-Induced Livelock in LLM Agent Harnesses](../2612.29384-livelock-governor/README.md)（`livelock-governor`）：反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。
 
 ### 反思
 
@@ -342,6 +350,10 @@
 ### 工具使用
 
 - [Grounding AI Agents in Contracts: An Empirical Evaluation of Spec-Driven Test Generation](../2608.17177-spec-driven-tests/README.md)（`spec-driven-tests`）：直接让模型编写单元测试，可能遗漏输入边界或隐含的行为约定。本文先让Agent读取修复后的源码，写出每个代码单元的描述、前置条件、后置条件与测试建议；把条件标为已测试或未测试，保存为`.spec.md`，之后才允许生成测试。
+
+### agent memory
+
+- [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../2612.29081-vam-memory-selection/README.md)（`vam-memory-selection`）：VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。
 
 ### Agent 验证
 

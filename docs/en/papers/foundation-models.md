@@ -8,6 +8,9 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](<https://arxiv.org/abs/2612.27979v1>) | 2026-12-17 | [English](../../foundation-models/2612.27979-rebasis-compression/README-en.md) · [Chinese](../../foundation-models/2612.27979-rebasis-compression/README.md) |
+| [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](<https://arxiv.org/abs/2612.27983v1>) | 2026-12-17 | [English](../../foundation-models/2612.27983-contention-aware-kv/README-en.md) · [Chinese](../../foundation-models/2612.27983-contention-aware-kv/README.md) |
+| [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](<https://arxiv.org/abs/2612.28085v1>) | 2026-12-17 | [English](../../foundation-models/2612.28085-closed-book-thinking/README-en.md) · [Chinese](../../foundation-models/2612.28085-closed-book-thinking/README.md) |
 | [MAGE: Metric Agentic Geometry Estimation using Accidental Rulers](<https://arxiv.org/abs/2612.17342v1>) | 2026-12-10 | [English](../../foundation-models/2612.17342-mage-rulers/README-en.md) · [Chinese](../../foundation-models/2612.17342-mage-rulers/README.md) |
 | [AnyContrast: Representing Anything with General-Purpose Contrastive Supervision](<https://arxiv.org/abs/2612.11604v1>) | 2026-12-07 | [English](../../foundation-models/2612.11604-anycontrast/README-en.md) · [Chinese](../../foundation-models/2612.11604-anycontrast/README.md) |
 | [Predicting Final Model Behavior with Function Coordinates is Feasible](<https://arxiv.org/abs/2612.07984v1>) | 2026-12-04 | [English](../../foundation-models/2612.07984-function-coordinate-forecast/README-en.md) · [Chinese](../../foundation-models/2612.07984-function-coordinate-forecast/README.md) |

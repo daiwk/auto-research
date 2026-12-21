@@ -135,7 +135,8 @@
         "agent-research:memory-descendant",
         "post-training:suffice",
         "agent-research:shared-memory-world",
-        "agent-research:frame-cache-replay"
+        "agent-research:frame-cache-replay",
+        "agent-research:vam-memory-selection"
       ]
     },
     {
@@ -489,7 +490,9 @@
         "agent-research:bounded-judge-cmle",
         "agent-research:dric-control",
         "agent-research:shibboleth-metrics",
-        "agent-research:s1-logit-shap"
+        "agent-research:s1-logit-shap",
+        "agent-research:livelock-governor",
+        "agent-research:google-nmr"
       ]
     }
   ]
