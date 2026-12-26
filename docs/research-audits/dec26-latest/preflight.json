@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-26-latest-components",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 0,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "diagnostic_only": true,
+  "available_resource": "one A100 or A30, or local Mac",
+  "components": {
+    "regional-sandbox": {
+      "domain": "recommendation",
+      "module": "reproductions/regional_sandbox.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.30146v1",
+      "cost_basis": "原文 §4–6 需私有短视频流量、生产排序集群、四个窗口各六次 A/A，以及 29 项生产改动配对回测。区域训练仍用生产一半的加速器，单机无法取得同等数据与在线对照。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "rolt-action": {
+      "domain": "agent-research",
+      "module": "agent_research/rolt_action.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.30082v1",
+      "cost_basis": "表 1–2 的 Qwen3.5-4B 训练使用 4–8 张 GB300，三个环境分别训练 5,000、95,000、23,516 步后还要微调并仿真，超出单卡预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "inferential-distance": {
+      "domain": "foundation-models",
+      "module": "foundation_models/inferential_distance.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.33079v1",
+      "cost_basis": "§3.3 和作者仓库要求对含新词句对调用 o3-mini，再逐原子调用 GPT-5 做分类。表 3 已有 2,156 个蕴含对，原标注服务不可等价取得，整套多模型复评超出预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "ceos": {
+      "domain": "recommendation",
+      "module": "reproductions/ceos.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.33820v1",
+      "cost_basis": "§4 的三个私有场景每天约 3,000 万、40 万、17 万次曝光，持续 30 天。三骨干多种子训练与线上归因均超出单机预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "cs-opd": {
+      "domain": "post-training",
+      "module": "post_training/cs_opd.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.36722v1",
+      "cost_basis": "§4、附录 A.4 的两组 Qwen3 师生训练用 4 张 80 GB A100，17,917 条 DAPO 数学提示，训练与评测上限分别为 8,192 和 31,744 token，超出单卡预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "calibflow": {
+      "domain": "foundation-models",
+      "module": "foundation_models/calibflow.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.38977v1",
+      "cost_basis": "表 2 合并六个 9B 专家并评测 25 项任务。附录 A 的四专家单卡冷回放已达 3,765.48 秒、峰值 75 GB，完整多组模型下载与评测超出预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "loo-ridge": {
+      "domain": "foundation-models",
+      "module": "foundation_models/loo_ridge.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.39656v1",
+      "cost_basis": "§4 在 AIDERv2 和 EuroSAT 上处理 16,723 与 27,000 张图像，需四个预训练骨干、九种正则强度和多组线性探针对照。头部求解适合 CPU，完整图像及权重下载和多臂实验超出本批预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "scalpel-edit": {
+      "domain": "recommendation",
+      "module": "reproductions/scalpel_edit.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.40698v1",
+      "cost_basis": "§3–5 需要私有 1.32B 排序器、8,570 条目标记录、参考查询、末层联合编辑和线上流量。作者估算一次编辑 1.90 GPU 小时，复现全部场景的权重和日志不可得。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    }
+  }
+}
