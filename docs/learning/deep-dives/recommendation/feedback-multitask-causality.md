@@ -7,7 +7,7 @@ hide:
 
 # 从CTR到满意度与uplift：先定义监督对象，再决定怎样共享
 
-[搜广推](../index.md) · 更新 2026-12-18 · 43 篇主题资料 / 13 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-26 · 45 篇主题资料 / 15 篇重点对照
 
 ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。
 
@@ -38,6 +38,8 @@ ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享
 | [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../../recommendation-components/2612.04106-job-person-multitask/README.md) · [原始来源](https://arxiv.org/abs/2612.04106v1)<br>章节：背景与主要改动、核心公式与训练协议、同主题比较与边界、完整实验与成本决定 | 单4B+LoRA的SFT/GSPO多任务与分层线上证据审查；review-only，不实现门控/训练/scorer。 | MMoE学习不同任务如何组合共享experts，改变参数共享结构；51job用同语言模型加LoRA，通过独立任务样本、reward和课程安排更新，不存在MMoE gates。避免同batch奖励混合不保证所有任务正迁移，整体匹配RL零增益仍需承认。 |
 | [RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling](../../../recommendation-components/2612.15876-rolgal-cvr/README.md) · [原始来源](https://arxiv.org/abs/2612.15876v1)<br>章节：同主题比较与边界 | COTTI 在常态/促销视图间做偏好去偏，且上线时调整冻结 logit；RoLGaL 的修正位置是训练辅助标签。 | 主 CTR/CVR 标签不应被本地护栏改写。 |
 | [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [原始来源](https://arxiv.org/abs/2612.04785v1)<br>章节：同主题比较与边界 | KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。 | 同模型换用户会重新算 CURE 校准。 |
+| [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../../recommendation-components/2612.33820-ceos/README.md) · [原始来源](https://arxiv.org/abs/2612.33820v1)<br>章节：背景与主要改动、本地复现 | 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 | ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。 |
+| [Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling](../../../recommendation-components/2612.35836-etsy-mint/README.md) · [原始来源](https://arxiv.org/abs/2612.35836v1)<br>章节：背景与主要改动、本地复现 | §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 | §4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。 |
 
 </div>
 
@@ -102,6 +104,18 @@ RoLGaL 修训练辅助标签；COTTI 的 ABA 修冻结模型服务 logit。 高�
 CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校准后仍使用联合均值/方差，跨域变成常数会改变联合标准差。 因此本域 reward 相同也可得到不同优势。
 
 对照来源：[cure-coupled](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [kl-mopd](../../../recommendation-components/2610.36973-kl-mopd/README.md)
+
+### 服务公式相同，训练信号从哪里变？
+
+ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相同的线上乘积，但未点击域的真实订单能经共享骨干更新点击订单头所依赖的特征。要定位来源，需先关闭分解项。
+
+对照来源：[ceos](../../../recommendation-components/2612.33820-ceos/README.md) · [esmm](../../../reproductions/1804.07931-esmm/README.md)
+
+### 任务选择发生在损失还是表示层？
+
+MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。
+
+对照来源：[etsy-mint](../../../recommendation-components/2612.35836-etsy-mint/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -217,9 +231,37 @@ CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校
 
     对照来源：[cure-coupled](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [kl-mopd](../../../recommendation-components/2610.36973-kl-mopd/README.md)
 
+### 服务公式相同，训练信号从哪里变？ {#cross-dec26-ceos}
+
+??? note "展开答案与例子"
+
+    **答案：** ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相同的线上乘积，但未点击域的真实订单能经共享骨干更新点击订单头所依赖的特征。要定位来源，需先关闭分解项。
+
+    **教学例子：** 在论文表 3 的业务 A 上，HoME 去掉一致性项后 pCVR AUC 为 0.7859，去掉共享骨干后为 0.7823，完整 CEOS 为 0.7874。这是该组离线消融结果。
+
+    对照来源：[ceos](../../../recommendation-components/2612.33820-ceos/README.md) · [esmm](../../../reproductions/1804.07931-esmm/README.md)
+
+### 任务选择发生在损失还是表示层？ {#cross-dec26-etsy-mint}
+
+??? note "展开答案与例子"
+
+    **答案：** MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。
+
+    **教学例子：** 新类目商品被点击，训练时只启用新任务点击损失。即使这次没有购买，购买头仍能从该条样本学习负标签，活跃任务点击头则跳过该条。
+
+    对照来源：[etsy-mint](../../../recommendation-components/2612.35836-etsy-mint/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-26** · MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。
+
+涉及：[etsy-mint](../../../recommendation-components/2612.35836-etsy-mint/README.md)
+
+**2026-12-26** · ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相同的线上乘积，但未点击域的真实订单能经共享骨干更新点击订单头所依赖的特征。要定位来源，需先关闭分解项。
+
+涉及：[ceos](../../../recommendation-components/2612.33820-ceos/README.md)
 
 **2026-12-18** · KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。
 
@@ -257,7 +299,7 @@ CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校
 
 覆盖 35 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 43 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -304,6 +346,8 @@ CURE 是每用户奖励矩与合组优势，KL-MOPD 是蒸馏教师权重。 校
 - [Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning](../../../recommendation-components/2612.04106-job-person-multitask/README.md)
 - [RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling](../../../recommendation-components/2612.15876-rolgal-cvr/README.md)
 - [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../../recommendation-components/2612.04785-cure-coupled/README.md)
+- [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../../recommendation-components/2612.33820-ceos/README.md)
+- [Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling](../../../recommendation-components/2612.35836-etsy-mint/README.md)
 
 </details>
 

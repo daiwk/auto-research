@@ -44,7 +44,8 @@
         "agent-research:clarification-sgp",
         "agent-research:leap-formal-math",
         "agent-research:timeout-cascades",
-        "agent-research:kaer"
+        "agent-research:kaer",
+        "agent-research:rolt-action"
       ]
     },
     {

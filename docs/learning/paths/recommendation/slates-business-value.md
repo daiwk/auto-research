@@ -7,7 +7,7 @@ hide:
 
 # 列表与业务控制：重排、出价和长期价值
 
-[搜广推](index.md) / 176 个问题 · 44 篇论文
+[搜广推](index.md) / 180 个问题 · 45 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">176 个问题 · 44 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 为什么 S2T-PO 需要把会话反馈细分到商品语义 ID 的每一步？ 整页回报混合了多件商品的影响，同一商品的粗粒度选择和细粒度选择也可能方向相反。逐步估值让策略可以区分哪些决策增加了预期长期价值。 页面整体表现较弱，但其中一件商品选择了合适的类目，随后却选错规格。给所有生成步骤相同的惩罚会同时压低有用的类目选择。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-s2t-po-fd31800b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d246db50949e419d">为什么 S2T-PO 需要把会话反馈细分到商品语义 ID 的每一步？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>整页回报混合了多件商品的影响，同一商品的粗粒度选择和细粒度选择也可能方向相反。逐步估值让策略可以区分哪些决策增加了预期长期价值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>页面整体表现较弱，但其中一件商品选择了合适的类目，随后却选错规格。给所有生成步骤相同的惩罚会同时压低有用的类目选择。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-d246db50949e419d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 沿着一件商品从全掩码到完整语义 ID 的路径，怎样计算每个 token 的贡献？ 固定请求与其他商品，从左到右恢复该商品的 token。每恢复一步，用新页面估值减去上一步估值。相邻差值相加会抵消中间项，得到完整页相对掩码页的价值差。 评论家沿路径给出 2.0、2.6、2.4、2.9，三步贡献依次是 0.6、−0.2、0.5，合计 0.9。第二步的贡献为负，即使整条路径提高了估值。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-442766bd6a6f9786">沿着一件商品从全掩码到完整语义 ID 的路径，怎样计算每个 token 的贡献？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定请求与其他商品，从左到右恢复该商品的 token。每恢复一步，用新页面估值减去上一步估值。相邻差值相加会抵消中间项，得到完整页相对掩码页的价值差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>评论家沿路径给出 2.0、2.6、2.4、2.9，三步贡献依次是 0.6、−0.2、0.5，合计 0.9。第二步的贡献为负，即使整条路径提高了估值。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-442766bd6a6f9786">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 与整页共享同一优势的更新相比，S2T-PO 怎样奖励差页面上的有用决策？ 先把页面优势均分给各步，再加上页内中心化且按批次尺度归一的局部贡献。残差和为零，因此单步可改变符号，整页优势总和仍然守恒。 假设页面优势为 −0.4，有两步，归一化残差为 0.5 和 −0.5。两步分别获得 0.3 和 −0.7，总和仍为 −0.4。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-68b315aac1adc50d">与整页共享同一优势的更新相比，S2T-PO 怎样奖励差页面上的有用决策？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先把页面优势均分给各步，再加上页内中心化且按批次尺度归一的局部贡献。残差和为零，因此单步可改变符号，整页优势总和仍然守恒。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>假设页面优势为 −0.4，有两步，归一化残差为 0.5 和 −0.5。两步分别获得 0.3 和 −0.7，总和仍为 −0.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-68b315aac1adc50d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 估算 S2T-PO 的归因开销时，为什么同一页的完整状态只需要计一次？ 每件商品恢复全部 token 后都回到同一完整页。每页有 N 件商品、每件 L 步，单个评论家只需评估 NL 个未完成状态和一个共享终点，还要乘上候选页数和评论家数。 论文的 6 件商品与 4 级语义 ID 对应每页 25 个状态。8 页和 8 个评论家合计每个请求 1600 次状态估值。这个计数允许批处理，不能直接换算成线上时延。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-88c54d56826e005b">估算 S2T-PO 的归因开销时，为什么同一页的完整状态只需要计一次？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每件商品恢复全部 token 后都回到同一完整页。每页有 N 件商品、每件 L 步，单个评论家只需评估 NL 个未完成状态和一个共享终点，还要乘上候选页数和评论家数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>论文的 6 件商品与 4 级语义 ID 对应每页 25 个状态。8 页和 8 个评论家合计每个请求 1600 次状态估值。这个计数允许批处理，不能直接换算成线上时延。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-88c54d56826e005b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:cave-value" data-paper-title="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions 搜广推与 LLM 应用 Walmart Global Tech 2026-12-15 在同一展示位排序不同转化，例如计数、二值和连续消费时，标签取值丰富度会改变监督差值的分散程度。同平台的目标也有不同未来增量收入价值。CaVE 对齐共同事件是否发生，引入逐类型凹变换标签及类型条件专家门控；两种模型把价值放进训练或推理。 成本过高，不复现（审查 DONE）。CPU L1：按类型标签归一化、候选条件专家混合以及两种推理分数。成本过高，不复现（审查 DONE）。normalize_labels 计算显式标签与各自上界的凹变换；item_conditioned_mixture 对给定候选×专家 logits 取 softmax 并混合专家输出；scoring_modes 接收外部概率、CLTR 条件增量估计和已学效用，分别输出 pV 与 u。它不拟合排序/焦点损失、校准头、专家网络或因果价值估计。  因果推断与长期价值 多目标排序 搜广推 列表与业务控制：重排、出价和长期价值 为什么原始二值、计数和连续金额标签需要可比较事件？ 标签尺度和差值分散程度不同，直接比较 raw score 会让富标签类型支配共享学习；共同事件提供概率意义相同的目标。 购买次数可能为 0/1/8，激活动作只有 0/1；是否发生转化可作为共同事件。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-cave-value-c65fee4b" class="ar-learning-paper-anchor"></span>

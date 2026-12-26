@@ -7,7 +7,7 @@ hide:
 
 # 自动研究与高效上线
 
-[搜广推](index.md) / 108 个问题 · 27 篇论文
+[搜广推](index.md) / 116 个问题 · 29 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">108 个问题 · 27 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">116 个问题 · 29 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 Scalpel Edit 为什么用同一查询下的文档分差来定义编辑目标？ 排序依赖候选间的相对分数。独立打分头根据满意度等级差确定目标间隔，上限为 2，只要求补足当前潜在分差的缺口，等级相同的文档对不参与拟合。 两个文档的等级分别为 3 和 0，目标间隔封顶为 2。若高等级文档的潜在分数反而低 0.4，拟合请求就是将分差增加 2.4。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-scalpel-edit-4ef7f43b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fab3288a6db24da4">Scalpel Edit 为什么用同一查询下的文档分差来定义编辑目标？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>排序依赖候选间的相对分数。独立打分头根据满意度等级差确定目标间隔，上限为 2，只要求补足当前潜在分差的缺口，等级相同的文档对不参与拟合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个文档的等级分别为 3 和 0，目标间隔封顶为 2。若高等级文档的潜在分数反而低 0.4，拟合请求就是将分差增加 2.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-fab3288a6db24da4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 已经达到目标间隔的文档对为什么仍要保留在独立打分头的拟合矩阵中？ 这类文档对的目标改变量为零，但特征差仍约束更新方向。多个文档对共享同一组打分权重，保留零目标行可以惩罚编辑其他文档对时对现有分差造成的扰动。 某对所需间隔为 1，原分差为 1.6。若一次编辑又把分差推高 0.5，这一行在加权前产生 0.25 的平方误差。删掉它就失去了这项约束。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-98a04323aafabb6d">已经达到目标间隔的文档对为什么仍要保留在独立打分头的拟合矩阵中？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这类文档对的目标改变量为零，但特征差仍约束更新方向。多个文档对共享同一组打分权重，保留零目标行可以惩罚编辑其他文档对时对现有分差造成的扰动。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>某对所需间隔为 1，原分差为 1.6。若一次编辑又把分差推高 0.5，这一行在加权前产生 0.25 的平方误差。删掉它就失去了这项约束。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-98a04323aafabb6d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 参考查询内中心化与逐文档保持绝对分数有什么区别？ 独立打分头先在每个参考查询内减去平均特征，再惩罚这些特征上的分数变化。所有候选共同平移不会改变相对分差，中心化允许这种平移。逐文档匹配原始分数则会惩罚它。 若两篇文档的潜在分数都增加 0.3，中心化后的扰动均为零。若分别增加 0.3 和 0.1，中心化后的扰动为 0.1 和 −0.1，保护项就会起作用。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-99b9d540a0119630">参考查询内中心化与逐文档保持绝对分数有什么区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>独立打分头先在每个参考查询内减去平均特征，再惩罚这些特征上的分数变化。所有候选共同平移不会改变相对分差，中心化允许这种平移。逐文档匹配原始分数则会惩罚它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若两篇文档的潜在分数都增加 0.3，中心化后的扰动均为零。若分别增加 0.3 和 0.1，中心化后的扰动为 0.1 和 −0.1，保护项就会起作用。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-99b9d540a0119630">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 怎样确认独立打分头解出的系数能正确写回原始特征空间？ 先用拟合集每维特征的均方根缩放输入，求解带参考保护和岭正则的线性系统，再将系数逐维除以同一尺度。检查原始特征与还原权重的内积是否等于缩放空间的预测改变量。 原始特征为 [4, 3]，尺度为 [2, 1]，解得系数 [0.6, 0.2]。还原后的权重增量为 [0.3, 0.2]，两个空间计算的分数增量均为 1.8。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-54d94dce69e71d84">怎样确认独立打分头解出的系数能正确写回原始特征空间？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先用拟合集每维特征的均方根缩放输入，求解带参考保护和岭正则的线性系统，再将系数逐维除以同一尺度。检查原始特征与还原权重的内积是否等于缩放空间的预测改变量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>原始特征为 [4, 3]，尺度为 [2, 1]，解得系数 [0.6, 0.2]。还原后的权重增量为 [0.3, 0.2]，两个空间计算的分数增量均为 1.8。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-54d94dce69e71d84">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 为什么区域沙盒要保留整个地区的交互？ 在观看高度本地化时，同一视频的观众更可能共同留在样本中，协同信息得以保留。 三个邻居都看同一条本地视频，保留整区能保留三人，全局随机抽三人可能只抽到其中一人。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-regional-sandbox-e6c2d745" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-93747475bc8318dc">为什么区域沙盒要保留整个地区的交互？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在观看高度本地化时，同一视频的观众更可能共同留在样本中，协同信息得以保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个邻居都看同一条本地视频，保留整区能保留三人，全局随机抽三人可能只抽到其中一人。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-93747475bc8318dc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 给地区样本计算方向命中率时，基线怎样配对？ 同一改动在生产与沙盒中分别减去同一日历窗口的各自基线，再比较差值的符号。 生产从 0.70 到 0.71，沙盒从 0.61 到 0.62，绝对值有差距但方向命中。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ba0925166d897fca">给地区样本计算方向命中率时，基线怎样配对？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>同一改动在生产与沙盒中分别减去同一日历窗口的各自基线，再比较差值的符号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>生产从 0.70 到 0.71，沙盒从 0.61 到 0.62，绝对值有差距但方向命中。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-ba0925166d897fca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 为什么合并 A/A 噪声之前要在各窗口内去均值？ 不同日期的流量难度可能改变 AUC 水平。只对同窗口的重复运行求离差可以去掉日期偏移。 两个窗口各跑六次，每个窗口内部完全相同，均值分别为 0.6 与 0.8，窗口内噪声为零。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f192a98ea971ea0e">为什么合并 A/A 噪声之前要在各窗口内去均值？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不同日期的流量难度可能改变 AUC 水平。只对同窗口的重复运行求离差可以去掉日期偏移。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个窗口各跑六次，每个窗口内部完全相同，均值分别为 0.6 与 0.8，窗口内噪声为零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-f192a98ea971ea0e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 如何避免把同一个人的重复播放误判成共看？ 按视频收集去重后的观看者集合，再逐条检查集合中是否还有其他用户。 同一人重播三次，共看比例为零。另一人也观看后，这四次观看都有共同观众。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c60da25048d869b1">如何避免把同一个人的重复播放误判成共看？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按视频收集去重后的观看者集合，再逐条检查集合中是否还有其他用户。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一人重播三次，共看比例为零。另一人也观看后，这四次观看都有共同观众。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-c60da25048d869b1">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:agre-rank" data-paper-title="Consensus-Anchored Expansion for Noise-Resilient Re-ranking" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Consensus-Anchored Expansion for Noise-Resilient Re-ranking 搜广推与 LLM 应用 University of Delaware; Microsoft 2026-12-17 论文先用稀疏与稠密检索结果的一致性选出锚点，再按加权质心扩展查询，最后用原查询方向的几何门控过滤候选。 完整实验成本过高，不复现（审查 DONE）。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。CPU L1，Consensus-Anchored Expansion for Noise-Resilient Re-ranking 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  hybrid retrieval query expansion 搜广推 自动研究与高效上线 What makes a consensus anchor safer than a single retriever top result? The anchor must exceed the percentile threshold in both sparse and dense scores. The intersection reduces semantic drift before expansion. A document ranked high by dense retrieval but low by sparse retrieval is not an anchor in the diagnostic. 2026-12-21">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 自动研究与高效上线</a></p>
 <span id="paper-recommendation-agre-rank-0b4160e6" class="ar-learning-paper-anchor"></span>

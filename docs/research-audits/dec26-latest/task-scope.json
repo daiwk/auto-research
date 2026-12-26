@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-26-latest-components",
+  "base_commit": "fb77e0f2bfc71820ac46a3b007cdd7ad0f36cd4f",
+  "papers": [
+    {
+      "id": "recommendation:regional-sandbox",
+      "key": "regional-sandbox",
+      "domain": "recommendation",
+      "arxiv_id": "2612.30146",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.30146v1",
+        "basis": "原文 §4–6 需私有短视频流量、生产排序集群、四个窗口各六次 A/A，以及 29 项生产改动配对回测。区域训练仍用生产一半的加速器，单机无法取得同等数据与在线对照。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "research-serving-loop",
+      "doc": "recommendation-components/2612.30146-regional-sandbox/README.md",
+      "execution_artifact": "docs/recommendation-components/2612.30146-regional-sandbox/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "agent-research:rolt-action",
+      "key": "rolt-action",
+      "domain": "agent-research",
+      "arxiv_id": "2612.30082",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.30082v1",
+        "basis": "表 1–2 的 Qwen3.5-4B 训练使用 4–8 张 GB300，三个环境分别训练 5,000、95,000、23,516 步后还要微调并仿真，超出单卡预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "planning-and-search",
+      "doc": "agent-research/2612.30082-rolt-action/README.md",
+      "execution_artifact": "docs/agent-research/2612.30082-rolt-action/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "foundation-models:inferential-distance",
+      "key": "inferential-distance",
+      "domain": "foundation-models",
+      "arxiv_id": "2612.33079",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.33079v1",
+        "basis": "§3.3 和作者仓库要求对含新词句对调用 o3-mini，再逐原子调用 GPT-5 做分类。表 3 已有 2,156 个蕴含对，原标注服务不可等价取得，整套多模型复评超出预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "evaluation-and-evidence",
+      "doc": "foundation-models/2612.33079-inferential-distance/README.md",
+      "execution_artifact": "docs/foundation-models/2612.33079-inferential-distance/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "recommendation:ceos",
+      "key": "ceos",
+      "domain": "recommendation",
+      "arxiv_id": "2612.33820",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.33820v1",
+        "basis": "§4 的三个私有场景每天约 3,000 万、40 万、17 万次曝光，持续 30 天。三骨干多种子训练与线上归因均超出单机预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "feedback-multitask-causality",
+      "doc": "recommendation-components/2612.33820-ceos/README.md",
+      "execution_artifact": "docs/recommendation-components/2612.33820-ceos/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "post-training:cs-opd",
+      "key": "cs-opd",
+      "domain": "post-training",
+      "arxiv_id": "2612.36722",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.36722v1",
+        "basis": "§4、附录 A.4 的两组 Qwen3 师生训练用 4 张 80 GB A100，17,917 条 DAPO 数学提示，训练与评测上限分别为 8,192 和 31,744 token，超出单卡预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "teacher-and-context",
+      "doc": "post-training/2612.36722-cs-opd/README.md",
+      "execution_artifact": "docs/post-training/2612.36722-cs-opd/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "foundation-models:calibflow",
+      "key": "calibflow",
+      "domain": "foundation-models",
+      "arxiv_id": "2612.38977",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.38977v1",
+        "basis": "表 2 合并六个 9B 专家并评测 25 项任务。附录 A 的四专家单卡冷回放已达 3,765.48 秒、峰值 75 GB，完整多组模型下载与评测超出预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "training-budget",
+      "doc": "foundation-models/2612.38977-calibflow/README.md",
+      "execution_artifact": "docs/foundation-models/2612.38977-calibflow/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "foundation-models:loo-ridge",
+      "key": "loo-ridge",
+      "domain": "foundation-models",
+      "arxiv_id": "2612.39656",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.39656v1",
+        "basis": "§4 在 AIDERv2 和 EuroSAT 上处理 16,723 与 27,000 张图像，需四个预训练骨干、九种正则强度和多组线性探针对照。头部求解适合 CPU，完整图像及权重下载和多臂实验超出本批预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "evaluation-and-evidence",
+      "doc": "foundation-models/2612.39656-loo-ridge/README.md",
+      "execution_artifact": "docs/foundation-models/2612.39656-loo-ridge/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "recommendation:scalpel-edit",
+      "key": "scalpel-edit",
+      "domain": "recommendation",
+      "arxiv_id": "2612.40698",
+      "component_implemented": true,
+      "evaluation_tier": "l1_mechanism",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.40698v1",
+        "basis": "§3–5 需要私有 1.32B 排序器、8,570 条目标记录、参考查询、末层联合编辑和线上流量。作者估算一次编辑 1.90 GPU 小时，复现全部场景的权重和日志不可得。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "research-serving-loop",
+      "doc": "recommendation-components/2612.40698-scalpel-edit/README.md",
+      "execution_artifact": "docs/recommendation-components/2612.40698-scalpel-edit/metrics/component-cpu-seeds42-44.json"
+    },
+    {
+      "id": "recommendation:unimixer-v2",
+      "key": "unimixer-v2",
+      "domain": "recommendation",
+      "arxiv_id": "2612.34300",
+      "component_implemented": false,
+      "evaluation_tier": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.34300v3",
+        "basis": "§7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "history-ranking-backbones",
+      "doc": "recommendation-components/2612.34300-unimixer-v2/README.md"
+    },
+    {
+      "id": "recommendation:s2t-po",
+      "key": "s2t-po",
+      "domain": "recommendation",
+      "arxiv_id": "2612.35210",
+      "component_implemented": false,
+      "evaluation_tier": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.35210v1",
+        "basis": "表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "slates-business-value",
+      "doc": "recommendation-components/2612.35210-s2t-po/README.md"
+    },
+    {
+      "id": "recommendation:etsy-mint",
+      "key": "etsy-mint",
+      "domain": "recommendation",
+      "arxiv_id": "2612.35836",
+      "component_implemented": false,
+      "evaluation_tier": "review_only",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "cost_assessment": {
+        "source": "https://arxiv.org/pdf/2612.35836v1",
+        "basis": "§4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。",
+        "source_location": "Method and experiment sections",
+        "available_resource": "one NVIDIA A100 or A30, or local Mac",
+        "decision": "成本过高，不复现（审查 DONE）",
+        "cost_type": "paper configuration, not locally measured",
+        "local_budget": {
+          "checkpoint_download_bytes": 0,
+          "dataset_download_bytes": 0,
+          "paid_api_calls": 0
+        }
+      },
+      "automatic_retry": false,
+      "automatic_implementation_queue": false,
+      "topic": "feedback-multitask-causality",
+      "doc": "recommendation-components/2612.35836-etsy-mint/README.md"
+    }
+  ],
+  "selected_scope_complete": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false
+}

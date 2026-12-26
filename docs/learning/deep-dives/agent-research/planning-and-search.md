@@ -7,7 +7,7 @@ hide:
 
 # 规划先问何时见反馈，再问要不要展开搜索
 
-[Agent](../index.md) · 更新 2026-11-19 · 24 篇主题资料 / 14 篇重点对照
+[Agent](../index.md) · 更新 2026-12-26 · 25 篇主题资料 / 15 篇重点对照
 
 ReAct 与 ReWOO 改变计划接收观察的时机，ToT 与 LATS 改变候选搜索组织，Jev Lookahead 把后继模拟交给代码，DRAGO 则检查形式计划是否忠实。它们处理不同的不确定性：步骤未知、路线选择、环境可达性与规格错误，不应以搜索次数或本地满分统一排名。
 
@@ -39,6 +39,7 @@ ReAct 与 ReWOO 改变计划接收观察的时机，ToT 与 LATS 改变候选搜
 | [LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks](../../../agent-research/2606.03303-leap-formal-math/README.md) · [原始来源](https://arxiv.org/abs/2606.03303)<br>章节：背景与主要改动、核心公式 | 用持久AND–OR DAG复用已验证lemma，交替非形式blueprint、Lean sketch、compiler反馈与语义分解review；保留v1日期并固定v3核查。 | DRAGO核查形式规格是否忠实且不退化；LEAP还要防止合法分解无进展。形式通过、有用搜索和原任务忠实是三个不同门，均不能把参考答案传给actor。 |
 | [Reducing Inference Cost of Coding Agents with Timeout Cascades](../../../agent-research/2611.24324-timeout-cascades/README.md) · [原始来源](https://arxiv.org/abs/2611.24324v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、高成本完整实验 | 小模型先做所有编程题；只有在时限内产生有效且通过测试的patch才直接结束。超时、空patch、语法错误或测试失败，都转给大模型。大模型从原始任务状态重新开始，不继承小模型的编辑、工具输出或推理。 | BATS在任务内显式维护逐工具预算并由外部verifier决定继续或换路；Timeout Cascades在模型尝试级别用完成时长与验证结果决定冷启动fallback。二者的预算、费用和能力证据不相同。 |
 | [Kaer: Security-Aware Replanning for Multi-Agent Systems](../../../agent-research/2611.24839-kaer/README.md) · [原始来源](https://arxiv.org/abs/2611.24839v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、高成本完整实验 | 不可信子Agent可把恶意指令夹在失败反馈里，诱导orchestrator授予新权限或改任务。Kaer不让自由文本失败报告进入planner，只传部署前固定的失败模板；planner用固定七种确定性算子修改尚未完成的子任务，最后重新验证任务及Agent策略。 | ReAct让自由文本推理与真实观察交替以调整下一步；Kaer针对多Agent失败反馈收窄重规划信息通道，并用静态策略约束修改。它不是把ReAct观察删掉就得到安全，也不判断成功输出真假。 |
+| [RoLT: Robot Learning with Text](../../../agent-research/2612.30082-rolt-action/README.md) · [原始来源](https://arxiv.org/abs/2612.30082v1)<br>章节：背景与主要改动、本地复现 | RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 | encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。 |
 
 </div>
 
@@ -103,6 +104,12 @@ DRAGO的可解规格可能遗漏原任务目标，因此要求诊断和反退化
 计划每一步的能力必须同时属于执行Agent能力集和任务策略；数据依赖只能来自较早步骤，接收Agent必须被来源Agent的输出策略允许，除最终步骤外每个产物都要有后继消费者。RE-EXECUTE、REVISE-DIRECTIVE、RESCOPE、REASSIGN、INSERT、PRUNE、REWIRE按序作用在副本，已完成前缀不变。成功输出与progress报告不传planner，但可能影响执行Agent；这不是全链内容安全证明。测试拒绝模板里追加任意指令、Agent伪报no-close-out、改已完成步骤、前向/自依赖、未消费产物、违规输出流和能力升级；合法插入后必须rewire才能通过。模板仍可撒谎，只是影响范围有限；拒绝plan不证明任务能完成。
 
 对照来源：[kaer](../../../agent-research/2611.24839-kaer/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
+
+### 稀疏动作如何保留时序？
+
+ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。
+
+对照来源：[rolt-action](../../../agent-research/2612.30082-rolt-action/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -218,9 +225,23 @@ DRAGO的可解规格可能遗漏原任务目标，因此要求诊断和反退化
 
     对照来源：[kaer](../../../agent-research/2611.24839-kaer/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
 
+### 稀疏动作如何保留时序？ {#cross-dec26-rolt-action}
+
+??? note "展开答案与例子"
+
+    **答案：** ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。
+
+    **教学例子：** 三帧位置依次为 0、80、100 毫米。仅留首尾会把中间帧还原为 50 毫米，偏差 30 毫米，超过 25 毫米阈值。保留中间帧才能表达先快后慢。
+
+    对照来源：[rolt-action](../../../agent-research/2612.30082-rolt-action/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-26** · ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。
+
+涉及：[rolt-action](../../../agent-research/2612.30082-rolt-action/README.md)
 
 **2026-11-19** · 实现13种模板ID去重、四项计划策略检查、七种算子和INSERT/PRUNE依赖重编号；操作事务化，仅最终有效计划可返回。使用0-based位置，论文k对应本地k−1。本地严格拒绝任务策略外能力，没有实现原文单独的用户授权扩展、LLM planner、MCP gateway、重试调度或真实Cintra。 完整实验高成本不复现，不作能力证据。
 
@@ -258,7 +279,7 @@ DRAGO的可解规格可能遗漏原任务目标，因此要求诊断和反退化
 
 覆盖 16 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 24 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 25 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -286,6 +307,7 @@ DRAGO的可解规格可能遗漏原任务目标，因此要求诊断和反退化
 - [LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks](../../../agent-research/2606.03303-leap-formal-math/README.md)
 - [Reducing Inference Cost of Coding Agents with Timeout Cascades](../../../agent-research/2611.24324-timeout-cascades/README.md)
 - [Kaer: Security-Aware Replanning for Multi-Agent Systems](../../../agent-research/2611.24839-kaer/README.md)
+- [RoLT: Robot Learning with Text](../../../agent-research/2612.30082-rolt-action/README.md)
 
 </details>
 

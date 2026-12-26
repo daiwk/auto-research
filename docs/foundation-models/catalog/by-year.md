@@ -4,6 +4,9 @@
 
 ## 2026
 
+- 2026-12 · [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](../../foundation-models/2612.38977-calibflow/README.md)（`calibflow`）：合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。
+- 2026-12 · [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../foundation-models/2612.39656-loo-ridge/README.md)（`loo-ridge`）：岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。
+- 2026-12 · [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](../../foundation-models/2612.33079-inferential-distance/README.md)（`inferential-distance`）：已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。
 - 2026-12 · [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../foundation-models/2612.28085-closed-book-thinking/README.md)（`closed-book-thinking`）：阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-12 · [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../foundation-models/2612.27983-contention-aware-kv/README.md)（`contention-aware-kv`）：质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-12 · [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../foundation-models/2612.27979-rebasis-compression/README.md)（`rebasis-compression`）：ReBasis 在读状态前先加入一个秩一写入方向，读取扩展后的因子，再截断小型 Gram 矩阵，恢复目标秩的循环状态。

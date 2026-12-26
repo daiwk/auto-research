@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "unimixer-v2",
+  "title": "UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders",
+  "paper_url": "https://arxiv.org/abs/2612.34300v3",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.34300v3",
+  "reviewed_version": "v3",
+  "reviewed_arxiv_id": "2612.34300v3",
+  "detail_path": "recommendation-components/2612.34300-unimixer-v2/README.md",
+  "first_author": "Mingming Ha",
+  "first_author_affiliation": "Kuaishou Technology",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.34300v3#page=1",
+  "affiliation_evidence": "Fixed paper byline, page 1",
+  "organizations": [
+    "Kuaishou Technology"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-21",
+  "published_at": "2026-12-21T08:40:20Z",
+  "updated_at": "2026-12-24T07:40:04Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-25",
+  "first_announced_on": "2026-12-22",
+  "discovered_on": "2026-12-26",
+  "reviewed_on": "2026-12-26",
+  "code": null,
+  "code_status": "No verified author implementation found",
+  "upstream_revision": null,
+  "topic": [
+    "token mixing",
+    "sequence modeling"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "deferred_high_cost",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_code_dir": null,
+  "local_command": null,
+  "evaluation_tier": "review_only",
+  "diagnostic_only": false,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "§7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。 成本过高，不复现（审查 DONE）。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.34300v3",
+    "basis": "§7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。",
+    "source_location": "Method and experiment sections",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "paper configuration, not locally measured",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "summary": "§4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。",
+  "fidelity_note": "This source review includes no local training or inference path.",
+  "method_source_sha256": "c4bb245a5d1298a74371a98e6c72d7dcffc369a3f0cfcffa87ae571e36aa83f3",
+  "readme_sha256": "fe0b4086d7150b9e09df9eb5ea30f7d06f87f89ef76dd65adce9b681bf806412",
+  "english_readme_sha256": "aba1a23f044e88ea108f73133219dd4f4eec45854147669402cf0f932818a5c2",
+  "browse_company": "Kuaishou",
+  "browse_topic": [
+    "生成、排序与冷启动",
+    "排序网络与长序列"
+  ],
+  "online_ab": [
+    {
+      "product": "Kuaishou ads",
+      "metric": "Cumulative active days",
+      "lift_percent": 4.775,
+      "source_url": "https://arxiv.org/pdf/2612.34300v3",
+      "source_location": "§7.5",
+      "traffic": "Nine days vs UniMixer, 5.48% assigned to UniMixer"
+    },
+    {
+      "product": "Kuaishou push",
+      "metric": "DAU",
+      "lift_percent": 0.063,
+      "source_url": "https://arxiv.org/pdf/2612.34300v3",
+      "source_location": "§7.5",
+      "traffic": "Ten days vs TokenMixer-Large, 5.88% assigned to nUniMixer-Seq"
+    }
+  ]
+}

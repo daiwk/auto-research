@@ -443,6 +443,7 @@
 
 ## National University of Defense Technology
 
+- 2026-12-21 · 一作：Bingxiao Wu · [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../2612.36722-cs-opd/README.md)（`cs-opd`）：负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。
 - 2026-09-15 · 一作：Qixiu Li · [TIAO: Token Importance-Aware Policy Optimization for Text Summarization](../2609.16748-tiao/README.md)（`tiao`）：通过遮蔽源文档前后的 token 概率变化估计依赖性，同时重塑轨迹优势并聚焦重要 token 更新。
 
 ## National University of Science and Technology POLITEHNICA Bucharest

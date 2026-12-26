@@ -8,6 +8,7 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [RoLT: Robot Learning with Text](<https://arxiv.org/abs/2612.30082v1>) | 2026-12-18 | [English](../../agent-research/2612.30082-rolt-action/README-en.md) · [Chinese](../../agent-research/2612.30082-rolt-action/README.md) |
 | [Self-Induced Livelock in LLM Agent Harnesses](<https://arxiv.org/abs/2612.29384v1>) | 2026-12-17 | [English](../../agent-research/2612.29384-livelock-governor/README-en.md) · [Chinese](../../agent-research/2612.29384-livelock-governor/README.md) |
 | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](<https://arxiv.org/abs/2612.29081v1>) | 2026-12-17 | [English](../../agent-research/2612.29081-vam-memory-selection/README-en.md) · [Chinese](../../agent-research/2612.29081-vam-memory-selection/README.md) |
 | [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](<https://arxiv.org/abs/2612.28288v1>) | 2026-12-17 | [English](../../agent-research/2612.28288-google-nmr/README-en.md) · [Chinese](../../agent-research/2612.28288-google-nmr/README.md) |

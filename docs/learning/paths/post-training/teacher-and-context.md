@@ -7,7 +7,7 @@ hide:
 
 # 教师与纠错：额外信息何时能帮到学生
 
-[LLM 后训练](index.md) / 248 个问题 · 62 篇论文
+[LLM 后训练](index.md) / 252 个问题 · 63 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">248 个问题 · 62 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">252 个问题 · 63 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 CS-OPD 的负反馈为何不足以指定目标词？ 采样词被教师赋予更低的概率，只给出了减少它的理由。仍需比较候选概率，定位支持不足的词。 把一个词削减 0.1 后，两个可行替代项可以各得 0.05，也可以只让一个得到 0.1。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-cs-opd-09eec83f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-31e694c83102c0ec">CS-OPD 的负反馈为何不足以指定目标词？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>采样词被教师赋予更低的概率，只给出了减少它的理由。仍需比较候选概率，定位支持不足的词。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把一个词削减 0.1 后，两个可行替代项可以各得 0.05，也可以只让一个得到 0.1。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-31e694c83102c0ec">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 采样词落在教师头部之外时如何处理？ 它参加离散程度和候选总质量的计算，缺口集合仍只从教师头部选。 K 为 2 时头部为甲和乙，采到丙，校准用三个词，丙不进缺口集合。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e758fa60842e0466">采样词落在教师头部之外时如何处理？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它参加离散程度和候选总质量的计算，缺口集合仍只从教师头部选。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>K 为 2 时头部为甲和乙，采到丙，校准用三个词，丙不进缺口集合。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-e758fa60842e0466">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 集合 KL 与最大化集合概率的目标差在哪？ 超过目标后，Bernoulli KL 的梯度会把集合质量拉回目标。负对数质量仍会鼓励增加。 目标为 0.6，当前为 0.8 时，继续增大概率会提高 KL。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-473c9a64e4a5a13e">集合 KL 与最大化集合概率的目标差在哪？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>超过目标后，Bernoulli KL 的梯度会把集合质量拉回目标。负对数质量仍会鼓励增加。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标为 0.6，当前为 0.8 时，继续增大概率会提高 KL。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-473c9a64e4a5a13e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 怎样检查代码没有把缺口集合内部重新归一化？ 从全词表求集合质量，比较自动微分的一范数与两倍绝对质量差。只在集合内归一会把质量固定为一。 P 为 0.5、Q 为 0.3 时，梯度一范数应为 0.4。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e99e9f94ed23e2bf">怎样检查代码没有把缺口集合内部重新归一化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>从全词表求集合质量，比较自动微分的一范数与两倍绝对质量差。只在集合内归一会把质量固定为一。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>P 为 0.5、Q 为 0.3 时，梯度一范数应为 0.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-e99e9f94ed23e2bf">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:flex-failure" data-paper-title="Thanks for Failing: Better Test-Time Search from Wrong Attempts" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="Thanks for Failing: Better Test-Time Search from Wrong Attempts LLM 后训练 Meta Superintelligence Labs / UC Berkeley 2026-12-14 重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。 完整实验成本过高，不复现（审查 DONE）。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。CPU L1，FLEx：从失败上下文反向外推 logits 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入同一词表已测的 clean/failure logits；覆盖零强度、反向 mask 和低概率屏蔽。没有生成历史、模型 sampling 或 verifer。  FLEx teacher-and-context LLM 后训练 教师与纠错：额外信息何时能帮到学生 为何用两次同模型预测？ 外推隔离上下文造成的分布变化。 同一 token 在失败历史下分数变高，可向反方向移动。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
 <span id="paper-post-training-flex-failure-27166f3b" class="ar-learning-paper-anchor"></span>

@@ -3463,7 +3463,7 @@
     "teacher-and-context": {
       "title": "教师更强仍可能教错：信息、兼容性与成功行为保护",
       "thesis": "教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。",
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "reviewed_papers": [
         "post-training:p2-mopd",
         "post-training:targeted-guidance",
@@ -3526,7 +3526,8 @@
         "post-training:elpsd",
         "post-training:react-opsd",
         "post-training:cox-opd",
-        "post-training:flex-failure"
+        "post-training:flex-failure",
+        "post-training:cs-opd"
       ],
       "axes": [
         "教师来源：同参数特权视图或独立领域专家",
@@ -3741,6 +3742,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "post-training:cs-opd",
+          "position": "负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。",
+          "tradeoff": "token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -3882,6 +3892,14 @@
           "papers": [
             "post-training:flex-failure",
             "post-training:react-opsd"
+          ]
+        },
+        {
+          "title": "换教师与换监督粒度有什么区别？",
+          "body": "MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。",
+          "papers": [
+            "post-training:cs-opd",
+            "post-training:mopd"
           ]
         }
       ],
@@ -4076,6 +4094,16 @@
           "papers": [
             "post-training:flex-failure",
             "post-training:react-opsd"
+          ]
+        },
+        {
+          "id": "dec26-cs-opd",
+          "question": "换教师与换监督粒度有什么区别？",
+          "answer": "MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。",
+          "example": "目标为 0.6，当前为 0.8 时，继续增大概率会提高 KL。",
+          "papers": [
+            "post-training:cs-opd",
+            "post-training:mopd"
           ]
         }
       ],
@@ -4354,6 +4382,16 @@
           "source_revisions": {
             "post-training:flex-failure": "f78592d4a96ac65d71b9c35654bf61f28df667242ca1d281be06e375aa20ea95",
             "post-training:react-opsd": "68395a735bbc32786f369feb3a370c05d75811b6cdfa436c020be5a03c757238"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "post-training:cs-opd"
+          ],
+          "summary": "MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。",
+          "source_revisions": {
+            "post-training:cs-opd": "92229d8e328261d28332d1157b0d24276fc22c5eabee7f754bad60829b0b29e6"
           }
         }
       ]

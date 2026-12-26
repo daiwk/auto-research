@@ -8,6 +8,9 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](<https://arxiv.org/abs/2612.39656v1>) | 2026-12-23 | [English](../../foundation-models/2612.39656-loo-ridge/README-en.md) · [Chinese](../../foundation-models/2612.39656-loo-ridge/README.md) |
+| [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](<https://arxiv.org/abs/2612.38977v1>) | 2026-12-23 | [English](../../foundation-models/2612.38977-calibflow/README-en.md) · [Chinese](../../foundation-models/2612.38977-calibflow/README.md) |
+| [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](<https://arxiv.org/abs/2612.33079v1>) | 2026-12-20 | [English](../../foundation-models/2612.33079-inferential-distance/README-en.md) · [Chinese](../../foundation-models/2612.33079-inferential-distance/README.md) |
 | [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](<https://arxiv.org/abs/2612.27979v1>) | 2026-12-17 | [English](../../foundation-models/2612.27979-rebasis-compression/README-en.md) · [Chinese](../../foundation-models/2612.27979-rebasis-compression/README.md) |
 | [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](<https://arxiv.org/abs/2612.27983v1>) | 2026-12-17 | [English](../../foundation-models/2612.27983-contention-aware-kv/README-en.md) · [Chinese](../../foundation-models/2612.27983-contention-aware-kv/README.md) |
 | [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](<https://arxiv.org/abs/2612.28085v1>) | 2026-12-17 | [English](../../foundation-models/2612.28085-closed-book-thinking/README-en.md) · [Chinese](../../foundation-models/2612.28085-closed-book-thinking/README.md) |

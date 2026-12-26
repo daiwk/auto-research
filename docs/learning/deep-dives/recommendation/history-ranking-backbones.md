@@ -7,7 +7,7 @@ hide:
 
 # DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？
 
-[搜广推](../index.md) · 更新 2026-12-18 · 84 篇主题资料 / 16 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-26 · 85 篇主题资料 / 17 篇重点对照
 
 比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。
 
@@ -41,6 +41,7 @@ hide:
 | [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../../recommendation-components/2612.26106-recformer-kd/README.md) · [原始来源](https://arxiv.org/abs/2612.26106v1)<br>章节：同主题比较与边界 | CC-RankMixer 在训练阶段共享 FFN 中心并在服务折叠；RecFormer 蒸馏通过训练专用 hidden 支路向主骨干传信号。 | 上线不执行教师 query decoder。 |
 | [FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search](../../../recommendation-components/2612.22932-figen-cvae/README.md) · [原始来源](https://arxiv.org/abs/2612.22932v1)<br>章节：同主题比较与边界 | OmniPreRank 在粗排与精排权重/状态之间复用计算；FiGen 在塔间用条件生成并做轻量目标交互。 | 两者减少在线开销的机制不同。 |
 | [Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking](../../../recommendation-components/2611.27514-dcdn-cross/README.md) · [原始来源](https://arxiv.org/abs/2611.27514v1)<br>章节：同主题比较与边界 | DCN-V2 通过低秩专家显式交叉产生普通多项式项；DCDN 增加原始锚点的受控负幂，能直接产生 x_a/x_b。 | 两者都能产生 x_a x_b，DCDN 还可产生 x_a/x_b。 |
+| [UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders](../../../recommendation-components/2612.34300-unimixer-v2/README.md) · [原始来源](https://arxiv.org/abs/2612.34300v3)<br>章节：背景与主要改动、本地复现 | §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 | §7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。 |
 
 </div>
 
@@ -123,6 +124,12 @@ OmniPreRank 复用阶段间计算；FiGen 生成塔间交互信号。 每个请�
 DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固定当前/原始向量及矩阵，逐项核对两支路和残差，测试禁用倒数。 禁用所有分母时只应得到乘积交叉和残差。
 
 对照来源：[dcdn-cross](../../../recommendation-components/2611.27514-dcdn-cross/README.md) · [dcn-v2](../../../reproductions/2008.13535-dcn-v2/README.md)
+
+### 混合矩阵与行为读取如何分工？
+
+与 HSTU 逐点因果聚合相比，UniMixer-V2 的局部和全局矩阵分别绑定 token 与通道，序列版另读原始历史。评估用户侧复用还要单独检查信息流方向。
+
+对照来源：[unimixer-v2](../../../recommendation-components/2612.34300-unimixer-v2/README.md) · [hstu](../../../reproductions/2402.17152-hstu/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -268,9 +275,23 @@ DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固�
 
     对照来源：[dcdn-cross](../../../recommendation-components/2611.27514-dcdn-cross/README.md) · [dcn-v2](../../../reproductions/2008.13535-dcn-v2/README.md)
 
+### 混合矩阵与行为读取如何分工？ {#cross-dec26-unimixer-v2}
+
+??? note "展开答案与例子"
+
+    **答案：** 与 HSTU 逐点因果聚合相比，UniMixer-V2 的局部和全局矩阵分别绑定 token 与通道，序列版另读原始历史。评估用户侧复用还要单独检查信息流方向。
+
+    **教学例子：** 列向量 [0.3, 0.4] 的范数为 0.5，BallNorm 保持原值，单位归一化会将其变为 [0.6, 0.8]。对 [3, 4] 两者都会给出 [0.6, 0.8]。
+
+    对照来源：[unimixer-v2](../../../recommendation-components/2612.34300-unimixer-v2/README.md) · [hstu](../../../reproductions/2402.17152-hstu/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-26** · 与 HSTU 逐点因果聚合相比，UniMixer-V2 的局部和全局矩阵分别绑定 token 与通道，序列版另读原始历史。评估用户侧复用还要单独检查信息流方向。
+
+涉及：[unimixer-v2](../../../recommendation-components/2612.34300-unimixer-v2/README.md)
 
 **2026-12-18** · DCN-V2 通过低秩专家显式交叉产生普通多项式项；DCDN 增加原始锚点的受控负幂，能直接产生 x_a/x_b。
 
@@ -324,7 +345,7 @@ DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固�
 
 覆盖 73 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 84 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 85 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -412,6 +433,7 @@ DCN-V2 的标准交叉只递增非负幂，DCDN 可递减某坐标指数。 固�
 - [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../../recommendation-components/2612.26106-recformer-kd/README.md)
 - [FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search](../../../recommendation-components/2612.22932-figen-cvae/README.md)
 - [Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking](../../../recommendation-components/2611.27514-dcdn-cross/README.md)
+- [UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders](../../../recommendation-components/2612.34300-unimixer-v2/README.md)
 
 </details>
 

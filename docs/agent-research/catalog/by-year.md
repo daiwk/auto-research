@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [RoLT: Robot Learning with Text](../2612.30082-rolt-action/README.md)（`rolt-action`）：RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。
 - 2026-12 · [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../2612.28288-google-nmr/README.md)（`google-nmr`）：化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-12 · [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../2612.29081-vam-memory-selection/README.md)（`vam-memory-selection`）：VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。
 - 2026-12 · [Self-Induced Livelock in LLM Agent Harnesses](../2612.29384-livelock-governor/README.md)（`livelock-governor`）：反复压缩却没有可观测进展会让协作 harness 陷入循环。有限 governor 检测连续无进展 epoch，并在固定次数后停止转发。

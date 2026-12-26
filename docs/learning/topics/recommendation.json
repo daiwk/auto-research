@@ -254,7 +254,8 @@
         "recommendation:moira",
         "recommendation:recformer-kd",
         "recommendation:figen-cvae",
-        "recommendation:dcdn-cross"
+        "recommendation:dcdn-cross",
+        "recommendation:unimixer-v2"
       ]
     },
     {
@@ -408,7 +409,9 @@
         "recommendation:duoformer",
         "recommendation:job-person-multitask",
         "recommendation:rolgal-cvr",
-        "recommendation:cure-coupled"
+        "recommendation:cure-coupled",
+        "recommendation:ceos",
+        "recommendation:etsy-mint"
       ]
     },
     {
@@ -472,7 +475,8 @@
         "recommendation:rada",
         "recommendation:shopee-odt",
         "recommendation:cave-value",
-        "recommendation:gcr-slate"
+        "recommendation:gcr-slate",
+        "recommendation:s2t-po"
       ]
     },
     {
@@ -519,7 +523,9 @@
         "recommendation:weight-coding",
         "recommendation:aira-retail-ads",
         "recommendation:gamehook-reward",
-        "recommendation:agre-rank"
+        "recommendation:agre-rank",
+        "recommendation:regional-sandbox",
+        "recommendation:scalpel-edit"
       ]
     }
   ]

@@ -10,6 +10,12 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| ranking | [The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search](../../recommendation-components/2612.40698-scalpel-edit/README.md) | Tencent Yuanbao Team，2026-12-24 | 未发现官方代码 | `scalpel-edit`：仅低成本组件，完整实验不复现 |
+| conversion rate | [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../recommendation-components/2612.33820-ceos/README.md) | Meituan，2026-12-21 | 未发现官方代码 | `ceos`：仅低成本组件，完整实验不复现 |
+| pathwise credit | [From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation](../../recommendation-components/2612.35210-s2t-po/README.md) | City University of Hong Kong，2026-12-21 | [原作者入口](https://github.com/Applied-Machine-Learning-Lab/KDD2027-S2TPO)；Verified author repository | 计划键 `s2t-po`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| shopping missions | [Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling](../../recommendation-components/2612.35836-etsy-mint/README.md) | Etsy Inc.，2026-12-21 | 未发现官方代码 | 计划键 `etsy-mint`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| token mixing | [UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders](../../recommendation-components/2612.34300-unimixer-v2/README.md) | Kuaishou Technology，2026-12-21 | 未发现官方代码 | 计划键 `unimixer-v2`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| regional sampling | [Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research](../../recommendation-components/2612.30146-regional-sandbox/README.md) | Google，2026-12-18 | 未发现官方代码 | `regional-sandbox`：仅低成本组件，完整实验不复现 |
 | hybrid retrieval | [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../recommendation-components/2612.27849-agre-rank/README.md) | University of Delaware; Microsoft，2026-12-17 | [原作者入口](https://github.com/Nischal1011/agrerank-retrieval)；Public author source located and linked. | `agre-rank`：仅低成本组件，完整实验不复现 |
 | 召回与匹配 | [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README.md) | Tencent Inc.，2026-12-17 | 未发现官方代码 | `yuanbao-utility`：仅低成本组件，完整实验不复现 |
 | RecFormer | [RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving](../../recommendation-components/2612.26106-recformer-kd/README.md) | Tencent Inc.，2026-12-16 | 未发现官方代码 | `recformer-kd`：仅低成本组件，完整实验不复现 |

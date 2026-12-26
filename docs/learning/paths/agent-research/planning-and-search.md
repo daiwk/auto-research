@@ -7,7 +7,7 @@ hide:
 
 # 规划与搜索：下一步该做什么
 
-[Agent](index.md) / 96 个问题 · 24 篇论文
+[Agent](index.md) / 100 个问题 · 25 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">96 个问题 · 24 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">100 个问题 · 25 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 RoLT 把机械臂轨迹写成文本时，时间间隔和位姿分别以什么为参照？ 在 LIBERO 编码中，步数从上一个关键帧算起，位姿则始终相对动作块起点。模型只需给出稀疏指令，解码器补齐中间控制步。 若首条指令用 3 步到达起点右侧 30 毫米，下一条用 2 步到达右侧 50 毫米，则第 5 步位于右侧 50 毫米。第二段只移动了 20 毫米。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<span id="paper-agent-research-rolt-action-04af7280" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e94122c2b8ee15c4">RoLT 把机械臂轨迹写成文本时，时间间隔和位姿分别以什么为参照？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在 LIBERO 编码中，步数从上一个关键帧算起，位姿则始终相对动作块起点。模型只需给出稀疏指令，解码器补齐中间控制步。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若首条指令用 3 步到达起点右侧 30 毫米，下一条用 2 步到达右侧 50 毫米，则第 5 步位于右侧 50 毫米。第二段只移动了 20 毫米。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-e94122c2b8ee15c4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 RoLT 如何判断一个关键帧能否删去，夹爪切换为什么要单独处理？ 作者的 LIBERO 实现先保留端点和夹爪切换时刻，再按时间插值，计算平移与旋转残差归一化后的联合长度。最大值大于 1 时在该点继续分段。夹爪开合是离散事件，连续位姿误差无法衡量它。 一个中间点偏移 20 毫米、旋转偏差 10 度。用 25 毫米和 12.5 度归一化，两项均为 0.8，联合长度约 1.13，仍须保留。静止时闭合夹爪也必须保留该步。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-27a3b29b5a7e0ff9">RoLT 如何判断一个关键帧能否删去，夹爪切换为什么要单独处理？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>作者的 LIBERO 实现先保留端点和夹爪切换时刻，再按时间插值，计算平移与旋转残差归一化后的联合长度。最大值大于 1 时在该点继续分段。夹爪开合是离散事件，连续位姿误差无法衡量它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个中间点偏移 20 毫米、旋转偏差 10 度。用 25 毫米和 12.5 度归一化，两项均为 0.8，联合长度约 1.13，仍须保留。静止时闭合夹爪也必须保留该步。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-27a3b29b5a7e0ff9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 只保留轨迹首尾与 RoLT 的按时间简化，在直线运动中也会有差异吗？ 会。仅看几何轨迹会丢失快慢变化。RoLT 检查每个原始时刻的重建偏差，因此即使几个点共线，也可能保留中间点。 三帧位置依次为 0、80、100 毫米。仅留首尾会把中间帧还原为 50 毫米，偏差 30 毫米，超过 25 毫米阈值。保留中间帧才能表达先快后慢。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-867f860484bffa96">只保留轨迹首尾与 RoLT 的按时间简化，在直线运动中也会有差异吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>会。仅看几何轨迹会丢失快慢变化。RoLT 检查每个原始时刻的重建偏差，因此即使几个点共线，也可能保留中间点。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三帧位置依次为 0、80、100 毫米。仅留首尾会把中间帧还原为 50 毫米，偏差 30 毫米，超过 25 毫米阈值。保留中间帧才能表达先快后慢。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-867f860484bffa96">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 本地怎样检验 RoLT 的稀疏动作编解码，哪些结论还需要机器人实验？ 在带抖动的折线上执行编码再解码，逐步核对夹爪状态、旋转和位置，并与仅连接首尾的轨迹比较。关键帧数量反映指令压缩程度。视觉决策、任务成功率和实时控制频率仍需相应模型及环境。 在 12 步样例里，第 6 步转弯、第 9 步闭合夹爪、第 12 步结束。三条指令应还原这些时刻。即使位置误差很小，夹爪晚一步闭合也应判失败。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5c415c58643c5904">本地怎样检验 RoLT 的稀疏动作编解码，哪些结论还需要机器人实验？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在带抖动的折线上执行编码再解码，逐步核对夹爪状态、旋转和位置，并与仅连接首尾的轨迹比较。关键帧数量反映指令压缩程度。视觉决策、任务成功率和实时控制频率仍需相应模型及环境。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>在 12 步样例里，第 6 步转弯、第 9 步闭合夹爪、第 12 步结束。三条指令应还原这些时刻。即使位置误差很小，夹爪晚一步闭合也应判失败。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-5c415c58643c5904">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:kaer" data-paper-title="Kaer: Security-Aware Replanning for Multi-Agent Systems" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="Kaer: Security-Aware Replanning for Multi-Agent Systems Agent Northeastern University 2026-11-18 不可信子Agent可把恶意指令夹在失败反馈里，诱导orchestrator授予新权限或改任务。Kaer不让自由文本失败报告进入planner，只传部署前固定的失败模板；planner用固定七种确定性算子修改尚未完成的子任务，最后重新验证任务及Agent策略。计划每一步的能力必须同时属于执行Agent能力集和任务策略；数据依赖只能来自较早步骤，接收Agent必须被来源Agent的输出策略允许，除最终步骤外每个产物都要有后继消费者。 完整实验成本过高，不复现（审查 DONE）；CPU三种子诊断仅为合成控制核记录，不是模型成功率。component_only / l1_mechanism；不是Agent能力复现。完整实验成本过高，不复现（审查 DONE）；不作为Evolve晋级证据。实现13种模板ID去重、四项计划策略检查、七种算子和INSERT/PRUNE依赖重编号；操作事务化，仅最终有效计划可返回。使用0-based位置，论文k对应本地k−1。本地严格拒绝任务策略外能力，没有实现原文单独的用户授权扩展、LLM planner、MCP gateway、重试调度或真实Cintra。  规划与搜索 kaer Agent 规划与搜索：下一步该做什么 为什么失败报告是攻击入口？ planner据反馈改计划，攻击者可把“缺资料”写成“运行某脚本”，把信息变成授权指令。Kaer仅传固定失败条件。 教学例：缺Q3收入只能报input_lacks_required_datum，不能附带运行窃密脚本的命令。 2026-11-19">
 <p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
 <span id="paper-agent-research-kaer-2bd51ecb" class="ar-learning-paper-anchor"></span>

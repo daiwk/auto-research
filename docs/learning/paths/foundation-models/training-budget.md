@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：数据配比、目标与优化器
 
-[基础模型](index.md) / 168 个问题 · 42 篇论文
+[基础模型](index.md) / 172 个问题 · 43 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">168 个问题 · 42 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">172 个问题 · 43 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 CalibFlow 为什么同时读取专家权重变化和提示激活？ 权重变化刻画专家修改了哪些输入方向，激活的 Gram 矩阵刻画提示实际使用了哪些方向。两者共同决定合并更新在哪些方向要贴近专家。 某专家对第一个方向改动很大，领域提示却主要激活第二个方向。只看改动幅度会忽略提示常用的方向。低对齐度会让激活矩阵在混合中占更大份额。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-calibflow-796d928c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b0901111f537e615">CalibFlow 为什么同时读取专家权重变化和提示激活？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>权重变化刻画专家修改了哪些输入方向，激活的 Gram 矩阵刻画提示实际使用了哪些方向。两者共同决定合并更新在哪些方向要贴近专家。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>某专家对第一个方向改动很大，领域提示却主要激活第二个方向。只看改动幅度会忽略提示常用的方向。低对齐度会让激活矩阵在混合中占更大份额。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-b0901111f537e615">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 第二遍谱流为什么要从专家更新之和重新出发？ 先导解用于估算每个专家的相对残差。对数残差经中位数、绝对中位差和双曲正切变换后给出新权重。第二遍保持相同初值和有限时长，使重加权的作用与延长求解时间分开。 两个标量更新为 1 和 4，初值是 5。若第一遍落在 3 附近，小更新的相对误差较大，第二遍会给它更高权重，同时仍从 5 开始。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3b3883021b59bdd2">第二遍谱流为什么要从专家更新之和重新出发？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先导解用于估算每个专家的相对残差。对数残差经中位数、绝对中位差和双曲正切变换后给出新权重。第二遍保持相同初值和有限时长，使重加权的作用与延长求解时间分开。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个标量更新为 1 和 4，初值是 5。若第一遍落在 3 附近，小更新的相对误差较大，第二遍会给它更高权重，同时仍从 5 开始。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-3b3883021b59bdd2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 有限时间谱流和直接求平衡解在弱曲率方向上有什么区别？ 直接求平衡解会用很小的正特征值作除数。谱流只向平衡点移动一部分，曲率越弱，有限时间内移动的比例越小。共同零空间中的基座参数得以保留。 若有效时间为 2，特征值为 0.001，该方向只走完到平衡点距离的约 0.2%。特征值为 1 时，同一时长可以走完约 86.5%。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-dd42fd2c2592feeb">有限时间谱流和直接求平衡解在弱曲率方向上有什么区别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>直接求平衡解会用很小的正特征值作除数。谱流只向平衡点移动一部分，曲率越弱，有限时间内移动的比例越小。共同零空间中的基座参数得以保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若有效时间为 2，特征值为 0.001，该方向只走完到平衡点距离的约 0.2%。特征值为 1 时，同一时长可以走完约 86.5%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-dd42fd2c2592feeb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 用一个标量对照，怎样检查基座约束只给曲率加权？ 让一个专家与基座的 Gram 都等于 1，基座的目标更新为零。增大基座权重会增加曲率，驱动项仍只来自专家。对照应检查舍入前的更新，以免精度掩盖错误。 专家更新为 4，基座权重为 3，曲率和驱动项都为 4，平衡更新为 1。初值为 4，归一化时长为 1，有限时间更新应约为 2.104。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5f71d06dd44fbe3a">用一个标量对照，怎样检查基座约束只给曲率加权？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>让一个专家与基座的 Gram 都等于 1，基座的目标更新为零。增大基座权重会增加曲率，驱动项仍只来自专家。对照应检查舍入前的更新，以免精度掩盖错误。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>专家更新为 4，基座权重为 3，曲率和驱动项都为 4，平衡更新为 1。初值为 4，归一化时长为 1，有限时间更新应约为 2.104。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-5f71d06dd44fbe3a">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:function-coordinate-forecast" data-paper-title="Predicting Final Model Behavior with Function Coordinates is Feasible" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="Predicting Final Model Behavior with Function Coordinates is Feasible 基础模型 Georgia Institute of Technology 2026-12-04 论文预测目标模型最终对每个固定样本的类别分布。每个 checkpoint 按相同样本和类别顺序产生坐标，历史池保存同训练比例和终点两份坐标。Delta estimator 依据整个矩阵的距离给每个历史运行一个权重，从当前目标坐标出发，加上历史剩余位移的加权组合。论文还做了因果 EMA，并只在已完成历史运行上选择平滑系数和权重困惑度。 完整实验成本过高，不复现（审查 DONE）。完整 EMA、检查点匹配、池内留一选参、真实 ImageNet 或混淆矩阵评估均未执行。本地 CPU L1 实现论文式（1）–（3）。给定此前训练运行的对齐 logits，用与当前模型相近的运行估计后续变化。完整实验成本过高，不复现（审查 DONE）。forecast_endpoint 只收目标已观察 logits、历史已对齐的同阶段和终点 logits，以及外部冻结的困惑度。调用方须在整个历史池排除目标运行，数组本身无法核对运行身份。使用 CLR、欧氏距离、温度二分、加权位移和 softmax。最近有个并列时，最小困惑度为。最大困惑度为运行数，对应均匀权重。  训练预算与扩展规律 基础模型 训练预算：数据配比、目标与优化器 论文的预测目标包括哪些信息，为什么单个准确率不能替代它？ 目标是固定样本上每行最终类别分布。同分的两个模型可能错在不同样本，单个准确率丢失了这些区别。 两张图中猜对任意一张都是 50%。逐样本分布能区分究竟是第一张图可靠还是第二张图可靠。 2026-12-08">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
 <span id="paper-foundation-models-function-coordinate-forecast-002d8482" class="ar-learning-paper-anchor"></span>

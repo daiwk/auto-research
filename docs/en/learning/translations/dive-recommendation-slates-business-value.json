@@ -126,6 +126,38 @@
       "fields": {
         "summary": "Reviewed RLBP's nine daily actions, production gamma=0, negative CPC lift, Q fusion, and external preprocessing. Distinguished states, actions, and rewards from PRL-PUTS policy sweeps. Broadened the topic title without changing its stable ID or route."
       }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:s2t-po": {
+      "source_sha256": "4c0e590a348354cd81329a946c1426276a57a65c943f73a0f138d84ff9a9a6d3",
+      "reviewed": true,
+      "fields": {
+        "position": "A bootstrapped critic ensemble discounts disagreement before standardizing slate scores. Restore one semantic ID level at a time with other items fixed and distribute local credit across tokens. Serving omits the critics.",
+        "tradeoff": "Table 1 and §4.2 use two 48 GB L20s, eight critics, over 322M KR-27K interactions and GPT-5.4 simulation. Full trajectories and private traffic exceed budget."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/10": {
+      "source_sha256": "6f9d59b30f7f8d49b6169a75ed18228857020b636e60e93df65efb9f0322f4bc",
+      "reviewed": true,
+      "fields": {
+        "title": "When can slate feedback be assigned to an ID position?",
+        "body": "Sort-Gen predicts cumulative clicks and payments along generated prefixes. S2T-PO fixes other items and restores semantic ID levels to apportion slate advantage. The prefixes intervene on different objects."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/dec26-s2t-po": {
+      "source_sha256": "1d243dbf4b7c0ba8a9914175403e2e7cad9e30b76b49bbfc8bf3766bac00baf5",
+      "reviewed": true,
+      "fields": {
+        "question": "When can slate feedback be assigned to an ID position?",
+        "answer": "Sort-Gen predicts cumulative clicks and payments along generated prefixes. S2T-PO fixes other items and restores semantic ID levels to apportion slate advantage. The prefixes intervene on different objects.",
+        "example": "Take a page advantage of −0.4 and two decisions with normalized residuals of 0.5 and −0.5. Their advantages become 0.3 and −0.7, still adding up to −0.4."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-26/9": {
+      "source_sha256": "f5e7549501ac3bad7c21cb0ebc205d3200cf0ad629cedd66ae683ca0cc88c210",
+      "reviewed": true,
+      "fields": {
+        "summary": "Sort-Gen predicts cumulative clicks and payments along generated prefixes. S2T-PO fixes other items and restores semantic ID levels to apportion slate advantage. The prefixes intervene on different objects."
+      }
     }
   }
 }

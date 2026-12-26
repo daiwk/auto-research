@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：评测采样、读出与可靠性
 
-[基础模型](index.md) / 136 个问题 · 34 篇论文
+[基础模型](index.md) / 144 个问题 · 36 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">136 个问题 · 34 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">144 个问题 · 36 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 岭分类器已经选对类别，为什么还要给它的分数做温度校准？ 岭回归用平方损失拟合独热目标，分数差距未必对应合理的预测概率。正逆温度可以调整概率集中程度，同时保持固定分类头的类别顺序。 四类分数恰好是 1、0、0、0 时，第一类的 softmax 概率只有约 47.5%。把分数都乘 3 后，它升至约 87.0%，获胜类别不变。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-loo-ridge-e2d8d113" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-73b3503e63c598bc">岭分类器已经选对类别，为什么还要给它的分数做温度校准？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>岭回归用平方损失拟合独热目标，分数差距未必对应合理的预测概率。正逆温度可以调整概率集中程度，同时保持固定分类头的类别顺序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四类分数恰好是 1、0、0、0 时，第一类的 softmax 概率只有约 47.5%。把分数都乘 3 后，它升至约 87.0%，获胜类别不变。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-73b3503e63c598bc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 解析留一法如何从一次岭拟合中消去单个样本对自身分数的影响？ 对给定正则强度，复用 Cholesky 因子求三角方程，取解向量的平方范数作为该样本的杠杆值。先从拟合分数中减去杠杆值乘独热标签，再除以 1 减杠杆值，就得到删去该行后对它的预测。 二分类样本的拟合分数为 0.7 和 0.3，标签为第一类，杠杆值为 0.4。扣除自身贡献后得到 0.3 和 0.3，再除以 0.6，留一分数变成 0.5 和 0.5。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a729695f0df19512">解析留一法如何从一次岭拟合中消去单个样本对自身分数的影响？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对给定正则强度，复用 Cholesky 因子求三角方程，取解向量的平方范数作为该样本的杠杆值。先从拟合分数中减去杠杆值乘独热标签，再除以 1 减杠杆值，就得到删去该行后对它的预测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>二分类样本的拟合分数为 0.7 和 0.3，标签为第一类，杠杆值为 0.4。扣除自身贡献后得到 0.3 和 0.3，再除以 0.6，留一分数变成 0.5 和 0.5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-a729695f0df19512">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 训练集内直接校准、单独留出校准集和解析留一校准各自用了哪些标签？ 直接校准在已经参与拟合的标签上评价原分数，容易过于乐观。单独留出法把一部分标签专用于校准。解析留一法让每行的校准分数都来自排除该行标签的拟合，选好参数后仍可用全部训练行构造分类头。 有 100 个训练样本时，留出 20 个会让分类头只用 80 个样本。解析留一法为每个样本得到等价于用其余 99 个拟合的分数，最终分类头可使用全部 100 个。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0302cdd67241a60b">训练集内直接校准、单独留出校准集和解析留一校准各自用了哪些标签？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>直接校准在已经参与拟合的标签上评价原分数，容易过于乐观。单独留出法把一部分标签专用于校准。解析留一法让每行的校准分数都来自排除该行标签的拟合，选好参数后仍可用全部训练行构造分类头。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>有 100 个训练样本时，留出 20 个会让分类头只用 80 个样本。解析留一法为每个样本得到等价于用其余 99 个拟合的分数，最终分类头可使用全部 100 个。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-0302cdd67241a60b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 本地如何验证岭分类器的正则强度与逆温度选择，同时保持测试集隔离？ 只向选择函数传入训练特征和标签。逐个正则候选在有界正区间内最小化留一负对数似然，再选损失最低的组合。用逐行删除并重新拟合的独立计算核对分数，测试标签不参与选择。 对 36 行合成特征，在选中的正则强度下显式求解 36 个各有 35 行的岭问题，逐行与解析结果比较。若所有分数都一致，也只能说明删点计算正确，遥感图像表现还需另测。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-d0869abf2d2739b3">本地如何验证岭分类器的正则强度与逆温度选择，同时保持测试集隔离？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只向选择函数传入训练特征和标签。逐个正则候选在有界正区间内最小化留一负对数似然，再选损失最低的组合。用逐行删除并重新拟合的独立计算核对分数，测试标签不参与选择。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>对 36 行合成特征，在选中的正则强度下显式求解 36 个各有 35 行的岭问题，逐行与解析结果比较。若所有分数都一致，也只能说明删点计算正确，遥感图像表现还需另测。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-d0869abf2d2739b3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 为什么假设中新增两个词，推断距离 D 仍可能只有 1？ D 统计由前提独立支持的最小推断单元。表达同一个新事实的多个词可共同构成一个单元，只有包含词汇新意的单元才参与计数。 前提提到 Madrid，假设改用 Spain’s capital。如果两个新词合在一起才能指向同一个城市，就只贡献一个专门知识单元。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-inferential-distance-1a1f88df" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b557832b8cae3291">为什么假设中新增两个词，推断距离 D 仍可能只有 1？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>D 统计由前提独立支持的最小推断单元。表达同一个新事实的多个词可共同构成一个单元，只有包含词汇新意的单元才参与计数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>前提提到 Madrid，假设改用 Spain’s capital。如果两个新词合在一起才能指向同一个城市，就只贡献一个专门知识单元。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-b557832b8cae3291">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 怎样判断一段连续的新表达应拆成几个推断单元？ 尝试拆分假设片段，并为各部分分别找出足以蕴含它的前提片段。能独立得到支持的部分可以拆开。划分完成后，每个新词位置必须恰好落在一个单元内。 把 more than one year 改成 longer than 12 months。比较关系和时长各有独立依据，可以拆成两个单元。单独的 12 无法表达原来的时长。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-8b7a3d3cacf67e6e">怎样判断一段连续的新表达应拆成几个推断单元？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>尝试拆分假设片段，并为各部分分别找出足以蕴含它的前提片段。能独立得到支持的部分可以拆开。划分完成后，每个新词位置必须恰好落在一个单元内。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把 more than one year 改成 longer than 12 months。比较关系和时长各有独立依据，可以拆成两个单元。单独的 12 无法表达原来的时长。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-8b7a3d3cacf67e6e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 为什么按 D 分层时要区分零距离与不蕴含？ D 只在蕴含对上定义。零距离表示没有通过新词体现的推断单元，仍可能需要理解语序。把不蕴含对也放进零距离组会改变该组召回率的分母。 两个零距离正例都判对，一个不蕴含对也被正确拒绝。零距离组的召回应为 2/2。若将负例也算入分母，数值会误降为 2/3。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1532da76587ffb76">为什么按 D 分层时要区分零距离与不蕴含？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>D 只在蕴含对上定义。零距离表示没有通过新词体现的推断单元，仍可能需要理解语序。把不蕴含对也放进零距离组会改变该组召回率的分母。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个零距离正例都判对，一个不蕴含对也被正确拒绝。零距离组的召回应为 2/2。若将负例也算入分母，数值会误降为 2/3。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-1532da76587ffb76">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 本地评测器能发现哪些原子标注错误，还需要人或模型判断什么？ 评测器核对跨度边界和新词位置的覆盖、重复归属，再按标注统计距离与类型。前提是否真的支持每个片段、片段是否已最小化，仍由外部标注者判断。 若两个假设片段都占用位置 3，评测器会拒绝。若把两个本可独立推导的事实合成一个合法跨度，位置检查可以通过，仍需复查语义。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-2c52006bed22360b">本地评测器能发现哪些原子标注错误，还需要人或模型判断什么？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>评测器核对跨度边界和新词位置的覆盖、重复归属，再按标注统计距离与类型。前提是否真的支持每个片段、片段是否已最小化，仍由外部标注者判断。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若两个假设片段都占用位置 3，评测器会拒绝。若把两个本可独立推导的事实合成一个合法跨度，位置检查可以通过，仍需复查语义。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-2c52006bed22360b">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:spanner" data-paper-title="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers 基础模型 No institutional affiliation stated on fixed-v1 first page; name/email only 2026-11-30 相近输出既可能来自权重继承，也可能只是蒸馏；直接逐元素比较又受 residual 旋转、head/neuron 置换与不同层数影响。Spanner 从 attention 和 MLP 构造五种不变量，在固定共享 token 坐标投影，再比较层 fingerprint 张成空间。它是去除部分对称性后的伪度量：距离零不意味着两模型相同，更不证明相同能力或法律上的来源关系。 完整模型 campaign 成本过高，不复现（审查 DONE）。仅 L1 诊断，不是模型能力、GPU 评测或 Evolve 晋级证据；CPU L1：在调用者提供的小矩阵上实际构造五种不变量与层空间投影。无权重下载、tokenizer 导入或模型能力实验；不是谱系审计结论。完整模型 campaign 成本过高，不复现（审查 DONE）。fold_linear 只执行调用者给定的真实架构线性折叠，不自动识别任意 checkpoint；shared_token_coordinates 中心化；attention_fingerprint/mlp_fingerprint 实际构造全部五项；  权重谱系 对称不变量 共享token层span 基础模型 能力证据：评测采样、读出与可靠性 SPANNER 距离为零，为什么不等于两个模型完全相同？ 它有意忽略部分保持功能的权重对称性，并比较层span而非逐层身份。不同权重/重复层可有同一投影；零距离不是相同能力、唯一parent或法律归因证明。 教学例：复制一层的fingerprint不会改变span，其角距离仍为零，但层数已经不同。 2026-12-02">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
 <span id="paper-foundation-models-spanner-7b6d5838" class="ar-learning-paper-anchor"></span>

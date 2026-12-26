@@ -7,7 +7,7 @@ hide:
 
 # 从更便宜的一次前向，到可验证的长期研究闭环
 
-[搜广推](../index.md) · 更新 2026-12-21 · 27 篇主题资料 / 13 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-26 · 29 篇主题资料 / 15 篇重点对照
 
 ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。
 
@@ -38,6 +38,8 @@ ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练�
 | [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../../recommendation-components/2612.19625-aira-retail-ads/README.md) · [原始来源](https://arxiv.org/abs/2612.19625v1)<br>章节：同主题比较与边界 | AIRA 在目录层离线迭代提示并验证多标题资产，在线通过冻结规则择一。 | PG 优先保障生成检索训练/服务特征解释一致，AIRA 的盲评与在线质量指标决定两个不同阶段的改进。 |
 | [Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising](../../../recommendation-components/2612.23903-gamehook-reward/README.md) · [原始来源](https://arxiv.org/abs/2612.23903v1)<br>章节：同主题比较与边界 | CutAgent 的 creative gene 管理叙述单元和视频修复；GameHook 显式将真实玩法有效性放在双目标奖励前。 | 脚本有效性未通过的 hook 不进入高分。 |
 | [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../../recommendation-components/2612.27849-agre-rank/README.md) · [原始来源](https://arxiv.org/abs/2612.27849v1)<br>章节：背景与主要改动、本地复现 | Consensus-Anchored Expansion for Noise-Resilient Re-ranking adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research](../../../recommendation-components/2612.30146-regional-sandbox/README.md) · [原始来源](https://arxiv.org/abs/2612.30146v1)<br>章节：背景与主要改动、本地复现 | 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 | sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。 |
+| [The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search](../../../recommendation-components/2612.40698-scalpel-edit/README.md) · [原始来源](https://arxiv.org/abs/2612.40698v1)<br>章节：背景与主要改动、本地复现 | 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 | fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。 |
 
 </div>
 
@@ -102,6 +104,18 @@ CutAgent 管创意基因与制作流程，GameHook 在 hook 规划中控制玩�
 Sparse–dense consensus seeds anchors, expands the query by a weighted centroid and gates candidates against the original query direction before neural refinement. This update keeps the source result separate from the local diagnostic or cost decision.
 
 对照来源：[agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md) · [agentic-rec-tune](../../../reproductions/2604.26969-agentic-rec-tune/README.md)
+
+### 相同训练行数能保住哪些关系？
+
+Effective Training Time 分解训练流水线的时间损耗。区域沙盒还需检验缩小后的数据能否预测生产变化。若用户跨区观看占主导，保留单一区域也可能截断共看关系。
+
+对照来源：[regional-sandbox](../../../recommendation-components/2612.30146-regional-sandbox/README.md) · [effective-training-time](../../../reproductions/2610.02057-effective-training-time/README.md)
+
+### 重排偏差应该改查询还是权重？
+
+AgreRank 以稀疏与稠密召回共识扩展单次查询。Scalpel Edit 更新共享权重，影响范围可跨查询，因此另用参考查询约束副作用。两者的回归检查应分别关注锚点漂移和通用分差。
+
+对照来源：[scalpel-edit](../../../recommendation-components/2612.40698-scalpel-edit/README.md) · [agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -227,9 +241,37 @@ Sparse–dense consensus seeds anchors, expands the query by a weighted centroid
 
     对照来源：[agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md) · [agentic-rec-tune](../../../reproductions/2604.26969-agentic-rec-tune/README.md)
 
+### 相同训练行数能保住哪些关系？ {#cross-dec26-regional-sandbox}
+
+??? note "展开答案与例子"
+
+    **答案：** Effective Training Time 分解训练流水线的时间损耗。区域沙盒还需检验缩小后的数据能否预测生产变化。若用户跨区观看占主导，保留单一区域也可能截断共看关系。
+
+    **教学例子：** 两个窗口各跑六次，每个窗口内部完全相同，均值分别为 0.6 与 0.8，窗口内噪声为零。
+
+    对照来源：[regional-sandbox](../../../recommendation-components/2612.30146-regional-sandbox/README.md) · [effective-training-time](../../../reproductions/2610.02057-effective-training-time/README.md)
+
+### 重排偏差应该改查询还是权重？ {#cross-dec26-scalpel-edit}
+
+??? note "展开答案与例子"
+
+    **答案：** AgreRank 以稀疏与稠密召回共识扩展单次查询。Scalpel Edit 更新共享权重，影响范围可跨查询，因此另用参考查询约束副作用。两者的回归检查应分别关注锚点漂移和通用分差。
+
+    **教学例子：** 若两篇文档的潜在分数都增加 0.3，中心化后的扰动均为零。若分别增加 0.3 和 0.1，中心化后的扰动为 0.1 和 −0.1，保护项就会起作用。
+
+    对照来源：[scalpel-edit](../../../recommendation-components/2612.40698-scalpel-edit/README.md) · [agre-rank](../../../recommendation-components/2612.27849-agre-rank/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-26** · AgreRank 以稀疏与稠密召回共识扩展单次查询。Scalpel Edit 更新共享权重，影响范围可跨查询，因此另用参考查询约束副作用。两者的回归检查应分别关注锚点漂移和通用分差。
+
+涉及：[scalpel-edit](../../../recommendation-components/2612.40698-scalpel-edit/README.md)
+
+**2026-12-26** · Effective Training Time 分解训练流水线的时间损耗。区域沙盒还需检验缩小后的数据能否预测生产变化。若用户跨区观看占主导，保留单一区域也可能截断共看关系。
+
+涉及：[regional-sandbox](../../../recommendation-components/2612.30146-regional-sandbox/README.md)
 
 **2026-12-21** · Added Consensus-Anchored Expansion for Noise-Resilient Re-ranking with its fixed source, mechanism/cost boundary and local review scope.
 
@@ -267,7 +309,7 @@ Sparse–dense consensus seeds anchors, expands the query by a weighted centroid
 
 覆盖 19 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 27 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 29 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -298,6 +340,8 @@ Sparse–dense consensus seeds anchors, expands the query by a weighted centroid
 - [Debate, Distill, Deploy: LLM-Generated Product Titles in Web-Scale E-Commerce Advertising](../../../recommendation-components/2612.19625-aira-retail-ads/README.md)
 - [Hook First, Play Real: Balancing Personalization and Gameplay Fidelity in Game Video Advertising](../../../recommendation-components/2612.23903-gamehook-reward/README.md)
 - [Consensus-Anchored Expansion for Noise-Resilient Re-ranking](../../../recommendation-components/2612.27849-agre-rank/README.md)
+- [Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research](../../../recommendation-components/2612.30146-regional-sandbox/README.md)
+- [The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search](../../../recommendation-components/2612.40698-scalpel-edit/README.md)
 
 </details>
 

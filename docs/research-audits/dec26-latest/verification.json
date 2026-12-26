@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-26",
+  "component_tests": 95,
+  "delivery_tests": 13,
+  "seed_diagnostics": 24,
+  "raw_seconds": 3.439616667019436,
+  "remote_ci": "Pending at commit time. See live PR checks for the final commit.",
+  "documentation_catalog_regression": "23 passed including the 12 original intake assertions after adding terminal cost wording. Latest delivery suite includes one further production-arm test.",
+  "metric_schema": "1388 artifacts, zero migrations after recording the synthetic generator fingerprints",
+  "local_contracts": [
+    "Ruff",
+    "compileall",
+    "paper specs check/validate",
+    "fidelity",
+    "platform",
+    "GPU evidence",
+    "minimal-install contracts",
+    "410 adapter manifest",
+    "discovery reconciliation",
+    "English coverage",
+    "learning generator",
+    "strict MkDocs"
+  ],
+  "full_suite": "See final PR checks. The first local run started before the terminal wording correction."
+}

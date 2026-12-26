@@ -4,6 +4,7 @@
 
 ## 2026
 
+- 2026-12 · [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../2612.36722-cs-opd/README.md)（`cs-opd`）：负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。
 - 2026-12 · [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../2612.28864-apex-projection/README.md)（`apex-projection`）：APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。
 - 2026-12 · [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../2612.29403-curse-corpus/README.md)（`curse-corpus`）：A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。
 - 2026-12 · [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../2612.21487-flex-failure/README.md)（`flex-failure`）：重复采样忽略之前的错误，直接把失败放进新上下文又可能保留其偏差。FLEx 对同一模型的干净/失败条件预测做对比。

@@ -70,9 +70,592 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5734 个问题 · 1431 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5778 个问题 · 1442 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 Scalpel Edit 为什么用同一查询下的文档分差来定义编辑目标？ 排序依赖候选间的相对分数。独立打分头根据满意度等级差确定目标间隔，上限为 2，只要求补足当前潜在分差的缺口，等级相同的文档对不参与拟合。 两个文档的等级分别为 3 和 0，目标间隔封顶为 2。若高等级文档的潜在分数反而低 0.4，拟合请求就是将分差增加 2.4。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-scalpel-edit-4ef7f43b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fab3288a6db24da4">Scalpel Edit 为什么用同一查询下的文档分差来定义编辑目标？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>排序依赖候选间的相对分数。独立打分头根据满意度等级差确定目标间隔，上限为 2，只要求补足当前潜在分差的缺口，等级相同的文档对不参与拟合。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个文档的等级分别为 3 和 0，目标间隔封顶为 2。若高等级文档的潜在分数反而低 0.4，拟合请求就是将分差增加 2.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-fab3288a6db24da4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 已经达到目标间隔的文档对为什么仍要保留在独立打分头的拟合矩阵中？ 这类文档对的目标改变量为零，但特征差仍约束更新方向。多个文档对共享同一组打分权重，保留零目标行可以惩罚编辑其他文档对时对现有分差造成的扰动。 某对所需间隔为 1，原分差为 1.6。若一次编辑又把分差推高 0.5，这一行在加权前产生 0.25 的平方误差。删掉它就失去了这项约束。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-98a04323aafabb6d">已经达到目标间隔的文档对为什么仍要保留在独立打分头的拟合矩阵中？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这类文档对的目标改变量为零，但特征差仍约束更新方向。多个文档对共享同一组打分权重，保留零目标行可以惩罚编辑其他文档对时对现有分差造成的扰动。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>某对所需间隔为 1，原分差为 1.6。若一次编辑又把分差推高 0.5，这一行在加权前产生 0.25 的平方误差。删掉它就失去了这项约束。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-98a04323aafabb6d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 参考查询内中心化与逐文档保持绝对分数有什么区别？ 独立打分头先在每个参考查询内减去平均特征，再惩罚这些特征上的分数变化。所有候选共同平移不会改变相对分差，中心化允许这种平移。逐文档匹配原始分数则会惩罚它。 若两篇文档的潜在分数都增加 0.3，中心化后的扰动均为零。若分别增加 0.3 和 0.1，中心化后的扰动为 0.1 和 −0.1，保护项就会起作用。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-99b9d540a0119630">参考查询内中心化与逐文档保持绝对分数有什么区别？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>独立打分头先在每个参考查询内减去平均特征，再惩罚这些特征上的分数变化。所有候选共同平移不会改变相对分差，中心化允许这种平移。逐文档匹配原始分数则会惩罚它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若两篇文档的潜在分数都增加 0.3，中心化后的扰动均为零。若分别增加 0.3 和 0.1，中心化后的扰动为 0.1 和 −0.1，保护项就会起作用。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-99b9d540a0119630">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 怎样确认独立打分头解出的系数能正确写回原始特征空间？ 先用拟合集每维特征的均方根缩放输入，求解带参考保护和岭正则的线性系统，再将系数逐维除以同一尺度。检查原始特征与还原权重的内积是否等于缩放空间的预测改变量。 原始特征为 [4, 3]，尺度为 [2, 1]，解得系数 [0.6, 0.2]。还原后的权重增量为 [0.3, 0.2]，两个空间计算的分数增量均为 1.8。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-54d94dce69e71d84">怎样确认独立打分头解出的系数能正确写回原始特征空间？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Ascalpel-edit">The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Tencent Yuanbao Team</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先用拟合集每维特征的均方根缩放输入，求解带参考保护和岭正则的线性系统，再将系数逐维除以同一尺度。检查原始特征与还原权重的内积是否等于缩放空间的预测改变量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>原始特征为 [4, 3]，尺度为 [2, 1]，解得系数 [0.6, 0.2]。还原后的权重增量为 [0.3, 0.2]，两个空间计算的分数增量均为 1.8。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.40698v1">原论文</a> · <a href="../../recommendation-components/2612.40698-scalpel-edit/">实现解读</a> · <a href="#qa-54d94dce69e71d84">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 CalibFlow 为什么同时读取专家权重变化和提示激活？ 权重变化刻画专家修改了哪些输入方向，激活的 Gram 矩阵刻画提示实际使用了哪些方向。两者共同决定合并更新在哪些方向要贴近专家。 某专家对第一个方向改动很大，领域提示却主要激活第二个方向。只看改动幅度会忽略提示常用的方向。低对齐度会让激活矩阵在混合中占更大份额。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<span id="paper-foundation-models-calibflow-796d928c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b0901111f537e615">CalibFlow 为什么同时读取专家权重变化和提示激活？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>权重变化刻画专家修改了哪些输入方向，激活的 Gram 矩阵刻画提示实际使用了哪些方向。两者共同决定合并更新在哪些方向要贴近专家。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>某专家对第一个方向改动很大，领域提示却主要激活第二个方向。只看改动幅度会忽略提示常用的方向。低对齐度会让激活矩阵在混合中占更大份额。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-b0901111f537e615">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 第二遍谱流为什么要从专家更新之和重新出发？ 先导解用于估算每个专家的相对残差。对数残差经中位数、绝对中位差和双曲正切变换后给出新权重。第二遍保持相同初值和有限时长，使重加权的作用与延长求解时间分开。 两个标量更新为 1 和 4，初值是 5。若第一遍落在 3 附近，小更新的相对误差较大，第二遍会给它更高权重，同时仍从 5 开始。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-3b3883021b59bdd2">第二遍谱流为什么要从专家更新之和重新出发？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先导解用于估算每个专家的相对残差。对数残差经中位数、绝对中位差和双曲正切变换后给出新权重。第二遍保持相同初值和有限时长，使重加权的作用与延长求解时间分开。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个标量更新为 1 和 4，初值是 5。若第一遍落在 3 附近，小更新的相对误差较大，第二遍会给它更高权重，同时仍从 5 开始。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-3b3883021b59bdd2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 有限时间谱流和直接求平衡解在弱曲率方向上有什么区别？ 直接求平衡解会用很小的正特征值作除数。谱流只向平衡点移动一部分，曲率越弱，有限时间内移动的比例越小。共同零空间中的基座参数得以保留。 若有效时间为 2，特征值为 0.001，该方向只走完到平衡点距离的约 0.2%。特征值为 1 时，同一时长可以走完约 86.5%。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-dd42fd2c2592feeb">有限时间谱流和直接求平衡解在弱曲率方向上有什么区别？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>直接求平衡解会用很小的正特征值作除数。谱流只向平衡点移动一部分，曲率越弱，有限时间内移动的比例越小。共同零空间中的基座参数得以保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若有效时间为 2，特征值为 0.001，该方向只走完到平衡点距离的约 0.2%。特征值为 1 时，同一时长可以走完约 86.5%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-dd42fd2c2592feeb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:calibflow" data-paper-title="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/training-budget" data-search="CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging 基础模型 Ant Group 2026-12-23 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。  model merging spectral flow 基础模型 训练预算：数据配比、目标与优化器 用一个标量对照，怎样检查基座约束只给曲率加权？ 让一个专家与基座的 Gram 都等于 1，基座的目标更新为零。增大基座权重会增加曲率，驱动项仍只来自专家。对照应检查舍入前的更新，以免精度掩盖错误。 专家更新为 4，基座权重为 3，曲率和驱动项都为 4，平衡更新为 1。初值为 4，归一化时长为 1，有限时间更新应约为 2.104。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/training-budget/">基础模型 / 训练预算：数据配比、目标与优化器</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5f71d06dd44fbe3a">用一个标量对照，怎样检查基座约束只给曲率加权？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Acalibflow">CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>让一个专家与基座的 Gram 都等于 1，基座的目标更新为零。增大基座权重会增加曲率，驱动项仍只来自专家。对照应检查舍入前的更新，以免精度掩盖错误。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>专家更新为 4，基座权重为 3，曲率和驱动项都为 4，平衡更新为 1。初值为 4，归一化时长为 1，有限时间更新应约为 2.104。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.38977v1">原论文</a> · <a href="../../foundation-models/2612.38977-calibflow/">实现解读</a> · <a href="#qa-5f71d06dd44fbe3a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 岭分类器已经选对类别，为什么还要给它的分数做温度校准？ 岭回归用平方损失拟合独热目标，分数差距未必对应合理的预测概率。正逆温度可以调整概率集中程度，同时保持固定分类头的类别顺序。 四类分数恰好是 1、0、0、0 时，第一类的 softmax 概率只有约 47.5%。把分数都乘 3 后，它升至约 87.0%，获胜类别不变。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-loo-ridge-e2d8d113" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-73b3503e63c598bc">岭分类器已经选对类别，为什么还要给它的分数做温度校准？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>岭回归用平方损失拟合独热目标，分数差距未必对应合理的预测概率。正逆温度可以调整概率集中程度，同时保持固定分类头的类别顺序。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四类分数恰好是 1、0、0、0 时，第一类的 softmax 概率只有约 47.5%。把分数都乘 3 后，它升至约 87.0%，获胜类别不变。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-73b3503e63c598bc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 解析留一法如何从一次岭拟合中消去单个样本对自身分数的影响？ 对给定正则强度，复用 Cholesky 因子求三角方程，取解向量的平方范数作为该样本的杠杆值。先从拟合分数中减去杠杆值乘独热标签，再除以 1 减杠杆值，就得到删去该行后对它的预测。 二分类样本的拟合分数为 0.7 和 0.3，标签为第一类，杠杆值为 0.4。扣除自身贡献后得到 0.3 和 0.3，再除以 0.6，留一分数变成 0.5 和 0.5。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-a729695f0df19512">解析留一法如何从一次岭拟合中消去单个样本对自身分数的影响？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>对给定正则强度，复用 Cholesky 因子求三角方程，取解向量的平方范数作为该样本的杠杆值。先从拟合分数中减去杠杆值乘独热标签，再除以 1 减杠杆值，就得到删去该行后对它的预测。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>二分类样本的拟合分数为 0.7 和 0.3，标签为第一类，杠杆值为 0.4。扣除自身贡献后得到 0.3 和 0.3，再除以 0.6，留一分数变成 0.5 和 0.5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-a729695f0df19512">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 训练集内直接校准、单独留出校准集和解析留一校准各自用了哪些标签？ 直接校准在已经参与拟合的标签上评价原分数，容易过于乐观。单独留出法把一部分标签专用于校准。解析留一法让每行的校准分数都来自排除该行标签的拟合，选好参数后仍可用全部训练行构造分类头。 有 100 个训练样本时，留出 20 个会让分类头只用 80 个样本。解析留一法为每个样本得到等价于用其余 99 个拟合的分数，最终分类头可使用全部 100 个。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0302cdd67241a60b">训练集内直接校准、单独留出校准集和解析留一校准各自用了哪些标签？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>直接校准在已经参与拟合的标签上评价原分数，容易过于乐观。单独留出法把一部分标签专用于校准。解析留一法让每行的校准分数都来自排除该行标签的拟合，选好参数后仍可用全部训练行构造分类头。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>有 100 个训练样本时，留出 20 个会让分类头只用 80 个样本。解析留一法为每个样本得到等价于用其余 99 个拟合的分数，最终分类头可使用全部 100 个。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-0302cdd67241a60b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 本地如何验证岭分类器的正则强度与逆温度选择，同时保持测试集隔离？ 只向选择函数传入训练特征和标签。逐个正则候选在有界正区间内最小化留一负对数似然，再选损失最低的组合。用逐行删除并重新拟合的独立计算核对分数，测试标签不参与选择。 对 36 行合成特征，在选中的正则强度下显式求解 36 个各有 35 行的岭问题，逐行与解析结果比较。若所有分数都一致，也只能说明删点计算正确，遥感图像表现还需另测。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-d0869abf2d2739b3">本地如何验证岭分类器的正则强度与逆温度选择，同时保持测试集隔离？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Aloo-ridge">Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · University of Colorado Denver</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只向选择函数传入训练特征和标签。逐个正则候选在有界正区间内最小化留一负对数似然，再选损失最低的组合。用逐行删除并重新拟合的独立计算核对分数，测试标签不参与选择。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>对 36 行合成特征，在选中的正则强度下显式求解 36 个各有 35 行的岭问题，逐行与解析结果比较。若所有分数都一致，也只能说明删点计算正确，遥感图像表现还需另测。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.39656v1">原论文</a> · <a href="../../foundation-models/2612.39656-loo-ridge/">实现解读</a> · <a href="#qa-d0869abf2d2739b3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 CS-OPD 的负反馈为何不足以指定目标词？ 采样词被教师赋予更低的概率，只给出了减少它的理由。仍需比较候选概率，定位支持不足的词。 把一个词削减 0.1 后，两个可行替代项可以各得 0.05，也可以只让一个得到 0.1。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-cs-opd-09eec83f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-31e694c83102c0ec">CS-OPD 的负反馈为何不足以指定目标词？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>采样词被教师赋予更低的概率，只给出了减少它的理由。仍需比较候选概率，定位支持不足的词。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把一个词削减 0.1 后，两个可行替代项可以各得 0.05，也可以只让一个得到 0.1。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-31e694c83102c0ec">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 采样词落在教师头部之外时如何处理？ 它参加离散程度和候选总质量的计算，缺口集合仍只从教师头部选。 K 为 2 时头部为甲和乙，采到丙，校准用三个词，丙不进缺口集合。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-e758fa60842e0466">采样词落在教师头部之外时如何处理？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它参加离散程度和候选总质量的计算，缺口集合仍只从教师头部选。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>K 为 2 时头部为甲和乙，采到丙，校准用三个词，丙不进缺口集合。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-e758fa60842e0466">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 集合 KL 与最大化集合概率的目标差在哪？ 超过目标后，Bernoulli KL 的梯度会把集合质量拉回目标。负对数质量仍会鼓励增加。 目标为 0.6，当前为 0.8 时，继续增大概率会提高 KL。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-473c9a64e4a5a13e">集合 KL 与最大化集合概率的目标差在哪？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>超过目标后，Bernoulli KL 的梯度会把集合质量拉回目标。负对数质量仍会鼓励增加。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>目标为 0.6，当前为 0.8 时，继续增大概率会提高 KL。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-473c9a64e4a5a13e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 怎样检查代码没有把缺口集合内部重新归一化？ 从全词表求集合质量，比较自动微分的一范数与两倍绝对质量差。只在集合内归一会把质量固定为一。 P 为 0.5、Q 为 0.3 时，梯度一范数应为 0.4。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e99e9f94ed23e2bf">怎样检查代码没有把缺口集合内部重新归一化？</h2>
+<p class="ar-learning-paper"><a href="./?paper=post-training%3Acs-opd">CS-OPD: On-Policy Distillation with Calibrated Set Supervision</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · National University of Defense Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>从全词表求集合质量，比较自动微分的一范数与两倍绝对质量差。只在集合内归一会把质量固定为一。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>P 为 0.5、Q 为 0.3 时，梯度一范数应为 0.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.36722v1">原论文</a> · <a href="../../post-training/2612.36722-cs-opd/">实现解读</a> · <a href="#qa-e99e9f94ed23e2bf">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 曝光入口没被点击，为什么这次曝光仍能给 CEOS 提供正样本？ 点击标签 C 只描述目标入口，订单标签 Z 覆盖归因窗口内任意入口的同一商品。C 为 0 而 Z 为 1 时，未点击订单头获得正监督，当前入口的点击归因事件仍为 0。 用户在首页略过一双鞋，随后在搜索结果中买下同款。首页样本给点击头的标签是 0，给未点击订单头的标签是 1，这笔订单仍不计为首页点击转化。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-ceos-b9b4f565" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b223f74a59019e7e">曝光入口没被点击，为什么这次曝光仍能给 CEOS 提供正样本？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>点击标签 C 只描述目标入口，订单标签 Z 覆盖归因窗口内任意入口的同一商品。C 为 0 而 Z 为 1 时，未点击订单头获得正监督，当前入口的点击归因事件仍为 0。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户在首页略过一双鞋，随后在搜索结果中买下同款。首页样本给点击头的标签是 0，给未点击订单头的标签是 1，这笔订单仍不计为首页点击转化。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-b223f74a59019e7e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 CEOS 如何同时计算全域下单概率和线上点击转化分数？ 训练时用预测点击率加权点击后下单概率，再用预测未点击率加权未点击下单概率，两项相加对齐全域订单标签。线上只取第一项，实际点击标签只用于训练。 若预测点击率为 0.2，两个条件下单率分别为 0.5 和 0.1，全域下单概率为 0.2 × 0.5 + 0.8 × 0.1 = 0.18，线上分数为 0.10。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-328dab541cca9b0a">CEOS 如何同时计算全域下单概率和线上点击转化分数？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>训练时用预测点击率加权点击后下单概率，再用预测未点击率加权未点击下单概率，两项相加对齐全域订单标签。线上只取第一项，实际点击标签只用于训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若预测点击率为 0.2，两个条件下单率分别为 0.5 和 0.1，全域下单概率为 0.2 × 0.5 + 0.8 × 0.1 = 0.18，线上分数为 0.10。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-328dab541cca9b0a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 去掉分解一致性损失，跨入口订单还能影响 CEOS 的线上打分吗？ 可以。两个订单头共用转化骨干，未点击订单头的梯度可以更新点击后下单头读取的表示。去掉一致性损失只切断经混合概率传递的显式梯度。 在论文表 3 的业务 A 上，HoME 去掉一致性项后 pCVR AUC 为 0.7859，去掉共享骨干后为 0.7823，完整 CEOS 为 0.7874。这是该组离线消融结果。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c88b93bee52f4af4">去掉分解一致性损失，跨入口订单还能影响 CEOS 的线上打分吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>可以。两个订单头共用转化骨干，未点击订单头的梯度可以更新点击后下单头读取的表示。去掉一致性损失只切断经混合概率传递的显式梯度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>在论文表 3 的业务 A 上，HoME 去掉一致性项后 pCVR AUC 为 0.7859，去掉共享骨干后为 0.7823，完整 CEOS 为 0.7874。这是该组离线消融结果。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-c88b93bee52f4af4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 如何用对照实验检查 CEOS 共享骨干是否接收到未点击样本的订单信号？ 关闭分解项，保持特征、点击标签与参数相同，只在未点击组内置换订单标签。比较两次反传的共享层梯度，先关闭辅助损失作负对照，再打开它，排除正例总数变化的影响。 把两条未点击曝光的订单标签从 1、0 交换为 0、1。辅助权重为 0 时梯度应相同，设为 0.5 后本地样例出现梯度差，说明监督能到达共享层，线上收益仍需独立评估。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e95bd4829c162918">如何用对照实验检查 CEOS 共享骨干是否接收到未点击样本的订单信号？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>关闭分解项，保持特征、点击标签与参数相同，只在未点击组内置换订单标签。比较两次反传的共享层梯度，先关闭辅助损失作负对照，再打开它，排除正例总数变化的影响。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把两条未点击曝光的订单标签从 1、0 交换为 0、1。辅助权重为 0 时梯度应相同，设为 0.5 后本地样例出现梯度差，说明监督能到达共享层，线上收益仍需独立评估。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-e95bd4829c162918">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 MINT 怎样判断一个候选商品属于活跃购物任务还是新购物任务？ 按候选所属类目检查用户最近三个月的交互。该类目已有交互就归为活跃任务，否则归为新任务。这个定义用可观察历史近似当前兴趣。 用户上周浏览了短袖，过去三个月从未接触连帽衫。今天首次出现的一件短袖也算活跃任务，而连帽衫属于新任务。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-etsy-mint-bf1b78d2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ef7645496624ba10">MINT 怎样判断一个候选商品属于活跃购物任务还是新购物任务？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按候选所属类目检查用户最近三个月的交互。该类目已有交互就归为活跃任务，否则归为新任务。这个定义用可观察历史近似当前兴趣。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户上周浏览了短袖，过去三个月从未接触连帽衫。今天首次出现的一件短袖也算活跃任务，而连帽衫属于新任务。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-ef7645496624ba10">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 MINT 的多头注意力怎样让同一类目的两次交互有不同影响？ 每个头将历史和候选的类目向量、逐维积、绝对差和时间间隔嵌入交给 MLP，以 sigmoid 得到权重，再对拼接的类目和时间向量加权求和。不同头可学习不同的时间偏好。 同一类目昨日和两月前各有一次搜索。一个头可以给出 0.9 和 0.4，另一个头可以给出 0.6 和 0.7。每个头在时间轴上的权重之和不必等于 1。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-13b914e0da991fa2">MINT 的多头注意力怎样让同一类目的两次交互有不同影响？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个头将历史和候选的类目向量、逐维积、绝对差和时间间隔嵌入交给 MLP，以 sigmoid 得到权重，再对拼接的类目和时间向量加权求和。不同头可学习不同的时间偏好。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一类目昨日和两月前各有一次搜索。一个头可以给出 0.9 和 0.4，另一个头可以给出 0.6 和 0.7。每个头在时间轴上的权重之和不必等于 1。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-13b914e0da991fa2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 MINT 的购物任务门控与同时训练两个点击头有什么差别？ 每个候选只为匹配其任务状态的点击头提供损失，另一点击头不会从这条样本收到错误负例。收藏、加购和购买仍共同训练，推理时再融合任务分数。 新类目商品被点击，训练时只启用新任务点击损失。即使这次没有购买，购买头仍能从该条样本学习负标签，活跃任务点击头则跳过该条。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-755e65b15399ce10">MINT 的购物任务门控与同时训练两个点击头有什么差别？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个候选只为匹配其任务状态的点击头提供损失，另一点击头不会从这条样本收到错误负例。收藏、加购和购买仍共同训练，推理时再融合任务分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>新类目商品被点击，训练时只启用新任务点击损失。即使这次没有购买，购买头仍能从该条样本学习负标签，活跃任务点击头则跳过该条。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-755e65b15399ce10">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 复核 MINT 的线上实验时，为什么要分别检查有效点击用户占比与购买指标？ 两项指标衡量不同阶段的行为，且购买事件更稀少。必须分别查看生产对照的效果和置信区间，点击显著提高不能推出购买也显著提高。 表 2 的新任务有效点击用户占比提高 4.16%，95% 区间为 3.3% 至 5.0%。购买指标提高 0.57%，区间为 −4.5% 至 5.6%，跨过零。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9bfcafd85955d836">复核 MINT 的线上实验时，为什么要分别检查有效点击用户占比与购买指标？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两项指标衡量不同阶段的行为，且购买事件更稀少。必须分别查看生产对照的效果和置信区间，点击显著提高不能推出购买也显著提高。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>表 2 的新任务有效点击用户占比提高 4.16%，95% 区间为 3.3% 至 5.0%。购买指标提高 0.57%，区间为 −4.5% 至 5.6%，跨过零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-9bfcafd85955d836">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 为什么 S2T-PO 需要把会话反馈细分到商品语义 ID 的每一步？ 整页回报混合了多件商品的影响，同一商品的粗粒度选择和细粒度选择也可能方向相反。逐步估值让策略可以区分哪些决策增加了预期长期价值。 页面整体表现较弱，但其中一件商品选择了合适的类目，随后却选错规格。给所有生成步骤相同的惩罚会同时压低有用的类目选择。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-s2t-po-fd31800b" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d246db50949e419d">为什么 S2T-PO 需要把会话反馈细分到商品语义 ID 的每一步？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>整页回报混合了多件商品的影响，同一商品的粗粒度选择和细粒度选择也可能方向相反。逐步估值让策略可以区分哪些决策增加了预期长期价值。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>页面整体表现较弱，但其中一件商品选择了合适的类目，随后却选错规格。给所有生成步骤相同的惩罚会同时压低有用的类目选择。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-d246db50949e419d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 沿着一件商品从全掩码到完整语义 ID 的路径，怎样计算每个 token 的贡献？ 固定请求与其他商品，从左到右恢复该商品的 token。每恢复一步，用新页面估值减去上一步估值。相邻差值相加会抵消中间项，得到完整页相对掩码页的价值差。 评论家沿路径给出 2.0、2.6、2.4、2.9，三步贡献依次是 0.6、−0.2、0.5，合计 0.9。第二步的贡献为负，即使整条路径提高了估值。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-442766bd6a6f9786">沿着一件商品从全掩码到完整语义 ID 的路径，怎样计算每个 token 的贡献？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定请求与其他商品，从左到右恢复该商品的 token。每恢复一步，用新页面估值减去上一步估值。相邻差值相加会抵消中间项，得到完整页相对掩码页的价值差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>评论家沿路径给出 2.0、2.6、2.4、2.9，三步贡献依次是 0.6、−0.2、0.5，合计 0.9。第二步的贡献为负，即使整条路径提高了估值。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-442766bd6a6f9786">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 与整页共享同一优势的更新相比，S2T-PO 怎样奖励差页面上的有用决策？ 先把页面优势均分给各步，再加上页内中心化且按批次尺度归一的局部贡献。残差和为零，因此单步可改变符号，整页优势总和仍然守恒。 假设页面优势为 −0.4，有两步，归一化残差为 0.5 和 −0.5。两步分别获得 0.3 和 −0.7，总和仍为 −0.4。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-68b315aac1adc50d">与整页共享同一优势的更新相比，S2T-PO 怎样奖励差页面上的有用决策？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先把页面优势均分给各步，再加上页内中心化且按批次尺度归一的局部贡献。残差和为零，因此单步可改变符号，整页优势总和仍然守恒。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>假设页面优势为 −0.4，有两步，归一化残差为 0.5 和 −0.5。两步分别获得 0.3 和 −0.7，总和仍为 −0.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-68b315aac1adc50d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 估算 S2T-PO 的归因开销时，为什么同一页的完整状态只需要计一次？ 每件商品恢复全部 token 后都回到同一完整页。每页有 N 件商品、每件 L 步，单个评论家只需评估 NL 个未完成状态和一个共享终点，还要乘上候选页数和评论家数。 论文的 6 件商品与 4 级语义 ID 对应每页 25 个状态。8 页和 8 个评论家合计每个请求 1600 次状态估值。这个计数允许批处理，不能直接换算成线上时延。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-88c54d56826e005b">估算 S2T-PO 的归因开销时，为什么同一页的完整状态只需要计一次？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3As2t-po">From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · City University of Hong Kong</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每件商品恢复全部 token 后都回到同一完整页。每页有 N 件商品、每件 L 步，单个评论家只需评估 NL 个未完成状态和一个共享终点，还要乘上候选页数和评论家数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>论文的 6 件商品与 4 级语义 ID 对应每页 25 个状态。8 页和 8 个评论家合计每个请求 1600 次状态估值。这个计数允许批处理，不能直接换算成线上时延。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35210v1">原论文</a> · <a href="../../recommendation-components/2612.35210-s2t-po/">实现解读</a> · <a href="#qa-88c54d56826e005b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 为什么 nUniMixer-Seq 要让每个模块重新读取原始行为序列？ 一次性压缩历史可能丢掉尚未显出价值的事件。随着候选特征和用户特征交互，隐状态携带的信息发生变化，新一层的查询就可以重新定位相关行为。 用户常看体育视频，也偶尔查相机。浅层可能强调体育偏好，深层结合候选的摄影标签后，仍能从原始序列读取查相机的记录。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-unimixer-v2-04e7e75c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c686ccf81e97d7de">为什么 nUniMixer-Seq 要让每个模块重新读取原始行为序列？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一次性压缩历史可能丢掉尚未显出价值的事件。随着候选特征和用户特征交互，隐状态携带的信息发生变化，新一层的查询就可以重新定位相关行为。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户常看体育视频，也偶尔查相机。浅层可能强调体育偏好，深层结合候选的摄影标签后，仍能从原始序列读取查相机的记录。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-c686ccf81e97d7de">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 DAHM 的两次异质混合分别在哪个维度上发生？ 先给每个 token 一套局部权重，在它的特征通道内混合。再给每个通道一套全局权重，跨 token 混合。这样不同通道可以采用不同的跨位置传递方式。 输入有 3 个 token、每个 2 维。局部阶段使用 3 个 2×2 矩阵，全局阶段使用 2 个 3×3 矩阵，输出仍有 3 个两维 token。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-519e807376af711d">DAHM 的两次异质混合分别在哪个维度上发生？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先给每个 token 一套局部权重，在它的特征通道内混合。再给每个通道一套全局权重，跨 token 混合。这样不同通道可以采用不同的跨位置传递方式。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>输入有 3 个 token、每个 2 维。局部阶段使用 3 个 2×2 矩阵，全局阶段使用 2 个 3×3 矩阵，输出仍有 3 个两维 token。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-519e807376af711d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 为什么普通的单位向量归一化不能直接替代 nUniMixer 权重上的 BallNorm？ BallNorm 逐列限制范数上界，保留范数小于 1 的列及其幅度差异。单位向量归一化会放大那些非零的小列，改变局部和全局混合的强度。 列向量 [0.3, 0.4] 的范数为 0.5，BallNorm 保持原值，单位归一化会将其变为 [0.6, 0.8]。对 [3, 4] 两者都会给出 [0.6, 0.8]。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-eee0500baf895c28">为什么普通的单位向量归一化不能直接替代 nUniMixer 权重上的 BallNorm？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>BallNorm 逐列限制范数上界，保留范数小于 1 的列及其幅度差异。单位向量归一化会放大那些非零的小列，改变局部和全局混合的强度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>列向量 [0.3, 0.4] 的范数为 0.5，BallNorm 保持原值，单位归一化会将其变为 [0.6, 0.8]。对 [3, 4] 两者都会给出 [0.6, 0.8]。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-eee0500baf895c28">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 实现 UI-nUniMixer-Seq 时，怎样检查一次请求内的用户侧计算可以安全复用？ 检查用户侧是否只读取用户 token 与用户历史，候选侧可以读取两侧信息。固定用户和上下文后替换候选，核对用户表示保持一致，再比较缓存与逐候选计算的分数。 同一请求先排商品甲和乙，再把乙换成丙。若用户表示因此变化，共享缓存就可能让甲的结果依赖另一个候选，需要定位跨侧信息回流。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/history-ranking-backbones/">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ae3e27d520dfc632">实现 UI-nUniMixer-Seq 时，怎样检查一次请求内的用户侧计算可以安全复用？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>检查用户侧是否只读取用户 token 与用户历史，候选侧可以读取两侧信息。固定用户和上下文后替换候选，核对用户表示保持一致，再比较缓存与逐候选计算的分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一请求先排商品甲和乙，再把乙换成丙。若用户表示因此变化，共享缓存就可能让甲的结果依赖另一个候选，需要定位跨侧信息回流。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-ae3e27d520dfc632">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 为什么假设中新增两个词，推断距离 D 仍可能只有 1？ D 统计由前提独立支持的最小推断单元。表达同一个新事实的多个词可共同构成一个单元，只有包含词汇新意的单元才参与计数。 前提提到 Madrid，假设改用 Spain’s capital。如果两个新词合在一起才能指向同一个城市，就只贡献一个专门知识单元。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-inferential-distance-1a1f88df" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b557832b8cae3291">为什么假设中新增两个词，推断距离 D 仍可能只有 1？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>D 统计由前提独立支持的最小推断单元。表达同一个新事实的多个词可共同构成一个单元，只有包含词汇新意的单元才参与计数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>前提提到 Madrid，假设改用 Spain’s capital。如果两个新词合在一起才能指向同一个城市，就只贡献一个专门知识单元。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-b557832b8cae3291">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 怎样判断一段连续的新表达应拆成几个推断单元？ 尝试拆分假设片段，并为各部分分别找出足以蕴含它的前提片段。能独立得到支持的部分可以拆开。划分完成后，每个新词位置必须恰好落在一个单元内。 把 more than one year 改成 longer than 12 months。比较关系和时长各有独立依据，可以拆成两个单元。单独的 12 无法表达原来的时长。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-8b7a3d3cacf67e6e">怎样判断一段连续的新表达应拆成几个推断单元？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>尝试拆分假设片段，并为各部分分别找出足以蕴含它的前提片段。能独立得到支持的部分可以拆开。划分完成后，每个新词位置必须恰好落在一个单元内。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把 more than one year 改成 longer than 12 months。比较关系和时长各有独立依据，可以拆成两个单元。单独的 12 无法表达原来的时长。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-8b7a3d3cacf67e6e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 为什么按 D 分层时要区分零距离与不蕴含？ D 只在蕴含对上定义。零距离表示没有通过新词体现的推断单元，仍可能需要理解语序。把不蕴含对也放进零距离组会改变该组召回率的分母。 两个零距离正例都判对，一个不蕴含对也被正确拒绝。零距离组的召回应为 2/2。若将负例也算入分母，数值会误降为 2/3。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-1532da76587ffb76">为什么按 D 分层时要区分零距离与不蕴含？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>D 只在蕴含对上定义。零距离表示没有通过新词体现的推断单元，仍可能需要理解语序。把不蕴含对也放进零距离组会改变该组召回率的分母。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个零距离正例都判对，一个不蕴含对也被正确拒绝。零距离组的召回应为 2/2。若将负例也算入分母，数值会误降为 2/3。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-1532da76587ffb76">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:inferential-distance" data-paper-title="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models 基础模型 Bar-Ilan University 2026-12-20 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。  entailment evaluation 基础模型 能力证据：评测采样、读出与可靠性 本地评测器能发现哪些原子标注错误，还需要人或模型判断什么？ 评测器核对跨度边界和新词位置的覆盖、重复归属，再按标注统计距离与类型。前提是否真的支持每个片段、片段是否已最小化，仍由外部标注者判断。 若两个假设片段都占用位置 3，评测器会拒绝。若把两个本可独立推导的事实合成一个合法跨度，位置检查可以通过，仍需复查语义。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-2c52006bed22360b">本地评测器能发现哪些原子标注错误，还需要人或模型判断什么？</h2>
+<p class="ar-learning-paper"><a href="./?paper=foundation-models%3Ainferential-distance">How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Bar-Ilan University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>评测器核对跨度边界和新词位置的覆盖、重复归属，再按标注统计距离与类型。前提是否真的支持每个片段、片段是否已最小化，仍由外部标注者判断。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若两个假设片段都占用位置 3，评测器会拒绝。若把两个本可独立推导的事实合成一个合法跨度，位置检查可以通过，仍需复查语义。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33079v1">原论文</a> · <a href="../../foundation-models/2612.33079-inferential-distance/">实现解读</a> · <a href="#qa-2c52006bed22360b">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 RoLT 把机械臂轨迹写成文本时，时间间隔和位姿分别以什么为参照？ 在 LIBERO 编码中，步数从上一个关键帧算起，位姿则始终相对动作块起点。模型只需给出稀疏指令，解码器补齐中间控制步。 若首条指令用 3 步到达起点右侧 30 毫米，下一条用 2 步到达右侧 50 毫米，则第 5 步位于右侧 50 毫米。第二段只移动了 20 毫米。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<span id="paper-agent-research-rolt-action-04af7280" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-e94122c2b8ee15c4">RoLT 把机械臂轨迹写成文本时，时间间隔和位姿分别以什么为参照？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在 LIBERO 编码中，步数从上一个关键帧算起，位姿则始终相对动作块起点。模型只需给出稀疏指令，解码器补齐中间控制步。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若首条指令用 3 步到达起点右侧 30 毫米，下一条用 2 步到达右侧 50 毫米，则第 5 步位于右侧 50 毫米。第二段只移动了 20 毫米。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-e94122c2b8ee15c4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 RoLT 如何判断一个关键帧能否删去，夹爪切换为什么要单独处理？ 作者的 LIBERO 实现先保留端点和夹爪切换时刻，再按时间插值，计算平移与旋转残差归一化后的联合长度。最大值大于 1 时在该点继续分段。夹爪开合是离散事件，连续位姿误差无法衡量它。 一个中间点偏移 20 毫米、旋转偏差 10 度。用 25 毫米和 12.5 度归一化，两项均为 0.8，联合长度约 1.13，仍须保留。静止时闭合夹爪也必须保留该步。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-27a3b29b5a7e0ff9">RoLT 如何判断一个关键帧能否删去，夹爪切换为什么要单独处理？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>作者的 LIBERO 实现先保留端点和夹爪切换时刻，再按时间插值，计算平移与旋转残差归一化后的联合长度。最大值大于 1 时在该点继续分段。夹爪开合是离散事件，连续位姿误差无法衡量它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>一个中间点偏移 20 毫米、旋转偏差 10 度。用 25 毫米和 12.5 度归一化，两项均为 0.8，联合长度约 1.13，仍须保留。静止时闭合夹爪也必须保留该步。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-27a3b29b5a7e0ff9">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 只保留轨迹首尾与 RoLT 的按时间简化，在直线运动中也会有差异吗？ 会。仅看几何轨迹会丢失快慢变化。RoLT 检查每个原始时刻的重建偏差，因此即使几个点共线，也可能保留中间点。 三帧位置依次为 0、80、100 毫米。仅留首尾会把中间帧还原为 50 毫米，偏差 30 毫米，超过 25 毫米阈值。保留中间帧才能表达先快后慢。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-867f860484bffa96">只保留轨迹首尾与 RoLT 的按时间简化，在直线运动中也会有差异吗？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>会。仅看几何轨迹会丢失快慢变化。RoLT 检查每个原始时刻的重建偏差，因此即使几个点共线，也可能保留中间点。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三帧位置依次为 0、80、100 毫米。仅留首尾会把中间帧还原为 50 毫米，偏差 30 毫米，超过 25 毫米阈值。保留中间帧才能表达先快后慢。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-867f860484bffa96">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 本地怎样检验 RoLT 的稀疏动作编解码，哪些结论还需要机器人实验？ 在带抖动的折线上执行编码再解码，逐步核对夹爪状态、旋转和位置，并与仅连接首尾的轨迹比较。关键帧数量反映指令压缩程度。视觉决策、任务成功率和实时控制频率仍需相应模型及环境。 在 12 步样例里，第 6 步转弯、第 9 步闭合夹爪、第 12 步结束。三条指令应还原这些时刻。即使位置误差很小，夹爪晚一步闭合也应判失败。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-5c415c58643c5904">本地怎样检验 RoLT 的稀疏动作编解码，哪些结论还需要机器人实验？</h2>
+<p class="ar-learning-paper"><a href="./?paper=agent-research%3Arolt-action">RoLT: Robot Learning with Text</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在带抖动的折线上执行编码再解码，逐步核对夹爪状态、旋转和位置，并与仅连接首尾的轨迹比较。关键帧数量反映指令压缩程度。视觉决策、任务成功率和实时控制频率仍需相应模型及环境。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>在 12 步样例里，第 6 步转弯、第 9 步闭合夹爪、第 12 步结束。三条指令应还原这些时刻。即使位置误差很小，夹爪晚一步闭合也应判失败。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30082v1">原论文</a> · <a href="../../agent-research/2612.30082-rolt-action/">实现解读</a> · <a href="#qa-5c415c58643c5904">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 为什么区域沙盒要保留整个地区的交互？ 在观看高度本地化时，同一视频的观众更可能共同留在样本中，协同信息得以保留。 三个邻居都看同一条本地视频，保留整区能保留三人，全局随机抽三人可能只抽到其中一人。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<span id="paper-recommendation-regional-sandbox-e6c2d745" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-93747475bc8318dc">为什么区域沙盒要保留整个地区的交互？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在观看高度本地化时，同一视频的观众更可能共同留在样本中，协同信息得以保留。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个邻居都看同一条本地视频，保留整区能保留三人，全局随机抽三人可能只抽到其中一人。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-93747475bc8318dc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 给地区样本计算方向命中率时，基线怎样配对？ 同一改动在生产与沙盒中分别减去同一日历窗口的各自基线，再比较差值的符号。 生产从 0.70 到 0.71，沙盒从 0.61 到 0.62，绝对值有差距但方向命中。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-ba0925166d897fca">给地区样本计算方向命中率时，基线怎样配对？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>同一改动在生产与沙盒中分别减去同一日历窗口的各自基线，再比较差值的符号。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>生产从 0.70 到 0.71，沙盒从 0.61 到 0.62，绝对值有差距但方向命中。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-ba0925166d897fca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 为什么合并 A/A 噪声之前要在各窗口内去均值？ 不同日期的流量难度可能改变 AUC 水平。只对同窗口的重复运行求离差可以去掉日期偏移。 两个窗口各跑六次，每个窗口内部完全相同，均值分别为 0.6 与 0.8，窗口内噪声为零。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-f192a98ea971ea0e">为什么合并 A/A 噪声之前要在各窗口内去均值？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>不同日期的流量难度可能改变 AUC 水平。只对同窗口的重复运行求离差可以去掉日期偏移。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个窗口各跑六次，每个窗口内部完全相同，均值分别为 0.6 与 0.8，窗口内噪声为零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-f192a98ea971ea0e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:regional-sandbox" data-paper-title="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research 搜广推与 LLM 应用 Google 2026-12-18 保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。  regional sampling offline fidelity 搜广推 自动研究与高效上线 如何避免把同一个人的重复播放误判成共看？ 按视频收集去重后的观看者集合，再逐条检查集合中是否还有其他用户。 同一人重播三次，共看比例为零。另一人也观看后，这四次观看都有共同观众。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-c60da25048d869b1">如何避免把同一个人的重复播放误判成共看？</h2>
+<p class="ar-learning-paper"><a href="./?paper=recommendation%3Aregional-sandbox">Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Google</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按视频收集去重后的观看者集合，再逐条检查集合中是否还有其他用户。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一人重播三次，共看比例为零。另一人也观看后，这四次观看都有共同观众。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.30146v1">原论文</a> · <a href="../../recommendation-components/2612.30146-regional-sandbox/">实现解读</a> · <a href="#qa-c60da25048d869b1">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:google-nmr" data-paper-title="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/evaluation-and-reliability" data-search="Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data Agent Google 2026-12-17 化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  scientific agents verification Agent 评测与可靠性：如何知道真的做对了 What closes the chemistry agent loop? A candidate structure is forward-simulated and compared with experimental NMR evidence before the agent accepts it. The verifier is a chemistry computation, not a free-form self-critique. 2026-12-21">
 <p class="ar-learning-card__domain"><a href="../paths/agent-research/evaluation-and-reliability/">Agent / 评测与可靠性：如何知道真的做对了</a></p>
 <span id="paper-agent-research-google-nmr-be9a2e47" class="ar-learning-paper-anchor"></span>

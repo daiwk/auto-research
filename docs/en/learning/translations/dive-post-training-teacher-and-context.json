@@ -119,6 +119,38 @@
       "fields": {
         "summary": "Initial edition: compares privileged self-teachers, multidomain and token routing, CSD text-event alignment, SPOD success protection, and VAD visual attribution; 47 abstracts and six close reads."
       }
+    },
+    "dive/post-training/teacher-and-context/comparison/post-training:cs-opd": {
+      "source_sha256": "53ea517d9f084a30c06aedef3cc72fcabf5978e748bdde858273beadb58b3c0b",
+      "reviewed": true,
+      "fields": {
+        "position": "Negative feedback identifies a token to suppress. CS-OPD routes on the raw teacher versus rollout log probability difference, then asks the current student to restore mass across under-supported candidates. Positive feedback retains the clipped ratio loss.",
+        "tradeoff": "token_loss evaluates event and complement log masses separately in double precision. Synthetic 32-way logits check descent and a gradient L1 norm of twice the absolute mass error. response_mean retains valid zero-loss positions. There are no model rollouts."
+      }
+    },
+    "dive/post-training/teacher-and-context/analysis/17": {
+      "source_sha256": "466aba974ba7da400b9dbee036147815cd8f42ae535997a5711296e74297b052",
+      "reviewed": true,
+      "fields": {
+        "title": "How does teacher choice differ from supervision granularity?",
+        "body": "MOPD mixes distributions from domain teachers at student prefixes. CS-OPD holds the teacher fixed and constrains one event while leaving within-set proportions free. Isolate each effect by holding teachers and prefixes constant."
+      }
+    },
+    "dive/post-training/teacher-and-context/question/dec26-cs-opd": {
+      "source_sha256": "9f7472f6b9f1950ceb4d37fb96381916b5d02d55e76ec554ac036aafb76c3ce1",
+      "reviewed": true,
+      "fields": {
+        "question": "How does teacher choice differ from supervision granularity?",
+        "answer": "MOPD mixes distributions from domain teachers at student prefixes. CS-OPD holds the teacher fixed and constrains one event while leaving within-set proportions free. Isolate each effect by holding teachers and prefixes constant.",
+        "example": "With target 0.6 and current mass 0.8, increasing mass further raises KL."
+      }
+    },
+    "dive/post-training/teacher-and-context/update/2026-12-26/15": {
+      "source_sha256": "d02dc01e3132c91c4a008d7e4a630b87a9917313b2b01265a9af85cd470c0003",
+      "reviewed": true,
+      "fields": {
+        "summary": "MOPD mixes distributions from domain teachers at student prefixes. CS-OPD holds the teacher fixed and constrains one event while leaving within-set proportions free. Isolate each effect by holding teachers and prefixes constant."
+      }
     }
   }
 }

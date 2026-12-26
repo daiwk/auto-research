@@ -158,6 +158,15 @@
             "结果、负控与边界",
             "高成本完整实验"
           ]
+        },
+        {
+          "paper": "agent-research:rolt-action",
+          "position": "RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。",
+          "tradeoff": "encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -240,6 +249,14 @@
           "body": "计划每一步的能力必须同时属于执行Agent能力集和任务策略；数据依赖只能来自较早步骤，接收Agent必须被来源Agent的输出策略允许，除最终步骤外每个产物都要有后继消费者。RE-EXECUTE、REVISE-DIRECTIVE、RESCOPE、REASSIGN、INSERT、PRUNE、REWIRE按序作用在副本，已完成前缀不变。成功输出与progress报告不传planner，但可能影响执行Agent；这不是全链内容安全证明。测试拒绝模板里追加任意指令、Agent伪报no-close-out、改已完成步骤、前向/自依赖、未消费产物、违规输出流和能力升级；合法插入后必须rewire才能通过。模板仍可撒谎，只是影响范围有限；拒绝plan不证明任务能完成。",
           "papers": [
             "agent-research:kaer",
+            "agent-research:react"
+          ]
+        },
+        {
+          "title": "稀疏动作如何保留时序？",
+          "body": "ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。",
+          "papers": [
+            "agent-research:rolt-action",
             "agent-research:react"
           ]
         }
@@ -354,9 +371,19 @@
             "agent-research:kaer",
             "agent-research:react"
           ]
+        },
+        {
+          "id": "dec26-rolt-action",
+          "question": "稀疏动作如何保留时序？",
+          "answer": "ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。",
+          "example": "三帧位置依次为 0、80、100 毫米。仅留首尾会把中间帧还原为 50 毫米，偏差 30 毫米，超过 25 毫米阈值。保留中间帧才能表达先快后慢。",
+          "papers": [
+            "agent-research:rolt-action",
+            "agent-research:react"
+          ]
         }
       ],
-      "updated": "2026-11-19",
+      "updated": "2026-12-26",
       "reviewed_papers": [
         "agent-research:drago",
         "agent-research:janus",
@@ -381,7 +408,8 @@
         "agent-research:clarification-sgp",
         "agent-research:leap-formal-math",
         "agent-research:timeout-cascades",
-        "agent-research:kaer"
+        "agent-research:kaer",
+        "agent-research:rolt-action"
       ],
       "updates": [
         {
@@ -516,6 +544,16 @@
           "source_revisions": {
             "agent-research:kaer": "f2ce108d5063cfb918ab4dac79b497d36dd802b651b71312a51d01d04f47560a",
             "agent-research:react": "e356d3e717cb7cf1b6f307cb79728bffd7d3d9807443aa881c22dab763ac518e"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "agent-research:rolt-action"
+          ],
+          "summary": "ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。",
+          "source_revisions": {
+            "agent-research:rolt-action": "28462be1d525e974759fea74c8d1fcc5f36cf1af0ba8196d5ed4f8a306fc696b"
           }
         }
       ]

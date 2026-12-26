@@ -102,6 +102,38 @@
       "fields": {
         "summary": "Initial version: compared DIN, HSTU, LONGER, SlimPer, and RankMixer. Added analysis and questions on interaction targets, layerwise state, and continued access to original history."
       }
+    },
+    "dive/recommendation/history-ranking-backbones/comparison/recommendation:unimixer-v2": {
+      "source_sha256": "49ea5c3c1f36f36123b047d123d6ed1b4e37f4cc882dbc8c710e1656dffb5c8d",
+      "reviewed": true,
+      "fields": {
+        "position": "UniMixer-V2 alternates token-specific channel mixing and channel-specific token mixing. The sequence variant reads raw history at each layer. The UI variant reuses user computation by preventing user states from reading candidates.",
+        "tradeoff": "Sections 7.1–7.5 use 16 GPUs on public datasets and 40 for industry training. The private ad and push logs exceed 700M and 800M rows respectively."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/analysis/13": {
+      "source_sha256": "72a65dea169c3262a7cd189434cecced8000eae87d06339563fb0c9c1e62e6b1",
+      "reviewed": true,
+      "fields": {
+        "title": "How do mixing matrices and history reads divide the work?",
+        "body": "HSTU uses causal pointwise aggregation. UniMixer-V2 ties local matrices to tokens and global ones to channels, then reads history in its sequence variant. User-side reuse also requires checking information flow."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/question/dec26-unimixer-v2": {
+      "source_sha256": "f8a86ad5c1014824727f8754732fce933c5f8117784c499f43e9a34dfdc7789f",
+      "reviewed": true,
+      "fields": {
+        "question": "How do mixing matrices and history reads divide the work?",
+        "answer": "HSTU uses causal pointwise aggregation. UniMixer-V2 ties local matrices to tokens and global ones to channels, then reads history in its sequence variant. User-side reuse also requires checking information flow.",
+        "example": "The column [0.3, 0.4] has norm 0.5. BallNorm leaves it intact while unit normalization gives [0.6, 0.8]. Both operations map [3, 4] to [0.6, 0.8]."
+      }
+    },
+    "dive/recommendation/history-ranking-backbones/update/2026-12-26/13": {
+      "source_sha256": "d0b0a90b63cc8219ed2fa446ebe96adfe8a5328b8e926ce6a46b918146a4170a",
+      "reviewed": true,
+      "fields": {
+        "summary": "HSTU uses causal pointwise aggregation. UniMixer-V2 ties local matrices to tokens and global ones to channels, then reads history in its sequence variant. User-side reuse also requires checking information flow."
+      }
     }
   }
 }

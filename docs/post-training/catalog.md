@@ -10,6 +10,7 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| on-policy distillation | [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](2612.36722-cs-opd/README.md) | National University of Defense Technology，2026-12-21 | 未发现官方代码 | `cs-opd`：仅低成本组件，完整实验不复现 |
 | offline RLVR | [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](2612.28864-apex-projection/README.md) | Hong Kong University of Science and Technology (Guangzhou)，2026-12-17 | 未发现官方代码 | `apex-projection`：仅低成本组件，完整实验不复现 |
 | process reward models | [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](2612.29403-curse-corpus/README.md) | Meta，2026-12-17 | 未发现官方代码 | `curse-corpus`：仅低成本组件，完整实验不复现 |
 | FLEx | [Thanks for Failing: Better Test-Time Search from Wrong Attempts](2612.21487-flex-failure/README.md) | Meta Superintelligence Labs / UC Berkeley，2026-12-14 | [原作者入口](https://github.com/facebookresearch/FLEx)；[Public author source](https://github.com/facebookresearch/FLEx/tree/a00ac13105e5945203ca5d71eb748c8746376f80); commit and source tree verified. | `flex-failure`：仅低成本组件，完整实验不复现 |

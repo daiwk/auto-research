@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Distinct priority_source_matches Meta or source_provenance organization Meta with published >= 2026-12-17 in the five candidate captures from Dec22 to Dec26. Publication timestamps in UTC. Other unmarked affiliations may be missed.",
+  "records": {
+    "2612.30082": {
+      "title": "RoLT: Robot Learning with Text",
+      "published": "2026-12-18T05:34:48Z",
+      "observed_announcements": [
+        "2026-12-21"
+      ],
+      "observations": [
+        "run-50943565156/agent-paper-candidates/paper-candidates-agent.json",
+        "run-50943565156/foundation-model-paper-candidates/paper-candidates-foundation-model.json",
+        "run-50943565156/post-training-paper-candidates/paper-candidates-post-training.json",
+        "run-50943565156/recommendation-paper-candidates/paper-candidates-recommendation.json",
+        "run-51217021227/agent-paper-candidates/paper-candidates-agent.json",
+        "run-51217021227/foundation-model-paper-candidates/paper-candidates-foundation-model.json",
+        "run-51217021227/post-training-paper-candidates/paper-candidates-post-training.json",
+        "run-51217021227/recommendation-paper-candidates/paper-candidates-recommendation.json"
+      ],
+      "version": 1,
+      "source": "https://arxiv.org/pdf/2612.30082v1",
+      "sha256": "f9959080ae4fcb0d8bf2c6f3b6075a320e89e3dc4317a2a3ab7a91b1f8149a53",
+      "affiliation": "Meta, all seven authors (p.1)",
+      "decision": "Selected CPU L1 action codec §3.1. No model training or benchmarks.",
+      "code": "https://github.com/facebookresearch/RoLT/blob/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4/rolt/libero/plan_codec.py",
+      "code_sha256": "0699eba78e97d9f914aeb6f2fdae562ea7d360a38a1bd5f24a7af197bb8e164b",
+      "production_review": "§4, Tables 3–4 and Fig. 4 report LIBERO, RoboTwin 2.0 and RoboCasa-GR1 benchmark success and control rate. No production traffic comparison identified.",
+      "cost": "Table 1 and 2 and §4 on p.6 and backbone p.5. Three Qwen3.5-4B fits on 4–8 GB300 GPUs plus fine-tuning. Full run exceeds a single A100, A30 or local Mac budget."
+    },
+    "2612.32087": {
+      "title": "MedBiasBench: Medical Question Benchmark for LLM Bias Estimation",
+      "published": "2026-12-19T11:35:56Z",
+      "observed_announcements": [
+        "2026-12-22"
+      ],
+      "observations": [
+        "run-51217021227/recommendation-paper-candidates/paper-candidates-recommendation.json",
+        "run-51217021227/recommendation-paper-candidates/paper-late-index-recommendation.json",
+        "run-51481192942/recommendation-paper-candidates/paper-candidates-recommendation.json",
+        "run-51481192942/recommendation-paper-candidates/paper-late-index-recommendation.json",
+        "run-51700647563/recommendation-paper-candidates/paper-candidates-recommendation.json",
+        "run-51700647563/recommendation-paper-candidates/paper-late-index-recommendation.json",
+        "run-51876462330/recommendation-paper-candidates/paper-candidates-recommendation.json",
+        "run-51876462330/recommendation-paper-candidates/paper-late-index-recommendation.json"
+      ],
+      "version": 1,
+      "source": "https://arxiv.org/pdf/2612.32087v1",
+      "sha256": "b61174bfca1b31e1bde900cbdd35cc7292e3a0a12aa79e929edfffe8cc5f33d3",
+      "affiliation": "University of Bucharest, Carol Davila University of Medicine and Pharmacy, Endava, Coltea Clinical Hospital, University of Central Florida (p.1)",
+      "decision": "Priority keyword hit, no Meta affiliation in the fixed byline. This only resolves affiliation and does not establish a method review or production exclusion."
+    }
+  }
+}

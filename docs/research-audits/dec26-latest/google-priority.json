@@ -1,0 +1,35 @@
+{
+  "scope": "Bounded Google priority review. Not exhaustive.",
+  "items": [
+    {
+      "arxiv_id": "2612.33079",
+      "byline": "Ohad Rozen, Bar-Ilan University. Arie Cattan, Google.",
+      "official": "https://research.google/pubs/how-much-is-inferred-measuring-lexically-grounded-inferential-distance-in-datasets-and-models/",
+      "title": "How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models",
+      "source_pdf": "https://arxiv.org/pdf/2612.33079v1",
+      "sha256": "8d7226436dc5af9f7acc32171f61311ef322ec759c155d0285fc3aff1369fcb3",
+      "cost_evidence": "Five datasets, o3-mini + GPT-5. Table 3 covers 2,156 entailed pairs. No production A/B.",
+      "selection": "2026-12-20T09:57:28Z v1. Selected annotated-pair metric only. Original released code at https://github.com/ohadrozen/inferential-distance"
+    },
+    {
+      "arxiv_id": "2612.30191",
+      "byline": "Martin Ciesielski-Listwan, MATS Research. Victoria Krakovna, Google DeepMind.",
+      "official": "https://deepmind.google/research/publications/249748/",
+      "title": "AutoHoney",
+      "source_pdf": "https://arxiv.org/pdf/2612.30191v1",
+      "sha256": "e0670c042adc2391e7f6b407e72342fccd2f85488d69dc68389a053fb68f227d",
+      "cost_evidence": "Table 2 and pp.7,26. Three-model OpenRouter API runs, 5 per model in main cells, 10 per model and condition in ablations. No real user A/B.",
+      "selection": "Official page dated 2026-11-15 precedes 2026-12-18 v1. Historical date screen, outside new-first-publication selection."
+    },
+    {
+      "arxiv_id": "2612.31406",
+      "byline": "Ignacio Cano, Google. Other affiliations include Meta, NVIDIA, OpenAI and Amazon.",
+      "official": "https://research.google/pubs/catwild-compiler-autotuning-for-tpu-workloads-in-the-wild/",
+      "title": "CATWILD",
+      "source_pdf": "https://arxiv.org/pdf/2612.31406v1",
+      "sha256": "a17a1a9c457d8744cb392b71e6005304845dd0b664ccd2f0fbaf8de3bda3adf0",
+      "cost_evidence": "Section 4.2, Fig. 9, Table 1. 12 hours daily tuning thousands of graphs and tens of thousands of ops on private TPU infrastructure. Coverage of training chip-time is not adoption.",
+      "selection": "2026-10-31 v1. Earlier MLSys 2026 proceedings. Retain official-google-catwild terminal cost disposition."
+    }
+  ]
+}
