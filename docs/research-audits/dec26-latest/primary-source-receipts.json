@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "arxiv_id": "2612.30146",
+      "fixed_version": "2612.30146v1",
+      "source_url": "https://arxiv.org/pdf/2612.30146v1",
+      "sha256": "e9b27220a98fd6f96f4a1042e17acf919016201a3aa37f8866b57b0ed1d646ce",
+      "bytes": 199230,
+      "published_at": "2026-12-18T06:38:07Z",
+      "updated_at": "2026-12-18T06:38:07Z",
+      "announcements": [
+        "2026-12-21"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.30082",
+      "fixed_version": "2612.30082v1",
+      "source_url": "https://arxiv.org/pdf/2612.30082v1",
+      "sha256": "f9959080ae4fcb0d8bf2c6f3b6075a320e89e3dc4317a2a3ab7a91b1f8149a53",
+      "bytes": 1792901,
+      "published_at": "2026-12-18T05:34:48Z",
+      "updated_at": "2026-12-18T05:34:48Z",
+      "announcements": [
+        "2026-12-21"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": "https://github.com/facebookresearch/RoLT",
+      "upstream_revision": "2b9abdaadc6c97acf938318ba8d22c8f689bf9b4",
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.33079",
+      "fixed_version": "2612.33079v1",
+      "source_url": "https://arxiv.org/pdf/2612.33079v1",
+      "sha256": "8d7226436dc5af9f7acc32171f61311ef322ec759c155d0285fc3aff1369fcb3",
+      "bytes": 403925,
+      "published_at": "2026-12-20T09:57:28Z",
+      "updated_at": "2026-12-20T09:57:28Z",
+      "announcements": [
+        "2026-12-22"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": "https://github.com/ohadrozen/inferential-distance",
+      "upstream_revision": "c3c0b19be3fb7099147aac72123c0b7d99d61a84",
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.33820",
+      "fixed_version": "2612.33820v1",
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "sha256": "5924b915cd7b89522a00a96c423cf53f334607d534c38c063849084233486a10",
+      "bytes": 589060,
+      "published_at": "2026-12-21T01:38:10Z",
+      "updated_at": "2026-12-21T01:38:10Z",
+      "announcements": [
+        "2026-12-22"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.36722",
+      "fixed_version": "2612.36722v1",
+      "source_url": "https://arxiv.org/pdf/2612.36722v1",
+      "sha256": "a57de0623dae107ea3236fc2ea0618031082cc45272da74327617ebf28625b50",
+      "bytes": 533953,
+      "published_at": "2026-12-21T09:06:42Z",
+      "updated_at": "2026-12-21T09:06:42Z",
+      "announcements": [
+        "2026-12-23"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.38977",
+      "fixed_version": "2612.38977v1",
+      "source_url": "https://arxiv.org/pdf/2612.38977v1",
+      "sha256": "559a5f5701d7f2ae7c0271f8f11cb677e6ad1fb5f50f8e9140d037531ec34dbc",
+      "bytes": 1797556,
+      "published_at": "2026-12-23T12:23:15Z",
+      "updated_at": "2026-12-23T12:23:15Z",
+      "announcements": [
+        "2026-12-24"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": "https://github.com/inclusionAI/Uni-merge",
+      "upstream_revision": "b96a0a972cb6e31450fe37e6120e4df589bb5230",
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.39656",
+      "fixed_version": "2612.39656v1",
+      "source_url": "https://arxiv.org/pdf/2612.39656v1",
+      "sha256": "e3701eb3e9c98b32b78c56fa73bcf18d822c7c21dd7f294dd27d5b7e2390d2c4",
+      "bytes": 2958581,
+      "published_at": "2026-12-23T18:15:10Z",
+      "updated_at": "2026-12-23T18:15:10Z",
+      "announcements": [
+        "2026-12-24"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.40698",
+      "fixed_version": "2612.40698v1",
+      "source_url": "https://arxiv.org/pdf/2612.40698v1",
+      "sha256": "97a93be5e19304a2f4796becff5da41d4886a561e8342013ed72ed070719fda1",
+      "bytes": 888270,
+      "published_at": "2026-12-24T09:59:17Z",
+      "updated_at": "2026-12-24T09:59:17Z",
+      "announcements": [
+        "2026-12-25"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.34300",
+      "fixed_version": "2612.34300v3",
+      "source_url": "https://arxiv.org/pdf/2612.34300v3",
+      "sha256": "c4bb245a5d1298a74371a98e6c72d7dcffc369a3f0cfcffa87ae571e36aa83f3",
+      "bytes": 1304100,
+      "published_at": "2026-12-21T08:40:20Z",
+      "updated_at": "2026-12-24T07:40:04Z",
+      "announcements": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-25"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.35210",
+      "fixed_version": "2612.35210v1",
+      "source_url": "https://arxiv.org/pdf/2612.35210v1",
+      "sha256": "397646df20b31b99478a40cc48ae25e3b4120e1915c14e3a30163f6f3d43b021",
+      "bytes": 6089973,
+      "published_at": "2026-12-21T16:57:39Z",
+      "updated_at": "2026-12-21T16:57:39Z",
+      "announcements": [
+        "2026-12-22"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": "https://github.com/Applied-Machine-Learning-Lab/KDD2027-S2TPO",
+      "upstream_revision": "7f8a378ac81e4dff6fa97ebbb8489d799f7d043c",
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    },
+    {
+      "arxiv_id": "2612.35836",
+      "fixed_version": "2612.35836v1",
+      "source_url": "https://arxiv.org/pdf/2612.35836v1",
+      "sha256": "b5505e49e5fb6ba4241f1c441c49bb06165825731605d667f109faad610b309e",
+      "bytes": 1503341,
+      "published_at": "2026-12-21T20:49:32Z",
+      "updated_at": "2026-12-21T20:49:32Z",
+      "announcements": [
+        "2026-12-23"
+      ],
+      "retrieved": "2026-12-26",
+      "source_kind": "arxiv_pdf",
+      "code": null,
+      "upstream_revision": null,
+      "read_scope": "Byline, method, evaluation, tables and cost. Production details recorded separately for recommendation papers."
+    }
+  ]
+}

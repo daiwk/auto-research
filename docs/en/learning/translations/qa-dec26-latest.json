@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/recommendation:regional-sandbox/regional-sandbox-basics": {
+      "source_sha256": "53492a259125d6a4cd351db9bf5b208cfa0466f6ea419bac2507e5de467c39b4",
+      "reviewed": true,
+      "fields": {
+        "question": "Why retain a complete region?",
+        "answer": "Local viewing keeps co-viewers of a video together, preserving collaborative evidence.",
+        "example": "Three neighbors watched the same clip. A regional slice keeps all three while a global sample of three may include only one."
+      }
+    },
+    "qa/recommendation:regional-sandbox/regional-sandbox-mechanism": {
+      "source_sha256": "26c58bd09e8a1ecc2744b5661050ec22c4c3aa5a37e2c32afd219829a1ced9f6",
+      "reviewed": true,
+      "fields": {
+        "question": "How should baselines be paired for directional fidelity?",
+        "answer": "Subtract each environment’s baseline over the same calendar window for each change and compare the signs.",
+        "example": "Production moves from 0.70 to 0.71 and the sandbox from 0.61 to 0.62. The levels differ but the direction matches."
+      }
+    },
+    "qa/recommendation:regional-sandbox/regional-sandbox-comparison": {
+      "source_sha256": "c5a9a9e032de7e2270f005824c4b8fccbf36e6e54ef881cc178a247b797dc9a7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why center each A/A window separately?",
+        "answer": "Traffic difficulty can shift AUC by date. Centering repeats within each window removes that shift.",
+        "example": "Six identical runs per window at 0.6 and 0.8 give zero within-window noise despite different means."
+      }
+    },
+    "qa/recommendation:regional-sandbox/regional-sandbox-implementation": {
+      "source_sha256": "46006804c03ad9ba5efdf985fb760a4e8277554c3538569c60732eea76509a1d",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the local control handle replays?",
+        "answer": "Build a set of viewers per video and check for a distinct second viewer on each row.",
+        "example": "Three plays by one viewer give zero shared views. Once another user watches, all four rows have a co-viewer."
+      }
+    },
+    "qa/agent-research:rolt-action/rolt-action-basics": {
+      "source_sha256": "7db0dd70d60be6bdf584576a07c5c3156ee8d1e865bc463842373cd1114b034c",
+      "reviewed": true,
+      "fields": {
+        "question": "What are the reference points for time and pose in RoLT action text?",
+        "answer": "In the LIBERO codec, each duration counts steps from the previous keyframe. Every pose is relative to the chunk origin. The model emits sparse commands and the decoder fills in intervening control steps.",
+        "example": "Suppose the first command reaches 30 mm to the right of the origin in 3 steps and the second reaches 50 mm in 2 more. At step 5 the offset is 50 mm. The second segment covers only 20 mm."
+      }
+    },
+    "qa/agent-research:rolt-action/rolt-action-mechanism": {
+      "source_sha256": "de89460c6f6e2c84df0571a4cbffde084b34c664a1c20848bdb0281029d59b58",
+      "reviewed": true,
+      "fields": {
+        "question": "How does RoLT decide which keyframes to keep, and why handle gripper switches separately?",
+        "answer": "The authors’ LIBERO implementation keeps endpoints and gripper switches first. It interpolates by time and measures the joint norm of normalized translation and rotation residuals. It splits at the worst point if that norm exceeds 1. Continuous pose error cannot capture a discrete gripper event.",
+        "example": "A 20 mm offset and a 10 degree rotation error each normalize to 0.8 under the 25 mm and 12.5 degree thresholds. Their joint norm is about 1.13, so the point stays. Closing a stationary gripper also forces a keyframe."
+      }
+    },
+    "qa/agent-research:rolt-action/rolt-action-comparison": {
+      "source_sha256": "a3f671ad6ae0f83a3e56f2fd6b6984b4bce90552b3eb7a15d647416d2280fb59",
+      "reviewed": true,
+      "fields": {
+        "question": "Can keeping only the endpoints differ from RoLT’s time-aware simplification even on a straight path?",
+        "answer": "Yes. Path geometry alone loses changes in speed. RoLT checks the reconstruction at each original time, so a point on the same straight line can still matter.",
+        "example": "Suppose three consecutive positions are 0, 80 and 100 mm. The two endpoints would put the middle frame at 50 mm. Its 30 mm error exceeds a 25 mm threshold, so the middle frame preserves the initial burst of speed."
+      }
+    },
+    "qa/agent-research:rolt-action/rolt-action-implementation": {
+      "source_sha256": "f7e98d8af3a76a79bfa986bf615510091993955d96bbe0d8ac069a5cd99416d4",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the local RoLT check exercise the codec, and which claims still need robot experiments?",
+        "answer": "The check encodes and decodes a jittered path with a turn, verifies grip, rotation and position at each step, and compares against a line joining the endpoints. The keyframe count measures command compression. Visual decisions, task success and control rate require a model and an environment.",
+        "example": "In a 12-step example the arm turns at step 6, closes at step 9 and finishes at step 12. Three commands should recover those events. Closing one step late should fail the check even if position errors are small."
+      }
+    },
+    "qa/foundation-models:inferential-distance/inferential-distance-basics": {
+      "source_sha256": "bd3d1e8bc83b526a5ca90ae569586ed0b0cd9c1722969c713087f122664cf9f0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can two novel words in a hypothesis yield an inferential distance of only one?",
+        "answer": "D counts minimal units independently supported by the premise. Several words can express one new fact together. A unit counts only if it contains lexical novelty.",
+        "example": "A premise names Madrid and the hypothesis refers to Spain’s capital. If the two new words jointly identify that city, they contribute one specialized knowledge atom."
+      }
+    },
+    "qa/foundation-models:inferential-distance/inferential-distance-mechanism": {
+      "source_sha256": "6b767ae06b6c8f719f551e38d273baa57ec093cc7ffa4b56624385c161e8b612",
+      "reviewed": true,
+      "fields": {
+        "question": "How do we decide whether to split a contiguous phrase into several inference atoms?",
+        "answer": "Try dividing the phrase and finding premise spans that independently entail each part. Keep splitting where such support exists. The resulting partition must cover each novel word occurrence exactly once.",
+        "example": "Consider rephrasing more than one year as longer than 12 months. The comparison and duration have independent support, yielding two atoms. The number 12 alone cannot express the original duration."
+      }
+    },
+    "qa/foundation-models:inferential-distance/inferential-distance-comparison": {
+      "source_sha256": "19d97ef73c2938af5160702c91f6138e956994dbf79937cb1c4eb0e43a0ec194",
+      "reviewed": true,
+      "fields": {
+        "question": "Why distinguish zero distance from non-entailment when grouping examples by D?",
+        "answer": "D is defined only for entailed pairs. A zero means no lexically novel atoms, even when word order requires interpretation. Including non-entailed pairs would change the denominator for recall in the zero bin.",
+        "example": "Two entailed pairs with D equal to zero are accepted and one negative pair is correctly rejected. Recall in the zero bin is 2/2. Counting the negative in the denominator would incorrectly lower it to 2/3."
+      }
+    },
+    "qa/foundation-models:inferential-distance/inferential-distance-implementation": {
+      "source_sha256": "bbe6ab18bdbbc8126a90873941c178658575cb844d2b60a2ba8be701f9d21cb9",
+      "reviewed": true,
+      "fields": {
+        "question": "Which annotation errors can the local evaluator detect, and what still requires semantic judgment?",
+        "answer": "It checks span bounds, coverage and duplicate assignments of novel positions before counting atoms and types. An external annotator must establish whether each span is supported by the premise and whether it is minimal.",
+        "example": "Two hypothesis spans claiming novel position 3 trigger an error. A single valid span combining two independently inferable facts may pass the position checks and still require semantic review."
+      }
+    },
+    "qa/recommendation:ceos/ceos-basics": {
+      "source_sha256": "67d650f16ac4b76732ec826c0f0209a37522879c1fb18aaa6732c9fc40c57f5a",
+      "reviewed": true,
+      "fields": {
+        "question": "How can an impression that received no click supply a positive example to CEOS?",
+        "answer": "C records a click at the target entry. Z records an order for the item at any entry within the attribution window. When C is zero and Z is one, the unclicked order head gets a positive label while the click-attributed event at the target entry remains zero.",
+        "example": "A shopper skips a pair of shoes on the home page and buys it through search. The home-page impression supplies a zero to the click head and a one to the unclicked order head. The purchase earns no home-page click credit."
+      }
+    },
+    "qa/recommendation:ceos/ceos-mechanism": {
+      "source_sha256": "0162a28fc64bca85abf7c15482a7dc66d2655e876a4741b0a30c5a9e5294b6fb",
+      "reviewed": true,
+      "fields": {
+        "question": "How does CEOS distinguish the probability of any order from the score used in serving?",
+        "answer": "During training, the predicted probabilities of a click and a non-click weight their respective conditional order probabilities. The sum is supervised by any-entry orders. Serving keeps only the click term and needs no observed click.",
+        "example": "With a predicted click probability of 0.2 and conditional order probabilities of 0.5 and 0.1, the any-order probability is 0.2 × 0.5 + 0.8 × 0.1 = 0.18. The serving score is 0.10."
+      }
+    },
+    "qa/recommendation:ceos/ceos-comparison": {
+      "source_sha256": "11911d55b40792275701141b59e1af87721925c435a6bdce65efc0bee79b6add",
+      "reviewed": true,
+      "fields": {
+        "question": "Can cross-entry orders still affect CEOS serving scores without the decomposition loss?",
+        "answer": "Yes. Both order heads read a shared conversion representation. The auxiliary head updates that representation through its own loss. Removing the decomposition loss cuts only the explicit gradient through the mixture probability.",
+        "example": "In the paper's Table 3 for business A with HoME, pCVR AUC was 0.7859 without decomposition, 0.7823 without the shared backbone, and 0.7874 for full CEOS. These are offline ablations for that setup."
+      }
+    },
+    "qa/recommendation:ceos/ceos-implementation": {
+      "source_sha256": "a1563c38b6cd5563c5b0926308101ac097eeac969ed2241b83bf9bd85eb1798f",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a control isolate the effect of unclicked orders on the shared CEOS backbone?",
+        "answer": "Disable decomposition and fix the features, clicks and parameters. Permute order labels only among unclicked impressions. Compare shared-layer gradients with the auxiliary loss off and then on, keeping the positive count fixed.",
+        "example": "Swap unclicked order labels from 1, 0 to 0, 1. The gradients should match at auxiliary weight zero. The local example shows a difference at weight 0.5, establishing a gradient path. Business impact requires separate evaluation."
+      }
+    },
+    "qa/post-training:cs-opd/cs-opd-basics": {
+      "source_sha256": "e1012bafa077db40077981fff41631969359e331871ebabb9f559dc4260b8a52",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does negative feedback leave the target unspecified?",
+        "answer": "A lower teacher probability for the sampled token only motivates suppression. Candidate comparisons identify alternatives lacking support.",
+        "example": "Removing 0.1 allows two alternatives to split it equally or one to receive all of it."
+      }
+    },
+    "qa/post-training:cs-opd/cs-opd-mechanism": {
+      "source_sha256": "cb8d8c2bbd30d9d089d7c858b9c092ece087d309a2caef907016d89b2ab194c7",
+      "reviewed": true,
+      "fields": {
+        "question": "What happens to a sampled token outside the teacher head?",
+        "answer": "It contributes to spread and candidate mass. Only teacher-head entries can join the deficit set.",
+        "example": "With K equal to two, head A and B and sample C, calibration uses three tokens while C remains ineligible."
+      }
+    },
+    "qa/post-training:cs-opd/cs-opd-comparison": {
+      "source_sha256": "4fef9a50c83ed7c50571f41387e90e12255f82b2dc32d8d09c81fad64923b7ff",
+      "reviewed": true,
+      "fields": {
+        "question": "How does event KL differ from maximizing event mass?",
+        "answer": "Bernoulli KL reverses the correction above the target. Negative log mass still rewards increases.",
+        "example": "With target 0.6 and current mass 0.8, increasing mass further raises KL."
+      }
+    },
+    "qa/post-training:cs-opd/cs-opd-implementation": {
+      "source_sha256": "1ff6b60c2af53130698e4eee6b55edc0643d67956f3796f4a71bb53c826d9046",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a test detect normalization inside the deficit set?",
+        "answer": "Gather mass from the full vocabulary and check the gradient L1 norm against twice the absolute mass gap. Normalizing inside forces mass to one.",
+        "example": "For P of 0.5 and Q of 0.3, the expected gradient norm is 0.4."
+      }
+    },
+    "qa/foundation-models:calibflow/calibflow-basics": {
+      "source_sha256": "9221792d3e0ffeb406429fb5551a2a28f58a2737494830c045aa42f87eb00763",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does CalibFlow use both specialist weight changes and prompt activations?",
+        "answer": "Weight changes identify the input directions a specialist modified. The activation Gram matrix shows which directions prompts actually use. Their combination determines where the merged update should match the specialist.",
+        "example": "A specialist changes the first direction strongly while its prompts mainly activate the second. Judging only by update size overlooks the frequently used direction. Below-average alignment increases the activation share in the mixture."
+      }
+    },
+    "qa/foundation-models:calibflow/calibflow-mechanism": {
+      "source_sha256": "a0e9ce19cc2b1d12c8cfedc2b7a96e7c60522533e56a7d76c1d56e8891b32531",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the second spectral flow restart from the sum of specialist updates?",
+        "answer": "The pilot estimates each specialist’s relative residual. The median and median absolute deviation of log residuals, followed by a tanh transform, determine the new weights. Reusing the start and finite horizon isolates reweighting from a longer solve.",
+        "example": "With scalar updates of 1 and 4 the starting point is 5. If the pilot lands near 3, the smaller update has a larger relative error. It receives more weight in the second pass, which still starts at 5."
+      }
+    },
+    "qa/foundation-models:calibflow/calibflow-comparison": {
+      "source_sha256": "529a8a056f54977e3800e19641dc6f77e76a72b3b33a852539257211176befba",
+      "reviewed": true,
+      "fields": {
+        "question": "How does finite-time spectral flow differ from solving for equilibrium in a weakly curved direction?",
+        "answer": "An equilibrium solve divides by a potentially tiny positive eigenvalue. Spectral flow moves only a fraction of the way to equilibrium. Weaker curvature reduces that fraction for a fixed time. The base is preserved on the joint kernel.",
+        "example": "At effective time 2, a mode with eigenvalue 0.001 traverses about 0.2% of the gap to equilibrium. A mode with eigenvalue 1 traverses about 86.5% in the same time."
+      }
+    },
+    "qa/foundation-models:calibflow/calibflow-implementation": {
+      "source_sha256": "e48bab1d35174a475fe824fe43b47d4a06c3f05797e3a4b026741ff384a8c8ef",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a scalar control check that the base anchor contributes only to curvature?",
+        "answer": "Give the sole specialist and the base a Gram of 1 each. The base targets a zero update. Increasing its weight raises curvature while the forcing still comes solely from the specialist. Check the update before rounding so that precision cannot mask errors.",
+        "example": "With a specialist update of 4 and base weight 3, curvature and forcing both equal 4. The equilibrium update is 1. Starting from 4 with a normalized horizon of 1 gives a finite-time update of about 2.104."
+      }
+    },
+    "qa/foundation-models:loo-ridge/loo-ridge-basics": {
+      "source_sha256": "f668037eafa96c2afbc1f5a87179b6fa3de69d1720ed3565928441386cf93eb6",
+      "reviewed": true,
+      "fields": {
+        "question": "Why calibrate ridge scores if the classifier already picks the right class?",
+        "answer": "Ridge regression fits one-hot targets by squared loss. The resulting score gaps may give poorly calibrated probabilities. A positive inverse temperature changes probability concentration while preserving the order of classes for a fixed head.",
+        "example": "With four scores of 1, 0, 0 and 0, softmax assigns the first class about 47.5%. Multiplying all scores by 3 raises that probability to about 87.0% and leaves the same class on top."
+      }
+    },
+    "qa/foundation-models:loo-ridge/loo-ridge-mechanism": {
+      "source_sha256": "33453caa364a5550ea13b0c6aaf6d4aa4462207e3f690d05721785d74b9a2eb7",
+      "reviewed": true,
+      "fields": {
+        "question": "How does analytic leave-one-out remove a sample’s influence on its own ridge scores from one fit?",
+        "answer": "For a fixed penalty, reuse the Cholesky factor for a triangular solve. The squared norm of the resulting vector gives that row’s leverage. Subtract leverage times its one-hot label from the fitted scores and divide by one minus leverage to recover the prediction with that row omitted.",
+        "example": "Take fitted scores of 0.7 and 0.3, a first-class label and leverage of 0.4. Removing the sample’s contribution leaves 0.3 and 0.3. Dividing by 0.6 gives leave-one-out scores of 0.5 and 0.5."
+      }
+    },
+    "qa/foundation-models:loo-ridge/loo-ridge-comparison": {
+      "source_sha256": "b9e9a32fe4afba9f763048f51664650e722553500bc7ad912607ab7d43981b1e",
+      "reviewed": true,
+      "fields": {
+        "question": "Which labels contribute to in-sample, held-out and analytic leave-one-out ridge calibration?",
+        "answer": "In-sample calibration evaluates fitted scores against labels already used in fitting, which can be optimistic. A holdout reserves some labels for calibration. Analytic leave-one-out scores each row using a fit that excludes its label and retains all training rows for the final head.",
+        "example": "With 100 training examples, holding out 20 leaves 80 for fitting the head. Analytic leave-one-out gives each row a score equivalent to fitting on the other 99. The final head can use all 100."
+      }
+    },
+    "qa/foundation-models:loo-ridge/loo-ridge-implementation": {
+      "source_sha256": "c102451b252d2656e4d712d59c96b9630a22e076ee74b9efd68c6ff4846b5466",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the local ridge check verify regularization and inverse-temperature selection while keeping test data isolated?",
+        "answer": "Pass only training features and labels into selection. For each penalty minimize leave-one-out negative log-likelihood over a bounded positive scale interval, then choose the lowest-loss pair. Independently check the scores by deleting one row at a time and refitting. Test labels never enter selection.",
+        "example": "For 36 synthetic rows, explicitly solve 36 ridge problems with 35 rows each at the chosen penalty and compare predictions row by row. Agreement checks the deletion calculation. Performance on remote sensing images still requires a separate evaluation."
+      }
+    },
+    "qa/recommendation:scalpel-edit/scalpel-edit-basics": {
+      "source_sha256": "bfe9734ab4b6bb88a477f3588ff2c4b1e490d9fdbc83ad8db9e336256a0502d9",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the Scalpel Edit define its target using document score gaps within a query?",
+        "answer": "Ranking depends on relative scores. The independent scoring head uses a desired margin equal to the satisfaction grade difference capped at two. It requests only the missing part of that margin and skips equal-grade pairs.",
+        "example": "Grades of 3 and 0 imply a desired margin of 2. If the preferred document starts 0.4 latent score units behind, the fit requests a gap increase of 2.4."
+      }
+    },
+    "qa/recommendation:scalpel-edit/scalpel-edit-mechanism": {
+      "source_sha256": "c5f0d2d82683ee4cb7e81e2e27534d81d20d62d5ab4ac6f5c8272912a4102aea",
+      "reviewed": true,
+      "fields": {
+        "question": "Why keep pairs that already meet their margin in the independent head fit?",
+        "answer": "Their requested change is zero, but their feature differences still constrain the shared scoring weights. Keeping these rows penalizes unintended movement in existing gaps while the edit repairs other pairs.",
+        "example": "Suppose a pair needs a margin of 1 and already has a gap of 1.6. An edit that increases its gap by another 0.5 incurs a squared residual of 0.25 before weighting. Dropping that row removes the constraint."
+      }
+    },
+    "qa/recommendation:scalpel-edit/scalpel-edit-comparison": {
+      "source_sha256": "4f2802acb9663a5ac9afc1a444567f977afecebbde162efaab0f43bf480d185f",
+      "reviewed": true,
+      "fields": {
+        "question": "How does within-query centering differ from preserving every document's absolute score?",
+        "answer": "The independent head fit subtracts the mean feature vector within each reference query before penalizing score changes. A common shift leaves all gaps intact and incurs no centered penalty. Matching each original score would penalize that shift.",
+        "example": "If both latent scores rise by 0.3, both centered changes are zero. If they rise by 0.3 and 0.1, the centered changes are 0.1 and −0.1, so the protection term applies."
+      }
+    },
+    "qa/recommendation:scalpel-edit/scalpel-edit-implementation": {
+      "source_sha256": "c8bce5db840bad64f20a00323a9e19abda7453a0bb8521f201414f9359844b32",
+      "reviewed": true,
+      "fields": {
+        "question": "How can you check that the fitted head coefficients map back to the original feature space?",
+        "answer": "Divide each feature by its root mean square on the fit set, solve the system with reference protection and ridge regularization, then divide the coefficients by those same scales. The raw-feature dot product with the recovered update should match the predicted change in scaled coordinates.",
+        "example": "For raw features [4, 3], scales [2, 1] and fitted coefficients [0.6, 0.2], the weight update is [0.3, 0.2]. Both coordinate systems give a score change of 1.8."
+      }
+    },
+    "qa/recommendation:unimixer-v2/unimixer-v2-basics": {
+      "source_sha256": "47c10c1a20e69de9dd9646ee5c309f57fc24fc811d0e06727eabd177f518f2e7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does every nUniMixer-Seq block read the original behavior sequence again?",
+        "answer": "Compressing history once can discard events whose relevance emerges later. As candidate features interact with user features, each new hidden state can query the original events with different information.",
+        "example": "A user often watches sports and occasionally searches for cameras. Early layers may emphasize sports. Once later layers see the candidate's photography features, they can still retrieve the camera searches."
+      }
+    },
+    "qa/recommendation:unimixer-v2/unimixer-v2-mechanism": {
+      "source_sha256": "48999662d08c344eb1b9cec54e6bb4efb9c9ddc33a3e1bff8325d7745d7d5007",
+      "reviewed": true,
+      "fields": {
+        "question": "Which axes do the two heterogeneous mixing stages in DAHM operate on?",
+        "answer": "The local stage gives each token its own matrix for mixing feature channels. The global stage gives each channel its own matrix for mixing tokens. Channels can therefore route information differently across positions.",
+        "example": "With three tokens of width two, the local stage uses three 2-by-2 matrices. The global stage uses two 3-by-3 matrices. The output still contains three tokens of width two."
+      }
+    },
+    "qa/recommendation:unimixer-v2/unimixer-v2-comparison": {
+      "source_sha256": "67b128c97f9262642daaac0bb8e0a798d14b73ee97b02e82da35547a9d0af246",
+      "reviewed": true,
+      "fields": {
+        "question": "How does BallNorm on nUniMixer weights differ from unit normalization?",
+        "answer": "BallNorm caps each column's norm at one and preserves the magnitude of smaller columns. Unit normalization amplifies every nonzero column below that threshold, changing how strongly it contributes to mixing.",
+        "example": "The column [0.3, 0.4] has norm 0.5. BallNorm leaves it intact while unit normalization gives [0.6, 0.8]. Both operations map [3, 4] to [0.6, 0.8]."
+      }
+    },
+    "qa/recommendation:unimixer-v2/unimixer-v2-implementation": {
+      "source_sha256": "8b791a60b27b6db5e81730d57e0380572a627da682d00fdd3b2102da981ad5e5",
+      "reviewed": true,
+      "fields": {
+        "question": "How would you verify that UI-nUniMixer-Seq can reuse user-side computation within a request?",
+        "answer": "Check that the user branch reads only user tokens and history, while the item branch can access both sides. Hold the user and context fixed, swap a candidate and check that the user representation stays fixed. Compare cached scores with per-candidate recomputation.",
+        "example": "Score items A and B, then replace B with C. If the shared user representation changes, a cached score for A may depend on another candidate. Trace any item information flowing back into the user branch."
+      }
+    },
+    "qa/recommendation:s2t-po/s2t-po-basics": {
+      "source_sha256": "d9d1928957dac14cb9ec2e68d0fc129a252b841ad139ca9182e4decfce2df3d7",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does S2T-PO assign session feedback to individual semantic ID decisions?",
+        "answer": "A page outcome blends the effects of several items. Even for one item, choosing a broad category and refining the choice can have opposite effects. Stepwise value estimates let the policy distinguish decisions that add long-term value.",
+        "example": "A weak page may include an item in the right category but with the wrong specification. Penalizing every generation step equally also discourages the useful category choice."
+      }
+    },
+    "qa/recommendation:s2t-po/s2t-po-mechanism": {
+      "source_sha256": "6e873af28dda68e67c72d02026e5c627e35fd67e21565e82831c74aebe4b6f98",
+      "reviewed": true,
+      "fields": {
+        "question": "How is token credit computed along the path from a masked item to its complete semantic ID?",
+        "answer": "Keep the request and other items fixed. Reveal one token at a time from left to right and subtract the preceding page value from the new value. Intermediate terms cancel, so the increments sum to the endpoint difference.",
+        "example": "Path values of 2.0, 2.6, 2.4 and 2.9 give increments of 0.6, −0.2 and 0.5. They total 0.9. The second step loses value even though the complete path gains value."
+      }
+    },
+    "qa/recommendation:s2t-po/s2t-po-comparison": {
+      "source_sha256": "8cafe8bc5fae0c17d10012f589f3f1dfd96c61e3bdf616671faeb637306c673f",
+      "reviewed": true,
+      "fields": {
+        "question": "How can S2T-PO reward a useful decision on a weak page when a shared page advantage would penalize it?",
+        "answer": "It splits the page advantage equally and adds local credits centered within the page and normalized across the actor batch. The residuals sum to zero, allowing individual signs to change while preserving the page total.",
+        "example": "Take a page advantage of −0.4 and two decisions with normalized residuals of 0.5 and −0.5. Their advantages become 0.3 and −0.7, still adding up to −0.4."
+      }
+    },
+    "qa/recommendation:s2t-po/s2t-po-implementation": {
+      "source_sha256": "4bc8bca623c1da9b50bd29ed81eb34932e15bc2b2225bfd6747e79a75214b9b3",
+      "reviewed": true,
+      "fields": {
+        "question": "Why count the complete page only once when budgeting S2T-PO attribution?",
+        "answer": "Every item's reveal path ends at the same complete page. With N items and L decisions per item, each critic evaluates NL partial states and one shared endpoint per page. Multiply by the number of candidate pages and critics.",
+        "example": "Six items and four ID levels yield 25 states per page. Eight pages and eight critics give 1,600 state evaluations per request. These can be batched, and the count alone does not measure serving latency."
+      }
+    },
+    "qa/recommendation:etsy-mint/etsy-mint-basics": {
+      "source_sha256": "d818efe6a0d610d8218c31ceaff7cf3b385ca569e28c740bf612dd6ad81d9832",
+      "reviewed": true,
+      "fields": {
+        "question": "How does MINT classify a listing as an active or new shopping mission?",
+        "answer": "It checks whether the shopper interacted with the listing's category in the previous three months. A prior interaction makes the mission active. An unseen category defines a new mission. The history serves as a proxy for current interests.",
+        "example": "A shopper viewed T-shirts last week but had no hoodie interactions in three months. Even a previously unseen T-shirt counts as active, while a hoodie belongs to a new mission."
+      }
+    },
+    "qa/recommendation:etsy-mint/etsy-mint-mechanism": {
+      "source_sha256": "cb13155719b167539b0e28c34dd54565ee48b9ec7ac8efabcffa71c4c1e5b5c2",
+      "reviewed": true,
+      "fields": {
+        "question": "How can MINT assign different weights to two interactions in the same category?",
+        "answer": "Each head feeds the historical and candidate category vectors, their elementwise product, absolute difference and a recency embedding to an MLP. Sigmoid weights combine the concatenated category and recency vectors. Heads can learn different time preferences.",
+        "example": "Two searches in one category occurred yesterday and two months ago. One head might assign 0.9 and 0.4, another 0.6 and 0.7. Weights across time need not sum to one."
+      }
+    },
+    "qa/recommendation:etsy-mint/etsy-mint-comparison": {
+      "source_sha256": "5ef053c41e827072b3db95de42c4afbddfe1644315e18af4a5dc8e14fbc4d1be",
+      "reviewed": true,
+      "fields": {
+        "question": "How does MINT's mission gate differ from supervising both click heads on every example?",
+        "answer": "Only the click head matching the candidate's mission receives a loss. This avoids a spurious negative for the other head. Favorite, cart and purchase losses remain active, and task scores are combined at inference.",
+        "example": "When a shopper clicks a listing in a new category, only the new-mission click loss applies. If no purchase follows, the purchase head still learns a negative label while the active click head skips the example."
+      }
+    },
+    "qa/recommendation:etsy-mint/etsy-mint-implementation": {
+      "source_sha256": "0efc3b9dfde57cec22c99980f52591c9dbcf0ca9bf3ee9f5103c7414d8c911a0",
+      "reviewed": true,
+      "fields": {
+        "question": "Why examine engaged-click users and purchases separately in MINT's online experiment?",
+        "answer": "The metrics capture different stages of shopping, and purchases are rarer. Each needs its own effect and confidence interval against the production baseline. A significant increase in clicks does not establish a significant increase in purchases.",
+        "example": "Table 2 reports a 4.16% increase in users with new-mission engaged clicks, with a 95% interval of 3.3% to 5.0%. Purchases rose by 0.57%, with an interval from −4.5% to 5.6% that includes zero."
+      }
+    }
+  }
+}

@@ -102,6 +102,70 @@
       "fields": {
         "summary": "Initial version: compared exact algorithm scoring, probabilistic evaluation surrogates, unlabeled verifier ensembles, feedback coupling, and additive concept attribution, separating observation from inference."
       }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:inferential-distance": {
+      "source_sha256": "64ee7cae38768aaa76dd14ebed9a7b718e3b80e41fa408921ac7a9e7cc70c52a",
+      "reviewed": true,
+      "fields": {
+        "position": "Entailed sentence pairs may require different numbers of inferences. The authors group novel content words in the hypothesis into minimal supported atoms, distinguishing paraphrase, common sense and specialized knowledge.",
+        "tradeoff": "inferential_distance validates coverage and counts supplied novel positions grouped into atoms. recall_by_distance excludes non-entailments and distinguishes undefined from zero. Semantic support, minimality and types come from external annotations."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/23": {
+      "source_sha256": "362ec5dd169404ac99c05eb91eb2832a20c1b983ab63ea209a0a25b10dd0d3a2",
+      "reviewed": true,
+      "fields": {
+        "title": "Which examples enter the recall denominator?",
+        "body": "ProEval allocates evaluation using historical response correlations. Inferential distance stratifies by annotated structure and keeps missed positives in each bin. Filtering to correct predictions would remove the very failures recall should measure."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/dec26-inferential-distance": {
+      "source_sha256": "d65b9bfd3d10e0f614ec300f45167cd3f8b0f056a8ed950d2c5b9d3dab4b0a91",
+      "reviewed": true,
+      "fields": {
+        "question": "Which examples enter the recall denominator?",
+        "answer": "ProEval allocates evaluation using historical response correlations. Inferential distance stratifies by annotated structure and keeps missed positives in each bin. Filtering to correct predictions would remove the very failures recall should measure.",
+        "example": "Two entailed pairs with D equal to zero are accepted and one negative pair is correctly rejected. Recall in the zero bin is 2/2. Counting the negative in the denominator would incorrectly lower it to 2/3."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-12-26/22": {
+      "source_sha256": "03a31cde18006b9b73e0fe4326aa2ee1035b860776a51485580e1405c23906ee",
+      "reviewed": true,
+      "fields": {
+        "summary": "ProEval allocates evaluation using historical response correlations. Inferential distance stratifies by annotated structure and keeps missed positives in each bin. Filtering to correct predictions would remove the very failures recall should measure."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:loo-ridge": {
+      "source_sha256": "7fb4b0dd894f745c79da360fe04bff10b34f5aaf06c7a4d01e4725e4d270c99d",
+      "reviewed": true,
+      "fields": {
+        "position": "A ridge classifier can pick the right class yet understate its probability after softmax. The authors select regularization and inverse temperature using leave-one-out predictions within training, then fold the scale into the full-fit weights.",
+        "tradeoff": "fit_calibrated_ridge uses 36 synthetic five-dimensional training rows, nine penalties and a local inverse-temperature interval of 0.01 to 100. Explicit deletion and refitting validate the analytic solution. No test data or image encoder enters the fit."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/24": {
+      "source_sha256": "5cf8e9c9ceefd9ce8f046ffc1ccbf5a9ba70d0b0d843f3c5acf4056cc83bebb7",
+      "reviewed": true,
+      "fields": {
+        "title": "Which labels inform calibration?",
+        "body": "Fuse-Verifiers estimates latent correctness from multiple verifier scores. Ridge calibration has training labels but each calibration score must remove its own row’s direct influence. Leave-one-out likelihood selects settings. Generalization requires separate tests."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/dec26-loo-ridge": {
+      "source_sha256": "eb6e1595b0f532bbf03eac178f7199eb2733485d1a2d4a7f612da1f0e02b61d5",
+      "reviewed": true,
+      "fields": {
+        "question": "Which labels inform calibration?",
+        "answer": "Fuse-Verifiers estimates latent correctness from multiple verifier scores. Ridge calibration has training labels but each calibration score must remove its own row’s direct influence. Leave-one-out likelihood selects settings. Generalization requires separate tests.",
+        "example": "With 100 training examples, holding out 20 leaves 80 for fitting the head. Analytic leave-one-out gives each row a score equivalent to fitting on the other 99. The final head can use all 100."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-12-26/23": {
+      "source_sha256": "b963fafd7f3359a71690da17bc6348216ba4d8b39cb857a7b0f39864a58866c9",
+      "reviewed": true,
+      "fields": {
+        "summary": "Fuse-Verifiers estimates latent correctness from multiple verifier scores. Ridge calibration has training labels but each calibration score must remove its own row’s direct influence. Leave-one-out likelihood selects settings. Generalization requires separate tests."
+      }
     }
   }
 }

@@ -7,7 +7,7 @@ hide:
 
 # 教师更强仍可能教错：信息、兼容性与成功行为保护
 
-[LLM 后训练](../index.md) · 更新 2026-12-18 · 62 篇主题资料 / 21 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-26 · 63 篇主题资料 / 22 篇重点对照
 
 教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。
 
@@ -46,6 +46,7 @@ hide:
 | [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../../post-training/2612.07712-react-opsd/README.md) · [原始来源](https://arxiv.org/abs/2612.07712v1)<br>章节：背景与主要改动、核心公式与数据隔离、结果、负控与边界、同主题比较与边界 | ReActOPSD 保留已经收集的响应，只有自主标记且检查通过时才给教师添加局部提示，Eq.7 按有效 token 的分差固定门权重。 | CARE-OPD 让后见教师选回放轮次并对新采样响应蒸馏。ReActOPSD 留住在线交互成本，但通过原轨迹中的标记有条件地改变教师取分。 |
 | [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../../post-training/2612.12553-cox-opd/README.md) · [原始来源](https://arxiv.org/abs/2612.12553v2)<br>章节：同主题比较与边界 | Cox-OPD 按此前分差累计风险，缩放已采样轨迹的后续词元优势。 | ReActOPSD 的提示影响教师取分，依赖标记和校验层。Cox-OPD 重用缓存分差，依赖实际长度和显式风险模型。 |
 | [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../../../post-training/2612.21487-flex-failure/README.md) · [原始来源](https://arxiv.org/abs/2612.21487v1)<br>章节：同主题比较与边界 | React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。 | 失败 token 不要求更新 FLEx 权重。 |
+| [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../../../post-training/2612.36722-cs-opd/README.md) · [原始来源](https://arxiv.org/abs/2612.36722v1)<br>章节：背景与主要改动、本地复现 | 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 | token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。 |
 
 </div>
 
@@ -152,6 +153,12 @@ ReActOPSD 有条件地重取带局部提示的教师分数。Cox-OPD 保留取�
 FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练。 clean logits。使用失败路门槛会允许原本极不可信 token。 clean=-20、failed=100 的 token 仍可能被屏蔽。
 
 对照来源：[flex-failure](../../../post-training/2612.21487-flex-failure/README.md) · [react-opsd](../../../post-training/2612.07712-react-opsd/README.md)
+
+### 换教师与换监督粒度有什么区别？
+
+MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。
+
+对照来源：[cs-opd](../../../post-training/2612.36722-cs-opd/README.md) · [mopd](../../../post-training/2606.30406-mopd/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -347,9 +354,23 @@ FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练�
 
     对照来源：[flex-failure](../../../post-training/2612.21487-flex-failure/README.md) · [react-opsd](../../../post-training/2612.07712-react-opsd/README.md)
 
+### 换教师与换监督粒度有什么区别？ {#cross-dec26-cs-opd}
+
+??? note "展开答案与例子"
+
+    **答案：** MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。
+
+    **教学例子：** 目标为 0.6，当前为 0.8 时，继续增大概率会提高 KL。
+
+    对照来源：[cs-opd](../../../post-training/2612.36722-cs-opd/README.md) · [mopd](../../../post-training/2606.30406-mopd/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-26** · MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。
+
+涉及：[cs-opd](../../../post-training/2612.36722-cs-opd/README.md)
 
 **2026-12-18** · React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。
 
@@ -411,7 +432,7 @@ FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练�
 
 覆盖 47 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 62 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 63 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -477,6 +498,7 @@ FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练�
 - [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../../../post-training/2612.07712-react-opsd/README.md)
 - [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../../post-training/2612.12553-cox-opd/README.md)
 - [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../../../post-training/2612.21487-flex-failure/README.md)
+- [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../../../post-training/2612.36722-cs-opd/README.md)
 
 </details>
 

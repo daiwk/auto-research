@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "s2t-po",
+  "title": "From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation",
+  "paper_url": "https://arxiv.org/abs/2612.35210v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.35210v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.35210v1",
+  "detail_path": "recommendation-components/2612.35210-s2t-po/README.md",
+  "first_author": "Kaifeng Guo",
+  "first_author_affiliation": "City University of Hong Kong",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.35210v1#page=1",
+  "affiliation_evidence": "Fixed paper byline, page 1",
+  "organizations": [
+    "City University of Hong Kong",
+    "Kuaishou Technology"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-21",
+  "published_at": "2026-12-21T16:57:39Z",
+  "updated_at": "2026-12-21T16:57:39Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-22",
+  "first_announced_on": "2026-12-22",
+  "discovered_on": "2026-12-26",
+  "reviewed_on": "2026-12-26",
+  "code": "https://github.com/Applied-Machine-Learning-Lab/KDD2027-S2TPO",
+  "code_status": "Verified author repository",
+  "upstream_revision": "7f8a378ac81e4dff6fa97ebbb8489d799f7d043c",
+  "topic": [
+    "pathwise credit",
+    "generative retrieval"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "deferred_high_cost",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_code_dir": null,
+  "local_command": null,
+  "evaluation_tier": "review_only",
+  "diagnostic_only": false,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。 成本过高，不复现（审查 DONE）。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.35210v1",
+    "basis": "表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。",
+    "source_location": "Method and experiment sections",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "paper configuration, not locally measured",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "summary": "§3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。",
+  "fidelity_note": "This source review includes no local training or inference path.",
+  "method_source_sha256": "397646df20b31b99478a40cc48ae25e3b4120e1915c14e3a30163f6f3d43b021",
+  "readme_sha256": "a8fed6330066559edc1c67f858b50805f4e963a04f07bc0cfe3ef5c552162368",
+  "english_readme_sha256": "8abc182cad629ab1186afc7ec2a3d2bc6fdd5d5b1a2436781b58db0067179412",
+  "browse_company": "Kuaishou",
+  "browse_topic": [
+    "训练目标与决策优化",
+    "采样、蒸馏与强化学习"
+  ],
+  "online_ab": [
+    {
+      "product": "Kuaishou mini-games",
+      "metric": "Advertiser value",
+      "lift_percent": 2.56,
+      "source_url": "https://arxiv.org/pdf/2612.35210v1",
+      "source_location": "§4.7 Table 5",
+      "traffic": "Equal device-randomized traffic for seven days vs production GRPO"
+    },
+    {
+      "product": "Kuaishou fiction",
+      "metric": "Advertiser value",
+      "lift_percent": 9.36,
+      "source_url": "https://arxiv.org/pdf/2612.35210v1",
+      "source_location": "§4.7 Table 5",
+      "traffic": "Equal device-randomized traffic for seven days vs production GRPO"
+    }
+  ]
+}

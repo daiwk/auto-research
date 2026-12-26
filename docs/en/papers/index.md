@@ -4,19 +4,30 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1431 entries from the shared research manifest. English write-ups available: 1431.
+The catalog lists 1442 entries from the shared research manifest. English write-ups available: 1442.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 379 catalog entries, 379 English write-ups
-- [Foundation models](foundation-models.md): 301 catalog entries, 301 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 385 catalog entries, 385 English write-ups
+- [Foundation models](foundation-models.md): 304 catalog entries, 304 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 45 catalog entries, 45 English write-ups
-- [LLM post-training](post-training.md): 324 catalog entries, 324 English write-ups
-- [Agents](agent-research.md): 371 catalog entries, 371 English write-ups
+- [LLM post-training](post-training.md): 325 catalog entries, 325 English write-ups
+- [Agents](agent-research.md): 372 catalog entries, 372 English write-ups
 
 ## Read in English
 
+- [The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search](../../recommendation-components/2612.40698-scalpel-edit/README-en.md)
+- [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../foundation-models/2612.39656-loo-ridge/README-en.md)
+- [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](../../foundation-models/2612.38977-calibflow/README-en.md)
+- [UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders](../../recommendation-components/2612.34300-unimixer-v2/README-en.md)
+- [Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling](../../recommendation-components/2612.35836-etsy-mint/README-en.md)
+- [From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation](../../recommendation-components/2612.35210-s2t-po/README-en.md)
+- [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../../post-training/2612.36722-cs-opd/README-en.md)
+- [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../recommendation-components/2612.33820-ceos/README-en.md)
+- [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](../../foundation-models/2612.33079-inferential-distance/README-en.md)
+- [RoLT: Robot Learning with Text](../../agent-research/2612.30082-rolt-action/README-en.md)
+- [Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research](../../recommendation-components/2612.30146-regional-sandbox/README-en.md)
 - [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../foundation-models/2612.27979-rebasis-compression/README-en.md)
 - [Self-Induced Livelock in LLM Agent Harnesses](../../agent-research/2612.29384-livelock-governor/README-en.md)
 - [From Relevance to Utility: Yuanbao Search for LLM Agents](../../recommendation-components/2612.29115-yuanbao-utility/README-en.md)

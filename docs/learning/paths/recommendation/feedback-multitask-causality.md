@@ -7,7 +7,7 @@ hide:
 
 # 学习信号、多任务与反馈偏差
 
-[搜广推](index.md) / 172 个问题 · 43 篇论文
+[搜广推](index.md) / 180 个问题 · 45 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">172 个问题 · 43 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 曝光入口没被点击，为什么这次曝光仍能给 CEOS 提供正样本？ 点击标签 C 只描述目标入口，订单标签 Z 覆盖归因窗口内任意入口的同一商品。C 为 0 而 Z 为 1 时，未点击订单头获得正监督，当前入口的点击归因事件仍为 0。 用户在首页略过一双鞋，随后在搜索结果中买下同款。首页样本给点击头的标签是 0，给未点击订单头的标签是 1，这笔订单仍不计为首页点击转化。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-ceos-b9b4f565" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-b223f74a59019e7e">曝光入口没被点击，为什么这次曝光仍能给 CEOS 提供正样本？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>点击标签 C 只描述目标入口，订单标签 Z 覆盖归因窗口内任意入口的同一商品。C 为 0 而 Z 为 1 时，未点击订单头获得正监督，当前入口的点击归因事件仍为 0。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户在首页略过一双鞋，随后在搜索结果中买下同款。首页样本给点击头的标签是 0，给未点击订单头的标签是 1，这笔订单仍不计为首页点击转化。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-b223f74a59019e7e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 CEOS 如何同时计算全域下单概率和线上点击转化分数？ 训练时用预测点击率加权点击后下单概率，再用预测未点击率加权未点击下单概率，两项相加对齐全域订单标签。线上只取第一项，实际点击标签只用于训练。 若预测点击率为 0.2，两个条件下单率分别为 0.5 和 0.1，全域下单概率为 0.2 × 0.5 + 0.8 × 0.1 = 0.18，线上分数为 0.10。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-328dab541cca9b0a">CEOS 如何同时计算全域下单概率和线上点击转化分数？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>训练时用预测点击率加权点击后下单概率，再用预测未点击率加权未点击下单概率，两项相加对齐全域订单标签。线上只取第一项，实际点击标签只用于训练。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若预测点击率为 0.2，两个条件下单率分别为 0.5 和 0.1，全域下单概率为 0.2 × 0.5 + 0.8 × 0.1 = 0.18，线上分数为 0.10。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-328dab541cca9b0a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 去掉分解一致性损失，跨入口订单还能影响 CEOS 的线上打分吗？ 可以。两个订单头共用转化骨干，未点击订单头的梯度可以更新点击后下单头读取的表示。去掉一致性损失只切断经混合概率传递的显式梯度。 在论文表 3 的业务 A 上，HoME 去掉一致性项后 pCVR AUC 为 0.7859，去掉共享骨干后为 0.7823，完整 CEOS 为 0.7874。这是该组离线消融结果。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c88b93bee52f4af4">去掉分解一致性损失，跨入口订单还能影响 CEOS 的线上打分吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>可以。两个订单头共用转化骨干，未点击订单头的梯度可以更新点击后下单头读取的表示。去掉一致性损失只切断经混合概率传递的显式梯度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>在论文表 3 的业务 A 上，HoME 去掉一致性项后 pCVR AUC 为 0.7859，去掉共享骨干后为 0.7823，完整 CEOS 为 0.7874。这是该组离线消融结果。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-c88b93bee52f4af4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 如何用对照实验检查 CEOS 共享骨干是否接收到未点击样本的订单信号？ 关闭分解项，保持特征、点击标签与参数相同，只在未点击组内置换订单标签。比较两次反传的共享层梯度，先关闭辅助损失作负对照，再打开它，排除正例总数变化的影响。 把两条未点击曝光的订单标签从 1、0 交换为 0、1。辅助权重为 0 时梯度应相同，设为 0.5 后本地样例出现梯度差，说明监督能到达共享层，线上收益仍需独立评估。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-e95bd4829c162918">如何用对照实验检查 CEOS 共享骨干是否接收到未点击样本的订单信号？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aceos">Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Meituan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>关闭分解项，保持特征、点击标签与参数相同，只在未点击组内置换订单标签。比较两次反传的共享层梯度，先关闭辅助损失作负对照，再打开它，排除正例总数变化的影响。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>把两条未点击曝光的订单标签从 1、0 交换为 0、1。辅助权重为 0 时梯度应相同，设为 0.5 后本地样例出现梯度差，说明监督能到达共享层，线上收益仍需独立评估。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.33820v1">原论文</a> · <a href="../../../../recommendation-components/2612.33820-ceos/">实现解读</a> · <a href="#qa-e95bd4829c162918">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 MINT 怎样判断一个候选商品属于活跃购物任务还是新购物任务？ 按候选所属类目检查用户最近三个月的交互。该类目已有交互就归为活跃任务，否则归为新任务。这个定义用可观察历史近似当前兴趣。 用户上周浏览了短袖，过去三个月从未接触连帽衫。今天首次出现的一件短袖也算活跃任务，而连帽衫属于新任务。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-etsy-mint-bf1b78d2" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-ef7645496624ba10">MINT 怎样判断一个候选商品属于活跃购物任务还是新购物任务？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按候选所属类目检查用户最近三个月的交互。该类目已有交互就归为活跃任务，否则归为新任务。这个定义用可观察历史近似当前兴趣。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户上周浏览了短袖，过去三个月从未接触连帽衫。今天首次出现的一件短袖也算活跃任务，而连帽衫属于新任务。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-ef7645496624ba10">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 MINT 的多头注意力怎样让同一类目的两次交互有不同影响？ 每个头将历史和候选的类目向量、逐维积、绝对差和时间间隔嵌入交给 MLP，以 sigmoid 得到权重，再对拼接的类目和时间向量加权求和。不同头可学习不同的时间偏好。 同一类目昨日和两月前各有一次搜索。一个头可以给出 0.9 和 0.4，另一个头可以给出 0.6 和 0.7。每个头在时间轴上的权重之和不必等于 1。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-13b914e0da991fa2">MINT 的多头注意力怎样让同一类目的两次交互有不同影响？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个头将历史和候选的类目向量、逐维积、绝对差和时间间隔嵌入交给 MLP，以 sigmoid 得到权重，再对拼接的类目和时间向量加权求和。不同头可学习不同的时间偏好。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一类目昨日和两月前各有一次搜索。一个头可以给出 0.9 和 0.4，另一个头可以给出 0.6 和 0.7。每个头在时间轴上的权重之和不必等于 1。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-13b914e0da991fa2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 MINT 的购物任务门控与同时训练两个点击头有什么差别？ 每个候选只为匹配其任务状态的点击头提供损失，另一点击头不会从这条样本收到错误负例。收藏、加购和购买仍共同训练，推理时再融合任务分数。 新类目商品被点击，训练时只启用新任务点击损失。即使这次没有购买，购买头仍能从该条样本学习负标签，活跃任务点击头则跳过该条。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-755e65b15399ce10">MINT 的购物任务门控与同时训练两个点击头有什么差别？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每个候选只为匹配其任务状态的点击头提供损失，另一点击头不会从这条样本收到错误负例。收藏、加购和购买仍共同训练，推理时再融合任务分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>新类目商品被点击，训练时只启用新任务点击损失。即使这次没有购买，购买头仍能从该条样本学习负标签，活跃任务点击头则跳过该条。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-755e65b15399ce10">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:etsy-mint" data-paper-title="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling 搜广推与 LLM 应用 Etsy Inc. 2026-12-21 §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  shopping missions multi-task learning 搜广推 学习信号、多任务与反馈偏差 复核 MINT 的线上实验时，为什么要分别检查有效点击用户占比与购买指标？ 两项指标衡量不同阶段的行为，且购买事件更稀少。必须分别查看生产对照的效果和置信区间，点击显著提高不能推出购买也显著提高。 表 2 的新任务有效点击用户占比提高 4.16%，95% 区间为 3.3% 至 5.0%。购买指标提高 0.57%，区间为 −4.5% 至 5.6%，跨过零。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9bfcafd85955d836">复核 MINT 的线上实验时，为什么要分别检查有效点击用户占比与购买指标？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aetsy-mint">Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Etsy Inc.</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两项指标衡量不同阶段的行为，且购买事件更稀少。必须分别查看生产对照的效果和置信区间，点击显著提高不能推出购买也显著提高。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>表 2 的新任务有效点击用户占比提高 4.16%，95% 区间为 3.3% 至 5.0%。购买指标提高 0.57%，区间为 −4.5% 至 5.6%，跨过零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.35836v1">原论文</a> · <a href="../../../../recommendation-components/2612.35836-etsy-mint/">实现解读</a> · <a href="#qa-9bfcafd85955d836">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:rolgal-cvr" data-paper-title="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="RoLGaL: Robust Learning for CVR Prediction via Guardrail-Guided Labeling 搜广推与 LLM 应用 Meta 2026-12-09 持续广告训练中的伪转化或迟延反馈可能覆盖稳定偏好。方法先做一阶高斯观测的贝叶斯恢复，再用慢时变参考判定高风险标签。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。CPU L1，RoLGaL：CVR 软标签的时序护栏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。本地输入已给定观测、先验、guardrail 和方差/阈值，稳定计算 posterior 与风险门；未训练广告模型或估计这些输入。  RoLGaL feedback-multitask-causality 搜广推 学习信号、多任务与反馈偏差 参考标签等于真标签吗？ 它是较慢变化的风险参考，不保证真实。 有真实新兴趣时，安全样本仍用恢复标签。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
 <span id="paper-recommendation-rolgal-cvr-7a46134e" class="ar-learning-paper-anchor"></span>

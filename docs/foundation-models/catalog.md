@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 网络架构 | [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](2612.38977-calibflow/README.md) | Ant Group，2026-12-23 | [原作者入口](https://github.com/inclusionAI/Uni-merge)；Verified author repository | `calibflow`：仅低成本组件，完整实验不复现 |
+| 推理与系统效率 | [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](2612.39656-loo-ridge/README.md) | University of Colorado Denver，2026-12-23 | 未发现官方代码 | `loo-ridge`：仅低成本组件，完整实验不复现 |
+| 推理与系统效率 | [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](2612.33079-inferential-distance/README.md) | Bar-Ilan University，2026-12-20 | [原作者入口](https://github.com/ohadrozen/inferential-distance)；Verified author repository | `inferential-distance`：仅低成本组件，完整实验不复现 |
 | 推理与系统效率 | [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](2612.28085-closed-book-thinking/README.md) | Author affiliations in fixed PDF，2026-12-17 | 未发现官方代码 | 资料键 `closed-book-thinking`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 推理与系统效率 | [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](2612.27983-contention-aware-kv/README.md) | Samsung Research / mobile systems authors，2026-12-17 | 未发现官方代码 | 资料键 `contention-aware-kv`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | 注意力与长上下文 | [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](2612.27979-rebasis-compression/README.md) | POSTECH，2026-12-17 | 未发现官方代码 | `rebasis-compression`：仅低成本组件，完整实验不复现 |

@@ -143,6 +143,70 @@
       "fields": {
         "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
       }
+    },
+    "dive/recommendation/research-serving-loop/comparison/recommendation:regional-sandbox": {
+      "source_sha256": "e763e13789da059bae811b4d471df1d3543cf2a74ba504403af055e1023f5363",
+      "reviewed": true,
+      "fields": {
+        "position": "Keeping all views in one relatively isolated region preserves co-viewers of the same videos. The production architecture and features stay fixed. Online training uses the stream and offline runs reuse a materialized snapshot.",
+        "tradeoff": "sample_streams keeps chronological order across 25 local catalogs. A local shared-view statistic counts distinct viewers. Known window offsets test pooled noise. No ranking model or scheduling agent runs."
+      }
+    },
+    "dive/recommendation/research-serving-loop/analysis/10": {
+      "source_sha256": "754c2268328da3bf3f66bfcfbe0adae99775e0ffa07635cd1ae237e0bc19013d",
+      "reviewed": true,
+      "fields": {
+        "title": "Which relationships survive an equal row budget?",
+        "body": "Effective Training Time accounts for time lost in the training pipeline. The regional sandbox also asks whether a smaller graph predicts production changes. Cross-region viewing can remove co-viewers even when every local row is kept."
+      }
+    },
+    "dive/recommendation/research-serving-loop/question/dec26-regional-sandbox": {
+      "source_sha256": "b64fffa546c54ee40d129e4220c5cf763cad4799127ffacb571e3d96ab021d50",
+      "reviewed": true,
+      "fields": {
+        "question": "Which relationships survive an equal row budget?",
+        "answer": "Effective Training Time accounts for time lost in the training pipeline. The regional sandbox also asks whether a smaller graph predicts production changes. Cross-region viewing can remove co-viewers even when every local row is kept.",
+        "example": "Six identical runs per window at 0.6 and 0.8 give zero within-window noise despite different means."
+      }
+    },
+    "dive/recommendation/research-serving-loop/update/2026-12-26/9": {
+      "source_sha256": "a3c2054ccfd0061af6cfecd142b56256d4fc7a2a8515dbf49f8b82a0b1ef04b3",
+      "reviewed": true,
+      "fields": {
+        "summary": "Effective Training Time accounts for time lost in the training pipeline. The regional sandbox also asks whether a smaller graph predicts production changes. Cross-region viewing can remove co-viewers even when every local row is kept."
+      }
+    },
+    "dive/recommendation/research-serving-loop/comparison/recommendation:scalpel-edit": {
+      "source_sha256": "3c05116af540ff051e9f1fa86609d9240ae961756770749905134e7b6e02aae1",
+      "reviewed": true,
+      "fields": {
+        "position": "Vertical search needs wider score gaps between differently graded documents while preserving relative scores on general queries. With final features fixed, a scoring-head edit is a linear fit.",
+        "tradeoff": "fit_head_edit returns the standalone Vertical 1 head update. Two target pairs and seven references check protection and invariance to query-specific shifts. Final-block FFN and attention edits and checkpoint export are excluded."
+      }
+    },
+    "dive/recommendation/research-serving-loop/analysis/11": {
+      "source_sha256": "714069105c5a32adf88ad6292edb77299a081a6726412868560556b9be158196",
+      "reviewed": true,
+      "fields": {
+        "title": "Should a ranking change affect queries or weights?",
+        "body": "AgreRank expands a single query using sparse and dense agreement. Scalpel Edit changes shared weights, so other queries can move. Test anchor drift for the former and general-query score gaps for the latter."
+      }
+    },
+    "dive/recommendation/research-serving-loop/question/dec26-scalpel-edit": {
+      "source_sha256": "215f89df904624958300fae22325d2a18818016a4385c58ca26b9ce3806c6f57",
+      "reviewed": true,
+      "fields": {
+        "question": "Should a ranking change affect queries or weights?",
+        "answer": "AgreRank expands a single query using sparse and dense agreement. Scalpel Edit changes shared weights, so other queries can move. Test anchor drift for the former and general-query score gaps for the latter.",
+        "example": "If both latent scores rise by 0.3, both centered changes are zero. If they rise by 0.3 and 0.1, the centered changes are 0.1 and −0.1, so the protection term applies."
+      }
+    },
+    "dive/recommendation/research-serving-loop/update/2026-12-26/10": {
+      "source_sha256": "28b4b62086167245af76c3630cad4daf7a702754faadc96a38ef4b86142a0f80",
+      "reviewed": true,
+      "fields": {
+        "summary": "AgreRank expands a single query using sparse and dense agreement. Scalpel Edit changes shared weights, so other queries can move. Test anchor drift for the former and general-query score gaps for the latter."
+      }
     }
   }
 }

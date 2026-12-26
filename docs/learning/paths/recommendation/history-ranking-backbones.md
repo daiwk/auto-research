@@ -7,7 +7,7 @@ hide:
 
 # 用户历史与排序骨干
 
-[搜广推](index.md) / 343 个问题 · 84 篇论文
+[搜广推](index.md) / 347 个问题 · 85 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">343 个问题 · 84 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">347 个问题 · 85 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 为什么 nUniMixer-Seq 要让每个模块重新读取原始行为序列？ 一次性压缩历史可能丢掉尚未显出价值的事件。随着候选特征和用户特征交互，隐状态携带的信息发生变化，新一层的查询就可以重新定位相关行为。 用户常看体育视频，也偶尔查相机。浅层可能强调体育偏好，深层结合候选的摄影标签后，仍能从原始序列读取查相机的记录。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<span id="paper-recommendation-unimixer-v2-04e7e75c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-c686ccf81e97d7de">为什么 nUniMixer-Seq 要让每个模块重新读取原始行为序列？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一次性压缩历史可能丢掉尚未显出价值的事件。随着候选特征和用户特征交互，隐状态携带的信息发生变化，新一层的查询就可以重新定位相关行为。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用户常看体育视频，也偶尔查相机。浅层可能强调体育偏好，深层结合候选的摄影标签后，仍能从原始序列读取查相机的记录。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-c686ccf81e97d7de">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 DAHM 的两次异质混合分别在哪个维度上发生？ 先给每个 token 一套局部权重，在它的特征通道内混合。再给每个通道一套全局权重，跨 token 混合。这样不同通道可以采用不同的跨位置传递方式。 输入有 3 个 token、每个 2 维。局部阶段使用 3 个 2×2 矩阵，全局阶段使用 2 个 3×3 矩阵，输出仍有 3 个两维 token。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-519e807376af711d">DAHM 的两次异质混合分别在哪个维度上发生？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先给每个 token 一套局部权重，在它的特征通道内混合。再给每个通道一套全局权重，跨 token 混合。这样不同通道可以采用不同的跨位置传递方式。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>输入有 3 个 token、每个 2 维。局部阶段使用 3 个 2×2 矩阵，全局阶段使用 2 个 3×3 矩阵，输出仍有 3 个两维 token。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-519e807376af711d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 为什么普通的单位向量归一化不能直接替代 nUniMixer 权重上的 BallNorm？ BallNorm 逐列限制范数上界，保留范数小于 1 的列及其幅度差异。单位向量归一化会放大那些非零的小列，改变局部和全局混合的强度。 列向量 [0.3, 0.4] 的范数为 0.5，BallNorm 保持原值，单位归一化会将其变为 [0.6, 0.8]。对 [3, 4] 两者都会给出 [0.6, 0.8]。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-eee0500baf895c28">为什么普通的单位向量归一化不能直接替代 nUniMixer 权重上的 BallNorm？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>BallNorm 逐列限制范数上界，保留范数小于 1 的列及其幅度差异。单位向量归一化会放大那些非零的小列，改变局部和全局混合的强度。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>列向量 [0.3, 0.4] 的范数为 0.5，BallNorm 保持原值，单位归一化会将其变为 [0.6, 0.8]。对 [3, 4] 两者都会给出 [0.6, 0.8]。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-eee0500baf895c28">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:unimixer-v2" data-paper-title="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders 搜广推与 LLM 应用 Kuaishou Technology 2026-12-21 §4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  token mixing sequence modeling 搜广推 用户历史与排序骨干 实现 UI-nUniMixer-Seq 时，怎样检查一次请求内的用户侧计算可以安全复用？ 检查用户侧是否只读取用户 token 与用户历史，候选侧可以读取两侧信息。固定用户和上下文后替换候选，核对用户表示保持一致，再比较缓存与逐候选计算的分数。 同一请求先排商品甲和乙，再把乙换成丙。若用户表示因此变化，共享缓存就可能让甲的结果依赖另一个候选，需要定位跨侧信息回流。 2026-12-26">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ae3e27d520dfc632">实现 UI-nUniMixer-Seq 时，怎样检查一次请求内的用户侧计算可以安全复用？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aunimixer-v2">UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-26 · Kuaishou Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>检查用户侧是否只读取用户 token 与用户历史，候选侧可以读取两侧信息。固定用户和上下文后替换候选，核对用户表示保持一致，再比较缓存与逐候选计算的分数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一请求先排商品甲和乙，再把乙换成丙。若用户表示因此变化，共享缓存就可能让甲的结果依赖另一个候选，需要定位跨侧信息回流。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.34300v3">原论文</a> · <a href="../../../../recommendation-components/2612.34300-unimixer-v2/">实现解读</a> · <a href="#qa-ae3e27d520dfc632">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:recformer-kd" data-paper-title="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/history-ranking-backbones" data-search="RecFormer: Unified Feature Interaction and Sequence Modeling from Co-Scaling to Industrial Serving 搜广推与 LLM 应用 Tencent Inc. 2026-12-16 广告序列大模型上线预算有限，RecFormer 用统一交互骨干，并把大教师的软预测及平均 hidden state 预计算给学生。 完整实验成本过高，不复现（审查 DONE）。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。CPU L1，RecFormer：缓存教师的多通道蒸馏的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。CPU 输入任务 mask、缓存概率、已经投影的两路 hidden 和 teacher 向量，按论文 loss 运算；不模拟 Transformer、query decoder 训练或 GPU 服务。  RecFormer history-ranking-backbones 搜广推 用户历史与排序骨干 teacher 为何缓存平均向量？ 减少逐 token 存储，给学生两路跨 attention 一个共同目标。 每个样本只需一个教师向量。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 用户历史与排序骨干</a></p>
 <span id="paper-recommendation-recformer-kd-4e517355" class="ar-learning-paper-anchor"></span>

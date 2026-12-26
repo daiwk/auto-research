@@ -377,7 +377,8 @@
         "post-training:elpsd",
         "post-training:react-opsd",
         "post-training:cox-opd",
-        "post-training:flex-failure"
+        "post-training:flex-failure",
+        "post-training:cs-opd"
       ]
     },
     {

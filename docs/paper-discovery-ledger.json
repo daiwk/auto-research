@@ -218670,6 +218670,215 @@
           "reason": "High-cost full configuration; review DONE without local reproduction."
         }
       ]
+    },
+    {
+      "batch": "latest-20261226-paper-intake",
+      "scope_kind": "latest-paper-intake",
+      "checked_at": "2026-12-26T21:13:52+08:00",
+      "window": "2026-12-17 through 2026-12-26",
+      "sources": [
+        "five scheduled runs with two recall modes",
+        "arXiv announcements, metadata and versioned PDFs",
+        "institution pages and upstream repositories"
+      ],
+      "required_tracks": [
+        "recommendation",
+        "foundation-model",
+        "post-training",
+        "agent"
+      ],
+      "coverage": {
+        "coverage_complete": false,
+        "watermark_advanced": false,
+        "watermark": "2026-12-18",
+        "overlap_start": "2026-12-17",
+        "source_artifact": "research-audits/dec26-latest/source-coverage.json"
+      },
+      "review_watermark_advanced": false,
+      "coverage_complete": false,
+      "delivery_artifact": "research-audits/dec26-latest/README.md",
+      "candidates": [
+        {
+          "id": "2612.30146",
+          "priority": "P0",
+          "track": "recommendation",
+          "key": "regional-sandbox",
+          "doc": "recommendation-components/2612.30146-regional-sandbox/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.30082",
+          "priority": "P0",
+          "track": "agent",
+          "key": "rolt-action",
+          "doc": "agent-research/2612.30082-rolt-action/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.33079",
+          "priority": "P0",
+          "track": "foundation-model",
+          "key": "inferential-distance",
+          "doc": "foundation-models/2612.33079-inferential-distance/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.33820",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "ceos",
+          "doc": "recommendation-components/2612.33820-ceos/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.36722",
+          "priority": "P1",
+          "track": "post-training",
+          "key": "cs-opd",
+          "doc": "post-training/2612.36722-cs-opd/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.38977",
+          "priority": "P1",
+          "track": "foundation-model",
+          "key": "calibflow",
+          "doc": "foundation-models/2612.38977-calibflow/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.39656",
+          "priority": "P1",
+          "track": "foundation-model",
+          "key": "loo-ridge",
+          "doc": "foundation-models/2612.39656-loo-ridge/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.40698",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "scalpel-edit",
+          "doc": "recommendation-components/2612.40698-scalpel-edit/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.34300",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "unimixer-v2",
+          "doc": "recommendation-components/2612.34300-unimixer-v2/README.md",
+          "revision": 3,
+          "status": "deferred",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false,
+          "reason": "§7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。",
+          "review_done": true,
+          "review_resolution": "not_reproduced_high_cost",
+          "cost_assessment": {
+            "source": "https://arxiv.org/pdf/2612.34300v3",
+            "basis": "§7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。",
+            "source_location": "Method and experiment sections",
+            "available_resource": "one NVIDIA A100 or A30, or local Mac",
+            "decision": "成本过高，不复现（审查 DONE）",
+            "cost_type": "paper configuration, not locally measured",
+            "local_budget": {
+              "checkpoint_download_bytes": 0,
+              "dataset_download_bytes": 0,
+              "paid_api_calls": 0
+            }
+          }
+        },
+        {
+          "id": "2612.35210",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "s2t-po",
+          "doc": "recommendation-components/2612.35210-s2t-po/README.md",
+          "revision": 1,
+          "status": "deferred",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false,
+          "reason": "表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。",
+          "review_done": true,
+          "review_resolution": "not_reproduced_high_cost",
+          "cost_assessment": {
+            "source": "https://arxiv.org/pdf/2612.35210v1",
+            "basis": "表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。",
+            "source_location": "Method and experiment sections",
+            "available_resource": "one NVIDIA A100 or A30, or local Mac",
+            "decision": "成本过高，不复现（审查 DONE）",
+            "cost_type": "paper configuration, not locally measured",
+            "local_budget": {
+              "checkpoint_download_bytes": 0,
+              "dataset_download_bytes": 0,
+              "paid_api_calls": 0
+            }
+          }
+        },
+        {
+          "id": "2612.35836",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "etsy-mint",
+          "doc": "recommendation-components/2612.35836-etsy-mint/README.md",
+          "revision": 1,
+          "status": "deferred",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false,
+          "reason": "§4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。",
+          "review_done": true,
+          "review_resolution": "not_reproduced_high_cost",
+          "cost_assessment": {
+            "source": "https://arxiv.org/pdf/2612.35836v1",
+            "basis": "§4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。",
+            "source_location": "Method and experiment sections",
+            "available_resource": "one NVIDIA A100 or A30, or local Mac",
+            "decision": "成本过高，不复现（审查 DONE）",
+            "cost_type": "paper configuration, not locally measured",
+            "local_budget": {
+              "checkpoint_download_bytes": 0,
+              "dataset_download_bytes": 0,
+              "paid_api_calls": 0
+            }
+          }
+        }
+      ]
     }
   ]
 }

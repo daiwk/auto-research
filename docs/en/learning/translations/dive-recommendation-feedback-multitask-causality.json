@@ -134,6 +134,70 @@
       "fields": {
         "summary": "KL-MOPD locates competition between clicks and value at SID positions rather than combining only item-level scores. Initial-student KL discrepancies to both teachers are calibrated once and frozen; the current student computes weighted reverse KL on its own prefixes. This is not adaptive reweighting by current KL or averaging teacher probabilities. The +1.63% online revenue belongs to the full system. Local tests check loss and gradients, not causal business gains."
       }
+    },
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:ceos": {
+      "source_sha256": "705d8eec38a23280a0522be2156743587250c8b73da4d30a31843990669e2fa2",
+      "reviewed": true,
+      "fields": {
+        "position": "A user can order elsewhere without clicking an impression. CEOS shares conversion features between clicked and unclicked order heads so cross-entry orders inform training while serving keeps the click path.",
+        "tradeoff": "ceos_loss isolates gradient paths on eight synthetic exposures. Permute only unclicked orders with the mixture loss off, then disable the auxiliary loss as a negative control. A separate full-loss SGD step checks serving_score without the auxiliary head."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/10": {
+      "source_sha256": "71e2ee08401c39510e97aa7b3e957fe3f17719424fdec0098b9c44432b412caa",
+      "reviewed": true,
+      "fields": {
+        "title": "Where can supervision change under an identical serving score?",
+        "body": "ESMM predicts the joint event of clicking and converting over all impressions. CEOS retains that serving product and lets unclicked orders alter shared features used by the clicked head. Disable the mixture term to isolate this route."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/dec26-ceos": {
+      "source_sha256": "eaaebd28f4c6e199d6afa67309c8f2f7517669737deea583a6254b056fe9e192",
+      "reviewed": true,
+      "fields": {
+        "question": "Where can supervision change under an identical serving score?",
+        "answer": "ESMM predicts the joint event of clicking and converting over all impressions. CEOS retains that serving product and lets unclicked orders alter shared features used by the clicked head. Disable the mixture term to isolate this route.",
+        "example": "In the paper's Table 3 for business A with HoME, pCVR AUC was 0.7859 without decomposition, 0.7823 without the shared backbone, and 0.7874 for full CEOS. These are offline ablations for that setup."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-12-26/9": {
+      "source_sha256": "629cdd192de24ab910a056feb4d7aa543d28f615bc2f5b44382b626e8bb3790b",
+      "reviewed": true,
+      "fields": {
+        "summary": "ESMM predicts the joint event of clicking and converting over all impressions. CEOS retains that serving product and lets unclicked orders alter shared features used by the clicked head. Disable the mixture term to isolate this route."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:etsy-mint": {
+      "source_sha256": "709ad021c2c91d547a4ffc65eb02bd6fb6923e0cb7642f353ec3b4da2cde8f66",
+      "reviewed": true,
+      "fields": {
+        "position": "MINT distinguishes active from new missions using category interactions in the past three months. Five behavior towers combine candidate and history categories with time gaps. Only the matching click loss is active for each impression.",
+        "tradeoff": "Section 4.1 uses 28 days of private mobile logs, pretrained item and activity embeddings, five towers with three heads each, model selection and live traffic."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/11": {
+      "source_sha256": "3b467cde7a459b4a6ca4275838a650e49ff5c9670b013674ec64b8f7fb2b65d4",
+      "reviewed": true,
+      "fields": {
+        "title": "Does task selection affect the loss or the representation?",
+        "body": "MMoE gates shared experts. The MINT category flag decides which click loss contributes. Changing a loss mask does not by itself reroute experts."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/dec26-etsy-mint": {
+      "source_sha256": "2e912c44c68129d7df79809ea5fd9f09a1282e88e876129c1d0ae59446c7782a",
+      "reviewed": true,
+      "fields": {
+        "question": "Does task selection affect the loss or the representation?",
+        "answer": "MMoE gates shared experts. The MINT category flag decides which click loss contributes. Changing a loss mask does not by itself reroute experts.",
+        "example": "When a shopper clicks a listing in a new category, only the new-mission click loss applies. If no purchase follows, the purchase head still learns a negative label while the active click head skips the example."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-12-26/10": {
+      "source_sha256": "251bac3073210cd494fd65dca9bcdeba083a5af2652cd257eb7da426e8eb351d",
+      "reviewed": true,
+      "fields": {
+        "summary": "MMoE gates shared experts. The MINT category flag decides which click loss contributes. Changing a loss mask does not by itself reroute experts."
+      }
     }
   }
 }

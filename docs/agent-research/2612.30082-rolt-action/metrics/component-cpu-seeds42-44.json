@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "method": "rolt-action",
+  "manifest_ref": "agent-research:rolt-action",
+  "dataset": {
+    "id": "synthetic:dec26-rolt-action-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:d8bbf9dd7c249c3fe9aa255dd144ae78cc0584a402edbcde232301d6a01d23dd",
+    "public_capability_benchmark": false,
+    "source": "Seeded in-module controls in diagnostic()"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluation_tier": "l1_mechanism",
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "turn_switch_and_end_only": true,
+        "gripper_timing_preserved": true,
+        "rotation_reconstructed": true,
+        "endpoint_only_misses_turn": true
+      },
+      "metrics": {
+        "dense_steps": 12,
+        "sparse_commands": 3,
+        "max_position_error_mm": 1.3112784376153794,
+        "endpoint_only_max_position_error_mm": 84.8528137423857
+      }
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "turn_switch_and_end_only": true,
+        "gripper_timing_preserved": true,
+        "rotation_reconstructed": true,
+        "endpoint_only_misses_turn": true
+      },
+      "metrics": {
+        "dense_steps": 12,
+        "sparse_commands": 3,
+        "max_position_error_mm": 1.5630196967702648,
+        "endpoint_only_max_position_error_mm": 84.8528137423857
+      }
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "turn_switch_and_end_only": true,
+        "gripper_timing_preserved": true,
+        "rotation_reconstructed": true,
+        "endpoint_only_misses_turn": true
+      },
+      "metrics": {
+        "dense_steps": 12,
+        "sparse_commands": 3,
+        "max_position_error_mm": 1.385594064218125,
+        "endpoint_only_max_position_error_mm": 84.8528137423857
+      }
+    }
+  ],
+  "metrics": {
+    "dense_steps": 12,
+    "sparse_commands": 3,
+    "max_position_error_mm": 1.4199640662012565,
+    "endpoint_only_max_position_error_mm": 84.8528137423857
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Synthetic CPU mechanism checks only"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "52dfcce1aa9db57941218365094aac4f8e879313",
+    "dataset_fingerprint": "sha256:d8bbf9dd7c249c3fe9aa255dd144ae78cc0584a402edbcde232301d6a01d23dd",
+    "accelerator": "CPU",
+    "artifact_path": "docs/agent-research/2612.30082-rolt-action/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec26_latest_components.py": "cb897e943ca9a871f64ea9453c4394ebbddec3b3e13faab9ee0c1eec24a9011a",
+      "docs/research-audits/dec26-latest/preflight.json": "93c15e6e66c24e031deda0c6cbb6efd80cac4ec932227d54fe070f7c4382f0f0",
+      "src/auto_research/reproductions/regional_sandbox.py": "571d1ff0bfb03616b6bb3982756ae7fb36d16656043c37a4bae9272ef2736f41",
+      "src/auto_research/agent_research/rolt_action.py": "d8bbf9dd7c249c3fe9aa255dd144ae78cc0584a402edbcde232301d6a01d23dd",
+      "src/auto_research/foundation_models/inferential_distance.py": "4502f8ae50cf51201196bdeb408e69c738cba105bd12b0e1fc9894ddfb04790d",
+      "src/auto_research/reproductions/ceos.py": "bf2ef9e71b94171e8320aefedc7420d24a436ec4d4b0ea912c8298fc2704bb74",
+      "src/auto_research/post_training/cs_opd.py": "37efa9ca3fc2fbbdcc1ffaaf75913c0880bad520c2ae042af9e5295dfd632236",
+      "src/auto_research/foundation_models/calibflow.py": "da97a303d4b7240f08a8c358a1da3668069bb8702f06d21f454e109a4a45d617",
+      "src/auto_research/foundation_models/loo_ridge.py": "5c4a8064e7495330247686a9a0a72a2c993abe038a43117a505a672b7a1fed62",
+      "src/auto_research/reproductions/scalpel_edit.py": "150310e3d7acfe4fd2f05be0fa4d67be90132ed738fc9d2334734587530a9e9f"
+    },
+    "raw_runner_artifact_sha256": "ed1264c08a891f56a99e9a8c13414b572d8567822454305b645bfc8df9a6bdb2"
+  }
+}

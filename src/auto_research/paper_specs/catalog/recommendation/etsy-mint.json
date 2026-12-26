@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "etsy-mint",
+  "title": "Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling",
+  "paper_url": "https://arxiv.org/abs/2612.35836v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.35836v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.35836v1",
+  "detail_path": "recommendation-components/2612.35836-etsy-mint/README.md",
+  "first_author": "Hao Xu",
+  "first_author_affiliation": "Etsy Inc.",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.35836v1#page=1",
+  "affiliation_evidence": "Fixed paper byline, page 1",
+  "organizations": [
+    "Etsy Inc."
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-21",
+  "published_at": "2026-12-21T20:49:32Z",
+  "updated_at": "2026-12-21T20:49:32Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-23",
+  "first_announced_on": "2026-12-23",
+  "discovered_on": "2026-12-26",
+  "reviewed_on": "2026-12-26",
+  "code": null,
+  "code_status": "No verified author implementation found",
+  "upstream_revision": null,
+  "topic": [
+    "shopping missions",
+    "multi-task learning"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "deferred_high_cost",
+  "component_implemented": false,
+  "local_operator": null,
+  "local_code_dir": null,
+  "local_command": null,
+  "evaluation_tier": "review_only",
+  "diagnostic_only": false,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "§4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。 成本过高，不复现（审查 DONE）。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.35836v1",
+    "basis": "§4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。",
+    "source_location": "Method and experiment sections",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "paper configuration, not locally measured",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "summary": "§2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。",
+  "fidelity_note": "This source review includes no local training or inference path.",
+  "method_source_sha256": "b5505e49e5fb6ba4241f1c441c49bb06165825731605d667f109faad610b309e",
+  "readme_sha256": "2ae5a5aea8d7cb26b4edb64abe4d9c4655a5356c9f96f910440224d40d9714cd",
+  "english_readme_sha256": "6754da3493fd8ba0860a374698ae809bcaf8030fb51222ac52ce4a207cd487b2",
+  "browse_company": "Etsy",
+  "browse_topic": [
+    "训练目标与决策优化",
+    "多任务与联合建模"
+  ],
+  "online_ab": [
+    {
+      "product": "Etsy mobile HomeFeed",
+      "metric": "Active mission engaged-click user share",
+      "lift_percent": 3.95,
+      "source_url": "https://arxiv.org/pdf/2612.35836v1",
+      "source_location": "§4.2 Table 2",
+      "traffic": "Seven days randomized by user vs production wide and deep"
+    },
+    {
+      "product": "Etsy mobile HomeFeed",
+      "metric": "New mission engaged-click user share",
+      "lift_percent": 4.16,
+      "source_url": "https://arxiv.org/pdf/2612.35836v1",
+      "source_location": "§4.2 Table 2",
+      "traffic": "Seven days randomized by user vs production wide and deep"
+    }
+  ]
+}

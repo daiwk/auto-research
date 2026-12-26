@@ -426,6 +426,7 @@
 
 ### 语言指令与具身控制
 
+- [RoLT: Robot Learning with Text](../2612.30082-rolt-action/README.md)（`rolt-action`）：RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。
 - [Decoupling Planning and Control for Instructable Agents](../2608.26788-instruct-to-act/README.md)（`instruct-to-act`）：VLM 擅长低频高层规划，但不擅长陌生环境的低延迟动作；world-model controller 能高频动作，却缺开放任务指导。Instruct-to-Act 用稀疏文本指令连接二者，并用自身rollout后标注指令，而非专家示范。
 
 ## 规划、搜索与反思

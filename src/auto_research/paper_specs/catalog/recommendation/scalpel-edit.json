@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "scalpel-edit",
+  "title": "The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search",
+  "paper_url": "https://arxiv.org/abs/2612.40698v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.40698v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.40698v1",
+  "detail_path": "recommendation-components/2612.40698-scalpel-edit/README.md",
+  "first_author": "Ganglin Bao",
+  "first_author_affiliation": "Tencent Yuanbao Team",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.40698v1#page=1",
+  "affiliation_evidence": "Fixed paper byline, page 1",
+  "organizations": [
+    "Tencent Yuanbao Team"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-24",
+  "published_at": "2026-12-24T09:59:17Z",
+  "updated_at": "2026-12-24T09:59:17Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-25",
+  "first_announced_on": "2026-12-25",
+  "discovered_on": "2026-12-26",
+  "reviewed_on": "2026-12-26",
+  "code": null,
+  "code_status": "No verified author implementation found",
+  "upstream_revision": null,
+  "topic": [
+    "ranking",
+    "weight editing"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.scalpel_edit.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/scalpel_edit.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.scalpel_edit import diagnostic; print(diagnostic(42))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "§3–5 需要私有 1.32B 排序器、8,570 条目标记录、参考查询、末层联合编辑和线上流量。作者估算一次编辑 1.90 GPU 小时，复现全部场景的权重和日志不可得。 成本过高，不复现（审查 DONE）。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.40698v1",
+    "basis": "§3–5 需要私有 1.32B 排序器、8,570 条目标记录、参考查询、末层联合编辑和线上流量。作者估算一次编辑 1.90 GPU 小时，复现全部场景的权重和日志不可得。",
+    "source_location": "Method and experiment sections",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "paper configuration, not locally measured",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "summary": "垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。",
+  "fidelity_note": "fit_head_edit returns the standalone Vertical 1 head update. Two target pairs and seven references check protection and invariance to query-specific shifts. Final-block FFN and attention edits and checkpoint export are excluded.",
+  "method_source_sha256": "97a93be5e19304a2f4796becff5da41d4886a561e8342013ed72ed070719fda1",
+  "readme_sha256": "ba66c7dc10dbce5212cb9639caeb78507d5b8922cab3514efee4ae21111af28d",
+  "english_readme_sha256": "7062aae94062cab98c2e459c3c77b7687ca2aef6ebbba9b936c5ba7aabfc3f8e",
+  "browse_company": "Tencent",
+  "browse_topic": [
+    "多阶段排序与混排",
+    "粗排与精排"
+  ],
+  "online_ab": [
+    {
+      "product": "Tencent Yuanbao",
+      "metric": "Expert GSB",
+      "lift_percent": 14.4,
+      "source_url": "https://arxiv.org/pdf/2612.40698v1",
+      "source_location": "§5 Table 3",
+      "traffic": "5% per arm for two weeks, edited vs control ranker in a separate live experiment"
+    },
+    {
+      "product": "Tencent Yuanbao",
+      "metric": "Bad-case rate",
+      "lift_percent": -18.2,
+      "source_url": "https://arxiv.org/pdf/2612.40698v1",
+      "source_location": "§5 Table 3",
+      "traffic": "5% per arm for two weeks, edited vs control ranker in a separate live experiment"
+    }
+  ]
+}

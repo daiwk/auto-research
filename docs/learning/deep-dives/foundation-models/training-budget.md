@@ -7,7 +7,7 @@ hide:
 
 # 训练预算：改数据、改更新方向，还是改比较口径
 
-[基础模型](../index.md) · 更新 2026-12-08 · 42 篇主题资料 / 20 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-26 · 43 篇主题资料 / 21 篇重点对照
 
 同一预算内训练得更好，可能来自更合适的数据、逐样本处理、更有效更新或更低状态开销。DoReMi、Mixing Laws、DataOrchestra、Muon 和 ECO 改动不同环节；Muon Paired Budget 则提醒先冻结选参规则，再分别回答等数据和等时间问题。ProLand改变LoRA乘积空间的更新几何，GAVAGAI则给captioning增加显式词区域对齐目标，二者不能仅因都改善训练就混为一类。
 
@@ -45,6 +45,7 @@ hide:
 | [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md) · [原始来源](https://arxiv.org/abs/2611.35517v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、同主题比较与边界、完整实验与成本决定 | 用偏移后的跨规模共同轨迹补足终点幂律，投影全部checkpoint后拟合系数；本地只做外部曲线与合成隔离尺度算术。 | Data Mixing Laws改变域mixture并预测域终点；Universal scaling预测固定scale family内的训练进度。前者的配比干预与后者的轨迹外推不共用系数，pilot成本、family假设和验证隔离都不能省略。 |
 | [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../../foundation-models/2611.39870-mobilellm-r2/README.md) · [原始来源](https://arxiv.org/abs/2611.39870v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、同主题比较与边界、完整实验与成本决定 | 将数据混合、bridge数据、早期readiness校准和协议/轨迹对齐后训练联结；只作文献审查。 | Data Mixing Laws预测配比到loss，本篇readiness预测固定后训练BFCL；输入/目标/系数不同，不能互换或读作因果。 |
 | [Predicting Final Model Behavior with Function Coordinates is Feasible](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [原始来源](https://arxiv.org/abs/2612.07984v1)<br>章节：同主题比较与边界 | 函数坐标预测在固定样本与类别坐标上计算每条历史运行的相似度，从已观察目标坐标加权转移剩余变化。 | Universal Scaling 拟合进度和尺度到曲线形状。函数坐标需要逐样本历史 logits，换来终点分布及多个派生指标。两种方法都隔离目标运行。 |
+| [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](../../../foundation-models/2612.38977-calibflow/README.md) · [原始来源](https://arxiv.org/abs/2612.38977v1)<br>章节：背景与主要改动、本地复现 | 合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。 | calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。 |
 
 </div>
 
@@ -139,6 +140,12 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 训练预算决策既可能关注未来某时刻的损失，也可能需要知道最终错在哪些样本上。共同曲线将尺度与时间映射到标量观测。函数坐标把随训练变化的类别分布对齐到同一矩阵，依赖历史相关性与单一全局权重。实例级预测能支持多指标计算，但增加历史 logits 的获得和存储成本。
 
 对照来源：[function-coordinate-forecast](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md)
+
+### 何时给表现弱的领域加权？
+
+DoReMi 以代理模型相对参考的超额损失调节后续训练数据比例。CalibFlow 的误差来自已训练专家的单层试算，权重改变第二遍的曲率和驱动项，不安排新的训练样本。
+
+对照来源：[calibflow](../../../foundation-models/2612.38977-calibflow/README.md) · [doremi](../../../reproductions/2305.10429-doremi/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -304,9 +311,23 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 
     对照来源：[function-coordinate-forecast](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md) · [universal-scaling](../../../foundation-models/2611.35517-universal-scaling/README.md)
 
+### 何时给表现弱的领域加权？ {#cross-dec26-calibflow}
+
+??? note "展开答案与例子"
+
+    **答案：** DoReMi 以代理模型相对参考的超额损失调节后续训练数据比例。CalibFlow 的误差来自已训练专家的单层试算，权重改变第二遍的曲率和驱动项，不安排新的训练样本。
+
+    **教学例子：** 若有效时间为 2，特征值为 0.001，该方向只走完到平衡点距离的约 0.2%。特征值为 1 时，同一时长可以走完约 86.5%。
+
+    对照来源：[calibflow](../../../foundation-models/2612.38977-calibflow/README.md) · [doremi](../../../reproductions/2305.10429-doremi/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-26** · DoReMi 以代理模型相对参考的超额损失调节后续训练数据比例。CalibFlow 的误差来自已训练专家的单层试算，权重改变第二遍的曲率和驱动项，不安排新的训练样本。
+
+涉及：[calibflow](../../../foundation-models/2612.38977-calibflow/README.md)
 
 **2026-12-08** · 补入函数坐标剩余位移估计，与标量训练曲线外推对照。保留数 TB历史 logits 负担与 CPU 算术边界。
 
@@ -364,7 +385,7 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 
 覆盖 28 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 42 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 43 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -410,6 +431,7 @@ Data Mixing Laws以pilot配比估计域损失曲面；R2的category均分筛候�
 - [Universal scaling law](../../../foundation-models/2611.35517-universal-scaling/README.md)
 - [MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents](../../../foundation-models/2611.39870-mobilellm-r2/README.md)
 - [Predicting Final Model Behavior with Function Coordinates is Feasible](../../../foundation-models/2612.07984-function-coordinate-forecast/README.md)
+- [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](../../../foundation-models/2612.38977-calibflow/README.md)
 
 </details>
 

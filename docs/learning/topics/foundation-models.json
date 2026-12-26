@@ -184,7 +184,8 @@
         "foundation-models:udvr",
         "foundation-models:universal-scaling",
         "foundation-models:mobilellm-r2",
-        "foundation-models:function-coordinate-forecast"
+        "foundation-models:function-coordinate-forecast",
+        "foundation-models:calibflow"
       ]
     },
     {
@@ -345,7 +346,9 @@
         "foundation-models:conformal-unlearning",
         "foundation-models:pairwise-eprocess-ranking",
         "foundation-models:seese3",
-        "foundation-models:spanner"
+        "foundation-models:spanner",
+        "foundation-models:inferential-distance",
+        "foundation-models:loo-ridge"
       ]
     }
   ]

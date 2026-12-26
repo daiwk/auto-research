@@ -110,6 +110,38 @@
       "fields": {
         "summary": "Initial version: compared feedback timing, thought and MCTS search, code-based successor simulation, and formal specification diagnosis, separating planning efficiency from validation evidence."
       }
+    },
+    "dive/agent-research/planning-and-search/comparison/agent-research:rolt-action": {
+      "source_sha256": "a2ebec05a15ac688de5dc46a542f07e3e88691d852ff3c06c6ab71a3bbf503ff",
+      "reviewed": true,
+      "fields": {
+        "position": "RoLT expresses future end-effector poses as sparse text so a vision-language model can use its text output. The LIBERO codec always retains gripper transitions.",
+        "tradeoff": "encode_actions and decode_actions round-trip 12 steps with a turn and a grip switch against an endpoint-only control. Decoding uses linear translation and spherical rotation interpolation. The split criterion applies before rounding and does not bound decoded errors. Vision and control are outside scope."
+      }
+    },
+    "dive/agent-research/planning-and-search/analysis/10": {
+      "source_sha256": "ce31f7e34b274dd58055b6aaa7c6347be7193ab083a74d6f97ea67f0033c3f53",
+      "reviewed": true,
+      "fields": {
+        "title": "How does a sparse action preserve timing?",
+        "body": "ReAct reads an observation after acting. RoLT commits to timed actions that a decoder expands into a dense sequence. A shorter description reduces command count but cannot determine replanning latency after a disturbance."
+      }
+    },
+    "dive/agent-research/planning-and-search/question/dec26-rolt-action": {
+      "source_sha256": "bf1b2736710627d9e69cb62ccdd93a5d9d70dd4850a982e2356eb27bf7168728",
+      "reviewed": true,
+      "fields": {
+        "question": "How does a sparse action preserve timing?",
+        "answer": "ReAct reads an observation after acting. RoLT commits to timed actions that a decoder expands into a dense sequence. A shorter description reduces command count but cannot determine replanning latency after a disturbance.",
+        "example": "Suppose three consecutive positions are 0, 80 and 100 mm. The two endpoints would put the middle frame at 50 mm. Its 30 mm error exceeds a 25 mm threshold, so the middle frame preserves the initial burst of speed."
+      }
+    },
+    "dive/agent-research/planning-and-search/update/2026-12-26/9": {
+      "source_sha256": "d46ba6630b035464ddf4f09d6055fd8bb8e29f63f6f04836edc9ece5e977632f",
+      "reviewed": true,
+      "fields": {
+        "summary": "ReAct reads an observation after acting. RoLT commits to timed actions that a decoder expands into a dense sequence. A shorter description reduces command count but cannot determine replanning latency after a disturbance."
+      }
     }
   }
 }

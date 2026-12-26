@@ -110,6 +110,38 @@
       "fields": {
         "summary": "Initial version: compared learned domain mixtures, pilot curve extrapolation, example-level editing, matrix optimization, and low-precision states under paired-budget comparisons."
       }
+    },
+    "dive/foundation-models/training-budget/comparison/foundation-models:calibflow": {
+      "source_sha256": "11c219c3f110eea3f4dcd91fa69a7eb8d8fb0e2fe3934afedf741b6aca019862",
+      "reviewed": true,
+      "fields": {
+        "position": "When specialists share a base, weight deltas identify changed directions and prompt activations indicate which are used. CalibFlow mixes the two according to alignment and uses a pilot solve to adjust expert weights.",
+        "tradeoff": "calibflow_layer takes layer updates and supplied Grams. Log relative errors and median absolute deviation set second-pass weights. Tests cover zero time, the shared kernel and a scalar solution. BF16 rounding is simulated with FP32 solves. No checkpoints are loaded."
+      }
+    },
+    "dive/foundation-models/training-budget/analysis/15": {
+      "source_sha256": "ef935548080d7be9798e12e46142b191c95075c8c4a043198c9f1853f837e714",
+      "reviewed": true,
+      "fields": {
+        "title": "When should a weak domain get more weight?",
+        "body": "DoReMi adjusts future training proportions using proxy excess loss against a reference. CalibFlow measures layer errors against trained experts and reweights curvature and forcing in a second solve without scheduling training samples."
+      }
+    },
+    "dive/foundation-models/training-budget/question/dec26-calibflow": {
+      "source_sha256": "18ce35e863ad6aeac64b4cd108f038421184a9b02c1aa6349eacc807326e6dbd",
+      "reviewed": true,
+      "fields": {
+        "question": "When should a weak domain get more weight?",
+        "answer": "DoReMi adjusts future training proportions using proxy excess loss against a reference. CalibFlow measures layer errors against trained experts and reweights curvature and forcing in a second solve without scheduling training samples.",
+        "example": "At effective time 2, a mode with eigenvalue 0.001 traverses about 0.2% of the gap to equilibrium. A mode with eigenvalue 1 traverses about 86.5% in the same time."
+      }
+    },
+    "dive/foundation-models/training-budget/update/2026-12-26/14": {
+      "source_sha256": "a4606a96873a1e4d68571daa3215f88a51a23b8b0e3b1582f1299e4553822d31",
+      "reviewed": true,
+      "fields": {
+        "summary": "DoReMi adjusts future training proportions using proxy excess loss against a reference. CalibFlow measures layer errors against trained experts and reweights curvature and forcing in a second solve without scheduling training samples."
+      }
     }
   }
 }

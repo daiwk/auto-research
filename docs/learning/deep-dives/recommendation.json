@@ -1096,7 +1096,7 @@
     "history-ranking-backbones": {
       "title": "DIN、HSTU、LONGER、SlimPer、RankMixer：究竟让谁与谁交互？",
       "thesis": "比较排序骨干前先画三条边：历史到历史、候选到历史、字段到字段。DIN按候选激活历史，HSTU在输入窗口内逐层改写历史状态，LONGER先合并再以短查询读长KV，SlimPer反复读取用户池但只传播小知识库，RankMixer则更换异构字段交互。它们可处于同一流水线的不同位置，不能按一个长度变量或一张本地结果表排总名次。",
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "axes": [
         "交互对象：历史内部、目标读取还是字段混合",
         "每层传播的状态及原始历史是否持续可读",
@@ -1260,6 +1260,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:unimixer-v2",
+          "position": "§4–6 先用各 token 独立的局部矩阵在通道间混合，再为每个通道配置独立的全局矩阵跨 token 混合。nUniMixer-Seq 在每一层将隐状态间的固定混合与查询原始历史的交叉注意力结合。UI 变体让用户侧仅读用户信息，候选侧同时读两侧，从而在同一请求中复用用户计算。",
+          "tradeoff": "§7.1 pp13–14 公开4个数据集用16 GPU，工业训练40 GPU，广告一年超过7亿条，推送120天超过8亿条。私有日志和线上流量不可得，原始训练规模超出单卡。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -1371,6 +1380,14 @@
           "papers": [
             "recommendation:dcdn-cross",
             "recommendation:dcn-v2"
+          ]
+        },
+        {
+          "title": "混合矩阵与行为读取如何分工？",
+          "body": "与 HSTU 逐点因果聚合相比，UniMixer-V2 的局部和全局矩阵分别绑定 token 与通道，序列版另读原始历史。评估用户侧复用还要单独检查信息流方向。",
+          "papers": [
+            "recommendation:unimixer-v2",
+            "recommendation:hstu"
           ]
         }
       ],
@@ -1517,6 +1534,16 @@
             "recommendation:dcdn-cross",
             "recommendation:dcn-v2"
           ]
+        },
+        {
+          "id": "dec26-unimixer-v2",
+          "question": "混合矩阵与行为读取如何分工？",
+          "answer": "与 HSTU 逐点因果聚合相比，UniMixer-V2 的局部和全局矩阵分别绑定 token 与通道，序列版另读原始历史。评估用户侧复用还要单独检查信息流方向。",
+          "example": "列向量 [0.3, 0.4] 的范数为 0.5，BallNorm 保持原值，单位归一化会将其变为 [0.6, 0.8]。对 [3, 4] 两者都会给出 [0.6, 0.8]。",
+          "papers": [
+            "recommendation:unimixer-v2",
+            "recommendation:hstu"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -1603,7 +1630,8 @@
         "recommendation:moira",
         "recommendation:recformer-kd",
         "recommendation:figen-cvae",
-        "recommendation:dcdn-cross"
+        "recommendation:dcdn-cross",
+        "recommendation:unimixer-v2"
       ],
       "updates": [
         {
@@ -1904,6 +1932,16 @@
           "source_revisions": {
             "recommendation:dcdn-cross": "2694dc4df26a441f7b879f071e8727c4d87882b40c2d0e2a8d74d5b4ecc3461d",
             "recommendation:dcn-v2": "6a72e8d77b8209eb60b9ae6233b29fb493aa5309d09ccab61ae74b1292f5c64b"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "recommendation:unimixer-v2"
+          ],
+          "summary": "与 HSTU 逐点因果聚合相比，UniMixer-V2 的局部和全局矩阵分别绑定 token 与通道，序列版另读原始历史。评估用户侧复用还要单独检查信息流方向。",
+          "source_revisions": {
+            "recommendation:unimixer-v2": "fe0b4086d7150b9e09df9eb5ea30f7d06f87f89ef76dd65adce9b681bf806412"
           }
         }
       ]
@@ -2652,7 +2690,7 @@
     "feedback-multitask-causality": {
       "title": "从CTR到满意度与uplift：先定义监督对象，再决定怎样共享",
       "thesis": "ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。",
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "axes": [
         "标签是条件事件、反馈测量还是潜在结果差",
         "任务共享发生在哪些参数和路由上",
@@ -2784,6 +2822,24 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:ceos",
+          "position": "用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。",
+          "tradeoff": "ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "recommendation:etsy-mint",
+          "position": "§2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。",
+          "tradeoff": "§4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -2868,6 +2924,22 @@
           "papers": [
             "recommendation:cure-coupled",
             "recommendation:kl-mopd"
+          ]
+        },
+        {
+          "title": "服务公式相同，训练信号从哪里变？",
+          "body": "ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相同的线上乘积，但未点击域的真实订单能经共享骨干更新点击订单头所依赖的特征。要定位来源，需先关闭分解项。",
+          "papers": [
+            "recommendation:ceos",
+            "recommendation:esmm"
+          ]
+        },
+        {
+          "title": "任务选择发生在损失还是表示层？",
+          "body": "MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。",
+          "papers": [
+            "recommendation:etsy-mint",
+            "recommendation:mmoe"
           ]
         }
       ],
@@ -2983,6 +3055,26 @@
             "recommendation:cure-coupled",
             "recommendation:kl-mopd"
           ]
+        },
+        {
+          "id": "dec26-ceos",
+          "question": "服务公式相同，训练信号从哪里变？",
+          "answer": "ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相同的线上乘积，但未点击域的真实订单能经共享骨干更新点击订单头所依赖的特征。要定位来源，需先关闭分解项。",
+          "example": "在论文表 3 的业务 A 上，HoME 去掉一致性项后 pCVR AUC 为 0.7859，去掉共享骨干后为 0.7823，完整 CEOS 为 0.7874。这是该组离线消融结果。",
+          "papers": [
+            "recommendation:ceos",
+            "recommendation:esmm"
+          ]
+        },
+        {
+          "id": "dec26-etsy-mint",
+          "question": "任务选择发生在损失还是表示层？",
+          "answer": "MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。",
+          "example": "新类目商品被点击，训练时只启用新任务点击损失。即使这次没有购买，购买头仍能从该条样本学习负标签，活跃任务点击头则跳过该条。",
+          "papers": [
+            "recommendation:etsy-mint",
+            "recommendation:mmoe"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3028,7 +3120,9 @@
         "recommendation:duoformer",
         "recommendation:job-person-multitask",
         "recommendation:rolgal-cvr",
-        "recommendation:cure-coupled"
+        "recommendation:cure-coupled",
+        "recommendation:ceos",
+        "recommendation:etsy-mint"
       ],
       "updates": [
         {
@@ -3208,13 +3302,33 @@
             "recommendation:cure-coupled": "16a61fd45c3f2322c4558319135ad3cb28e88746cff0228fb3c04593d0cc4b13",
             "recommendation:kl-mopd": "32d21d9bb6b5b4edd04ddc4866523e424f3a1b27fe9d109d610240bf4da3c672"
           }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "recommendation:ceos"
+          ],
+          "summary": "ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相同的线上乘积，但未点击域的真实订单能经共享骨干更新点击订单头所依赖的特征。要定位来源，需先关闭分解项。",
+          "source_revisions": {
+            "recommendation:ceos": "97119ac41bb00b6e10e46e3aeb173676f824edcbf84c55aa282e37b09e5d2774"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "recommendation:etsy-mint"
+          ],
+          "summary": "MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。",
+          "source_revisions": {
+            "recommendation:etsy-mint": "2ae5a5aea8d7cb26b4edb64abe4d9c4655a5356c9f96f910440224d40d9714cd"
+          }
         }
       ]
     },
     "slates-business-value": {
       "title": "从列表边际价值到出价控制：策略权重与约束",
       "thesis": "CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。",
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "axes": [
         "价值属于单物品、已选前缀还是整套策略",
         "训练期蒸馏与推理期搜索的分工",
@@ -3338,6 +3452,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "recommendation:s2t-po",
+          "position": "§3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。",
+          "tradeoff": "表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -3422,6 +3545,14 @@
           "papers": [
             "recommendation:gcr-slate",
             "recommendation:shopee-odt"
+          ]
+        },
+        {
+          "title": "整页反馈何时能定位到一个码位？",
+          "body": "Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品后恢复语义码，用差分分摊整页优势。两种前缀的干预对象不同。",
+          "papers": [
+            "recommendation:s2t-po",
+            "recommendation:sort-gen"
           ]
         }
       ],
@@ -3538,6 +3669,16 @@
             "recommendation:gcr-slate",
             "recommendation:shopee-odt"
           ]
+        },
+        {
+          "id": "dec26-s2t-po",
+          "question": "整页反馈何时能定位到一个码位？",
+          "answer": "Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品后恢复语义码，用差分分摊整页优势。两种前缀的干预对象不同。",
+          "example": "假设页面优势为 −0.4，有两步，归一化残差为 0.5 和 −0.5。两步分别获得 0.3 和 −0.7，总和仍为 −0.4。",
+          "papers": [
+            "recommendation:s2t-po",
+            "recommendation:sort-gen"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3584,7 +3725,8 @@
         "recommendation:rada",
         "recommendation:shopee-odt",
         "recommendation:cave-value",
-        "recommendation:gcr-slate"
+        "recommendation:gcr-slate",
+        "recommendation:s2t-po"
       ],
       "updates": [
         {
@@ -3772,13 +3914,23 @@
             "recommendation:gcr-slate": "a7603e14fb0a34282acc735237f7fafdc7d20b48895d5e5bd13d973376a75504",
             "recommendation:shopee-odt": "093bd024bda1f4498f0e384d6ed8241a6cec7d7101bd2cc17c059c1187acafce"
           }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "recommendation:s2t-po"
+          ],
+          "summary": "Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品后恢复语义码，用差分分摊整页优势。两种前缀的干预对象不同。",
+          "source_revisions": {
+            "recommendation:s2t-po": "a8fed6330066559edc1c67f858b50805f4e963a04f07bc0cfe3ef5c552162368"
+          }
         }
       ]
     },
     "research-serving-loop": {
       "title": "从更便宜的一次前向，到可验证的长期研究闭环",
       "thesis": "ROCS减少请求内重复计算，Rec-Distill将昂贵教师知识移到训练，Effective Training Time追踪训练生命周期损耗，FORTE控制特征退役风险，Self-Evolving RecSys把提案、实验和线上反馈接成长期循环。它们优化的时间尺度不同；省GPU、删特征和自动提出方案，都不能直接当作推荐效果提升。",
-      "updated": "2026-12-21",
+      "updated": "2026-12-26",
       "axes": [
         "成本属于训练、请求内推理还是长期研发生命周期",
         "复用与删除要求哪些依赖/消费者保持一致",
@@ -3910,6 +4062,24 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "recommendation:regional-sandbox",
+          "position": "保留一个相对封闭地区的所有观看记录，可以在缩小数据规模时保住同一视频的共同观众。论文保留生产架构与特征，线上消费流式数据，离线复用预处理快照。",
+          "tradeoff": "sample_streams 对 25 个局部目录按时间取样。共同观众比例是本地结构检查，重复观看不增加独立人数。用已知窗口偏移检验合并噪声，无排序训练或调度 Agent。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "recommendation:scalpel-edit",
+          "position": "垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。",
+          "tradeoff": "fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -3993,6 +4163,22 @@
           "papers": [
             "recommendation:agre-rank",
             "recommendation:agentic-rec-tune"
+          ]
+        },
+        {
+          "title": "相同训练行数能保住哪些关系？",
+          "body": "Effective Training Time 分解训练流水线的时间损耗。区域沙盒还需检验缩小后的数据能否预测生产变化。若用户跨区观看占主导，保留单一区域也可能截断共看关系。",
+          "papers": [
+            "recommendation:regional-sandbox",
+            "recommendation:effective-training-time"
+          ]
+        },
+        {
+          "title": "重排偏差应该改查询还是权重？",
+          "body": "AgreRank 以稀疏与稠密召回共识扩展单次查询。Scalpel Edit 更新共享权重，影响范围可跨查询，因此另用参考查询约束副作用。两者的回归检查应分别关注锚点漂移和通用分差。",
+          "papers": [
+            "recommendation:scalpel-edit",
+            "recommendation:agre-rank"
           ]
         }
       ],
@@ -4116,6 +4302,26 @@
             "recommendation:agre-rank",
             "recommendation:agentic-rec-tune"
           ]
+        },
+        {
+          "id": "dec26-regional-sandbox",
+          "question": "相同训练行数能保住哪些关系？",
+          "answer": "Effective Training Time 分解训练流水线的时间损耗。区域沙盒还需检验缩小后的数据能否预测生产变化。若用户跨区观看占主导，保留单一区域也可能截断共看关系。",
+          "example": "两个窗口各跑六次，每个窗口内部完全相同，均值分别为 0.6 与 0.8，窗口内噪声为零。",
+          "papers": [
+            "recommendation:regional-sandbox",
+            "recommendation:effective-training-time"
+          ]
+        },
+        {
+          "id": "dec26-scalpel-edit",
+          "question": "重排偏差应该改查询还是权重？",
+          "answer": "AgreRank 以稀疏与稠密召回共识扩展单次查询。Scalpel Edit 更新共享权重，影响范围可跨查询，因此另用参考查询约束副作用。两者的回归检查应分别关注锚点漂移和通用分差。",
+          "example": "若两篇文档的潜在分数都增加 0.3，中心化后的扰动均为零。若分别增加 0.3 和 0.1，中心化后的扰动为 0.1 和 −0.1，保护项就会起作用。",
+          "papers": [
+            "recommendation:scalpel-edit",
+            "recommendation:agre-rank"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -4145,7 +4351,9 @@
         "recommendation:weight-coding",
         "recommendation:aira-retail-ads",
         "recommendation:gamehook-reward",
-        "recommendation:agre-rank"
+        "recommendation:agre-rank",
+        "recommendation:regional-sandbox",
+        "recommendation:scalpel-edit"
       ],
       "updates": [
         {
@@ -4286,6 +4494,26 @@
           "summary": "Added Consensus-Anchored Expansion for Noise-Resilient Re-ranking with its fixed source, mechanism/cost boundary and local review scope.",
           "source_revisions": {
             "recommendation:agre-rank": "7d7d89af9e8313b75d40ccd28e47b326e913aa02c2415dea8402d47ddd99fa16"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "recommendation:regional-sandbox"
+          ],
+          "summary": "Effective Training Time 分解训练流水线的时间损耗。区域沙盒还需检验缩小后的数据能否预测生产变化。若用户跨区观看占主导，保留单一区域也可能截断共看关系。",
+          "source_revisions": {
+            "recommendation:regional-sandbox": "f32023202eed1520c1faf27321cbd27f70d8a6f13b769e86301e9c43c959d04f"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "recommendation:scalpel-edit"
+          ],
+          "summary": "AgreRank 以稀疏与稠密召回共识扩展单次查询。Scalpel Edit 更新共享权重，影响范围可跨查询，因此另用参考查询约束副作用。两者的回归检查应分别关注锚点漂移和通用分差。",
+          "source_revisions": {
+            "recommendation:scalpel-edit": "ba66c7dc10dbce5212cb9639caeb78507d5b8922cab3514efee4ae21111af28d"
           }
         }
       ]

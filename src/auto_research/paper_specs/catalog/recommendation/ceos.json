@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "ceos",
+  "title": "Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction",
+  "paper_url": "https://arxiv.org/abs/2612.33820v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.33820v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.33820v1",
+  "detail_path": "recommendation-components/2612.33820-ceos/README.md",
+  "first_author": "Shuli Wang",
+  "first_author_affiliation": "Meituan",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.33820v1#page=1",
+  "affiliation_evidence": "Fixed paper byline, page 1",
+  "organizations": [
+    "Meituan"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-21",
+  "published_at": "2026-12-21T01:38:10Z",
+  "updated_at": "2026-12-21T01:38:10Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": "2026-12-22",
+  "first_announced_on": "2026-12-22",
+  "discovered_on": "2026-12-26",
+  "reviewed_on": "2026-12-26",
+  "code": null,
+  "code_status": "No verified author implementation found",
+  "upstream_revision": null,
+  "topic": [
+    "conversion rate",
+    "cross-entry orders"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.ceos.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/ceos.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.ceos import diagnostic; print(diagnostic(42))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "§4 的三个私有场景每天约 3,000 万、40 万、17 万次曝光，持续 30 天。三骨干多种子训练与线上归因均超出单机预算。 成本过高，不复现（审查 DONE）。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.33820v1",
+    "basis": "§4 的三个私有场景每天约 3,000 万、40 万、17 万次曝光，持续 30 天。三骨干多种子训练与线上归因均超出单机预算。",
+    "source_location": "Method and experiment sections",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "paper configuration, not locally measured",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "summary": "用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。",
+  "fidelity_note": "ceos_loss isolates gradient paths on eight synthetic exposures. Permute only unclicked orders with the mixture loss off, then disable the auxiliary loss as a negative control. A separate full-loss SGD step checks serving_score without the auxiliary head.",
+  "method_source_sha256": "5924b915cd7b89522a00a96c423cf53f334607d534c38c063849084233486a10",
+  "readme_sha256": "97119ac41bb00b6e10e46e3aeb173676f824edcbf84c55aa282e37b09e5d2774",
+  "english_readme_sha256": "595bce1200a5fde17168ae503d0eb5d3ff755d6ad057ddeb494af86d84ed3830",
+  "browse_company": "Meituan",
+  "browse_topic": [
+    "训练目标与决策优化",
+    "多任务与联合标签"
+  ],
+  "online_ab": [
+    {
+      "product": "Meituan A",
+      "metric": "Revenue",
+      "lift_percent": 2.3,
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "source_location": "§4.5 Table 4",
+      "traffic": "5% vs 5% of users, seven days after warm-up against deployed ESMM"
+    },
+    {
+      "product": "Meituan A",
+      "metric": "Attributed GMV",
+      "lift_percent": 6.6,
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "source_location": "§4.5 Table 4",
+      "traffic": "5% vs 5% of users, seven days after warm-up against deployed ESMM"
+    },
+    {
+      "product": "Meituan B",
+      "metric": "Revenue",
+      "lift_percent": 4.1,
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "source_location": "§4.5 Table 4",
+      "traffic": "5% vs 5% of users, seven days after warm-up against deployed ESMM"
+    },
+    {
+      "product": "Meituan B",
+      "metric": "Attributed GMV",
+      "lift_percent": 3.8,
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "source_location": "§4.5 Table 4",
+      "traffic": "5% vs 5% of users, seven days after warm-up against deployed ESMM"
+    },
+    {
+      "product": "Meituan C",
+      "metric": "Revenue",
+      "lift_percent": 3.9,
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "source_location": "§4.5 Table 4",
+      "traffic": "5% vs 5% of users, seven days after warm-up against deployed ESMM"
+    },
+    {
+      "product": "Meituan C",
+      "metric": "Attributed GMV",
+      "lift_percent": 5.2,
+      "source_url": "https://arxiv.org/pdf/2612.33820v1",
+      "source_location": "§4.5 Table 4",
+      "traffic": "5% vs 5% of users, seven days after warm-up against deployed ESMM"
+    }
+  ]
+}

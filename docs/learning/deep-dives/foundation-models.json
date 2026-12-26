@@ -1739,6 +1739,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "foundation-models:calibflow",
+          "position": "合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。",
+          "tradeoff": "calibflow_layer 输入单层增量与预给定 Gram，按试算相对误差的对数和中位绝对偏差调权，检查零时长、共同零空间及单方向解析解。模拟 BF16 舍入，以 FP32 求解，不加载任何检查点。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -1862,6 +1871,14 @@
           "papers": [
             "foundation-models:function-coordinate-forecast",
             "foundation-models:universal-scaling"
+          ]
+        },
+        {
+          "title": "何时给表现弱的领域加权？",
+          "body": "DoReMi 以代理模型相对参考的超额损失调节后续训练数据比例。CalibFlow 的误差来自已训练专家的单层试算，权重改变第二遍的曲率和驱动项，不安排新的训练样本。",
+          "papers": [
+            "foundation-models:calibflow",
+            "foundation-models:doremi"
           ]
         }
       ],
@@ -2026,9 +2043,19 @@
             "foundation-models:function-coordinate-forecast",
             "foundation-models:universal-scaling"
           ]
+        },
+        {
+          "id": "dec26-calibflow",
+          "question": "何时给表现弱的领域加权？",
+          "answer": "DoReMi 以代理模型相对参考的超额损失调节后续训练数据比例。CalibFlow 的误差来自已训练专家的单层试算，权重改变第二遍的曲率和驱动项，不安排新的训练样本。",
+          "example": "若有效时间为 2，特征值为 0.001，该方向只走完到平衡点距离的约 0.2%。特征值为 1 时，同一时长可以走完约 86.5%。",
+          "papers": [
+            "foundation-models:calibflow",
+            "foundation-models:doremi"
+          ]
         }
       ],
-      "updated": "2026-12-08",
+      "updated": "2026-12-26",
       "reviewed_papers": [
         "foundation-models:adamw4bit",
         "foundation-models:af-muon",
@@ -2071,7 +2098,8 @@
         "foundation-models:udvr",
         "foundation-models:universal-scaling",
         "foundation-models:mobilellm-r2",
-        "foundation-models:function-coordinate-forecast"
+        "foundation-models:function-coordinate-forecast",
+        "foundation-models:calibflow"
       ],
       "updates": [
         {
@@ -2292,6 +2320,16 @@
           "source_revisions": {
             "foundation-models:function-coordinate-forecast": "5d721e2716b78c095923f18c19c7c6ee1e6b0dcc6ac4b51bf7bd796817ef018d",
             "foundation-models:universal-scaling": "17a2248c3669cdb2f034df5f67ef01bfbd200f5dad63bf515b8907071a59bb8b"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "foundation-models:calibflow"
+          ],
+          "summary": "DoReMi 以代理模型相对参考的超额损失调节后续训练数据比例。CalibFlow 的误差来自已训练专家的单层试算，权重改变第二遍的曲率和驱动项，不安排新的训练样本。",
+          "source_revisions": {
+            "foundation-models:calibflow": "38707b0f4601ec04e6bf514f11e60dd2afe7c51b0d17c84683cbe2a063756cee"
           }
         }
       ]
@@ -3993,6 +4031,24 @@
             "同主题比较与边界",
             "完整实验与成本决定"
           ]
+        },
+        {
+          "paper": "foundation-models:inferential-distance",
+          "position": "已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。",
+          "tradeoff": "inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "foundation-models:loo-ridge",
+          "position": "岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。",
+          "tradeoff": "fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -4179,6 +4235,22 @@
           "papers": [
             "foundation-models:spanner",
             "foundation-models:seese3"
+          ]
+        },
+        {
+          "title": "哪些样本进召回率分母？",
+          "body": "ProEval 借助历史答题相关性分配评测预算。推断距离按已标注语义结构分层，要求每层保留漏判的正例。若只分析模型判对的句对，会直接删去召回率所要衡量的错误。",
+          "papers": [
+            "foundation-models:inferential-distance",
+            "foundation-models:proeval"
+          ]
+        },
+        {
+          "title": "概率校准需要什么标签？",
+          "body": "Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准有可见训练标签，但每个样本的校准分数必须排除它对拟合的直接影响。留一似然用于选参，最终泛化仍需独立测试。",
+          "papers": [
+            "foundation-models:loo-ridge",
+            "foundation-models:fuse-verifiers"
           ]
         }
       ],
@@ -4422,9 +4494,29 @@
             "foundation-models:spanner",
             "foundation-models:seese3"
           ]
+        },
+        {
+          "id": "dec26-inferential-distance",
+          "question": "哪些样本进召回率分母？",
+          "answer": "ProEval 借助历史答题相关性分配评测预算。推断距离按已标注语义结构分层，要求每层保留漏判的正例。若只分析模型判对的句对，会直接删去召回率所要衡量的错误。",
+          "example": "两个零距离正例都判对，一个不蕴含对也被正确拒绝。零距离组的召回应为 2/2。若将负例也算入分母，数值会误降为 2/3。",
+          "papers": [
+            "foundation-models:inferential-distance",
+            "foundation-models:proeval"
+          ]
+        },
+        {
+          "id": "dec26-loo-ridge",
+          "question": "概率校准需要什么标签？",
+          "answer": "Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准有可见训练标签，但每个样本的校准分数必须排除它对拟合的直接影响。留一似然用于选参，最终泛化仍需独立测试。",
+          "example": "有 100 个训练样本时，留出 20 个会让分类头只用 80 个样本。解析留一法为每个样本得到等价于用其余 99 个拟合的分数，最终分类头可使用全部 100 个。",
+          "papers": [
+            "foundation-models:loo-ridge",
+            "foundation-models:fuse-verifiers"
+          ]
         }
       ],
-      "updated": "2026-12-02",
+      "updated": "2026-12-26",
       "reviewed_papers": [
         "foundation-models:activation-model-scanner",
         "foundation-models:combinatorial-watermark",
@@ -4459,7 +4551,9 @@
         "foundation-models:conformal-unlearning",
         "foundation-models:pairwise-eprocess-ranking",
         "foundation-models:seese3",
-        "foundation-models:spanner"
+        "foundation-models:spanner",
+        "foundation-models:inferential-distance",
+        "foundation-models:loo-ridge"
       ],
       "updates": [
         {
@@ -4745,6 +4839,26 @@
             "foundation-models:seese3": "b4478093558202e162957a2abe9f26bb55a469e484ae5fad03337af45718105a"
           },
           "summary": "权重谱系伪距离与特征运动可读性是不同轴。CPU局部机制与review-only不作模型能力证据。"
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "foundation-models:inferential-distance"
+          ],
+          "summary": "ProEval 借助历史答题相关性分配评测预算。推断距离按已标注语义结构分层，要求每层保留漏判的正例。若只分析模型判对的句对，会直接删去召回率所要衡量的错误。",
+          "source_revisions": {
+            "foundation-models:inferential-distance": "f7c2c880aa4c4df0982a76f169b0209bdf7333bd1dae208648f51f930260733d"
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "papers": [
+            "foundation-models:loo-ridge"
+          ],
+          "summary": "Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准有可见训练标签，但每个样本的校准分数必须排除它对拟合的直接影响。留一似然用于选参，最终泛化仍需独立测试。",
+          "source_revisions": {
+            "foundation-models:loo-ridge": "c42724047f6f0ef57a59faf622899e67fd60572e578b68f17f87794d761fd33b"
+          }
         }
       ]
     }

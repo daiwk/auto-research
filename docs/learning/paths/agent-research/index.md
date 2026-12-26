@@ -10,7 +10,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="planning-and-search/">规划与搜索：下一步该做什么</a></h2>
 <p>任务长、反馈晚时，怎样决定下一步行动，并撤销早先的错误选择？</p>
-<p class="ar-learning-topic-meta">96 个问题 · 24 篇论文</p>
+<p class="ar-learning-topic-meta">100 个问题 · 25 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="memory-and-skills/">记忆与技能：让经验可取回、可失效</a></h2>
