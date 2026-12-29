@@ -153,7 +153,10 @@
         "post-training:cfa-anchors",
         "post-training:selective-rl-transfer",
         "post-training:apex-projection",
-        "post-training:curse-corpus"
+        "post-training:curse-corpus",
+        "post-training:dga",
+        "post-training:espot",
+        "post-training:kpop-combined"
       ]
     },
     {
@@ -378,7 +381,9 @@
         "post-training:react-opsd",
         "post-training:cox-opd",
         "post-training:flex-failure",
-        "post-training:cs-opd"
+        "post-training:cs-opd",
+        "post-training:opd-signs",
+        "post-training:live-opd"
       ]
     },
     {

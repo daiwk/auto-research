@@ -8,6 +8,11 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](<https://arxiv.org/abs/2612.45238v1>) | 2026-12-28 | [English](../../post-training/2612.45238-dga/README-en.md) · [Chinese](../../post-training/2612.45238-dga/README.md) |
+| [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](<https://arxiv.org/abs/2612.44975v1>) | 2026-12-28 | [English](../../post-training/2612.44975-espot/README-en.md) · [Chinese](../../post-training/2612.44975-espot/README.md) |
+| [A Few Advantage Signs Can Make or Break On-Policy Distillation](<https://arxiv.org/abs/2612.44503v1>) | 2026-12-28 | [English](../../post-training/2612.44503-opd-signs/README-en.md) · [Chinese](../../post-training/2612.44503-opd-signs/README.md) |
+| [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](<https://arxiv.org/abs/2612.42984v1>) | 2026-12-26 | [English](../../post-training/2612.42984-live-opd/README-en.md) · [Chinese](../../post-training/2612.42984-live-opd/README.md) |
+| [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](<https://arxiv.org/abs/2612.42394v1>) | 2026-12-25 | [English](../../post-training/2612.42394-kpop-combined/README-en.md) · [Chinese](../../post-training/2612.42394-kpop-combined/README.md) |
 | [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](<https://arxiv.org/abs/2612.36722v1>) | 2026-12-21 | [English](../../post-training/2612.36722-cs-opd/README-en.md) · [Chinese](../../post-training/2612.36722-cs-opd/README.md) |
 | [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](<https://arxiv.org/abs/2612.29403v1>) | 2026-12-17 | [English](../../post-training/2612.29403-curse-corpus/README-en.md) · [Chinese](../../post-training/2612.29403-curse-corpus/README.md) |
 | [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](<https://arxiv.org/abs/2612.28864v1>) | 2026-12-17 | [English](../../post-training/2612.28864-apex-projection/README-en.md) · [Chinese](../../post-training/2612.28864-apex-projection/README.md) |

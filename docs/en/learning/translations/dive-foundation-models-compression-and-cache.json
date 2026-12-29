@@ -278,6 +278,38 @@
       "fields": {
         "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
       }
+    },
+    "dive/foundation-models/compression-and-cache/comparison/foundation-models:sourcekv": {
+      "source_sha256": "fd440fe759526e34d2f9a1a02e3f4b6c02bceb6bf39cc1acd6f92d8b303fd5f6",
+      "reviewed": true,
+      "fields": {
+        "position": "Many KV heads retrieve similar positions during long-context decoding. SourceKV scores the entire history for a few source heads. Each target reuses their indices and reads its own keys and values.",
+        "tradeoff": "The NumPy reference implements causal calibration, optimal route reconstruction and incremental retention and fetching from Algorithms 1–2. Small tensors check incremental retrieval against a fresh gather. No model benchmark or GPU kernel was run."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/analysis/21": {
+      "source_sha256": "5a849852a859e4bc491806f77eaa607ce3c231e44fb6807c2efab8eead0bd293",
+      "reviewed": true,
+      "fields": {
+        "title": "What do GQA and SourceKV share? If three source heads score history, how many heads must retain their historical KV pairs?",
+        "body": "GQA shares keys and values among query heads. SourceKV shares retrieval indices across KV heads with separate histories. Both can operate together. The count of source heads alone cannot determine persistent cache size."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/question/dec29-sourcekv": {
+      "source_sha256": "9f2c973f6ab6842191fd89178b67e0ff9c280eb28e1b6e1056b9850b8b66bf53",
+      "reviewed": true,
+      "fields": {
+        "question": "What do GQA and SourceKV share? If three source heads score history, how many heads must retain their historical KV pairs?",
+        "answer": "GQA shares keys and values among query heads. SourceKV shares retrieval indices across KV heads with separate histories. Both can operate together. The count of source heads alone cannot determine persistent cache size.",
+        "example": "For errors [0, 9] and [5, 5], the bottleneck objective chooses the second."
+      }
+    },
+    "dive/foundation-models/compression-and-cache/update/2026-12-29/21": {
+      "source_sha256": "584e3cfffb9c413190fdab358212f86c518257f17bec8b9c5bfae31ba4135808",
+      "reviewed": true,
+      "fields": {
+        "summary": "GQA shares keys and values among query heads. SourceKV shares retrieval indices across KV heads with separate histories. Both can operate together. The count of source heads alone cannot determine persistent cache size."
+      }
     }
   }
 }

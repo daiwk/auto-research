@@ -7,7 +7,7 @@ hide:
 
 # 规划与搜索：下一步该做什么
 
-[Agent](index.md) / 100 个问题 · 25 篇论文
+[Agent](index.md) / 104 个问题 · 26 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">100 个问题 · 25 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">104 个问题 · 26 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 什么是语义决策点？ 只有理解新观察才能选择下一步时，运行器把控制权交给模型。 已知表格字段时可直接取值，字段含义有歧义时需要判断。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<span id="paper-agent-research-solar-ma-80216d9a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d70c3ac35083c3ab">什么是语义决策点？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只有理解新观察才能选择下一步时，运行器把控制权交给模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>已知表格字段时可直接取值，字段含义有歧义时需要判断。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-d70c3ac35083c3ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 为什么合并后的单父节点也可能禁止修改？ 它可能通过合并节点接收其他分支的输入。判断时要沿整条路径检查共享边界。 A 和 B 合并为 C，D 只依赖 C。修复 A 时仍不能改 D。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-048bbf9ed0933433">为什么合并后的单父节点也可能禁止修改？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它可能通过合并节点接收其他分支的输入。判断时要沿整条路径检查共享边界。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A 和 B 合并为 C，D 只依赖 C。修复 A 时仍不能改 D。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-048bbf9ed0933433">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 为什么只比较共同完成的 43 题？ 搜索配额使基线缺少 10 个结果。使用同一批任务才能计算配对差异。 配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-fea1d7fc21bb3479">为什么只比较共同完成的 43 题？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>搜索配额使基线缺少 10 个结果。使用同一批任务才能计算配对差异。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-fea1d7fc21bb3479">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 怎样验证一次修复没有重复执行整个图？ 记录各节点尝试次数和版本号，并检查合并结果。 若左支超时两次后成功，修复右支后左支仍应只有三次尝试，计划版本从 1 升为 2。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9a9410439a321fa4">怎样验证一次修复没有重复执行整个图？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>记录各节点尝试次数和版本号，并检查合并结果。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若左支超时两次后成功，修复右支后左支仍应只有三次尝试，计划版本从 1 升为 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-9a9410439a321fa4">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:rolt-action" data-paper-title="RoLT: Robot Learning with Text" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="RoLT: Robot Learning with Text Agent Meta 2026-12-18 RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 成本过高，不复现（审查 DONE）。未执行视觉推理和机器人控制。encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。  robot planning action representation Agent 规划与搜索：下一步该做什么 RoLT 把机械臂轨迹写成文本时，时间间隔和位姿分别以什么为参照？ 在 LIBERO 编码中，步数从上一个关键帧算起，位姿则始终相对动作块起点。模型只需给出稀疏指令，解码器补齐中间控制步。 若首条指令用 3 步到达起点右侧 30 毫米，下一条用 2 步到达右侧 50 毫米，则第 5 步位于右侧 50 毫米。第二段只移动了 20 毫米。 2026-12-26">
 <p class="ar-learning-card__domain"><a href="./">Agent / 规划与搜索：下一步该做什么</a></p>
 <span id="paper-agent-research-rolt-action-04af7280" class="ar-learning-paper-anchor"></span>

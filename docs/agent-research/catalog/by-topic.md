@@ -505,6 +505,7 @@
 
 ### 计划验证与最优性
 
+- [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](../2612.41797-solar-ma/README.md)（`solar-ma`）：智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。
 - [Analysis of Optimality of Large Language Models on Planning Problems](../2604.02910-planning-optimality/README.md)（`planning-optimality`）：只判断计划能否达到目标，会忽略大量无必要动作。论文把LLM规划评测从validity扩展到optimality，在Blocksworld和抽象P*任务中构造具有已知最优长度的课程，分析推理模型随着难度增长的计划冗余。
 
 ### 交替推理与任务分解
@@ -576,6 +577,7 @@
 
 ### 电脑操作与 reward 评测
 
+- [Real-Time Computer Use Agents with Asymmetric Self-Play](../2612.41976-speedcua/README.md)（`speedcua`）：在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。
 - [MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](../2611.37957-multiverse-scoring/README.md)（`multiverse-scoring`）：MultiVerse用35个模拟服务、809个工具测试跨服务任务委托。四种setting为ST、IF、MT、MTIF；任务结果、附加行为约束、主动澄清、模型与harness的组合分别影响成败。
 - [When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows](../../reproductions/2610.13092-jev-workflow/README.md)（`jev-workflow`）：这是一篇评测研究，不是新的 self-improvement 算法。比较决策延迟/费用与端到端成功交付；failed recovery、premature completion 和失败开销计入资源每成功，而非只报告单步省时。
 - [HarnessOpt-Bench: Evaluating LLMs at Harness Optimization](../2608.06301-harnessopt-bench/README.md)（`harnessopt-bench`）：**主题：Harness 优化评测。** 在固定 target-evaluation 预算下，让优化器修改 prompt、工具、控制流和记忆；隐藏测试集与可信执行环境隔离搜索反馈，保留候选版本以供审计。
@@ -652,6 +654,7 @@
 
 ### 记忆检索与表示
 
+- [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](../2612.41935-engram-sql/README.md)（`engram-sql`）：SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - [Beyond the Final Embedding: Retrieving Memories from Token-Level Evidence](../../reproductions/2610.13277-beyond-final-embedding/README.md)（`beyond-final-embedding`）：最终 pooled embedding 会丢掉局部事实线索，但冻结 embedding encoder 的最后层 token states 已经含有上下文证据。论文保留内容 token（排除 query prefix、special tokens 和 padding），离线给每条 token 绑定原 memory ID。
 - [NEAR: Neighborhood-Aware Residuals for Memory Retrieval](../../reproductions/2610.13314-near/README.md)（`near`）：记忆记录往往共享人名、话题和事件。共享内容会让无关证据的整体 embedding 高于真正包含事实的记录。
 

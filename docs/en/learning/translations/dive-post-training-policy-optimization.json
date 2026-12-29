@@ -174,6 +174,102 @@
       "fields": {
         "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
       }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:dga": {
+      "source_sha256": "e671da5640b76c75167f5c08e8a7a074111539fb0def84e1f6bb899485ca36a4",
+      "reviewed": true,
+      "fields": {
+        "position": "A diffusion language model admits many decoding orders. DGA learns a reward-aligned ordering of energies, then weights denoising objectives with energy and verifier signals.",
+        "tradeoff": "CPU operators implement ranking, both weight rules and the reduction in Equations 15–16. Negative weights mix caller-provided negative ELBO and negative EUBO. No bound estimation, mask generation or diffusion training runs."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/25": {
+      "source_sha256": "b03f271ec365b29d8266a185dba59107ef5dc168671441ce5f2ca1eba76f7200",
+      "reviewed": true,
+      "fields": {
+        "title": "What happens to DGA and reward-only GRPO when every answer receives the same reward?",
+        "body": "Centering identical scalar rewards gives GRPO zero signal. DGA has no strict training pairs here either, yet learned energy differences can still shape weights. Sign control preserves these differences on ties, including miscalibration."
+      }
+    },
+    "dive/post-training/policy-optimization/question/dec29-dga": {
+      "source_sha256": "70573b1cd0b7bfb7b7f35fbc85ad8b30b794ffe1989b48aedf88bda627f7fa51",
+      "reviewed": true,
+      "fields": {
+        "question": "What happens to DGA and reward-only GRPO when every answer receives the same reward?",
+        "answer": "Centering identical scalar rewards gives GRPO zero signal. DGA has no strict training pairs here either, yet learned energy differences can still shape weights. Sign control preserves these differences on ties, including miscalibration.",
+        "example": "Equal-reward answers can have opposite advantages."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-29/25": {
+      "source_sha256": "43b79e2cb33cc6f5c1872f20448f32ac3fdc30a24ff020b8390483eb0948c118",
+      "reviewed": true,
+      "fields": {
+        "summary": "Centering identical scalar rewards gives GRPO zero signal. DGA has no strict training pairs here either, yet learned energy differences can still shape weights. Sign control preserves these differences on ties, including miscalibration."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:espot": {
+      "source_sha256": "5b1738dc2eb9ca087cc3eb0e5d9e485ae7c2a65d9aa51ca86105807fff1e76fd",
+      "reviewed": true,
+      "fields": {
+        "position": "ESPOT targets the distribution of repeated answers to the same prompt. In the book experiment, rating-only records and complete reviews inform different components.",
+        "tradeoff": "CPU inputs are parsed ratings, normalized vectors and human panels. Population standard deviations give constant groups zero contribution. No review sampling, text encoder or GRPO training runs."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/26": {
+      "source_sha256": "575b43c516fe59db49e1a520e061b3ea8b04f3d027e893fb9b2552e7297e80a2",
+      "reviewed": true,
+      "fields": {
+        "title": "How do GRPO and ESPOT handle several plausible answers to one prompt?",
+        "body": "GRPO normalizes supplied rewards against the group. ESPOT first constructs them from peers and human references, so changing a peer changes an answer’s advantage. Matching one representation cannot establish writing quality."
+      }
+    },
+    "dive/post-training/policy-optimization/question/dec29-espot": {
+      "source_sha256": "4d65dffe3af457bbc9fa9bb45f8e9933e0e94f13dc499261efa9a2bf6fecbfb9",
+      "reviewed": true,
+      "fields": {
+        "question": "How do GRPO and ESPOT handle several plausible answers to one prompt?",
+        "answer": "GRPO normalizes supplied rewards against the group. ESPOT first constructs them from peers and human references, so changing a peer changes an answer’s advantage. Matching one representation cannot establish writing quality.",
+        "example": "Replacing a different review with a duplicate lowers peer distance."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-29/26": {
+      "source_sha256": "77e001d2c68dcdb9d1875ce8a26df3be59f4f660271ef68abf2f1d9b24e305a0",
+      "reviewed": true,
+      "fields": {
+        "summary": "GRPO normalizes supplied rewards against the group. ESPOT first constructs them from peers and human references, so changing a peer changes an answer’s advantage. Matching one representation cannot establish writing quality."
+      }
+    },
+    "dive/post-training/policy-optimization/comparison/post-training:kpop-combined": {
+      "source_sha256": "5ac17198181fe0015951303b03356623de87cae80ad2d305caaefc19ccbce9bc",
+      "reviewed": true,
+      "fields": {
+        "position": "Inference and training engines can disagree under identical weights. KPop measures the sampled token against its complement, reducing rare-token exclusions from fixed ratio windows.",
+        "tradeoff": "CPU tests cover the two directions, combined clipping and gradients with masked positions retained in the denominator. Log probabilities are inputs. No training engines or model training run. This entry covers Yan Sun et al., 2612.42394v1. It separates both old probabilities from the current one and leaves the existing kpop adapter for 2606.15079 unchanged."
+      }
+    },
+    "dive/post-training/policy-optimization/analysis/27": {
+      "source_sha256": "786c7b7e8ebfd6b0c92fae5c550babe47a78a2e25f7f2dda02e64aa293aafd41",
+      "reviewed": true,
+      "fields": {
+        "title": "How do IcePop and KPop handle the same ratio at different absolute probabilities?",
+        "body": "A fixed window makes identical decisions. KPop also considers complement mass, allowing the rarer token through while rejecting the common one. Neither binary comparison constrains redistribution within the complement."
+      }
+    },
+    "dive/post-training/policy-optimization/question/dec29-kpop-combined": {
+      "source_sha256": "ebe765e0e061406a96be23ceea9ac69edb23fd718d0c1ac7f7e509a009950c19",
+      "reviewed": true,
+      "fields": {
+        "question": "How do IcePop and KPop handle the same ratio at different absolute probabilities?",
+        "answer": "A fixed window makes identical decisions. KPop also considers complement mass, allowing the rarer token through while rejecting the common one. Neither binary comparison constrains redistribution within the complement.",
+        "example": "Compare 0.001 to 0.004 with 0.1 to 0.4."
+      }
+    },
+    "dive/post-training/policy-optimization/update/2026-12-29/27": {
+      "source_sha256": "4793c6c8967691b77239de017a45661f81f9b224185ec0bee99883c19204dcb9",
+      "reviewed": true,
+      "fields": {
+        "summary": "A fixed window makes identical decisions. KPop also considers complement mass, allowing the rarer token through while rejecting the common one. Neither binary comparison constrains redistribution within the complement."
+      }
     }
   }
 }

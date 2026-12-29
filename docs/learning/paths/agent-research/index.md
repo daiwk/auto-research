@@ -10,12 +10,12 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="planning-and-search/">规划与搜索：下一步该做什么</a></h2>
 <p>任务长、反馈晚时，怎样决定下一步行动，并撤销早先的错误选择？</p>
-<p class="ar-learning-topic-meta">100 个问题 · 25 篇论文</p>
+<p class="ar-learning-topic-meta">104 个问题 · 26 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="memory-and-skills/">记忆与技能：让经验可取回、可失效</a></h2>
 <p>上下文放不下时，应该保存什么，何时取回，旧经验又如何避免误导新任务？</p>
-<p class="ar-learning-topic-meta">288 个问题 · 72 篇论文</p>
+<p class="ar-learning-topic-meta">292 个问题 · 73 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="tools-and-collaboration/">工具与协作执行：把计划变成可检查的动作</a></h2>
@@ -30,7 +30,7 @@
 <article class="ar-learning-topic-tile">
 <h2><a href="agent-policy-learning/">交互策略学习：把轨迹反馈变成更新</a></h2>
 <p>一次长任务只有最终成功或失败，如何知道应该强化哪轮动作？</p>
-<p class="ar-learning-topic-meta">248 个问题 · 62 篇论文</p>
+<p class="ar-learning-topic-meta">252 个问题 · 63 篇论文</p>
 </article>
 <article class="ar-learning-topic-tile">
 <h2><a href="evaluation-and-reliability/">评测与可靠性：如何知道真的做对了</a></h2>

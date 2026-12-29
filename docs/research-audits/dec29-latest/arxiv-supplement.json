@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-29",
+  "query_field": "submittedDate UTC, December 25–29 inclusive",
+  "category_totals": {
+    "cs.LG": 440,
+    "cs.AI": 415,
+    "cs.IR": 35,
+    "cs.CL": 213
+  },
+  "pages": [
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.LG",
+      "offset": 0,
+      "sha256": "f43a859ea97e1844e1a458e6424e63d888a17d1e46f1e25b61a3507f195ec0c5",
+      "total": 440,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.LG AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=0&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=100&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.LG",
+      "offset": 100,
+      "sha256": "d19f36ecf462cfac056a01b2c85969fb56238f74b5039731ca93d081d34da907",
+      "total": 440,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.LG AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=100&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=200&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.LG",
+      "offset": 200,
+      "sha256": "e9970ed1ee354d0ad29ac4ba95a419b38e275800f1ff5e1734eeb5e59e653413",
+      "total": 440,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.LG AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=200&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=300&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.LG",
+      "offset": 300,
+      "sha256": "32c1e2c0072f6e414ee567aa5173a5d2681332038e5640062824d41e1f5de3b1",
+      "total": 440,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.LG AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=300&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=400&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.LG",
+      "offset": 400,
+      "sha256": "46692ee352183b301dc968511920ba6db5e8cfcf4b7291f69239551cb7030440",
+      "total": 440,
+      "count": 40,
+      "echo": "arXiv Query: search_query=cat:cs.LG AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=400&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.AI",
+      "offset": 0,
+      "sha256": "866e4a26b78b879426f9907f770cae7f6e8d3dbf6a1bdfc73667502e1862a27a",
+      "total": 415,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.AI AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=0&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=100&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.AI",
+      "offset": 100,
+      "sha256": "21ad3ea4ed7af5a040ba853b01f00c80a628689f7d4340dfa2612aeb205d70a6",
+      "total": 415,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.AI AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=100&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=200&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.AI",
+      "offset": 200,
+      "sha256": "f25bfd414861a49e1e2065a2c11ab1b0b0f0821fa5a8fd9c367aaddc3ed9c989",
+      "total": 415,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.AI AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=200&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=300&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.AI",
+      "offset": 300,
+      "sha256": "c2ccddc91d0e4a57cedd6aceed842420a0b4fa5b97cabec6f4c3f396e2f3a563",
+      "total": 415,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.AI AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=300&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=400&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.AI",
+      "offset": 400,
+      "sha256": "3653b3a4223f3476fb3dffbb9a26799ba2ef9e70a84ce3d56080c3363c465b81",
+      "total": 415,
+      "count": 15,
+      "echo": "arXiv Query: search_query=cat:cs.AI AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=400&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.IR+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.IR",
+      "offset": 0,
+      "sha256": "233a64178fa247426449052719f9a5a0597c73281b27d525722f26d948b22b59",
+      "total": 35,
+      "count": 35,
+      "echo": "arXiv Query: search_query=cat:cs.IR AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=0&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.CL+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.CL",
+      "offset": 0,
+      "sha256": "11e0dfbb0163381203b5580d90c96efcaf8a9dc6e31faa74cbe544d3d573d640",
+      "total": 213,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.CL AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=0&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.CL+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=100&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.CL",
+      "offset": 100,
+      "sha256": "cdb8fd6200afdf749a522e9e852929370e83dbcbea646498b3546b39e37e01d9",
+      "total": 213,
+      "count": 100,
+      "echo": "arXiv Query: search_query=cat:cs.CL AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=100&max_results=100"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Acs.CL+AND+submittedDate%3A%5B202612250000+TO+202612292359%5D&start=200&max_results=100&sortBy=submittedDate&sortOrder=descending",
+      "status": "200",
+      "category": "cs.CL",
+      "offset": 200,
+      "sha256": "dfb4d5b6a0c0e9c4c72c50dca304ce9eaefe9fc5a65e6405e08ddd8b725ddfb5",
+      "total": 213,
+      "count": 13,
+      "echo": "arXiv Query: search_query=cat:cs.CL AND submittedDate:\"202612250000 TO 202612292359\"&id_list=&start=200&max_results=100"
+    }
+  ],
+  "unique": 857,
+  "overlap_with_scheduled": 7,
+  "latest_submission": "2026-12-28T18:59:43Z",
+  "limits": "Snapshot of visible submissions only. Publication and announcement are different events. No revision completeness claim."
+}

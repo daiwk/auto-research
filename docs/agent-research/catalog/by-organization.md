@@ -488,6 +488,7 @@
 
 ## Massachusetts Institute of Technology
 
+- 2026-12-25 · 一作：Rongjie Huang · [Real-Time Computer Use Agents with Asymmetric Self-Play](../2612.41976-speedcua/README.md)（`speedcua`）：在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。
 - 2026-10-16 · 一作：Shannon Zejiang Shen · [World of SWECraft: Agent Collaboration at Scale via Simulated Software Worlds](../2610.24061-world-of-swecraft/README.md)（`world-of-swecraft`）：传统代码Agent评测通常分配一个预定义issue，难以衡量多个维护者如何自主找任务、分工和跨仓库改进。Software World由真实依赖库构成，让Agent用持久记忆、issue、PR和发布进行长期协作，以不可见的下游包检查群体产出是否真正有用。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
 ## Meituan
@@ -539,6 +540,7 @@
 
 ## Microsoft
 
+- 2026-12-25 · 一作：Jyoti Leeka · [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](../2612.41935-engram-sql/README.md)（`engram-sql`）：SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-10-15 · 一作：Tanish Kher · [TRACER: Trajectory-Aware Tool Retrieval for LLM Agents](../2610.21267-tracer/README.md)（`tracer`）：把完整工具目录塞进 prompt 会占用大量上下文，纯工具描述相似度又忽略历史执行路径。TRACER 用 **turn 内完整调用前缀**索引执行 trie，候选是该前缀在训练中实际出现过的下一工具；边上记录频率和发生该转移时的完整 conversation context 均值。
 - 2026-09-09 · 一作：Susheel Suresh · [Grounding Agent Memory: Environment-Probing Curation for Enterprise Agents](../2609.11060-grounded-memory/README.md)（`grounded-memory`）：给异步记忆 curator 最小权限只读工具，在写入前验证、限定作用域并刷新候选记忆。
 - 2023-05-19 · 一作：Zhibin Gou · [CRITIC](../2305.11738-critic/README.md)（`critic`）：仅让 LLM 反思自己的文本可能重复同一错误。CRITIC 调用搜索、代码解释器等外部工具，把可观测反馈带回修订循环，使 critique 有环境证据。
@@ -788,6 +790,10 @@
 ## The Hong Kong University of Science and Technology (Guangzhou)
 
 - 2026-10-15 · 一作：Yuanjian Xu · [AgentPerturb: Evaluating LLM Agent Robustness under Controlled Interaction Perturbations](../2610.21624-agent-perturb/README.md)（`agent-perturb`）：Agent 失败不一定来自模型推理：用户请求缺信息、技能规范过时、历史上下文出错和工具说明漂移都可能沿轨迹传播。AgentPerturb 交叉组织四个目标——用户请求 $U$、过程规范 $P$、继承上下文 $C$、工具契约 $T$——与缺失、冗余、错误三类扰动，得到12个家族。
+
+## The Hong Kong University of Science and Technology (Guangzhou), DCAI
+
+- 2026-12-25 · 一作：Mo Zhang · [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](../2612.41797-solar-ma/README.md)（`solar-ma`）：智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。
 
 ## The Ohio State University
 

@@ -7,7 +7,7 @@ hide:
 
 # 教师与纠错：额外信息何时能帮到学生
 
-[LLM 后训练](index.md) / 252 个问题 · 63 篇论文
+[LLM 后训练](index.md) / 260 个问题 · 65 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,115 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">252 个问题 · 63 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">260 个问题 · 65 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 优势为负会怎样影响采样 token？ 教师给该 token 的概率低于学生，负权重会在该位置抑制它。 学生对数概率为 −2，教师为 −3，原始优势为 −1。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-opd-signs-d5a1109c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a3039cc709b6eddc">优势为负会怎样影响采样 token？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>教师给该 token 的概率低于学生，负权重会在该位置抑制它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>学生对数概率为 −2，教师为 −3，原始优势为 −1。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-a3039cc709b6eddc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 关键位置是逐条回答选择的吗？ 整批有效 token 一起排序，忽略填充。本地对非整数个数向下取整，同分时按原顺序取。 十个有效位置选前 20%，两个都可能来自第一条回答。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-804b237855f7352e">关键位置是逐条回答选择的吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>整批有效 token 一起排序，忽略填充。本地对非整数个数向下取整，同分时按原顺序取。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>十个有效位置选前 20%，两个都可能来自第一条回答。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-804b237855f7352e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 随机屏蔽为何还要匹配正负数量？ 控制促进与抑制更新的数量，便于区分选中位置和更新方向构成的影响。 关键冲突中两正一负，就从所有冲突中无放回抽两正一负。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-923aa02f353cbd34">随机屏蔽为何还要匹配正负数量？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>控制促进与抑制更新的数量，便于区分选中位置和更新方向构成的影响。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>关键冲突中两正一负，就从所有冲突中无放回抽两正一负。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-923aa02f353cbd34">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 屏蔽后梯度怎样归一化？ 权重与计算图分离，屏蔽位置贡献零损失，分母仍为全部有效 token 数量。 四个有效位置中屏蔽一个，剩余三项损失之和仍除以四。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f91c4f49e9147088">屏蔽后梯度怎样归一化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>权重与计算图分离，屏蔽位置贡献零损失，分母仍为全部有效 token 数量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四个有效位置中屏蔽一个，剩余三项损失之和仍除以四。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-f91c4f49e9147088">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 采样概率应在哪一刻记录？ 在抽取该 token 时记录。 更新后回算会抹掉真实滞后。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-live-opd-7042f071" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-7e3f811db97406ab">采样概率应在哪一刻记录？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在抽取该 token 时记录。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>更新后回算会抹掉真实滞后。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-7e3f811db97406ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 何时抵消额外排斥项？ 精确重要性加权下 α 为 1 时系数为零。 α 为 1.25 时系数变为 −0.25。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-53f76166e22e71ca">何时抵消额外排斥项？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>精确重要性加权下 α 为 1 时系数为零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>α 为 1.25 时系数变为 −0.25。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-53f76166e22e71ca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 教师只返回一个标量能做哪些更新？ 可以修正当前 token 的基线，无法分解各备选的缺口。 同为 0.3 的目标概率可能对应完全不同的长尾。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-5030a49a26061800">教师只返回一个标量能做哪些更新？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>可以修正当前 token 的基线，无法分解各备选的缺口。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同为 0.3 的目标概率可能对应完全不同的长尾。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-5030a49a26061800">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 怎样避免截断比溢出？ 先在对数域截断再取指数。 对数差为 1000 仍可得到权重 2。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-cf3a057d8afcb675">怎样避免截断比溢出？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先在对数域截断再取指数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>对数差为 1000 仍可得到权重 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-cf3a057d8afcb675">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:cs-opd" data-paper-title="CS-OPD: On-Policy Distillation with Calibrated Set Supervision" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="CS-OPD: On-Policy Distillation with Calibrated Set Supervision LLM 后训练 National University of Defense Technology 2026-12-21 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。  on-policy distillation set supervision LLM 后训练 教师与纠错：额外信息何时能帮到学生 CS-OPD 的负反馈为何不足以指定目标词？ 采样词被教师赋予更低的概率，只给出了减少它的理由。仍需比较候选概率，定位支持不足的词。 把一个词削减 0.1 后，两个可行替代项可以各得 0.05，也可以只让一个得到 0.1。 2026-12-26">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
 <span id="paper-post-training-cs-opd-09eec83f" class="ar-learning-paper-anchor"></span>

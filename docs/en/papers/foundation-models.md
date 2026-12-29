@@ -8,6 +8,8 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](<https://arxiv.org/abs/2612.41824v1>) | 2026-12-25 | [English](../../foundation-models/2612.41824-sourcekv/README-en.md) · [Chinese](../../foundation-models/2612.41824-sourcekv/README.md) |
+| [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](<https://arxiv.org/abs/2612.41879v1>) | 2026-12-25 | [English](../../foundation-models/2612.41879-rank1-first/README-en.md) · [Chinese](../../foundation-models/2612.41879-rank1-first/README.md) |
 | [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](<https://arxiv.org/abs/2612.39656v1>) | 2026-12-23 | [English](../../foundation-models/2612.39656-loo-ridge/README-en.md) · [Chinese](../../foundation-models/2612.39656-loo-ridge/README.md) |
 | [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](<https://arxiv.org/abs/2612.38977v1>) | 2026-12-23 | [English](../../foundation-models/2612.38977-calibflow/README-en.md) · [Chinese](../../foundation-models/2612.38977-calibflow/README.md) |
 | [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](<https://arxiv.org/abs/2612.33079v1>) | 2026-12-20 | [English](../../foundation-models/2612.33079-inferential-distance/README-en.md) · [Chinese](../../foundation-models/2612.33079-inferential-distance/README.md) |

@@ -142,6 +142,38 @@
       "fields": {
         "summary": "ReAct reads an observation after acting. RoLT commits to timed actions that a decoder expands into a dense sequence. A shorter description reduces command count but cannot determine replanning latency after a disturbance."
       }
+    },
+    "dive/agent-research/planning-and-search/comparison/agent-research:solar-ma": {
+      "source_sha256": "4859d0201f605c4e602fdf3d931aae099870f1cd674445219ba6e3ec022e0958",
+      "reviewed": true,
+      "fields": {
+        "position": "Once an agent has read a file, extracting known fields and joining text may require no further judgment. SOLAR-MA emits a short dependency graph at each semantic decision and returns the resulting observation to the model.",
+        "tradeoff": "The local serial scheduler uses text-valued tools, rules and merges. Injected faults test timeout retries, atomic replacement on fixed edges, rejection of edits outside the failed branch and preservation of other results. Tests supply patches. Model planning, Engineer generation, parallel resource scheduling and GAIA are outside the run."
+      }
+    },
+    "dive/agent-research/planning-and-search/analysis/11": {
+      "source_sha256": "4efb210d50dc9d67dda9ae244e4a04b775d25bdba96f7bf6e58a94e4a2234d8b",
+      "reviewed": true,
+      "fields": {
+        "title": "When do ReAct and SOLAR-MA ask the model for another decision? Which work can survive a failed file read?",
+        "body": "ReAct typically asks after each tool result, which suits workflows where every observation may change the next decision. SOLAR-MA can delegate known dependencies to its runtime and retain completed siblings. If reading the file determines which field to select, the chunk should end after the read."
+      }
+    },
+    "dive/agent-research/planning-and-search/question/dec29-solar-ma": {
+      "source_sha256": "5cb07861021118414b69aac6b65f50093d126993e886dfa5bfd11d9a0f01d513",
+      "reviewed": true,
+      "fields": {
+        "question": "When do ReAct and SOLAR-MA ask the model for another decision? Which work can survive a failed file read?",
+        "answer": "ReAct typically asks after each tool result, which suits workflows where every observation may change the next decision. SOLAR-MA can delegate known dependencies to its runtime and retain completed siblings. If reading the file determines which field to select, the chunk should end after the read.",
+        "example": "Five tasks favored automated ReAct alone and zero favored ReAct alone, giving two-sided p=0.0625."
+      }
+    },
+    "dive/agent-research/planning-and-search/update/2026-12-29/10": {
+      "source_sha256": "6999d98c95596551b4358398c001598ae8c9e3f90d2fa55cd701cc1cd39a7dd6",
+      "reviewed": true,
+      "fields": {
+        "summary": "ReAct typically asks after each tool result, which suits workflows where every observation may change the next decision. SOLAR-MA can delegate known dependencies to its runtime and retain completed siblings. If reading the file determines which field to select, the chunk should end after the read."
+      }
     }
   }
 }

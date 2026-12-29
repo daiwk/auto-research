@@ -10,6 +10,11 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| on-policy distillation | [A Few Advantage Signs Can Make or Break On-Policy Distillation](2612.44503-opd-signs/README.md) | Nanjing University，2026-12-28 | 未发现官方代码 | `opd-signs`：仅低成本组件，完整实验不复现 |
+| energy score | [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](2612.44975-espot/README.md) | Columbia University，2026-12-28 | [原作者入口](https://github.com/yushiouwillylin/espot)；Verified author repository | `espot`：仅低成本组件，完整实验不复现 |
+| diffusion language models | [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](2612.45238-dga/README.md) | Sun Yat-sen University，2026-12-28 | [原作者入口](https://github.com/waltstephen/DGA)；Verified author repository | `dga`：仅低成本组件，完整实验不复现 |
+| asynchronous distillation | [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](2612.42984-live-opd/README.md) | RadixArk，2026-12-26 | 未发现官方代码 | `live-opd`：仅低成本组件，完整实验不复现 |
+| binary KL | [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](2612.42394-kpop-combined/README.md) | Ant Group，2026-12-25 | 未发现官方代码 | `kpop-combined`：仅低成本组件，完整实验不复现 |
 | on-policy distillation | [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](2612.36722-cs-opd/README.md) | National University of Defense Technology，2026-12-21 | 未发现官方代码 | `cs-opd`：仅低成本组件，完整实验不复现 |
 | offline RLVR | [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](2612.28864-apex-projection/README.md) | Hong Kong University of Science and Technology (Guangzhou)，2026-12-17 | 未发现官方代码 | `apex-projection`：仅低成本组件，完整实验不复现 |
 | process reward models | [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](2612.29403-curse-corpus/README.md) | Meta，2026-12-17 | 未发现官方代码 | `curse-corpus`：仅低成本组件，完整实验不复现 |

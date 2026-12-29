@@ -1,0 +1,117 @@
+{
+  "checked_on": "2026-12-29",
+  "scope": "Captured feeds versus docs/research-audits/dec26-latest. No exhaustive source coverage claim.",
+  "arxiv": {
+    "unique": 2618,
+    "priority_repeat": [
+      "2612.11578",
+      "2612.32087",
+      "2612.30191"
+    ],
+    "new_priority_flags": [],
+    "new_or_revised": [
+      "2612.41976",
+      "2612.41937",
+      "2612.41935",
+      "2612.41879",
+      "2612.41824",
+      "2612.41797",
+      "2612.41793"
+    ],
+    "fixed_v1_p1_cross_check": {
+      "2612.41976": "MIT",
+      "2612.41937": "Hangzhou Dianzi University / Key Laboratory of Complex Systems Modeling and Simulation, Ministry of Education",
+      "2612.41935": "Microsoft",
+      "2612.41879": "GIG Intelligence, Japan",
+      "2612.41824": "Xiamen University / Huawei Technologies Ltd. / LingQiong AI Lab, Shanghai Smart Logic Technology",
+      "2612.41797": "HKUST (Guangzhou) / DCAI, Guangzhou"
+    },
+    "out_of_scope": [
+      "2612.41793"
+    ]
+  },
+  "official": {
+    "distinct_urls": 121,
+    "repeat_urls": 120,
+    "delta": [
+      {
+        "run": "52201361398",
+        "title": "Stakes-Adaptive Verification and Origin-Traced Rollback in Autonomous Agent Workflows",
+        "author": "Glen Messenger",
+        "organization": "Google",
+        "url": "https://research.google/pubs/stakes-adaptive-verification-and-origin-traced-rollback-in-autonomous-agent-workflows/",
+        "published": "2026-10-08",
+        "evidence": "Recommended Citation, https://www.tdcommons.org/dpubs_series/12058/",
+        "status": "historical defensive publication; out of current publication window",
+        "unresolved": "Publisher PDF 403. Deployment evidence unverified, no abstract-only rejection."
+      }
+    ]
+  },
+  "sourcekv": {
+    "url": "https://arxiv.org/abs/2612.41824v1",
+    "pdf": "https://arxiv.org/pdf/2612.41824v1",
+    "sha256": "f4acc7c42dc858c0cc2c0809862802b67864026a508deaefc3a0b22ee8b54b83",
+    "published": "2026-12-25",
+    "code": "No author repository identified on fixed arXiv page, PDF links, or among six hits for GitHub repositories SourceKV in:name,description,readme checked 2026-12-29.",
+    "implementation": "CPU NumPy mechanism, Eqs. 2–3, 5, 7–10 and Algorithms 1–2 (pp. 3–5). Preserve GQA probability means, causally valid observation counts, pairwise output MSE vs own top-b, exact fixed-K minimax segmented DP, source-only retrieval and target-specific KV retention/fetch.",
+    "evaluation": "Offline benchmarks and ablations (Tables 2–9, pp. 5–7). No verified production experiment. A800 80GB / FlashInfer / CUDA C++ and 100×32K RULER calibration outside local scope. Table 7 reports 45.26 vs 37.26 ms/token at 128K + 512 for FreeKV vs SourceKV. Table 9 lists 87.70 RULER vs 59.45 random source. These are paper numbers only."
+  },
+  "supplement": {
+    "pool": "extra.json",
+    "unique_ids": 857,
+    "exact_normalized_title_overlaps_with_121_official_entries": 0,
+    "records_with_affiliation_tags": 21,
+    "google_meta_affiliation_tag_hits": 0,
+    "keyword_mentions": {
+      "2612.45045": "DeepMind Control benchmark; p. 1 Seoul National University",
+      "2612.43166": "YouTube data; p. 1 Enterpret",
+      "2612.43663": "models compared; p. 1 Kivira Health, University of Roehampton, University of Bern and an author without explicit affiliation",
+      "2612.41843": "Meta adaptation term; no explicit institution on first page",
+      "2612.43448": "vendor mention; outside scope; affiliation unverified",
+      "2612.42653": "baseline mention; outside scope; affiliation unverified"
+    },
+    "limits": "Google / DeepMind / Meta / FAIR terms in titles and abstracts, available Atom affiliation tags and exact normalized official-title joins only. Not a complete author or deployment audit of 857 full texts.",
+    "official_landing_pages": [
+      {
+        "url": "https://research.google/pubs/",
+        "visible_titles": 15,
+        "exact_hits": []
+      },
+      {
+        "url": "https://deepmind.google/research/publications/",
+        "visible_titles": 30,
+        "first_visible_date": "2026-12-04",
+        "exact_hits": []
+      },
+      {
+        "url": "https://ai.meta.com/research/publications/",
+        "status": "HTTP 200 but content unavailable, no usable titles"
+      }
+    ],
+    "official_organization_index": {
+      "urls": [
+        "https://api.github.com/orgs/google-research/repos?sort=updated&per_page=100",
+        "https://api.github.com/orgs/google-deepmind/repos?sort=updated&per_page=100",
+        "https://api.github.com/orgs/facebookresearch/repos?sort=updated&per_page=100"
+      ],
+      "rows_per_organization": 100,
+      "method": "Compare IDs and normalized titles against name, description and homepage. Only latest updated repositories; no completeness claim.",
+      "matches": [
+        {
+          "id": "2612.43637",
+          "revision": 1,
+          "published": "2026-12-27",
+          "url": "https://arxiv.org/pdf/2612.43637v1",
+          "pdf_sha256": "82decb451c64b27bef472493361251c900725fb4ac181088812c048280dbec6d",
+          "organization": "Meta FAIR, p. 1",
+          "project": "https://github.com/facebookresearch/brain-perception-decoder",
+          "observed_head": "2dd06b003e5b2c469f92052083258948dbc5d800",
+          "status": "out_of_scope",
+          "prior": "docs/research-audits/nov16-dec18-review-closure/meta-source-review.json (same project; fMRI-specific reconstruction), docs/research-audits/dec11-latest/meta-primary-review.json (explicitly distinct from Universal Brain Model)",
+          "evidence": "p. 26 reports about 15 hours on eight NVIDIA H100 GPUs per model. Offline experiments, no verified online production A/B. Maintain earlier scope decision; no implementation queue."
+        }
+      ],
+      "older_project": "facebookresearch/sphere-t2i created 2026-12-28 corresponds to 2612.06311, already not_selected_p2 in the previous November–December closure. It is outside the new paper submission window."
+    }
+  }
+}

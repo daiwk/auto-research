@@ -4,6 +4,8 @@
 
 ## 2026
 
+- 2026-12 · [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](../../foundation-models/2612.41879-rank1-first/README.md)（`rank1-first`）：检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。
+- 2026-12 · [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](../../foundation-models/2612.41824-sourcekv/README.md)（`sourcekv`）：长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。
 - 2026-12 · [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](../../foundation-models/2612.38977-calibflow/README.md)（`calibflow`）：合并同一基座上的专家时，权重差能表明哪些方向变了，提示激活则说明哪些方向常用。CalibFlow 根据两者的一致性选择混合比例，再用一次试算重新分配专家权重。
 - 2026-12 · [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../foundation-models/2612.39656-loo-ridge/README.md)（`loo-ridge`）：岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。
 - 2026-12 · [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](../../foundation-models/2612.33079-inferential-distance/README.md)（`inferential-distance`）：已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。

@@ -43,6 +43,8 @@
 
 ### 优势估计与多目标优化
 
+- [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](../2612.44975-espot/README.md)（`espot`）：ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。
+- [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](../2612.45238-dga/README.md)（`dga`）：扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。
 - [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](../2612.04323-trait-selection-decomposition/README.md)（`trait-selection-decomposition`）：行为的平均奖励更高，不足以预测它在下一步训练后是否更常见。TSD 将独立 readout 分布上的一阶概率变化，分为类间奖励差距乘训练到 readout 的梯度迁移，以及同标签类内部奖励差异带来的剩余项。
 - [First-Order In-Context Shapley: Scalable Data Auditing for LLM Alignment and Evaluation](../2607.22766-in-context-shapley/README.md)（`in-context-shapley`）：样本作为示例可能改善或伤害近邻预测。作者以 one-shot 与 zero-shot loglik 差构建有向 kNN 图，近似多示例 Shapley。
 - [PhyGDPO: Physics-Aware Groupwise Direct Preference Optimization for Physically Consistent Text-to-Video Generation](../2512.24551-phygdpo/README.md)（`phygdpo`）：生成视频的视觉质量高，并不保证身体运动或物体交互合理。PhyAugPipe 用 VLM CoT 筛选含物理交互的视频，再按动作簇和物理难度重采样。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
@@ -63,6 +65,8 @@
 
 ### on-policy / context 蒸馏
 
+- [A Few Advantage Signs Can Make or Break On-Policy Distillation](../2612.44503-opd-signs/README.md)（`opd-signs`）：学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。
+- [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](../2612.42984-live-opd/README.md)（`live-opd`）：异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。
 - [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../2612.36722-cs-opd/README.md)（`cs-opd`）：负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。
 - [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../2612.12553-cox-opd/README.md)（`cox-opd`）：标准 on-policy distillation 沿学生采样轨迹逐词元从教师取分。论文将教师匹配的有效期建模为潜在寿命，按每个词元之前累计的风险分配信用。
 - [When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation](../2612.07712-react-opsd/README.md)（`react-opsd`）：学生先生成一段推理，再执行动作。错误推理可能同时让学生和共享已生成前缀的教师偏向同一个错误动作。
@@ -504,6 +508,7 @@
 
 ### 信任域、clip 与梯度稳定
 
+- [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](../2612.42394-kpop-combined/README.md)（`kpop-combined`）：相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。
 - [Is the Importance Ratio Necessary for Stable Reinforcement Learning in LLMs?](../2611.15404-lgpo/README.md)（`lgpo`）：GRPO 的 importance ratio 同时承担采样分布校正与裁剪约束，二者未必对训练稳定性同样重要。作者发现去掉校正而保留约束时可以稳定；完全 on-policy 时比率恰为 1，ratio clipping 却无法及时限制过度确定的分布。
 - [Generalized Proximal Policy Optimization: Unifying LLM RL Algorithms from the Perspective of Divergence](../../reproductions/2610.13015-gppo-framework/README.md)（`gppo-framework`）：GPPO把近端优化拆成f-divergence几何和估计拓扑。MC、atomic、binary对采样动作概率/补集的处理不同，诱导实际不同信任域。
 - [Beyond the Stability-Exploration Dilemma: Environmental Regularization for LLM Policy Optimization](../2608.23311-erpo/README.md)（`erpo`）：传统 Policy-KL 直接压回答分布，稳定训练的同时消耗探索预算。ERPO 观察到 RL 过程中模型诱导的问题分布也会漂移，于是把正则放到输入侧：用冻结 reference 的问题似然给 query 静态加权，再以 Query-KL 控制环境分布漂移，不直接对 response score function 施压。

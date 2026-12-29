@@ -7,7 +7,7 @@ hide:
 
 # 从列表边际价值到出价控制：策略权重与约束
 
-[搜广推](../index.md) · 更新 2026-12-26 · 45 篇主题资料 / 13 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-29 · 48 篇主题资料 / 16 篇重点对照
 
 CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。
 
@@ -38,6 +38,9 @@ CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计
 | [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../../recommendation-components/2612.25649-cave-value/README.md) · [原始来源](https://arxiv.org/abs/2612.25649v1)<br>章节：同主题比较与边界 | CaVE 把共同转化概率和条件增量收入拆开，另训练部署效用头保护覆盖。 | 长期视频排序强调会话与跨日价值归因；CaVE 重点是不同类型共享槽位时的可比概率与价值放置。 |
 | [Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates](../../../recommendation-components/2612.25623-gcr-slate/README.md) · [原始来源](https://arxiv.org/abs/2612.25623v1)<br>章节：同主题比较与边界 | Shopee ODT 为逐项重排保留 KV 与业务 mask；GCR 明确预测随已选列表改变，并将策略层置于同一个服务图。 | 前缀换成相似内容后 GCR 可降低下一候选分。 |
 | [From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation](../../../recommendation-components/2612.35210-s2t-po/README.md) · [原始来源](https://arxiv.org/abs/2612.35210v1)<br>章节：背景与主要改动、本地复现 | §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 | 表1及§4.2 采用两张48GB L20、8个评论家、8页候选、6商品/页、4级 SID，KR-27K 逾3.22亿条交互，KuaiSim 每种子200条完整轨迹，Agent4Rec 用 GPT-5.4。多轮训练、接口调用和私有流量复验超预算。 |
+| [When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation](../../../recommendation-components/2612.44930-codia/README.md) · [原始来源](https://arxiv.org/abs/2612.44930v1)<br>章节：背景与主要改动、本地复现 | 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 | 第 5 页在 B200 上训练规划器约 2 小时，扩散两阶段约 72 和 36 小时，奖励模型约 72 小时，MGRPO 约 50 小时。联合训练与京东线上投放超出本地预算。 |
+| [The Company You Keep: Modeling Product Context for Search Advertising Image Generation](../../../recommendation-components/2612.44931-product-context/README.md) · [原始来源](https://arxiv.org/abs/2612.44931v1)<br>章节：背景与主要改动、本地复现 | 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 | 第 5 页在四张 B200 上依次用约 12、10、24、22 小时训练，包含扩散渲染与 GRPO。第 4 页的上下文依赖 14 天京东搜索日志，线上验证还需真实搜索广告流量。 |
+| [SGBC: A Stackelberg Game for Bidding and Charge Correction](../../../recommendation-components/2612.44833-sgbc/README.md) · [原始来源](https://arxiv.org/abs/2612.44833v1)<br>章节：背景与主要改动、本地复现 | 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 | 本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。 |
 
 </div>
 
@@ -108,6 +111,24 @@ SORT-Gen 的有序回归和多目标队列决定如何估计列表边际收益�
 Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品后恢复语义码，用差分分摊整页优势。两种前缀的干预对象不同。
 
 对照来源：[s2t-po](../../../recommendation-components/2612.35210-s2t-po/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
+
+### CoDiA 和 MAPS 如何把反馈传回生成过程？
+
+MAPS 根据交互反馈判断该更新用户画像还是视频脚本。CoDiA 的奖励面向完整图文对，同一个优势同时进入文字和图像策略的更新。
+
+对照来源：[codia](../../../recommendation-components/2612.44930-codia/README.md) · [maps-creative](../../../recommendation-components/2610.25748-maps-creative/README.md)
+
+### 这篇与 MAPS 都按上下文生成广告，两者如何定义上下文？
+
+MAPS 用个人历史和反馈调整分镜脚本。这里聚合的是同屏商品，直接影响商品级规划和候选排序。同一张图可面向多个请求复用。
+
+对照来源：[product-context](../../../recommendation-components/2612.44931-product-context/README.md) · [maps-creative](../../../recommendation-components/2610.25748-maps-creative/README.md)
+
+### SWAG 的滑动窗口控制和 SGBC 的结算响应是否改变了同一个决策？
+
+SWAG 把七日窗口计划注入当前出价。SGBC 还把拍卖后的实际分配交给结算策略，修正只改变收费和后续状态，不能改写当轮分配。
+
+对照来源：[sgbc](../../../recommendation-components/2612.44833-sgbc/README.md) · [swag-bid](../../../reproductions/2607.25233-swag-bid/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -233,9 +254,51 @@ Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品�
 
     对照来源：[s2t-po](../../../recommendation-components/2612.35210-s2t-po/README.md) · [sort-gen](../../../reproductions/2505.07197-sort-gen/README.md)
 
+### CoDiA 和 MAPS 如何把反馈传回生成过程？ {#cross-dec29-codia}
+
+??? note "展开答案与例子"
+
+    **答案：** MAPS 根据交互反馈判断该更新用户画像还是视频脚本。CoDiA 的奖励面向完整图文对，同一个优势同时进入文字和图像策略的更新。
+
+    **教学例子：** 1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。
+
+    对照来源：[codia](../../../recommendation-components/2612.44930-codia/README.md) · [maps-creative](../../../recommendation-components/2610.25748-maps-creative/README.md)
+
+### 这篇与 MAPS 都按上下文生成广告，两者如何定义上下文？ {#cross-dec29-product-context}
+
+??? note "展开答案与例子"
+
+    **答案：** MAPS 用个人历史和反馈调整分镜脚本。这里聚合的是同屏商品，直接影响商品级规划和候选排序。同一张图可面向多个请求复用。
+
+    **教学例子：** 9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。
+
+    对照来源：[product-context](../../../recommendation-components/2612.44931-product-context/README.md) · [maps-creative](../../../recommendation-components/2610.25748-maps-creative/README.md)
+
+### SWAG 的滑动窗口控制和 SGBC 的结算响应是否改变了同一个决策？ {#cross-dec29-sgbc}
+
+??? note "展开答案与例子"
+
+    **答案：** SWAG 把七日窗口计划注入当前出价。SGBC 还把拍卖后的实际分配交给结算策略，修正只改变收费和后续状态，不能改写当轮分配。
+
+    **教学例子：** 损失为 1、1、2，福利为 4、8、99，选择第二项。
+
+    对照来源：[sgbc](../../../recommendation-components/2612.44833-sgbc/README.md) · [swag-bid](../../../reproductions/2607.25233-swag-bid/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · SWAG 把七日窗口计划注入当前出价。SGBC 还把拍卖后的实际分配交给结算策略，修正只改变收费和后续状态，不能改写当轮分配。
+
+涉及：[sgbc](../../../recommendation-components/2612.44833-sgbc/README.md)
+
+**2026-12-29** · MAPS 用个人历史和反馈调整分镜脚本。这里聚合的是同屏商品，直接影响商品级规划和候选排序。同一张图可面向多个请求复用。
+
+涉及：[product-context](../../../recommendation-components/2612.44931-product-context/README.md)
+
+**2026-12-29** · MAPS 根据交互反馈判断该更新用户画像还是视频脚本。CoDiA 的奖励面向完整图文对，同一个优势同时进入文字和图像策略的更新。
+
+涉及：[codia](../../../recommendation-components/2612.44930-codia/README.md)
 
 **2026-12-26** · Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品后恢复语义码，用差分分摊整页优势。两种前缀的干预对象不同。
 
@@ -277,7 +340,7 @@ Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品�
 
 覆盖 36 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 48 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -326,6 +389,9 @@ Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品�
 - [CaVE: Comparable-Value Mixture-of-Experts for Ranking Heterogeneous Conversions](../../../recommendation-components/2612.25649-cave-value/README.md)
 - [Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates](../../../recommendation-components/2612.25623-gcr-slate/README.md)
 - [From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation](../../../recommendation-components/2612.35210-s2t-po/README.md)
+- [When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation](../../../recommendation-components/2612.44930-codia/README.md)
+- [The Company You Keep: Modeling Product Context for Search Advertising Image Generation](../../../recommendation-components/2612.44931-product-context/README.md)
+- [SGBC: A Stackelberg Game for Bidding and Charge Correction](../../../recommendation-components/2612.44833-sgbc/README.md)
 
 </details>
 

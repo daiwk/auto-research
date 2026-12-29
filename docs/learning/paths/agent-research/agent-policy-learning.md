@@ -7,7 +7,7 @@ hide:
 
 # 交互策略学习：把轨迹反馈变成更新
 
-[Agent](index.md) / 248 个问题 · 62 篇论文
+[Agent](index.md) / 252 个问题 · 63 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">248 个问题 · 62 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">252 个问题 · 63 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 快速结束但完全失败会得到步数奖励吗？ 步数系数乘在任务分数上，零分仍为零。 只用一步就放弃、没有完成任何条件的轨迹得零分。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-speedcua-292669dc" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8652e7e0918c1117">快速结束但完全失败会得到步数奖励吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>步数系数乘在任务分数上，零分仍为零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只用一步就放弃、没有完成任何条件的轨迹得零分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-8652e7e0918c1117">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 同一任务两条轨迹均得半分，步数不同会怎样？ 先按步数加权，再减去同组有效奖励均值，不除以标准差。 λ=1、上限两步时，一步和两步的奖励分别为 0.75 和 0.5，优势为 0.125 和 −0.125。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-f457bf2c0cf79711">同一任务两条轨迹均得半分，步数不同会怎样？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先按步数加权，再减去同组有效奖励均值，不除以标准差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>λ=1、上限两步时，一步和两步的奖励分别为 0.75 和 0.5，优势为 0.125 和 −0.125。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-f457bf2c0cf79711">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 步数减少就能推断真实耗时下降吗？ 监督者接管、模型延迟和并行执行都会改变耗时，必须单独测量。 两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0810da75841b63d7">步数减少就能推断真实耗时下降吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>监督者接管、模型延迟和并行执行都会改变耗时，必须单独测量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-0810da75841b63d7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 为什么切换角色后重新采样？ 执行者更新要面对刚训练过的监督者。复用旧轨迹会沿用旧搭档产生的观察。 单测记录每批的两组概率，检查监督阶段执行者保持不变，执行阶段沿用更新后的监督者。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-269f983ba4044043">为什么切换角色后重新采样？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>执行者更新要面对刚训练过的监督者。复用旧轨迹会沿用旧搭档产生的观察。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>单测记录每批的两组概率，检查监督阶段执行者保持不变，执行阶段沿用更新后的监督者。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-269f983ba4044043">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:artrl-online" data-paper-title="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL Agent UC Berkeley / Meta Superintelligence Labs 2026-12-14 固定任务集合随策略进步会出现全过或全败的 rollout group，组相对优势为零。ArtRL 依据真实失败/成功轨迹适当调整任务难度，保留任务历史和同轮混合组作为参考。独立作者编写 verifier，先验证参考解能过、空工作区不能过，然后在后台发布版本供后续训练抽取。 成本过高，不复现（审查 DONE）。诊断只计算既有事件的选择与验收合同。CPU L1：二元组改写方向、当前版本信号挑选和双验收判定。成本过高，不复现（审查 DONE）。rewrite_direction、mixed_group_probability 解释显式二元组。select_refresh 给定一个任务的完成事件顺序、当前版本与在飞标志，执行所列三条队列筛选规则。revision_admissible 只接收两个外部布尔 verdict；没有参考解内容接口。任务编辑器、并发队列持久化、训练、容器重建和运行中回滚由完整协议负责。  Agent RL 在线任务改写 Agent 交互策略学习：把轨迹反馈变成更新 为何全过组也会成为任务难度调整的信号？ 组内奖励完全一致时中心化优势为零，策略从本组缺少区分信号；全过表示可尝试更难任务。 四次尝试全奖励 1，均值也是 1；减均值为零。 2026-12-18">
 <p class="ar-learning-card__domain"><a href="./">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
 <span id="paper-agent-research-artrl-online-b5201479" class="ar-learning-paper-anchor"></span>

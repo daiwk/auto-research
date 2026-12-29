@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩：权重、KV 缓存与服务带宽
 
-[基础模型](index.md) / 200 个问题 · 50 篇论文
+[基础模型](index.md) / 204 个问题 · 51 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">200 个问题 · 50 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">204 个问题 · 51 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 同一个位置为什么能给两个头带来不同输出？ 两个头只共享位置编号，各自的键、值和查询仍可不同。 两个头都选位置 4，若各自的值为 2 和 9，单位置注意力就分别输出 2 和 9。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-sourcekv-f14e647f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9091257482cde8a4">同一个位置为什么能给两个头带来不同输出？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两个头只共享位置编号，各自的键、值和查询仍可不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个头都选位置 4，若各自的值为 2 和 9，单位置注意力就分别输出 2 和 9。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-9091257482cde8a4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 窗口末尾的位置如何参与平均？ 只统计能因果访问该位置的查询，先在同一组查询头间平均概率。 三个查询里只有最后一个看得到末尾位置，概率 0.6 仍计为 0.6。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4a49d2e5ebad3013">窗口末尾的位置如何参与平均？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只统计能因果访问该位置的查询，先在同一组查询头间平均概率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个查询里只有最后一个看得到末尾位置，概率 0.6 仍计为 0.6。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-4a49d2e5ebad3013">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 为什么校准用最差输出误差？ 少数头的大误差会被平均值掩盖，分段路由限制每个目标只能从本段起始层选源。 两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b7fe3fb6efe976a3">为什么校准用最差输出误差？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>少数头的大误差会被平均值掩盖，分段路由限制每个目标只能从本段起始层选源。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-b7fe3fb6efe976a3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 上一步的缓存如何复用？ 按位置匹配保留交集，缺失位置从目标头自己的历史补齐。 从 [1, 2] 到 [3, 1] 时保留 1、补取 3，且把保留项放到新槽位。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ee30f6ef2259788f">上一步的缓存如何复用？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按位置匹配保留交集，缺失位置从目标头自己的历史补齐。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>从 [1, 2] 到 [3, 1] 时保留 1、补取 3，且把保留项放到新槽位。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-ee30f6ef2259788f">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:closed-book-thinking" data-paper-title="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes 基础模型 Author affiliations in fixed PDF 2026-12-17 阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 Review-only entry. 成本过高，不复现（审查 DONE）。未实现本地运行路径。  long context efficient reasoning 基础模型 推理压缩：权重、KV 缓存与服务带宽 What changes after the note-taking boundary? The document’s KV blocks are hidden and later reasoning reads the recorded notes instead of rereading the document. The protocol changes visibility and KV cost, not just reply length. 2026-12-21">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
 <span id="paper-foundation-models-closed-book-thinking-c0bc600d" class="ar-learning-paper-anchor"></span>

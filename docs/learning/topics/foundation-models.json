@@ -254,7 +254,8 @@
         "foundation-models:kv2-cache",
         "foundation-models:rebasis-compression",
         "foundation-models:closed-book-thinking",
-        "foundation-models:contention-aware-kv"
+        "foundation-models:contention-aware-kv",
+        "foundation-models:sourcekv"
       ]
     },
     {
@@ -348,7 +349,8 @@
         "foundation-models:seese3",
         "foundation-models:spanner",
         "foundation-models:inferential-distance",
-        "foundation-models:loo-ridge"
+        "foundation-models:loo-ridge",
+        "foundation-models:rank1-first"
       ]
     }
   ]

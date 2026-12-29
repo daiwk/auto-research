@@ -4,6 +4,11 @@
 
 ## 2026
 
+- 2026-12 · [A Few Advantage Signs Can Make or Break On-Policy Distillation](../2612.44503-opd-signs/README.md)（`opd-signs`）：学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。
+- 2026-12 · [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](../2612.44975-espot/README.md)（`espot`）：ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。
+- 2026-12 · [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](../2612.45238-dga/README.md)（`dga`）：扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。
+- 2026-12 · [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](../2612.42984-live-opd/README.md)（`live-opd`）：异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。
+- 2026-12 · [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](../2612.42394-kpop-combined/README.md)（`kpop-combined`）：相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。
 - 2026-12 · [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../2612.36722-cs-opd/README.md)（`cs-opd`）：负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。
 - 2026-12 · [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../2612.28864-apex-projection/README.md)（`apex-projection`）：APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。
 - 2026-12 · [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../2612.29403-curse-corpus/README.md)（`curse-corpus`）：A_hazard 只比较相同语料、位置和解题长度中的首错事件，从而隔离语料组成与位置等捷径。

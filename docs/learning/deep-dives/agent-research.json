@@ -167,6 +167,15 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "agent-research:solar-ma",
+          "position": "智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。",
+          "tradeoff": "本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -257,6 +266,14 @@
           "body": "ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。",
           "papers": [
             "agent-research:rolt-action",
+            "agent-research:react"
+          ]
+        },
+        {
+          "title": "ReAct 和 SOLAR-MA 如何决定下一次让模型介入的时机？一次文件读取失败时，哪些工作值得保留？",
+          "body": "ReAct 通常在工具返回后重新决策，适合每条观察都会改变意图的任务。SOLAR-MA 把依赖明确的步骤交给运行器，能保留已完成的兄弟分支。若拿到文件后才知道该提取哪个字段，应在读取后结束当前计划段。",
+          "papers": [
+            "agent-research:solar-ma",
             "agent-research:react"
           ]
         }
@@ -381,9 +398,19 @@
             "agent-research:rolt-action",
             "agent-research:react"
           ]
+        },
+        {
+          "id": "dec29-solar-ma",
+          "question": "ReAct 和 SOLAR-MA 如何决定下一次让模型介入的时机？一次文件读取失败时，哪些工作值得保留？",
+          "answer": "ReAct 通常在工具返回后重新决策，适合每条观察都会改变意图的任务。SOLAR-MA 把依赖明确的步骤交给运行器，能保留已完成的兄弟分支。若拿到文件后才知道该提取哪个字段，应在读取后结束当前计划段。",
+          "example": "配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。",
+          "papers": [
+            "agent-research:solar-ma",
+            "agent-research:react"
+          ]
         }
       ],
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "agent-research:drago",
         "agent-research:janus",
@@ -409,7 +436,8 @@
         "agent-research:leap-formal-math",
         "agent-research:timeout-cascades",
         "agent-research:kaer",
-        "agent-research:rolt-action"
+        "agent-research:rolt-action",
+        "agent-research:solar-ma"
       ],
       "updates": [
         {
@@ -554,6 +582,16 @@
           "summary": "ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。",
           "source_revisions": {
             "agent-research:rolt-action": "28462be1d525e974759fea74c8d1fcc5f36cf1af0ba8196d5ed4f8a306fc696b"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "agent-research:solar-ma"
+          ],
+          "summary": "ReAct 通常在工具返回后重新决策，适合每条观察都会改变意图的任务。SOLAR-MA 把依赖明确的步骤交给运行器，能保留已完成的兄弟分支。若拿到文件后才知道该提取哪个字段，应在读取后结束当前计划段。",
+          "source_revisions": {
+            "agent-research:solar-ma": "4195e0d6ae1282989974506dad32dd05df6b2fee72053d3145f80289e3eb08a6"
           }
         }
       ]
@@ -806,6 +844,15 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "agent-research:engram-sql",
+          "position": "SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。",
+          "tradeoff": "第 8 节说明部署依赖专有源代码、受限遥测和内部运行日志。表 2、3 涉及 21,150 项记忆、467 个计划模板和历史缺陷标签，公开汇总无法重建按时间回放的候选集、匹配器和核验证据。未找到作者公开实现。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -961,6 +1008,14 @@
           "papers": [
             "agent-research:vam-memory-selection",
             "agent-research:cache-engineering"
+          ]
+        },
+        {
+          "title": "MemGPT 可以把历史内容调回上下文，Engram 为什么还要核实这条记录适用于当前构建？",
+          "body": "MemGPT 管理有限上下文中的信息进出。Engram 关注取回后能否据此行动，要求检查版本、范围和当前证据。例如旧构建的测试通过记录仅对当时覆盖的范围有效，换构建后仍需检查。",
+          "papers": [
+            "agent-research:engram-sql",
+            "agent-research:memgpt"
           ]
         }
       ],
@@ -1164,9 +1219,19 @@
             "agent-research:vam-memory-selection",
             "agent-research:cache-engineering"
           ]
+        },
+        {
+          "id": "dec29-engram-sql",
+          "question": "MemGPT 可以把历史内容调回上下文，Engram 为什么还要核实这条记录适用于当前构建？",
+          "answer": "MemGPT 管理有限上下文中的信息进出。Engram 关注取回后能否据此行动，要求检查版本、范围和当前证据。例如旧构建的测试通过记录仅对当时覆盖的范围有效，换构建后仍需检查。",
+          "example": "表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。",
+          "papers": [
+            "agent-research:engram-sql",
+            "agent-research:memgpt"
+          ]
         }
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "agent-research:cache-engineering",
         "agent-research:tokenworth",
@@ -1239,7 +1304,8 @@
         "post-training:suffice",
         "agent-research:shared-memory-world",
         "agent-research:frame-cache-replay",
-        "agent-research:vam-memory-selection"
+        "agent-research:vam-memory-selection",
+        "agent-research:engram-sql"
       ],
       "updates": [
         {
@@ -1554,6 +1620,16 @@
           "summary": "Added From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents with its fixed source, mechanism/cost boundary and local review scope.",
           "source_revisions": {
             "agent-research:vam-memory-selection": "65a351496d0085abc5668b3189569a1508be0dfd749cf34e4d690fb1d4d774bb"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "agent-research:engram-sql"
+          ],
+          "summary": "MemGPT 管理有限上下文中的信息进出。Engram 关注取回后能否据此行动，要求检查版本、范围和当前证据。例如旧构建的测试通过记录仅对当时覆盖的范围有效，换构建后仍需检查。",
+          "source_revisions": {
+            "agent-research:engram-sql": "5b1c6c0f0d001dffaf7921415607d47d2209fe16c255ea7d641536cb1c7277d3"
           }
         }
       ]
@@ -4577,6 +4653,15 @@
           "sections": [
             "同主题比较与边界"
           ]
+        },
+        {
+          "paper": "agent-research:speedcua",
+          "position": "在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。",
+          "tradeoff": "本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -4668,6 +4753,14 @@
           "papers": [
             "agent-research:artrl-online",
             "agent-research:t1-terminal-rl"
+          ]
+        },
+        {
+          "title": "同一条轨迹有好坏不同的动作，GiGPO 和 SpeedCUA 分别怎样分配反馈？",
+          "body": "GiGPO 在轨迹组之外，还比较不同轨迹中到达相同锚点状态的动作。SpeedCUA 在当前阶段只更新一个角色，该角色的目标 token 共用所在轨迹的组内优势。按角色冻结能分开更新对象，仍无法指出轨迹中哪一步决定了成败。",
+          "papers": [
+            "agent-research:speedcua",
+            "agent-research:gigpo"
           ]
         }
       ],
@@ -4793,9 +4886,19 @@
             "agent-research:artrl-online",
             "agent-research:t1-terminal-rl"
           ]
+        },
+        {
+          "id": "dec29-speedcua",
+          "question": "同一条轨迹有好坏不同的动作，GiGPO 和 SpeedCUA 分别怎样分配反馈？",
+          "answer": "GiGPO 在轨迹组之外，还比较不同轨迹中到达相同锚点状态的动作。SpeedCUA 在当前阶段只更新一个角色，该角色的目标 token 共用所在轨迹的组内优势。按角色冻结能分开更新对象，仍无法指出轨迹中哪一步决定了成败。",
+          "example": "两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。",
+          "papers": [
+            "agent-research:speedcua",
+            "agent-research:gigpo"
+          ]
         }
       ],
-      "updated": "2026-12-18",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "agent-research:frontier-opd",
         "agent-research:asteroid",
@@ -4858,7 +4961,8 @@
         "agent-research:budgeted-submapl",
         "agent-research:oscp",
         "agent-research:in-context-continual-learning",
-        "agent-research:artrl-online"
+        "agent-research:artrl-online",
+        "agent-research:speedcua"
       ],
       "updates": [
         {
@@ -5089,6 +5193,16 @@
           "source_revisions": {
             "agent-research:artrl-online": "7541af05d1f81d015d5d80535b3adbab3696b040e5193727b2653da1031d52e5",
             "agent-research:t1-terminal-rl": "9601e5721f17d528aa4f1a5fda145c8406ebe0c90e4b964f76f2684f72f5d4fc"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "agent-research:speedcua"
+          ],
+          "summary": "GiGPO 在轨迹组之外，还比较不同轨迹中到达相同锚点状态的动作。SpeedCUA 在当前阶段只更新一个角色，该角色的目标 token 共用所在轨迹的组内优势。按角色冻结能分开更新对象，仍无法指出轨迹中哪一步决定了成败。",
+          "source_revisions": {
+            "agent-research:speedcua": "554c3ecb520d3fda3f13cb2df42295054ae64a1a3ac3fde4d7d947c5c472a652"
           }
         }
       ]

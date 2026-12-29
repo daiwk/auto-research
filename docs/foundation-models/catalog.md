@@ -10,6 +10,8 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| 推理与系统效率 | [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](2612.41879-rank1-first/README.md) | GIG Intelligence, Japan，2026-12-25 | 未发现官方代码 | `rank1-first`：仅低成本组件，完整实验不复现 |
+| 推理与系统效率 | [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](2612.41824-sourcekv/README.md) | Xiamen University，2026-12-25 | 未发现官方代码 | `sourcekv`：仅低成本组件，完整实验不复现 |
 | 网络架构 | [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](2612.38977-calibflow/README.md) | Ant Group，2026-12-23 | [原作者入口](https://github.com/inclusionAI/Uni-merge)；Verified author repository | `calibflow`：仅低成本组件，完整实验不复现 |
 | 推理与系统效率 | [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](2612.39656-loo-ridge/README.md) | University of Colorado Denver，2026-12-23 | 未发现官方代码 | `loo-ridge`：仅低成本组件，完整实验不复现 |
 | 推理与系统效率 | [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](2612.33079-inferential-distance/README.md) | Bar-Ilan University，2026-12-20 | [原作者入口](https://github.com/ohadrozen/inferential-distance)；Verified author repository | `inferential-distance`：仅低成本组件，完整实验不复现 |

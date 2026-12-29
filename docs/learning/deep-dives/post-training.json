@@ -634,7 +634,7 @@
     "policy-optimization": {
       "title": "同一个GRPO名字之外：优势尺度、裁剪单位与训推失配",
       "thesis": "GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。",
-      "updated": "2026-12-21",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "post-training:rcea",
         "post-training:rlid",
@@ -713,7 +713,10 @@
         "post-training:cfa-anchors",
         "post-training:selective-rl-transfer",
         "post-training:apex-projection",
-        "post-training:curse-corpus"
+        "post-training:curse-corpus",
+        "post-training:dga",
+        "post-training:espot",
+        "post-training:kpop-combined"
       ],
       "axes": [
         "优势尺度：组均值、组标准差、长度归一化",
@@ -1027,6 +1030,33 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "post-training:dga",
+          "position": "扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。",
+          "tradeoff": "本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "post-training:espot",
+          "position": "ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。",
+          "tradeoff": "CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "post-training:kpop-combined",
+          "position": "相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。",
+          "tradeoff": "CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。 本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -1231,6 +1261,30 @@
           "papers": [
             "post-training:curse-corpus",
             "post-training:rcea"
+          ]
+        },
+        {
+          "title": "如果同组所有回答奖励相同，DGA 和只用该奖励的 GRPO 还有学习信号吗？",
+          "body": "只有相同标量奖励时，GRPO 减去组均值后信号为零。DGA 的排序阶段也没有严格偏好对，但已学习的能量差仍能产生权重。验证器在平局时不裁掉这些差异，能量失准也会传入更新。",
+          "papers": [
+            "post-training:dga",
+            "post-training:grpo"
+          ]
+        },
+        {
+          "title": "GRPO 和 ESPOT 如何分别处理同一提示下的多种合理答案？",
+          "body": "GRPO 将给定奖励相对组内均值归一化。ESPOT 在此之前用其余生成和人类参考构造奖励，因此同一答案的优势随同组样本变化。在单一向量表示上匹配分布并不保证写作质量。",
+          "papers": [
+            "post-training:espot",
+            "post-training:grpo"
+          ]
+        },
+        {
+          "title": "IcePop 和 KPop 会怎样处理比例相同、绝对概率不同的两处偏差？",
+          "body": "固定比值窗口对两者给出相同决定。KPop 还看未采样事件的剩余概率，因而可能保留低概率位置而屏蔽高概率位置。二元判据无法约束剩余词表内部的重新分配。",
+          "papers": [
+            "post-training:kpop-combined",
+            "post-training:icepop"
           ]
         }
       ],
@@ -1496,6 +1550,36 @@
           "papers": [
             "post-training:curse-corpus",
             "post-training:rcea"
+          ]
+        },
+        {
+          "id": "dec29-dga",
+          "question": "如果同组所有回答奖励相同，DGA 和只用该奖励的 GRPO 还有学习信号吗？",
+          "answer": "只有相同标量奖励时，GRPO 减去组均值后信号为零。DGA 的排序阶段也没有严格偏好对，但已学习的能量差仍能产生权重。验证器在平局时不裁掉这些差异，能量失准也会传入更新。",
+          "example": "两个同分回答的能量不同，优势可异号。",
+          "papers": [
+            "post-training:dga",
+            "post-training:grpo"
+          ]
+        },
+        {
+          "id": "dec29-espot",
+          "question": "GRPO 和 ESPOT 如何分别处理同一提示下的多种合理答案？",
+          "answer": "GRPO 将给定奖励相对组内均值归一化。ESPOT 在此之前用其余生成和人类参考构造奖励，因此同一答案的优势随同组样本变化。在单一向量表示上匹配分布并不保证写作质量。",
+          "example": "用一条重复评论替换不同评论会降低同伴距离。",
+          "papers": [
+            "post-training:espot",
+            "post-training:grpo"
+          ]
+        },
+        {
+          "id": "dec29-kpop-combined",
+          "question": "IcePop 和 KPop 会怎样处理比例相同、绝对概率不同的两处偏差？",
+          "answer": "固定比值窗口对两者给出相同决定。KPop 还看未采样事件的剩余概率，因而可能保留低概率位置而屏蔽高概率位置。二元判据无法约束剩余词表内部的重新分配。",
+          "example": "0.001 到 0.004 与 0.1 到 0.4 的差异不同。",
+          "papers": [
+            "post-training:kpop-combined",
+            "post-training:icepop"
           ]
         }
       ],
@@ -1906,6 +1990,36 @@
           "summary": "Added Curse of Corpus: Do Models Reason Beyond Counting and Composition? with its fixed source, mechanism/cost boundary and local review scope.",
           "source_revisions": {
             "post-training:curse-corpus": "cbde6c4c57cddfffccab8aad78d2bf51ded9cdb95d63470c100a5d5595a3b0f5"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "post-training:dga"
+          ],
+          "summary": "只有相同标量奖励时，GRPO 减去组均值后信号为零。DGA 的排序阶段也没有严格偏好对，但已学习的能量差仍能产生权重。验证器在平局时不裁掉这些差异，能量失准也会传入更新。",
+          "source_revisions": {
+            "post-training:dga": "4926e749e77c0687fff6cabd4246972e22f983f1a7693bc95177ba992d59fd01"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "post-training:espot"
+          ],
+          "summary": "GRPO 将给定奖励相对组内均值归一化。ESPOT 在此之前用其余生成和人类参考构造奖励，因此同一答案的优势随同组样本变化。在单一向量表示上匹配分布并不保证写作质量。",
+          "source_revisions": {
+            "post-training:espot": "c197d1daa56d239667a52f96aa1a8dcbd1efc74b4f74b479e07123b74c021072"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "post-training:kpop-combined"
+          ],
+          "summary": "固定比值窗口对两者给出相同决定。KPop 还看未采样事件的剩余概率，因而可能保留低概率位置而屏蔽高概率位置。二元判据无法约束剩余词表内部的重新分配。",
+          "source_revisions": {
+            "post-training:kpop-combined": "dc334eae44ac511725b168a18466c3532412e74ae3e99a3ab1635720719b0a8b"
           }
         }
       ]
@@ -3463,7 +3577,7 @@
     "teacher-and-context": {
       "title": "教师更强仍可能教错：信息、兼容性与成功行为保护",
       "thesis": "教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。",
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "post-training:p2-mopd",
         "post-training:targeted-guidance",
@@ -3527,7 +3641,9 @@
         "post-training:react-opsd",
         "post-training:cox-opd",
         "post-training:flex-failure",
-        "post-training:cs-opd"
+        "post-training:cs-opd",
+        "post-training:opd-signs",
+        "post-training:live-opd"
       ],
       "axes": [
         "教师来源：同参数特权视图或独立领域专家",
@@ -3751,6 +3867,24 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "post-training:opd-signs",
+          "position": "学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。",
+          "tradeoff": "本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs ，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "post-training:live-opd",
+          "position": "异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。",
+          "tradeoff": "CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -3900,6 +4034,22 @@
           "papers": [
             "post-training:cs-opd",
             "post-training:mopd"
+          ]
+        },
+        {
+          "title": "当被测教师压低一个已采样 token 的概率时，Signs 和 CS-OPD 分别依据什么决定下一步更新？",
+          "body": "Signs 比较参考与被测教师各自相对学生的优势方向，在关键冲突位置控制符号或权重。CS-OPD 观察教师候选集合的概率缺口，通过集合概率的二元散度处理负反馈。两者需要的教师信息粒度不同。",
+          "papers": [
+            "post-training:opd-signs",
+            "post-training:cs-opd"
+          ]
+        },
+        {
+          "title": "LiveOPD 和 CS-OPD 都修改蒸馏信号，分别需要保留什么信息？",
+          "body": "LiveOPD 需要同一个已采样 token 的三个概率，解决基线滞后。CS-OPD 补充候选集合的概率质量，用于解释负反馈应该流向哪里。单个教师标量不足以重建集合。",
+          "papers": [
+            "post-training:live-opd",
+            "post-training:cs-opd"
           ]
         }
       ],
@@ -4104,6 +4254,26 @@
           "papers": [
             "post-training:cs-opd",
             "post-training:mopd"
+          ]
+        },
+        {
+          "id": "dec29-opd-signs",
+          "question": "当被测教师压低一个已采样 token 的概率时，Signs 和 CS-OPD 分别依据什么决定下一步更新？",
+          "answer": "Signs 比较参考与被测教师各自相对学生的优势方向，在关键冲突位置控制符号或权重。CS-OPD 观察教师候选集合的概率缺口，通过集合概率的二元散度处理负反馈。两者需要的教师信息粒度不同。",
+          "example": "关键冲突中两正一负，就从所有冲突中无放回抽两正一负。",
+          "papers": [
+            "post-training:opd-signs",
+            "post-training:cs-opd"
+          ]
+        },
+        {
+          "id": "dec29-live-opd",
+          "question": "LiveOPD 和 CS-OPD 都修改蒸馏信号，分别需要保留什么信息？",
+          "answer": "LiveOPD 需要同一个已采样 token 的三个概率，解决基线滞后。CS-OPD 补充候选集合的概率质量，用于解释负反馈应该流向哪里。单个教师标量不足以重建集合。",
+          "example": "同为 0.3 的目标概率可能对应完全不同的长尾。",
+          "papers": [
+            "post-training:live-opd",
+            "post-training:cs-opd"
           ]
         }
       ],
@@ -4392,6 +4562,26 @@
           "summary": "MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。",
           "source_revisions": {
             "post-training:cs-opd": "92229d8e328261d28332d1157b0d24276fc22c5eabee7f754bad60829b0b29e6"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "post-training:opd-signs"
+          ],
+          "summary": "Signs 比较参考与被测教师各自相对学生的优势方向，在关键冲突位置控制符号或权重。CS-OPD 观察教师候选集合的概率缺口，通过集合概率的二元散度处理负反馈。两者需要的教师信息粒度不同。",
+          "source_revisions": {
+            "post-training:opd-signs": "badd422f0691e39a17cdabe6d50c429c1173b9e920600049d7dd058d6f6685c5"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "post-training:live-opd"
+          ],
+          "summary": "LiveOPD 需要同一个已采样 token 的三个概率，解决基线滞后。CS-OPD 补充候选集合的概率质量，用于解释负反馈应该流向哪里。单个教师标量不足以重建集合。",
+          "source_revisions": {
+            "post-training:live-opd": "d50712d06ca90107ef33850b87b2bff6ebcda15d1483f01631bff02fe4eee27f"
           }
         }
       ]

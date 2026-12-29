@@ -7,7 +7,7 @@ hide:
 
 # 从CTR到满意度与uplift：先定义监督对象，再决定怎样共享
 
-[搜广推](../index.md) · 更新 2026-12-26 · 45 篇主题资料 / 15 篇重点对照
+[搜广推](../index.md) · 更新 2026-12-29 · 46 篇主题资料 / 16 篇重点对照
 
 ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。
 
@@ -40,6 +40,7 @@ ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享
 | [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../../recommendation-components/2612.04785-cure-coupled/README.md) · [原始来源](https://arxiv.org/abs/2612.04785v1)<br>章节：同主题比较与边界 | KL-MOPD 由初始学生与多教师 KL 确定蒸馏权重；CURE 从同一用户当前 rollout 的矩动态校准跨域。 | 同模型换用户会重新算 CURE 校准。 |
 | [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../../recommendation-components/2612.33820-ceos/README.md) · [原始来源](https://arxiv.org/abs/2612.33820v1)<br>章节：背景与主要改动、本地复现 | 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 | ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。 |
 | [Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling](../../../recommendation-components/2612.35836-etsy-mint/README.md) · [原始来源](https://arxiv.org/abs/2612.35836v1)<br>章节：背景与主要改动、本地复现 | §2–3 用近三个月是否与该类目交互区分活跃与新购物任务。点击、收藏、搜索、加购和购买各自建塔，使用候选类目、历史类目和时间间隔桶多头加权。训练只打开匹配的点击损失，收藏、加购、购买始终学习。推理时融合各任务分数。 | §4.1 Etsy 私有28天移动首页行为、商品与长期活动预训练嵌入、五塔各三头、多模型网格调参与线上流量复验均需内部资源，单机无法复现完整链路。 |
+| [Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter](../../../recommendation-components/2612.44087-burst-push/README.md) · [原始来源](https://arxiv.org/abs/2612.44087v1)<br>章节：背景与主要改动、本地复现 | 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 | 本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。 |
 
 </div>
 
@@ -116,6 +117,12 @@ ESMM 从全曝光预测点击和点击后转化的联合事件。CEOS 保留相�
 MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。
 
 对照来源：[etsy-mint](../../../recommendation-components/2612.35836-etsy-mint/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md)
+
+### CEOS 和推送留出实验都看到其他入口的反馈，为什么只有后一项能估计少发一条的影响？
+
+CEOS 在点击与未点击路径间分解下单概率，目标是利用更多观测标签。推送实验通过随机扣留获得反事实对照，仍需候选到达不受扣留影响的假设。相邻候选共享点击时，即使单条估计准确，也不能直接相加。
+
+对照来源：[burst-push](../../../recommendation-components/2612.44087-burst-push/README.md) · [ceos](../../../recommendation-components/2612.33820-ceos/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -251,9 +258,23 @@ MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失�
 
     对照来源：[etsy-mint](../../../recommendation-components/2612.35836-etsy-mint/README.md) · [mmoe](../../../reproductions/kdd2018-mmoe-mmoe/README.md)
 
+### CEOS 和推送留出实验都看到其他入口的反馈，为什么只有后一项能估计少发一条的影响？ {#cross-dec29-burst-push}
+
+??? note "展开答案与例子"
+
+    **答案：** CEOS 在点击与未点击路径间分解下单概率，目标是利用更多观测标签。推送实验通过随机扣留获得反事实对照，仍需候选到达不受扣留影响的假设。相邻候选共享点击时，即使单条估计准确，也不能直接相加。
+
+    **教学例子：** 只删甲或乙损失 2 和 1，合删可能损失 5。
+
+    对照来源：[burst-push](../../../recommendation-components/2612.44087-burst-push/README.md) · [ceos](../../../recommendation-components/2612.33820-ceos/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · CEOS 在点击与未点击路径间分解下单概率，目标是利用更多观测标签。推送实验通过随机扣留获得反事实对照，仍需候选到达不受扣留影响的假设。相邻候选共享点击时，即使单条估计准确，也不能直接相加。
+
+涉及：[burst-push](../../../recommendation-components/2612.44087-burst-push/README.md)
 
 **2026-12-26** · MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失参与学习。修改损失掩码并不会自动改变专家路由。
 
@@ -299,7 +320,7 @@ MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失�
 
 覆盖 35 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 45 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 46 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -348,6 +369,7 @@ MMoE 用门控混合共享专家，MINT 的类目标识决定哪个点击损失�
 - [CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users](../../../recommendation-components/2612.04785-cure-coupled/README.md)
 - [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../../recommendation-components/2612.33820-ceos/README.md)
 - [Improving Both Active and New Shopping Mission Engagement with Lightweight Interest Modeling](../../../recommendation-components/2612.35836-etsy-mint/README.md)
+- [Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter](../../../recommendation-components/2612.44087-burst-push/README.md)
 
 </details>
 

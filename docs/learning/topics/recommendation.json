@@ -411,7 +411,8 @@
         "recommendation:rolgal-cvr",
         "recommendation:cure-coupled",
         "recommendation:ceos",
-        "recommendation:etsy-mint"
+        "recommendation:etsy-mint",
+        "recommendation:burst-push"
       ]
     },
     {
@@ -476,7 +477,10 @@
         "recommendation:shopee-odt",
         "recommendation:cave-value",
         "recommendation:gcr-slate",
-        "recommendation:s2t-po"
+        "recommendation:s2t-po",
+        "recommendation:codia",
+        "recommendation:product-context",
+        "recommendation:sgbc"
       ]
     },
     {

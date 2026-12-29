@@ -69,9 +69,751 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">5778 个问题 · 1442 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">5834 个问题 · 1456 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 调整动作如何变成实际修正量？ 将动作乘以已分配机会的基础收费，再从该收费扣除修正量。 收费 20，动作为 0.1，修正量为 2，实际收费为 18。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-29f4f1bdb62475bb">调整动作如何变成实际修正量？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>将动作乘以已分配机会的基础收费，再从该收费扣除修正量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>收费 20，动作为 0.1，修正量为 2，实际收费为 18。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-29f4f1bdb62475bb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 为什么先对轨迹求均值再选策略？ 固定策略必须在事前确定，逐条轨迹挑赢家会用到未来信息。 两条轨迹上收益分别为 0、10 和 6、6 的两种策略，按均值选第二种。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-37dbb514d6982dbd">为什么先对轨迹求均值再选策略？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定策略必须在事前确定，逐条轨迹挑赢家会用到未来信息。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两条轨迹上收益分别为 0、10 和 6、6 的两种策略，按均值选第二种。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-37dbb514d6982dbd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 乐观响应是否允许牺牲跟随者的最优性？ 只能在跟随者同样最优的响应中比较领导者收益。 损失为 1、1、2，福利为 4、8、99，选择第二项。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7923e09e9898b9ea">乐观响应是否允许牺牲跟随者的最优性？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只能在跟随者同样最优的响应中比较领导者收益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>损失为 1、1、2，福利为 4、8、99，选择第二项。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-7923e09e9898b9ea">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 为什么每个广告主单独截断价值？ 一个广告主超出预算的价值不能抵消另一个广告主的缺口。 两者预算各为 5，累计价值为 8 和 2，福利为 7。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-sgbc-10f45b03" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8cd33f1329aae735">为什么每个广告主单独截断价值？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一个广告主超出预算的价值不能抵消另一个广告主的缺口。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两者预算各为 5，累计价值为 8 和 2，福利为 7。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-8cd33f1329aae735">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 排序 CCS 如何给四张图分配奖励？ 按名次从高到低依次给 1、0.75、0.5、0.25，再在同组标准化。 第三名的原始奖励为 0.5。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-57ecb9331acf3de1">排序 CCS 如何给四张图分配奖励？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按名次从高到低依次给 1、0.75、0.5、0.25，再在同组标准化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>第三名的原始奖励为 0.5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-57ecb9331acf3de1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 如何避免让实验期点击泄漏进生成上下文？ 在实验开始前截断历史日志，并让不同方法使用相同目标商品。 测试从第 15 天开始时，构造上下文只能使用此前数据。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f09d2e3d5c7270ae">如何避免让实验期点击泄漏进生成上下文？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在实验开始前截断历史日志，并让不同方法使用相同目标商品。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>测试从第 15 天开始时，构造上下文只能使用此前数据。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-f09d2e3d5c7270ae">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 表 5 的 7.49% 和 0.63 个百分点如何对应？ 绝对差值除以 CAIG 的 CTR 得出相对变化。 9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c66eac814141ed94">表 5 的 7.49% 和 0.63 个百分点如何对应？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>绝对差值除以 CAIG 的 CTR 得出相对变化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-c66eac814141ed94">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 为什么使用历史同屏商品？ 历史记录可以提前汇总，让生成阶段看到竞争环境。 周围商品都强调容量时，目标商品可以突出有证据支持的轻量设计。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-product-context-c1463a95" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-db83925a4f1ce629">为什么使用历史同屏商品？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>历史记录可以提前汇总，让生成阶段看到竞争环境。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>周围商品都强调容量时，目标商品可以突出有证据支持的轻量设计。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-db83925a4f1ce629">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 两种生成器如何共用排序反馈？ 先把同组名次转换成标准化优势，再分别作用于文字和去噪轨迹。 同一候选的优势为正时，两端都得到正向信号，裁剪比例分别计算。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-9a7bbfe37972137f">两种生成器如何共用排序反馈？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先把同组名次转换成标准化优势，再分别作用于文字和去噪轨迹。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一候选的优势为正时，两端都得到正向信号，裁剪比例分别计算。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-9a7bbfe37972137f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 只更新规划器能验证联合训练吗？ 需要核查渲染策略也接收同一候选的优势，并保留规划条件的梯度路径。 只训练自回归端的消融 CTR 为 1.266%，完整模型为 1.441%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-355a1fdc32023891">只更新规划器能验证联合训练吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>需要核查渲染策略也接收同一候选的优势，并保留规划条件的梯度路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只训练自回归端的消融 CTR 为 1.266%，完整模型为 1.441%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-355a1fdc32023891">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 图 4b 的相对提升使用哪条基线？ 图右轴以去掉 MGRPO 的 CoDiA 为零点。 1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-273a313787cd17d3">图 4b 的相对提升使用哪条基线？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>图右轴以去掉 MGRPO 的 CoDiA 为零点。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-273a313787cd17d3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 为什么要同时评价标题和图片？ 单独表现好的两项组合后可能重复或互相矛盾。 标题已强调续航，图片可以展示经过核实的便携特性。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/slates-business-value/">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-codia-674becc7" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-113fb59dda2fc3af">为什么要同时评价标题和图片？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>单独表现好的两项组合后可能重复或互相矛盾。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>标题已强调续航，图片可以展示经过核实的便携特性。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-113fb59dda2fc3af">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 两条同时删减的交互项为何带平方？ 只有两条原本都未被随机扣留时，额外联合删减才起效。 留出概率 0.2 时两条都保留的概率为 0.64。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-dffeade6c0133c0a">两条同时删减的交互项为何带平方？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只有两条原本都未被随机扣留时，额外联合删减才起效。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>留出概率 0.2 时两条都保留的概率为 0.64。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-dffeade6c0133c0a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 部分删减一格时怎样处理格内相邻对？ 在独立抽样约定下乘两次格内抽取率。 删一半时同格相邻对有四分之一同时选中。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6f9c87cfd8f91d8d">部分删减一格时怎样处理格内相邻对？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在独立抽样约定下乘两次格内抽取率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>删一半时同格相邻对有四分之一同时选中。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-6f9c87cfd8f91d8d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 跨条点击能像跨入口订单那样直接作为增量吗？ 观察到点击去向不能确定另一条被扣留时的总量，需随机对照。 只删甲或乙损失 2 和 1，合删可能损失 5。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-2a91de5b8d6a2fd0">跨条点击能像跨入口订单那样直接作为增量吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>观察到点击去向不能确定另一条被扣留时的总量，需随机对照。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只删甲或乙损失 2 和 1，合删可能损失 5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-2a91de5b8d6a2fd0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 为什么不用下一条到达时间决定现在是否发？ 决策时下一条可能还没产生。 相隔十秒的两条推送中，第二条能看到第一条。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/recommendation/feedback-multitask-causality/">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-burst-push-d5ec4648" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-92edc1b198ad9332">为什么不用下一条到达时间决定现在是否发？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>决策时下一条可能还没产生。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>相隔十秒的两条推送中，第二条能看到第一条。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-92edc1b198ad9332">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 关键位置是逐条回答选择的吗？ 整批有效 token 一起排序，忽略填充。本地对非整数个数向下取整，同分时按原顺序取。 十个有效位置选前 20%，两个都可能来自第一条回答。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-804b237855f7352e">关键位置是逐条回答选择的吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>整批有效 token 一起排序，忽略填充。本地对非整数个数向下取整，同分时按原顺序取。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>十个有效位置选前 20%，两个都可能来自第一条回答。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-804b237855f7352e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 屏蔽后梯度怎样归一化？ 权重与计算图分离，屏蔽位置贡献零损失，分母仍为全部有效 token 数量。 四个有效位置中屏蔽一个，剩余三项损失之和仍除以四。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f91c4f49e9147088">屏蔽后梯度怎样归一化？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>权重与计算图分离，屏蔽位置贡献零损失，分母仍为全部有效 token 数量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四个有效位置中屏蔽一个，剩余三项损失之和仍除以四。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-f91c4f49e9147088">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 随机屏蔽为何还要匹配正负数量？ 控制促进与抑制更新的数量，便于区分选中位置和更新方向构成的影响。 关键冲突中两正一负，就从所有冲突中无放回抽两正一负。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-923aa02f353cbd34">随机屏蔽为何还要匹配正负数量？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>控制促进与抑制更新的数量，便于区分选中位置和更新方向构成的影响。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>关键冲突中两正一负，就从所有冲突中无放回抽两正一负。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-923aa02f353cbd34">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:opd-signs" data-paper-title="A Few Advantage Signs Can Make or Break On-Policy Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="A Few Advantage Signs Can Make or Break On-Policy Distillation LLM 后训练 Nanjing University 2026-12-28 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 成本过高，不复现（审查 DONE）。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。  on-policy distillation advantage signs critical positions sign mismatch sampled-token OPD LLM 后训练 教师与纠错：额外信息何时能帮到学生 优势为负会怎样影响采样 token？ 教师给该 token 的概率低于学生，负权重会在该位置抑制它。 学生对数概率为 −2，教师为 −3，原始优势为 −1。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-opd-signs-d5a1109c" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-a3039cc709b6eddc">优势为负会怎样影响采样 token？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aopd-signs">A Few Advantage Signs Can Make or Break On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Nanjing University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>教师给该 token 的概率低于学生，负权重会在该位置抑制它。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>学生对数概率为 −2，教师为 −3，原始优势为 −1。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44503v1">原论文</a> · <a href="../../post-training/2612.44503-opd-signs/">实现解读</a> · <a href="#qa-a3039cc709b6eddc">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 为何留一平均除以 G−1？ 排除自身的零距离，避免系统性缩小距离。 两条生成之间距离为 2 时，各自的同伴均距都是 2。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-8a6a87253f2309ff">为何留一平均除以 G−1？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>排除自身的零距离，避免系统性缩小距离。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两条生成之间距离为 2 时，各自的同伴均距都是 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-8a6a87253f2309ff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 某评分档仅生成一次怎么办？ 这个回答跳过文本标准化，保留评分贡献。 三个回答中只有一个低分，低分项没有同档同伴。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-31e771d4383e250e">某评分档仅生成一次怎么办？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这个回答跳过文本标准化，保留评分贡献。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个回答中只有一个低分，低分项没有同档同伴。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-31e771d4383e250e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 同一个回答的原始能量优势为何会改变？ 它的同伴距离进入奖励，之后才做 GRPO 标准化。 用一条重复评论替换不同评论会降低同伴距离。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-28ce24542c4608ef">同一个回答的原始能量优势为何会改变？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它的同伴距离进入奖励，之后才做 GRPO 标准化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用一条重复评论替换不同评论会降低同伴距离。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-28ce24542c4608ef">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 只有评分的记录是否有用？ 它仍改变评分频率。 新增一条五星评分不会增加文本向量。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-espot-88cb5324" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3f9b55f278524ac3">只有评分的记录是否有用？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它仍改变评分频率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>新增一条五星评分不会增加文本向量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-3f9b55f278524ac3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 精确 Gibbs 权重如何中心化？ 每项概率乘组大小再减一。 两项概率为 0.75 和 0.25 时得到正负 0.5。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1f551ac9c5cbd944">精确 Gibbs 权重如何中心化？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每项概率乘组大小再减一。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两项概率为 0.75 和 0.25 时得到正负 0.5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-1f551ac9c5cbd944">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 负权样本用哪个界？ 两个负界各占一半，之后乘权重。 负界为 4 和 2，权重 −1 时贡献 −3。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-273a3198084c8c4d">负权样本用哪个界？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两个负界各占一半，之后乘权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>负界为 4 和 2，权重 −1 时贡献 −3。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-273a3198084c8c4d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 验证器平局会使能量项失效吗？ 此时没有偏好对，但已有能量仍可区分样本。 两个同分回答的能量不同，优势可异号。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-62804a014b4027b2">验证器平局会使能量项失效吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>此时没有偏好对，但已有能量仍可区分样本。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个同分回答的能量不同，优势可异号。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-62804a014b4027b2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 高奖励对应高能量吗？ 偏好模型希望高奖励对应更低能量。 优胜者能量下降会降低成对损失。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-dga-852f7289" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5c538bac5518bd09">高奖励对应高能量吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>偏好模型希望高奖励对应更低能量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>优胜者能量下降会降低成对损失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-5c538bac5518bd09">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 何时抵消额外排斥项？ 精确重要性加权下 α 为 1 时系数为零。 α 为 1.25 时系数变为 −0.25。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-53f76166e22e71ca">何时抵消额外排斥项？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>精确重要性加权下 α 为 1 时系数为零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>α 为 1.25 时系数变为 −0.25。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-53f76166e22e71ca">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 怎样避免截断比溢出？ 先在对数域截断再取指数。 对数差为 1000 仍可得到权重 2。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-cf3a057d8afcb675">怎样避免截断比溢出？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先在对数域截断再取指数。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>对数差为 1000 仍可得到权重 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-cf3a057d8afcb675">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 教师只返回一个标量能做哪些更新？ 可以修正当前 token 的基线，无法分解各备选的缺口。 同为 0.3 的目标概率可能对应完全不同的长尾。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-5030a49a26061800">教师只返回一个标量能做哪些更新？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>可以修正当前 token 的基线，无法分解各备选的缺口。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同为 0.3 的目标概率可能对应完全不同的长尾。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-5030a49a26061800">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:live-opd" data-paper-title="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/teacher-and-context" data-search="LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation LLM 后训练 RadixArk 2026-12-26 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。  asynchronous distillation importance weighting LLM 后训练 教师与纠错：额外信息何时能帮到学生 采样概率应在哪一刻记录？ 在抽取该 token 时记录。 更新后回算会抹掉真实滞后。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/teacher-and-context/">LLM 后训练 / 教师与纠错：额外信息何时能帮到学生</a></p>
+<span id="paper-post-training-live-opd-7042f071" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-7e3f811db97406ab">采样概率应在哪一刻记录？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Alive-opd">LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · RadixArk</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在抽取该 token 时记录。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>更新后回算会抹掉真实滞后。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42984v1">原论文</a> · <a href="../../post-training/2612.42984-live-opd/">实现解读</a> · <a href="#qa-7e3f811db97406ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 双向约束能否只比较平均散度？ 任一方向超阈值就必须拒绝。 两个方向为 0.1 和 0.3，阈值 0.2 时应屏蔽。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b5e6ee80e78c47e2">双向约束能否只比较平均散度？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>任一方向超阈值就必须拒绝。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个方向为 0.1 和 0.3，阈值 0.2 时应屏蔽。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-b5e6ee80e78c47e2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 概率接近一时怎样保留补集？ 用负的 expm1 计算剩余质量。 对数概率为 −1e−17，直接相减可能变成零。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-362a7b73c9da0622">概率接近一时怎样保留补集？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用负的 expm1 计算剩余质量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>对数概率为 −1e−17，直接相减可能变成零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-362a7b73c9da0622">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 相同的四倍比值总是等价吗？ 比值窗口等价，二元散度会考虑事件概率。 0.001 到 0.004 与 0.1 到 0.4 的差异不同。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-40265d3eeee9d3af">相同的四倍比值总是等价吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>比值窗口等价，二元散度会考虑事件概率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>0.001 到 0.004 与 0.1 到 0.4 的差异不同。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-40265d3eeee9d3af">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 为什么分开旧训练与当前训练概率？ 前者隔离引擎差异，后者包含学习更新。 更新前就能固定掩码。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/post-training/policy-optimization/">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-kpop-combined-61212820" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3523b01ba7038cd8">为什么分开旧训练与当前训练概率？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前者隔离引擎差异，后者包含学习更新。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>更新前就能固定掩码。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-3523b01ba7038cd8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 窗口末尾的位置如何参与平均？ 只统计能因果访问该位置的查询，先在同一组查询头间平均概率。 三个查询里只有最后一个看得到末尾位置，概率 0.6 仍计为 0.6。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-4a49d2e5ebad3013">窗口末尾的位置如何参与平均？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只统计能因果访问该位置的查询，先在同一组查询头间平均概率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个查询里只有最后一个看得到末尾位置，概率 0.6 仍计为 0.6。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-4a49d2e5ebad3013">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 上一步的缓存如何复用？ 按位置匹配保留交集，缺失位置从目标头自己的历史补齐。 从 [1, 2] 到 [3, 1] 时保留 1、补取 3，且把保留项放到新槽位。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-ee30f6ef2259788f">上一步的缓存如何复用？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按位置匹配保留交集，缺失位置从目标头自己的历史补齐。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>从 [1, 2] 到 [3, 1] 时保留 1、补取 3，且把保留项放到新槽位。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-ee30f6ef2259788f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 为什么校准用最差输出误差？ 少数头的大误差会被平均值掩盖，分段路由限制每个目标只能从本段起始层选源。 两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-b7fe3fb6efe976a3">为什么校准用最差输出误差？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>少数头的大误差会被平均值掩盖，分段路由限制每个目标只能从本段起始层选源。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-b7fe3fb6efe976a3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:sourcekv" data-paper-title="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/compression-and-cache" data-search="SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing 基础模型 Xiamen University 2026-12-25 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 成本过高，不复现（审查 DONE）。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。  SourceKV KV retrieval head-level index sharing minimax dynamic programming GQA 基础模型 推理压缩：权重、KV 缓存与服务带宽 同一个位置为什么能给两个头带来不同输出？ 两个头只共享位置编号，各自的键、值和查询仍可不同。 两个头都选位置 4，若各自的值为 2 和 9，单位置注意力就分别输出 2 和 9。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/compression-and-cache/">基础模型 / 推理压缩：权重、KV 缓存与服务带宽</a></p>
+<span id="paper-foundation-models-sourcekv-f14e647f" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-9091257482cde8a4">同一个位置为什么能给两个头带来不同输出？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Asourcekv">SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Xiamen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两个头只共享位置编号，各自的键、值和查询仍可不同。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个头都选位置 4，若各自的值为 2 和 9，单位置注意力就分别输出 2 和 9。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41824v1">原论文</a> · <a href="../../foundation-models/2612.41824-sourcekv/">实现解读</a> · <a href="#qa-9091257482cde8a4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 前两名分差何时会低估与负例的距离？ 当前两名都相关时，第二名也属于正例。 两篇相关文档得分 0.9、0.89，最高负例 0.5。前两名仅差 0.01，相关性间隔为 0.4。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-374474b8f0567a4d">前两名分差何时会低估与负例的距离？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>当前两名都相关时，第二名也属于正例。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两篇相关文档得分 0.9、0.89，最高负例 0.5。前两名仅差 0.01，相关性间隔为 0.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-374474b8f0567a4d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 局部竞争实验怎样处理并列？ 指定目标必须严格胜出，并列也算阻挡目标的对手。 四名对手里一名与目标并列，三名更弱。无放回抽两名，目标获胜概率为 3 除以 6。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-06c98ad2deb8d075">局部竞争实验怎样处理并列？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>指定目标必须严格胜出，并列也算阻挡目标的对手。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四名对手里一名与目标并列，三名更弱。无放回抽两名，目标获胜概率为 3 除以 6。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-06c98ad2deb8d075">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 评估翻转时为何固定原始成功组？ 将压缩前已经失败的查询算进来会混淆新增损失。 全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-73590883df4924b3">评估翻转时为何固定原始成功组？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>将压缩前已经失败的查询算进来会混淆新增损失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-73590883df4924b3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 首位命中下降为什么不一定有同样的候选损失？ 前 k 命中只要求其中存在一个相关文档。 唯一相关文档从第 1 跌到第 6，前十仍命中。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/foundation-models/evaluation-and-evidence/">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-rank1-first-a0911ccb" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-331f13384bad4d87">首位命中下降为什么不一定有同样的候选损失？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前 k 命中只要求其中存在一个相关文档。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>唯一相关文档从第 1 跌到第 6，前十仍命中。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-331f13384bad4d87">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 同一任务两条轨迹均得半分，步数不同会怎样？ 先按步数加权，再减去同组有效奖励均值，不除以标准差。 λ=1、上限两步时，一步和两步的奖励分别为 0.75 和 0.5，优势为 0.125 和 −0.125。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-f457bf2c0cf79711">同一任务两条轨迹均得半分，步数不同会怎样？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先按步数加权，再减去同组有效奖励均值，不除以标准差。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>λ=1、上限两步时，一步和两步的奖励分别为 0.75 和 0.5，优势为 0.125 和 −0.125。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-f457bf2c0cf79711">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 为什么切换角色后重新采样？ 执行者更新要面对刚训练过的监督者。复用旧轨迹会沿用旧搭档产生的观察。 单测记录每批的两组概率，检查监督阶段执行者保持不变，执行阶段沿用更新后的监督者。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-269f983ba4044043">为什么切换角色后重新采样？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>执行者更新要面对刚训练过的监督者。复用旧轨迹会沿用旧搭档产生的观察。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>单测记录每批的两组概率，检查监督阶段执行者保持不变，执行阶段沿用更新后的监督者。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-269f983ba4044043">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 步数减少就能推断真实耗时下降吗？ 监督者接管、模型延迟和并行执行都会改变耗时，必须单独测量。 两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-0810da75841b63d7">步数减少就能推断真实耗时下降吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>监督者接管、模型延迟和并行执行都会改变耗时，必须单独测量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-0810da75841b63d7">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:speedcua" data-paper-title="Real-Time Computer Use Agents with Asymmetric Self-Play" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/agent-policy-learning" data-search="Real-Time Computer Use Agents with Asymmetric Self-Play Agent Massachusetts Institute of Technology 2026-12-25 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。  SpeedCUA asymmetric self-play group-relative advantage clipped PPO computer use Agent 交互策略学习：把轨迹反馈变成更新 快速结束但完全失败会得到步数奖励吗？ 步数系数乘在任务分数上，零分仍为零。 只用一步就放弃、没有完成任何条件的轨迹得零分。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/agent-policy-learning/">Agent / 交互策略学习：把轨迹反馈变成更新</a></p>
+<span id="paper-agent-research-speedcua-292669dc" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8652e7e0918c1117">快速结束但完全失败会得到步数奖励吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aspeedcua">Real-Time Computer Use Agents with Asymmetric Self-Play</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Massachusetts Institute of Technology</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>步数系数乘在任务分数上，零分仍为零。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只用一步就放弃、没有完成任何条件的轨迹得零分。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41976v1">原论文</a> · <a href="../../agent-research/2612.41976-speedcua/">实现解读</a> · <a href="#qa-8652e7e0918c1117">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 为什么合并后的单父节点也可能禁止修改？ 它可能通过合并节点接收其他分支的输入。判断时要沿整条路径检查共享边界。 A 和 B 合并为 C，D 只依赖 C。修复 A 时仍不能改 D。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-048bbf9ed0933433">为什么合并后的单父节点也可能禁止修改？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它可能通过合并节点接收其他分支的输入。判断时要沿整条路径检查共享边界。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>A 和 B 合并为 C，D 只依赖 C。修复 A 时仍不能改 D。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-048bbf9ed0933433">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 怎样验证一次修复没有重复执行整个图？ 记录各节点尝试次数和版本号，并检查合并结果。 若左支超时两次后成功，修复右支后左支仍应只有三次尝试，计划版本从 1 升为 2。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-9a9410439a321fa4">怎样验证一次修复没有重复执行整个图？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>记录各节点尝试次数和版本号，并检查合并结果。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若左支超时两次后成功，修复右支后左支仍应只有三次尝试，计划版本从 1 升为 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-9a9410439a321fa4">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 为什么只比较共同完成的 43 题？ 搜索配额使基线缺少 10 个结果。使用同一批任务才能计算配对差异。 配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-fea1d7fc21bb3479">为什么只比较共同完成的 43 题？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>搜索配额使基线缺少 10 个结果。使用同一批任务才能计算配对差异。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-fea1d7fc21bb3479">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:solar-ma" data-paper-title="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/planning-and-search" data-search="SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair Agent The Hong Kong University of Science and Technology (Guangzhou), DCAI 2026-12-25 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 成本过高，不复现（审查 DONE）。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。  SOLAR-MA automated ReAct plan DAG bounded branch repair merge barrier Agent 规划与搜索：下一步该做什么 什么是语义决策点？ 只有理解新观察才能选择下一步时，运行器把控制权交给模型。 已知表格字段时可直接取值，字段含义有歧义时需要判断。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/planning-and-search/">Agent / 规划与搜索：下一步该做什么</a></p>
+<span id="paper-agent-research-solar-ma-80216d9a" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-d70c3ac35083c3ab">什么是语义决策点？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Asolar-ma">SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · The Hong Kong University of Science and Technology (Guangzhou), DCAI</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只有理解新观察才能选择下一步时，运行器把控制权交给模型。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>已知表格字段时可直接取值，字段含义有歧义时需要判断。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41797v1">原论文</a> · <a href="../../agent-research/2612.41797-solar-ma/">实现解读</a> · <a href="#qa-d70c3ac35083c3ab">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 何时停用曾经有效的计划模板？ 适配失败至少两次，且失败次数多于验证成功次数时停用。 两次失败和两次成功仍保留，第三次失败后停用。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b08c5d700828b395">何时停用曾经有效的计划模板？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>适配失败至少两次，且失败次数多于验证成功次数时停用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两次失败和两次成功仍保留，第三次失败后停用。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-b08c5d700828b395">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 如何避免把毛节省当成净节省？ 从估计避免的工作中扣除发起调用、读取结果和后续上下文携带等开销。 假设实际用量 100，记忆开销 8，避免工作 12，则净省 4，基准成本 104，净比例约 3.85%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-33c19a6dc05a7377">如何避免把毛节省当成净节省？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>从估计避免的工作中扣除发起调用、读取结果和后续上下文携带等开销。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>假设实际用量 100，记忆开销 8，避免工作 12，则净省 4，基准成本 104，净比例约 3.85%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-33c19a6dc05a7377">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 共享记忆的准确提示率和复核负担能一起改善吗？ 要同时统计找对的重复项和被送审的独立项。 表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-38c0bfdd28d5d714">共享记忆的准确提示率和复核负担能一起改善吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>要同时统计找对的重复项和被送审的独立项。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-38c0bfdd28d5d714">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 一次检索命中就能记作节省吗？ 要有证据表明这次命中改变了工作过程。 若智能体先独立找到缺陷，记忆随后才给出同一条目，该次提示计零收益。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="../paths/agent-research/memory-and-skills/">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-engram-sql-df1e55e3" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fbfbcb70a38d93fd">一次检索命中就能记作节省吗？</h2>
+<p class="ar-learning-paper"><a href="../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>要有证据表明这次命中改变了工作过程。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若智能体先独立找到缺陷，记忆随后才给出同一条目，该次提示计零收益。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-fbfbcb70a38d93fd">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:scalpel-edit" data-paper-title="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/research-serving-loop" data-search="The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search 搜广推与 LLM 应用 Tencent Yuanbao Team 2026-12-24 垂直搜索需要扩大同一查询下高低等级文档的分差，还要限制通用查询的相对分数变化。冻结末端特征后，独立打分头的变化可以直接用线性方程求解。 成本过高，不复现（审查 DONE）。未执行末层 FFN、注意力编辑或权重导出。fit_head_edit 只解 Vertical 1 的独立头增量，用两个目标对和七条参考记录检查保护项及查询内平移不变性。未执行末层 FFN、注意力编辑或权重导出。  ranking weight editing 搜广推 自动研究与高效上线 已经达到目标间隔的文档对为什么仍要保留在独立打分头的拟合矩阵中？ 这类文档对的目标改变量为零，但特征差仍约束更新方向。多个文档对共享同一组打分权重，保留零目标行可以惩罚编辑其他文档对时对现有分差造成的扰动。 某对所需间隔为 1，原分差为 1.6。若一次编辑又把分差推高 0.5，这一行在加权前产生 0.25 的平方误差。删掉它就失去了这项约束。 2026-12-26">
 <p class="ar-learning-card__domain"><a href="../paths/recommendation/research-serving-loop/">搜广推 / 自动研究与高效上线</a></p>
 <p class="ar-learning-level">核心机制</p>

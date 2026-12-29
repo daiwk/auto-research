@@ -1,0 +1,17 @@
+{
+  "image": "paper-figure-01.png",
+  "source_url": "https://arxiv.org/pdf/2612.44931v1#page=3",
+  "source_pdf_sha256": "9c46194de6f21a218ed256c90b8e48ce0cfe2d352cac5caf7b536ef430e313d8",
+  "asset_sha256": "64bb5005cfc615d52d60285c9b27e34e66e7dded381c0a9e19d35624fbadfcb5",
+  "image_sha256": "64bb5005cfc615d52d60285c9b27e34e66e7dded381c0a9e19d35624fbadfcb5",
+  "page": 3,
+  "figure": "Figure 2",
+  "clip_points": [
+    51,
+    46,
+    562,
+    293
+  ],
+  "scale": 3,
+  "copyright": "Original figure by the paper authors"
+}

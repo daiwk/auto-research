@@ -7,7 +7,7 @@ hide:
 
 # 策略优化：谁在采样，谁在被更新
 
-[LLM 后训练](index.md) / 312 个问题 · 78 篇论文
+[LLM 后训练](index.md) / 324 个问题 · 81 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,168 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">312 个问题 · 78 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">324 个问题 · 81 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 高奖励对应高能量吗？ 偏好模型希望高奖励对应更低能量。 优胜者能量下降会降低成对损失。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-dga-852f7289" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-5c538bac5518bd09">高奖励对应高能量吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>偏好模型希望高奖励对应更低能量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>优胜者能量下降会降低成对损失。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-5c538bac5518bd09">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 精确 Gibbs 权重如何中心化？ 每项概率乘组大小再减一。 两项概率为 0.75 和 0.25 时得到正负 0.5。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-1f551ac9c5cbd944">精确 Gibbs 权重如何中心化？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>每项概率乘组大小再减一。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两项概率为 0.75 和 0.25 时得到正负 0.5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-1f551ac9c5cbd944">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 验证器平局会使能量项失效吗？ 此时没有偏好对，但已有能量仍可区分样本。 两个同分回答的能量不同，优势可异号。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-62804a014b4027b2">验证器平局会使能量项失效吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>此时没有偏好对，但已有能量仍可区分样本。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个同分回答的能量不同，优势可异号。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-62804a014b4027b2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:dga" data-paper-title="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment LLM 后训练 Sun Yat-sen University 2026-12-28 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。  diffusion language models energy ranking Gibbs weights LLM 后训练 策略优化：谁在采样，谁在被更新 负权样本用哪个界？ 两个负界各占一半，之后乘权重。 负界为 4 和 2，权重 −1 时贡献 −3。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-273a3198084c8c4d">负权样本用哪个界？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Adga">Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>两个负界各占一半，之后乘权重。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>负界为 4 和 2，权重 −1 时贡献 −3。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.45238v1">原论文</a> · <a href="../../../../post-training/2612.45238-dga/">实现解读</a> · <a href="#qa-273a3198084c8c4d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 只有评分的记录是否有用？ 它仍改变评分频率。 新增一条五星评分不会增加文本向量。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-espot-88cb5324" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3f9b55f278524ac3">只有评分的记录是否有用？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它仍改变评分频率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>新增一条五星评分不会增加文本向量。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-3f9b55f278524ac3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 为何留一平均除以 G−1？ 排除自身的零距离，避免系统性缩小距离。 两条生成之间距离为 2 时，各自的同伴均距都是 2。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-8a6a87253f2309ff">为何留一平均除以 G−1？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>排除自身的零距离，避免系统性缩小距离。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两条生成之间距离为 2 时，各自的同伴均距都是 2。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-8a6a87253f2309ff">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 同一个回答的原始能量优势为何会改变？ 它的同伴距离进入奖励，之后才做 GRPO 标准化。 用一条重复评论替换不同评论会降低同伴距离。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-28ce24542c4608ef">同一个回答的原始能量优势为何会改变？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>它的同伴距离进入奖励，之后才做 GRPO 标准化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>用一条重复评论替换不同评论会降低同伴距离。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-28ce24542c4608ef">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:espot" data-paper-title="Aligning LLMs with Human Response Distributions via Energy Score Post-Training" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Aligning LLMs with Human Response Distributions via Energy Score Post-Training LLM 后训练 Columbia University 2026-12-28 ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。  energy score distributional alignment GRPO LLM 后训练 策略优化：谁在采样，谁在被更新 某评分档仅生成一次怎么办？ 这个回答跳过文本标准化，保留评分贡献。 三个回答中只有一个低分，低分项没有同档同伴。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-31e771d4383e250e">某评分档仅生成一次怎么办？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Aespot">Aligning LLMs with Human Response Distributions via Energy Score Post-Training</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Columbia University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>这个回答跳过文本标准化，保留评分贡献。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>三个回答中只有一个低分，低分项没有同档同伴。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44975v1">原论文</a> · <a href="../../../../post-training/2612.44975-espot/">实现解读</a> · <a href="#qa-31e771d4383e250e">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 为什么分开旧训练与当前训练概率？ 前者隔离引擎差异，后者包含学习更新。 更新前就能固定掩码。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<span id="paper-post-training-kpop-combined-61212820" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-3523b01ba7038cd8">为什么分开旧训练与当前训练概率？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前者隔离引擎差异，后者包含学习更新。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>更新前就能固定掩码。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-3523b01ba7038cd8">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="mechanism" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 双向约束能否只比较平均散度？ 任一方向超阈值就必须拒绝。 两个方向为 0.1 和 0.3，阈值 0.2 时应屏蔽。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b5e6ee80e78c47e2">双向约束能否只比较平均散度？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>任一方向超阈值就必须拒绝。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两个方向为 0.1 和 0.3，阈值 0.2 时应屏蔽。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-b5e6ee80e78c47e2">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="comparison" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 相同的四倍比值总是等价吗？ 比值窗口等价，二元散度会考虑事件概率。 0.001 到 0.004 与 0.1 到 0.4 的差异不同。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-40265d3eeee9d3af">相同的四倍比值总是等价吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>比值窗口等价，二元散度会考虑事件概率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>0.001 到 0.004 与 0.1 到 0.4 的差异不同。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-40265d3eeee9d3af">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:kpop-combined" data-paper-title="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models" data-learning-pending="false" data-level="implementation" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models LLM 后训练 Ant Group 2026-12-25 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。  binary KL RLVR off-policy correction LLM 后训练 策略优化：谁在采样，谁在被更新 概率接近一时怎样保留补集？ 用负的 expm1 计算剩余质量。 对数概率为 −1e−17，直接相减可能变成零。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-362a7b73c9da0622">概率接近一时怎样保留补集？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=post-training%3Akpop-combined">Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Ant Group</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>用负的 expm1 计算剩余质量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>对数概率为 −1e−17，直接相减可能变成零。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.42394v1">原论文</a> · <a href="../../../../post-training/2612.42394-kpop-combined/">实现解读</a> · <a href="#qa-362a7b73c9da0622">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="post-training:apex-projection" data-paper-title="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR" data-learning-pending="false" data-level="basics" data-domain="post-training" data-theme="post-training" data-topic="post-training/policy-optimization" data-search="APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR LLM 后训练 Hong Kong University of Science and Technology (Guangzhou) 2026-12-17 APEX 用验证器标签建立参考支持的准确率投影，并结合 KL 奖励—策略坐标与 prompt 归一化器估计密度比目标。 完整实验成本过高，不复现（审查 DONE）。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。CPU L1，APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  offline RLVR verifier-labelled learning LLM 后训练 策略优化：谁在采样，谁在被更新 What does a verifier label contribute to APEX? A correct label retains reference-supported probability mass and an incorrect label removes it from the accuracy projection. For reference probabilities [.5,.3,.2] and labels [1,0,1], the middle response receives zero projected mass. 2026-12-21">
 <p class="ar-learning-card__domain"><a href="./">LLM 后训练 / 策略优化：谁在采样，谁在被更新</a></p>
 <span id="paper-post-training-apex-projection-8489d4d1" class="ar-learning-paper-anchor"></span>

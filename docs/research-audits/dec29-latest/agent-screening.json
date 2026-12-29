@@ -1,0 +1,111 @@
+[
+  {
+    "arxiv_id": "2612.41797",
+    "title": "SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair",
+    "published": "2026-12-25T05:45:21Z",
+    "updated": "2026-12-25T05:45:21Z",
+    "revision": 1,
+    "metadata_sha256": "63276149caf37955f1a69027182fa3e87f7f8e0eac0fe3b276aabb6c1d9c545c",
+    "authors": [
+      "Mo Zhang"
+    ],
+    "captures": [
+      "52425256305"
+    ],
+    "modes": [
+      "late-index"
+    ],
+    "url": "https://arxiv.org/pdf/2612.41797v1",
+    "pdf_sha256": "112050e7d372efe3ecfec96e8187d29631e8c6b4f1af94fc912a967558e446c9",
+    "affiliation": "The Hong Kong University of Science and Technology (Guangzhou), DCAI",
+    "upstream": "https://github.com/fishysalt/solar-ma-automated-react",
+    "upstream_commit": "71a6049f01e74eea56e026f9b388f7e6cf376cb5",
+    "verified_upstream_files": [
+      "src/solar_ma/shared/plan_graph/repair.py",
+      "src/solar_ma/shared/plan_graph/runtime.py",
+      "src/solar_ma/shared/plan_graph/executors.py",
+      "src/solar_ma/shared/plan_graph/models.py"
+    ],
+    "loci": "§§4.3–4.6 pp.5–7, Figure 2 p.6, §§5–6 Tables 2–4 pp.9–10",
+    "evidence": "计划图在 84 个合成任务通过 84 个，旧状态机通过 82 个。Tavily 配额用尽导致 GAIA Level-1 基线仅完成 43/53 题，配对成功 29 对 24，双侧 McNemar p=0.0625，原文未能单独归因于修复策略。",
+    "selection": "CPU L1 确定性局部 DAG、合并和分支内替换验证。无模型、外部 API 或数据下载。",
+    "limits": "串行拓扑调度、字符串引用、固定边补丁。无模型规划、工程师生成、并行资源调度、外部工具注册或端到端能力结论。",
+    "cost": "完整实验需 DeepSeek-chat 336 次合成轨迹，加上 deepseek-flash、GAIA 53 题、多模态及外部搜索，成本过高，不复现（审查 DONE）。",
+    "figure": [
+      6,
+      2,
+      [
+        72,
+        72,
+        523.28,
+        266.89
+      ]
+    ]
+  },
+  {
+    "arxiv_id": "2612.41935",
+    "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+    "published": "2026-12-25T08:30:04Z",
+    "updated": "2026-12-25T08:30:04Z",
+    "revision": 1,
+    "metadata_sha256": "3d201d3e5f6ed62c2670c7926e25147bc6d58c50db4043b581124ebc5102726b",
+    "authors": [
+      "Jyoti Leeka"
+    ],
+    "captures": [
+      "52425256305"
+    ],
+    "modes": [
+      "late-index"
+    ],
+    "url": "https://arxiv.org/pdf/2612.41935v1",
+    "pdf_sha256": "a96ae788fe74e33b38074571bbe1cb419160eeb1d7f0fc009b2a1ac07e1e43ca",
+    "affiliation": "Microsoft",
+    "upstream": null,
+    "upstream_check": "§8 p.7 明示完整部署无法公开，未给可发布部分的归档链接。作者、标题和 GitHub 精确短语检索未发现对应实现。",
+    "loci": "§6 Tables 3,5 pp.5–6, §8 pp.6–7",
+    "evidence": "SQL Server 工程团队部署，21,150 条记忆、467 个计划模板；73 条历史重复、377 条不同记录，41 个重复项命中，138 个不同项送复核。33 次成本完整的非随机运行，仅 9 次净正；按估算净节省 12,692.6 credits（2.2%）。",
+    "selection": "仅审查；计算总额差值不能代替学习匹配、证据门控和环境内成本测量。",
+    "cost": "依赖专有代码、受限遥测与历史运行记录，成本过高，不复现（审查 DONE）。"
+  },
+  {
+    "arxiv_id": "2612.41976",
+    "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+    "published": "2026-12-25T09:11:00Z",
+    "updated": "2026-12-25T09:11:00Z",
+    "revision": 1,
+    "metadata_sha256": "c1b1129447ccf2b72615ac1f92ced277a023e517a55cb9995b591f44093cd96d",
+    "authors": [
+      "Rongjie Huang",
+      "Ao Qu",
+      "Kaichen Zhou",
+      "Paul Pu Liang"
+    ],
+    "captures": [
+      "52425256305"
+    ],
+    "modes": [
+      "late-index"
+    ],
+    "url": "https://arxiv.org/pdf/2612.41976v1",
+    "pdf_sha256": "9d924785d4420a63edd822c07060981bce0ee91102f787bac51a28c647dd430d",
+    "affiliation": "Massachusetts Institute of Technology",
+    "upstream": null,
+    "upstream_check": "原文未链接实现。按标题和第一作者、SpeedCUA 在网页及 GitHub 搜索，未发现原作者公开仓库。",
+    "loci": "§3.3 pp.4–5 Eqs 3–6, Algorithm 1 p.5, Table 2 p.6, §4.1 p.5 and App. B pp.11–12",
+    "evidence": "表 2 按 cua-speedrun 协议报告 OSWorld-Verified 分数和耗时，双模型为 65.6% 和 146.2 秒，27B 单模型为 62.6% 和 313.0 秒。在 OSWorld 2.0 上，双模型得分 26.5%，低于 27B 单模型的 28.6%。这些结果来自基准测试，未报告生产线上 A/B。",
+    "selection": "CPU L1 使用合成双角色任务验证交替采样、角色冻结与目标梯度。",
+    "limits": "本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。",
+    "cost": "第 4.1 节与附录 B 使用 4B 执行模型和 27B 监督模型，先做两轮监督微调，再进行 2 轮自博弈。每轮两阶段各 50 次更新，每次 32 个任务、每任务 8 次联合采样，合计计划 51,200 条轨迹。评测每个活动任务使用 4 张 H20。完整训练和评测超出 CPU 预算。成本过高，不复现（审查 DONE）。",
+    "figure": [
+      3,
+      2,
+      [
+        109,
+        66,
+        509,
+        253
+      ]
+    ]
+  }
+]

@@ -45,7 +45,8 @@
         "agent-research:leap-formal-math",
         "agent-research:timeout-cascades",
         "agent-research:kaer",
-        "agent-research:rolt-action"
+        "agent-research:rolt-action",
+        "agent-research:solar-ma"
       ]
     },
     {
@@ -137,7 +138,8 @@
         "post-training:suffice",
         "agent-research:shared-memory-world",
         "agent-research:frame-cache-replay",
-        "agent-research:vam-memory-selection"
+        "agent-research:vam-memory-selection",
+        "agent-research:engram-sql"
       ]
     },
     {
@@ -407,7 +409,8 @@
         "agent-research:budgeted-submapl",
         "agent-research:oscp",
         "agent-research:in-context-continual-learning",
-        "agent-research:artrl-online"
+        "agent-research:artrl-online",
+        "agent-research:speedcua"
       ]
     },
     {

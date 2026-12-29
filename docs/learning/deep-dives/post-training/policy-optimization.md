@@ -7,7 +7,7 @@ hide:
 
 # 同一个GRPO名字之外：优势尺度、裁剪单位与训推失配
 
-[LLM 后训练](../index.md) · 更新 2026-12-21 · 78 篇主题资料 / 30 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-29 · 81 篇主题资料 / 33 篇重点对照
 
 GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比被裁剪、样本到底由哪个分布生成。Dr. GRPO、DAPO、GSPO与TIS/IcePop分别改动这些环节，不能把所有ratio都叫同一种off-policy校正。
 
@@ -55,6 +55,9 @@ GRPO家族的差别可拆成三问：奖励怎样变成优势、哪种概率比�
 | [Selective Transfer of RL Updates for Visual Reasoning](../../../post-training/2610.08659-selective-rl-transfer/README.md) · [原始来源](https://arxiv.org/abs/2610.08659v1)<br>章节：同主题比较与边界 | Trait Selection Decomposition 从训练梯度解释行为变动；Selective RL Transfer 在端点权重上分开阶段位移与谱方向。 | 无需 recipient 梯度训练。 |
 | [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../../../post-training/2612.28864-apex-projection/README.md) · [原始来源](https://arxiv.org/abs/2612.28864v1)<br>章节：背景与主要改动、本地复现 | APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 | [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../../../post-training/2612.29403-curse-corpus/README.md) · [原始来源](https://arxiv.org/abs/2612.29403v1)<br>章节：背景与主要改动、本地复现 | Curse of Corpus: Do Models Reason Beyond Counting and Composition? adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](../../../post-training/2612.45238-dga/README.md) · [原始来源](https://arxiv.org/abs/2612.45238v1)<br>章节：背景与主要改动、本地复现 | 扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。 | 本地实现排序损失、两种权重和式 15–16 聚合。负权重混合调用方提供的负 ELBO 和负 EUBO。未估计似然界、生成掩码或训练扩散模型。 |
+| [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](../../../post-training/2612.44975-espot/README.md) · [原始来源](https://arxiv.org/abs/2612.44975v1)<br>章节：背景与主要改动、本地复现 | ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。 | CPU 接收已解析评分、归一化向量和分档人类样本。用总体标准差，常量组贡献为零。未采样书评、调用编码器或训练 GRPO。 |
+| [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](../../../post-training/2612.42394-kpop-combined/README.md) · [原始来源](https://arxiv.org/abs/2612.42394v1)<br>章节：背景与主要改动、本地复现 | 相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。 | CPU 检验双向掩码、组合比裁剪与反向梯度。分母包括被屏蔽 token，使用外部对数概率，没有运行双引擎或训练模型。 本条是 Yan Sun 等人的 2612.42394v1。保留 2606.15079 的旧 kpop 适配器，新增组件分别输入两份旧概率和当前概率。 |
 
 </div>
 
@@ -209,6 +212,24 @@ Verifier labels define a reference-supported accuracy projection. APEX uses the 
 A_hazard restricts first-error comparisons to the same corpus, position and solution length so corpus and position shortcuts score 0.5. This update keeps the source result separate from the local diagnostic or cost decision.
 
 对照来源：[curse-corpus](../../../post-training/2612.29403-curse-corpus/README.md) · [rcea](../../../post-training/2611.09448-rcea/README.md)
+
+### 如果同组所有回答奖励相同，DGA 和只用该奖励的 GRPO 还有学习信号吗？
+
+只有相同标量奖励时，GRPO 减去组均值后信号为零。DGA 的排序阶段也没有严格偏好对，但已学习的能量差仍能产生权重。验证器在平局时不裁掉这些差异，能量失准也会传入更新。
+
+对照来源：[dga](../../../post-training/2612.45238-dga/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### GRPO 和 ESPOT 如何分别处理同一提示下的多种合理答案？
+
+GRPO 将给定奖励相对组内均值归一化。ESPOT 在此之前用其余生成和人类参考构造奖励，因此同一答案的优势随同组样本变化。在单一向量表示上匹配分布并不保证写作质量。
+
+对照来源：[espot](../../../post-training/2612.44975-espot/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### IcePop 和 KPop 会怎样处理比例相同、绝对概率不同的两处偏差？
+
+固定比值窗口对两者给出相同决定。KPop 还看未采样事件的剩余概率，因而可能保留低概率位置而屏蔽高概率位置。二元判据无法约束剩余词表内部的重新分配。
+
+对照来源：[kpop-combined](../../../post-training/2612.42394-kpop-combined/README.md) · [icepop](../../../post-training/2510.18855-icepop/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -474,9 +495,51 @@ A_hazard restricts first-error comparisons to the same corpus, position and solu
 
     对照来源：[curse-corpus](../../../post-training/2612.29403-curse-corpus/README.md) · [rcea](../../../post-training/2611.09448-rcea/README.md)
 
+### 如果同组所有回答奖励相同，DGA 和只用该奖励的 GRPO 还有学习信号吗？ {#cross-dec29-dga}
+
+??? note "展开答案与例子"
+
+    **答案：** 只有相同标量奖励时，GRPO 减去组均值后信号为零。DGA 的排序阶段也没有严格偏好对，但已学习的能量差仍能产生权重。验证器在平局时不裁掉这些差异，能量失准也会传入更新。
+
+    **教学例子：** 两个同分回答的能量不同，优势可异号。
+
+    对照来源：[dga](../../../post-training/2612.45238-dga/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### GRPO 和 ESPOT 如何分别处理同一提示下的多种合理答案？ {#cross-dec29-espot}
+
+??? note "展开答案与例子"
+
+    **答案：** GRPO 将给定奖励相对组内均值归一化。ESPOT 在此之前用其余生成和人类参考构造奖励，因此同一答案的优势随同组样本变化。在单一向量表示上匹配分布并不保证写作质量。
+
+    **教学例子：** 用一条重复评论替换不同评论会降低同伴距离。
+
+    对照来源：[espot](../../../post-training/2612.44975-espot/README.md) · [grpo](../../../post-training/2402.03300-grpo/README.md)
+
+### IcePop 和 KPop 会怎样处理比例相同、绝对概率不同的两处偏差？ {#cross-dec29-kpop-combined}
+
+??? note "展开答案与例子"
+
+    **答案：** 固定比值窗口对两者给出相同决定。KPop 还看未采样事件的剩余概率，因而可能保留低概率位置而屏蔽高概率位置。二元判据无法约束剩余词表内部的重新分配。
+
+    **教学例子：** 0.001 到 0.004 与 0.1 到 0.4 的差异不同。
+
+    对照来源：[kpop-combined](../../../post-training/2612.42394-kpop-combined/README.md) · [icepop](../../../post-training/2510.18855-icepop/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · 固定比值窗口对两者给出相同决定。KPop 还看未采样事件的剩余概率，因而可能保留低概率位置而屏蔽高概率位置。二元判据无法约束剩余词表内部的重新分配。
+
+涉及：[kpop-combined](../../../post-training/2612.42394-kpop-combined/README.md)
+
+**2026-12-29** · GRPO 将给定奖励相对组内均值归一化。ESPOT 在此之前用其余生成和人类参考构造奖励，因此同一答案的优势随同组样本变化。在单一向量表示上匹配分布并不保证写作质量。
+
+涉及：[espot](../../../post-training/2612.44975-espot/README.md)
+
+**2026-12-29** · 只有相同标量奖励时，GRPO 减去组均值后信号为零。DGA 的排序阶段也没有严格偏好对，但已学习的能量差仍能产生权重。验证器在平局时不裁掉这些差异，能量失准也会传入更新。
+
+涉及：[dga](../../../post-training/2612.45238-dga/README.md)
 
 **2026-12-21** · Added Curse of Corpus: Do Models Reason Beyond Counting and Composition? with its fixed source, mechanism/cost boundary and local review scope.
 
@@ -578,7 +641,7 @@ A_hazard restricts first-error comparisons to the same corpus, position and solu
 
 覆盖 54 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 78 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 81 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -660,6 +723,9 @@ A_hazard restricts first-error comparisons to the same corpus, position and solu
 - [Selective Transfer of RL Updates for Visual Reasoning](../../../post-training/2610.08659-selective-rl-transfer/README.md)
 - [APEX: Accuracy Projection from Verifier-Labeled Experience for Offline RLVR](../../../post-training/2612.28864-apex-projection/README.md)
 - [Curse of Corpus: Do Models Reason Beyond Counting and Composition?](../../../post-training/2612.29403-curse-corpus/README.md)
+- [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](../../../post-training/2612.45238-dga/README.md)
+- [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](../../../post-training/2612.44975-espot/README.md)
+- [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](../../../post-training/2612.42394-kpop-combined/README.md)
 
 </details>
 

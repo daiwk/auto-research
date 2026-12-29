@@ -2690,7 +2690,7 @@
     "feedback-multitask-causality": {
       "title": "从CTR到满意度与uplift：先定义监督对象，再决定怎样共享",
       "thesis": "ESMM约束点击—转化漏斗概率，MMoE和PLE安排不同任务怎样共享专家，FLVM尝试把消费、主动参与和正负方向分开，Incrementality则比较采取与不采取动作的潜在结果。预测更多头、共享更多参数或拆出潜因子，都不自动解决因果识别。",
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "axes": [
         "标签是条件事件、反馈测量还是潜在结果差",
         "任务共享发生在哪些参数和路由上",
@@ -2840,6 +2840,15 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "recommendation:burst-push",
+          "position": "连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。",
+          "tradeoff": "本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -2940,6 +2949,14 @@
           "papers": [
             "recommendation:etsy-mint",
             "recommendation:mmoe"
+          ]
+        },
+        {
+          "title": "CEOS 和推送留出实验都看到其他入口的反馈，为什么只有后一项能估计少发一条的影响？",
+          "body": "CEOS 在点击与未点击路径间分解下单概率，目标是利用更多观测标签。推送实验通过随机扣留获得反事实对照，仍需候选到达不受扣留影响的假设。相邻候选共享点击时，即使单条估计准确，也不能直接相加。",
+          "papers": [
+            "recommendation:burst-push",
+            "recommendation:ceos"
           ]
         }
       ],
@@ -3075,6 +3092,16 @@
             "recommendation:etsy-mint",
             "recommendation:mmoe"
           ]
+        },
+        {
+          "id": "dec29-burst-push",
+          "question": "CEOS 和推送留出实验都看到其他入口的反馈，为什么只有后一项能估计少发一条的影响？",
+          "answer": "CEOS 在点击与未点击路径间分解下单概率，目标是利用更多观测标签。推送实验通过随机扣留获得反事实对照，仍需候选到达不受扣留影响的假设。相邻候选共享点击时，即使单条估计准确，也不能直接相加。",
+          "example": "只删甲或乙损失 2 和 1，合删可能损失 5。",
+          "papers": [
+            "recommendation:burst-push",
+            "recommendation:ceos"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3122,7 +3149,8 @@
         "recommendation:rolgal-cvr",
         "recommendation:cure-coupled",
         "recommendation:ceos",
-        "recommendation:etsy-mint"
+        "recommendation:etsy-mint",
+        "recommendation:burst-push"
       ],
       "updates": [
         {
@@ -3322,13 +3350,23 @@
           "source_revisions": {
             "recommendation:etsy-mint": "2ae5a5aea8d7cb26b4edb64abe4d9c4655a5356c9f96f910440224d40d9714cd"
           }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "recommendation:burst-push"
+          ],
+          "summary": "CEOS 在点击与未点击路径间分解下单概率，目标是利用更多观测标签。推送实验通过随机扣留获得反事实对照，仍需候选到达不受扣留影响的假设。相邻候选共享点击时，即使单条估计准确，也不能直接相加。",
+          "source_revisions": {
+            "recommendation:burst-push": "9cb7cb0e54b07157602210cbff2a9dafad2f50168411322f7fc994a784abad2a"
+          }
         }
       ]
     },
     "slates-business-value": {
       "title": "从列表边际价值到出价控制：策略权重与约束",
       "thesis": "CDM把相关性与去冗余的教师选择蒸馏给学生，SORT-Gen直接估计前缀条件下的列表边际价值，PRL-PUTS扫描多目标权重策略，Primal-Dual Decoding则在解码中根据约束松弛量更新乘子。它们分别改变列表上下文、效用模型、策略选择和约束控制，不能把多样性更高或某一目标更好当成全面胜出。 RLBP把相同的多目标治理问题带到日级PID参数选择，但其BU/CPC奖励和控制动作不能当成列表逐项效用。",
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "axes": [
         "价值属于单物品、已选前缀还是整套策略",
         "训练期蒸馏与推理期搜索的分工",
@@ -3461,6 +3499,33 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "recommendation:codia",
+          "position": "标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。",
+          "tradeoff": "第 5 页在 B200 上训练规划器约 2 小时，扩散两阶段约 72 和 36 小时，奖励模型约 72 小时，MGRPO 约 50 小时。联合训练与京东线上投放超出本地预算。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "recommendation:product-context",
+          "position": "同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。",
+          "tradeoff": "第 5 页在四张 B200 上依次用约 12、10、24、22 小时训练，包含扩散渲染与 GRPO。第 4 页的上下文依赖 14 天京东搜索日志，线上验证还需真实搜索广告流量。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
+        },
+        {
+          "paper": "recommendation:sgbc",
+          "position": "广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。",
+          "tradeoff": "本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -3553,6 +3618,30 @@
           "papers": [
             "recommendation:s2t-po",
             "recommendation:sort-gen"
+          ]
+        },
+        {
+          "title": "CoDiA 和 MAPS 如何把反馈传回生成过程？",
+          "body": "MAPS 根据交互反馈判断该更新用户画像还是视频脚本。CoDiA 的奖励面向完整图文对，同一个优势同时进入文字和图像策略的更新。",
+          "papers": [
+            "recommendation:codia",
+            "recommendation:maps-creative"
+          ]
+        },
+        {
+          "title": "这篇与 MAPS 都按上下文生成广告，两者如何定义上下文？",
+          "body": "MAPS 用个人历史和反馈调整分镜脚本。这里聚合的是同屏商品，直接影响商品级规划和候选排序。同一张图可面向多个请求复用。",
+          "papers": [
+            "recommendation:product-context",
+            "recommendation:maps-creative"
+          ]
+        },
+        {
+          "title": "SWAG 的滑动窗口控制和 SGBC 的结算响应是否改变了同一个决策？",
+          "body": "SWAG 把七日窗口计划注入当前出价。SGBC 还把拍卖后的实际分配交给结算策略，修正只改变收费和后续状态，不能改写当轮分配。",
+          "papers": [
+            "recommendation:sgbc",
+            "recommendation:swag-bid"
           ]
         }
       ],
@@ -3679,6 +3768,36 @@
             "recommendation:s2t-po",
             "recommendation:sort-gen"
           ]
+        },
+        {
+          "id": "dec29-codia",
+          "question": "CoDiA 和 MAPS 如何把反馈传回生成过程？",
+          "answer": "MAPS 根据交互反馈判断该更新用户画像还是视频脚本。CoDiA 的奖励面向完整图文对，同一个优势同时进入文字和图像策略的更新。",
+          "example": "1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。",
+          "papers": [
+            "recommendation:codia",
+            "recommendation:maps-creative"
+          ]
+        },
+        {
+          "id": "dec29-product-context",
+          "question": "这篇与 MAPS 都按上下文生成广告，两者如何定义上下文？",
+          "answer": "MAPS 用个人历史和反馈调整分镜脚本。这里聚合的是同屏商品，直接影响商品级规划和候选排序。同一张图可面向多个请求复用。",
+          "example": "9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。",
+          "papers": [
+            "recommendation:product-context",
+            "recommendation:maps-creative"
+          ]
+        },
+        {
+          "id": "dec29-sgbc",
+          "question": "SWAG 的滑动窗口控制和 SGBC 的结算响应是否改变了同一个决策？",
+          "answer": "SWAG 把七日窗口计划注入当前出价。SGBC 还把拍卖后的实际分配交给结算策略，修正只改变收费和后续状态，不能改写当轮分配。",
+          "example": "损失为 1、1、2，福利为 4、8、99，选择第二项。",
+          "papers": [
+            "recommendation:sgbc",
+            "recommendation:swag-bid"
+          ]
         }
       ],
       "reviewed_papers": [
@@ -3726,7 +3845,10 @@
         "recommendation:shopee-odt",
         "recommendation:cave-value",
         "recommendation:gcr-slate",
-        "recommendation:s2t-po"
+        "recommendation:s2t-po",
+        "recommendation:codia",
+        "recommendation:product-context",
+        "recommendation:sgbc"
       ],
       "updates": [
         {
@@ -3923,6 +4045,36 @@
           "summary": "Sort-Gen 沿生成前缀预测累计点击和支付，S2T-PO 固定其余商品后恢复语义码，用差分分摊整页优势。两种前缀的干预对象不同。",
           "source_revisions": {
             "recommendation:s2t-po": "a8fed6330066559edc1c67f858b50805f4e963a04f07bc0cfe3ef5c552162368"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "recommendation:codia"
+          ],
+          "summary": "MAPS 根据交互反馈判断该更新用户画像还是视频脚本。CoDiA 的奖励面向完整图文对，同一个优势同时进入文字和图像策略的更新。",
+          "source_revisions": {
+            "recommendation:codia": "e74f7c30ad01f2227a01269d638633975d8f1514bd1f79baaa2e78dfdf6ba590"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "recommendation:product-context"
+          ],
+          "summary": "MAPS 用个人历史和反馈调整分镜脚本。这里聚合的是同屏商品，直接影响商品级规划和候选排序。同一张图可面向多个请求复用。",
+          "source_revisions": {
+            "recommendation:product-context": "afdf12206cfb160845851995385117bb1b183e013727dfcaff597c8c8524de16"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "recommendation:sgbc"
+          ],
+          "summary": "SWAG 把七日窗口计划注入当前出价。SGBC 还把拍卖后的实际分配交给结算策略，修正只改变收费和后续状态，不能改写当轮分配。",
+          "source_revisions": {
+            "recommendation:sgbc": "af44ce09cc8c85a33af1aac18092d860fc20e66319dcf2a4993d824a349b2858"
           }
         }
       ]

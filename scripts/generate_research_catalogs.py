@@ -61,6 +61,11 @@ INVALID_AFFILIATION_MARKERS = (
 # every generated page. Unknown future labels remain visible under “其他”.
 TOPIC_HIERARCHY = {
     "post-training": {
+        "espot": ("奖励、信用与课程", "优势估计与多目标优化"),
+        "dga": ("奖励、信用与课程", "优势估计与多目标优化"),
+        "live-opd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
+        "opd-signs": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
+        "kpop-combined": ("在线强化学习与稳定性", "信任域、clip 与梯度稳定"),
         "cs-opd": ("蒸馏与训练闭环", "on-policy / context 蒸馏"),
         "flex-failure": ("策略优化", "rollout 预算分配"),
         "in-context-shapley": ("奖励、信用与课程", "优势估计与多目标优化"),
@@ -201,6 +206,9 @@ TOPIC_HIERARCHY = {
         "Flow map": ("蒸馏与训练闭环", "生成模型蒸馏"),
     },
     "agent-research": {
+        "solar-ma": ("规划、搜索与反思", "计划验证与最优性"),
+        "speedcua": ("工具调用与环境执行", "电脑操作与 reward 评测"),
+        "engram-sql": ("记忆、技能与持续学习", "记忆检索与表示"),
         "rolt-action": ("Agentic RL 与后训练", "语言指令与具身控制"),
         "stagegate-rsi": ("规划、搜索与反思", "Harness 与自我改进"),
         "tether-policy": ("评测、安全与可靠性", "安全与权限边界"),
@@ -399,6 +407,8 @@ POST_TRAINING_REPRODUCTION_KEYS = {
     "sis",
 }
 FOUNDATION_TOPIC_HIERARCHY = {
+    "sourcekv": ("推理与系统效率", "KV cache 与上下文压缩"),
+    "rank1-first": ("推理与系统效率", "主动评测与性能估计"),
     "calibflow": ("网络架构", "权重空间编程与审计"),
     "inferential-distance": ("推理与系统效率", "能力评测与推理协议"),
     "loo-ridge": ("推理与系统效率", "主动评测与性能估计"),
@@ -1023,6 +1033,8 @@ def foundation_rows() -> list[dict[str, str]]:
             }
         )
     extra = manifest_domain_rows("foundation-models", {
+        "sourcekv": FOUNDATION_TOPIC_HIERARCHY["sourcekv"],
+        "rank1-first": FOUNDATION_TOPIC_HIERARCHY["rank1-first"],
         "calibflow": FOUNDATION_TOPIC_HIERARCHY["calibflow"],
         "inferential-distance": FOUNDATION_TOPIC_HIERARCHY["inferential-distance"],
         "loo-ridge": FOUNDATION_TOPIC_HIERARCHY["loo-ridge"],
