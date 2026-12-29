@@ -4,19 +4,33 @@
 
 [English home](../index.md) · [中文研究库](../../research-library.md)
 
-The catalog lists 1442 entries from the shared research manifest. English write-ups available: 1442.
+The catalog lists 1456 entries from the shared research manifest. English write-ups available: 1456.
 
 ## Browse by domain
 
-- [Search, ads, recommendation, and LLM applications](recommendation.md): 385 catalog entries, 385 English write-ups
-- [Foundation models](foundation-models.md): 304 catalog entries, 304 English write-ups
+- [Search, ads, recommendation, and LLM applications](recommendation.md): 389 catalog entries, 389 English write-ups
+- [Foundation models](foundation-models.md): 306 catalog entries, 306 English write-ups
 - [Structured decisions / System One](system-one.md): 11 catalog entries, 11 English write-ups
 - [Multimodal models](multimodal-models.md): 45 catalog entries, 45 English write-ups
-- [LLM post-training](post-training.md): 325 catalog entries, 325 English write-ups
-- [Agents](agent-research.md): 372 catalog entries, 372 English write-ups
+- [LLM post-training](post-training.md): 330 catalog entries, 330 English write-ups
+- [Agents](agent-research.md): 375 catalog entries, 375 English write-ups
 
 ## Read in English
 
+- [When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation](../../recommendation-components/2612.44930-codia/README-en.md)
+- [The Company You Keep: Modeling Product Context for Search Advertising Image Generation](../../recommendation-components/2612.44931-product-context/README-en.md)
+- [SGBC: A Stackelberg Game for Bidding and Charge Correction](../../recommendation-components/2612.44833-sgbc/README-en.md)
+- [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](../../post-training/2612.45238-dga/README-en.md)
+- [Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter](../../recommendation-components/2612.44087-burst-push/README-en.md)
+- [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](../../post-training/2612.44975-espot/README-en.md)
+- [A Few Advantage Signs Can Make or Break On-Policy Distillation](../../post-training/2612.44503-opd-signs/README-en.md)
+- [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](../../post-training/2612.42984-live-opd/README-en.md)
+- [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](../../foundation-models/2612.41824-sourcekv/README-en.md)
+- [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](../../agent-research/2612.41797-solar-ma/README-en.md)
+- [Real-Time Computer Use Agents with Asymmetric Self-Play](../../agent-research/2612.41976-speedcua/README-en.md)
+- [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](../../foundation-models/2612.41879-rank1-first/README-en.md)
+- [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](../../agent-research/2612.41935-engram-sql/README-en.md)
+- [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](../../post-training/2612.42394-kpop-combined/README-en.md)
 - [The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search](../../recommendation-components/2612.40698-scalpel-edit/README-en.md)
 - [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../foundation-models/2612.39656-loo-ridge/README-en.md)
 - [CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging](../../foundation-models/2612.38977-calibflow/README-en.md)

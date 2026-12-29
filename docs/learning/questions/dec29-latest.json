@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "agent-research:engram-sql": {
+      "questions": [
+        {
+          "id": "engram-sql-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "一次检索命中就能记作节省吗？",
+          "answer": "要有证据表明这次命中改变了工作过程。",
+          "example": "若智能体先独立找到缺陷，记忆随后才给出同一条目，该次提示计零收益。"
+        },
+        {
+          "id": "engram-sql-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "何时停用曾经有效的计划模板？",
+          "answer": "适配失败至少两次，且失败次数多于验证成功次数时停用。",
+          "example": "两次失败和两次成功仍保留，第三次失败后停用。"
+        },
+        {
+          "id": "engram-sql-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "共享记忆的准确提示率和复核负担能一起改善吗？",
+          "answer": "要同时统计找对的重复项和被送审的独立项。",
+          "example": "表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。"
+        },
+        {
+          "id": "engram-sql-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "如何避免把毛节省当成净节省？",
+          "answer": "从估计避免的工作中扣除发起调用、读取结果和后续上下文携带等开销。",
+          "example": "假设实际用量 100，记忆开销 8，避免工作 12，则净省 4，基准成本 104，净比例约 3.85%。"
+        }
+      ]
+    },
+    "agent-research:solar-ma": {
+      "questions": [
+        {
+          "id": "solar-ma-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "什么是语义决策点？",
+          "answer": "只有理解新观察才能选择下一步时，运行器把控制权交给模型。",
+          "example": "已知表格字段时可直接取值，字段含义有歧义时需要判断。"
+        },
+        {
+          "id": "solar-ma-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么合并后的单父节点也可能禁止修改？",
+          "answer": "它可能通过合并节点接收其他分支的输入。判断时要沿整条路径检查共享边界。",
+          "example": "A 和 B 合并为 C，D 只依赖 C。修复 A 时仍不能改 D。"
+        },
+        {
+          "id": "solar-ma-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么只比较共同完成的 43 题？",
+          "answer": "搜索配额使基线缺少 10 个结果。使用同一批任务才能计算配对差异。",
+          "example": "配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。"
+        },
+        {
+          "id": "solar-ma-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "怎样验证一次修复没有重复执行整个图？",
+          "answer": "记录各节点尝试次数和版本号，并检查合并结果。",
+          "example": "若左支超时两次后成功，修复右支后左支仍应只有三次尝试，计划版本从 1 升为 2。"
+        }
+      ]
+    },
+    "agent-research:speedcua": {
+      "questions": [
+        {
+          "id": "speedcua-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "快速结束但完全失败会得到步数奖励吗？",
+          "answer": "步数系数乘在任务分数上，零分仍为零。",
+          "example": "只用一步就放弃、没有完成任何条件的轨迹得零分。"
+        },
+        {
+          "id": "speedcua-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "同一任务两条轨迹均得半分，步数不同会怎样？",
+          "answer": "先按步数加权，再减去同组有效奖励均值，不除以标准差。",
+          "example": "λ=1、上限两步时，一步和两步的奖励分别为 0.75 和 0.5，优势为 0.125 和 −0.125。"
+        },
+        {
+          "id": "speedcua-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "步数减少就能推断真实耗时下降吗？",
+          "answer": "监督者接管、模型延迟和并行执行都会改变耗时，必须单独测量。",
+          "example": "两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。"
+        },
+        {
+          "id": "speedcua-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么切换角色后重新采样？",
+          "answer": "执行者更新要面对刚训练过的监督者。复用旧轨迹会沿用旧搭档产生的观察。",
+          "example": "单测记录每批的两组概率，检查监督阶段执行者保持不变，执行阶段沿用更新后的监督者。"
+        }
+      ]
+    },
+    "post-training:opd-signs": {
+      "questions": [
+        {
+          "id": "opd-signs-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "优势为负会怎样影响采样 token？",
+          "answer": "教师给该 token 的概率低于学生，负权重会在该位置抑制它。",
+          "example": "学生对数概率为 −2，教师为 −3，原始优势为 −1。"
+        },
+        {
+          "id": "opd-signs-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "关键位置是逐条回答选择的吗？",
+          "answer": "整批有效 token 一起排序，忽略填充。本地对非整数个数向下取整，同分时按原顺序取。",
+          "example": "十个有效位置选前 20%，两个都可能来自第一条回答。"
+        },
+        {
+          "id": "opd-signs-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "随机屏蔽为何还要匹配正负数量？",
+          "answer": "控制促进与抑制更新的数量，便于区分选中位置和更新方向构成的影响。",
+          "example": "关键冲突中两正一负，就从所有冲突中无放回抽两正一负。"
+        },
+        {
+          "id": "opd-signs-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "屏蔽后梯度怎样归一化？",
+          "answer": "权重与计算图分离，屏蔽位置贡献零损失，分母仍为全部有效 token 数量。",
+          "example": "四个有效位置中屏蔽一个，剩余三项损失之和仍除以四。"
+        }
+      ]
+    },
+    "foundation-models:sourcekv": {
+      "questions": [
+        {
+          "id": "sourcekv-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "同一个位置为什么能给两个头带来不同输出？",
+          "answer": "两个头只共享位置编号，各自的键、值和查询仍可不同。",
+          "example": "两个头都选位置 4，若各自的值为 2 和 9，单位置注意力就分别输出 2 和 9。"
+        },
+        {
+          "id": "sourcekv-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "窗口末尾的位置如何参与平均？",
+          "answer": "只统计能因果访问该位置的查询，先在同一组查询头间平均概率。",
+          "example": "三个查询里只有最后一个看得到末尾位置，概率 0.6 仍计为 0.6。"
+        },
+        {
+          "id": "sourcekv-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么校准用最差输出误差？",
+          "answer": "少数头的大误差会被平均值掩盖，分段路由限制每个目标只能从本段起始层选源。",
+          "example": "两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。"
+        },
+        {
+          "id": "sourcekv-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "上一步的缓存如何复用？",
+          "answer": "按位置匹配保留交集，缺失位置从目标头自己的历史补齐。",
+          "example": "从 [1, 2] 到 [3, 1] 时保留 1、补取 3，且把保留项放到新槽位。"
+        }
+      ]
+    },
+    "recommendation:codia": {
+      "questions": [
+        {
+          "id": "codia-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么要同时评价标题和图片？",
+          "answer": "单独表现好的两项组合后可能重复或互相矛盾。",
+          "example": "标题已强调续航，图片可以展示经过核实的便携特性。"
+        },
+        {
+          "id": "codia-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "两种生成器如何共用排序反馈？",
+          "answer": "先把同组名次转换成标准化优势，再分别作用于文字和去噪轨迹。",
+          "example": "同一候选的优势为正时，两端都得到正向信号，裁剪比例分别计算。"
+        },
+        {
+          "id": "codia-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "图 4b 的相对提升使用哪条基线？",
+          "answer": "图右轴以去掉 MGRPO 的 CoDiA 为零点。",
+          "example": "1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。"
+        },
+        {
+          "id": "codia-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "只更新规划器能验证联合训练吗？",
+          "answer": "需要核查渲染策略也接收同一候选的优势，并保留规划条件的梯度路径。",
+          "example": "只训练自回归端的消融 CTR 为 1.266%，完整模型为 1.441%。"
+        }
+      ]
+    },
+    "recommendation:product-context": {
+      "questions": [
+        {
+          "id": "product-context-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么使用历史同屏商品？",
+          "answer": "历史记录可以提前汇总，让生成阶段看到竞争环境。",
+          "example": "周围商品都强调容量时，目标商品可以突出有证据支持的轻量设计。"
+        },
+        {
+          "id": "product-context-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "排序 CCS 如何给四张图分配奖励？",
+          "answer": "按名次从高到低依次给 1、0.75、0.5、0.25，再在同组标准化。",
+          "example": "第三名的原始奖励为 0.5。"
+        },
+        {
+          "id": "product-context-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "表 5 的 7.49% 和 0.63 个百分点如何对应？",
+          "answer": "绝对差值除以 CAIG 的 CTR 得出相对变化。",
+          "example": "9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。"
+        },
+        {
+          "id": "product-context-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "如何避免让实验期点击泄漏进生成上下文？",
+          "answer": "在实验开始前截断历史日志，并让不同方法使用相同目标商品。",
+          "example": "测试从第 15 天开始时，构造上下文只能使用此前数据。"
+        }
+      ]
+    },
+    "foundation-models:rank1-first": {
+      "questions": [
+        {
+          "id": "rank1-first-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "首位命中下降为什么不一定有同样的候选损失？",
+          "answer": "前 k 命中只要求其中存在一个相关文档。",
+          "example": "唯一相关文档从第 1 跌到第 6，前十仍命中。"
+        },
+        {
+          "id": "rank1-first-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "前两名分差何时会低估与负例的距离？",
+          "answer": "当前两名都相关时，第二名也属于正例。",
+          "example": "两篇相关文档得分 0.9、0.89，最高负例 0.5。前两名仅差 0.01，相关性间隔为 0.4。"
+        },
+        {
+          "id": "rank1-first-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "评估翻转时为何固定原始成功组？",
+          "answer": "将压缩前已经失败的查询算进来会混淆新增损失。",
+          "example": "全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。"
+        },
+        {
+          "id": "rank1-first-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "局部竞争实验怎样处理并列？",
+          "answer": "指定目标必须严格胜出，并列也算阻挡目标的对手。",
+          "example": "四名对手里一名与目标并列，三名更弱。无放回抽两名，目标获胜概率为 3 除以 6。"
+        }
+      ]
+    },
+    "recommendation:sgbc": {
+      "questions": [
+        {
+          "id": "sgbc-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么每个广告主单独截断价值？",
+          "answer": "一个广告主超出预算的价值不能抵消另一个广告主的缺口。",
+          "example": "两者预算各为 5，累计价值为 8 和 2，福利为 7。"
+        },
+        {
+          "id": "sgbc-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "调整动作如何变成实际修正量？",
+          "answer": "将动作乘以已分配机会的基础收费，再从该收费扣除修正量。",
+          "example": "收费 20，动作为 0.1，修正量为 2，实际收费为 18。"
+        },
+        {
+          "id": "sgbc-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "乐观响应是否允许牺牲跟随者的最优性？",
+          "answer": "只能在跟随者同样最优的响应中比较领导者收益。",
+          "example": "损失为 1、1、2，福利为 4、8、99，选择第二项。"
+        },
+        {
+          "id": "sgbc-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么先对轨迹求均值再选策略？",
+          "answer": "固定策略必须在事前确定，逐条轨迹挑赢家会用到未来信息。",
+          "example": "两条轨迹上收益分别为 0、10 和 6、6 的两种策略，按均值选第二种。"
+        }
+      ]
+    },
+    "recommendation:burst-push": {
+      "questions": [
+        {
+          "id": "burst-push-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么不用下一条到达时间决定现在是否发？",
+          "answer": "决策时下一条可能还没产生。",
+          "example": "相隔十秒的两条推送中，第二条能看到第一条。"
+        },
+        {
+          "id": "burst-push-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "两条同时删减的交互项为何带平方？",
+          "answer": "只有两条原本都未被随机扣留时，额外联合删减才起效。",
+          "example": "留出概率 0.2 时两条都保留的概率为 0.64。"
+        },
+        {
+          "id": "burst-push-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "跨条点击能像跨入口订单那样直接作为增量吗？",
+          "answer": "观察到点击去向不能确定另一条被扣留时的总量，需随机对照。",
+          "example": "只删甲或乙损失 2 和 1，合删可能损失 5。"
+        },
+        {
+          "id": "burst-push-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "部分删减一格时怎样处理格内相邻对？",
+          "answer": "在独立抽样约定下乘两次格内抽取率。",
+          "example": "删一半时同格相邻对有四分之一同时选中。"
+        }
+      ]
+    },
+    "post-training:dga": {
+      "questions": [
+        {
+          "id": "dga-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "高奖励对应高能量吗？",
+          "answer": "偏好模型希望高奖励对应更低能量。",
+          "example": "优胜者能量下降会降低成对损失。"
+        },
+        {
+          "id": "dga-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "精确 Gibbs 权重如何中心化？",
+          "answer": "每项概率乘组大小再减一。",
+          "example": "两项概率为 0.75 和 0.25 时得到正负 0.5。"
+        },
+        {
+          "id": "dga-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "验证器平局会使能量项失效吗？",
+          "answer": "此时没有偏好对，但已有能量仍可区分样本。",
+          "example": "两个同分回答的能量不同，优势可异号。"
+        },
+        {
+          "id": "dga-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "负权样本用哪个界？",
+          "answer": "两个负界各占一半，之后乘权重。",
+          "example": "负界为 4 和 2，权重 −1 时贡献 −3。"
+        }
+      ]
+    },
+    "post-training:espot": {
+      "questions": [
+        {
+          "id": "espot-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "只有评分的记录是否有用？",
+          "answer": "它仍改变评分频率。",
+          "example": "新增一条五星评分不会增加文本向量。"
+        },
+        {
+          "id": "espot-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为何留一平均除以 G−1？",
+          "answer": "排除自身的零距离，避免系统性缩小距离。",
+          "example": "两条生成之间距离为 2 时，各自的同伴均距都是 2。"
+        },
+        {
+          "id": "espot-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "同一个回答的原始能量优势为何会改变？",
+          "answer": "它的同伴距离进入奖励，之后才做 GRPO 标准化。",
+          "example": "用一条重复评论替换不同评论会降低同伴距离。"
+        },
+        {
+          "id": "espot-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "某评分档仅生成一次怎么办？",
+          "answer": "这个回答跳过文本标准化，保留评分贡献。",
+          "example": "三个回答中只有一个低分，低分项没有同档同伴。"
+        }
+      ]
+    },
+    "post-training:kpop-combined": {
+      "questions": [
+        {
+          "id": "kpop-combined-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "为什么分开旧训练与当前训练概率？",
+          "answer": "前者隔离引擎差异，后者包含学习更新。",
+          "example": "更新前就能固定掩码。"
+        },
+        {
+          "id": "kpop-combined-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "双向约束能否只比较平均散度？",
+          "answer": "任一方向超阈值就必须拒绝。",
+          "example": "两个方向为 0.1 和 0.3，阈值 0.2 时应屏蔽。"
+        },
+        {
+          "id": "kpop-combined-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "相同的四倍比值总是等价吗？",
+          "answer": "比值窗口等价，二元散度会考虑事件概率。",
+          "example": "0.001 到 0.004 与 0.1 到 0.4 的差异不同。"
+        },
+        {
+          "id": "kpop-combined-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "概率接近一时怎样保留补集？",
+          "answer": "用负的 expm1 计算剩余质量。",
+          "example": "对数概率为 −1e−17，直接相减可能变成零。"
+        }
+      ]
+    },
+    "post-training:live-opd": {
+      "questions": [
+        {
+          "id": "live-opd-basics",
+          "level": "basics",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "采样概率应在哪一刻记录？",
+          "answer": "在抽取该 token 时记录。",
+          "example": "更新后回算会抹掉真实滞后。"
+        },
+        {
+          "id": "live-opd-mechanism",
+          "level": "mechanism",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "何时抵消额外排斥项？",
+          "answer": "精确重要性加权下 α 为 1 时系数为零。",
+          "example": "α 为 1.25 时系数变为 −0.25。"
+        },
+        {
+          "id": "live-opd-comparison",
+          "level": "comparison",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "教师只返回一个标量能做哪些更新？",
+          "answer": "可以修正当前 token 的基线，无法分解各备选的缺口。",
+          "example": "同为 0.3 的目标概率可能对应完全不同的长尾。"
+        },
+        {
+          "id": "live-opd-implementation",
+          "level": "implementation",
+          "source_sections": [
+            "背景与主要改动",
+            "核心公式",
+            "本地复现"
+          ],
+          "added": "2026-12-29",
+          "question": "怎样避免截断比溢出？",
+          "answer": "先在对数域截断再取指数。",
+          "example": "对数差为 1000 仍可得到权重 2。"
+        }
+      ]
+    }
+  }
+}

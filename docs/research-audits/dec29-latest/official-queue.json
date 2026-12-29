@@ -1,0 +1,1706 @@
+{
+  "schema_version": 1,
+  "scope": "Upstream flags grouped by URL. No publication-date or pending-method inference. See priority receipts for separately resolved cases.",
+  "records": [
+    {
+      "title": "A Declarative Multi-Agent Framework for Reducing On-Call Operational Burden",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-declarative-multi-agent-framework-for-reducing-on-call-operational-burden/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A Multi-agent AI System for Deep Learning Model Migration from TensorFlow to Jax",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-multi-agent-ai-system-for-deep-learning-model-migration-from-tensorflow-to-jax/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A Multi-Layered Framework for Behavioral Governance of Non-Deterministic AI Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-multi-layered-framework-for-behavioral-governance-of-non-deterministic-ai-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A Survey on Agent Skills: Externalized Procedural Knowledge in Language Models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-survey-on-agent-skills-externalized-procedural-knowledge-in-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent",
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A Unified Protocol Architecture for Agentic Interoperability: Quantitative Evaluation of Standardized Context Exchange in the N + M Economy",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-unified-protocol-architecture-for-agentic-interoperability-quantitative-evaluation-of-standardized-context-exchange-in-the-n-m-economy/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A2RD: Agentic Autoregressive Diffusion for Long Video Consistency",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a2rd-agentic-autoregressive-diffusion-for-long-video-consistency/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Abstain and Validate: A Dual-LLM Policy for Reducing Noise in Agentic Program Repair",
+      "organization": "Google",
+      "url": "https://research.google/pubs/abstain-and-validate-a-dual-llm-policy-for-reducing-noise-in-agentic-program-repair/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Agent-to-Agent (A2A) Protocol: The Future of Autonomous Multi-Agent Systems",
+      "organization": "Google",
+      "url": "https://research.google/pubs/agent-to-agent-a2a-protocol-the-future-of-autonomous-multi-agent-systems/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "AgentHands: Generating Interactive Hands Gestures for Spatially Grounded Agent Conversations in XR",
+      "organization": "Google",
+      "url": "https://research.google/pubs/agenthands-generating-interactive-hands-gestures-for-spatially-grounded-agent-conversations-in-xr/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Agentic AI Infrastructure in Practice: Learn These Key Hurdles to Deploy Production AI Agents Efficiently",
+      "organization": "Google",
+      "url": "https://research.google/pubs/agentic-ai-infrastructure-in-practice-learn-these-key-hurdles-to-deploy-production-ai-agents-efficiently/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Agentic AI Is Forcing Procurement to Rethink What It Means to Trust a Vendor",
+      "organization": "Google",
+      "url": "https://research.google/pubs/agentic-ai-is-forcing-procurement-to-rethink-what-it-means-to-trust-a-vendor/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Agentic Coding Needs Proactivity, Not Just Autonomy",
+      "organization": "Google",
+      "url": "https://research.google/pubs/agentic-coding-needs-proactivity-not-just-autonomy/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Agentic Trend-to-Knowledge: A Methodology for Automating Case Deflection through Proactive Content Surfacing in Enterprise Employee Support",
+      "organization": "Google",
+      "url": "https://research.google/pubs/agentic-trend-to-knowledge-a-methodology-for-automating-case-deflection-through-proactive-content-surfacing-in-enterprise-employee-support/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "AutoScientist-Quant: Self-Evolving Coding Agents for Automatic Research in Quantitative Investment",
+      "organization": "Google",
+      "url": "https://research.google/pubs/autoscientist-quant-self-evolving-coding-agents-for-automatic-research-in-quantitative-investment/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent",
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Beyond Real or Fake: A Dual-Channel Authenticity and Reasoning Protocol for Photographic Assessment",
+      "organization": "Google",
+      "url": "https://research.google/pubs/beyond-real-or-fake-a-dual-channel-authenticity-and-reasoning-protocol-for-photographic-assessment/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Bottom-Up AI Agent Security: The Complete 14-Layer Framework for Cloud Architects",
+      "organization": "Google",
+      "url": "https://research.google/pubs/bottom-up-ai-agent-security-the-complete-14-layer-framework-for-cloud-architects/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Building the Global Backbone of the Agentic Web",
+      "organization": "Google",
+      "url": "https://research.google/pubs/building-the-global-backbone-of-the-agentic-web/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Cached Summary Embeddings for Memory-Efficient EHR Inference",
+      "organization": "Google",
+      "url": "https://research.google/pubs/cached-summary-embeddings-for-memory-efficient-ehr-inference-2/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "CAFE(S): Your Agent Is Only as Good as Its Context",
+      "organization": "Google",
+      "url": "https://research.google/pubs/cafes-your-agent-is-only-as-good-as-its-context/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "CinematicVQA: Benchmarking Film-Grammar Reasoning in Large Vision-Language Models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/cinematicvqa-benchmarking-film-grammar-reasoning-in-large-vision-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent",
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Co-RedTeam: Orchestrated Security Discovery and Exploitation with LLM Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/co-redteam-orchestrated-security-discovery-and-exploitation-with-llm-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Code Churn and Coding Agents: How Much, Why, and By Whom",
+      "organization": "Google",
+      "url": "https://research.google/pubs/code-churn-and-coding-agents-how-much-why-and-by-whom/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Complementary human-AI clinical reasoning in ophthalmology",
+      "organization": "Google",
+      "url": "https://research.google/pubs/complementary-human-ai-clinical-reasoning-in-ophthalmology/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "DDRop: Generic Memory Interposer Attacks on Confidential VMs by Dropping DDR5 Writes",
+      "organization": "Google",
+      "url": "https://research.google/pubs/ddrop-generic-memory-interposer-attacks-on-confidential-vms-by-dropping-ddr5-writes/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Digital Shadow AI Risk Theoretical Framework (DART): A Framework for Managing Data Disclosure and Privacy Risks of AI tools at Work",
+      "organization": "Google",
+      "url": "https://research.google/pubs/digital-shadow-ai-risk-theoretical-framework-dart-a-framework-for-managing-data-disclosure-and-privacy-risks-of-ai-tools-at-work-2/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "DocLens: A Tool-Augmented Multi-Agent Framework for Long Visual Document Understanding",
+      "organization": "Google",
+      "url": "https://research.google/pubs/doclens-a-tool-augmented-multi-agent-framework-for-long-visual-document-understanding/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Dynamic Case Precedent: An Architecture for Accelerating Agent Proficiency and Resolution Consistency in Large-Scale People Operations",
+      "organization": "Google",
+      "url": "https://research.google/pubs/dynamic-case-precedent-an-architecture-for-accelerating-agent-proficiency-and-resolution-consistency-in-large-scale-people-operations/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Enhancements in Memory Test for Improved Diagnosability and Comprehensive Multi-Bank Test",
+      "organization": "Google",
+      "url": "https://research.google/pubs/enhancements-in-memory-test-for-improved-diagnosability-and-comprehensive-multi-bank-test/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "From Black Box to Toolbox: Human-Centered Explainability in Developer-Authored Agent Rules",
+      "organization": "Google",
+      "url": "https://research.google/pubs/from-black-box-to-toolbox-human-centered-explainability-in-developer-authored-agent-rules/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "From Copilot to Captain: The Governance of Autonomous Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/from-copilot-to-captain-the-governance-of-autonomous-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "From Correctness to Collaboration: A Human-Centered Taxonomy of AI Agent Behavior in Software Engineering",
+      "organization": "Google",
+      "url": "https://research.google/pubs/from-correctness-to-collaboration-a-human-centered-taxonomy-of-ai-agent-behavior-in-software-engineering/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "GenAI on Google Cloud: Enterprise Generative AI Systems and AI Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/genai-on-google-cloud-enterprise-generative-ai-systems-and-ai-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Generative AI Synthesis of Automated Interactions into a Structured Agent Briefing",
+      "organization": "Google",
+      "url": "https://research.google/pubs/generative-ai-synthesis-of-automated-interactions-into-a-structured-agent-briefing/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "GENSTRAT: Toward a Science of Strategic Reasoning in Large Language Models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/genstrat-toward-a-science-of-strategic-reasoning-in-large-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Google Earth AI Geospatial Reasoning Agent: Capabilities and a Systematic Evaluation",
+      "organization": "Google",
+      "url": "https://research.google/pubs/google-earth-ai-geospatial-reasoning-agent-capabilities-and-a-systematic-evaluation/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Governing the Agentic Enterprise: A New Operating Model for Autonomous AI at Scale",
+      "organization": "Google",
+      "url": "https://research.google/pubs/governing-the-agentic-enterprise-a-new-operating-model-for-autonomous-ai-at-scale/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "GS-Offload: Scalable 3D Gaussian Splatting Training System via Host Memory Offloading",
+      "organization": "Google",
+      "url": "https://research.google/pubs/gs-offload-scalable-3d-gaussian-splatting-training-system-via-host-memory-offloading/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "How to Build Cloud Administration Tools for 20 Million Users",
+      "organization": "Google",
+      "url": "https://research.google/pubs/how-to-build-cloud-administration-tools-for-20-million-users/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Industrial Agentic Engineering",
+      "organization": "Google",
+      "url": "https://research.google/pubs/industrial-agentic-engineering/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Inference Perf: A Benchmarking Tool for GenAI Inference",
+      "organization": "Google",
+      "url": "https://research.google/pubs/inference-perf-a-benchmarking-tool-for-genai-inference/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Keeping a Secret Requires a Good Memory: Space Lower-Bounds for Private Algorithms",
+      "organization": "Google",
+      "url": "https://research.google/pubs/keeping-a-secret-requires-a-good-memory-space-lower-bounds-for-private-algorithms/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Latent Reasoning with Supervised Thinking States",
+      "organization": "Google",
+      "url": "https://research.google/pubs/latent-reasoning-with-supervised-thinking-states/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Lessons learned from building an agent to convert the R Forecast Package into a JAX api",
+      "organization": "Google",
+      "url": "https://research.google/pubs/lessons-learned-from-building-an-agent-to-convert-the-r-forecast-package-into-a-jax-api/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "LineGraph2Road: Structural Graph Reasoning on Line Graphs for Road Network Extraction",
+      "organization": "Google",
+      "url": "https://research.google/pubs/linegraph2road-structural-graph-reasoning-on-line-graphs-for-road-network-extraction/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Multi-agent cooperation through in-context co-player inference",
+      "organization": "Google",
+      "url": "https://research.google/pubs/multi-agent-cooperation-through-in-context-co-player-inference/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Multi-Agent System for Cognitive Work Automation Using an Adversarial Review Panel",
+      "organization": "Google",
+      "url": "https://research.google/pubs/multi-agent-system-for-cognitive-work-automation-using-an-adversarial-review-panel/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Multi-agentic framework for developing and evaluating biometric-based multimodal synthetic personas: A case study on pregnancy and postpartum users",
+      "organization": "Google",
+      "url": "https://research.google/pubs/multi-agentic-framework-for-developing-and-evaluating-biometric-based-multimodal-synthetic-personas-a-case-study-on-pregnancy-and-postpartum-users/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent",
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Multi-Modal Multi-Agent Robotic Cognitive Alignment enabled by Non-invasive Consumer Brain Computer Interfaces: A Proof of Concept Exploration",
+      "organization": "Google",
+      "url": "https://research.google/pubs/multi-modal-multi-agent-robotic-cognitive-alignment-enabled-by-non-invasive-consumer-brain-computer-interfaces-a-proof-of-concept-exploration/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Multi-Objective Agentic Rewrites for Unstructured Data Processing",
+      "organization": "Google",
+      "url": "https://research.google/pubs/multi-objective-agentic-rewrites-for-unstructured-data-processing/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Open and Emergent Problems in Agentic Privacy and Security: A Contextual Angle",
+      "organization": "Google",
+      "url": "https://research.google/pubs/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "OpenClaw in Practice: Building Laptop-Less Engineering Workflows with an Agent Harness",
+      "organization": "Google",
+      "url": "https://research.google/pubs/openclaw-in-practice-building-laptop-less-engineering-workflows-with-an-agent-harness/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "OpenClaw in the Wild: Security Analysis of Autonomous Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/openclaw-in-the-wild-security-analysis-of-autonomous-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "PolicyBank: Evolving Policy Understanding for Evolving Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/policybank-evolving-policy-understanding-for-evolving-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "PoTRE: Test-Time Reasoning inspired by Cognitive Heterogeneity",
+      "organization": "Google",
+      "url": "https://research.google/pubs/potre-test-time-reasoning-inspired-by-cognitive-heterogeneity/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Proactive AI for Superintelligent Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/proactive-ai-for-superintelligent-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Probabilistic Governance and Telemetry Framework for Autonomous Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/probabilistic-governance-and-telemetry-framework-for-autonomous-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "PROMPTS: Performance Optimization via Multi-Agent Planning for LLM Training and Serving",
+      "organization": "Google",
+      "url": "https://research.google/pubs/prompts-performance-optimization-via-multi-agent-planning-for-llm-training-and-serving/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Reasoning Models Generate Societies of Thought",
+      "organization": "Google",
+      "url": "https://research.google/pubs/reasoning-models-generate-societies-of-thought/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Responsible Health AI: Psychometric Validation of a Novel Health Information Quality Assessment Tool for GenAI",
+      "organization": "Google",
+      "url": "https://research.google/pubs/responsible-health-ai-psychometric-validation-of-a-novel-health-information-quality-assessment-tool-for-genai/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Safe Coding: Rigorous Modular Reasoning about Software Safety",
+      "organization": "Google",
+      "url": "https://research.google/pubs/safe-coding-rigorous-modular-reasoning-about-software-safety-2/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "ScholarPeer: A Multi-Agent Framework for Automated Peer Review",
+      "organization": "Google",
+      "url": "https://research.google/pubs/scholarpeer-a-multi-agent-framework-for-automated-peer-review/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Securing Multi-Agent Systems: An Empirical Analysis of Security Prompt Hardening and Residual Risks",
+      "organization": "Google",
+      "url": "https://research.google/pubs/securing-multi-agent-systems-an-empirical-analysis-of-security-prompt-hardening-and-residual-risks/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Securing the Agentic Enterprise",
+      "organization": "Google",
+      "url": "https://research.google/pubs/securing-the-agentic-enterprise/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Smarter tools, weaker minds? Introducing the CTRL theory of Youth–AI dependency",
+      "organization": "Google",
+      "url": "https://research.google/pubs/smarter-tools-weaker-minds-introducing-the-ctrl-theory-of-youthai-dependency/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "SoK: Security Vulnerabilities in Agentic AI Systems",
+      "organization": "Google",
+      "url": "https://research.google/pubs/sok-security-vulnerabilities-in-agentic-ai-systems/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "SoK: Systems Security Foundations for Agentic Computing",
+      "organization": "Google",
+      "url": "https://research.google/pubs/sok-systems-security-foundations-for-agentic-computing/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "SpatialStack: Layered Geometry-Language Fusion for 3D VLM Spatial Reasoning",
+      "organization": "Google",
+      "url": "https://research.google/pubs/spatialstack-layered-geometry-language-fusion-for-3d-vlm-spatial-reasoning/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "SSL-R1: Self-Supervised Visual Reinforcement Learning for Multimodal LLM Reasoning",
+      "organization": "Google",
+      "url": "https://research.google/pubs/ssl-r1-self-supervised-visual-reinforcement-learning-for-multimodal-llm-reasoning-2/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent",
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "SymptomAI: Toward a Conversational AI Agent for Everyday Symptom Assessment",
+      "organization": "Google",
+      "url": "https://research.google/pubs/symptomai-toward-a-conversational-ai-agent-for-everyday-symptom-assessment/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "The End of SaaS Dashboards: Why 2026 Belongs to Agents-as-a-Service",
+      "organization": "Google",
+      "url": "https://research.google/pubs/the-end-of-saas-dashboards-why-2026-belongs-to-agents-as-a-service/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "The Horizon Threshold in Cooperative Multi-Agent Reward-Free Exploration",
+      "organization": "Google",
+      "url": "https://research.google/pubs/the-horizon-threshold-in-cooperative-multi-agent-reward-free-exploration/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Tool-MCoT: Tool Augmented Multimodal Chain-of-Thought for Content Safety Moderation",
+      "organization": "Google",
+      "url": "https://research.google/pubs/tool-mcot-tool-augmented-multimodal-chain-of-thought-for-content-safety-moderation/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent",
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Towards AI as a Collaborative Partner: A Taxonomy of AI Agent Behavior in Software Engineering",
+      "organization": "Google",
+      "url": "https://research.google/pubs/towards-ai-as-a-collaborative-partner-a-taxonomy-of-ai-agent-behavior-in-software-engineering/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Unified Management System for a Hybrid Workforce of Human and Computational Agents",
+      "organization": "Google",
+      "url": "https://research.google/pubs/unified-management-system-for-a-hybrid-workforce-of-human-and-computational-agents/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Visual Planning: Let’s Think Only with Images",
+      "organization": "Google",
+      "url": "https://research.google/pubs/visual-planning-lets-think-only-with-images/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "When “Correct” Is Not Safe: Can We Trust Functionally Correct Patches Generated by Code Agents?",
+      "organization": "Google",
+      "url": "https://research.google/pubs/when-correct-is-not-safe-can-we-trust-functionally-correct-patches-generated-by-code-agents-2/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A large language model for complex cardiology care",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-large-language-model-for-complex-cardiology-care/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Adversarial Attacks on Multimodal Large Language Models: A Comprehensive Survey",
+      "organization": "Google",
+      "url": "https://research.google/pubs/adversarial-attacks-on-multimodal-large-language-models-a-comprehensive-survey/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "ARM-Orchestrated Dynamic Workload Partitioning for Vision Model Training on FPGA Accelerators",
+      "organization": "Google",
+      "url": "https://research.google/pubs/arm-orchestrated-dynamic-workload-partitioning-for-vision-model-training-on-fpga-accelerators/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Beyond Perplexity: UTF-8 Validity in Byte-aware Language Models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/beyond-perplexity-utf-8-validity-in-byte-aware-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Bounded Provisional Visibility: Controlling Poisoning Exposure in Continuously Ingested RAG Vector Stores",
+      "organization": "Google",
+      "url": "https://research.google/pubs/bounded-provisional-visibility-controlling-poisoning-exposure-in-continuously-ingested-rag-vector-stores/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Bridging the Dimensionality Gap: A Taxonomy and Survey of 2D Vision Model Adaptation for 3D Analysis",
+      "organization": "Google",
+      "url": "https://research.google/pubs/bridging-the-dimensionality-gap-a-taxonomy-and-survey-of-2d-vision-model-adaptation-for-3d-analysis-2/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "“ Catching lightning in a bottle”: How Blind or Low Vision Creators Navigate Ideation Across Creative Domains",
+      "organization": "Google",
+      "url": "https://research.google/pubs/catching-lightning-in-a-bottle-how-blind-or-low-vision-creators-navigate-ideation-across-creative-domains/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Cold Start Latency of Quantized Small Language Models on Serverless CPU Infrastructure",
+      "organization": "Google",
+      "url": "https://research.google/pubs/cold-start-latency-of-quantized-small-language-models-on-serverless-cpu-infrastructure/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "ContextFidelity-Bench: A Three-Paradigm Framework for Evaluating Multi-Turn Hallucination Behavior in Language Models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/contextfidelity-bench-a-three-paradigm-framework-for-evaluating-multi-turn-hallucination-behavior-in-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Depth-CoT Tradeoffs in Transformers: A Look at Path Following",
+      "organization": "Google",
+      "url": "https://research.google/pubs/depth-cot-tradeoffs-in-transformers-a-look-at-path-following/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Generational differences in anthropomorphism and trust calibration for large language models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/generational-differences-in-anthropomorphism-and-trust-calibration-for-large-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Method for Secure AI Grounding using Semantic Token Substitution and Client-Side Re-Hydration",
+      "organization": "Google",
+      "url": "https://research.google/pubs/method-for-secure-ai-grounding-using-semantic-token-substitution-and-client-side-re-hydration/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Optimizing Small Language Models for NL2SQL via Chain-of-Thought Fine-Tuning",
+      "organization": "Google",
+      "url": "https://research.google/pubs/optimizing-small-language-models-for-nl2sql-via-chain-of-thought-fine-tuning/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "RosettaTrace: Human interpretable protein sequence design using rollout-guided search with Large Language Models",
+      "organization": "Google",
+      "url": "https://research.google/pubs/rosettatrace-human-interpretable-protein-sequence-design-using-rollout-guided-search-with-large-language-models/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model",
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Scalable Detection of Adversarial Synthetic Slop and Coordinated Media Abuse: A LoRA-Enabled Multimodal Defense System",
+      "organization": "Google",
+      "url": "https://research.google/pubs/scalable-detection-of-adversarial-synthetic-slop-and-coordinated-media-abuse-a-lora-enabled-multimodal-defense-system-3/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Surviving the Unseen: Predictive Defense for Novel Multi-Turn Multimodal Attacks",
+      "organization": "Google",
+      "url": "https://research.google/pubs/surviving-the-unseen-predictive-defense-for-novel-multi-turn-multimodal-attacks/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "TCO-driven Storage Provisioning for Exascale Data Centers",
+      "organization": "Google",
+      "url": "https://research.google/pubs/tco-driven-storage-provisioning-for-exascale-data-centers/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "The ACUTE Protocol: Operationalizing Language Model Activations for Better Calibration, Utility, and Trust",
+      "organization": "Google",
+      "url": "https://research.google/pubs/the-acute-protocol-operationalizing-language-model-activations-for-better-calibration-utility-and-trust/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Truthful Fair Division with Stochastic Valuations",
+      "organization": "Google",
+      "url": "https://research.google/pubs/truthful-fair-division-with-stochastic-valuations/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Unfit for stranding: a panel-scale multimodal-LLM audit of building-decarbonisation disclosure (BeDA)",
+      "organization": "Google",
+      "url": "https://research.google/pubs/unfit-for-stranding-a-panel-scale-multimodal-llm-audit-of-building-decarbonisation-disclosure-beda/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "VIP-MINGLE: A Corpus for Videoconference and In-Person Multimodal Interaction in Group Language Engagement",
+      "organization": "Google",
+      "url": "https://research.google/pubs/vip-mingle-a-corpus-for-videoconference-and-in-person-multimodal-interaction-in-group-language-engagement/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "What’s on My Network? Using Large Language Models to Identify Real-World IoT Devices at Scale",
+      "organization": "Google",
+      "url": "https://research.google/pubs/whats-on-my-network-using-large-language-models-to-identify-real-world-iot-devices-at-scale/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "ZA-SLAM: Leveraging Vision-Language Model for Zero-Shot Acoustic SLAM",
+      "organization": "Google",
+      "url": "https://research.google/pubs/za-slam-leveraging-vision-language-model-for-zero-shot-acoustic-slam/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "foundation-model"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "PIPE: Personalized Image-generation via Preference Encoding",
+      "organization": "Google",
+      "url": "https://research.google/pubs/pipe-personalized-image-generation-via-preference-encoding/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "post-training",
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "A Realistic Benchmark Dataset for Multi-Model Resume Screening and Candidate Ranking",
+      "organization": "Google",
+      "url": "https://research.google/pubs/a-realistic-benchmark-dataset-for-multi-model-resume-screening-and-candidate-ranking/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Bi-level Hierarchical Neural Contextual Bandits for Online Recommendation",
+      "organization": "Google",
+      "url": "https://research.google/pubs/bi-level-hierarchical-neural-contextual-bandits-for-online-recommendation/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "CAST: Modeling Visual State Transitions for Consistent Video Retrieval",
+      "organization": "Google",
+      "url": "https://research.google/pubs/cast-modeling-visual-state-transitions-for-consistent-video-retrieval/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Claim-Gated Source-Risk Auditing for Generative Search",
+      "organization": "Google",
+      "url": "https://research.google/pubs/claim-gated-source-risk-auditing-for-generative-search/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Data-usage descriptors as search metadata: the case of food security data and the National Data Platform (2015-2025)",
+      "organization": "Google",
+      "url": "https://research.google/pubs/data-usage-descriptors-as-search-metadata-the-case-of-food-security-data-and-the-national-data-platform-2015-2025/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Decoupling Exploration and Policy Optimization: Uncertainty Guided Tree Search for Hard Exploration",
+      "organization": "Google",
+      "url": "https://research.google/pubs/decoupling-exploration-and-policy-optimization-uncertainty-guided-tree-search-for-hard-exploration/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Dynamic Learning and Optimal Advertising Mechanism for LLM Platforms",
+      "organization": "Google",
+      "url": "https://research.google/pubs/dynamic-learning-and-optimal-advertising-mechanism-for-llm-platforms/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Human-GenAI Collaboration in Creative Ideation: A Study with Advertising Professionals",
+      "organization": "Google",
+      "url": "https://research.google/pubs/human-genai-collaboration-in-creative-ideation-a-study-with-advertising-professionals/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "In Search of \"Weird Corners\": Diagnosing the Limits of Convergent AI in Professional Creative Practice",
+      "organization": "Google",
+      "url": "https://research.google/pubs/in-search-of-weird-corners-diagnosing-the-limits-of-convergent-ai-in-professional-creative-practice/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Navigating the “Jagged Technological Frontier”: A Meta-Synthesis of AI Research",
+      "organization": "Google",
+      "url": "https://research.google/pubs/navigating-the-jagged-technological-frontier-a-meta-synthesis-of-ai-research/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Nudging Developers Toward Privacy: Evaluating the Impact of Personalized App Review Reports",
+      "organization": "Google",
+      "url": "https://research.google/pubs/nudging-developers-toward-privacy-evaluating-the-impact-of-personalized-app-review-reports/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Position: Explainability Research Must Prioritize Foundations over Ad-hoc Methods",
+      "organization": "Google",
+      "url": "https://research.google/pubs/position-explainability-research-must-prioritize-foundations-over-ad-hoc-methods/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Prospective multi-pathogen disease forecasting using autonomous LLM-guided tree search",
+      "organization": "Google",
+      "url": "https://research.google/pubs/prospective-multi-pathogen-disease-forecasting-using-autonomous-llm-guided-tree-search/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "QBAT: Model-based Query Budget Autotuner for Clustering-based Approximate Nearest Neighbor Search",
+      "organization": "Google",
+      "url": "https://research.google/pubs/qbat-model-based-query-budget-autotuner-for-clustering-based-approximate-nearest-neighbor-search/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Query-Aware Source-Risk Triage for Retrieval-Augmented Generation",
+      "organization": "Google",
+      "url": "https://research.google/pubs/query-aware-source-risk-triage-for-retrieval-augmented-generation/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Scientist-One: Verifiable Autonomous Research via Chain-of-Evidence",
+      "organization": "Google",
+      "url": "https://research.google/pubs/scientist-one-verifiable-autonomous-research-via-chain-of-evidence/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Search Intermediaries, Subscriptions, and Advertising",
+      "organization": "Google",
+      "url": "https://research.google/pubs/search-intermediaries-subscriptions-and-advertising/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Semantic Recall for Vector Search",
+      "organization": "Google",
+      "url": "https://research.google/pubs/semantic-recall-for-vector-search/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "The Differentiable Auditory Loop (DAL): An ML Framework for Hyper-Personalized Hearing Aids Using Biological Sound Representations",
+      "organization": "Google",
+      "url": "https://research.google/pubs/the-differentiable-auditory-loop-dal-an-ml-framework-for-hyper-personalized-hearing-aids-using-biological-sound-representations/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Type-Aware Ranking of Urban Similarity from Aerial Imagery",
+      "organization": "Google",
+      "url": "https://research.google/pubs/type-aware-ranking-of-urban-similarity-from-aerial-imagery/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "recommendation"
+      ],
+      "runs": [
+        "52037093938",
+        "52201361398",
+        "52425256305"
+      ]
+    },
+    {
+      "title": "Stakes-Adaptive Verification and Origin-Traced Rollback in Autonomous Agent Workflows",
+      "organization": "Google",
+      "url": "https://research.google/pubs/stakes-adaptive-verification-and-origin-traced-rollback-in-autonomous-agent-workflows/",
+      "source_queue_state": "identity_unresolved",
+      "tracks": [
+        "agent"
+      ],
+      "runs": [
+        "52201361398"
+      ]
+    }
+  ]
+}

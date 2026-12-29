@@ -10,6 +10,10 @@
 
 | 方向 | 方法 | 机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| notification filtering | [Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter](../../recommendation-components/2612.44087-burst-push/README.md) | Meta，2026-12-28 | 未发现官方代码 | `burst-push`：仅低成本组件，完整实验不复现 |
+| SGBC | [SGBC: A Stackelberg Game for Bidding and Charge Correction](../../recommendation-components/2612.44833-sgbc/README.md) | JD.com，2026-12-28 | 未发现官方代码 | `sgbc`：仅低成本组件，完整实验不复现 |
+| The Company You Keep | [The Company You Keep: Modeling Product Context for Search Advertising Image Generation](../../recommendation-components/2612.44931-product-context/README.md) | Sun Yat-sen University，2026-12-28 | [原作者入口](https://github.com/JD-GenX/Context_Aware_Gen)；Verified author repository | 计划键 `product-context`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| CoDiA | [When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation](../../recommendation-components/2612.44930-codia/README.md) | Sun Yat-sen University，2026-12-28 | [原作者入口](https://github.com/JD-GenX/CoDiA)；Verified author repository | 计划键 `codia`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | ranking | [The Scalpel Edit: Targeted Weight Editing for LLM Rankers in Tencent Yuanbao Search](../../recommendation-components/2612.40698-scalpel-edit/README.md) | Tencent Yuanbao Team，2026-12-24 | 未发现官方代码 | `scalpel-edit`：仅低成本组件，完整实验不复现 |
 | conversion rate | [Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction](../../recommendation-components/2612.33820-ceos/README.md) | Meituan，2026-12-21 | 未发现官方代码 | `ceos`：仅低成本组件，完整实验不复现 |
 | pathwise credit | [From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation](../../recommendation-components/2612.35210-s2t-po/README.md) | City University of Hong Kong，2026-12-21 | [原作者入口](https://github.com/Applied-Machine-Learning-Lab/KDD2027-S2TPO)；Verified author repository | 计划键 `s2t-po`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |

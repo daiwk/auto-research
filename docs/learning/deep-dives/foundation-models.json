@@ -2603,6 +2603,15 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "foundation-models:sourcekv",
+          "position": "长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。",
+          "tradeoff": "本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -2779,6 +2788,14 @@
           "papers": [
             "foundation-models:contention-aware-kv",
             "foundation-models:agentkv"
+          ]
+        },
+        {
+          "title": "GQA 和 SourceKV 各自在哪个层面共享信息？只有三个源头做检索，是否意味着缓存也只需存三个头？",
+          "body": "GQA 让多个查询头读取同一组键和值。SourceKV 在不同 KV 头之间共享检索位置，每个目标头仍有自己的历史。两者可以叠加，检索头数量无法直接推导持久缓存容量。",
+          "papers": [
+            "foundation-models:sourcekv",
+            "foundation-models:gqa"
           ]
         }
       ],
@@ -3004,9 +3021,19 @@
             "foundation-models:contention-aware-kv",
             "foundation-models:agentkv"
           ]
+        },
+        {
+          "id": "dec29-sourcekv",
+          "question": "GQA 和 SourceKV 各自在哪个层面共享信息？只有三个源头做检索，是否意味着缓存也只需存三个头？",
+          "answer": "GQA 让多个查询头读取同一组键和值。SourceKV 在不同 KV 头之间共享检索位置，每个目标头仍有自己的历史。两者可以叠加，检索头数量无法直接推导持久缓存容量。",
+          "example": "两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。",
+          "papers": [
+            "foundation-models:sourcekv",
+            "foundation-models:gqa"
+          ]
         }
       ],
-      "updated": "2026-12-21",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "foundation-models:agentkv",
         "foundation-models:e-means",
@@ -3057,7 +3084,8 @@
         "foundation-models:kv2-cache",
         "foundation-models:rebasis-compression",
         "foundation-models:closed-book-thinking",
-        "foundation-models:contention-aware-kv"
+        "foundation-models:contention-aware-kv",
+        "foundation-models:sourcekv"
       ],
       "updates": [
         {
@@ -3354,6 +3382,16 @@
           "summary": "Added Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression with its fixed source, mechanism/cost boundary and local review scope.",
           "source_revisions": {
             "foundation-models:contention-aware-kv": "1fba52fdcb71503ef4a3e244f298b2cf8799c9ffe246b370f897cb5de47a86db"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "foundation-models:sourcekv"
+          ],
+          "summary": "GQA 让多个查询头读取同一组键和值。SourceKV 在不同 KV 头之间共享检索位置，每个目标头仍有自己的历史。两者可以叠加，检索头数量无法直接推导持久缓存容量。",
+          "source_revisions": {
+            "foundation-models:sourcekv": "1d75769c5e083fbd8a353e2ba8c1dc8ead73933c0d0300fab8fd11b2bb7cdecc"
           }
         }
       ]
@@ -4049,6 +4087,15 @@
             "背景与主要改动",
             "本地复现"
           ]
+        },
+        {
+          "paper": "foundation-models:rank1-first",
+          "position": "检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。",
+          "tradeoff": "本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。",
+          "sections": [
+            "背景与主要改动",
+            "本地复现"
+          ]
         }
       ],
       "analysis": [
@@ -4251,6 +4298,14 @@
           "papers": [
             "foundation-models:loo-ridge",
             "foundation-models:fuse-verifiers"
+          ]
+        },
+        {
+          "title": "与 Inferential Distance 都按样本分层时，可以用推断难度取代检索间隔吗？",
+          "body": "Inferential Distance 观察从前提支持新内容词需要哪些推断。这里的间隔来自查询、候选和相关性标注。语义简单的查询也可能对应多个近似候选，因此两种分层回答不同问题。",
+          "papers": [
+            "foundation-models:rank1-first",
+            "foundation-models:inferential-distance"
           ]
         }
       ],
@@ -4514,9 +4569,19 @@
             "foundation-models:loo-ridge",
             "foundation-models:fuse-verifiers"
           ]
+        },
+        {
+          "id": "dec29-rank1-first",
+          "question": "与 Inferential Distance 都按样本分层时，可以用推断难度取代检索间隔吗？",
+          "answer": "Inferential Distance 观察从前提支持新内容词需要哪些推断。这里的间隔来自查询、候选和相关性标注。语义简单的查询也可能对应多个近似候选，因此两种分层回答不同问题。",
+          "example": "全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。",
+          "papers": [
+            "foundation-models:rank1-first",
+            "foundation-models:inferential-distance"
+          ]
         }
       ],
-      "updated": "2026-12-26",
+      "updated": "2026-12-29",
       "reviewed_papers": [
         "foundation-models:activation-model-scanner",
         "foundation-models:combinatorial-watermark",
@@ -4553,7 +4618,8 @@
         "foundation-models:seese3",
         "foundation-models:spanner",
         "foundation-models:inferential-distance",
-        "foundation-models:loo-ridge"
+        "foundation-models:loo-ridge",
+        "foundation-models:rank1-first"
       ],
       "updates": [
         {
@@ -4858,6 +4924,16 @@
           "summary": "Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准有可见训练标签，但每个样本的校准分数必须排除它对拟合的直接影响。留一似然用于选参，最终泛化仍需独立测试。",
           "source_revisions": {
             "foundation-models:loo-ridge": "c42724047f6f0ef57a59faf622899e67fd60572e578b68f17f87794d761fd33b"
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "papers": [
+            "foundation-models:rank1-first"
+          ],
+          "summary": "Inferential Distance 观察从前提支持新内容词需要哪些推断。这里的间隔来自查询、候选和相关性标注。语义简单的查询也可能对应多个近似候选，因此两种分层回答不同问题。",
+          "source_revisions": {
+            "foundation-models:rank1-first": "2d45674e175fd9e85ac25069f7e8c13fc9a15972d6b504aeeb9c0cee49996689"
           }
         }
       ]

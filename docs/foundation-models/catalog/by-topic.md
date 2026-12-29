@@ -452,9 +452,16 @@
 
 ### 主动评测与性能估计
 
+- [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](../../foundation-models/2612.41879-rank1-first/README.md)（`rank1-first`）：检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。
 - [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../foundation-models/2612.39656-loo-ridge/README.md)（`loo-ridge`）：岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。
 - [Sample Efficient Ranking of Language Models Using Pairwise Comparisons](../../foundation-models/2611.36603-pairwise-eprocess-ranking/README.md)（`pairwise-eprocess-ranking`）：LLM排名同时决定比较哪两个模型、用哪个prompt收集偏好。本文对一对模型维护两个方向的e-process；预测器只用prompt文本及已观察历史提出有区分力的问题，真实标注才更新证据。排序器请求比较，误差预算按估计难度分配。偏好可能循环，因此保证针对同一排序器在真实两两胜者下的输出，不是全局最优排行榜。
 - [ProEval: Proactive Failure Discovery and Efficient Performance Estimation for Generative AI Evaluation](../../foundation-models/2604.23099-proeval/README.md)（`proeval`）：昂贵模型或评审器不适合每次全量评分。ProEval复用历史模型之间逐题表现的相关性，形成目标模型的概率评分替身；目标分数只在对应题被选中后传入更新。主源：[v1 §2.1–2.4 Eq2、5、7、10、12](https://arxiv.org/html/2604.23099v1#S2)。
+
+### KV cache 与上下文压缩
+
+- [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](../../foundation-models/2612.41824-sourcekv/README.md)（`sourcekv`）：长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。
+- [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../foundation-models/2612.27983-contention-aware-kv/README.md)（`contention-aware-kv`）：质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- [Folding Attention Biases into Keys Makes Compacted KV Caches Run on Standard Kernels](../../foundation-models/2610.36520-fold-bias/README.md)（`fold-bias`）：Attention Matching（AM）保留部分 keys，拟合每个保留项的静态 logit bias 和 values。标准 KV cache / attention 内核未必接收这项 bias；直接丢掉它，会改变压缩后注意力。FoldBias 在每个 head 的上下文 queries 上拟合一个共享方向，把每项 bias 写成沿该方向的 key 位移，保持 head 维度和模型自身 query 路径。
 
 ### 能力评测与推理协议
 
@@ -469,11 +476,6 @@
 ### 长上下文与可见性控制
 
 - [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../foundation-models/2612.28085-closed-book-thinking/README.md)（`closed-book-thinking`）：阅读协议先记录笔记，再在后续推理中隐藏文档 KV 块，以降低长上下文解码成本。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
-
-### KV cache 与上下文压缩
-
-- [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../foundation-models/2612.27983-contention-aware-kv/README.md)（`contention-aware-kv`）：质量—成本函数在移动设备共跑任务产生争用时选择 KV 压缩策略。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
-- [Folding Attention Biases into Keys Makes Compacted KV Caches Run on Standard Kernels](../../foundation-models/2610.36520-fold-bias/README.md)（`fold-bias`）：Attention Matching（AM）保留部分 keys，拟合每个保留项的静态 logit bias 和 values。标准 KV cache / attention 内核未必接收这项 bias；直接丢掉它，会改变压缩后注意力。FoldBias 在每个 head 的上下文 queries 上拟合一个共享方向，把每项 bias 写成沿该方向的 key 位移，保持 head 维度和模型自身 query 路径。
 
 ### 扩散解码与缓存
 

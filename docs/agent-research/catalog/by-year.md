@@ -4,6 +4,9 @@
 
 ## 2026
 
+- 2026-12 · [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](../2612.41935-engram-sql/README.md)（`engram-sql`）：SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
+- 2026-12 · [Real-Time Computer Use Agents with Asymmetric Self-Play](../2612.41976-speedcua/README.md)（`speedcua`）：在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。
+- 2026-12 · [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](../2612.41797-solar-ma/README.md)（`solar-ma`）：智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。
 - 2026-12 · [RoLT: Robot Learning with Text](../2612.30082-rolt-action/README.md)（`rolt-action`）：RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。
 - 2026-12 · [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](../2612.28288-google-nmr/README.md)（`google-nmr`）：化学 Agent 结合正向 NMR 模拟、自适应搜索和验证来解析实验谱图。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 - 2026-12 · [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../2612.29081-vam-memory-selection/README.md)（`vam-memory-selection`）：VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。

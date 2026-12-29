@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-29",
+  "component_tests": 147,
+  "seed_diagnostics": 33,
+  "raw_seconds": 5.685390459024347,
+  "remote_ci": "Check the pull request for current results."
+}

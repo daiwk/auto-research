@@ -7,7 +7,7 @@ hide:
 
 # 列表与业务控制：重排、出价和长期价值
 
-[搜广推](index.md) / 180 个问题 · 45 篇论文
+[搜广推](index.md) / 192 个问题 · 48 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,168 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">192 个问题 · 48 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 为什么要同时评价标题和图片？ 单独表现好的两项组合后可能重复或互相矛盾。 标题已强调续航，图片可以展示经过核实的便携特性。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-codia-674becc7" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-113fb59dda2fc3af">为什么要同时评价标题和图片？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>单独表现好的两项组合后可能重复或互相矛盾。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>标题已强调续航，图片可以展示经过核实的便携特性。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-113fb59dda2fc3af">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 两种生成器如何共用排序反馈？ 先把同组名次转换成标准化优势，再分别作用于文字和去噪轨迹。 同一候选的优势为正时，两端都得到正向信号，裁剪比例分别计算。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-9a7bbfe37972137f">两种生成器如何共用排序反馈？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>先把同组名次转换成标准化优势，再分别作用于文字和去噪轨迹。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>同一候选的优势为正时，两端都得到正向信号，裁剪比例分别计算。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-9a7bbfe37972137f">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 图 4b 的相对提升使用哪条基线？ 图右轴以去掉 MGRPO 的 CoDiA 为零点。 1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-273a313787cd17d3">图 4b 的相对提升使用哪条基线？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>图右轴以去掉 MGRPO 的 CoDiA 为零点。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>1.441% 对 1.378% 相对约增 4.6%，CTOP 加 AutoPP 的 1.376% 是另一行。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-273a313787cd17d3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:codia" data-paper-title="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 标题和主图分别优化时容易重复卖点，甚至传达矛盾信息。CoDiA 先规划标题和视觉内容，再按图文组合的预期点击表现调整两个生成模块。 成本过高，不复现（审查 DONE）。本地核实论文与作者源码版本，未运行联合训练或线上投放。本地核实论文与作者源码版本，未运行联合训练或线上投放。单算归一化奖励无法验证文字与扩散模型共享的梯度路径，也无法验证点击收益。  CoDiA MAd multimodal advertising MGRPO CTR reward diffusion renderer 搜广推 列表与业务控制：重排、出价和长期价值 只更新规划器能验证联合训练吗？ 需要核查渲染策略也接收同一候选的优势，并保留规划条件的梯度路径。 只训练自回归端的消融 CTR 为 1.266%，完整模型为 1.441%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-355a1fdc32023891">只更新规划器能验证联合训练吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Acodia">When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>需要核查渲染策略也接收同一候选的优势，并保留规划条件的梯度路径。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只训练自回归端的消融 CTR 为 1.266%，完整模型为 1.441%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44930v1">原论文</a> · <a href="../../../../recommendation-components/2612.44930-codia/">实现解读</a> · <a href="#qa-355a1fdc32023891">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 为什么使用历史同屏商品？ 历史记录可以提前汇总，让生成阶段看到竞争环境。 周围商品都强调容量时，目标商品可以突出有证据支持的轻量设计。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-product-context-c1463a95" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-db83925a4f1ce629">为什么使用历史同屏商品？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>历史记录可以提前汇总，让生成阶段看到竞争环境。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>周围商品都强调容量时，目标商品可以突出有证据支持的轻量设计。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-db83925a4f1ce629">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 排序 CCS 如何给四张图分配奖励？ 按名次从高到低依次给 1、0.75、0.5、0.25，再在同组标准化。 第三名的原始奖励为 0.5。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-57ecb9331acf3de1">排序 CCS 如何给四张图分配奖励？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>按名次从高到低依次给 1、0.75、0.5、0.25，再在同组标准化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>第三名的原始奖励为 0.5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-57ecb9331acf3de1">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 表 5 的 7.49% 和 0.63 个百分点如何对应？ 绝对差值除以 CAIG 的 CTR 得出相对变化。 9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-c66eac814141ed94">表 5 的 7.49% 和 0.63 个百分点如何对应？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>绝对差值除以 CAIG 的 CTR 得出相对变化。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>9.04% 减 8.41% 为 0.63 个百分点，再除以 8.41% 得约 7.49%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-c66eac814141ed94">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:product-context" data-paper-title="The Company You Keep: Modeling Product Context for Search Advertising Image Generation" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="The Company You Keep: Modeling Product Context for Search Advertising Image Generation 搜广推与 LLM 应用 Sun Yat-sen University 2026-12-28 同一件商品有哪些值得突出的卖点，取决于旁边出现的商品。作者将历史同屏商品汇总到目标商品层面，用共享的竞争信息生成广告图并比较多张候选。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对固定原文、作者仓库与实验成本。未下载模型、训练上下文模块、渲染广告或开展线上实验。独立的名次换算无法验证上下文信息是否改善了选图。  The Company You Keep ContextAd competitive context CCS context-aware generation search advertising 搜广推 列表与业务控制：重排、出价和长期价值 如何避免让实验期点击泄漏进生成上下文？ 在实验开始前截断历史日志，并让不同方法使用相同目标商品。 测试从第 15 天开始时，构造上下文只能使用此前数据。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-f09d2e3d5c7270ae">如何避免让实验期点击泄漏进生成上下文？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aproduct-context">The Company You Keep: Modeling Product Context for Search Advertising Image Generation</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Sun Yat-sen University</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在实验开始前截断历史日志，并让不同方法使用相同目标商品。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>测试从第 15 天开始时，构造上下文只能使用此前数据。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44931v1">原论文</a> · <a href="../../../../recommendation-components/2612.44931-product-context/">实现解读</a> · <a href="#qa-f09d2e3d5c7270ae">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 为什么每个广告主单独截断价值？ 一个广告主超出预算的价值不能抵消另一个广告主的缺口。 两者预算各为 5，累计价值为 8 和 2，福利为 7。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<span id="paper-recommendation-sgbc-10f45b03" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-8cd33f1329aae735">为什么每个广告主单独截断价值？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>一个广告主超出预算的价值不能抵消另一个广告主的缺口。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两者预算各为 5，累计价值为 8 和 2，福利为 7。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-8cd33f1329aae735">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 调整动作如何变成实际修正量？ 将动作乘以已分配机会的基础收费，再从该收费扣除修正量。 收费 20，动作为 0.1，修正量为 2，实际收费为 18。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-29f4f1bdb62475bb">调整动作如何变成实际修正量？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>将动作乘以已分配机会的基础收费，再从该收费扣除修正量。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>收费 20，动作为 0.1，修正量为 2，实际收费为 18。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-29f4f1bdb62475bb">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 乐观响应是否允许牺牲跟随者的最优性？ 只能在跟随者同样最优的响应中比较领导者收益。 损失为 1、1、2，福利为 4、8、99，选择第二项。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-7923e09e9898b9ea">乐观响应是否允许牺牲跟随者的最优性？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只能在跟随者同样最优的响应中比较领导者收益。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>损失为 1、1、2，福利为 4、8、99，选择第二项。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-7923e09e9898b9ea">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:sgbc" data-paper-title="SGBC: A Stackelberg Game for Bidding and Charge Correction" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="SGBC: A Stackelberg Game for Bidding and Charge Correction 搜广推与 LLM 应用 JD.com 2026-12-28 广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。 成本过高，不复现（审查 DONE）。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。本地在有限策略集和合成轨迹上计算福利与跟随者损失，采用对角映射与欧氏范数，再精确枚举乐观最优响应。未训练 BR-SGBC 的双 Transformer 或 PPO，未验证动态福利界和线上收益。  SGBC BR-SGBC Stackelberg game bidding charge correction liquid welfare 搜广推 列表与业务控制：重排、出价和长期价值 为什么先对轨迹求均值再选策略？ 固定策略必须在事前确定，逐条轨迹挑赢家会用到未来信息。 两条轨迹上收益分别为 0、10 和 6、6 的两种策略，按均值选第二种。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-37dbb514d6982dbd">为什么先对轨迹求均值再选策略？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Asgbc">SGBC: A Stackelberg Game for Bidding and Charge Correction</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · JD.com</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>固定策略必须在事前确定，逐条轨迹挑赢家会用到未来信息。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两条轨迹上收益分别为 0、10 和 6、6 的两种策略，按均值选第二种。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44833v1">原论文</a> · <a href="../../../../recommendation-components/2612.44833-sgbc/">实现解读</a> · <a href="#qa-37dbb514d6982dbd">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:s2t-po" data-paper-title="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/slates-business-value" data-search="From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation 搜广推与 LLM 应用 City University of Hong Kong 2026-12-21 §3.2–3.5 用自助采样训练的评论家集成对同一请求的候选整页估值，扣除分歧惩罚后在组内标准化。固定其他商品，将一个商品的语义 ID 从全 PAD 依次恢复。各步价值差提供局部贡献，页内中心化后叠加到等分的页面优势。训练用逐 token 裁剪目标与前向 KL，线上无需评论家。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地只核对原文，未实现训练或推理路径。  pathwise credit generative retrieval 搜广推 列表与业务控制：重排、出价和长期价值 为什么 S2T-PO 需要把会话反馈细分到商品语义 ID 的每一步？ 整页回报混合了多件商品的影响，同一商品的粗粒度选择和细粒度选择也可能方向相反。逐步估值让策略可以区分哪些决策增加了预期长期价值。 页面整体表现较弱，但其中一件商品选择了合适的类目，随后却选错规格。给所有生成步骤相同的惩罚会同时压低有用的类目选择。 2026-12-26">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 列表与业务控制：重排、出价和长期价值</a></p>
 <span id="paper-recommendation-s2t-po-fd31800b" class="ar-learning-paper-anchor"></span>

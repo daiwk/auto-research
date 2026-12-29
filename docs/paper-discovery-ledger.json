@@ -218879,6 +218879,251 @@
           }
         }
       ]
+    },
+    {
+      "batch": "latest-20261229-paper-intake",
+      "scope_kind": "latest-paper-intake",
+      "checked_at": "2026-12-29T17:23:29+08:00",
+      "window": "2026-12-17 through 2026-12-29",
+      "sources": [
+        "three scheduled runs with two recall modes and four direct category queries",
+        "arXiv announcements, metadata and versioned PDFs",
+        "institution pages and upstream repositories"
+      ],
+      "required_tracks": [
+        "recommendation",
+        "foundation-model",
+        "post-training",
+        "agent"
+      ],
+      "coverage": {
+        "coverage_complete": false,
+        "watermark_advanced": false,
+        "watermark": "2026-12-18",
+        "overlap_start": "2026-12-17",
+        "source_artifact": "research-audits/dec29-latest/source-coverage.json"
+      },
+      "review_watermark_advanced": false,
+      "coverage_complete": false,
+      "delivery_artifact": "research-audits/dec29-latest/README.md",
+      "candidates": [
+        {
+          "id": "2612.41935",
+          "priority": "P1",
+          "track": "agent",
+          "key": "engram-sql",
+          "doc": "agent-research/2612.41935-engram-sql/README.md",
+          "revision": 1,
+          "status": "deferred",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false,
+          "reason": "第 8 节说明部署依赖专有源代码、受限遥测和内部运行日志。表 2、3 涉及 21,150 项记忆、467 个计划模板和历史缺陷标签，公开汇总无法重建按时间回放的候选集、匹配器和核验证据。未找到作者公开实现。",
+          "review_done": true,
+          "review_resolution": "not_reproduced_high_cost",
+          "cost_assessment": {
+            "source": "https://arxiv.org/pdf/2612.41935v1",
+            "basis": "第 8 节说明部署依赖专有源代码、受限遥测和内部运行日志。表 2、3 涉及 21,150 项记忆、467 个计划模板和历史缺陷标签，公开汇总无法重建按时间回放的候选集、匹配器和核验证据。未找到作者公开实现。",
+            "source_location": "Method and experiment sections",
+            "available_resource": "one NVIDIA A100 or A30, or local Mac",
+            "decision": "成本过高，不复现（审查 DONE）",
+            "cost_type": "paper configuration, not locally measured",
+            "local_budget": {
+              "checkpoint_download_bytes": 0,
+              "dataset_download_bytes": 0,
+              "paid_api_calls": 0
+            }
+          }
+        },
+        {
+          "id": "2612.41797",
+          "priority": "P1",
+          "track": "agent",
+          "key": "solar-ma",
+          "doc": "agent-research/2612.41797-solar-ma/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.41976",
+          "priority": "P1",
+          "track": "agent",
+          "key": "speedcua",
+          "doc": "agent-research/2612.41976-speedcua/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.44503",
+          "priority": "P1",
+          "track": "post-training",
+          "key": "opd-signs",
+          "doc": "post-training/2612.44503-opd-signs/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.41824",
+          "priority": "P1",
+          "track": "foundation-model",
+          "key": "sourcekv",
+          "doc": "foundation-models/2612.41824-sourcekv/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.44930",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "codia",
+          "doc": "recommendation-components/2612.44930-codia/README.md",
+          "revision": 1,
+          "status": "deferred",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false,
+          "reason": "第 5 页在 B200 上训练规划器约 2 小时，扩散两阶段约 72 和 36 小时，奖励模型约 72 小时，MGRPO 约 50 小时。联合训练与京东线上投放超出本地预算。",
+          "review_done": true,
+          "review_resolution": "not_reproduced_high_cost",
+          "cost_assessment": {
+            "source": "https://arxiv.org/pdf/2612.44930v1",
+            "basis": "第 5 页在 B200 上训练规划器约 2 小时，扩散两阶段约 72 和 36 小时，奖励模型约 72 小时，MGRPO 约 50 小时。联合训练与京东线上投放超出本地预算。",
+            "source_location": "Method and experiment sections",
+            "available_resource": "one NVIDIA A100 or A30, or local Mac",
+            "decision": "成本过高，不复现（审查 DONE）",
+            "cost_type": "paper configuration, not locally measured",
+            "local_budget": {
+              "checkpoint_download_bytes": 0,
+              "dataset_download_bytes": 0,
+              "paid_api_calls": 0
+            }
+          }
+        },
+        {
+          "id": "2612.44931",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "product-context",
+          "doc": "recommendation-components/2612.44931-product-context/README.md",
+          "revision": 1,
+          "status": "deferred",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false,
+          "reason": "第 5 页在四张 B200 上依次用约 12、10、24、22 小时训练，包含扩散渲染与 GRPO。第 4 页的上下文依赖 14 天京东搜索日志，线上验证还需真实搜索广告流量。",
+          "review_done": true,
+          "review_resolution": "not_reproduced_high_cost",
+          "cost_assessment": {
+            "source": "https://arxiv.org/pdf/2612.44931v1",
+            "basis": "第 5 页在四张 B200 上依次用约 12、10、24、22 小时训练，包含扩散渲染与 GRPO。第 4 页的上下文依赖 14 天京东搜索日志，线上验证还需真实搜索广告流量。",
+            "source_location": "Method and experiment sections",
+            "available_resource": "one NVIDIA A100 or A30, or local Mac",
+            "decision": "成本过高，不复现（审查 DONE）",
+            "cost_type": "paper configuration, not locally measured",
+            "local_budget": {
+              "checkpoint_download_bytes": 0,
+              "dataset_download_bytes": 0,
+              "paid_api_calls": 0
+            }
+          }
+        },
+        {
+          "id": "2612.41879",
+          "priority": "P1",
+          "track": "foundation-model",
+          "key": "rank1-first",
+          "doc": "foundation-models/2612.41879-rank1-first/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.44833",
+          "priority": "P1",
+          "track": "recommendation",
+          "key": "sgbc",
+          "doc": "recommendation-components/2612.44833-sgbc/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.44087",
+          "priority": "P0",
+          "track": "recommendation",
+          "key": "burst-push",
+          "doc": "recommendation-components/2612.44087-burst-push/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.45238",
+          "priority": "P1",
+          "track": "post-training",
+          "key": "dga",
+          "doc": "post-training/2612.45238-dga/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.44975",
+          "priority": "P1",
+          "track": "post-training",
+          "key": "espot",
+          "doc": "post-training/2612.44975-espot/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.42394",
+          "priority": "P1",
+          "track": "post-training",
+          "key": "kpop-combined",
+          "doc": "post-training/2612.42394-kpop-combined/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        },
+        {
+          "id": "2612.42984",
+          "priority": "P1",
+          "track": "post-training",
+          "key": "live-opd",
+          "doc": "post-training/2612.42984-live-opd/README.md",
+          "revision": 1,
+          "status": "implemented",
+          "full_experiment_status": "not_reproduced_high_cost",
+          "automatic_retry": false,
+          "automatic_implementation_queue": false
+        }
+      ]
     }
   ]
 }

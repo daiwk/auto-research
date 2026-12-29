@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "previous": "docs/research-audits/dec26-latest/metadata-index.tsv",
+  "previous_sha256": "d8b7f78789e7c4148144100ab28724a68d984c6268403fedcbbff441fe8987ca",
+  "scheduled_only_comparison": {
+    "overlap": 2611,
+    "new": {
+      "2612.41793": "out of scope: cardiac MRI segmentation",
+      "2612.41797": "solar-ma",
+      "2612.41824": "sourcekv",
+      "2612.41879": "rank1-first",
+      "2612.41935": "engram-sql",
+      "2612.41937": "out of scope: photovoltaic power forecasting",
+      "2612.41976": "speedcua"
+    },
+    "differences": {
+      "2612.35449": {
+        "current": 1,
+        "previous": 2,
+        "previous_hash": "45218d4027f51be7cd356e5b42b72079de3815db226d66966b6becd24161ba9b",
+        "captured_hash": "ff4a621a3cbc4f146be962e82ca1ae608a60ee625ac9674cab69adc068a9abd1"
+      },
+      "2612.39993": {
+        "current": 1,
+        "previous": 1,
+        "previous_hash": "0c9f7bc4e4d730ad7e4c77804fe754435344e567b7fd0fab676f0e7cae6b6bfd",
+        "captured_hash": "00c1ac2d1fcd39f7784835b54e46e6a18ab72db608b29761fbcff146378e9447"
+      },
+      "2612.40778": {
+        "current": 1,
+        "previous": 1,
+        "previous_hash": "23066dd06e39ea5d59f020e7bc19eb148033885ff20fd8695f4c144d50935c22",
+        "captured_hash": "c0b408b90264a80434420dda69f8a5a2417eb17de9766d62c2e3fd9ffab00f4a"
+      },
+      "2612.41086": {
+        "current": 1,
+        "previous": 1,
+        "previous_hash": "ec0bb0b30fafe4fce6378c934712241e1282a566c379c22ebde7bf2c50410326",
+        "captured_hash": "a92cdf7351abbe7f69ad7bcd2a33211efd45b4cd575d9e5571151bf71ff93d8b"
+      }
+    }
+  },
+  "merged_new_ids": 857,
+  "disposition": "A lower observed version never replaces an earlier reviewed version. Retain previous records outside the new snapshot. New IDs do not imply review or an implementation commitment."
+}

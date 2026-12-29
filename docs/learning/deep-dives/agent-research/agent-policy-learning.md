@@ -7,7 +7,7 @@ hide:
 
 # 交互学习：统一轨迹之后，信用和教师信息怎样分配
 
-[Agent](../index.md) · 更新 2026-12-18 · 62 篇主题资料 / 15 篇重点对照
+[Agent](../index.md) · 更新 2026-12-29 · 63 篇主题资料 / 16 篇重点对照
 
 Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepGPO分别利用重复状态、回报方差与命令依赖分配信用；Frontier-OPD和ASTEROID则改变教师数据怎样进入学生学习。记录成轨迹只是入口，训练目标和可见信息才定义算法。
 
@@ -40,6 +40,7 @@ Agent Lightning先把执行整理成可训练transition；GiGPO、AdaStep和DepG
 | [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md) · [原始来源](https://arxiv.org/abs/2612.13675v1)<br>章节：背景与主要改动、核心公式与信息隔离、结果、负控与边界、同主题比较与边界 | OSCP 在同一在线策略上加入训练辅助目标，从成功轨迹生成顺序变化，只对状态变化词元及 EOS 计算辅助损失。 | State2State 用探索派生和验证的目标构造中训练任务。OSCP 依赖成功轨迹及环境状态记录的完备性，目标超预算会丢弃。 |
 | [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../../agent-research/2612.16519-in-context-continual-learning/README.md) · [原始来源](https://arxiv.org/abs/2612.16519v1)<br>章节：背景与主要改动、核心公式、结果、负控与边界、同主题比较与边界 | 通过同局四条动作轨迹比较提示质量、切换前历史及段内学习差距，参考策略与 F 共享迟一轮的真实提示。 | HarnessBandit 决定哪个 harness 得到下一笔训练预算。配对遗憾用匹配条件测已发生的决策，训练调度仍需要进度和迁移信号。 |
 | [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../../../agent-research/2612.21970-artrl-online/README.md) · [原始来源](https://arxiv.org/abs/2612.21970v1)<br>章节：同主题比较与边界 | ArtRL 将二元组反馈用于训练期间的异步任务版本刷新。 | T1 提供终端执行反馈的策略学习路线，ArtRL 需要额外的轨迹改写、版本协调与独立 verifier。 |
+| [Real-Time Computer Use Agents with Asymmetric Self-Play](../../../agent-research/2612.41976-speedcua/README.md) · [原始来源](https://arxiv.org/abs/2612.41976v1)<br>章节：背景与主要改动、本地复现 | 在持续变化的界面上，智能体完成推理时可能已错过操作机会。SpeedCUA 让 4B 执行者操作界面，27B 监督者在后台给出计划、检查进展，必要时复核完成声明或接管操作。训练时两者轮流适应对方。 | 本地只验证算法 1 和式 3 至 6 的交替策略更新。两个可训练的分类策略在合成任务中联合采样，每种子 128 条轨迹。单测用有限差分核验梯度，检查冻结顺序和无有效目标时跳过更新。没有模型预训练、桌面操作或实时性能测量。 |
 
 </div>
 
@@ -110,6 +111,12 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 同一个任务名可能指不同难度版本。若旧版本信号迟到，直接用它更新新版本会混淆策略变化与环境变化。独立验收适合检查可解性，最终策略能力仍以隔离任务验证。
 
 对照来源：[artrl-online](../../../agent-research/2612.21970-artrl-online/README.md) · [t1-terminal-rl](../../../agent-research/2609.11042-t1-terminal-rl/README.md)
+
+### 同一条轨迹有好坏不同的动作，GiGPO 和 SpeedCUA 分别怎样分配反馈？
+
+GiGPO 在轨迹组之外，还比较不同轨迹中到达相同锚点状态的动作。SpeedCUA 在当前阶段只更新一个角色，该角色的目标 token 共用所在轨迹的组内优势。按角色冻结能分开更新对象，仍无法指出轨迹中哪一步决定了成败。
+
+对照来源：[speedcua](../../../agent-research/2612.41976-speedcua/README.md) · [gigpo](../../../agent-research/2505.10978-gigpo/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -235,9 +242,23 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 
     对照来源：[artrl-online](../../../agent-research/2612.21970-artrl-online/README.md) · [t1-terminal-rl](../../../agent-research/2609.11042-t1-terminal-rl/README.md)
 
+### 同一条轨迹有好坏不同的动作，GiGPO 和 SpeedCUA 分别怎样分配反馈？ {#cross-dec29-speedcua}
+
+??? note "展开答案与例子"
+
+    **答案：** GiGPO 在轨迹组之外，还比较不同轨迹中到达相同锚点状态的动作。SpeedCUA 在当前阶段只更新一个角色，该角色的目标 token 共用所在轨迹的组内优势。按角色冻结能分开更新对象，仍无法指出轨迹中哪一步决定了成败。
+
+    **教学例子：** 两个任务都走十步，其中一个等待多次阻塞复核，实际时间可能更长。
+
+    对照来源：[speedcua](../../../agent-research/2612.41976-speedcua/README.md) · [gigpo](../../../agent-research/2505.10978-gigpo/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · GiGPO 在轨迹组之外，还比较不同轨迹中到达相同锚点状态的动作。SpeedCUA 在当前阶段只更新一个角色，该角色的目标 token 共用所在轨迹的组内优势。按角色冻结能分开更新对象，仍无法指出轨迹中哪一步决定了成败。
+
+涉及：[speedcua](../../../agent-research/2612.41976-speedcua/README.md)
 
 **2026-12-18** · 纳入在线任务版本、过期信号和独立正负验收。
 
@@ -279,7 +300,7 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 
 覆盖 53 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 62 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 63 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -345,6 +366,7 @@ O 与 F 固定游戏和切换提示时序，通过去除切换前历史来测期
 - [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](../../../agent-research/2612.13675-oscp/README.md)
 - [Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity](../../../agent-research/2612.16519-in-context-continual-learning/README.md)
 - [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](../../../agent-research/2612.21970-artrl-online/README.md)
+- [Real-Time Computer Use Agents with Asymmetric Self-Play](../../../agent-research/2612.41976-speedcua/README.md)
 
 </details>
 

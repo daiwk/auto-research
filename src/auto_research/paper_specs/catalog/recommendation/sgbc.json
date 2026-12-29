@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "key": "sgbc",
+  "title": "SGBC: A Stackelberg Game for Bidding and Charge Correction",
+  "paper_url": "https://arxiv.org/abs/2612.44833v1",
+  "reviewed_version_url": "https://arxiv.org/pdf/2612.44833v1",
+  "reviewed_version": "v1",
+  "reviewed_arxiv_id": "2612.44833v1",
+  "detail_path": "recommendation-components/2612.44833-sgbc/README.md",
+  "first_author": "Luzhan Yuan",
+  "first_author_affiliation": "JD.com",
+  "first_author_affiliation_source": "https://arxiv.org/pdf/2612.44833v1#page=1",
+  "affiliation_evidence": "Fixed paper byline, page 1",
+  "organizations": [
+    "JD.com"
+  ],
+  "verified_priority_organizations": [],
+  "published": "2026-12-28",
+  "published_at": "2026-12-28T13:22:37Z",
+  "updated_at": "2026-12-28T13:22:37Z",
+  "publication_date_precision": "second",
+  "date_precision": "second",
+  "announced_on": null,
+  "first_announced_on": null,
+  "discovered_on": "2026-12-29",
+  "reviewed_on": "2026-12-29",
+  "code": null,
+  "code_status": "No verified author implementation found",
+  "upstream_revision": null,
+  "topic": [
+    "SGBC",
+    "BR-SGBC",
+    "Stackelberg game",
+    "bidding",
+    "charge correction",
+    "liquid welfare"
+  ],
+  "intake_class": "new_first_publication",
+  "priority": "P1",
+  "adapter": null,
+  "implementation_status": "component_only",
+  "component_implemented": true,
+  "local_operator": "auto_research.reproductions.sgbc.diagnostic",
+  "local_code_dir": "src/auto_research/reproductions/sgbc.py",
+  "local_command": "PYTHONPATH=src python -c 'from auto_research.reproductions.sgbc import diagnostic; print(diagnostic(42))'",
+  "evaluation_tier": "l1_mechanism",
+  "diagnostic_only": true,
+  "formal_comparison": false,
+  "requires_gpu_validation": false,
+  "gpu_validation_passed": false,
+  "gpu_validation_artifact": null,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "review_done": true,
+  "review_resolution": "not_reproduced_high_cost",
+  "deferral_reason": "附录 D.2 的线上训练使用超过十亿次曝光机会的私有轨迹，两个因果 Transformer 合计约 2000 万参数，单次训练在一张 H100 上约 12 小时，还需真实活动分桶实验。 成本过高，不复现（审查 DONE）。",
+  "cost_assessment": {
+    "source": "https://arxiv.org/pdf/2612.44833v1",
+    "basis": "附录 D.2 的线上训练使用超过十亿次曝光机会的私有轨迹，两个因果 Transformer 合计约 2000 万参数，单次训练在一张 H100 上约 12 小时，还需真实活动分桶实验。",
+    "source_location": "Method and experiment sections",
+    "available_resource": "one NVIDIA A100 or A30, or local Mac",
+    "decision": "成本过高，不复现（审查 DONE）",
+    "cost_type": "paper configuration, not locally measured",
+    "local_budget": {
+      "checkpoint_download_bytes": 0,
+      "dataset_download_bytes": 0,
+      "paid_api_calls": 0
+    }
+  },
+  "summary": "广告主先出价，结算模块观察分配和基础收费后才能调整价格。调整会影响后续可用预算，两种策略须结合整条投放轨迹评估。",
+  "fidelity_note": "The finite-policy diagnostic scores synthetic trajectories with a diagonal correction map and Euclidean norm, then enumerates optimistic responses exactly. It does not train the BR-SGBC Transformers or PPO, test the dynamic welfare bound or validate online effects.",
+  "method_source_sha256": "5a85d209e063ae149a06a4c1f1cc88a83619386671ffd4b861c10086661e308e",
+  "readme_sha256": "af44ce09cc8c85a33af1aac18092d860fc20e66319dcf2a4993d824a349b2858",
+  "english_readme_sha256": "7044bcbd695a3fd7747596ba867c5e8b9bfd9af27a3308535a17fe37c503a712",
+  "browse_company": "JD.com",
+  "browse_topic": [
+    "训练目标与决策优化",
+    "广告与商业决策"
+  ],
+  "online_ab": [
+    {
+      "product": "E-commerce advertising",
+      "metric": "Platform revenue",
+      "lift_percent": 1.52,
+      "source_url": "https://arxiv.org/pdf/2612.44833v1",
+      "source_location": "Page 6, RQ1, online A/B test",
+      "traffic": "Seven days, randomized campaign-ID buckets, 30% BR-SGBC versus remaining eligible traffic on JD-BP"
+    },
+    {
+      "product": "E-commerce advertising",
+      "metric": "Social welfare",
+      "lift_percent": 1.02,
+      "source_url": "https://arxiv.org/pdf/2612.44833v1",
+      "source_location": "Page 6, RQ1, online A/B test",
+      "traffic": "Seven days, randomized campaign-ID buckets, 30% BR-SGBC versus remaining eligible traffic on JD-BP"
+    }
+  ]
+}

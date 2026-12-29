@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "units": {
+    "qa/agent-research:engram-sql/engram-sql-basics": {
+      "source_sha256": "3ec02805bfc0b5afb7d220e3cceaba6c542a938b1f152cf3c32f38a95192f5c9",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a retrieval hit earn savings by itself?",
+        "answer": "Evidence must show that the hit changed the work.",
+        "example": "A hint arriving after the agent independently found the defect earns zero credit."
+      }
+    },
+    "qa/agent-research:engram-sql/engram-sql-mechanism": {
+      "source_sha256": "eefa9d189cfe3e84713327768afbdaf96c254625008f2fd3529093185409ec67",
+      "reviewed": true,
+      "fields": {
+        "question": "When is a previously useful template retired?",
+        "answer": "It needs at least two failures, and failures must exceed verified adaptations.",
+        "example": "Two failures and two successes keep it active. A third failure retires it."
+      }
+    },
+    "qa/agent-research:engram-sql/engram-sql-comparison": {
+      "source_sha256": "bfa8d9024a53de091d4b0086eb245d1176333d0d906c86a9151ca00e28103beb",
+      "reviewed": true,
+      "fields": {
+        "question": "Can correct duplicate flags improve without adding review work?",
+        "answer": "Count both correct duplicate flags and distinct items sent to review.",
+        "example": "In Table 3 the learned model raises correct flags from 31 to 41 while both methods send 138 distinct items to review."
+      }
+    },
+    "qa/agent-research:engram-sql/engram-sql-implementation": {
+      "source_sha256": "e49bfdf55167f97a2ff9f69b7b79f3888defed233580df44cbadc5b07472f1b2",
+      "reviewed": true,
+      "fields": {
+        "question": "How can an audit distinguish gross and net savings?",
+        "answer": "Deduct call issuance, result reading and ongoing context costs from estimated work avoided.",
+        "example": "With actual use 100, overhead 8 and avoided work 12, net savings are 4 against a counterfactual 104, about 3.85%."
+      }
+    },
+    "qa/agent-research:solar-ma/solar-ma-basics": {
+      "source_sha256": "e73551be3dcb505f09919cfdc06cb64ee0b7d0bc053b5fc78b795a588e4e1648",
+      "reviewed": true,
+      "fields": {
+        "question": "What is a semantic decision boundary?",
+        "answer": "Control returns to the model when interpreting a new observation is necessary to choose the next step.",
+        "example": "Known columns can be read directly. Ambiguous column meanings call for judgment."
+      }
+    },
+    "qa/agent-research:solar-ma/solar-ma-mechanism": {
+      "source_sha256": "97745d27cd581e466fbeaf6fad74e03618f2f8c0f3b0bfc6bfbb0aee97eda0d5",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a single-parent node after a merge be protected?",
+        "answer": "The merge can carry information from another branch, so scope depends on the whole path.",
+        "example": "A and B join at C. D depends only on C. A repair to A still cannot edit D."
+      }
+    },
+    "qa/agent-research:solar-ma/solar-ma-comparison": {
+      "source_sha256": "4f8c0ee8ba148726853b9c495e6b092c1b103356001248b0145a7d414eda5b8f",
+      "reviewed": true,
+      "fields": {
+        "question": "Why compare only the 43 tasks attempted by both arms?",
+        "answer": "Search quota left ten baseline outcomes missing. Paired differences need the same tasks.",
+        "example": "Five tasks favored automated ReAct alone and zero favored ReAct alone, giving two-sided p=0.0625."
+      }
+    },
+    "qa/agent-research:solar-ma/solar-ma-implementation": {
+      "source_sha256": "75943e4ef7a0c6e646d1540a33b558d201fe979db32a53886f67fcb91b492e75",
+      "reviewed": true,
+      "fields": {
+        "question": "How can a test detect replay of the entire graph?",
+        "answer": "Record node attempts and plan version, then inspect the merge output.",
+        "example": "After two timeouts and one success on the left, repairing the right should leave three attempts on the left and advance version 1 to 2."
+      }
+    },
+    "qa/agent-research:speedcua/speedcua-basics": {
+      "source_sha256": "0dded7bebd2f7ee614fcb95d133545173c54718761d6a7f0daa34076f50392be",
+      "reviewed": true,
+      "fields": {
+        "question": "Does finishing fast earn a bonus after complete failure?",
+        "answer": "The step factor multiplies the task score, so zero stays zero.",
+        "example": "A one-step attempt meeting no criterion still earns zero."
+      }
+    },
+    "qa/agent-research:speedcua/speedcua-mechanism": {
+      "source_sha256": "78316387f549bb1e43da1a901b55d93a21512a65f06ffee9c4ab281f06fc916a",
+      "reviewed": true,
+      "fields": {
+        "question": "How do two half-credit trajectories with different lengths compare?",
+        "answer": "Apply the step factor, then subtract the valid task-group mean without standard deviation scaling.",
+        "example": "With λ=1 and a two-step budget, one and two steps give rewards 0.75 and 0.5 and advantages 0.125 and −0.125."
+      }
+    },
+    "qa/agent-research:speedcua/speedcua-comparison": {
+      "source_sha256": "b2d0b99adda462929d7387cce50ec7ba27db8ff150bb8d2e189e3da0796a8b7f",
+      "reviewed": true,
+      "fields": {
+        "question": "Do fewer actions establish lower wall-clock time?",
+        "answer": "Takeovers, inference delay and overlap affect latency, which needs its own measurement.",
+        "example": "Two ten-step tasks may take different times if one waits for several blocking reviews."
+      }
+    },
+    "qa/agent-research:speedcua/speedcua-implementation": {
+      "source_sha256": "806162f090b08b804973cb3f4c73b136e0d7ffb305a0ca498b14acb33b088e76",
+      "reviewed": true,
+      "fields": {
+        "question": "Why resample when switching roles?",
+        "answer": "The executor should adapt to the newly trained supervisor. Old trajectories contain observations produced by the previous partner.",
+        "example": "Tests record both probability tables per batch, checking that the executor stays fixed first and the updated supervisor stays fixed next."
+      }
+    },
+    "qa/post-training:opd-signs/opd-signs-basics": {
+      "source_sha256": "0b87c0c9597c090247a6c9e3bd1a7efb0b7acfab60b312ef161b1617a1d79c57",
+      "reviewed": true,
+      "fields": {
+        "question": "What does negative advantage mean?",
+        "answer": "The teacher assigns less probability than the student, discouraging that sampled token.",
+        "example": "A student log probability of −2 and teacher log probability of −3 give an advantage of −1."
+      }
+    },
+    "qa/post-training:opd-signs/opd-signs-mechanism": {
+      "source_sha256": "8073b40905c3d7eeaa3ae91def83de0639a2fb368298502e30adb257f4833f2e",
+      "reviewed": true,
+      "fields": {
+        "question": "Is selection independent per response?",
+        "answer": "Rank all valid tokens in the batch, excluding padding. Locally, fractional counts round down and ties follow input order.",
+        "example": "Of ten valid tokens the top 20% can both belong to the first response."
+      }
+    },
+    "qa/post-training:opd-signs/opd-signs-comparison": {
+      "source_sha256": "44b978c86f48d1518a261ea3548c79a014185299e8a34a674073fa2d1ab74978",
+      "reviewed": true,
+      "fields": {
+        "question": "Why stratify the random masking control by sign?",
+        "answer": "It keeps the balance of encouragement and suppression fixed when changing the selected positions.",
+        "example": "For two positive and one negative critical conflicts, draw two positives and one negative without replacement from all conflicts."
+      }
+    },
+    "qa/post-training:opd-signs/opd-signs-implementation": {
+      "source_sha256": "bba6711b47bb384deddae0981263ee88ee24478a87eabdbebfdadce636365237",
+      "reviewed": true,
+      "fields": {
+        "question": "How are gradients normalized after masking?",
+        "answer": "Detach the weights and keep zero-loss masked tokens in the valid-token denominator.",
+        "example": "With one masked position among four valid tokens, divide the other three losses summed together by four."
+      }
+    },
+    "qa/foundation-models:sourcekv/sourcekv-basics": {
+      "source_sha256": "932da5482a34fc67404a09a190aaf08503a971d936b78e81135a334da40fcd69",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can a shared position give different outputs?",
+        "answer": "Each target has its own queries, keys and values at that position.",
+        "example": "If two heads select only position 4 with values 2 and 9, they output 2 and 9."
+      }
+    },
+    "qa/foundation-models:sourcekv/sourcekv-mechanism": {
+      "source_sha256": "72812fe2a7a34d52827c66d15ec059bcec12da5af4690640dd5ed68236a67e57",
+      "reviewed": true,
+      "fields": {
+        "question": "How is the last position scored?",
+        "answer": "Average probabilities over grouped heads and only queries able to see the position.",
+        "example": "If just one of three observations sees the final token with probability 0.6, its score is 0.6."
+      }
+    },
+    "qa/foundation-models:sourcekv/sourcekv-comparison": {
+      "source_sha256": "a3f7525032031ab45136dd64c35f1df76445ea800309a42eaa31831c8ab240be",
+      "reviewed": true,
+      "fields": {
+        "question": "Why minimize the worst output error?",
+        "answer": "An average can hide badly served heads. Each segment routes to sources on its first layer.",
+        "example": "For errors [0, 9] and [5, 5], the bottleneck objective chooses the second."
+      }
+    },
+    "qa/foundation-models:sourcekv/sourcekv-implementation": {
+      "source_sha256": "95ef53f48c562a161dec600ae0867bf350894036f273d99bf3d9f35bf1bdde2d",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the incremental gather work?",
+        "answer": "Retain the overlap by position and fetch missing pairs from each target’s own history.",
+        "example": "Going from [1, 2] to [3, 1] retains 1 in a new slot and fetches 3."
+      }
+    },
+    "qa/recommendation:codia/codia-basics": {
+      "source_sha256": "c89ced6eb11a3b1f2db71ed858beefeca88ee6a6815ffa34fe4eb59d75f4c567",
+      "reviewed": true,
+      "fields": {
+        "question": "Why evaluate the title together with the image?",
+        "answer": "Strong individual assets can repeat or contradict each other.",
+        "example": "A title about battery life can accompany an image showing a verified portability feature."
+      }
+    },
+    "qa/recommendation:codia/codia-mechanism": {
+      "source_sha256": "aee12ad924d6563a58fa215c41a476e0322e8746b88dcec3d125b42d3997091d",
+      "reviewed": true,
+      "fields": {
+        "question": "How do both generators use the same ranking signal?",
+        "answer": "Convert ranks to standardized advantages and apply each to the text and denoising trajectories.",
+        "example": "A positive advantage reinforces both parts of the pair with separately clipped ratios."
+      }
+    },
+    "qa/recommendation:codia/codia-comparison": {
+      "source_sha256": "e9707d7825568dfe812c074e57da89c9eacb7259220853583652b9ac95c58082",
+      "reviewed": true,
+      "fields": {
+        "question": "Which baseline defines the relative lift in Figure 4b?",
+        "answer": "The right axis uses CoDiA without MGRPO as its reference.",
+        "example": "The move from 1.378% to 1.441% is about 4.6% relative. CTOP plus AutoPP is a separate row at 1.376%."
+      }
+    },
+    "qa/recommendation:codia/codia-implementation": {
+      "source_sha256": "0c4f2c6121c5fd7f4a11973ebc2513368fc4d6c63afdc80b80eafa96084f8325",
+      "reviewed": true,
+      "fields": {
+        "question": "Can updating only the planner verify joint training?",
+        "answer": "Check that the renderer receives the same candidate advantage and the planning condition carries gradients.",
+        "example": "The planner-only ablation reports 1.266% CTR compared with 1.441% for the full model."
+      }
+    },
+    "qa/recommendation:product-context/product-context-basics": {
+      "source_sha256": "5309cfe63b567e5cab6842fc93fdffa3c984938ba775e8a4503f9f1029ccd880",
+      "reviewed": true,
+      "fields": {
+        "question": "Why use historical co-displays?",
+        "answer": "They provide competitive context that can be aggregated before serving.",
+        "example": "If nearby products all advertise capacity, a documented weight advantage may stand out."
+      }
+    },
+    "qa/recommendation:product-context/product-context-mechanism": {
+      "source_sha256": "a4a769d21e7daf050773025ab7aeecba8386b705676864dcc525ed8820745d33",
+      "reviewed": true,
+      "fields": {
+        "question": "How does ranking CCS reward four images?",
+        "answer": "Ranks receive 1, 0.75, 0.5 and 0.25 before group normalization.",
+        "example": "The third-ranked image has raw reward 0.5."
+      }
+    },
+    "qa/recommendation:product-context/product-context-comparison": {
+      "source_sha256": "0c49fe8b15ea02696502f412623ce87d162e611d17f5882377888d8f8cebd3ba",
+      "reviewed": true,
+      "fields": {
+        "question": "How does 7.49% relate to 0.63 percentage points in Table 5?",
+        "answer": "Divide the absolute change by the CAIG CTR to obtain relative lift.",
+        "example": "The change from 8.41% to 9.04% is 0.63 points, or approximately 7.49% relative."
+      }
+    },
+    "qa/recommendation:product-context/product-context-implementation": {
+      "source_sha256": "802f49659cd58114bfc277e62ab6d8a723ecd81d7829ce640e2d748ebd3e492d",
+      "reviewed": true,
+      "fields": {
+        "question": "How can test clicks be kept out of the generation context?",
+        "answer": "Cut off logs before the experiment and use identical target products across methods.",
+        "example": "For a test beginning on day 15, use only earlier events to construct context."
+      }
+    },
+    "qa/foundation-models:rank1-first/rank1-first-basics": {
+      "source_sha256": "dddd39d07c719da480c0349c935255ba57a8d2c1cc783030a637fc7f21da147d",
+      "reviewed": true,
+      "fields": {
+        "question": "Why can first hits fall faster than coverage?",
+        "answer": "A hit at depth k needs just one relevant document in that prefix.",
+        "example": "Moving the only positive from position one to six preserves a hit at ten."
+      }
+    },
+    "qa/foundation-models:rank1-first/rank1-first-mechanism": {
+      "source_sha256": "0dc972d491dddbee5274f2f40c4b5245969820ae1af36f01b6b4567fb2122a85",
+      "reviewed": true,
+      "fields": {
+        "question": "When does the top-two gap understate separation from negatives?",
+        "answer": "Both leaders can be relevant.",
+        "example": "With positives at 0.9 and 0.89 and the best negative at 0.5, the gap is 0.01 and the relevance margin is 0.4."
+      }
+    },
+    "qa/foundation-models:rank1-first/rank1-first-comparison": {
+      "source_sha256": "b408c6d3b18686652ffc65a061d1d726a4e57cdc61d063e2ec05fb9c7f9d4954",
+      "reviewed": true,
+      "fields": {
+        "question": "Why freeze the original successes?",
+        "answer": "Pre-existing failures would obscure losses introduced by compression.",
+        "example": "If 20 of 80 strict successes fail, the flip rate is 25%."
+      }
+    },
+    "qa/foundation-models:rank1-first/rank1-first-implementation": {
+      "source_sha256": "baa5dffc13ab9ecb3ae7e59f9207bf6cd33dc0d20b19b526fd9249f419dbae9a",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the local competition test treat ties?",
+        "answer": "The designated target has to beat every draw, so ties block it.",
+        "example": "With one tie and three weaker rivals, three of six possible pairs let the target win."
+      }
+    },
+    "qa/recommendation:sgbc/sgbc-basics": {
+      "source_sha256": "54943b7010d1635993f286dc56f43e06ffc4edff1a55fee47f65af894d1b6419",
+      "reviewed": true,
+      "fields": {
+        "question": "Why cap each advertiser separately?",
+        "answer": "Surplus beyond one budget cannot fill another advertiser’s shortfall.",
+        "example": "With caps of 5 each and values of 8 and 2, welfare is 7."
+      }
+    },
+    "qa/recommendation:sgbc/sgbc-mechanism": {
+      "source_sha256": "3bc2a4b07eeeddc3b8232380332df8507276a556894014f7cd95f2625b1929a1",
+      "reviewed": true,
+      "fields": {
+        "question": "How does the action change a charge?",
+        "answer": "Multiply the base charge on a win by the action and subtract the correction.",
+        "example": "A charge of 20 with action 0.1 gives a correction of 2 and final payment of 18."
+      }
+    },
+    "qa/recommendation:sgbc/sgbc-comparison": {
+      "source_sha256": "52780247ab23eaa4ac0d53e731a7931a53be65d1f1f19d723b868e5ab5b5d35a",
+      "reviewed": true,
+      "fields": {
+        "question": "May optimistic selection sacrifice follower optimality?",
+        "answer": "Only equally optimal follower responses compete on leader welfare.",
+        "example": "Losses of 1, 1 and 2 with welfare 4, 8 and 99 select the second response."
+      }
+    },
+    "qa/recommendation:sgbc/sgbc-implementation": {
+      "source_sha256": "610718a1e665f2ee8abdc46659246626b121adb3ab904b7eb40b9808b48d7fe1",
+      "reviewed": true,
+      "fields": {
+        "question": "Why average trajectories before policy selection?",
+        "answer": "Choosing separately after each realization would rely on future information.",
+        "example": "A policy paying 6 on both paths beats one paying 0 and 10 on average."
+      }
+    },
+    "qa/recommendation:burst-push/burst-push-basics": {
+      "source_sha256": "f43ea867283b0f60630b48275138cbb9d2b3be93af47d4fc2f9f038843044475",
+      "reviewed": true,
+      "fields": {
+        "question": "Why avoid the next gap when deciding to send?",
+        "answer": "The next candidate may not exist yet.",
+        "example": "Of two candidates ten seconds apart, the second can see the first."
+      }
+    },
+    "qa/recommendation:burst-push/burst-push-mechanism": {
+      "source_sha256": "8e075f11b4c548de8eb1a29f3a1b59cc92c32d3a808e251335103ed1d565b788",
+      "reviewed": true,
+      "fields": {
+        "question": "Why square the retention probability?",
+        "answer": "The extra joint removal matters only when both survive withholding.",
+        "example": "With 0.2 withholding, both survive with probability 0.64."
+      }
+    },
+    "qa/recommendation:burst-push/burst-push-comparison": {
+      "source_sha256": "c6348c8d147631ca8c27903edca0605558ba11eff9755de515a37397b3056086",
+      "reviewed": true,
+      "fields": {
+        "question": "Do clicks on other pushes identify an incremental effect?",
+        "answer": "Observing where a click landed cannot determine totals under withholding. Randomization supplies that comparison.",
+        "example": "Single losses of 2 and 1 can coexist with a joint loss of 5."
+      }
+    },
+    "qa/recommendation:burst-push/burst-push-implementation": {
+      "source_sha256": "6591c57268daa3976aee8d1c4b73cccba08c5a0bd9fcf189f91a9d3c03717992",
+      "reviewed": true,
+      "fields": {
+        "question": "How are adjacent pairs inside the marginal cell handled?",
+        "answer": "Independent thinning multiplies the fraction twice.",
+        "example": "At half retention one quarter of pairs are both removed."
+      }
+    },
+    "qa/post-training:dga/dga-basics": {
+      "source_sha256": "94d622d98a26886cff4f2d6bd88823d7d6da2ddf9132351f8a7065ec69af4bd6",
+      "reviewed": true,
+      "fields": {
+        "question": "Does higher reward mean higher energy?",
+        "answer": "The ranking target assigns lower energy to better answers.",
+        "example": "Lowering winner energy reduces pair loss."
+      }
+    },
+    "qa/post-training:dga/dga-mechanism": {
+      "source_sha256": "b914bb3264383807e362ffd3bec6e3b113cb8885562544b2bf68d9a94422f4cc",
+      "reviewed": true,
+      "fields": {
+        "question": "How are exact Gibbs weights centered?",
+        "answer": "Multiply each probability by group size and subtract one.",
+        "example": "Probabilities 0.75 and 0.25 yield ±0.5."
+      }
+    },
+    "qa/post-training:dga/dga-comparison": {
+      "source_sha256": "99a4845e7d87e4ed272836af75ac7ff44ee6e13d7b18f03778feadc4bad308b2",
+      "reviewed": true,
+      "fields": {
+        "question": "Does a verifier tie disable energy shaping?",
+        "answer": "It removes preference pairs but retains learned energy differences.",
+        "example": "Equal-reward answers can have opposite advantages."
+      }
+    },
+    "qa/post-training:dga/dga-implementation": {
+      "source_sha256": "fda89014fb5e5d483168dd27c35af33bdf087273312ee9f5b9605bbff1a0577a",
+      "reviewed": true,
+      "fields": {
+        "question": "Which bound enters a negative term?",
+        "answer": "Average both negative bounds before weighting.",
+        "example": "Inputs 4 and 2 at weight −1 contribute −3."
+      }
+    },
+    "qa/post-training:espot/espot-basics": {
+      "source_sha256": "7e141e761ade65cca451a4784433cdad7e4f16101e3386e54bc52ad705ac2d07",
+      "reviewed": true,
+      "fields": {
+        "question": "Can a rating alone help?",
+        "answer": "It changes the rating frequencies.",
+        "example": "An extra five-star rating adds no text vector."
+      }
+    },
+    "qa/post-training:espot/espot-mechanism": {
+      "source_sha256": "d529128a8887b111f36f511038616a7f9900d029075488da5f2b553321bab957",
+      "reviewed": true,
+      "fields": {
+        "question": "Why divide by G−1?",
+        "answer": "Exclude self-distance to avoid downward bias.",
+        "example": "Two samples two units apart each have peer distance two."
+      }
+    },
+    "qa/post-training:espot/espot-comparison": {
+      "source_sha256": "fc5c80b8273d7ee6507457849bf1132c6e7a906040931902ef5079678c2ddd95",
+      "reviewed": true,
+      "fields": {
+        "question": "Why does the same answer’s raw energy advantage change?",
+        "answer": "Peer distances enter the reward before GRPO normalization.",
+        "example": "Replacing a different review with a duplicate lowers peer distance."
+      }
+    },
+    "qa/post-training:espot/espot-implementation": {
+      "source_sha256": "f24c394034ee36f26081d27ce28a361d49e90014187c58847876318003e5338f",
+      "reviewed": true,
+      "fields": {
+        "question": "How is a singleton rating handled?",
+        "answer": "Skip its text term and retain its rating contribution.",
+        "example": "One low rating among three has no low-rated peer."
+      }
+    },
+    "qa/post-training:kpop-combined/kpop-combined-basics": {
+      "source_sha256": "fdce6f7e661edcf4821626356e6060760fb067c259e91f48400cce731a1c8a5e",
+      "reviewed": true,
+      "fields": {
+        "question": "Why distinguish old and live trainer probabilities?",
+        "answer": "The old score isolates engine discrepancy. The live score includes updates.",
+        "example": "The mask can be fixed before optimization."
+      }
+    },
+    "qa/post-training:kpop-combined/kpop-combined-mechanism": {
+      "source_sha256": "56900e806b0f9927e4962a1a3d57c2f58035c4f81eccd30f6284661cd4b6a22e",
+      "reviewed": true,
+      "fields": {
+        "question": "Is an average divergence sufficient?",
+        "answer": "Either direction exceeding the threshold rejects a token.",
+        "example": "At threshold 0.2 the pair 0.1 and 0.3 fails."
+      }
+    },
+    "qa/post-training:kpop-combined/kpop-combined-comparison": {
+      "source_sha256": "4cc401e79abb30a7e3a532283ca02d52eb62084eb491b8b984a5d4f52ce8ae5d",
+      "reviewed": true,
+      "fields": {
+        "question": "Are all fourfold ratios equivalent?",
+        "answer": "A ratio window treats them alike. Binary divergence considers event probability.",
+        "example": "Compare 0.001 to 0.004 with 0.1 to 0.4."
+      }
+    },
+    "qa/post-training:kpop-combined/kpop-combined-implementation": {
+      "source_sha256": "a7d65e2f0072ce7ffa6f2ba8c064d05a7d072753ee7512e811472a58e09a7dce",
+      "reviewed": true,
+      "fields": {
+        "question": "How is a tiny complement preserved?",
+        "answer": "Use negative expm1 of the log probability.",
+        "example": "At −1e−17 direct subtraction can round to zero."
+      }
+    },
+    "qa/post-training:live-opd/live-opd-basics": {
+      "source_sha256": "3df1aac438e76676792165c59d322b1b98074c103f18726898a588cd348f2753",
+      "reviewed": true,
+      "fields": {
+        "question": "When should q be recorded?",
+        "answer": "At the draw.",
+        "example": "Recomputing it after an update hides the lag."
+      }
+    },
+    "qa/post-training:live-opd/live-opd-mechanism": {
+      "source_sha256": "6eb5a19b93d3e85d822837aaf5be6deec6f4f93046f2b681b3aa20466ac3bb73",
+      "reviewed": true,
+      "fields": {
+        "question": "When does repulsion cancel?",
+        "answer": "At α equal to one with exact importance weights.",
+        "example": "At 1.25 its coefficient is −0.25."
+      }
+    },
+    "qa/post-training:live-opd/live-opd-comparison": {
+      "source_sha256": "9aa7485057d19b6deffbe573dd57c0b3e1f8671b32de86b01c425edc41eb76a9",
+      "reviewed": true,
+      "fields": {
+        "question": "What can one teacher score support?",
+        "answer": "It corrects a sampled baseline but cannot identify alternative deficits.",
+        "example": "Two target probabilities of 0.3 can hide very different tails."
+      }
+    },
+    "qa/post-training:live-opd/live-opd-implementation": {
+      "source_sha256": "ca56ab070d6b3717939501b0243d7ea0b38c9d6289a1c6c9b475dcdcbc210f29",
+      "reviewed": true,
+      "fields": {
+        "question": "How can truncation avoid overflow?",
+        "answer": "Cap the log ratio before exponentiation.",
+        "example": "A log gap of 1000 still yields weight two."
+      }
+    }
+  }
+}

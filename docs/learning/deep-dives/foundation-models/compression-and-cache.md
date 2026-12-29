@@ -7,7 +7,7 @@ hide:
 
 # 推理压缩先找瓶颈：权重、KV 内容与缓存层级
 
-[基础模型](../index.md) · 更新 2026-12-21 · 50 篇主题资料 / 27 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-29 · 51 篇主题资料 / 28 篇重点对照
 
 AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM 管可执行历史视图，Remote KV Tiers 解决跨层级加载。它们可以组合，但不能用一个“压缩率”解释质量、可恢复性和端到端速度。 FoldBias另解决压缩缓存的接口障碍：把静态bias折进同维key，但未来query漂移仍会引入误差。
 
@@ -52,6 +52,7 @@ AWQ 减权重位宽，GQA 减 KV 头，DropKV 与 TwinKV 改保留内容，KVMEM
 | [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../../foundation-models/2612.27979-rebasis-compression/README.md) · [原始来源](https://arxiv.org/abs/2612.27979v1)<br>章节：背景与主要改动、本地复现 | Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 | [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../../foundation-models/2612.28085-closed-book-thinking/README.md) · [原始来源](https://arxiv.org/abs/2612.28085v1)<br>章节：背景与主要改动、本地复现 | Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
 | [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../../foundation-models/2612.27983-contention-aware-kv/README.md) · [原始来源](https://arxiv.org/abs/2612.27983v1)<br>章节：背景与主要改动、本地复现 | Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](../../../foundation-models/2612.41824-sourcekv/README.md) · [原始来源](https://arxiv.org/abs/2612.41824v1)<br>章节：背景与主要改动、本地复现 | 长上下文解码时，许多 KV 头会选中相似的位置。SourceKV 让少数源头检索完整历史，其余头复用位置，仍从各自的缓存读取键和值。 | 本地 NumPy 实现算法 1–2 的因果校准、路由回溯及逐步保留和补取 KV。小张量实验核验增量读取与完整重取的一致性，未运行原模型、GPU 内核或长上下文基准。 |
 
 </div>
 
@@ -182,6 +183,12 @@ A reading protocol hides document KV blocks after recording notes, reducing late
 A quality-cost function selects KV compression under co-runner contention and refuses unsafe compression. This update keeps the source result separate from the local diagnostic or cost decision.
 
 对照来源：[contention-aware-kv](../../../foundation-models/2612.27983-contention-aware-kv/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
+
+### GQA 和 SourceKV 各自在哪个层面共享信息？只有三个源头做检索，是否意味着缓存也只需存三个头？
+
+GQA 让多个查询头读取同一组键和值。SourceKV 在不同 KV 头之间共享检索位置，每个目标头仍有自己的历史。两者可以叠加，检索头数量无法直接推导持久缓存容量。
+
+对照来源：[sourcekv](../../../foundation-models/2612.41824-sourcekv/README.md) · [gqa](../../../reproductions/2305.13245-gqa/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -407,9 +414,23 @@ A quality-cost function selects KV compression under co-runner contention and re
 
     对照来源：[contention-aware-kv](../../../foundation-models/2612.27983-contention-aware-kv/README.md) · [agentkv](../../../foundation-models/2609.14872-agentkv/README.md)
 
+### GQA 和 SourceKV 各自在哪个层面共享信息？只有三个源头做检索，是否意味着缓存也只需存三个头？ {#cross-dec29-sourcekv}
+
+??? note "展开答案与例子"
+
+    **答案：** GQA 让多个查询头读取同一组键和值。SourceKV 在不同 KV 头之间共享检索位置，每个目标头仍有自己的历史。两者可以叠加，检索头数量无法直接推导持久缓存容量。
+
+    **教学例子：** 两种可行路由的误差分别为 [0, 9] 和 [5, 5]，最差误差准则选择后者。
+
+    对照来源：[sourcekv](../../../foundation-models/2612.41824-sourcekv/README.md) · [gqa](../../../reproductions/2305.13245-gqa/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · GQA 让多个查询头读取同一组键和值。SourceKV 在不同 KV 头之间共享检索位置，每个目标头仍有自己的历史。两者可以叠加，检索头数量无法直接推导持久缓存容量。
+
+涉及：[sourcekv](../../../foundation-models/2612.41824-sourcekv/README.md)
 
 **2026-12-21** · Added Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression with its fixed source, mechanism/cost boundary and local review scope.
 
@@ -495,7 +516,7 @@ A quality-cost function selects KV compression under co-runner contention and re
 
 覆盖 29 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 50 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 51 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -549,6 +570,7 @@ A quality-cost function selects KV compression under co-runner contention and re
 - [Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs](../../../foundation-models/2612.27979-rebasis-compression/README.md)
 - [Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes](../../../foundation-models/2612.28085-closed-book-thinking/README.md)
 - [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](../../../foundation-models/2612.27983-contention-aware-kv/README.md)
+- [SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing](../../../foundation-models/2612.41824-sourcekv/README.md)
 
 </details>
 

@@ -7,7 +7,7 @@ hide:
 
 # 经验进入长期系统前，要解决存取、价值与准入
 
-[Agent](../index.md) · 更新 2026-12-21 · 72 篇主题资料 / 23 篇重点对照
+[Agent](../index.md) · 更新 2026-12-29 · 73 篇主题资料 / 24 篇重点对照
 
 MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，CMP 管效用如何识别；Voyager 把成功程序变技能，VaG 管技能进入库的风险，SkillRise 用后续任务检验整理价值。存得下、相关、合法和能帮助未来，是四个不同问题。 EMMA再把结构化记忆分配给controller、agent与skill，按失败scope限制单次编辑及下一次实际使用义务。
 
@@ -48,6 +48,7 @@ MemGPT 管信息放在哪里，MemPrice 管有限窗口里保留何种精度，C
 | [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../../../agent-research/2611.12412-shared-memory-world/README.md) · [原始来源](https://arxiv.org/abs/2611.12412v1)<br>章节：同主题比较与边界 | MemFolder 研究记忆检索和折叠的证据保真；共享 store 实验研究不同 Agent 可见性改变时的交互结果。二者不能用同一准确率解释。 | 一个高记忆命中不保证两 Agent 协同成功。 |
 | [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../../../agent-research/2612.25352-frame-cache-replay/README.md) · [原始来源](https://arxiv.org/abs/2612.25352v1)<br>章节：同主题比较与边界 | Cache Engineering（AKV）直接调整活跃 KV 的 drop/repos 与历史标识；Frames 在客户端保持稳定 prefix 和 TTL 控制，未操作模型内部 K/V 张量。 | 逻辑相同但操作历史不同影响 AKV；tools 或 effort 改变影响 Frames。 |
 | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../../../agent-research/2612.29081-vam-memory-selection/README.md) · [原始来源](https://arxiv.org/abs/2612.29081v1)<br>章节：背景与主要改动、本地复现 | From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents adds a dated mechanism or review boundary to this topic. | The fixed source and local scope preserve the mechanism boundary while leaving full-model or production evidence separate. |
+| [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](../../../agent-research/2612.41935-engram-sql/README.md) · [原始来源](https://arxiv.org/abs/2612.41935v1)<br>章节：背景与主要改动、本地复现 | SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 | 第 8 节说明部署依赖专有源代码、受限遥测和内部运行日志。表 2、3 涉及 21,150 项记忆、467 个计划模板和历史缺陷标签，公开汇总无法重建按时间回放的候选集、匹配器和核验证据。未找到作者公开实现。 |
 
 </div>
 
@@ -166,6 +167,12 @@ AKV 改模型活跃 KV，Frames 管请求前缀的字节、参数与费用。 �
 VAM estimates memory value as the outcome difference between trajectories containing a memory and trajectories without it, then selects top-K without a learned selector. This update keeps the source result separate from the local diagnostic or cost decision.
 
 对照来源：[vam-memory-selection](../../../agent-research/2612.29081-vam-memory-selection/README.md) · [cache-engineering](../../../agent-research/2610.28577-cache-engineering/README.md)
+
+### MemGPT 可以把历史内容调回上下文，Engram 为什么还要核实这条记录适用于当前构建？
+
+MemGPT 管理有限上下文中的信息进出。Engram 关注取回后能否据此行动，要求检查版本、范围和当前证据。例如旧构建的测试通过记录仅对当时覆盖的范围有效，换构建后仍需检查。
+
+对照来源：[engram-sql](../../../agent-research/2612.41935-engram-sql/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -371,9 +378,23 @@ VAM estimates memory value as the outcome difference between trajectories contai
 
     对照来源：[vam-memory-selection](../../../agent-research/2612.29081-vam-memory-selection/README.md) · [cache-engineering](../../../agent-research/2610.28577-cache-engineering/README.md)
 
+### MemGPT 可以把历史内容调回上下文，Engram 为什么还要核实这条记录适用于当前构建？ {#cross-dec29-engram-sql}
+
+??? note "展开答案与例子"
+
+    **答案：** MemGPT 管理有限上下文中的信息进出。Engram 关注取回后能否据此行动，要求检查版本、范围和当前证据。例如旧构建的测试通过记录仅对当时覆盖的范围有效，换构建后仍需检查。
+
+    **教学例子：** 表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。
+
+    对照来源：[engram-sql](../../../agent-research/2612.41935-engram-sql/README.md) · [memgpt](../../../agent-research/2310.08560-memgpt/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · MemGPT 管理有限上下文中的信息进出。Engram 关注取回后能否据此行动，要求检查版本、范围和当前证据。例如旧构建的测试通过记录仅对当时覆盖的范围有效，换构建后仍需检查。
+
+涉及：[engram-sql](../../../agent-research/2612.41935-engram-sql/README.md)
 
 **2026-12-21** · Added From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents with its fixed source, mechanism/cost boundary and local review scope.
 
@@ -447,7 +468,7 @@ VAM estimates memory value as the outcome difference between trajectories contai
 
 覆盖 55 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 72 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 73 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -523,6 +544,7 @@ VAM estimates memory value as the outcome difference between trajectories contai
 - [Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension](../../../agent-research/2611.12412-shared-memory-world/README.md)
 - [Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills](../../../agent-research/2612.25352-frame-cache-replay/README.md)
 - [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](../../../agent-research/2612.29081-vam-memory-selection/README.md)
+- [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](../../../agent-research/2612.41935-engram-sql/README.md)
 
 </details>
 

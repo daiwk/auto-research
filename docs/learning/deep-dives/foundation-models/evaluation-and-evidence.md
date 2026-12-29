@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：准确打分、节省观测与解释预测
 
-[基础模型](../index.md) · 更新 2026-12-26 · 36 篇主题资料 / 28 篇重点对照
+[基础模型](../index.md) · 更新 2026-12-29 · 37 篇主题资料 / 29 篇重点对照
 
 先区分“正确答案怎样定义”“下一题测谁”“多个裁判怎样融合”和“预测怎样解释”。XLGoBench、ProEval、FUSE、TCAB 与 DetectorScope 分别改变这些环节；观测更少或解释可加，不等于被测能力本身更强。XLA from the Trenches还提醒：评分之前，编译后程序本身就可能静默偏离原始数值语义，不能把编译成功当作执行正确。
 
@@ -53,6 +53,7 @@ hide:
 | [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](../../../foundation-models/2611.41556-spanner/README.md) · [原始来源](https://arxiv.org/abs/2611.41556v1)<br>章节：背景与主要改动、核心公式、同主题比较与边界、完整实验与成本决定 | 折叠固定线性映射后构造五不变量，投影到固定共享token坐标，比较attention/MLP层span投影直和的角距离。 | 不能。SPANNER读取权重、估计去对称后的谱系相似；SeeSE3运行冻结视觉表征，检查相机运动可读出性。谱系伪距离不等于视觉运动误差，也不能消除SeeSE3的纸码坐标差异。 |
 | [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](../../../foundation-models/2612.33079-inferential-distance/README.md) · [原始来源](https://arxiv.org/abs/2612.33079v1)<br>章节：背景与主要改动、本地复现 | 已有蕴含关系的句对仍可能需要不同数量的推断。作者把假设中新出现的内容词定位到有前提支持的最小信息单元，区分改写、常识与专业知识。 | inferential_distance 接收给定新词位置与原子标注，检查覆盖后计数。recall_by_distance 将非蕴含排除，在合成例上区分零距离与未定义。语义支持、最小性和类型由外部提供。 |
 | [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../../foundation-models/2612.39656-loo-ridge/README.md) · [原始来源](https://arxiv.org/abs/2612.39656v1)<br>章节：背景与主要改动、本地复现 | 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 | fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。 |
+| [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](../../../foundation-models/2612.41879-rank1-first/README.md) · [原始来源](https://arxiv.org/abs/2612.41879v1)<br>章节：背景与主要改动、本地复现 | 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 | 本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。 |
 
 </div>
 
@@ -207,6 +208,12 @@ ProEval 借助历史答题相关性分配评测预算。推断距离按已标注
 Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准有可见训练标签，但每个样本的校准分数必须排除它对拟合的直接影响。留一似然用于选参，最终泛化仍需独立测试。
 
 对照来源：[loo-ridge](../../../foundation-models/2612.39656-loo-ridge/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
+
+### 与 Inferential Distance 都按样本分层时，可以用推断难度取代检索间隔吗？
+
+Inferential Distance 观察从前提支持新内容词需要哪些推断。这里的间隔来自查询、候选和相关性标注。语义简单的查询也可能对应多个近似候选，因此两种分层回答不同问题。
+
+对照来源：[rank1-first](../../../foundation-models/2612.41879-rank1-first/README.md) · [inferential-distance](../../../foundation-models/2612.33079-inferential-distance/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -472,9 +479,23 @@ Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准�
 
     对照来源：[loo-ridge](../../../foundation-models/2612.39656-loo-ridge/README.md) · [fuse-verifiers](../../../foundation-models/2604.18547-fuse-verifiers/README.md)
 
+### 与 Inferential Distance 都按样本分层时，可以用推断难度取代检索间隔吗？ {#cross-dec29-rank1-first}
+
+??? note "展开答案与例子"
+
+    **答案：** Inferential Distance 观察从前提支持新内容词需要哪些推断。这里的间隔来自查询、候选和相关性标注。语义简单的查询也可能对应多个近似候选，因此两种分层回答不同问题。
+
+    **教学例子：** 全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。
+
+    对照来源：[rank1-first](../../../foundation-models/2612.41879-rank1-first/README.md) · [inferential-distance](../../../foundation-models/2612.33079-inferential-distance/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · Inferential Distance 观察从前提支持新内容词需要哪些推断。这里的间隔来自查询、候选和相关性标注。语义简单的查询也可能对应多个近似候选，因此两种分层回答不同问题。
+
+涉及：[rank1-first](../../../foundation-models/2612.41879-rank1-first/README.md)
 
 **2026-12-26** · Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准有可见训练标签，但每个样本的校准分数必须排除它对拟合的直接影响。留一似然用于选参，最终泛化仍需独立测试。
 
@@ -572,7 +593,7 @@ Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准�
 
 覆盖 13 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 36 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 37 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -612,6 +633,7 @@ Fuse-Verifiers 从多验证器分数中估计潜在正确性。岭分类校准�
 - [Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers](../../../foundation-models/2611.41556-spanner/README.md)
 - [How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models](../../../foundation-models/2612.33079-inferential-distance/README.md)
 - [Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers](../../../foundation-models/2612.39656-loo-ridge/README.md)
+- [Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval](../../../foundation-models/2612.41879-rank1-first/README.md)
 
 </details>
 

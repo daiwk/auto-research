@@ -7,7 +7,7 @@ hide:
 
 # 记忆与技能：让经验可取回、可失效
 
-[Agent](index.md) / 288 个问题 · 72 篇论文
+[Agent](index.md) / 292 个问题 · 73 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">288 个问题 · 72 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">292 个问题 · 73 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 一次检索命中就能记作节省吗？ 要有证据表明这次命中改变了工作过程。 若智能体先独立找到缺陷，记忆随后才给出同一条目，该次提示计零收益。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<span id="paper-agent-research-engram-sql-df1e55e3" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-fbfbcb70a38d93fd">一次检索命中就能记作节省吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>要有证据表明这次命中改变了工作过程。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>若智能体先独立找到缺陷，记忆随后才给出同一条目，该次提示计零收益。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-fbfbcb70a38d93fd">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="mechanism" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 何时停用曾经有效的计划模板？ 适配失败至少两次，且失败次数多于验证成功次数时停用。 两次失败和两次成功仍保留，第三次失败后停用。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-b08c5d700828b395">何时停用曾经有效的计划模板？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>适配失败至少两次，且失败次数多于验证成功次数时停用。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两次失败和两次成功仍保留，第三次失败后停用。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-b08c5d700828b395">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="comparison" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 共享记忆的准确提示率和复核负担能一起改善吗？ 要同时统计找对的重复项和被送审的独立项。 表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-38c0bfdd28d5d714">共享记忆的准确提示率和复核负担能一起改善吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>要同时统计找对的重复项和被送审的独立项。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>表 3 中，固定规则提示 31 个重复项，学习匹配器提示 41 个，两者均送审 138 个独立项。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-38c0bfdd28d5d714">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:engram-sql" data-paper-title="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents" data-learning-pending="false" data-level="implementation" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents Agent Microsoft 2026-12-25 SQL Server 工程智能体会反复调查同一个缺陷，也可能误信已经过期的经验。Engram 在智能体之间共享候选根因、计划与测试覆盖记录，要求复用前检查当前版本和证据，并记录因此改变的决策。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地仅核对论文与公开材料。内部匹配样本、当前构建证据和逐次成本日志不可得。把表中总数相减无法验证哪次复用有效，也无法测量人工复核负担。  Engram shared agent memory cause matching verified reuse net savings Agent 记忆与技能：让经验可取回、可失效 如何避免把毛节省当成净节省？ 从估计避免的工作中扣除发起调用、读取结果和后续上下文携带等开销。 假设实际用量 100，记忆开销 8，避免工作 12，则净省 4，基准成本 104，净比例约 3.85%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-33c19a6dc05a7377">如何避免把毛节省当成净节省？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=agent-research%3Aengram-sql">Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Microsoft</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>从估计避免的工作中扣除发起调用、读取结果和后续上下文携带等开销。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>假设实际用量 100，记忆开销 8，避免工作 12，则净省 4，基准成本 104，净比例约 3.85%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41935v1">原论文</a> · <a href="../../../../agent-research/2612.41935-engram-sql/">实现解读</a> · <a href="#qa-33c19a6dc05a7377">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="agent-research:vam-memory-selection" data-paper-title="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents" data-learning-pending="false" data-level="basics" data-domain="agent-research" data-theme="agent-research" data-topic="agent-research/memory-and-skills" data-search="From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents Agent Samsung Research America; Samsung Electronics 2026-12-17 VAM 用包含与移除某条记忆时的结果差估计轨迹相关价值，再直接选择 Top-K 记忆，不训练额外选择器。 完整实验成本过高，不复现（审查 DONE）。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。CPU L1，From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents 的固定机制诊断。完整实验成本过高，不复现（审查 DONE）。  agent memory trajectory valuation Agent 记忆与技能：让经验可取回、可失效 How does VAM define memory value? It is the mean trajectory outcome when a memory is present minus the mean when it is absent. A memory can score high because its logged presence is associated with better outcomes, subject to the paper’s trajectory assumptions. 2026-12-21">
 <p class="ar-learning-card__domain"><a href="./">Agent / 记忆与技能：让经验可取回、可失效</a></p>
 <span id="paper-agent-research-vam-memory-selection-9ca3cdf6" class="ar-learning-paper-anchor"></span>

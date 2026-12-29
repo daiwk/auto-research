@@ -198,6 +198,38 @@
       "fields": {
         "summary": "MMoE gates shared experts. The MINT category flag decides which click loss contributes. Changing a loss mask does not by itself reroute experts."
       }
+    },
+    "dive/recommendation/feedback-multitask-causality/comparison/recommendation:burst-push": {
+      "source_sha256": "6da06a45a01f657e8e36c16bea3184ce1a68bd7a485fc6d51fcd35e5b04eec13",
+      "reviewed": true,
+      "fields": {
+        "position": "Closely spaced notifications compete for clicks. Meta uses random withholding after scoring to measure how many clicks later pushes recover. The decision rule can see only the preceding candidate’s gap and type.",
+        "tradeoff": "Synthetic pre-binned net effects and adjacent contrasts feed the local operator. The training half fixes order and fractional cuts before evaluation. Independent thinning omits nonadjacent and higher-order corrections. No user logs or production lift estimates are involved."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/analysis/12": {
+      "source_sha256": "e6e5218c91b8ed096b02b4a056720deea9343a3e4454c68d5c4536200a9fed51",
+      "reviewed": true,
+      "fields": {
+        "title": "CEOS and notification withholding both observe feedback elsewhere. What identifies the effect of one fewer delivery?",
+        "body": "CEOS decomposes orders by click path to use additional observed labels. Random withholding supplies a counterfactual control under fixed arrivals. Even accurate single effects need interaction corrections when adjacent candidates share clicks."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/question/dec29-burst-push": {
+      "source_sha256": "7ebc855aca9bb3e0cff8db4f0e4753b2199c9207be63eecbd92303ebf85592d0",
+      "reviewed": true,
+      "fields": {
+        "question": "CEOS and notification withholding both observe feedback elsewhere. What identifies the effect of one fewer delivery?",
+        "answer": "CEOS decomposes orders by click path to use additional observed labels. Random withholding supplies a counterfactual control under fixed arrivals. Even accurate single effects need interaction corrections when adjacent candidates share clicks.",
+        "example": "Single losses of 2 and 1 can coexist with a joint loss of 5."
+      }
+    },
+    "dive/recommendation/feedback-multitask-causality/update/2026-12-29/11": {
+      "source_sha256": "d2c22e5ec71bdb3a7de47fb1390ab3978883241817118d11d5d5245f88193048",
+      "reviewed": true,
+      "fields": {
+        "summary": "CEOS decomposes orders by click path to use additional observed labels. Random withholding supplies a counterfactual control under fixed arrivals. Even accurate single effects need interaction corrections when adjacent candidates share clicks."
+      }
     }
   }
 }

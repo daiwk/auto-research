@@ -10,6 +10,9 @@
 
 | 方向 | 方法 | 一作机构与日期 | 原作者代码 | 本地入口 |
 |---|---|---|---|---|
+| Engram | [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](2612.41935-engram-sql/README.md) | Microsoft，2026-12-25 | 未发现官方代码 | 计划键 `engram-sql`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
+| SpeedCUA | [Real-Time Computer Use Agents with Asymmetric Self-Play](2612.41976-speedcua/README.md) | Massachusetts Institute of Technology，2026-12-25 | 未发现官方代码 | `speedcua`：仅低成本组件，完整实验不复现 |
+| SOLAR-MA | [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](2612.41797-solar-ma/README.md) | The Hong Kong University of Science and Technology (Guangzhou), DCAI，2026-12-25 | [原作者入口](https://github.com/fishysalt/solar-ma-automated-react)；Verified author repository | `solar-ma`：仅低成本组件，完整实验不复现 |
 | robot planning | [RoLT: Robot Learning with Text](2612.30082-rolt-action/README.md) | Meta，2026-12-18 | [原作者入口](https://github.com/facebookresearch/RoLT)；Verified author repository | `rolt-action`：仅低成本组件，完整实验不复现 |
 | scientific agents | [Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data](2612.28288-google-nmr/README.md) | Google，2026-12-17 | 未发现官方代码 | 资料键 `google-nmr`：成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。 |
 | agent memory | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](2612.29081-vam-memory-selection/README.md) | Samsung Research America; Samsung Electronics，2026-12-17 | 未发现官方代码 | `vam-memory-selection`：仅低成本组件，完整实验不复现 |

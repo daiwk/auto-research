@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "method": "solar-ma",
+  "manifest_ref": "agent-research:solar-ma",
+  "dataset": {
+    "id": "synthetic:dec29-solar-ma-v1",
+    "kind": "explicit_protocol_or_mechanism_fixtures",
+    "revision": "sha256:4cc062c5fddddf4b9fb86be670d52bcfa7cabc00f36a140a5041921bdf6e3553",
+    "public_capability_benchmark": false,
+    "source": "Seeded in-module controls in diagnostic()"
+  },
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluation_tier": "l1_mechanism",
+  "per_seed": [
+    {
+      "seed": 42,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "no_repair_fails": true,
+        "failed_branch_skipped": true,
+        "ordered_merge": true,
+        "only_failed_tool_rescheduled": true,
+        "accepted_edit": true
+      },
+      "metrics": {
+        "injected_timeouts": 3,
+        "first_branch_attempts": 4,
+        "failed_tool_attempts": 2,
+        "accepted_repairs": 1
+      }
+    },
+    {
+      "seed": 43,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "no_repair_fails": true,
+        "failed_branch_skipped": true,
+        "ordered_merge": true,
+        "only_failed_tool_rescheduled": true,
+        "accepted_edit": true
+      },
+      "metrics": {
+        "injected_timeouts": 1,
+        "first_branch_attempts": 2,
+        "failed_tool_attempts": 2,
+        "accepted_repairs": 1
+      }
+    },
+    {
+      "seed": 44,
+      "device": "cpu",
+      "diagnostic_only": true,
+      "evaluation_tier": "l1_mechanism",
+      "checks": {
+        "no_repair_fails": true,
+        "failed_branch_skipped": true,
+        "ordered_merge": true,
+        "only_failed_tool_rescheduled": true,
+        "accepted_edit": true
+      },
+      "metrics": {
+        "injected_timeouts": 2,
+        "first_branch_attempts": 3,
+        "failed_tool_attempts": 2,
+        "accepted_repairs": 1
+      }
+    }
+  ],
+  "metrics": {
+    "injected_timeouts": 2,
+    "first_branch_attempts": 3,
+    "failed_tool_attempts": 2,
+    "accepted_repairs": 1
+  },
+  "diagnostic_only": true,
+  "fixture_demo": true,
+  "formal_comparison": false,
+  "promotion_eligible": false,
+  "evolve_integrated": false,
+  "evaluation_protocol": {
+    "tier": "l1_mechanism",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "formal_comparison": false,
+    "claim_policy": "Synthetic CPU mechanism checks only"
+  },
+  "full_experiment_status": "not_reproduced_high_cost",
+  "full_experiment_review_done": true,
+  "automatic_retry": false,
+  "automatic_implementation_queue": false,
+  "provenance": {
+    "commit": "68a538bee0d11ce9437ff82420a1aba5679328b2",
+    "dataset_fingerprint": "sha256:4cc062c5fddddf4b9fb86be670d52bcfa7cabc00f36a140a5041921bdf6e3553",
+    "accelerator": "CPU",
+    "artifact_path": "docs/agent-research/2612.41797-solar-ma/metrics/component-cpu-seeds42-44.json",
+    "executed_source_sha256": {
+      "scripts/run_dec29_latest_components.py": "6f6a882e3eddb3663fe9dc8759cefcaed0fba0e0df81e9c2ff95a7cfbf9927c9",
+      "docs/research-audits/dec29-latest/preflight.json": "52b7cbb6a4bc3b727f29dbd613a7798e87d82755e9e4362dfb4caba79ee237a9",
+      "src/auto_research/agent_research/solar_ma.py": "4cc062c5fddddf4b9fb86be670d52bcfa7cabc00f36a140a5041921bdf6e3553",
+      "src/auto_research/agent_research/speedcua.py": "b89da5f817187b371501b3e436578c1bb07bc9bdb1378d65c34f91af1b439ffd",
+      "src/auto_research/post_training/opd_signs.py": "2311963f0a5cb1874175221f1d2329a1ba83a98192524a14193ef8917a39069e",
+      "src/auto_research/foundation_models/sourcekv.py": "d5a6ad6edd9d554196d1bf06e634c67eb017b2301b4184721f5a2ddde6d974de",
+      "src/auto_research/foundation_models/rank1_first.py": "58bbdde5d94efccabbef8427289e20dacc4d91d22ed4be6a3aea2e0da0eea12c",
+      "src/auto_research/reproductions/sgbc.py": "e3192320d0f165f97b3a71848a927f05a567561c4dd9425a216fbb27a4fa76a8",
+      "src/auto_research/reproductions/burst_push.py": "0506041e588f975c889e4727d852b0d16869600b15bdd1adca61f18b93745e0b",
+      "src/auto_research/post_training/dga.py": "a34ec9678cb7b531e65ebad165ce9c9a858310fd0b9dc2fe92b700cb508752f9",
+      "src/auto_research/post_training/espot.py": "f7bb916a1005e2393a8d7cd3aa081fc6a3682708865955d61622b09126f49ead",
+      "src/auto_research/post_training/kpop_combined.py": "f05666d32668d12e7bd023b12f38623dadbfb78af1a5b190ccb5ee82ced8800c",
+      "src/auto_research/post_training/live_opd.py": "320f0ea0ff6e662ebef3f907fcd7c3b456f09aa994cd382fb502930617231add"
+    },
+    "raw_runner_artifact_sha256": "de96f3256c96ae1e52efe379531fa84d9777cb9507c42dddd57466dbccfba75e"
+  }
+}

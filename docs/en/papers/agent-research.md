@@ -8,6 +8,9 @@ Paper titles link to the original publication when available. An English write-u
 
 | Paper | First publication | Project write-up |
 | --- | --- | --- |
+| [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](<https://arxiv.org/abs/2612.41797v1>) | 2026-12-25 | [English](../../agent-research/2612.41797-solar-ma/README-en.md) · [Chinese](../../agent-research/2612.41797-solar-ma/README.md) |
+| [Real-Time Computer Use Agents with Asymmetric Self-Play](<https://arxiv.org/abs/2612.41976v1>) | 2026-12-25 | [English](../../agent-research/2612.41976-speedcua/README-en.md) · [Chinese](../../agent-research/2612.41976-speedcua/README.md) |
+| [Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents](<https://arxiv.org/abs/2612.41935v1>) | 2026-12-25 | [English](../../agent-research/2612.41935-engram-sql/README-en.md) · [Chinese](../../agent-research/2612.41935-engram-sql/README.md) |
 | [RoLT: Robot Learning with Text](<https://arxiv.org/abs/2612.30082v1>) | 2026-12-18 | [English](../../agent-research/2612.30082-rolt-action/README-en.md) · [Chinese](../../agent-research/2612.30082-rolt-action/README.md) |
 | [Self-Induced Livelock in LLM Agent Harnesses](<https://arxiv.org/abs/2612.29384v1>) | 2026-12-17 | [English](../../agent-research/2612.29384-livelock-governor/README-en.md) · [Chinese](../../agent-research/2612.29384-livelock-governor/README.md) |
 | [From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents](<https://arxiv.org/abs/2612.29081v1>) | 2026-12-17 | [English](../../agent-research/2612.29081-vam-memory-selection/README-en.md) · [Chinese](../../agent-research/2612.29081-vam-memory-selection/README.md) |

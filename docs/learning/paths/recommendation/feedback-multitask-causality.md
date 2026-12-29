@@ -7,7 +7,7 @@ hide:
 
 # 学习信号、多任务与反馈偏差
 
-[搜广推](index.md) / 180 个问题 · 45 篇论文
+[搜广推](index.md) / 184 个问题 · 46 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">180 个问题 · 45 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">184 个问题 · 46 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 为什么不用下一条到达时间决定现在是否发？ 决策时下一条可能还没产生。 相隔十秒的两条推送中，第二条能看到第一条。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<span id="paper-recommendation-burst-push-d5ec4648" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-92edc1b198ad9332">为什么不用下一条到达时间决定现在是否发？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>决策时下一条可能还没产生。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>相隔十秒的两条推送中，第二条能看到第一条。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-92edc1b198ad9332">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="mechanism" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 两条同时删减的交互项为何带平方？ 只有两条原本都未被随机扣留时，额外联合删减才起效。 留出概率 0.2 时两条都保留的概率为 0.64。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-dffeade6c0133c0a">两条同时删减的交互项为何带平方？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>只有两条原本都未被随机扣留时，额外联合删减才起效。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>留出概率 0.2 时两条都保留的概率为 0.64。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-dffeade6c0133c0a">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="comparison" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 跨条点击能像跨入口订单那样直接作为增量吗？ 观察到点击去向不能确定另一条被扣留时的总量，需随机对照。 只删甲或乙损失 2 和 1，合删可能损失 5。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-2a91de5b8d6a2fd0">跨条点击能像跨入口订单那样直接作为增量吗？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>观察到点击去向不能确定另一条被扣留时的总量，需随机对照。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>只删甲或乙损失 2 和 1，合删可能损失 5。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-2a91de5b8d6a2fd0">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:burst-push" data-paper-title="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter" data-learning-pending="false" data-level="implementation" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter 搜广推与 LLM 应用 Meta 2026-12-28 连续推送会争夺同一次点击。Meta 利用实际过滤器在打分后独立随机扣留推送的日志，估计少发一条时，后续候选能接回多少点击。做决策时只看上一条候选的间隔和类型。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地输入是预先分组的合成净效应及相邻对对比量。用训练半样本确定排序和部分删减比例，评测半样本只计算损失。假设部分删减独立抽样，忽略不相邻对和三阶以上项。未访问用户日志，未估算生产收益。  notification filtering randomized withholding substitution 搜广推 学习信号、多任务与反馈偏差 部分删减一格时怎样处理格内相邻对？ 在独立抽样约定下乘两次格内抽取率。 删一半时同格相邻对有四分之一同时选中。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-6f9c87cfd8f91d8d">部分删减一格时怎样处理格内相邻对？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=recommendation%3Aburst-push">Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · Meta</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>在独立抽样约定下乘两次格内抽取率。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>删一半时同格相邻对有四分之一同时选中。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.44087v1">原论文</a> · <a href="../../../../recommendation-components/2612.44087-burst-push/">实现解读</a> · <a href="#qa-6f9c87cfd8f91d8d">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="recommendation:ceos" data-paper-title="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction" data-learning-pending="false" data-level="basics" data-domain="recommendation" data-theme="recommendation" data-topic="recommendation/feedback-multitask-causality" data-search="Beyond the Click Path: Cross-Entry Order Supervision for Conversion Rate Prediction 搜广推与 LLM 应用 Meituan 2026-12-21 用户没点本次曝光也可能在别处下单。CEOS 在转化骨干上并列训练点击与未点击两类订单头，使跨入口订单也能更新共享表示，线上仍沿用点击路径。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。ceos_loss 在八行合成曝光上隔离梯度路径。关闭分解项后只置换未点击订单，再关闭辅助项做负控。另用完整目标执行一次 SGD，并检查 serving_score 不读辅助头。  conversion rate cross-entry orders 搜广推 学习信号、多任务与反馈偏差 曝光入口没被点击，为什么这次曝光仍能给 CEOS 提供正样本？ 点击标签 C 只描述目标入口，订单标签 Z 覆盖归因窗口内任意入口的同一商品。C 为 0 而 Z 为 1 时，未点击订单头获得正监督，当前入口的点击归因事件仍为 0。 用户在首页略过一双鞋，随后在搜索结果中买下同款。首页样本给点击头的标签是 0，给未点击订单头的标签是 1，这笔订单仍不计为首页点击转化。 2026-12-26">
 <p class="ar-learning-card__domain"><a href="./">搜广推 / 学习信号、多任务与反馈偏差</a></p>
 <span id="paper-recommendation-ceos-b9b4f565" class="ar-learning-paper-anchor"></span>

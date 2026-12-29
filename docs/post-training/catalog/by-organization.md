@@ -59,6 +59,7 @@
 
 ## Ant Group
 
+- 2026-12-25 · 一作：Yan Sun · [Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models](../2612.42394-kpop-combined/README.md)（`kpop-combined`）：相同权重下，采样与训练引擎给出的概率也可能不同。KPop 在采样 token 和其余词表构成的二元事件上衡量差异，减少固定比值窗口对稀有 token 的误删。
 - 2025-12-16 · 一作：Jian Hu · [Online IcePop](../web-2025-online-icepop/README.md)（`online-icepop`）：普通 IcePop 同时面对训练/rollout 引擎差异和一次 rollout 被多次更新造成的策略陈旧。Online IcePop 强制每个 rollout batch 只更新一次，使 stale-policy ratio 恒为 1，从目标中移除 PPO ratio 与 clip；训练侧仍用 IcePop 双侧 mask 和区间内原始 ratio 校正引擎失配。
 - 2025-10-21 · 一作：Ling Team · [IcePop](../2510.18855-icepop/README.md)（`icepop`）：MoE router 会放大训练引擎与 rollout 引擎的微小数值差异，单侧 TIS 仍可能保留严重偏小的失配 ratio。IcePop 对训练侧与 rollout 引擎的 token 概率比设置固定双侧区间；区间内保留原始校正权重，区间外 token 的本次策略梯度直接归零。
 
@@ -131,6 +132,10 @@
 ## Cohere For AI
 
 - 2024-02-22 · 一作：Arash Ahmadian · [RLOO](../2402.14740-rloo/README.md)（`rloo`）：PPO 为一般长时域 RL 设计，价值网络、GAE 和多轮 clipping 给 LLM RLHF 带来较大显存与调参开销。RLOO 把一整段 response 视作一个 action；同一 prompt 采样多个 response，用其余样本的平均 reward 作为当前样本 baseline。
+
+## Columbia University
+
+- 2026-12-28 · 一作：Yu-Shiou Willy Lin · [Aligning LLMs with Human Response Distributions via Energy Score Post-Training](../2612.44975-espot/README.md)（`espot`）：ESPOT 让同一提示的多次生成接近人类回答的分布。书评实验区分只有评分的记录和同时有正文的记录，让两类记录都能提供监督。
 
 ## Contextual AI
 
@@ -413,6 +418,7 @@
 
 ## Nanjing University
 
+- 2026-12-28 · 一作：Yanquan Chen · [A Few Advantage Signs Can Make or Break On-Policy Distillation](../2612.44503-opd-signs/README.md)（`opd-signs`）：学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。
 - 2026-10-20 · 一作：Guangyu Liu · [Adaptive Pullback: Reweighting Supervision at Penalty Jumps in On-Policy Distillation](../2610.28194-ap-opd/README.md)（`ap-opd`）：同样高的 OPD 惩罚可能是持续稳定的，也可能刚刚突增。AP-OPD 用相邻 token 块定位后一种情况，再把突增后整块监督按一个比率回拉；不增加教师 forward，不改变 token 系数的正负。
 - 2026-10-15 · 一作：Yucheng Li · [OpCredit: Operation-Aware Policy Learning for Agentic Knowledge Graph Question Answering](../2610.21345-opcredit/README.md)（`opcredit`）：整条轨迹失败不代表每一步都无用，成功轨迹也可能绕路。OpCredit 的 BOC 从普通 rollout 中复用分支结果：同题、同活动实体，再匹配访问集合、剩余预算和决策阶段；FTC 则衡量**该操作局部前沿**相对答案邻域的进退。
 - 2026-09-30 · 一作：Bo-Wen Zhang · [T2SPO: Trajectory-to-Step Policy Optimization for Agentic Reinforcement Learning](../2610.00388-t2spo/README.md)（`t2spo`）：用历史成功轨迹中的剩余步数训练上下文内距离估计器，预测每个状态距离成功还多远；把相邻状态的距离改善转为步骤优势，与轨迹级奖励共同优化。冻结 TabPFN 避免额外训练 critic，失败轨迹不被误标成接近成功的正样本。
@@ -525,6 +531,10 @@
 
 - 2026-11-17 · 一作：Zhen-Yu Zhang · [Sample-efficient Personalization of Large Language Model Alignment with Multidimensional User Preference Data](../2611.22210-mpg-dpo/README.md)（`mpg-dpo`）：用户反馈保留的方向生成偏好cone，dual generators形成W；以偏序筛除确定被支配回答，再选择尚有规则trade-off的回答对，避免先拍定单一权重。 **成本过高，不复现（审查 DONE）；仅研究资料，无可执行入口。**
 
+## RadixArk
+
+- 2026-12-26 · 一作：Hejian Sang · [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](../2612.42984-live-opd/README.md)（`live-opd`）：异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。
+
 ## Reichman University
 
 - 2026-08-12 · 一作：Lior Baruch · [Preference Tree Optimization: Enhancing Goal-Oriented Dialogue with Look-Ahead Simulations](../2608.12062-pto/README.md)（`pto`）：逐轮偏好只判断当前回答，难以优化目标导向对话的长期结果。PTO 让 agent 和虚拟用户展开候选对话树，oracle 评价当前回答及未来延续，以偏好对迭代执行 DPO；更深 look-ahead 带来更稳定的长期策略。
@@ -597,6 +607,10 @@
 - 2026-11-23 · 一作：Juntong Shi · [Verifiable On-Policy Distillation](../2611.30325-vopd/README.md)（`vopd`）：RLVR只给已采样整条response稀疏结果反馈；OPD给每个访问prefix的完整teacher分布，但该信号未被verifier验证。VOPD先对每组response计算teacher/reference累计log-ratio D，再以population标准差标准化V和D，最小二乘投影得到Pearson相关c。
 - 2026-05-18 · 一作：Muhammad Umer · [GPRL](../2605.18721-gprl/README.md)（`gprl`）：单一标量 reward 容易掩盖 helpfulness、格式、推理和简洁度之间的冲突。GPRL 先在每个偏好维度内部计算 group-relative advantage，再根据上下文聚合；漂移控制器检测某个维度是否主导训练并调整权重。
 - 2023-05-29 · 一作：Rafael Rafailov · [DPO](../2305.18290-dpo/README.md)（`dpo`）：传统 RLHF 先拟合 reward model，再用 PPO 优化策略，链路复杂且不稳定。DPO 从 KL-regularized RLHF 的最优策略形式出发，把隐式 reward 写成 policy 与 reference log-ratio，最终只需在偏好对上做二分类。
+
+## Sun Yat-sen University
+
+- 2026-12-28 · 一作：Yijia Fan · [Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment](../2612.45238-dga/README.md)（`dga`）：扩散语言模型的序列似然需要考虑多种解码顺序。DGA 先学习奖励偏好的能量排序，再用能量和验证器信号为去噪目标分配权重。
 
 ## Taobao & Tmall Group of Alibaba
 

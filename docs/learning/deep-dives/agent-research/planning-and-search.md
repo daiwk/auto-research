@@ -7,7 +7,7 @@ hide:
 
 # 规划先问何时见反馈，再问要不要展开搜索
 
-[Agent](../index.md) · 更新 2026-12-26 · 25 篇主题资料 / 15 篇重点对照
+[Agent](../index.md) · 更新 2026-12-29 · 26 篇主题资料 / 16 篇重点对照
 
 ReAct 与 ReWOO 改变计划接收观察的时机，ToT 与 LATS 改变候选搜索组织，Jev Lookahead 把后继模拟交给代码，DRAGO 则检查形式计划是否忠实。它们处理不同的不确定性：步骤未知、路线选择、环境可达性与规格错误，不应以搜索次数或本地满分统一排名。
 
@@ -40,6 +40,7 @@ ReAct 与 ReWOO 改变计划接收观察的时机，ToT 与 LATS 改变候选搜
 | [Reducing Inference Cost of Coding Agents with Timeout Cascades](../../../agent-research/2611.24324-timeout-cascades/README.md) · [原始来源](https://arxiv.org/abs/2611.24324v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、高成本完整实验 | 小模型先做所有编程题；只有在时限内产生有效且通过测试的patch才直接结束。超时、空patch、语法错误或测试失败，都转给大模型。大模型从原始任务状态重新开始，不继承小模型的编辑、工具输出或推理。 | BATS在任务内显式维护逐工具预算并由外部verifier决定继续或换路；Timeout Cascades在模型尝试级别用完成时长与验证结果决定冷启动fallback。二者的预算、费用和能力证据不相同。 |
 | [Kaer: Security-Aware Replanning for Multi-Agent Systems](../../../agent-research/2611.24839-kaer/README.md) · [原始来源](https://arxiv.org/abs/2611.24839v1)<br>章节：背景与主要改动、核心公式、数据协议与代码映射、结果、负控与边界、高成本完整实验 | 不可信子Agent可把恶意指令夹在失败反馈里，诱导orchestrator授予新权限或改任务。Kaer不让自由文本失败报告进入planner，只传部署前固定的失败模板；planner用固定七种确定性算子修改尚未完成的子任务，最后重新验证任务及Agent策略。 | ReAct让自由文本推理与真实观察交替以调整下一步；Kaer针对多Agent失败反馈收窄重规划信息通道，并用静态策略约束修改。它不是把ReAct观察删掉就得到安全，也不判断成功输出真假。 |
 | [RoLT: Robot Learning with Text](../../../agent-research/2612.30082-rolt-action/README.md) · [原始来源](https://arxiv.org/abs/2612.30082v1)<br>章节：背景与主要改动、本地复现 | RoLT 将未来的末端执行器轨迹编码为稀疏文本指令，沿用视觉语言模型的文本输出。LIBERO 编码把夹爪变化视为必须保留的关键帧。 | encode_actions 与 decode_actions 对 12 步带转折和夹爪变化的轨迹做往返，对照仅保留端点。解码位置线性插值、旋转球面插值。简化阈值针对舍入前的线性残差，不保证解码后误差上界。未执行视觉推理和机器人控制。 |
+| [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](../../../agent-research/2612.41797-solar-ma/README.md) · [原始来源](https://arxiv.org/abs/2612.41797v1)<br>章节：背景与主要改动、本地复现 | 智能体刚读完一份文件，若下一步只需提取字段和拼接文本，模型还要逐步决策吗？SOLAR-MA 在需要判断时一次生成一小段有依赖关系的操作，运行器执行完这段计划，再把观察交回模型。 | 本地按拓扑顺序串行执行字符串工具、规则和合并节点。合成故障检验了超时重试、固定边上的整批替换、越界拒绝和其他分支结果保留。补丁由测试提供，未运行模型规划、工程师生成、并行资源调度或 GAIA。 |
 
 </div>
 
@@ -110,6 +111,12 @@ DRAGO的可解规格可能遗漏原任务目标，因此要求诊断和反退化
 ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。
 
 对照来源：[rolt-action](../../../agent-research/2612.30082-rolt-action/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
+
+### ReAct 和 SOLAR-MA 如何决定下一次让模型介入的时机？一次文件读取失败时，哪些工作值得保留？
+
+ReAct 通常在工具返回后重新决策，适合每条观察都会改变意图的任务。SOLAR-MA 把依赖明确的步骤交给运行器，能保留已完成的兄弟分支。若拿到文件后才知道该提取哪个字段，应在读取后结束当前计划段。
+
+对照来源：[solar-ma](../../../agent-research/2612.41797-solar-ma/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -235,9 +242,23 @@ ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的
 
     对照来源：[rolt-action](../../../agent-research/2612.30082-rolt-action/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
 
+### ReAct 和 SOLAR-MA 如何决定下一次让模型介入的时机？一次文件读取失败时，哪些工作值得保留？ {#cross-dec29-solar-ma}
+
+??? note "展开答案与例子"
+
+    **答案：** ReAct 通常在工具返回后重新决策，适合每条观察都会改变意图的任务。SOLAR-MA 把依赖明确的步骤交给运行器，能保留已完成的兄弟分支。若拿到文件后才知道该提取哪个字段，应在读取后结束当前计划段。
+
+    **教学例子：** 配对中有 5 题仅自动化方案通过，0 题仅基线通过，双侧 p=0.0625。
+
+    对照来源：[solar-ma](../../../agent-research/2612.41797-solar-ma/README.md) · [react](../../../agent-research/2210.03629-react/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · ReAct 通常在工具返回后重新决策，适合每条观察都会改变意图的任务。SOLAR-MA 把依赖明确的步骤交给运行器，能保留已完成的兄弟分支。若拿到文件后才知道该提取哪个字段，应在读取后结束当前计划段。
+
+涉及：[solar-ma](../../../agent-research/2612.41797-solar-ma/README.md)
 
 **2026-12-26** · ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的动作，执行器插值恢复稠密控制。压短描述能减少指令数，无法单独说明遇到意外时多久重新规划。
 
@@ -279,7 +300,7 @@ ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的
 
 覆盖 16 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 25 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 26 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -308,6 +329,7 @@ ReAct 在动作后读取环境反馈再决策。RoLT 先提交一段带时长的
 - [Reducing Inference Cost of Coding Agents with Timeout Cascades](../../../agent-research/2611.24324-timeout-cascades/README.md)
 - [Kaer: Security-Aware Replanning for Multi-Agent Systems](../../../agent-research/2611.24839-kaer/README.md)
 - [RoLT: Robot Learning with Text](../../../agent-research/2612.30082-rolt-action/README.md)
+- [SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair](../../../agent-research/2612.41797-solar-ma/README.md)
 
 </details>
 

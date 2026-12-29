@@ -110,6 +110,38 @@
       "fields": {
         "summary": "Initial version: compared transition integration, state-group credit, variance reliability, command dependencies, and two teacher-data mechanisms, distinguishing training and deployment information."
       }
+    },
+    "dive/agent-research/agent-policy-learning/comparison/agent-research:speedcua": {
+      "source_sha256": "34794313eb0a9cc6c0007250c4f4409e6fd679e3674a83d14ff5695da87474e2",
+      "reviewed": true,
+      "fields": {
+        "position": "A changing interface can move on before an agent finishes reasoning. SpeedCUA lets a 4B executor act while a 27B supervisor plans and monitors in the background. The supervisor can review completion or take over. The two policies adapt to each other in alternating phases.",
+        "tradeoff": "Local checks isolate Algorithm 1 and Equations 3–6. Two trainable categorical policies sample 128 joint synthetic trajectories per seed. Tests check gradients by finite differences, phase order and skipped updates when targets are empty. There is no model pretraining, desktop operation or real-time performance measurement."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/analysis/11": {
+      "source_sha256": "57b6cd4d446bed0c8dd936d58b146b52e8e9e4832a73c5405f1a9ba380d771d7",
+      "reviewed": true,
+      "fields": {
+        "title": "When some actions in a trajectory are better than others, how do GiGPO and SpeedCUA assign feedback?",
+        "body": "GiGPO adds comparisons among actions that reach a common anchor state across trajectories. SpeedCUA updates one role per phase and gives all selected tokens of a trajectory the same centered advantage. Role freezing determines which policy learns but cannot identify a decisive action within the trajectory."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/question/dec29-speedcua": {
+      "source_sha256": "c000aae92f0d1922e4535bcd341c3122130cfcd29e93b2d725c88310430843d5",
+      "reviewed": true,
+      "fields": {
+        "question": "When some actions in a trajectory are better than others, how do GiGPO and SpeedCUA assign feedback?",
+        "answer": "GiGPO adds comparisons among actions that reach a common anchor state across trajectories. SpeedCUA updates one role per phase and gives all selected tokens of a trajectory the same centered advantage. Role freezing determines which policy learns but cannot identify a decisive action within the trajectory.",
+        "example": "Two ten-step tasks may take different times if one waits for several blocking reviews."
+      }
+    },
+    "dive/agent-research/agent-policy-learning/update/2026-12-29/10": {
+      "source_sha256": "f8f1cb81e0b901402759399c35f075ca040e771e4c84386619330f107aa3b380",
+      "reviewed": true,
+      "fields": {
+        "summary": "GiGPO adds comparisons among actions that reach a common anchor state across trajectories. SpeedCUA updates one role per phase and gives all selected tokens of a trajectory the same centered advantage. Role freezing determines which policy learns but cannot identify a decisive action within the trajectory."
+      }
     }
   }
 }

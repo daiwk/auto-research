@@ -151,6 +151,70 @@
       "fields": {
         "summary": "MOPD mixes distributions from domain teachers at student prefixes. CS-OPD holds the teacher fixed and constrains one event while leaving within-set proportions free. Isolate each effect by holding teachers and prefixes constant."
       }
+    },
+    "dive/post-training/teacher-and-context/comparison/post-training:opd-signs": {
+      "source_sha256": "b53dfa5d986ec86cc296ae28eb57d348e2aad421ea5262bfa2c2015157fbdc45",
+      "reviewed": true,
+      "fields": {
+        "position": "Two teachers can recommend opposite updates for the same student-sampled token. Signs uses the distance between reference and student log probabilities to locate positions where changing the sign may matter most.",
+        "tradeoff": "The CPU implementation covers all four probes, both random controls, unit and clipped weights, detached gradients and averaging over valid tokens. A tiny bigram student resamples and updates twice. No paper model was trained. The authors link https://github.com/NJUNLP/Signs but GitHub API and the project site returned 404 on 2026-12-29, leaving the revision unverified."
+      }
+    },
+    "dive/post-training/teacher-and-context/analysis/18": {
+      "source_sha256": "5f436fc72f6fe15e687f3a47f6d1d2d0d011f8a5e62f12542a9d89025fc916b0",
+      "reviewed": true,
+      "fields": {
+        "title": "When a teacher discourages a sampled token, what information guides Signs and CS-OPD?",
+        "body": "Signs compares each teacher’s advantage relative to the student and edits the sign or weight at critical disagreements. CS-OPD identifies a probability deficit on teacher candidates and uses a binary divergence over event mass for negative feedback. The two methods need different levels of detail from the teacher."
+      }
+    },
+    "dive/post-training/teacher-and-context/question/dec29-opd-signs": {
+      "source_sha256": "33f1135d3ee6011a862975a42d1d198b7d8bfabd5575160b204eb4422239586d",
+      "reviewed": true,
+      "fields": {
+        "question": "When a teacher discourages a sampled token, what information guides Signs and CS-OPD?",
+        "answer": "Signs compares each teacher’s advantage relative to the student and edits the sign or weight at critical disagreements. CS-OPD identifies a probability deficit on teacher candidates and uses a binary divergence over event mass for negative feedback. The two methods need different levels of detail from the teacher.",
+        "example": "For two positive and one negative critical conflicts, draw two positives and one negative without replacement from all conflicts."
+      }
+    },
+    "dive/post-training/teacher-and-context/update/2026-12-29/16": {
+      "source_sha256": "a29f770ee6be004eb81b04b202790a80d4ace12022a45138a8abca4856617979",
+      "reviewed": true,
+      "fields": {
+        "summary": "Signs compares each teacher’s advantage relative to the student and edits the sign or weight at critical disagreements. CS-OPD identifies a probability deficit on teacher candidates and uses a binary divergence over event mass for negative feedback. The two methods need different levels of detail from the teacher."
+      }
+    },
+    "dive/post-training/teacher-and-context/comparison/post-training:live-opd": {
+      "source_sha256": "c7c3854271dc2995ebed2056d8032f004536792e7db332f51ffb11122d9998f8",
+      "reviewed": true,
+      "fields": {
+        "position": "An asynchronous sampler can lag behind the training policy. LiveOPD retains the sampled token’s draw probability and teacher score and recomputes its baseline under the current student.",
+        "tradeoff": "The CPU loss averages valid tokens. Small vocabulary enumeration checks the exact gradient decomposition. Truncated weights are checked at teacher agreement. No asynchronous server or throughput measurement runs."
+      }
+    },
+    "dive/post-training/teacher-and-context/analysis/19": {
+      "source_sha256": "8bdf860885ab77b12bcf9a77e8eb16edb0183d6a31161e07d9355c09fda070c7",
+      "reviewed": true,
+      "fields": {
+        "title": "What must LiveOPD and CS-OPD retain to change the distillation signal?",
+        "body": "LiveOPD uses three probabilities of one sampled token to correct baseline lag. CS-OPD needs the mass of alternative sets to redirect negative feedback. One teacher scalar cannot reconstruct that set."
+      }
+    },
+    "dive/post-training/teacher-and-context/question/dec29-live-opd": {
+      "source_sha256": "c7123566dffaf3f202e1aa6eb05dfc01c50d5a440b8ffb9011713418c2ef045f",
+      "reviewed": true,
+      "fields": {
+        "question": "What must LiveOPD and CS-OPD retain to change the distillation signal?",
+        "answer": "LiveOPD uses three probabilities of one sampled token to correct baseline lag. CS-OPD needs the mass of alternative sets to redirect negative feedback. One teacher scalar cannot reconstruct that set.",
+        "example": "Two target probabilities of 0.3 can hide very different tails."
+      }
+    },
+    "dive/post-training/teacher-and-context/update/2026-12-29/17": {
+      "source_sha256": "5657d8969dca50b0d508701a10df3201be63a7b8bffa14c4e60808479b92f9a7",
+      "reviewed": true,
+      "fields": {
+        "summary": "LiveOPD uses three probabilities of one sampled token to correct baseline lag. CS-OPD needs the mass of alternative sets to redirect negative feedback. One teacher scalar cannot reconstruct that set."
+      }
     }
   }
 }

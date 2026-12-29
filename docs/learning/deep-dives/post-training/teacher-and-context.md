@@ -7,7 +7,7 @@ hide:
 
 # 教师更强仍可能教错：信息、兼容性与成功行为保护
 
-[LLM 后训练](../index.md) · 更新 2026-12-26 · 63 篇主题资料 / 22 篇重点对照
+[LLM 后训练](../index.md) · 更新 2026-12-29 · 65 篇主题资料 / 24 篇重点对照
 
 教师的价值不只取决于总分。OPSD改变训练期可见信息，MOPD与逐token路由组织多教师，CSD先统一概率事件，SPOD保护学生已成功选择，VAD筛出可归于视觉证据的修正；这些约束要在模仿之前分别成立。
 
@@ -47,6 +47,8 @@ hide:
 | [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../../post-training/2612.12553-cox-opd/README.md) · [原始来源](https://arxiv.org/abs/2612.12553v2)<br>章节：同主题比较与边界 | Cox-OPD 按此前分差累计风险，缩放已采样轨迹的后续词元优势。 | ReActOPSD 的提示影响教师取分，依赖标记和校验层。Cox-OPD 重用缓存分差，依赖实际长度和显式风险模型。 |
 | [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../../../post-training/2612.21487-flex-failure/README.md) · [原始来源](https://arxiv.org/abs/2612.21487v1)<br>章节：同主题比较与边界 | React-OPSD 在反思标记下恢复动作级教师监督；FLEx 在测试时改变下一 token 预测，由之前失败提供对比。 | 失败 token 不要求更新 FLEx 权重。 |
 | [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../../../post-training/2612.36722-cs-opd/README.md) · [原始来源](https://arxiv.org/abs/2612.36722v1)<br>章节：背景与主要改动、本地复现 | 负反馈只能告诉学生削弱哪个词。CS-OPD 先按照原始教师与采样学生的对数概率差分流，再让当前学生为一组支持不足的候选共同补足概率。正反馈仍走截断重要性比率。 | token_loss 以双精度分别计算事件与补集的对数质量。32 维合成 logits 检查一步下降和梯度一范数等于两倍绝对质量差。response_mean 保留有效的零贡献位置。没有采集模型轨迹。 |
+| [A Few Advantage Signs Can Make or Break On-Policy Distillation](../../../post-training/2612.44503-opd-signs/README.md) · [原始来源](https://arxiv.org/abs/2612.44503v1)<br>章节：背景与主要改动、本地复现 | 学生在自己生成的轨迹上学习时，两位教师可能对同一 token 给出相反的更新方向。Signs 用参考教师与学生的对数概率差定位关键位置，再检验改动这些位置的符号会产生什么影响。 | 本地实现四种探针、两类随机对照、单位或裁剪权重、停止梯度和按有效 token 平均。CPU 小型二元语法学生重新采样并更新两次，未训练原模型。论文列出 https://github.com/NJUNLP/Signs ，2026-12-29 核验时 GitHub API 与项目页均返回 404，未能固定源码版本。 |
+| [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](../../../post-training/2612.42984-live-opd/README.md) · [原始来源](https://arxiv.org/abs/2612.42984v1)<br>章节：背景与主要改动、本地复现 | 异步蒸馏时，采样模型和更新中的学生可能已不同。LiveOPD 只记录被采样 token 的旧概率和教师分数，用训练时的当前概率重算优势。 | CPU 对有效 token 求平均损失，用小词表枚举检验梯度分解。截断比只检查教师与学生一致时的零梯度。未实现异步服务或测量吞吐。 |
 
 </div>
 
@@ -159,6 +161,18 @@ FLEx 当前推理使用失败；React-OPSD 将反思成教师信号用于训练�
 MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。
 
 对照来源：[cs-opd](../../../post-training/2612.36722-cs-opd/README.md) · [mopd](../../../post-training/2606.30406-mopd/README.md)
+
+### 当被测教师压低一个已采样 token 的概率时，Signs 和 CS-OPD 分别依据什么决定下一步更新？
+
+Signs 比较参考与被测教师各自相对学生的优势方向，在关键冲突位置控制符号或权重。CS-OPD 观察教师候选集合的概率缺口，通过集合概率的二元散度处理负反馈。两者需要的教师信息粒度不同。
+
+对照来源：[opd-signs](../../../post-training/2612.44503-opd-signs/README.md) · [cs-opd](../../../post-training/2612.36722-cs-opd/README.md)
+
+### LiveOPD 和 CS-OPD 都修改蒸馏信号，分别需要保留什么信息？
+
+LiveOPD 需要同一个已采样 token 的三个概率，解决基线滞后。CS-OPD 补充候选集合的概率质量，用于解释负反馈应该流向哪里。单个教师标量不足以重建集合。
+
+对照来源：[live-opd](../../../post-training/2612.42984-live-opd/README.md) · [cs-opd](../../../post-training/2612.36722-cs-opd/README.md)
 
 ## 跨论文问答 {#questions}
 
@@ -364,9 +378,37 @@ MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师�
 
     对照来源：[cs-opd](../../../post-training/2612.36722-cs-opd/README.md) · [mopd](../../../post-training/2606.30406-mopd/README.md)
 
+### 当被测教师压低一个已采样 token 的概率时，Signs 和 CS-OPD 分别依据什么决定下一步更新？ {#cross-dec29-opd-signs}
+
+??? note "展开答案与例子"
+
+    **答案：** Signs 比较参考与被测教师各自相对学生的优势方向，在关键冲突位置控制符号或权重。CS-OPD 观察教师候选集合的概率缺口，通过集合概率的二元散度处理负反馈。两者需要的教师信息粒度不同。
+
+    **教学例子：** 关键冲突中两正一负，就从所有冲突中无放回抽两正一负。
+
+    对照来源：[opd-signs](../../../post-training/2612.44503-opd-signs/README.md) · [cs-opd](../../../post-training/2612.36722-cs-opd/README.md)
+
+### LiveOPD 和 CS-OPD 都修改蒸馏信号，分别需要保留什么信息？ {#cross-dec29-live-opd}
+
+??? note "展开答案与例子"
+
+    **答案：** LiveOPD 需要同一个已采样 token 的三个概率，解决基线滞后。CS-OPD 补充候选集合的概率质量，用于解释负反馈应该流向哪里。单个教师标量不足以重建集合。
+
+    **教学例子：** 同为 0.3 的目标概率可能对应完全不同的长尾。
+
+    对照来源：[live-opd](../../../post-training/2612.42984-live-opd/README.md) · [cs-opd](../../../post-training/2612.36722-cs-opd/README.md)
+
 ## 更新记录 {#updates}
 
 新论文带来新路线、改变取舍，或补充现有路线时，都在这里说明。
+
+**2026-12-29** · LiveOPD 需要同一个已采样 token 的三个概率，解决基线滞后。CS-OPD 补充候选集合的概率质量，用于解释负反馈应该流向哪里。单个教师标量不足以重建集合。
+
+涉及：[live-opd](../../../post-training/2612.42984-live-opd/README.md)
+
+**2026-12-29** · Signs 比较参考与被测教师各自相对学生的优势方向，在关键冲突位置控制符号或权重。CS-OPD 观察教师候选集合的概率缺口，通过集合概率的二元散度处理负反馈。两者需要的教师信息粒度不同。
+
+涉及：[opd-signs](../../../post-training/2612.44503-opd-signs/README.md)
 
 **2026-12-26** · MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师后把监督压到一个事件上，组内概率比例仍由学生决定。判断两者差异时要分别固定教师和前缀。
 
@@ -432,7 +474,7 @@ MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师�
 
 覆盖 47 篇主题资料；目录见下。
 
-<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 63 篇资料</summary>
+<details class="ar-deep-catalog" markdown="1"><summary>本主题全部 65 篇资料</summary>
 
 目录归类覆盖本主题全部资料；重点对照范围以上表为准。
 
@@ -499,6 +541,8 @@ MOPD 在学生前缀上混合多个领域教师的分布。CS-OPD 固定教师�
 - [Match While Alive: A Survival View of On-Policy Trajectory Distillation](../../../post-training/2612.12553-cox-opd/README.md)
 - [Thanks for Failing: Better Test-Time Search from Wrong Attempts](../../../post-training/2612.21487-flex-failure/README.md)
 - [CS-OPD: On-Policy Distillation with Calibrated Set Supervision](../../../post-training/2612.36722-cs-opd/README.md)
+- [A Few Advantage Signs Can Make or Break On-Policy Distillation](../../../post-training/2612.44503-opd-signs/README.md)
+- [LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation](../../../post-training/2612.42984-live-opd/README.md)
 
 </details>
 

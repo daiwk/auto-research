@@ -166,6 +166,38 @@
       "fields": {
         "summary": "Fuse-Verifiers estimates latent correctness from multiple verifier scores. Ridge calibration has training labels but each calibration score must remove its own row’s direct influence. Leave-one-out likelihood selects settings. Generalization requires separate tests."
       }
+    },
+    "dive/foundation-models/evaluation-and-evidence/comparison/foundation-models:rank1-first": {
+      "source_sha256": "69f91a200a722696009a14d8c11ff796d366f6fdd650c4293ed883d19e9f285e",
+      "reviewed": true,
+      "fields": {
+        "position": "A relevant document can survive embedding compression in the candidate pool yet lose the first position. The study follows individual queries to separate rank-one success from coverage available to a reranker.",
+        "tradeoff": "Synthetic vectors exercise prefix truncation, centered document-fit PCA and Gaussian projection. The evaluator preserves input order for ties, computes stratified flips and AUROC, and implements the exact sampling probability from Appendix B. No encoder, BEIR run or answer generation was used."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/analysis/25": {
+      "source_sha256": "41fd4e53d4fe95d422ba21bfc9cbd378ed78874bae11f5ff5c28747ce16c7636",
+      "reviewed": true,
+      "fields": {
+        "title": "Can the difficulty estimates from Inferential Distance replace relevance margins for stratifying retrieval queries?",
+        "body": "Inferential Distance studies what inferences support new words in a hypothesis. Retrieval margins depend on candidates and judgments. Even a simple request can have many nearly identical competitors, so these strata address different questions."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/question/dec29-rank1-first": {
+      "source_sha256": "d2ca8c20f6e9a7d5d0ca2107926a12cc851549a67c783ac61c29f051137cf97f",
+      "reviewed": true,
+      "fields": {
+        "question": "Can the difficulty estimates from Inferential Distance replace relevance margins for stratifying retrieval queries?",
+        "answer": "Inferential Distance studies what inferences support new words in a hypothesis. Retrieval margins depend on candidates and judgments. Even a simple request can have many nearly identical competitors, so these strata address different questions.",
+        "example": "If 20 of 80 strict successes fail, the flip rate is 25%."
+      }
+    },
+    "dive/foundation-models/evaluation-and-evidence/update/2026-12-29/24": {
+      "source_sha256": "3fc316e43d020e3540adec43f914c9041c237f74a3fcd57400e41d3c52459e2c",
+      "reviewed": true,
+      "fields": {
+        "summary": "Inferential Distance studies what inferences support new words in a hypothesis. Retrieval margins depend on candidates and judgments. Even a simple request can have many nearly identical competitors, so these strata address different questions."
+      }
     }
   }
 }

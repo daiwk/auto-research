@@ -206,6 +206,38 @@
       "fields": {
         "summary": "Added the fixed source, mechanism or cost boundary, and local review scope for this paper."
       }
+    },
+    "dive/agent-research/memory-and-skills/comparison/agent-research:engram-sql": {
+      "source_sha256": "cac3d6d194a0bf3c907d71c79ff70f53cd212ee502067f536fa344de087a9de9",
+      "reviewed": true,
+      "fields": {
+        "position": "SQL Server engineering agents can investigate the same defect repeatedly or rely on stale experience. Engram shares candidate causes, plans and test coverage, checks applicability against current evidence, and records decisions that actually changed.",
+        "tradeoff": "Section 8 states that the deployment depends on proprietary source, restricted telemetry and internal run logs. Tables 2–3 cover 21,150 memories, 467 plan templates and historical labels. Aggregates cannot reconstruct time-ordered candidate pools, the fitted matcher or verification evidence. No public author implementation was found."
+      }
+    },
+    "dive/agent-research/memory-and-skills/analysis/19": {
+      "source_sha256": "8406f4fc0347113ffba354ee6416b4ba502f07d99ccb796f031b1c04f6d4bd8b",
+      "reviewed": true,
+      "fields": {
+        "title": "MemGPT can return old information to context. Why does Engram also check whether a record applies to today's build?",
+        "body": "MemGPT manages what enters and leaves a limited context. Engram checks whether retrieved evidence supports an action under the current version and scope. A passing test on a previous build covers only what was tested then. A new build needs fresh checks."
+      }
+    },
+    "dive/agent-research/memory-and-skills/question/dec29-engram-sql": {
+      "source_sha256": "ffd273de057126e69531537f4cde01536dcb3e5eb7dd87a2d6d52801d8c2c8b6",
+      "reviewed": true,
+      "fields": {
+        "question": "MemGPT can return old information to context. Why does Engram also check whether a record applies to today's build?",
+        "answer": "MemGPT manages what enters and leaves a limited context. Engram checks whether retrieved evidence supports an action under the current version and scope. A passing test on a previous build covers only what was tested then. A new build needs fresh checks.",
+        "example": "In Table 3 the learned model raises correct flags from 31 to 41 while both methods send 138 distinct items to review."
+      }
+    },
+    "dive/agent-research/memory-and-skills/update/2026-12-29/18": {
+      "source_sha256": "12342ce44c1d5c1c7a83804d477dd28cfbc56c86710fa157d33ae73ffbd3ab06",
+      "reviewed": true,
+      "fields": {
+        "summary": "MemGPT manages what enters and leaves a limited context. Engram checks whether retrieved evidence supports an action under the current version and scope. A passing test on a previous build covers only what was tested then. A new build needs fresh checks."
+      }
     }
   }
 }

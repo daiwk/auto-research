@@ -7,7 +7,7 @@ hide:
 
 # 能力证据：评测采样、读出与可靠性
 
-[基础模型](index.md) / 144 个问题 · 36 篇论文
+[基础模型](index.md) / 148 个问题 · 37 篇论文
 
 先看问题，想一想，再展开答案。这里持续积累本子主题各篇论文的问答，一篇论文也可以追加多个问题。
 
@@ -26,9 +26,62 @@ hide:
 <button type="button" data-learning-level="comparison" aria-pressed="false">方法对比</button>
 <button type="button" data-learning-level="implementation" aria-pressed="false">实现细节</button>
 </div>
-<p class="ar-learning-status" data-learning-status role="status">144 个问题 · 36 篇论文</p>
+<p class="ar-learning-status" data-learning-status role="status">148 个问题 · 37 篇论文</p>
 <noscript>已显示全部问题；启用 JavaScript 后可搜索和筛选。</noscript>
 <div class="ar-learning-grid">
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 首位命中下降为什么不一定有同样的候选损失？ 前 k 命中只要求其中存在一个相关文档。 唯一相关文档从第 1 跌到第 6，前十仍命中。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<span id="paper-foundation-models-rank1-first-a0911ccb" class="ar-learning-paper-anchor"></span>
+<p class="ar-learning-level">基础理解</p>
+<h2 id="qa-331f13384bad4d87">首位命中下降为什么不一定有同样的候选损失？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>前 k 命中只要求其中存在一个相关文档。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>唯一相关文档从第 1 跌到第 6，前十仍命中。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-331f13384bad4d87">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="mechanism" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 前两名分差何时会低估与负例的距离？ 当前两名都相关时，第二名也属于正例。 两篇相关文档得分 0.9、0.89，最高负例 0.5。前两名仅差 0.01，相关性间隔为 0.4。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">核心机制</p>
+<h2 id="qa-374474b8f0567a4d">前两名分差何时会低估与负例的距离？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>当前两名都相关时，第二名也属于正例。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>两篇相关文档得分 0.9、0.89，最高负例 0.5。前两名仅差 0.01，相关性间隔为 0.4。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-374474b8f0567a4d">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="comparison" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 评估翻转时为何固定原始成功组？ 将压缩前已经失败的查询算进来会混淆新增损失。 全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">方法对比</p>
+<h2 id="qa-73590883df4924b3">评估翻转时为何固定原始成功组？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>将压缩前已经失败的查询算进来会混淆新增损失。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>全宽成功 80 条，其中 20 条压缩后失败，翻转率是 25%。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-73590883df4924b3">问题链接</a></p>
+</details>
+</article>
+<article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:rank1-first" data-paper-title="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval" data-learning-pending="false" data-level="implementation" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval 基础模型 GIG Intelligence, Japan 2026-12-25 检索系统压缩向量后，相关文档可能仍在候选集里，却失去首位。作者按查询跟踪这种损失，区分最终首条命中与后续重排可利用的候选覆盖。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。本地以合成向量检验前缀截断、只拟合文档的居中 PCA 和高斯投影。按文档原序处理并列，计算分组翻转率和 AUROC，并实现附录 B 的无放回精确概率。未调用编码器、运行 BEIR 或评估生成答案。  Rank-1 Fails First dense retrieval relevance margin Success@k dimension reduction PCA 基础模型 能力证据：评测采样、读出与可靠性 局部竞争实验怎样处理并列？ 指定目标必须严格胜出，并列也算阻挡目标的对手。 四名对手里一名与目标并列，三名更弱。无放回抽两名，目标获胜概率为 3 除以 6。 2026-12-29">
+<p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
+<p class="ar-learning-level">实现细节</p>
+<h2 id="qa-06c98ad2deb8d075">局部竞争实验怎样处理并列？</h2>
+<p class="ar-learning-paper"><a href="../../../all/?paper=foundation-models%3Arank1-first">Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval</a></p>
+<p class="ar-learning-card__meta">问答新增：2026-12-29 · GIG Intelligence, Japan</p>
+<details class="ar-learning-answer"><summary>展开答案与例子</summary>
+<p><strong>答案：</strong>指定目标必须严格胜出，并列也算阻挡目标的对手。</p>
+<p class="ar-learning-example"><strong>教学例子：</strong>四名对手里一名与目标并列，三名更弱。无放回抽两名，目标获胜概率为 3 除以 6。</p>
+<p class="ar-learning-sources">依据：背景与主要改动、核心公式、本地复现；例子用于解释机制。</p>
+<p class="ar-learning-card__links"><a href="https://arxiv.org/abs/2612.41879v1">原论文</a> · <a href="../../../../foundation-models/2612.41879-rank1-first/">实现解读</a> · <a href="#qa-06c98ad2deb8d075">问题链接</a></p>
+</details>
+</article>
 <article class="ar-learning-card ar-learning-qa" data-learning-card data-identity="foundation-models:loo-ridge" data-paper-title="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers" data-learning-pending="false" data-level="basics" data-domain="foundation-models" data-theme="foundation-models" data-topic="foundation-models/evaluation-and-evidence" data-search="Calibration Without a Calibration Set: Analytic Leave-One-Out Temperature Scaling for Ridge Classifiers 基础模型 University of Colorado Denver 2026-12-23 岭分类器的最高分可选对类别，直接 softmax 后却可能低估置信度。作者用训练集内部的留一预测联合选择正则强度与逆温度，再把尺度乘入全量拟合权重。 成本过高，不复现（审查 DONE）。本批未运行完整模型、线上实验或 CUDA，不进入自动重试或 Evolve 晋级。fit_calibrated_ridge 使用 36 行五维合成训练特征，九档正则，逆温度局部限定在 0.01 到 100。以逐行删点重拟合校验解析解。没有读测试集或抽取图像特征。  linear probing temperature scaling 基础模型 能力证据：评测采样、读出与可靠性 岭分类器已经选对类别，为什么还要给它的分数做温度校准？ 岭回归用平方损失拟合独热目标，分数差距未必对应合理的预测概率。正逆温度可以调整概率集中程度，同时保持固定分类头的类别顺序。 四类分数恰好是 1、0、0、0 时，第一类的 softmax 概率只有约 47.5%。把分数都乘 3 后，它升至约 87.0%，获胜类别不变。 2026-12-26">
 <p class="ar-learning-card__domain"><a href="./">基础模型 / 能力证据：评测采样、读出与可靠性</a></p>
 <span id="paper-foundation-models-loo-ridge-e2d8d113" class="ar-learning-paper-anchor"></span>

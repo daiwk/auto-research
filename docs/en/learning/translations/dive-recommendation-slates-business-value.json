@@ -158,6 +158,102 @@
       "fields": {
         "summary": "Sort-Gen predicts cumulative clicks and payments along generated prefixes. S2T-PO fixes other items and restores semantic ID levels to apportion slate advantage. The prefixes intervene on different objects."
       }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:codia": {
+      "source_sha256": "eee5e740771c62edfacf24ede7e0824318a627fcf273acb7165d421112f08de4",
+      "reviewed": true,
+      "fields": {
+        "position": "Separately optimized titles and images can repeat a selling point or send conflicting messages. CoDiA plans both and adapts the two generators using predicted click preferences over complete pairs.",
+        "tradeoff": "Page 5 reports about 2 hours for planning, 72 and 36 for the two rendering stages, 72 for the reward model and 50 for MGRPO on a B200. Joint training and JD.COM ad serving exceed the local budget."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/11": {
+      "source_sha256": "1289e4b05362d1ff8d3ef2056991d882b7826aa047d8e883d11914f6c7c02cfc",
+      "reviewed": true,
+      "fields": {
+        "title": "How do CoDiA and MAPS route feedback into generation?",
+        "body": "MAPS uses interactions to decide whether to revise the profile or video script. In CoDiA the reward covers a complete title and image, and the same advantage updates both policies."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/dec29-codia": {
+      "source_sha256": "e56a17c07674d7972ae79981239c25e069aff59caa0df78e8e5bbb16506fc436",
+      "reviewed": true,
+      "fields": {
+        "question": "How do CoDiA and MAPS route feedback into generation?",
+        "answer": "MAPS uses interactions to decide whether to revise the profile or video script. In CoDiA the reward covers a complete title and image, and the same advantage updates both policies.",
+        "example": "The move from 1.378% to 1.441% is about 4.6% relative. CTOP plus AutoPP is a separate row at 1.376%."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-29/10": {
+      "source_sha256": "0a3d60f6d578d4c11ab648f3fe082f659b5b08c3716a870f2ba1091df9f0ef7c",
+      "reviewed": true,
+      "fields": {
+        "summary": "MAPS uses interactions to decide whether to revise the profile or video script. In CoDiA the reward covers a complete title and image, and the same advantage updates both policies."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:product-context": {
+      "source_sha256": "bb45ecc84aa744fa58e541a514839c891f732558c3116c0b0764e0f3b9c2e58a",
+      "reviewed": true,
+      "fields": {
+        "position": "Which feature makes a product stand out depends on the surrounding offers. Historical co-displays provide product-level context for both generating ad images and comparing candidates.",
+        "tradeoff": "Page 5 lists four B200 GPUs and about 12, 10, 24 and 22 hours for the training stages, including diffusion rendering and GRPO. Context construction uses 14 days of JD.COM search logs and live validation requires search-ad traffic."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/12": {
+      "source_sha256": "d90d35382adaf82d7bf65086835b283f5d92cdffc7292f64fe1c9cb4fc9ace12",
+      "reviewed": true,
+      "fields": {
+        "title": "How do this paper and MAPS differ in their choice of context for advertising?",
+        "body": "MAPS uses a person’s history and feedback to revise video scripts. Here the model aggregates products previously shown alongside the target to guide planning and ranking. One image can serve many requests."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/dec29-product-context": {
+      "source_sha256": "8e71784a059e31fbd4e3485e97e7edd56352f5006f4d562bd94eb7efe430f488",
+      "reviewed": true,
+      "fields": {
+        "question": "How do this paper and MAPS differ in their choice of context for advertising?",
+        "answer": "MAPS uses a person’s history and feedback to revise video scripts. Here the model aggregates products previously shown alongside the target to guide planning and ranking. One image can serve many requests.",
+        "example": "The change from 8.41% to 9.04% is 0.63 points, or approximately 7.49% relative."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-29/11": {
+      "source_sha256": "22c42fb9c155ceb1183f52a92c791fe924bada35ecd60f6cc0b8bb220077d0a5",
+      "reviewed": true,
+      "fields": {
+        "summary": "MAPS uses a person’s history and feedback to revise video scripts. Here the model aggregates products previously shown alongside the target to guide planning and ranking. One image can serve many requests."
+      }
+    },
+    "dive/recommendation/slates-business-value/comparison/recommendation:sgbc": {
+      "source_sha256": "d05492bf74721b75490e9c2aea9869504679a454b30e4dc1cf8e5878273adfb4",
+      "reviewed": true,
+      "fields": {
+        "position": "The bidder moves before allocation. The settlement policy sees the auction result and base charge before adjusting the payment. Adjustments change later budgets, so the two policies are evaluated over the full trajectory.",
+        "tradeoff": "The finite-policy diagnostic scores synthetic trajectories with a diagonal correction map and Euclidean norm, then enumerates optimistic responses exactly. It does not train the BR-SGBC Transformers or PPO, test the dynamic welfare bound or validate online effects."
+      }
+    },
+    "dive/recommendation/slates-business-value/analysis/13": {
+      "source_sha256": "9eccf09be053b62f1101d313f06f59541b9b828ad586c7eb0db9ed03be161334",
+      "reviewed": true,
+      "fields": {
+        "title": "Do SWAG’s rolling-window plan and SGBC’s settlement response act on the same decision?",
+        "body": "SWAG injects a seven-day plan into the current bid. SGBC also conditions a settlement policy on the realized auction. It can change charges and future state while the current allocation stays fixed."
+      }
+    },
+    "dive/recommendation/slates-business-value/question/dec29-sgbc": {
+      "source_sha256": "da38c177c53e54a56489ea537f6612b4896837d8f12100086ad63da98687ce5d",
+      "reviewed": true,
+      "fields": {
+        "question": "Do SWAG’s rolling-window plan and SGBC’s settlement response act on the same decision?",
+        "answer": "SWAG injects a seven-day plan into the current bid. SGBC also conditions a settlement policy on the realized auction. It can change charges and future state while the current allocation stays fixed.",
+        "example": "Losses of 1, 1 and 2 with welfare 4, 8 and 99 select the second response."
+      }
+    },
+    "dive/recommendation/slates-business-value/update/2026-12-29/12": {
+      "source_sha256": "c65fb2dc067d24f38dfbe31b9c0c6fb560f5f7542fb79f67a54f1f6b5b391c98",
+      "reviewed": true,
+      "fields": {
+        "summary": "SWAG injects a seven-day plan into the current bid. SGBC also conditions a settlement policy on the realized auction. It can change charges and future state while the current allocation stays fixed."
+      }
     }
   }
 }

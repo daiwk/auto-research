@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "coverage_complete": false,
+  "watermark_advanced": false,
+  "watermark": "2026-12-18",
+  "overlap_start": "2026-12-17",
+  "source_artifact": "research-audits/dec29-latest/source-coverage.json",
+  "checked_on": "2026-12-29",
+  "workflow_runs": [
+    {
+      "id": 52037093938,
+      "url": "https://github.com/daiwk/auto-research/actions/runs/52037093938",
+      "status": "success"
+    },
+    {
+      "id": 52201361398,
+      "url": "https://github.com/daiwk/auto-research/actions/runs/52201361398",
+      "status": "success"
+    },
+    {
+      "id": 52425256305,
+      "url": "https://github.com/daiwk/auto-research/actions/runs/52425256305",
+      "status": "success"
+    }
+  ],
+  "captures": [
+    {
+      "capture": "52037093938/agent/submission-window",
+      "sha256": "8ecee1793c35a606fda3da9811c6d8821ea83d264d5b273e1dddcf537965fe19",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 1503,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 3,
+      "announcement_sources": 3,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/agent/late-index",
+      "sha256": "5744f2932cca340fa35df328df61a6f792d2be446bb2a94b2f745eb24aedc18e",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 2284,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 3,
+      "announcement_sources": 3,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/foundation-model/submission-window",
+      "sha256": "83274666f08499b1e253ac262f147cfba6662e7ce26b278f16e4d78dadfd1fad",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 2601,
+      "queries": 15,
+      "exhausted": 15,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 4,
+      "announcement_sources": 4,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/foundation-model/late-index",
+      "sha256": "e3e9f6ba51fc2a0e434dd09c75db2742d37e75ed80942aa71c2a3137ea64f994",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 4403,
+      "queries": 15,
+      "exhausted": 15,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 4,
+      "announcement_sources": 4,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/post-training/submission-window",
+      "sha256": "0ba5f09fa90ef1de214e090d9b5484e8d4414d7d7480efa1a84313cd6a1e792d",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 952,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/post-training/late-index",
+      "sha256": "d88566fd2a12e17082ccb901f89026f535ef3e28de2c4bba355259a282429137",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 1305,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/recommendation/submission-window",
+      "sha256": "fdf03c0900485b86d760906d513681310bb1036005007892377092ea2fc9b437",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 511,
+      "queries": 24,
+      "exhausted": 24,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 19,
+      "failures": []
+    },
+    {
+      "capture": "52037093938/recommendation/late-index",
+      "sha256": "f2881341ebf97509e95b4c27968229c4bfcad3c4e9a0a5bd5fbdcb68b39bdcac",
+      "requested": {
+        "start": "2026-12-13",
+        "end": "2026-12-27"
+      },
+      "rows": 578,
+      "queries": 24,
+      "exhausted": 24,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/agent/submission-window",
+      "sha256": "8b35179f9c783746767f7340f7e05f77c38c7bbdebe9e4a1ee143b2985fa9d72",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 1501,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 3,
+      "announcement_sources": 3,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/agent/late-index",
+      "sha256": "07d20418987f4ca62faf9a4bce2b2331382a2dd9f42fbe09d21821e1dd29eb48",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 2284,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 3,
+      "announcement_sources": 3,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/foundation-model/submission-window",
+      "sha256": "292993a5f2d26054674afe67e156f436f806cd65be8c2934b12fc9c275da3db0",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 2603,
+      "queries": 15,
+      "exhausted": 15,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 4,
+      "announcement_sources": 4,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/foundation-model/late-index",
+      "sha256": "b15ca33941229464985906f558655064dd22ebb78e349ce5ece543672383f21e",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 4403,
+      "queries": 15,
+      "exhausted": 15,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 4,
+      "announcement_sources": 4,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/post-training/submission-window",
+      "sha256": "43ec5c81ddc4b106569606ca86bc87a81bbbaa6327873b48cac40a9ae2dfa38b",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 954,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/post-training/late-index",
+      "sha256": "882ecdf85e8663e0020d2d054e49b13d1b17b5b9d7e731539016cdf80e3d00f1",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 1305,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/recommendation/submission-window",
+      "sha256": "09c6fcb11d2546b19c0d26f68f36868e7bfb69ee737362a4582cb9e961ae7fe2",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 515,
+      "queries": 24,
+      "exhausted": 24,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 19,
+      "failures": []
+    },
+    {
+      "capture": "52201361398/recommendation/late-index",
+      "sha256": "823ac5aeac273253525fbc3c4e2fdc581ffe5454c3166652e8de5864ae6ebc9d",
+      "requested": {
+        "start": "2026-12-14",
+        "end": "2026-12-28"
+      },
+      "rows": 578,
+      "queries": 24,
+      "exhausted": 24,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/agent/submission-window",
+      "sha256": "c947c5a8c8cfb2620d53b1b2ffb86a08830bfa508ea5d6d15ab4d9f553d07eef",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 1394,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 3,
+      "announcement_sources": 3,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/agent/late-index",
+      "sha256": "6903a9d2aba5daa3b31fe7c869d4986b688cf488ec9b5d0e54c686e8de7f881d",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 2291,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 3,
+      "announcement_sources": 3,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/foundation-model/submission-window",
+      "sha256": "c5a923e0b0448e63396b0334d072e999f67fd7e4259b5899112b43814beae8b6",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 2326,
+      "queries": 15,
+      "exhausted": 15,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 4,
+      "announcement_sources": 4,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/foundation-model/late-index",
+      "sha256": "d672fda87f151d15105ea95aad54ff9014218915d1dd4ba97bd7362fa357dfd9",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 4403,
+      "queries": 15,
+      "exhausted": 15,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 4,
+      "announcement_sources": 4,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/post-training/submission-window",
+      "sha256": "790c1c5556ffd17853d6e897d17937c787f9859e6cb2d8d3acfe2f4df1d0a3c0",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 884,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 7,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/post-training/late-index",
+      "sha256": "ecf6db838cc540086d7775c75775d93e8b822e7c44cd83a752b46c0a1ebc28c9",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 1305,
+      "queries": 11,
+      "exhausted": 11,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 0,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/recommendation/submission-window",
+      "sha256": "54d9be8cc3b277f169e42186fb9a8e115767b511ef296d04c5358d70d049013b",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 500,
+      "queries": 24,
+      "exhausted": 24,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 19,
+      "failures": []
+    },
+    {
+      "capture": "52425256305/recommendation/late-index",
+      "sha256": "7978ba728f8ef6a511f051734f8d80fb05b8eba2c8a1b7d4efbe256e129d8f95",
+      "requested": {
+        "start": "2026-12-15",
+        "end": "2026-12-29"
+      },
+      "rows": 578,
+      "queries": 24,
+      "exhausted": 24,
+      "transport_complete": true,
+      "coverage_complete": true,
+      "announcement_dates": [
+        "2026-12-25"
+      ],
+      "announcement_complete": 2,
+      "announcement_sources": 2,
+      "official_sources": 0,
+      "failures": []
+    }
+  ],
+  "queries": 366,
+  "unique_recall": 3468,
+  "scheduled_unique": 2618,
+  "supplement_unique": 857,
+  "supplement_overlap": 7,
+  "supplement_pages": "arxiv-supplement.json",
+  "metadata_index_sha256": "ba4d472ec176294b02ad0845d51be62e03c2cf4f361d50004a584108ca73a9b3",
+  "inclusion": "Published, updated or announced on or after 2026-12-17 UTC. Collapse arXiv IDs to highest captured version, union tracks, signals and announcements. Repository status is capture-time only. For supplemental-only IDs, tracks holds categories, priority_signal=0 means no workflow flag, not a negative screen, and metadata_sha256 hashes the sorted compact JSON of arxiv_id, title, abstract, revision, published, updated, announced and categories. Scheduled inputs retain their upstream hashes.",
+  "by_publication_day": {
+    "2026-12-17": 272,
+    "2026-12-18": 230,
+    "2026-12-19": 118,
+    "2026-12-20": 132,
+    "2026-12-21": 272,
+    "2026-12-22": 265,
+    "2026-12-23": 288,
+    "2026-12-24": 459,
+    "2026-12-25": 204,
+    "2026-12-26": 154,
+    "2026-12-27": 177,
+    "2026-12-28": 322
+  },
+  "latest_announcement": "2026-12-25",
+  "official_url_count": 121,
+  "all_sources_exhaustive": false,
+  "limitations": [
+    "Query exhaustion does not imply full selection review. Unselected records have no new disposition unless explicitly noted in a screening receipt.",
+    "Official title matches may be duplicates or older publications. Historical decisions remain in force. The Meta public directory was unavailable during the direct check."
+  ]
+}
