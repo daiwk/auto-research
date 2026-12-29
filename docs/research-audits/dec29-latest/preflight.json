@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "batch": "2026-12-29-latest-components",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "maximum_run_seconds": 180,
+  "maximum_cuda_devices": 0,
+  "model_and_dataset_downloads": 0,
+  "api_calls": 0,
+  "automatic_retry": false,
+  "diagnostic_only": true,
+  "available_resource": "one A100 or A30, or local Mac",
+  "components": {
+    "solar-ma": {
+      "domain": "agent-research",
+      "module": "agent_research/solar_ma.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.41797v1",
+      "cost_basis": "第 5 节用 DeepSeek-chat 完成 336 条合成轨迹，还在 GAIA Level-1 上调用 deepseek-flash、多模态工具和外部搜索。基线的搜索配额在 53 题中的第 43 题后耗尽。完整评测需要外部服务与模型调用，超出 CPU 机制预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "speedcua": {
+      "domain": "agent-research",
+      "module": "agent_research/speedcua.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.41976v1",
+      "cost_basis": "第 4.1 节与附录 B 使用 4B 执行模型和 27B 监督模型，先做两轮监督微调，再进行 2 轮自博弈。每轮两阶段各 50 次更新，每次 32 个任务、每任务 8 次联合采样，合计计划 51,200 条轨迹。评测每个活动任务使用 4 张 H20。完整训练和评测超出 CPU 预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "opd-signs": {
+      "domain": "post-training",
+      "module": "post_training/opd_signs.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.44503v1",
+      "cost_basis": "附录 A.2 每次训练用单机 8 张加速卡、veRL FSDP 和 vLLM。表 7 的数学实验含 51,200 条生成轨迹，表 23 的一次带屏蔽蒸馏耗时 46.66 GPU 小时，超出本地预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "sourcekv": {
+      "domain": "foundation-models",
+      "module": "foundation_models/sourcekv.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.41824v1",
+      "cost_basis": "第 5 页为每个模型和预算用 100 个 32K RULER 样本校准，在 A800 80GB 上运行 FlashInfer 和定制 CUDA 内核。六模型、四基准及 128K 延迟评测超出本地 CPU 预算。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "rank1-first": {
+      "domain": "foundation-models",
+      "module": "foundation_models/rank1_first.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.41879v1",
+      "cost_basis": "第 3–4 页要求在两套 BEIR 语料上运行三个编码器，含付费嵌入 API、多宽度投影与随机重复。附录 C 未提供嵌入缓存、逐查询结果、评测脚本及合成三元组生成器。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "sgbc": {
+      "domain": "recommendation",
+      "module": "reproductions/sgbc.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.44833v1",
+      "cost_basis": "附录 D.2 的线上训练使用超过十亿次曝光机会的私有轨迹，两个因果 Transformer 合计约 2000 万参数，单次训练在一张 H100 上约 12 小时，还需真实活动分桶实验。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "burst-push": {
+      "domain": "recommendation",
+      "module": "reproductions/burst_push.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.44087v1",
+      "cost_basis": "第 2 节及伦理说明只披露了聚合比例。12 天数十亿候选和后续 5 天的随机留出记录仅限公司仓库访问，绝对点击率和留出率未公布。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "dga": {
+      "domain": "post-training",
+      "module": "post_training/dga.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.45238v1",
+      "cost_basis": "表 3 的 LLaDA-8B 在 GSM8K 上采样 61,440 条，DGA 使用 4 张 B200 运行 7.4 小时，每卡峰值为 73.5 GB。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "espot": {
+      "domain": "post-training",
+      "module": "post_training/espot.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.44975v1",
+      "cost_basis": "附录 B.2 在 48 GB 级 A6000 或 L40S 上每次训练约 9–20 卡时，训练总计约 1,240 卡时，另需 150 卡时评测。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "kpop-combined": {
+      "domain": "post-training",
+      "module": "post_training/kpop_combined.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.42394v1",
+      "cost_basis": "第 6 节使用 32 张 H200、每提示 8 条回答，并对多个稠密和混合专家模型进行训练。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    },
+    "live-opd": {
+      "domain": "post-training",
+      "module": "post_training/live_opd.py",
+      "evaluation_tier": "l1_mechanism",
+      "cuda": false,
+      "source": "https://arxiv.org/pdf/2612.42984v1",
+      "cost_basis": "附录 B 的长上下文实验使用 8 张 H200，分配给训练、采样和教师。单组 125 步，每步 32 项，最大上下文 64K。",
+      "cost_type": "paper configuration, not local measurements",
+      "full_experiment_status": "not_reproduced_high_cost",
+      "decision": "成本过高，不复现（审查 DONE）",
+      "local_scope": "Small synthetic CPU controls only"
+    }
+  }
+}
